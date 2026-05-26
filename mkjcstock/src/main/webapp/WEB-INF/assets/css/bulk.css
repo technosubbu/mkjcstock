@@ -1,0 +1,45 @@
+
+@media print {
+	body {
+    background-color: white;
+  }
+	.table thead>tr>td:first-of-type {
+	padding:0px;
+	}
+	
+	 div.divTableRow {
+      display: block;
+      margin: solid 2px black;
+      margin: 0.2cm 1cm;
+      font-size: 0;
+      white-space: nowrap;
+    }
+    
+	.divTableBody {
+  display: table-row-group;
+}
+	.divTableCell {
+  border: 1px solid #999999;
+  display: table-cell;
+  padding: 3px 10px;
+  width:100px;
+}
+	
+.highlighttext {
+    background-color:#AEB6BF;  
+ border-radius:2px;
+ padding: 1px;
+   /*  -webkit-print-color-adjust: exact; */
+  }
+  
+  .table td, .table th {
+     padding: 0px;
+    }
+    
+    figure {
+    text-align: center;
+    display: table;
+    /* max-width: 30%; demo; set some amount (px or %) if you can */
+   /* margin: 10px auto;  not needed unless you want centered */
+}
+}

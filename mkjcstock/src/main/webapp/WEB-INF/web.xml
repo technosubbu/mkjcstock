@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="https://jakarta.ee/xml/ns/jakartaee" xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-app_5_0.xsd" id="WebApp_ID" version="5.0">
+  <display-name>mkjcstock</display-name>
+  <welcome-file-list>
+    <welcome-file>index.html</welcome-file>
+    
+  </welcome-file-list>
+  
+   <!-- Handle Standard HTTP 404 Not Found cleanly -->
+    <error-page>
+        <error-code>404</error-code>
+        <location>/error404.html</location>
+    </error-page>
+
+    <!-- Handle Server-Side HTTP 500 Internal Server Errors -->
+    <error-page>
+        <error-code>500</error-code>
+        <location>/error.html</location>
+    </error-page>
+    
+    <error-page>
+        <error-code>405</error-code>
+        <location>/error.html</location>
+    </error-page>
+  
+  <session-config>
+    <session-timeout>-1</session-timeout>
+  </session-config>
+  <filter>
+    <filter-name>AuthenticationFilter</filter-name>
+    <filter-class>com.mkjcstock.controller.filters.AuthenticationFilter</filter-class>
+  </filter>
+  <filter>
+    <filter-name>RequestLoggingFilter</filter-name>
+    <filter-class>com.mkjcstock.controller.filters.RequestLoggingFilter</filter-class>
+  </filter>
+  <filter-mapping>
+    <filter-name>AuthenticationFilter</filter-name>
+    <url-pattern>/portal/*</url-pattern>
+  </filter-mapping>
+  <filter-mapping>
+    <filter-name>RequestLoggingFilter</filter-name>
+    <url-pattern>/portal/*</url-pattern>
+    <dispatcher>REQUEST</dispatcher>
+  </filter-mapping>
+  <filter-mapping>
+    <filter-name>AuthenticationFilter</filter-name>
+    <url-pattern>/mkjcstock/*</url-pattern>
+  </filter-mapping>
+  <filter-mapping>
+    <filter-name>RequestLoggingFilter</filter-name>
+    <url-pattern>/mkjcstock/*</url-pattern>
+    <dispatcher>REQUEST</dispatcher>
+  </filter-mapping>
+   <servlet>
+    <description></description>
+    <display-name>Login.do</display-name>
+    <servlet-name>LoginPage</servlet-name>
+    <servlet-class>com.mkjcstock.controller.session.LoginPage</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>LoginPage</servlet-name>
+    <url-pattern>/portal/LoginPage</url-pattern>
+  </servlet-mapping>
+  
+  <servlet>
+    <description></description>
+    <display-name>PortalController</display-name>
+    <servlet-name>PortalController</servlet-name>
+    <servlet-class>com.mkjcstock.controller.portalcontroller.PortalController</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>PortalController</servlet-name>
+    <url-pattern>/portal/PortalController</url-pattern>
+  </servlet-mapping>
+    
+  <servlet>
+    <description></description>
+    <display-name>UpdateAcademicFileHandler</display-name>
+    <servlet-name>UpdateAcademicFileHandler</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.filehandler.UpdateAcademicFileHandler</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>UpdateAcademicFileHandler</servlet-name>
+    <url-pattern>/portal/UpdateAcademicFileHandler</url-pattern>
+  </servlet-mapping>
+  
+</web-app>

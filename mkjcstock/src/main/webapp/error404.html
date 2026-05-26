@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>System Error - MKJC Stock</title>
+ <script src="assets/js/jquery/jquery.js"></script>
+<script src="assets/js/jquery/jquery.min.js"></script>
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; padding: 50px; background-color: #f9f9f9; }
+        .error-card { max-width: 500px; margin: auto; background: white; padding: 30px; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); border-top: 5px solid #e74c3c; }
+        .ticket { font-family: monospace; background: #eee; padding: 5px 10px; display: inline-block; margin-top: 10px; border-radius: 4px; font-weight: bold; color: #333; }
+        .btn { display: inline-block; margin-top: 20px; padding: 10px 20px; background: #3498db; color: white; text-decoration: none; border-radius: 4px; }
+    </style>
+</head>
+<body>
+
+    <div class="error-card">
+        <h2 style="color: #e74c3c;">Something went wrong</h2>
+        <p>Page not found</p>
+        
+        
+        <div id="incidentTicket" class="ticket">SYSTEM-GENERATING...</div>
+        
+        <br>
+        <a href="/mkjcstock/" class="btn">Return to Login</a>
+    </div>
+
+    <script>
+        $(document).ready(function() {
+            // Extract the tracking UUID from the URL parameter to show the user
+            const urlParams = new URLSearchParams(window.location.search);
+            const ticketId = urlParams.get('ticket');
+            if (ticketId) {
+                $('#incidentTicket').text(ticketId);
+            } else {
+                $('#incidentTicket').text("N/A-SERVER-GENERIC");
+            }
+        });
+    </script>
+
+</body>
+</html>

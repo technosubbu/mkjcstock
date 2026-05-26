@@ -1,3 +1,5 @@
+<%@page import="com.mkjcstock.bean.general.academicyear.AcademicYearBean"%>
+<%@page import="com.mkjcstock.service.general.academicyear.AcademicYearService"%>
 <%
     response.setHeader("Cache-Control","no-cahe,no-store,must-revalidate");
     response.setHeader("Pragma","no-cache");
@@ -218,12 +220,26 @@ if(cokname==null)
         <a class="nav-link" data-widget="pushmenu" href="#" role="button"><i class="fas fa-bars"></i></a>
       </li>
       <li class="nav-item d-none d-sm-inline-block">
-        <a href="#" class="nav-link" onclick="javascript:window.location='home.jsp'">Home</a>
-      </li>
+      <script src="<%= request.getContextPath() %>/assets/js/moment.min.js"></script>
+  <a href="<%=request.getContextPath()%>/HomeFile" class="nav-link">
+  <i class="fa fa-home" aria-hidden="true"></i>
+  Home</a>
+</li>
        
+     <% AcademicYearService ss=new AcademicYearService();
+  List<AcademicYearBean> l=ss.getStatusBasedAcademicYearList("active");
+      
+	Iterator<AcademicYearBean> itr=l.listIterator();
+	while(itr.hasNext())
+	{
+		AcademicYearBean sb=(AcademicYearBean)itr.next();
+		activesession=sb.getAcademicyear();
+	%>
       <li class="nav-item d-none d-sm-inline-block">
-        <span class="nav-link" style="color:red"> <h3></h3></span>
+        <span class="nav-link" style="color:red"> <h3><%=activesession %></h3></span>
       </li>
+       <%} 
+                %>
       
     </ul>
 

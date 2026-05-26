@@ -1,4 +1,6 @@
 
+<%@page import="com.mkjcstock.bean.general.academicyear.AcademicYearBean"%>
+<%@page import="com.mkjcstock.service.general.academicyear.AcademicYearService"%>
 <%@page import="java.util.List"%>
 <%@page import="java.util.HashMap"%>
 <%@page import="java.util.Iterator"%>
@@ -10,9 +12,9 @@
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
 <title>Academic Year Details</title>
- <link rel="stylesheet" href="css/dataTables.bootstrap4.min.css">
- <link rel="stylesheet" href="css/responsive.bootstrap4.min.css">
- <link rel="stylesheet" href="css/sansuriya.css">
+ <link rel="stylesheet" href="assets/css/dataTables.bootstrap4.min.css">
+ <link rel="stylesheet" href="assets/css/responsive.bootstrap4.min.css">
+ <link rel="stylesheet" href="assets/css/sansuriya.css">
 
 </head>
 
@@ -151,7 +153,7 @@ if (getdelmessage !=null) {
             
                       <div class="form-group">
                       <label for="acayear">Academic Year <span>**</span></label>
-                      <input type="text" class="form-control" id="acayear" name="abbre" placeholder="2024-2025" maxlength="20" title="Enter academic Year like 2024-2025, 2025-2026" required value="">
+                      <input type="text" class="form-control" id="acayear" name="abbre" placeholder="2026-2027" maxlength="20" title="Enter academic Year like 2026-2027,2027-2028" required value="">
                       </div>
                     
                       <div class="form-group">
@@ -190,12 +192,12 @@ if (getdelmessage !=null) {
                     <%! int x = 1; %>
                       <%int count=0; %>
                   <% AcademicYearService ss=new AcademicYearService();
-     List<AcademicyearBean> l=ss.getAcademicYearList();
-Iterator<AcademicyearBean> itr=l.listIterator();
+     List<AcademicYearBean> l=ss.getAcademicYearList();
+Iterator<AcademicYearBean> itr=l.listIterator();
 while(itr.hasNext())
 {
     if(count%2==0){
-AcademicyearBean sb=(AcademicyearBean)itr.next();
+AcademicYearBean sb=(AcademicYearBean)itr.next();
 %>
                     <tr>
                     <td><%=x %>.<%x++;%></td>
@@ -251,20 +253,20 @@ AcademicyearBean sb=(AcademicyearBean)itr.next();
         
         HttpSession session1 = request.getSession();
         session1.removeAttribute("uname");
-        System.out.println("College management User="+session1.getAttribute("uname"));
+        
         session1.invalidate();
-        response.sendRedirect(request.getContextPath()+"/index.html");
+        response.sendRedirect(request.getContextPath());
     
       }
     %>
 </body>
-<script src="<%= request.getContextPath() %>/js/jquery.dataTables.min.js"></script>
-<script src="<%= request.getContextPath() %>/js/dataTables.bootstrap4.min.js"></script>
-<script src="<%= request.getContextPath() %>/js/dataTables.responsive.min.js"></script>
-<script src="<%= request.getContextPath() %>/js/responsive.bootstrap4.min.js"></script>
+<script src="<%= request.getContextPath() %>/assets/js/jquery.dataTables.min.js"></script>
+<script src="<%= request.getContextPath() %>/assets/js/dataTables.bootstrap4.min.js"></script>
+<script src="<%= request.getContextPath() %>/assets/js/dataTables.responsive.min.js"></script>
+<script src="<%= request.getContextPath() %>/assets/js/responsive.bootstrap4.min.js"></script>
 
-<script src="<%= request.getContextPath() %>/js/jquery-validation/jquery.validate.js" type="text/javascript"></script>
-<script src="<%= request.getContextPath() %>/js/jquery-validation/jquery.validate.min.js" type="text/javascript"></script>
-<script src="<%= request.getContextPath() %>/js/jquery-validation/additional-methods.js" type="text/javascript"></script>
-<script src="<%= request.getContextPath() %>/js/client.js" type="text/javascript"></script>
+<script src="<%= request.getContextPath() %>/assets/js/jquery-validation/jquery.validate.js" type="text/javascript"></script>
+<script src="<%= request.getContextPath() %>/assets/js/jquery-validation/jquery.validate.min.js" type="text/javascript"></script>
+<script src="<%= request.getContextPath() %>/assets/js/jquery-validation/additional-methods.js" type="text/javascript"></script>
+<script src="<%= request.getContextPath() %>/assets/js/client.js" type="text/javascript"></script>
 </html>

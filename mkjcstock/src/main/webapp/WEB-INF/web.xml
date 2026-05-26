@@ -85,4 +85,28 @@
     <url-pattern>/portal/UpdateAcademicFileHandler</url-pattern>
   </servlet-mapping>
   
+  
+  <servlet>
+    <description></description>
+    <display-name>AddAcademicYear</display-name>
+    <servlet-name>AddAcademicYear</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.academicyear.AddAcademicYear</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>AddAcademicYear</servlet-name>
+    <url-pattern>/portal/AddAcademicYear</url-pattern>
+  </servlet-mapping>
+  
+  
+  <servlet>
+    <description></description>
+    <display-name>HomeFile</display-name>
+    <servlet-name>HomeFile</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.home.HomeFile</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>HomeFile</servlet-name>
+    <url-pattern>/portal/HomeFile</url-pattern>
+  </servlet-mapping>
+  
 </web-app>

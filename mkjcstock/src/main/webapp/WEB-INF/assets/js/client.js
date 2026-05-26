@@ -376,25 +376,23 @@ function addpendingcommonfee() {
 //status edit parts ends here
 
 function updateacademicyear(value){
-    /*$(document).on("click", ".updateacayear", function(e){
-        e.preventDefault();
-        e.stopPropagation();*/
+    alert("function called");
 
         var depid = value;
-        console.log("Clicked updateacayear button. ID:", depid);
+       
 
         $.ajax({
-            url: "UpdateAcademicFileHandler", // This targets your servlet
+            url: "UpdateAcademicFileHandler", 
             type: "POST",
             data: {
-                page: "updateAcademicYearModalContent", // This tells the servlet which content you need
-                upacaid: depid        // This passes the ID of the academic year to update
+                page: "updateAcademicYearModalContent",
+                upacaid: depid        
             },
             success: function(data){
-                // This injects the HTML fragment returned by JSPFileHandler into your modal's body
+              
                 $("#updatedeptmodalbodycontent").html(data);
                 initializeStatusFieldBehavior();
-                $('#updateacademicyear-modal').modal('show'); // Then shows the modal
+                $('#updateacademicyear-modal').modal('show'); 
             },
             error: function(xhr, status, error) {
                 console.error("AJAX Error:", error);

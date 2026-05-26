@@ -11,23 +11,26 @@ import java.util.List;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
+import com.mkjcstock.bean.general.academicyear.AcademicYearBean;
+import com.mkjcstock.dao.connection.DBConnection;
+
 
 
 public class AcademicYearDao {
-	private static final long serialVersionUID = 1L;
+	
 	final static Logger log = LogManager.getLogger(AcademicYearDao.class);
-	//create=======================================
-		public AcademicyearBean create(AcademicyearBean bb) 
+
+		public AcademicYearBean create(AcademicYearBean bb) 
 			{
 			Connection c = null;
 	        PreparedStatement ps = null;
-	        AcademicyearBean createdBean = new AcademicyearBean(); // Name it createdBean for clarity
+	        AcademicYearBean createdBean = new AcademicYearBean();
 
 	        try {
-	            c = new DbCon().getconnection(); // Get connection
+	            c = new DBConnection().getconnection(); // Get connection
            
 	            String sql = "insert into academicyear(academicyear,description,status) values(?,?,?)";
-	            ps = c.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS); // This is key for retrieving auto-generated IDs
+	            ps = c.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS); 
 
 	            ps.setString(1, bb.getAcademicyear());
 	            ps.setString(2, bb.getDescription());
@@ -35,25 +38,24 @@ public class AcademicYearDao {
 	            int affectedRows = ps.executeUpdate();
 
 	            if (affectedRows == 0) {
-	                //throw new SQLException("Creating baseclass failed, no rows affected.");
+	                
 	                log.error("Creating academic year failed, no rows affected ");
 	            }
-
-	            // Retrieve the auto-generated 'claid'
+	            
 	            try (ResultSet generatedKeys = ps.getGeneratedKeys()) {
 	                if (generatedKeys.next()) {
-	                    createdBean.setAcadid(String.valueOf(generatedKeys.getInt(1))); // Assuming claid is an int and the first generated key
+	                    createdBean.setAcadid(String.valueOf(generatedKeys.getInt(1))); 
 	                } else {
-	                    //throw new SQLException("Creating baseclass failed, no ID obtained.");
+	                    
 	                	log.error("Creating academic year failed, no ID obtained.");
 	                }
 	            }
 
-	            createdBean.setAcademicyear(bb.getAcademicyear()); // Set the name from the input bean
+	            createdBean.setAcademicyear(bb.getAcademicyear()); 
 
 	        } catch (SQLException e) {
 	        	
-	            //System.err.println("Database error during baseclass creation: " + e.getMessage()); // Use System.err for errors
+	            
 	        	log.error("SQL Exception is "+e);
 	        	
 	        } finally {
@@ -67,24 +69,24 @@ public class AcademicYearDao {
 	            }
 	            if (c != null) {
 				    
-				    new DbCon().closeConnection(c);
+				    new DBConnection().closeConnection(c);
 				  }
 	        }
 	        return createdBean;
 	    }
-		
-		public AcademicyearBean get(String academicyear)  { // Renamed parameter for clarity
-			AcademicyearBean bbean = null; // Initialize to null, will be populated if found
+
+		public AcademicYearBean get(String academicyear)  { 
+			AcademicYearBean bbean = null; 
        
-	        try (Connection c = new DbCon().getconnection(); // Get connection
+	        try (Connection c = new DBConnection().getconnection(); 
 	             PreparedStatement ps = c.prepareStatement("select academicyear from academicyear where academicyear=?")) {
 	           
 
-	            ps.setString(1, academicyear); // Set the parameter
+	            ps.setString(1, academicyear); 
 
 	            try (ResultSet rs = ps.executeQuery()) {
 	                if (rs.next()) { 
-	                    bbean = new AcademicyearBean();
+	                    bbean = new AcademicYearBean();
 	                    
 	                    bbean.setAcademicyear(rs.getString("academicyear"));
 	                    }
@@ -96,15 +98,63 @@ public class AcademicYearDao {
 	        return bbean; 
 	    }
 		
+		public List<AcademicYearBean> getAllAcademicYearlist(AcademicYearBean bb) {
+	        List<AcademicYearBean> baseClasses = new ArrayList<>();
+	        StringBuilder sqlBuilder = new StringBuilder("select acadid,academicyear,description,status from academicyear");
+	        List<String> conditions = new ArrayList<>();
+	        List<Object> parameters = new ArrayList<>();
+
+	        if (bb != null) {
+	            if (bb.getAcadid() != null && !bb.getAcadid().isEmpty()) {
+	                conditions.add("acadid = ?");
+	                parameters.add(bb.getAcadid());
+	            }
+	            if (bb.getStatus() != null && !bb.getStatus().isEmpty()) {
+	                conditions.add("status = ?"); 
+	                parameters.add(bb.getStatus()); 
+	            }
+	            if (bb.getAcademicyear() != null && !bb.getAcademicyear().isEmpty()) {
+	                conditions.add("academicyear = ?"); 
+	                parameters.add(bb.getAcademicyear()); 
+	            }
+	        	}
+
+	        if (!conditions.isEmpty()) {
+	            sqlBuilder.append(" where ").append(String.join(" and ", conditions));
+	        }
+
+	        try (Connection cn = new DBConnection().getconnection();
+	             PreparedStatement s = cn.prepareStatement(sqlBuilder.toString())) {
+
+	            for (int i = 0; i < parameters.size(); i++) {
+	                s.setObject(i + 1, parameters.get(i));
+	            }
+	            try (ResultSet rs = s.executeQuery()) {
+	                while (rs.next()) {
+	                	AcademicYearBean currentBb = new AcademicYearBean();
+	                    currentBb.setAcadid(rs.getString("acadid"));
+	                    currentBb.setAcademicyear(rs.getString("academicyear"));
+	                    currentBb.setDescription(rs.getString("description"));
+	                    currentBb.setStatus(rs.getString("status"));
+	                    baseClasses.add(currentBb);
+	                }
+	            }
+	        } catch (SQLException e) {
+	            log.error("Error retrieving village and town name with filter: " + e.getMessage());
+	        }
+	        return baseClasses;
+	    }
+		
+		
 		//Get all Department List
-				public List<AcademicyearBean> getAcademicYearList(AcademicyearBean bb)
+				public List<AcademicYearBean> getAcademicYearList(AcademicYearBean bb)
 				{
 					Connection cn=null;
-					List<AcademicyearBean> al=new ArrayList<AcademicyearBean>();
+					List<AcademicYearBean> al=new ArrayList<AcademicYearBean>();
 					ResultSet rs=null;
 					PreparedStatement s=null;
 					try {
-						cn=new DbCon().getconnection();
+						cn=new DBConnection().getconnection();
 						cn.setAutoCommit(false);
 						s = cn.prepareStatement("select acadid,academicyear,description,status from academicyear");
 					
@@ -112,7 +162,7 @@ public class AcademicYearDao {
 						cn.commit();
 						while(rs.next())
 						{
-							bb=new AcademicyearBean();
+							bb=new AcademicYearBean();
 							bb.setAcadid(rs.getString("acadid"));
 							bb.setAcademicyear(rs.getString("academicyear"));
 							bb.setDescription(rs.getString("description"));
@@ -126,7 +176,7 @@ public class AcademicYearDao {
 					}
 					finally{
 						try {
-						DbCon dc=new DbCon();
+							DBConnection dc=new DBConnection();
 						 dc.closeConnection(cn);
 						 cn.close();
 						 s.close();
@@ -140,14 +190,14 @@ public class AcademicYearDao {
 					return al;
 				}	
 				
-				public List<AcademicyearBean> getStatusBasedAcademicYearList(AcademicyearBean bb)
+				public List<AcademicYearBean> getStatusBasedAcademicYearList(AcademicYearBean bb)
 				{
 					Connection cn=null;
-					List<AcademicyearBean> al=new ArrayList<AcademicyearBean>();
+					List<AcademicYearBean> al=new ArrayList<AcademicYearBean>();
 					ResultSet rs=null;
 					PreparedStatement s=null;
 					try {
-						cn=new DbCon().getconnection();
+						cn=new DBConnection().getconnection();
 						cn.setAutoCommit(false);
 						s = cn.prepareStatement("select acadid,academicyear,description,status from academicyear where status=?");
 						s.setString(1, bb.getStatus());
@@ -155,7 +205,7 @@ public class AcademicYearDao {
 						cn.commit();
 						while(rs.next())
 						{
-							bb=new AcademicyearBean();
+							bb=new AcademicYearBean();
 							bb.setAcadid(rs.getString("acadid"));
 							bb.setAcademicyear(rs.getString("academicyear"));
 							bb.setDescription(rs.getString("description"));
@@ -170,7 +220,7 @@ public class AcademicYearDao {
 					}
 					finally{
 						try {
-						DbCon dc=new DbCon();
+							DBConnection dc=new DBConnection();
 						 dc.closeConnection(cn);
 						 cn.close();
 						 s.close();
@@ -184,16 +234,16 @@ public class AcademicYearDao {
 					return al;
 				}	
 				
-				public List<AcademicyearBean> getAcademicYearDetail(AcademicyearBean bb) {
-					List<AcademicyearBean> list=null;
-					AcademicyearBean bbean=null;
+				public List<AcademicYearBean> getAcademicYearDetail(AcademicYearBean bb) {
+					List<AcademicYearBean> list=null;
+					AcademicYearBean bbean=null;
 					Connection c=null;
 					PreparedStatement ps=null;
 					ResultSet rs=null;
 					try {
-						list=new ArrayList<AcademicyearBean>();
-						bbean=new AcademicyearBean();
-						c=new DbCon().getconnection();
+						list=new ArrayList<AcademicYearBean>();
+						bbean=new AcademicYearBean();
+						c=new DBConnection().getconnection();
 						c.setAutoCommit(false);
 						ps=c.prepareStatement("select acadid,academicyear,description, status from academicyear where acadid=?");
 						ps.setString(1, bb.getAcadid());
@@ -201,7 +251,7 @@ public class AcademicYearDao {
 						c.commit();
 						while(rs.next())
 						{
-							bbean=new AcademicyearBean();
+							bbean=new AcademicYearBean();
 							bbean.setAcadid(rs.getString("acadid"));
 							bbean.setAcademicyear(rs.getString("academicyear"));
 							bbean.setDescription(rs.getString("description"));
@@ -240,16 +290,16 @@ public class AcademicYearDao {
 
 				
 				
-				public boolean updateAcademicYear(AcademicyearBean cb) {
+				public boolean updateAcademicYear(AcademicYearBean cb) {
 					
 					Connection c = null;
 					PreparedStatement ps = null;
 					boolean updateSuccessfulm = false;
 					String academicid = cb.getAcadid();
-					AcademicyearBean sbean = null;
+					AcademicYearBean sbean = null;
 					try {
-						sbean = new AcademicyearBean();
-						c = new DbCon().getconnection();
+						sbean = new AcademicYearBean();
+						c = new DBConnection().getconnection();
 						ps = c.prepareStatement("update academicyear set academicyear=?,description=?,status=? where acadid=?");
 						c.setAutoCommit(false);
 						ps.setString(1, cb.getAcademicyear());
@@ -282,7 +332,7 @@ public class AcademicYearDao {
 
 			       
 						}finally {
-						            new DbCon().closeConnection(c);
+						            new DBConnection().closeConnection(c);
 						        
 					}
 					return updateSuccessfulm;
@@ -290,7 +340,7 @@ public class AcademicYearDao {
 		
 				
 
-				public boolean deleteAcademicYear(AcademicyearBean sb) {
+				public boolean deleteAcademicYear(AcademicYearBean sb) {
 			        boolean deletionSuccessful = false; // Initialize status to false
 			        Connection connection = new DbCon().getconnection();
 			        String acadid = sb.getAcadid();
@@ -342,58 +392,11 @@ public class AcademicYearDao {
 
 			        return deletionSuccessful; // Return the final status
 			    }
+								
 				
 				
-				public List<AcademicyearBean> getAllAcademicYearlist(AcademicyearBean bb) {
-			        List<AcademicyearBean> baseClasses = new ArrayList<>();
-			        StringBuilder sqlBuilder = new StringBuilder("select acadid,academicyear,description,status from academicyear");
-			        List<String> conditions = new ArrayList<>();
-			        List<Object> parameters = new ArrayList<>();
-
-			        if (bb != null) {
-			            if (bb.getAcadid() != null && !bb.getAcadid().isEmpty()) {
-			                conditions.add("acadid = ?");
-			                parameters.add(bb.getAcadid());
-			            }
-			            if (bb.getStatus() != null && !bb.getStatus().isEmpty()) {
-			                conditions.add("status = ?"); // Using LIKE for partial matches
-			                parameters.add(bb.getStatus()); // Wildcards for LIKE
-			            }
-			            if (bb.getAcademicyear() != null && !bb.getAcademicyear().isEmpty()) {
-			                conditions.add("academicyear = ?"); // Using LIKE for partial matches
-			                parameters.add(bb.getAcademicyear()); // Wildcards for LIKE
-			            }
-			        	}
-
-			        if (!conditions.isEmpty()) {
-			            sqlBuilder.append(" where ").append(String.join(" and ", conditions));
-			        }
-
-			        try (Connection cn = new DbCon().getconnection();
-			             PreparedStatement s = cn.prepareStatement(sqlBuilder.toString())) {
-
-			            // Set parameters based on the collected list
-			            for (int i = 0; i < parameters.size(); i++) {
-			                s.setObject(i + 1, parameters.get(i));
-			            }
-			            try (ResultSet rs = s.executeQuery()) {
-			                while (rs.next()) {
-			                    AcademicyearBean currentBb = new AcademicyearBean();
-			                    currentBb.setAcadid(rs.getString("acadid"));
-			                    currentBb.setAcademicyear(rs.getString("academicyear"));
-			                    currentBb.setDescription(rs.getString("description"));
-			                    currentBb.setStatus(rs.getString("status"));
-			                    baseClasses.add(currentBb);
-			                }
-			            }
-			        } catch (SQLException e) {
-			            log.error("Error retrieving village and town name with filter: " + e.getMessage());
-			        }
-			        return baseClasses;
-			    }
 				
-				
-				public int getActiveDepartmentCount(AcademicyearBean tb)
+				public int getActiveDepartmentCount(AcademicYearBean tb)
 				{
 					int i = 0;
 					String statusname=tb.getStatus();
@@ -401,7 +404,7 @@ public class AcademicYearDao {
 					ResultSet rs2=null;
 					PreparedStatement ps2=null;
 					try {
-								 cd=new DbCon().getconnection();
+								 cd=new DBConnection().getconnection();
 								 ps2=cd.prepareStatement("select count(*) from academicyear where status=?");
 									ps2.setString(1, statusname);
 									 rs2=ps2.executeQuery();
@@ -414,7 +417,7 @@ public class AcademicYearDao {
 					}
 					finally{
 						try {
-						DbCon dc=new DbCon();
+							DBConnection dc=new DBConnection();
 						 dc.closeConnection(cd);
 						 cd.close();
 						 ps2.close();

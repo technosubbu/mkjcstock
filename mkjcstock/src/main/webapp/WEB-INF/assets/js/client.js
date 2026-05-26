@@ -266,32 +266,6 @@ $('#secsparevalues').DataTable({
     
 })
 
-    
-function loginaction(){
-	if (confirm("Are you sure?, Do you want to login?")) {
-    let username = $('#uname').val();
-	let password=$('#pass').val();
-	let usertype=$('#type').val();
-    
-    $.ajax({
-        url: "LoginServlet", 
-        type: "POST",
-        data: {
-			uname:username,
-            pass: password,
-			type:usertype
-        },
-        success: function(data){
-            
-        	
-           },
-        error: function(xhr, status, error) {
-            console.error("Error:", error);
-            alert("Could not load page.");
-        }
-    });
-	}
-}
 
 
   $(document).ready(function () {
@@ -313,80 +287,91 @@ function loginaction(){
     });
 });
 
-//status edit part start
-function initializeStatusFieldBehavior() {
-    var $statusDisplay = $('#statusField');
-    var $statusDropdown = $('#selectStatusDropdown');
-    var $originalStatusValue = $('#originalStatusValue');
+function addpendingcommonfee() {
+    
+    let selectedText = $('#settypestunamedetails').find("option:selected").text();
+    let acadid=$('#acadid').val();
+	var studid = $('#settypestunamedetails').val();
+	var claid = $('#tclassDropdown option:selected').data('claid');
+	let setclaid=$('#tclassDropdown').val();
+    let datevalue=$('#datevalue').val();
+    let adfid=$('#adfid').val();
+    let comfeeid = $('#adfid option:selected').data('comfeeid');
+    let code = $('#adfid option:selected').data('code');
+	let codetext = $('#adfid').find("option:selected").text();
+	let receivedamt=$('#pcfreceivamt').val();
+	let totfee=$('#totfee').val();
+	if (parseFloat(receivedamt)===0)
+    	{
+    	$('#pcfreceivamt').addClass('green-border');
+    	return false;
+    	}
+    
+    function isEmpty(v) {
+	      return v === undefined || v === null || v === '' || v === 'null';
+	    }
 
-    // IMPORTANT: Check if the elements exist before trying to bind events
-    if ($statusDisplay.length === 0 || $statusDropdown.length === 0) {
-        console.warn("initializeStatusFieldBehavior: Required elements (#statusField or #selectStatusDropdown) not found. Skipping binding.");
-        return; // Exit if elements are missing
-    }
+	    // clear previous highlights
+	    $('.green-border').removeClass('green-border');
 
-    // Console log to confirm this function is called and finds the element
-    console.log("initializeStatusFieldBehavior: Binding events for #statusField.");
+	    // validation rules (easy to maintain)
+	    const checks = [
+	      { val: acadid,         id: '#acadid',  msg: 'Select proper ACADEMIC YEAR' },
+	      { val: setclaid,         id: '#tclassDropdown',  msg: 'Select proper Class' },
+	      { val: claid,         id: '#tclassDropdown',  msg: 'Select proper Class' },
+	      { val: studid,         id: '#settypestunamedetails',  msg: 'Select proper Student' },
+	      { val: datevalue,         id: '#datevalue',  msg: 'Enter date' },
+	      { val: totfee,		 id: '#totfee',  	msg: 'Enter Total fee' },
+	      { val: adfid,     id: '#adfid',     msg: 'Select the proper fee category' },
+	      { val: comfeeid,    		id: '#adfid',         msg: 'Reload the page and try again' },
+	      { val: code,    	id: '#adfid',         msg: 'Reload the page and try again' },
+	      { val: codetext,    	id: '#adfid',         msg: 'Reload the page and try again' },
+	      { val: receivedamt,    id: '#pcfreceivamt',         msg: 'Enter Received amount' },
+	     
+	      { val:selectedText,    id: '#settypestunamedetails',         msg: 'Select proper Student' }
+	      ];
 
-    // Store the initial status text. This will be the value from the input field
-    // when this function is called.
-    var currentDisplayStatusText = $statusDisplay.val();
+	    // loop and validate
+	    for (const check of checks) {
+	      if (isEmpty(check.val)) {
+	        alert(check.msg);
+	        const $el = $(check.id);
+	        $el.addClass('green-border').focus();
 
-    // --- Click to Edit ---
-    // Use .off().on() to ensure handlers are not duplicated if called multiple times
-    $statusDisplay.off('click').on('click', function() {
-        console.log("statusField clicked! Attempting to switch to dropdown.");
-        $(this).hide();
-        $statusDropdown.show();
-        $statusDropdown.val(currentDisplayStatusText); // Set dropdown to current display value
-        $statusDropdown.focus();
-    });
+	        // smooth scroll to invalid element
+	        $('html, body').animate({
+	          scrollTop: $el.offset().top - 100 // adjust offset for header
+	        }, 400);
 
-    // --- Lose Focus (Blur) Event on Dropdown ---
-    $statusDropdown.off('blur').on('blur', function() {
-        console.log("Dropdown lost focus. Selected:", $(this).val());
-        var selectedValue = $(this).val();
-        if (selectedValue === "" || selectedValue === currentDisplayStatusText) {
-            console.log("Blur: Reverting to original display.");
-            $statusDropdown.hide();
-            $statusDisplay.show();
-        }
-    });
+	        return false; // stop validation here
+	      }
+	    }
+    	       
+    // === If validations pass ===
+    $('#acadid, #tclassDropdown, #settypestunamedetails,#datevalue, #adfid, #pcfreceivamt').removeClass('green-border');
 
-    // --- Change Event on Dropdown (User Made a Selection) ---
-    $statusDropdown.off('change').on('change', function() {
-        console.log("Dropdown value changed!");
-        var newSelectedValue = $(this).val();
-        if (newSelectedValue !== "") {
-            $statusDisplay.val(newSelectedValue);
-            currentDisplayStatusText = newSelectedValue;
-            console.log("New status selected:", newSelectedValue);
-        } else {
-            // If they selected "Select Any One" after having a value, revert to original
-            $statusDisplay.val($originalStatusValue.val());
-            currentDisplayStatusText = $originalStatusValue.val();
-            console.log("Selected 'Select Any One', reverting to original:", currentDisplayStatusText);
-        }
-        $statusDropdown.hide();
-        $statusDisplay.show();
-    });
-
-    // Optional: Reset on ESC key for convenience.
-    // Attach this to document, and use a namespace for 'off' to avoid removing other keydown handlers
-    $(document).off('keydown.statusField').on('keydown.statusField', function(e) {
-        if (e.key === "Escape" && $statusDropdown.is(':visible')) {
-            console.log("Escape key pressed. Reverting status.");
-            $statusDropdown.val(currentDisplayStatusText); // Revert dropdown value
-            $statusDropdown.hide();
-            $statusDisplay.show();
-            e.preventDefault(); // Prevent default browser action for Esc
+    $.ajax({
+        url: "AddPendingComFees?studid="+studid+"&acadid="+acadid+"&claid="+claid+"&adfid="+adfid+"&comfeeid="+comfeeid+"&setclaid="+setclaid+"&code="+code+"&codetext="+codetext+"&receivedamt="+receivedamt+"&selectedText="+selectedText+"&datevalue="+datevalue+"&totfee="+totfee,
+        
+        type: "post",
+        processData: false,
+        contentType: false,
+        beforeSend: function () {
+            $('#loader').show();
+        },
+        success: function (data) {
+        	applyStatusColor();
+            $('#loader').hide();
+            $(".content-wrapper").html(data);
+            $(window).scrollTop(0);
+        },
+        error: function (xhr, status, error) {
+            $('#loader').hide();
+            console.error("AJAX Error loading file:", error);
+            alert("Error loading file.");
         }
     });
 }
-
-
-
-
 
 //status edit parts ends here
 

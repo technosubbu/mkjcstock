@@ -1,13 +1,5 @@
-/*
 
 
- * this is for move concern point on modal body value not present
- * 
- * 
- * $('#modalBody').animate({
-    scrollTop: $('#statsession').position().top - 20 // offset inside modal
-}, 500);*/
-//alert box start
 function showAlert(msg) {
     $('#alertBox').text(msg).fadeIn();
     setTimeout(() => { $('#alertBox').fadeOut(); }, 4000);
@@ -25,7 +17,7 @@ $(document).ready(function() {
 $(document).ready(function () {
     applyStatusColor();
 });
-//this below line is for only once form submitted in daily kg entry(quick)
+
 $('form.submit-once').submit(function(e){
     if( $(this).hasClass('form-submitted') ){
         e.preventDefault();
@@ -266,6 +258,47 @@ $('#secsparevalues').DataTable({
     
 })
 
+$(document).ready(function() {
+    
+    
+    var loaderTemplate = $('#global-loader').outerHTML || $('#global-loader')[0].outerHTML;
+
+    
+    $(document).ajaxStart(function() {
+    
+        if ($('#global-loader').length === 0) {
+            $('.content-wrapper').append(loaderTemplate);
+        }
+        $('#global-loader').css('display', 'flex');
+    });
+
+    
+    $(document).ajaxStop(function() {
+        $('#global-loader').hide();
+    });
+
+});
+
+
+function loadStockData() {
+    $.ajax({
+        url: 'portal/HomeFile',
+        type: 'GET',
+        success: function(data) {
+            // This replaces the content viewport layout cleanly
+            $(".content-wrapper").html(data);
+            
+            // Re-append the script template right back into the wrapper structure 
+            // so subsequent AJAX selections can show the spinner smoothly
+            var loaderTemplate = '<div id="global-loader" class="loader-overlay"><div class="spinner-box"><div class="loading-spinner"></div><p class="loading-text">Loading Content...</p></div></div>';
+            $(".content-wrapper").append(loaderTemplate);
+        },
+        error: function(xhr) {
+            console.error("View update failure intercepted.");
+        }
+    });
+}
+
 
 
   $(document).ready(function () {
@@ -373,10 +406,10 @@ function addpendingcommonfee() {
     });
 }
 
-//status edit parts ends here
+
 
 function updateacademicyear(value){
-    alert("function called");
+   
 
         var depid = value;
        
@@ -447,28 +480,76 @@ else{
 return true;
  } 
 
+ function initializeStatusFieldBehavior() {
+     var $statusDisplay = $('#statusField');
+     var $statusDropdown = $('#selectStatusDropdown');
+     var $originalStatusValue = $('#originalStatusValue');
 
-/*// department update
-$(document).ready(function(){
-	
-	$(".updateacayear").click(function(){
-			  
-	 $("#updatedept-modal").modal("show") 
-		 var depid=$(this).attr('id'); 
-	$.ajax({
-	url:"academicyear.jsp",
-	type:"post",
-	data:"upacaid="+depid,
-	async: false,
-	success:function(data){
-	$(".content-wrapper").html(data);
-	}
-	});
-	});
-});*/
+     // IMPORTANT: Check if the elements exist before trying to bind events
+     if ($statusDisplay.length === 0 || $statusDropdown.length === 0) {
+         console.warn("initializeStatusFieldBehavior: Required elements (#statusField or #selectStatusDropdown) not found. Skipping binding.");
+         return; // Exit if elements are missing
+     }
 
-// academic year update details
-//TODO here
+     // Console log to confirm this function is called and finds the element
+     console.log("initializeStatusFieldBehavior: Binding events for #statusField.");
+
+     // Store the initial status text. This will be the value from the input field
+     // when this function is called.
+     var currentDisplayStatusText = $statusDisplay.val();
+
+     // --- Click to Edit ---
+     // Use .off().on() to ensure handlers are not duplicated if called multiple times
+     $statusDisplay.off('click').on('click', function() {
+         console.log("statusField clicked! Attempting to switch to dropdown.");
+         $(this).hide();
+         $statusDropdown.show();
+         $statusDropdown.val(currentDisplayStatusText); // Set dropdown to current display value
+         $statusDropdown.focus();
+     });
+
+     // --- Lose Focus (Blur) Event on Dropdown ---
+     $statusDropdown.off('blur').on('blur', function() {
+         console.log("Dropdown lost focus. Selected:", $(this).val());
+         var selectedValue = $(this).val();
+         if (selectedValue === "" || selectedValue === currentDisplayStatusText) {
+             console.log("Blur: Reverting to original display.");
+             $statusDropdown.hide();
+             $statusDisplay.show();
+         }
+     });
+
+     // --- Change Event on Dropdown (User Made a Selection) ---
+     $statusDropdown.off('change').on('change', function() {
+         console.log("Dropdown value changed!");
+         var newSelectedValue = $(this).val();
+         if (newSelectedValue !== "") {
+             $statusDisplay.val(newSelectedValue);
+             currentDisplayStatusText = newSelectedValue;
+             console.log("New status selected:", newSelectedValue);
+         } else {
+             // If they selected "Select Any One" after having a value, revert to original
+             $statusDisplay.val($originalStatusValue.val());
+             currentDisplayStatusText = $originalStatusValue.val();
+             console.log("Selected 'Select Any One', reverting to original:", currentDisplayStatusText);
+         }
+         $statusDropdown.hide();
+         $statusDisplay.show();
+     });
+
+     // Optional: Reset on ESC key for convenience.
+     // Attach this to document, and use a namespace for 'off' to avoid removing other keydown handlers
+     $(document).off('keydown.statusField').on('keydown.statusField', function(e) {
+         if (e.key === "Escape" && $statusDropdown.is(':visible')) {
+             console.log("Escape key pressed. Reverting status.");
+             $statusDropdown.val(currentDisplayStatusText); // Revert dropdown value
+             $statusDropdown.hide();
+             $statusDisplay.show();
+             e.preventDefault(); // Prevent default browser action for Esc
+         }
+     });
+ }
+
 function updatedepart()
 {
 	var contextPath = "${pageContext.request.contextPath}";
@@ -529,10 +610,9 @@ function updatedepart()
 }
 
 
-// single deparatment delete
 function deleteitem(id) {
 
-    if (confirm("Are you sure?, Do you want to delete this item?")) {
+    if (confirm("Are you sure?, Do you want to delete this?")) {
     	var value=id;
     	
     		$.ajax({
@@ -549,16 +629,44 @@ function deleteitem(id) {
     return false;
 }
 
-//Open Village page
-/*$(document).ready(function(){
-	  $("#villageortown").unbind("click").click(function(e){
-	  e.preventDefault();
-	    e.stopPropagation();
-$.ajax({url: "villagename.jsp", async: false, success: function(result){
-$(".content-wrapper").html(result);
-}});
-});
-});*/
+
+function downacayearreport() {
+    $.ajax({
+        url: "GenerateAcademicReport",
+        type: "GET",
+        data: {}, // No date parameters are needed
+        // CRITICAL FIX: Direct the browser to parse the server data as binary, not text
+        xhr: function() {
+            var xhr = new window.XMLHttpRequest();
+            xhr.responseType = 'blob'; 
+            return xhr;
+        },
+        success: function (blob) {
+            // Check if a valid file payload arrived
+            if (!blob || blob.size === 0) {
+                alert("No PDF generated.");
+                return;
+            }
+
+            // Create a virtual download link in memory
+            var link = document.createElement('a');
+            link.href = window.URL.createObjectURL(blob);
+            link.download = "Academic_Year_Report.pdf"; 
+            
+            // Append, programmatically click, and clean up the DOM element
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        },
+        error: function (xhr, status, error) {
+            console.error("AJAX Error details: ", error);
+            alert("Failed to generate report.");
+        }
+    });
+}
+
+
+
 
 $(document).ready(function () {  
     $(document).off("click", "#villageortown").on("click", "#villageortown", function(e){
@@ -634,25 +742,7 @@ function addvillageortown()
 		}
 }
 
-//VILLAGE UPDATE
-/*$(document).ready(function(){
-	
-	$(".updatevillagetown").click(function(){
-			  
-	 $("#updatedept-modal").modal("show") 
-		 var villageid=$(this).attr('id'); 
-		 console.log("the id value is "+villageid);
-	$.ajax({
-	url:"villagename.jsp",
-	type:"post",
-	data:"villid="+villageid,
-	async: false,
-	success:function(data){
-	$(".content-wrapper").html(data);
-	}
-	});
-	});
-});*/
+
 
 function updatevillageortown(value){
     /*$(document).on("click", ".updateacayear", function(e){

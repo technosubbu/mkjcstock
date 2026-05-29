@@ -2,7 +2,6 @@ package com.mkjcstock.controller.general.filehandler;
 
 import java.io.IOException;
 
-
 import jakarta.servlet.RequestDispatcher;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
@@ -13,8 +12,6 @@ import jakarta.servlet.http.HttpSession;
 
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-
-
 
 @WebServlet("/UpdateAcademicFileHandler")
 public class UpdateAcademicFileHandler extends HttpServlet {
@@ -36,7 +33,7 @@ public class UpdateAcademicFileHandler extends HttpServlet {
 
         HttpSession session = request.getSession(false);
 
-        // Security check: Ensure user is logged in
+        
         if (session == null || session.getAttribute("uname") == null) {
             log.warn("Unauthorized access attempt. Session null or uname not set. Request URI: " + request.getRequestURI());
             response.sendError(HttpServletResponse.SC_FORBIDDEN, "Access Denied. Please log in.");
@@ -64,7 +61,7 @@ public class UpdateAcademicFileHandler extends HttpServlet {
 
         try {
             RequestDispatcher dispatcher = request.getRequestDispatcher(jspPath);
-            // Always forward to the JSP, as there's no special partial content logic anymore
+            
             dispatcher.forward(request, response);
             log.info("Successfully forwarded to JSP: " + jspPath);
 
@@ -74,7 +71,7 @@ public class UpdateAcademicFileHandler extends HttpServlet {
         } catch (IOException e) {
             log.error("IO exception while forwarding to JSP: " + jspPath, e);
             response.sendError(HttpServletResponse.SC_INTERNAL_SERVER_ERROR, "JSP dispatch failed due to IO error.");
-        } catch (Exception e) { // Catch any other unexpected exceptions
+        } catch (Exception e) { 
             log.error("Unexpected error while forwarding to JSP: " + jspPath, e);
             response.sendError(HttpServletResponse.SC_INTERNAL_SERVER_ERROR, "An unexpected error occurred during page dispatch.");
         }

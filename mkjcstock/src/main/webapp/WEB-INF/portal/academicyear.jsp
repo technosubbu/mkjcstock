@@ -121,7 +121,14 @@ if (getdelmessage !=null) {
                 
                 
           
-          
+          <div class="card-tools">
+<div class="col" id="adddept">
+    <button type="button" class="btn btn-light" onclick="downacayearreport()">
+                    <i class="fas fa-file-pdf"></i> 
+                  PDF
+       </button>
+</div>
+</div>
                 
 <div class="card-tools">
 <div class="col" id="adddept">

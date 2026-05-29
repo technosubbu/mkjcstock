@@ -13,6 +13,7 @@ import org.apache.logging.log4j.Logger;
 
 import com.mkjcstock.bean.general.academicyear.AcademicYearBean;
 import com.mkjcstock.dao.connection.DBConnection;
+import com.mkjcstock.exception.DatabaseConnectionException;
 
 
 
@@ -273,7 +274,7 @@ public class AcademicYearDao {
 					
 					finally{
 						
-						DbCon dc=new DbCon();
+						DBConnection dc=new DBConnection();
 						 dc.closeConnection(c);
 						 try {
 						 c.close();
@@ -327,8 +328,8 @@ public class AcademicYearDao {
 			            } catch (SQLException rollbackEx) {
 			                log.error("Error during rollback for academic year details id: " + academicid, rollbackEx);
 			            }
-			            // Wrap the SQLException in a custom DAO exception and re-throw it
-			            throw new DaoException("Database error occurred while updating academic year details for ID: " + academicid, e);
+			            
+			            throw new DatabaseConnectionException("Database error occurred while updating academic year details for ID: " + academicid, e);
 
 			       
 						}finally {
@@ -342,7 +343,7 @@ public class AcademicYearDao {
 
 				public boolean deleteAcademicYear(AcademicYearBean sb) {
 			        boolean deletionSuccessful = false; // Initialize status to false
-			        Connection connection = new DbCon().getconnection();
+			        Connection connection = new DBConnection().getconnection();
 			        String acadid = sb.getAcadid();
 			        int rowsAffected = 0;
 

@@ -104,73 +104,55 @@ body {
         }
     }
     
-    /* My company bar */
-       .sansuriyabar.hidden{
-      
-		display: none;
-		}
-    .sansuriyabar
-    {
-       
-    position:fixed;
-    top: 38%;
-    left: 38%;
-        width: 50%;
-    display:block;
-    padding:5px;
-    font-size:16px;
-    line-height:16px;
-    border-radius:30px;
-    
-    background: rgba(0,0,0,0.1);
-    backdrop-filter: blur(10px);
-      
-    box-shadow:inset 0 1px 2px rgba(0,0,0,0.25),0 1px rgba(255,255,255,0.8);
-    }
-    .sansuriyabar span
-    {
-    position:relative;
-    display:inline-block;
-    vertical-align:middle;
-    height:20px;
-    border-radius:10px 10px;
-    overflow:hidden;
-    /* background-color: #f56982; */
-    background-size: 100%;
-    /*  background-image:linear-gradient(to bottom,#f2395a,#b90c2b); */
-   /*  animation: sansuriyabar 10s infinite ease; */
-    }
-    .sansuriyabar span::after
-    {
-    position:absolute;
-    top:0;
-    left:0;
-    right:0;
-    bottom:0;
-    content:"";
-    background-size:100%;
-    background-image:linear-gradient(45deg,#007bff 25%,
-    								rgba(0,0,0,0) 25%,
-    								rgba(0,0,0,0) 50%,
-    								#007bff 50%,
-    								#007bff 75%,
-    								rgba(0,0,0,0) 75%,
-    								rgba(0,0,0,0));
-    								
-    background-size:30px 30px;
-    animation:sansuriyabar 0.8s infinite linear;
-    }
-    @keyframes sansuriyabar
-    {
-        0% {
-            width: 0%;
-        }
-              
-        100% {
-            width: 100%;
-        }
-    }
-    
+   
+
+ /* Core anchor wrapper layer constraint */
+.content-wrapper {
+    position: relative; /* CRUCIAL: Keeps the absolute loader bounded inside this container */
+    min-height: 200px;  /* Prevents collapsing when the container goes empty during HTML replacement */
+}
+
+/* Localised element background blocker */
+.loader-overlay {
+    display: none; 
+    position: absolute; /* Changed from fixed to follow content-wrapper dimensions */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(255, 255, 255, 0.85); /* Smooth white overlay masking content changes */
+    z-index: 999; /* Higher than content tables but lower than global dropdowns */
+    justify-content: center;
+    align-items: center;
+    border-radius: 4px;
+}
+
+.spinner-box {
+    text-align: center;
+}
+
+.loading-spinner {
+    width: 40px; /* Marginally downscaled for inline component integration layouts */
+    height: 40px;
+    margin: 0 auto 12px auto;
+    border: 4px solid #f3f3f3;
+    border-top: 4px solid #0d6efd; 
+    border-radius: 50%;
+    animation: spin-kf 1s linear infinite;
+}
+
+.loading-text {
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 0.95em;
+    font-weight: 500;
+    color: #495057;
+    margin: 0;
+}
+
+@keyframes spin-kf {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
 
     
 
@@ -529,17 +511,17 @@ if(cokname==null)
       <!-- /.container-fluid -->
     </section>
     <!-- /.content -->
-    
+    <div id="global-loader" class="loader-overlay">
+        <div class="spinner-box">
+            <div class="loading-spinner"></div>
+            <p class="loading-text">Loading Content please wait...</p>
+        </div>
+    </div>
     </div>
   
-<!--  <div id="loader" class="lds-dual-ring hidden overlay"></div> -->
-<div id="loader" class="sansuriyabar hidden">
-    <span data-label="loading please wait..." style="width:100%"></span>
-  </div>
 
-  <!-- /.content-wrapper -->
   
- <!--  <div id="sidebar-overlay"></div> new overlay for dark mode -->
+
   
   <footer class="main-footer">
     <strong>Copyright &copy; 2026-2027 <a href="#">MKJC</a>.</strong>

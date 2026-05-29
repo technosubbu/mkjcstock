@@ -107,7 +107,7 @@ public boolean updateAcademicYear(AcademicYearBean bb) {
         } else {
             log.warn("Service layer: Academic Year with id '" + bb.getAcadid() + "' not found for update.");
             log.error("Academic Year with ID " + bb.getAcadid() + " not found for update.");
-            // Handle as needed: maybe return false or log as shown
+           
         }
 
     } catch (DatabaseConnectionException e) {

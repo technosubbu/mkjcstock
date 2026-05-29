@@ -2,41 +2,103 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>System Error - MKJC Stock</title>
-    <script src="assets/js/jquery/jquery.js"></script>
-<script src="assets/js/jquery/jquery.min.js"></script>
+    <title>Application Message</title>
+    <!-- Include ONLY the production minified jQuery Library -->
+    <script src="assets/js/jquery/jquery.min.js"></script>
     <style>
-        body { font-family: Arial, sans-serif; text-align: center; padding: 50px; background-color: #f9f9f9; }
-        .error-card { max-width: 500px; margin: auto; background: white; padding: 30px; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); border-top: 5px solid #e74c3c; }
-        .ticket { font-family: monospace; background: #eee; padding: 5px 10px; display: inline-block; margin-top: 10px; border-radius: 4px; font-weight: bold; color: #333; }
-        .btn { display: inline-block; margin-top: 20px; padding: 10px 20px; background: #3498db; color: white; text-decoration: none; border-radius: 4px; }
+        body { font-family: system-ui, -apple-system, sans-serif; text-align: center; padding: 50px; background: #f8f9fa; color: #333; }
+        .container { max-width: 500px; margin: auto; background: white; padding: 35px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+        h1 { margin-top: 0; }
+        .error-icon { font-size: 3rem; margin-bottom: 15px; }
+        .ticket-box { background: #e9ecef; padding: 12px; font-family: monospace; font-size: 0.95em; border-radius: 4px; margin-top: 25px; word-break: break-all; color: #495057;}
+        .error-details { font-style: italic; color: #856404; background-color: #fff3cd; border: 1px solid #ffeeba; padding: 10px; border-radius: 4px; margin-top: 15px; display: none; text-align: left; font-size: 0.9em; }
+        .hidden { display: none; }
     </style>
 </head>
 <body>
+    <div class="container">
+        <!-- Section A: Displayed for 409 Conflict / Duplicate Entries -->
+        <div id="msg-duplicate" class="hidden">
+            <div class="error-icon">⚠️</div>
+            <h1 style="color: #fd7e14;">Duplicate Entry Found</h1>
+            <p>The information you are trying to submit already exists in our system. Please check your inputs and try again.</p>
+            <p class="error-details"></p>
+        </div>
 
-    <div class="error-card">
-        <h2 style="color: #e74c3c;">Something went wrong</h2>
-        <p>An unexpected processing error occurred.</p>
+        <!-- Section B: Displayed for 400 Bad Request -->
+        <div id="msg-bad-request" class="hidden">
+            <div class="error-icon">🚫</div>
+            <h1 style="color: #dc3545;">Invalid Request</h1>
+            <p>The system could not process your submission because the data provided was invalid or incomplete.</p>
+            <p class="error-details"></p>
+        </div>
+
+        <!-- Section D: Displayed for 404 Page Not Found -->
+        <div id="msg-not-found" class="hidden">
+            <div class="error-icon">🔍</div>
+            <h1 style="color: #0d6efd;">Page Not Found</h1>
+            <p>The system could not locate the web resource or tracking endpoint you are looking for.</p>
+            <p class="error-details" style="color: #0f5132; background-color: #d1e7dd; border-color: #badbcc;"></p>
+        </div>
+
+        <!-- Section C: Fallback for 500 Server Errors -->
+        <div id="msg-server-error">
+            <div class="error-icon"><i class="fa fa-ban" aria-hidden="true"></i>
+            </div>
+            <h1 style="color: #dc3545;">System Error</h1>
+            <p>Something went wrong.</p>
+            <p class="error-details"></p>
+        </div>
         
-        <!-- <p>If you contact support, please provide this incident identifier:</p> -->
-        <div id="incidentTicket" class="ticket">SYSTEM-GENERATING...</div>
-        
-        <br>
-        <a href="/mkjcstock/" class="btn">Return to Login</a>
+        <!-- Shared Tracking Ticket Element -->
+        <p style="font-size: 0.9em; color: #6c757d; margin-top: 25px;">Tracking reference:</p>
+        <div class="ticket-box" id="ticketId">Parsing token parameters...</div>
     </div>
 
     <script>
-        $(document).ready(function() {
-            // Extract the tracking UUID from the URL parameter to show the user
-            const urlParams = new URLSearchParams(window.location.search);
-            const ticketId = urlParams.get('ticket');
-            if (ticketId) {
-                $('#incidentTicket').text(ticketId);
-            } else {
-                $('#incidentTicket').text("N/A-SERVER-GENERIC");
-            }
-        });
-    </script>
+    $(document).ready(function() {
+        var urlParams = new URLSearchParams(window.location.search);
+        var errorType = urlParams.get('type');
+        var ticket = urlParams.get('ticket');
+        var rawMessage = urlParams.get('message');
 
+        // Set Ticket ID or Fallback
+        if (ticket) {
+            $('#ticketId').text(ticket);
+        } else {
+            $('#ticketId').text("N/A");
+        }
+        
+        // Toggle visibility and inject message safely
+        if (errorType === "DUPLICATE_ENTRY") {
+            $('#msg-duplicate').removeClass('hidden');
+            $('#msg-server-error').addClass('hidden');
+            
+            if (rawMessage) {
+                $('#msg-duplicate .error-details').text(rawMessage).show();
+            }
+        } else if (errorType === "BAD_REQUEST") {
+            $('#msg-bad-request').removeClass('hidden');
+            $('#msg-server-error').addClass('hidden');
+            
+            if (rawMessage) {
+                $('#msg-bad-request .error-details').text(rawMessage).show();
+            }
+        } else if (errorType === "NOT_FOUND") {
+            // New explicitly structured conditional route for 404 pages
+            $('#msg-not-found').removeClass('hidden');
+            $('#msg-server-error').addClass('hidden');
+            
+            if (rawMessage) {
+                $('#msg-not-found .error-details').text(rawMessage).show();
+            }
+        } else {
+            // Fallback for general server errors (SERVER_ERROR)
+            if (rawMessage) {
+                $('#msg-server-error .error-details').text("Reason: " + rawMessage).show();
+            }
+        }
+    });
+    </script>
 </body>
 </html>

@@ -665,7 +665,11 @@ function downacayearreport() {
     });
 }
 
-
+$(document).ready(function () {
+    $('#downloadacademicyearExcel').click(function () {
+        window.location.href = contextPath + '/AcademicYearExcel';
+    });
+});
 
 
 $(document).ready(function () {  

@@ -2,21 +2,12 @@ package com.mkjcstock.export.pdf.general.academicyear;
 
 import java.awt.Color;
 import java.awt.Image;
-import java.awt.image.BufferedImage;
 import java.io.File;
-import java.io.FileNotFoundException;
-import java.io.FileOutputStream;
 import java.io.IOException;
-
-import java.net.MalformedURLException;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
-import java.util.LinkedHashMap;
-import java.util.LinkedHashSet;
 import java.util.List;
-import java.util.Map;
-import java.util.Set;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.apache.pdfbox.pdmodel.PDDocument;
@@ -31,69 +22,12 @@ import com.mkjcstock.bean.general.academicyear.AcademicYearBean;
 import com.mkjcstock.export.pdf.settings.font.PdfBoxFont;
 import com.mkjcstock.service.general.academicyear.AcademicYearService;
 
-/*import com.itextpdf.text.BaseColor;
-import com.itextpdf.text.Chunk;
-import com.itextpdf.text.Document;
-import com.itextpdf.text.DocumentException;
-import com.itextpdf.text.Element;
-import com.itextpdf.text.ExceptionConverter;
-import com.itextpdf.text.Font;
-import com.itextpdf.text.FontFactory;
-import com.itextpdf.text.Image;
-import com.itextpdf.text.PageSize;
-import com.itextpdf.text.Paragraph;
-import com.itextpdf.text.Phrase;
-import com.itextpdf.text.Rectangle;
-import com.itextpdf.text.pdf.ColumnText;
-import com.itextpdf.text.pdf.GrayColor;
-import com.itextpdf.text.pdf.PdfContentByte;
-import com.itextpdf.text.pdf.PdfName;
-import com.itextpdf.text.pdf.PdfPCell;
-import com.itextpdf.text.pdf.PdfPTable;
-import com.itextpdf.text.pdf.PdfTemplate;
-import com.itextpdf.text.pdf.PdfWriter;
-*/
-
 
 public class AcademicYearPDF {
 
 	private final static Logger log = LogManager.getLogger(AcademicYearPDF.class);
 
-	/*
-	 * // Visual constants (fonts & colors) private static final Font TITLE_FONT =
-	 * FontFactory.getFont(FontFactory.HELVETICA_BOLD, 16, BaseColor.BLACK); private
-	 * static final Font HEADER_FONT =
-	 * FontFactory.getFont(FontFactory.HELVETICA_BOLD, 11, BaseColor.WHITE); private
-	 * static final Font CELL_FONT = FontFactory.getFont(FontFactory.COURIER, 12,
-	 * Font.NORMAL,BaseColor.BLACK); private static final Font ANS_FONT =
-	 * FontFactory.getFont(FontFactory.COURIER, 14,
-	 * Font.BOLDITALIC,BaseColor.BLACK); private static final BaseColor HEADER_BG =
-	 * new BaseColor(33, 94, 171); // deep blue private static final BaseColor
-	 * ROW_ALT_BG = new BaseColor(245, 245, 245); // very light gray private static
-	 * Font subtitalfont = new Font(Font.FontFamily.TIMES_ROMAN, 14, Font.BOLD,
-	 * BaseColor.BLUE); private static Font TIME_ROMAN_SMALL = new
-	 * Font(Font.FontFamily.TIMES_ROMAN, 12, Font.BOLD);
-	 * 
-	 * private static final PDType1Font HELVETICA_BOLD = new
-	 * PDType1Font(Standard14Fonts.FontName.HELVETICA_BOLD); private static final
-	 * PDType1Font COURIER_REGULAR = new
-	 * PDType1Font(Standard14Fonts.FontName.COURIER); private static final
-	 * PDType1Font COURIER_BOLD_OBLIQUE = new
-	 * PDType1Font(Standard14Fonts.FontName.COURIER_BOLD_OBLIQUE); private static
-	 * final PDType1Font TIMES_BOLD = new
-	 * PDType1Font(Standard14Fonts.FontName.TIMES_BOLD);
-	 * 
-	 * // --- Sizes --- private static final float TITLE_SIZE = 16f; private static
-	 * final float HEADER_SIZE = 11f; private static final float CELL_SIZE = 12f;
-	 * private static final float ANS_SIZE = 14f; private static final float
-	 * SUBTITLE_SIZE = 14f; private static final float TIME_ROMAN_SMALL_SIZE = 12f;
-	 * 
-	 * // --- Colors (Using java.awt.Color) --- private static final Color
-	 * COLOR_BLACK = Color.BLACK; private static final Color COLOR_WHITE =
-	 * Color.WHITE; private static final Color COLOR_BLUE = Color.BLUE; private
-	 * static final Color HEADER_BG = new Color(33, 94, 171); // Deep Blue private
-	 * static final Color ROW_ALT_BG = new Color(245, 245, 245); // Very Light Gray
-	 */
+	
 	private static final float MARGIN = 40f;
 	private static final Color HEADER_BG = new Color(0, 102, 204); // table header cell
 	private static final Color ROW_ALT_BG = new Color(245, 245, 245); 
@@ -112,9 +46,7 @@ public class AcademicYearPDF {
 	public static final PdfBoxFont CELL_FONT = new PdfBoxFont(COURIER, 12, Color.BLACK);
 	public static final PdfBoxFont ANS_FONT = new PdfBoxFont(COURIER_BOLD_OBLIQUE, 14, Color.BLACK);
 
-	
-
-	
+		
 	private Image img;
 
 	public static PDDocument createPDF(
@@ -373,6 +305,7 @@ public class AcademicYearPDF {
 	    return textY - 30f; 
 	}
 
+	
 
 	private static float createEmptyLineBetweenParagraph(float currentY, int number) {
 	    // 12 points is a standard font size baseline height for basic lines
@@ -561,170 +494,109 @@ public class AcademicYearPDF {
 
 		
 
-	private static void getSummaryDetails(PDDocument document, PDPageContentStream contentStream, String fromDate, String toDate) {
+	private static void getSummaryDetails(PDDocument document, PDPageContentStream initialContentStream, String fromDate, String toDate) {
 	    AcademicYearService service = new AcademicYearService();
 
 	    try {
-	        // 1. Fetch academic records using your service
+	        // 1. Fetch academic records
 	        List<AcademicYearBean> rawList = service.getAcademicYearList();
 
-	        // 2. Define Section Coordinates & Heights
+	        // 2. Table layout configuration
 	        float leftMargin = 40f;
 	        float rightMargin = 40f;
 	        float tableWidth = PAGE_WIDTH - leftMargin - rightMargin; // 841.89 - 80 = 761.89f
 
-	        // Define exact column fractions based on your configuration proportions (4f, 3f)
+	        // Column fractions
 	        float totalWeights = 1f + 3f + 3f;
+	        float serialWidth = (1f / totalWeights) * tableWidth;
+	        float col1Width = (3f / totalWeights) * tableWidth;
+	        float col2Width = (3f / totalWeights) * tableWidth;
 
-	        float serialWidth =
-	                (1f / totalWeights) * tableWidth;
+	        float rowHeight = 25f; // Row height
 
-	        float col1Width =
-	                (3f / totalWeights) * tableWidth;
+	        // Cursor Y-position holder (array used to pass by reference)
+	        float[] yHolder = new float[]{320f};
 
-	        float col2Width =
-	                (3f / totalWeights) * tableWidth;
+	        // Current content stream
+	        PDPageContentStream cs = initialContentStream;
 
-	        float rowHeight = 25f; // Standard text row spacing height metric
-	        
-	        // Compute structural starting top Y-anchor baseline dynamically below the main headers
-	        float tableTopY = 320f; 
+	        // Subtitle Section Heading
+	        cs.setFont(TITLE_FONT.getFont(), TITLE_FONT.getSize());
+	        cs.setNonStrokingColor(TITLE_FONT.getColor());
 
-	        // 3. Draw Subtitle Section Heading
-	        contentStream.setFont(TITLE_FONT.getFont(), TITLE_FONT.getSize());
-	        contentStream.setNonStrokingColor(TITLE_FONT.getColor());
-	        
-	        contentStream.beginText();
-	        contentStream.newLineAtOffset(leftMargin, tableTopY);
-	        contentStream.showText("1. Academic Year Summary");
-	        contentStream.endText();
+	        cs.beginText();
+	        cs.newLineAtOffset(leftMargin, yHolder[0]);
+	        cs.showText("1. Academic Year Summary");
+	        cs.endText();
 
-	        // Shift anchor cursor downwards past paragraph space boundaries
-	        tableTopY -= 20f;
+	        yHolder[0] -= 20f; // Move below subtitle
 
-	        // 4. Render Table Header Cells Row
-	        createHeaderCell(
-	                contentStream,
-	                "S.No",
-	                leftMargin,
-	                tableTopY - rowHeight,
-	                serialWidth,
-	                rowHeight);
+	        // 3. Draw Table Header
+	        createHeaderCell(cs, "S.No", leftMargin, yHolder[0] - rowHeight, serialWidth, rowHeight);
+	        createHeaderCell(cs, "Academic Year", leftMargin + serialWidth, yHolder[0] - rowHeight, col1Width, rowHeight);
+	        createHeaderCell(cs, "Description", leftMargin + serialWidth + col1Width, yHolder[0] - rowHeight, col2Width, rowHeight);
 
-	        createHeaderCell(
-	                contentStream,
-	                "Academic Year",
-	                leftMargin + serialWidth,
-	                tableTopY - rowHeight,
-	                col1Width,
-	                rowHeight);
-
-	        createHeaderCell(
-	                contentStream,
-	                "Description",
-	                leftMargin + serialWidth + col1Width,
-	                tableTopY - rowHeight,
-	                col2Width,
-	                rowHeight);
-	        // Update table cursor coordinate anchor past header height bounds
-	        tableTopY -= rowHeight;
+	        yHolder[0] -= rowHeight;
 
 	        int rowIndex = 0;
 
-	        // 5. Loop over data collections and construct tabular row layout
+	        // 4. Loop through data and draw rows
 	        for (AcademicYearBean bean : rawList) {
-	            
-	            // Check canvas bottom constraints safely to prevent page layout bleed overflows
-	            if (tableTopY - rowHeight < MARGIN + 40f) {
-	                log.warn("Table content too large for single page landscape layout context. Truncating loop.");
-	                break;
+
+	            // PAGE BREAK: if row won't fit
+	            if (yHolder[0] - rowHeight < MARGIN + 40f) {
+	                cs.close(); // Close current content stream
+
+	                // Create new page
+	                PDPage newPage = new PDPage(new PDRectangle(PDRectangle.A4.getHeight(), PDRectangle.A4.getWidth()));
+	                document.addPage(newPage);
+	                cs = new PDPageContentStream(document, newPage, PDPageContentStream.AppendMode.APPEND, true, true);
+
+	                // Reset Y-position
+	                yHolder[0] = 520f;
+
+	                // Redraw table header on new page
+	                createHeaderCell(cs, "S.No", leftMargin, yHolder[0] - rowHeight, serialWidth, rowHeight);
+	                createHeaderCell(cs, "Academic Year", leftMargin + serialWidth, yHolder[0] - rowHeight, col1Width, rowHeight);
+	                createHeaderCell(cs, "Description", leftMargin + serialWidth + col1Width, yHolder[0] - rowHeight, col2Width, rowHeight);
+
+	                yHolder[0] -= rowHeight;
 	            }
 
-	            // Extract values directly from properties with no conversions or alterations
+	            float currentCellY = yHolder[0] - rowHeight;
+
+	            // Row data
+	            String serialNo = String.valueOf(rowIndex + 1);
 	            String academicYearText = (bean.getAcademicyear() == null) ? "" : bean.getAcademicyear();
 	            String descriptionText = (bean.getDescription() == null) ? "" : bean.getDescription();
 
-	            float currentCellY = tableTopY - rowHeight;
+	            // Alternate row background
+	            applyAltBackground(cs, rowIndex, leftMargin, currentCellY, serialWidth, rowHeight);
+	            applyAltBackground(cs, rowIndex, leftMargin + serialWidth, currentCellY, col1Width, rowHeight);
+	            applyAltBackground(cs, rowIndex, leftMargin + serialWidth + col1Width, currentCellY, col2Width, rowHeight);
 
-	            // Apply alternating zebra stripe backgrounds
-	            String serialNo = String.valueOf(rowIndex + 1);
+	            // Draw cells
+	            drawBodyCell(cs, serialNo, leftMargin, currentCellY, serialWidth, rowHeight);
+	            drawBodyCell(cs, academicYearText, leftMargin + serialWidth, currentCellY, col1Width, rowHeight);
+	            drawBodyCell(cs, descriptionText, leftMargin + serialWidth + col1Width, currentCellY, col2Width, rowHeight);
 
-	            applyAltBackground(
-	                    contentStream,
-	                    rowIndex,
-	                    leftMargin,
-	                    currentCellY,
-	                    serialWidth,
-	                    rowHeight);
-
-	            applyAltBackground(
-	                    contentStream,
-	                    rowIndex,
-	                    leftMargin + serialWidth,
-	                    currentCellY,
-	                    col1Width,
-	                    rowHeight);
-
-	            applyAltBackground(
-	                    contentStream,
-	                    rowIndex,
-	                    leftMargin + serialWidth + col1Width,
-	                    currentCellY,
-	                    col2Width,
-	                    rowHeight);
-
-	            // SERIAL NUMBER
-	            drawBodyCell(
-	                    contentStream,
-	                    serialNo,
-	                    leftMargin,
-	                    currentCellY,
-	                    serialWidth,
-	                    rowHeight);
-
-	            // ACADEMIC YEAR
-	            drawBodyCell(
-	                    contentStream,
-	                    academicYearText,
-	                    leftMargin + serialWidth,
-	                    currentCellY,
-	                    col1Width,
-	                    rowHeight);
-
-	            // DESCRIPTION
-	            drawBodyCell(
-	                    contentStream,
-	                    descriptionText,
-	                    leftMargin + serialWidth + col1Width,
-	                    currentCellY,
-	                    col2Width,
-	                    rowHeight);
-	            // Move cursor down one slot row steps
-	            tableTopY -= rowHeight;
+	            // Move cursor down
+	            yHolder[0] -= rowHeight;
 	            rowIndex++;
 	        }
 
-	        // 6. Append Final Summary End Bar Row Block
-	        float grandTotalY = tableTopY - rowHeight;
+	        // 5. Draw End-of-Table Summary row
+	        float grandTotalY = yHolder[0] - rowHeight;
 	        String endOfTableStr = "End of Summary";
-	        
-	        applyAltBackground(
-	                contentStream,
-	                rowIndex,
-	                leftMargin,
-	                grandTotalY,
-	                tableWidth,
-	                rowHeight);
 
-	        drawBodyCell(
-	                contentStream,
-	                endOfTableStr,
-	                leftMargin,
-	                grandTotalY,
-	                tableWidth,
-	                rowHeight);
+	        applyAltBackground(cs, rowIndex, leftMargin, grandTotalY, tableWidth, rowHeight);
+	        drawBodyCell(cs, endOfTableStr, leftMargin, grandTotalY, tableWidth, rowHeight);
+
+	        // Close last content stream
+	        cs.close();
+
 	    } catch (Exception e) {
-	        log.error("Error drawing ClassWiseFeeTypeSummary layout inside PDFBox stream canvas context.", e);
+	        log.error("Error drawing Academic Year Summary table in PDF", e);
 	    }
 	}
 

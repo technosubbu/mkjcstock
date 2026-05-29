@@ -149,4 +149,16 @@
     <url-pattern>/portal/GenerateAcademicReport</url-pattern>
   </servlet-mapping>
   
+  
+  <servlet>
+    <description></description>
+    <display-name>AcademicYearExcel</display-name>
+    <servlet-name>AcademicYearExcel</servlet-name>
+    <servlet-class>com.mkjcstock.export.excel.general.academicyear.AcademicYearExcel</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>AcademicYearExcel</servlet-name>
+    <url-pattern>/portal/AcademicYearExcel</url-pattern>
+  </servlet-mapping>
+  
 </web-app>

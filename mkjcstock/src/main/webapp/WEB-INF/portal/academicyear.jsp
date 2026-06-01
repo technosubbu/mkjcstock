@@ -47,27 +47,11 @@ String getdelmessage="";
 String geterror=request.getParameter("error");
 String getmessage = request.getParameter("message");
 String updatemessage=request.getParameter("updatemess");
-//String delmessage=request.getParameter("delmessage");
+
 successMessage = (String) session.getAttribute("successMessage");
 errorMessage = (String) session.getAttribute("errorMessage");
 getdelmessage = (String) session.getAttribute("delmessage");
-if(getmessage!="" & getmessage!=null)
-{
-    message=getmessage+"  Added Successfully  ............"; 
-}
-if(geterror!="" & geterror !=null)
-{
-errormessage=geterror+" Academic Year already exist";    
-}
-if(updatemessage!="" & updatemessage!=null)
-{
-    umessage="Academic Year updated Successfully  ............"; 
-    
-}
-if(updatemessage=="" & updatemessage==null)
-{
-    message="failed";
-}
+
 if (successMessage !=null) {
 	message = successMessage;
 	session.removeAttribute("successMessage");

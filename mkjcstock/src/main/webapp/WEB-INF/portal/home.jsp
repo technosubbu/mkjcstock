@@ -332,10 +332,10 @@ if(cokname==null)
                     </a>
                   </li>
                   
-                 <li class="nav-item" id="villageortown">
+                 <li class="nav-item" id="block">
                  <a href="#" class="nav-link">
                  <i class="far fa-circle nav-icon"></i>
-                 <p>1</p>
+                 <p>BLOCK</p>
                  </a>
                  </li>
                 

@@ -672,6 +672,47 @@ $(document).ready(function () {
 });
 
 
+
+  $(document).ready(function () {
+    $(document).off("click", "#block").on("click", "#block", function(e){
+        e.preventDefault();
+
+        $.ajax({
+            url: "JSPFileHandler",
+            type: "GET",
+            data: { page: "block" },
+            success: function(result){
+                $(".content-wrapper").html(result);
+            },
+            error: function(xhr, status, error) {
+                console.error("AJAX Error loading academicyear:", status, error, xhr.responseText);
+                alert("Error loading Academic Year content.");
+            }
+        });
+    });
+});
+
+function blockpage(){
+	$.ajax({
+	            url: "UpdateAcademicFileHandler", 
+	            type: "POST",
+	            data: {
+	                page: "blocksettings",
+	                        
+	            },
+	            success: function(data){
+	              
+	                $("#workarea").html(data);
+	                
+	            },
+	            error: function(xhr, status, error) {
+	                console.error("AJAX Error:", error);
+	                alert("Could not load form.");
+	            }
+	        });
+}
+
+
 $(document).ready(function () {  
     $(document).off("click", "#villageortown").on("click", "#villageortown", function(e){
 

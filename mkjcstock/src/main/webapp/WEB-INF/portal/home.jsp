@@ -335,7 +335,7 @@ if(cokname==null)
                  <li class="nav-item" id="block">
                  <a href="#" class="nav-link">
                  <i class="far fa-circle nav-icon"></i>
-                 <p>BLOCK</p>
+                 <p>SITE SETTINGS</p>
                  </a>
                  </li>
                 

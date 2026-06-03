@@ -375,7 +375,9 @@ function addpendingcommonfee() {
 	        $('html, body').animate({
 	          scrollTop: $el.offset().top - 100 // adjust offset for header
 	        }, 400);
-
+			/*$('html, body').animate({
+			        scrollTop: $('#acadid').offset().top
+			    }, 800);*/
 	        return false; // stop validation here
 	      }
 	    }
@@ -469,8 +471,11 @@ else{
         data: dataString,
         
         success: function(data){
-   
+			
         $('.content-wrapper').html(data);
+		$('html, body').animate({
+		scrollTop: $el.offset().top - 100 // adjust offset for header
+		 }, 400);
    }
  });
 
@@ -600,10 +605,13 @@ function updatedepart()
 		        data: dataString1,
 		        
 		        success: function(data){
-		        	
+					
 		        	isFormValid1=data;
 		        	 $("#updateyearbtn").attr("disabled", true);
 		        	       $('.content-wrapper').html(data);
+						   $('html, body').animate({
+						   				          scrollTop: $el.offset().top - 100 // adjust offset for header
+						   				        }, 400);
 		   }
 		 });
 		}
@@ -621,7 +629,11 @@ function deleteitem(id) {
     		data:"values="+value,
     		async: false,
     		success:function(data){
+				
     		$(".content-wrapper").html(data);
+			$('html, body').animate({
+							          scrollTop: $el.offset().top - 100 // adjust offset for header
+							        }, 400);
     		}
     		
     		});
@@ -685,8 +697,8 @@ $(document).ready(function () {
                 $(".content-wrapper").html(result);
             },
             error: function(xhr, status, error) {
-                console.error("AJAX Error loading academicyear:", status, error, xhr.responseText);
-                alert("Error loading Academic Year content.");
+                console.error("AJAX Error loading site settings:", status, error, xhr.responseText);
+                alert("Error loading Site Settings content.");
             }
         });
     });
@@ -711,6 +723,345 @@ function blockpage(){
 	            }
 	        });
 }
+
+
+function createblock()
+{
+	let blockname=$('#blockname').val();
+	let alias=$('#alias').val();
+	let description=$('#description').val();
+	if(blockname === 'null' || blockname === '' || blockname === null || blockname===0)
+		{
+		$('#blockname').addClass('green-border');
+		  alert("Enter proper block name");
+	}
+	
+	
+	else if(alias === 'null' || alias === '' || alias === null || alias===0)
+				{
+				$('#alias').addClass('green-border');
+				$('#blockname').removeClass('green-border');
+				  alert("Enter alias");
+			}
+		
+		else if(description === 'null' || description=== '' || description=== null || description===0)
+			{
+				$('#alias').removeClass('green-border');
+				$('#blockname').removeClass('green-border');
+			$('#udescription').addClass('green-border');
+			  alert("Enter valid description");
+		}
+	
+	$.ajax({
+		url:"AddBlockSettings",
+		type:"post",
+		data:{blockname:blockname,
+			alias:alias,
+			description:description
+		},
+		success: function(data){
+		  
+		       $('.content-wrapper').html(data);
+			   },
+		error:function(error){
+			console.log('error shown');
+		}
+	})
+	
+}
+
+function updateblock(value){
+           var depid = value;       
+		$.ajax({
+		            url: "UpdateAcademicFileHandler", // This targets your servlet
+		            type: "POST",
+		            data: {
+		                page: "updateblockcontent", // This tells the servlet which content you need
+		                upacaid: depid        // This passes the ID of the academic year to update
+		            },
+        
+            success: function(data){
+              
+                $("#updatedeptmodalbodycontent").html(data);
+                initializeStatusFieldBehavior();
+                $('#updateacademicyear-modal').modal('show'); 
+            },
+            error: function(xhr, status, error) {
+                console.error("AJAX Error:", error);
+                alert("Could not load form.");
+            }
+        });
+   
+}
+
+function updateblockvalues()
+{
+	
+	let blocid=$("#udepid").val(); 
+	let blockname = $("#uabbre").val();
+	let alias=$('#ualias').val();
+	let sta1=$("#statusField").val();
+	let description1=$("#udescription").val();
+	
+		if(blockname === 'null' || blockname === '' || blockname === null || blockname===0)
+		{
+		$('#uabbre').addClass('green-border');
+	  	alert("Enter proper Block name");
+		}
+		else if(alias === 'null' || alias === '' || alias === null || alias===0)
+				{
+				$('#ualias').addClass('green-border');
+				$('#uabbre').removeClass('green-border');
+			  	alert("Enter proper alias");
+				}
+		
+		else if(description1 === 'null' || description1 === '' || description1 === null || description1===0)
+		{
+		$('#ualias').removeClass('green-border');
+		$('#uabbre').removeClass('green-border');
+		$('#udescription').addClass('green-border');
+		  alert("Enter valid description");
+	}
+		
+		else if(sta1 === 'null' || sta1 === '' || sta1 === null || sta1===0)
+		{
+			$('#ualias').removeClass('green-border');
+			$('#uabbre').removeClass('green-border');
+			$('#udescription').removeClass('green-border');
+		$('#uselectstatus').addClass('green-border');
+		
+		  alert("Select Proper Status");
+	}
+			
+		else if(blocid === 'null' || blocid === '' || blocid === null)
+		{
+			$('#ualias').removeClass('green-border');
+			$('#uabbre').removeClass('green-border');
+			$('#udescription').removeClass('green-border');
+			$('#uselectstatus').removeClass('green-border');
+			
+		  alert("Refresh the page and try again");
+		}
+		else{
+			    dataString1="gblockid="+blocid+"&blockname="+blockname+"&alias="+alias+"&description="+description1+"&depstatus="+sta1;
+			    $.ajax({
+		        type:"POST",
+		        url:"UpdateBlockSettings",
+		        async: true,
+		        data: dataString1,
+		        success: function(data){
+				isFormValid1=data;
+		        	 $("#updateyearbtn").attr("disabled", true);
+		        	       $('.content-wrapper').html(data);
+						   $('html, body').animate({
+						   scrollTop: $el.offset().top - 100 // adjust offset for header
+						   }, 400);
+		   }
+		 });
+		}
+}
+
+function deleteblock(id) 
+{
+    if (confirm("Are you sure?, Do you want to delete this?")) {
+    	var value=id;
+    	
+    		$.ajax({
+    		url:"DeleteBlockSettings",
+    		type:"post",
+    		data:"values="+value,
+    		async: false,
+    		success:function(data){
+			$(".content-wrapper").html(data);
+			$('html, body').animate({
+			    scrollTop: $el.offset().top - 100 // adjust offset for header
+			    }, 400);
+    			}
+    			});
+    }
+    return false;
+}
+
+function floorpage(){
+	$.ajax({
+	            url: "UpdateAcademicFileHandler", 
+	            type: "POST",
+	            data: {
+	                page: "floorsettings",
+	                        
+	            },
+	            success: function(data){
+	              
+	                $("#workarea").html(data);
+	                
+	            },
+	            error: function(xhr, status, error) {
+	                console.error("AJAX Error:", error);
+	                alert("Could not load form.");
+	            }
+	        });
+}
+
+
+function createblock()
+{
+	let blockname=$('#blockname').val();
+	let alias=$('#alias').val();
+	let description=$('#description').val();
+	if(blockname === 'null' || blockname === '' || blockname === null || blockname===0)
+		{
+		$('#blockname').addClass('green-border');
+		  alert("Enter proper block name");
+	}
+	
+	
+	else if(alias === 'null' || alias === '' || alias === null || alias===0)
+				{
+				$('#alias').addClass('green-border');
+				$('#blockname').removeClass('green-border');
+				  alert("Enter alias");
+			}
+		
+		else if(description === 'null' || description=== '' || description=== null || description===0)
+			{
+				$('#alias').removeClass('green-border');
+				$('#blockname').removeClass('green-border');
+			$('#udescription').addClass('green-border');
+			  alert("Enter valid description");
+		}
+	
+	$.ajax({
+		url:"AddBlockSettings",
+		type:"post",
+		data:{blockname:blockname,
+			alias:alias,
+			description:description
+		},
+		success: function(data){
+		  
+		       $('.content-wrapper').html(data);
+			   },
+		error:function(error){
+			console.log('error shown');
+		}
+	})
+	
+}
+
+function updateblock(value){
+           var depid = value;       
+		$.ajax({
+		            url: "UpdateAcademicFileHandler", // This targets your servlet
+		            type: "POST",
+		            data: {
+		                page: "updateblockcontent", // This tells the servlet which content you need
+		                upacaid: depid        // This passes the ID of the academic year to update
+		            },
+        
+            success: function(data){
+              
+                $("#updatedeptmodalbodycontent").html(data);
+                initializeStatusFieldBehavior();
+                $('#updateacademicyear-modal').modal('show'); 
+            },
+            error: function(xhr, status, error) {
+                console.error("AJAX Error:", error);
+                alert("Could not load form.");
+            }
+        });
+   
+}
+
+function updateblockvalues()
+{
+	
+	let blocid=$("#udepid").val(); 
+	let blockname = $("#uabbre").val();
+	let alias=$('#ualias').val();
+	let sta1=$("#statusField").val();
+	let description1=$("#udescription").val();
+	
+		if(blockname === 'null' || blockname === '' || blockname === null || blockname===0)
+		{
+		$('#uabbre').addClass('green-border');
+	  	alert("Enter proper Block name");
+		}
+		else if(alias === 'null' || alias === '' || alias === null || alias===0)
+				{
+				$('#ualias').addClass('green-border');
+				$('#uabbre').removeClass('green-border');
+			  	alert("Enter proper alias");
+				}
+		
+		else if(description1 === 'null' || description1 === '' || description1 === null || description1===0)
+		{
+		$('#ualias').removeClass('green-border');
+		$('#uabbre').removeClass('green-border');
+		$('#udescription').addClass('green-border');
+		  alert("Enter valid description");
+	}
+		
+		else if(sta1 === 'null' || sta1 === '' || sta1 === null || sta1===0)
+		{
+			$('#ualias').removeClass('green-border');
+			$('#uabbre').removeClass('green-border');
+			$('#udescription').removeClass('green-border');
+		$('#uselectstatus').addClass('green-border');
+		
+		  alert("Select Proper Status");
+	}
+			
+		else if(blocid === 'null' || blocid === '' || blocid === null)
+		{
+			$('#ualias').removeClass('green-border');
+			$('#uabbre').removeClass('green-border');
+			$('#udescription').removeClass('green-border');
+			$('#uselectstatus').removeClass('green-border');
+			
+		  alert("Refresh the page and try again");
+		}
+		else{
+			    dataString1="gblockid="+blocid+"&blockname="+blockname+"&alias="+alias+"&description="+description1+"&depstatus="+sta1;
+			    $.ajax({
+		        type:"POST",
+		        url:"UpdateBlockSettings",
+		        async: true,
+		        data: dataString1,
+		        success: function(data){
+				isFormValid1=data;
+		        	 $("#updateyearbtn").attr("disabled", true);
+		        	       $('.content-wrapper').html(data);
+						   $('html, body').animate({
+						   scrollTop: $el.offset().top - 100 // adjust offset for header
+						   }, 400);
+		   }
+		 });
+		}
+}
+
+function deleteblock(id) 
+{
+    if (confirm("Are you sure?, Do you want to delete this?")) {
+    	var value=id;
+    	
+    		$.ajax({
+    		url:"DeleteBlockSettings",
+    		type:"post",
+    		data:"values="+value,
+    		async: false,
+    		success:function(data){
+			$(".content-wrapper").html(data);
+			$('html, body').animate({
+			    scrollTop: $el.offset().top - 100 // adjust offset for header
+			    }, 400);
+    			}
+    			});
+    }
+    return false;
+}
+
+
+
 
 
 $(document).ready(function () {  
@@ -790,9 +1141,7 @@ function addvillageortown()
 
 
 function updatevillageortown(value){
-    /*$(document).on("click", ".updateacayear", function(e){
-        e.preventDefault();
-        e.stopPropagation();*/
+   
 
         var depid = value;
         console.log("Clicked update village button. ID:", depid);
@@ -815,7 +1164,7 @@ function updatevillageortown(value){
                 alert("Could not load form.");
             }
         });
-   // });
+  
 }
 
 function updatevillagename()
@@ -2332,7 +2681,7 @@ $('#photogetvalue').val();
                     $.each(info1, function(index, element) {
                         var finalFileValue = element.qeukgempphoto;
                         var newImageUrl = imageDeliveryUrlBase + finalFileValue;
-console.log(newImageUrl);
+		console.log(newImageUrl);
                         // Create and append new image
                         var imgTag = $('<img>', {
                             id: 'staffidvaluephoto',

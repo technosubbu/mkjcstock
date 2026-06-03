@@ -1,4 +1,6 @@
 
+<%@page import="com.mkjcstock.bean.general.sitesettings.block.BlockSettingsBean"%>
+<%@page import="com.mkjcstock.service.general.sitesettings.block.BlockSettingsService"%>
 <%@page import="com.mkjcstock.bean.general.academicyear.AcademicYearBean"%>
 <%@page import="com.mkjcstock.service.general.academicyear.AcademicYearService"%>
 <%@page import="java.util.List"%>
@@ -105,7 +107,7 @@ if (getdelmessage !=null) {
                 
                 
           
-          <div class="card-tools">
+          <!-- <div class="card-tools">
 <div class="col" id="adddept">
     <button type="button" class="btn btn-light" onclick="downacayearreport()">
                     <i class="fas fa-file-pdf"></i> 
@@ -122,11 +124,19 @@ if (getdelmessage !=null) {
        </button>
        
 </div>
-</div>     
+</div>  -->    
 <div class="card-tools">
 <div class="col" id="adddept">
     <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#adddept-modal">
                     <i class="fas fa-plus"></i> Add
+                  </button>
+</div>
+</div>
+
+<div class="card-tools">
+<div class="col">
+    <button type="button" class="btn btn-dark" id="block">
+                    <i class="fa fa-backward" aria-hidden="true"></i> &nbsp; BACK
                   </button>
 </div>
 </div>
@@ -143,7 +153,7 @@ if (getdelmessage !=null) {
           <div class="modal-content">
             <form class="adddepartment" name="adddepartment" method="post" action="">
                 <div class="modal-header">
-              <h4 class="modal-title">Add Academic Year</h4>
+              <h4 class="modal-title">Add Block</h4>
               <button type="button" class="close" data-dismiss="modal" aria-label="Close">
               <span aria-hidden="true">&times;</span>
               </button>
@@ -152,7 +162,7 @@ if (getdelmessage !=null) {
             <div class="modal-body">
             
                       <div class="form-group">
-                      <label for="acayear">BLOCK NAME<span>**</span></label>
+                      <label for="blockname">BLOCK NAME<span>**</span></label>
                       <input type="text" class="form-control" id="blockname" name="blockname" placeholder="BLOCK NAME" maxlength="299" 
                       title="BLOCK NAME MUST BE FULL NAME" required value="">
                       </div>
@@ -161,26 +171,31 @@ if (getdelmessage !=null) {
                       <input type="text" class="form-control" id="alias" name="alias" placeholder="new block, ao block, main office,old block, etc" 
                       maxlength="299" title="block name " required value="">
                       </div>
+                      <!-- <div class="form-group">
+                      <label for="blocode">BLOCK CODE<span>**</span></label>
+                      <input type="text" class="form-control" id="blocode" name="blocode" placeholder="Enter block code" 
+                      maxlength="7" title="block code" required value="">
+                      </div> -->
                     
                       <div class="form-group">
-                      <label for="description">Description <span>**</span></label>
-                      <textarea class="form-control" rows="8" id="description" name="description"  placeholder="This is first academic year" maxlength="30" title="Enter Academic year description" required>DESCRIPTION</textarea>
+                      <label for="description">DESCRIPTION <span>**</span></label>
+                      <textarea class="form-control" rows="8" id="description" name="description" maxlength="299" 
+                      title="Enter block description this block is admission block" required>DESCRIPTION</textarea>
                       </div>
-                    
+                      
+                                         
                       </div>
               
             <div class="modal-footer justify-content-between">
               <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
-              <input type="button" class="btn btn-primary" value="Add" onclick="academicyear()">
+              <input type="button" class="btn btn-primary" value="Add" onclick="createblock()">
             </div> 
               </form>
               </div>
               
             </div>
           </div>
-      
-      <%-- <%}%> --%>
-      
+           
       <div class="card">
             
               <div class="card-body table-responsive p-0 empbasic">
@@ -197,25 +212,26 @@ if (getdelmessage !=null) {
                   <tbody id="tbodyid">
                     <%! int x = 1; %>
                       <%int count=0; %>
-                  <% AcademicYearService ss=new AcademicYearService();
-     List<AcademicYearBean> l=ss.getAcademicYearList();
-Iterator<AcademicYearBean> itr=l.listIterator();
+                  <% BlockSettingsService ss=new BlockSettingsService();
+     List<BlockSettingsBean> l=ss.getBlockNameList();
+Iterator<BlockSettingsBean> itr=l.listIterator();
 while(itr.hasNext())
 {
     if(count%2==0){
-AcademicYearBean sb=(AcademicYearBean)itr.next();
+    	BlockSettingsBean sb=(BlockSettingsBean)itr.next();
 %>
                     <tr>
                     <td><%=x %>.<%x++;%></td>
-                      <%-- <td><input class="checkbox" type="checkbox" name="depcheckbox" value="<%=sb.getDepid() %>"></td> --%>
-                      <td><%=sb.getAcademicyear() %></td>
                       
+                      <td><%=sb.getBlockname() %></td>
+                      <td><%=sb.getAlias() %></td>
                       <td><%=sb.getDescription() %></td>
                       <td><span><%=sb.getStatus() %></span></td>
-                      <td><button class="btn btn-info" id="<%=sb.getAcadid() %>" data-toggle="modal" data-target="#updateacademicyear-modal" onclick="updateacademicyear(this.id)">
+                      <td><button class="btn btn-info" id="<%=sb.getBloid() %>" data-toggle="modal" 
+                      data-target="#updateacademicyear-modal" onclick="updateblock(this.id)">
                     <i class="fas fa-edit"></i> update
                   </button>
-                  <button class="btn btn-warning delitemvalue" id="<%=sb.getAcadid() %>" onclick="deleteitem(this.id)">
+                  <button class="btn btn-warning" id="<%=sb.getBloid() %>" onclick="deleteblock(this.id)">
                     <i class="fas fa-times"></i> delete
                   </button></td>
                     </tr>
@@ -234,7 +250,7 @@ AcademicYearBean sb=(AcademicYearBean)itr.next();
           <div class="modal-content">
             <form class="updatedepartment" name="updatedepartment" method="post" action="">
                 <div class="modal-header">
-              <h4 class="modal-title">Update Academic Year</h4> <%-- Changed from "Update Department" --%>
+              <h4 class="modal-title">Update Block</h4> <%-- Changed from "Update Department" --%>
               <button type="button" class="close" data-dismiss="modal" aria-label="Close">
               <span aria-hidden="true">&times;</span>
               </button>
@@ -245,7 +261,7 @@ AcademicYearBean sb=(AcademicYearBean)itr.next();
             
             <div class="modal-footer justify-content-between">
               <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
-              <input type="button"  class="btn btn-primary" value="Update" onclick="updatedepart()">
+              <input type="button"  class="btn btn-primary" value="Update" onclick="updateblockvalues()">
             </div> 
             </form>
               </div>

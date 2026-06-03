@@ -138,6 +138,7 @@
   </servlet-mapping>
   
   
+  
   <servlet>
     <description></description>
     <display-name>GenerateAcademicReport</display-name>
@@ -159,6 +160,39 @@
   <servlet-mapping>
     <servlet-name>AcademicYearExcel</servlet-name>
     <url-pattern>/portal/AcademicYearExcel</url-pattern>
+  </servlet-mapping>
+  
+  <servlet>
+    <description></description>
+    <display-name>AddBlockSettings</display-name>
+    <servlet-name>AddBlockSettings</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.sitesettings.block.AddBlockSettings</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>AddBlockSettings</servlet-name>
+    <url-pattern>/portal/AddBlockSettings</url-pattern>
+  </servlet-mapping>
+  
+  <servlet>
+    <description></description>
+    <display-name>UpdateBlockSettings</display-name>
+    <servlet-name>UpdateBlockSettings</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.sitesettings.block.UpdateBlockSettings</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>UpdateBlockSettings</servlet-name>
+    <url-pattern>/portal/UpdateBlockSettings</url-pattern>
+  </servlet-mapping>
+  
+  <servlet>
+    <description></description>
+    <display-name>DeleteBlockSettings</display-name>
+    <servlet-name>DeleteBlockSettings</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.sitesettings.block.DeleteBlockSettings</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>DeleteBlockSettings</servlet-name>
+    <url-pattern>/portal/DeleteBlockSettings</url-pattern>
   </servlet-mapping>
   
 </web-app>

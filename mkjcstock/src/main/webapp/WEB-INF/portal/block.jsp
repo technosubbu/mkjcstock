@@ -101,36 +101,36 @@ if (getdelmessage !=null) {
           <div class="col-12">
             <div class="card">
               <div class="card-header">
-                <h3 class="card-title">Room Setup</h3>
+                <h3 class="card-title">Site Settings</h3>
                 
                 
           
           
             
 <div class="card-tools">
-<div class="col" id="adddept">
-    <button type="button" class="btn btn-normal" onclick="blockpage()">
+<div class="col">
+    <button type="button" class="btn btn-secondary" onclick="blockpage()">
                     <i class="fas fa-plus"></i> Block
                   </button>
 </div>
 </div>
 <div class="card-tools">
-<div class="col" id="adddept">
-    <button type="button" class="btn btn-normal" data-toggle="modal" data-target="#adddept-modal">
+<div class="col">
+    <button type="button" class="btn btn-secondary" onclick="floorpage()">
                     <i class="fas fa-plus"></i> Floor
                   </button>
 </div>
 </div>
 <div class="card-tools">
-<div class="col" id="adddept">
-    <button type="button" class="btn btn-normal" data-toggle="modal" data-target="#adddept-modal">
+<div class="col">
+    <button type="button" class="btn btn-secondary" data-toggle="modal" data-target="#adddept-modal">
                     <i class="fas fa-plus"></i> Room
                   </button>
 </div>
 </div>
 <div class="card-tools">
 <div class="col" id="adddept">
-    <button type="button" class="btn btn-normal" data-toggle="modal" data-target="#adddept-modal">
+    <button type="button" class="btn btn-secondary" data-toggle="modal" data-target="#adddept-modal">
                     <i class="fas fa-plus"></i> Cabin
                   </button>
 </div>
@@ -139,15 +139,12 @@ if (getdelmessage !=null) {
 </div>
           </div>
             </div>
-                  
-            
-            
-          </div>
-
-      
+         </div>
+     
       <div class="card" id="workarea">
-            
-              workarea
+      <div class="card-body">
+                <span ><h5>Please select which option do I display</h5></span>   
+              </div>
               </div>
             <div id="updateacademicyear-modal" class="modal fade" data-backdrop="false" tabindex="-1" aria-hidden="true">
                       
@@ -155,7 +152,7 @@ if (getdelmessage !=null) {
           <div class="modal-content">
             <form class="updatedepartment" name="updatedepartment" method="post" action="">
                 <div class="modal-header">
-              <h4 class="modal-title">Update Academic Year</h4> <%-- Changed from "Update Department" --%>
+              <h4 class="modal-title">Update Block Name</h4> <%-- Changed from "Update Department" --%>
               <button type="button" class="close" data-dismiss="modal" aria-label="Close">
               <span aria-hidden="true">&times;</span>
               </button>
@@ -166,7 +163,7 @@ if (getdelmessage !=null) {
             
             <div class="modal-footer justify-content-between">
               <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
-              <input type="button"  class="btn btn-primary" value="Update" onclick="updatedepart()">
+              <input type="button"  class="btn btn-primary" value="Update" onclick="updateblockvalues()">
             </div> 
             </form>
               </div>

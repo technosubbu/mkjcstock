@@ -141,7 +141,7 @@ public class AcademicYearDao {
 	                }
 	            }
 	        } catch (SQLException e) {
-	            log.error("Error retrieving village and town name with filter: " + e.getMessage());
+	            log.error("Error retrieving academic year with filter: " + e.getMessage());
 	        }
 	        return baseClasses;
 	    }

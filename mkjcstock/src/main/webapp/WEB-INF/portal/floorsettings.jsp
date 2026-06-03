@@ -1,7 +1,7 @@
-
+<%@page import="com.mkjcstock.bean.general.sitesettings.floor.FloorSettingsBean"%>
+<%@page import="com.mkjcstock.service.general.sitesettings.floor.FloorSettingsService"%>
 <%@page import="com.mkjcstock.bean.general.sitesettings.block.BlockSettingsBean"%>
 <%@page import="com.mkjcstock.service.general.sitesettings.block.BlockSettingsService"%>
-
 <%@page import="java.util.List"%>
 <%@page import="java.util.HashMap"%>
 <%@page import="java.util.Iterator"%>
@@ -162,9 +162,7 @@ if (getdelmessage !=null) {
             
                       <div class="form-group">
                       <label for="blockname">BLOCK NAME<span>**</span></label>
-                      <select class="form-control" id="blockname" name="blockname">
-            			<option value="">Select Any One</option>
-            			</select>
+                      
             			
             			<select class="form-control" id="blockname" name="blockname">
         				<option value="">Select Any One</option>
@@ -182,36 +180,28 @@ if (getdelmessage !=null) {
 					%>
         <option value="<%=sbd.getBloid()%>"><%=sbd.getBlockname()%></option>
         <%} %>
-    </select>
+    </select>                   
                       
-                      <input type="text" class="form-control" id="blockname" name="blockname" 
-                      placeholder="BLOCK NAME" maxlength="299" 
-                      title="BLOCK NAME MUST BE FULL NAME" required value="">
                       </div>
+                      
                       <div class="form-group">
                       <label for="floorname">Floor Name<span>**</span></label>
                       <input type="text" class="form-control" id="floorname" name="floorname" 
                       placeholder="Enter floor name" 
                       maxlength="299" title="Floor name " required value="">
                       </div>
-                      <!-- <div class="form-group">
-                      <label for="blocode">BLOCK CODE<span>**</span></label>
-                      <input type="text" class="form-control" id="blocode" name="blocode" placeholder="Enter block code" 
-                      maxlength="7" title="block code" required value="">
-                      </div> -->
-                    
+                                        
                       <div class="form-group">
                       <label for="description">DESCRIPTION <span>**</span></label>
                       <textarea class="form-control" rows="8" id="description" name="description" maxlength="299" 
                       title="Enter block description this block is admission block" required>DESCRIPTION</textarea>
                       </div>
-                      
-                                         
+                                                               
                       </div>
               
             <div class="modal-footer justify-content-between">
               <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
-              <input type="button" class="btn btn-primary" value="Add" onclick="createblock()">
+              <input type="button" class="btn btn-primary" value="Add" onclick="createfloor()">
             </div> 
               </form>
               </div>
@@ -227,8 +217,8 @@ if (getdelmessage !=null) {
                     <tr>
                       <th>SI. NO.</th>
                       <th>BLOCK NAME</th>
-                      <th>ALIAS</th>
                       <th>FLOOR NAME</th>
+                      <th>DESCRIPTION</th>
                       <th>STATUS</th>
                       <th>ACTION</th>
                       </tr>
@@ -236,23 +226,23 @@ if (getdelmessage !=null) {
                   <tbody id="tbodyid">
                     <%! int x = 1; %>
                       <%int count=0; %>
-                  <% BlockSettingsService ss=new BlockSettingsService();
-     List<BlockSettingsBean> l=ss.getBlockNameList();
-Iterator<BlockSettingsBean> itr=l.listIterator();
+                  <% FloorSettingsService ss=new FloorSettingsService();
+     List<FloorSettingsBean> l=ss.getFloornameList();
+Iterator<FloorSettingsBean> itr=l.listIterator();
 while(itr.hasNext())
 {
     if(count%2==0){
-    	BlockSettingsBean sb=(BlockSettingsBean)itr.next();
+    	FloorSettingsBean sb=(FloorSettingsBean)itr.next();
 %>
                     <tr>
                     <td><%=x %>.<%x++;%></td>
                       
                       <td><%=sb.getBlockname() %></td>
-                      <td><%=sb.getAlias() %></td>
+                      <td><%=sb.getFloorname() %></td>
                       <td><%=sb.getDescription() %></td>
                       <td><span><%=sb.getStatus() %></span></td>
                       <td><button class="btn btn-info" id="<%=sb.getBloid() %>" data-toggle="modal" 
-                      data-target="#updateacademicyear-modal" onclick="updateblock(this.id)">
+                      data-target="#updatefloor-modal" onclick="updatefloor(this.id)">
                     <i class="fas fa-edit"></i> update
                   </button>
                   <button class="btn btn-warning" id="<%=sb.getBloid() %>" onclick="deleteblock(this.id)">
@@ -274,7 +264,7 @@ while(itr.hasNext())
           <div class="modal-content">
             <form class="updatedepartment" name="updatedepartment" method="post" action="">
                 <div class="modal-header">
-              <h4 class="modal-title">Update Block</h4> <%-- Changed from "Update Department" --%>
+              <h4 class="modal-title">Update Floor</h4> <%-- Changed from "Update Department" --%>
               <button type="button" class="close" data-dismiss="modal" aria-label="Close">
               <span aria-hidden="true">&times;</span>
               </button>
@@ -285,7 +275,7 @@ while(itr.hasNext())
             
             <div class="modal-footer justify-content-between">
               <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
-              <input type="button"  class="btn btn-primary" value="Update" onclick="updateblockvalues()">
+              <input type="button"  class="btn btn-primary" value="Update" onclick="updatefloorvalues()">
             </div> 
             </form>
               </div>

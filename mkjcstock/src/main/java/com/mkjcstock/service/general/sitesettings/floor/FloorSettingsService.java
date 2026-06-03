@@ -106,7 +106,7 @@ public boolean updateFloorName(FloorSettingsBean bb) {
                 log.warn("Duplicate entry for Floor name: " + bb.getFloid(), sqlEx);
                 log.error("A Floor Name member with this unique detail already exists. Please check your input.", sqlEx);
             } else {
-                log.error("A SQL error occurred during Block Name update.", sqlEx);
+                log.error("A SQL error occurred during Floor Name update.", sqlEx);
             }
         } else {
             log.error("An internal application error occurred during Floor Name update.", e);

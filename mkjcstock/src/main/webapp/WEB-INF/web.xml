@@ -194,5 +194,29 @@
     <servlet-name>DeleteBlockSettings</servlet-name>
     <url-pattern>/portal/DeleteBlockSettings</url-pattern>
   </servlet-mapping>
+   
+  <servlet>
+    <description></description>
+    <display-name>GetBlock</display-name>
+    <servlet-name>GetBlock</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.sitesettings.block.GetBlock</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>GetBlock</servlet-name>
+    <url-pattern>/portal/GetBlock</url-pattern>
+  </servlet-mapping>
+  
+  <servlet>
+    <description></description>
+    <display-name>AddFloorSettings</display-name>
+    <servlet-name>AddFloorSettings</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.sitesettings.floor.AddFloorSettings</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>AddFloorSettings</servlet-name>
+    <url-pattern>/portal/AddFloorSettings</url-pattern>
+  </servlet-mapping>
+  
+  
   
 </web-app>

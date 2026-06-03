@@ -145,7 +145,7 @@ public class FloorSettingsDao {
 	                while (rs.next()) {
 	                	FloorSettingsBean currentBb = new FloorSettingsBean();
 	                	currentBb.setFloid(rs.getString("f.floid"));
-	                	currentBb.setBloid(rs.getString("b.bloid"));
+	                	currentBb.setBloid(rs.getString("f.bloid"));
 	                    currentBb.setBlockname(rs.getString("b.blockname"));
 	                    currentBb.setFloorname(rs.getString("f.floorname"));
 	                    currentBb.setFloorcode(rs.getString("f.floorcode"));

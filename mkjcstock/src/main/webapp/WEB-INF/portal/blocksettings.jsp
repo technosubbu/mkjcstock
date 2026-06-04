@@ -205,6 +205,7 @@ if (getdelmessage !=null) {
                     <th>SI. NO.</th>
                       <th>BLOCK NAME</th>
                       <th>ALIAS</th>
+                      <th>DESCRIPTION</th>
                       <th>STATUS</th>
                       <th>ACTION</th>
                       </tr>

@@ -339,10 +339,10 @@ if(cokname==null)
                  </a>
                  </li>
                 
-                <li class="nav-item" id="staffcategory">
+                <li class="nav-item" onclick="floorpage()">
                 <a href="#" class="nav-link">
                     <i class="far fa-circle nav-icon"></i>
-                  <p>2</p>
+                  <p>FLOOR</p>
                 </a>
                 </li>
                 

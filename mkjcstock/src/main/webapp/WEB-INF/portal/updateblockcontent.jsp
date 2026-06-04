@@ -41,8 +41,7 @@ String hiddenAcadId =  "";
 			        <label for="udescription">Description</label>
 			        <textarea class="form-control" rows="3" id="udescription" name="description" maxlength="299" required><%= cb.getDescription() %></textarea>
 			    </div>
-			    
-			    
+			    			    
 			    <div class="form-group">
     <label for="statusField">Status</label>
     <div id="statusContainer">

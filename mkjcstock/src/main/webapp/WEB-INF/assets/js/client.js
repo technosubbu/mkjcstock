@@ -408,14 +408,8 @@ function addpendingcommonfee() {
     });
 }
 
-
-
 function updateacademicyear(value){
-   
-
         var depid = value;
-       
-
         $.ajax({
             url: "UpdateAcademicFileHandler", 
             type: "POST",
@@ -486,6 +480,9 @@ return true;
  } 
 
  function initializeStatusFieldBehavior() {
+	console.log("statusField count:", $('#statusField').length);
+	   console.log("selectStatusDropdown count:", $('#selectStatusDropdown').length);
+   
      var $statusDisplay = $('#statusField');
      var $statusDropdown = $('#selectStatusDropdown');
      var $originalStatusValue = $('#originalStatusValue');
@@ -562,9 +559,7 @@ function updatedepart()
 	let abbre1 = $("#uabbre").val();
 	let sta1=$("#statusField").val();
 	let description1=$("#udescription").val();
-	
-
-	
+		
 		if(abbre1 === 'null' || abbre1 === '' || abbre1 === null || abbre1===0)
 	{
 	$('#uabbre').addClass('green-border');
@@ -617,7 +612,6 @@ function updatedepart()
 		}
 }
 
-
 function deleteitem(id) {
 
     if (confirm("Are you sure?, Do you want to delete this?")) {
@@ -640,7 +634,6 @@ function deleteitem(id) {
     }
     return false;
 }
-
 
 function downacayearreport() {
     $.ajax({
@@ -683,8 +676,6 @@ $(document).ready(function () {
     });
 });
 
-
-
   $(document).ready(function () {
     $(document).off("click", "#block").on("click", "#block", function(e){
         e.preventDefault();
@@ -712,9 +703,9 @@ function blockpage(){
 	                page: "blocksettings",
 	                        
 	            },
-	            success: function(data){
+	            success: function(result){
 	              
-	                $("#workarea").html(data);
+	                 $(".content-wrapper").html(result);
 	                
 	            },
 	            error: function(xhr, status, error) {
@@ -780,10 +771,11 @@ function updateblock(value){
 		            },
         
             success: function(data){
-              
-                $("#updatedeptmodalbodycontent").html(data);
-                initializeStatusFieldBehavior();
 				
+                $("#updatedeptmodalbodycontent").html(data);
+				
+				initializeStatusFieldBehavior();
+								
                 $('#updateacademicyear-modal').modal('show'); 
             },
             error: function(xhr, status, error) {
@@ -796,7 +788,6 @@ function updateblock(value){
 
 function updateblockvalues()
 {
-	
 	let blocid=$("#udepid").val(); 
 	let blockname = $("#uabbre").val();
 	let alias=$('#ualias').val();
@@ -892,7 +883,7 @@ function floorpage(){
 	            },
 	            success: function(data){
 	              
-	                $("#workarea").html(data);
+	                $('.content-wrapper').html(data);
 	                
 	            },
 	            error: function(xhr, status, error) {
@@ -910,14 +901,14 @@ function createfloor()
 	if(bloid === 'null' || bloid === '' || bloid === null || bloid===0)
 		{
 		$('#blockname').addClass('green-border');
-		  alert("Enter proper block name");
-	}
+		alert("Enter proper block name");
+		}
 		
 	else if(floorname === 'null' || floorname === '' || floorname === null || floorname===0)
-				{
-				$('#floorname').addClass('green-border');
-				$('#blockname').removeClass('green-border');
-				  alert("Enter Floor Name");
+		{
+		$('#floorname').addClass('green-border');
+		$('#blockname').removeClass('green-border');
+		 alert("Enter Floor Name");
 			}
 		
 		else if(description === 'null' || description=== '' || description=== null || description===0)
@@ -927,7 +918,6 @@ function createfloor()
 			$('#udescription').addClass('green-border');
 			  alert("Enter valid description");
 		}
-	
 	$.ajax({
 		url:"AddFloorSettings",
 		type:"post",
@@ -947,160 +937,206 @@ function createfloor()
 	}
 
 function updatefloor(value){
-           var depid = value;       
+           var depid = value;  
+		        
 		$.ajax({
-		            url: "UpdateAcademicFileHandler", // This targets your servlet
-		            type: "POST",
-		            data: {
+		       url: "UpdateAcademicFileHandler", // This targets your servlet
+		       type: "POST",
+		       data: {
 		                page: "updatefloorcontent", // This tells the servlet which content you need
 		                upacaid: depid        // This passes the ID of the academic year to update
 		            },
         
             success: function(data){
-			
+				console.log("AJAX Response:", data);
                 $("#updatedeptmodalbodycontent").html(data);
 				
-				initializeStatusFieldBehavior(
-				        "#statusField1",
-				        "#selectStatusDropdown1",
-				        "#originalStatusValue1"
-				    );   
-				//initializeVillageFieldBehavior();
+				initializeStatusFieldBehavior();
+				initializeVillageFieldBehavior();
 				
-				$('#updatefloor-modal').modal('show'); 
+                $('#updateacademicyear-modal').modal('show'); 
             },
             error: function(xhr, status, error) {
                 console.error("AJAX Error:", error);
                 alert("Could not load form.");
             }
         });
-   
-}
+   }
 
-function initializeStatusFieldBehavior(statusFieldSelector, dropdownSelector, originalValueSelector) {
-    var $statusDisplay = $(statusFieldSelector);
-    var $statusDropdown = $(dropdownSelector);
-    var $originalStatusValue = $(originalValueSelector);
-	console.log("Checking selectors:");
-	console.log("statusDisplay:", $(statusFieldSelector).length);
-	console.log("statusDropdown:", $(dropdownSelector).length);
-	console.log("originalValue:", $(originalValueSelector).length);
-	if ($statusDisplay.length === 0 || $statusDropdown.length === 0) {
-	       console.warn("initializeStatusFieldBehavior: Required elements not found. Skipping binding.");
-	       return;
-	   }
-	
-    // Check if the elements exist
-    if ($statusDisplay.length === 0 || $statusDropdown.length === 0) {
-        console.warn("initializeStatusFieldBehavior: Required elements not found. Skipping binding.");
+function initializeVillageFieldBehavior(initialVillageId) {
+    var $villageDisplay = $('#uvillageDisplay');
+    var $villageDropdown = $('#selectVillageDropdown');
+    var $villageIdHidden = $('#villageIdHidden');
+    var $originalVillageName = $('#originalVillageName'); 
+    var $loadingIndicator = $('#villageLoadingIndicator'); 
+
+    if ($villageDisplay.length === 0 || $villageDropdown.length === 0 || $villageIdHidden.length === 0) {
+        //console.warn("initializeVillageFieldBehavior: Required elements not found. Skipping binding.");
         return;
     }
 
-    console.log("initializeStatusFieldBehavior: Binding events for", statusFieldSelector);
+    //console.log("initializeVillageFieldBehavior: Binding events for #uvillageDisplay.");
 
-    var currentDisplayStatusText = $statusDisplay.val();
+    // Make sure hidden ID is initialized correctly
+    if (!$villageIdHidden.val()) {
+        $villageIdHidden.val(initialVillageId);
+    }
 
     // --- Click to Edit ---
-    $statusDisplay.off('click').on('click', function() {
-        console.log("Status field clicked! Switching to dropdown.");
+    $villageDisplay.off('click').on('click', function() {
+        console.log("uvillageDisplay clicked → switching to dropdown");
+
         $(this).hide();
-        $statusDropdown.show().val(currentDisplayStatusText).focus();
+        $villageDropdown.hide();
+        $loadingIndicator.show();
+
+        if ($villageDropdown.find('option').length > 1) {
+           // console.log("Villages already loaded, showing dropdown directly.");
+            $loadingIndicator.hide();
+            $villageDropdown.val($villageIdHidden.val());
+            $villageDropdown.show().focus();
+            return;
+        }
+
+        // AJAX fetch
+        $.ajax({
+            url: 'GetBlock',
+            method: 'GET',
+            dataType: 'json',
+            success: function(data) {
+                console.log("Blocks fetched:", data);
+                $loadingIndicator.hide();
+
+                $villageDropdown.empty().append($('<option>', {
+                    value: '',
+                    text: 'Select Any One'
+                }));
+
+                $.each(data, function(i, village) {
+                    $villageDropdown.append($('<option>', {
+                        value: village.bloid,
+                        text: village.blockname
+                    }));
+                });
+
+                $villageDropdown.val($villageIdHidden.val());
+                $villageDropdown.show().focus();
+            },
+            error: function(xhr, status, error) {
+                console.error("AJAX error:", status, error, xhr.responseText);
+                $loadingIndicator.hide();
+                alert("Failed to load list. Please try again later.");
+                $villageDisplay.show();
+            }
+        });
     });
 
     // --- Blur Event ---
-    $statusDropdown.off('blur').on('blur', function() {
-        console.log("Dropdown lost focus. Selected:", $(this).val());
-        var selectedValue = $(this).val();
-        if (selectedValue === "" || selectedValue === currentDisplayStatusText) {
-            $statusDropdown.hide();
-            $statusDisplay.show();
-        }
+    $villageDropdown.off('blur').on('blur', function() {
+        //console.log("Village dropdown lost focus. Keeping current ID:", $villageIdHidden.val());
+
+        const hiddenId = $villageIdHidden.val();
+        const hiddenName = $originalVillageName.val();
+
+        // Just restore the visible display
+        $(this).val(hiddenId);
+        $villageDisplay.val(hiddenName);
+
+        $villageDropdown.hide();
+        $villageDisplay.show();
     });
 
     // --- Change Event ---
-    $statusDropdown.off('change').on('change', function() {
-        var newSelectedValue = $(this).val();
-        if (newSelectedValue !== "") {
-            $statusDisplay.val(newSelectedValue);
-            currentDisplayStatusText = newSelectedValue;
-            console.log("New status selected:", newSelectedValue);
+    $villageDropdown.off('change').on('change', function() {
+        console.log("dropdown value changed!");
+
+        var newSelectedId = $(this).val();
+        var newSelectedName = $(this).find('option:selected').text();
+
+        if (newSelectedId !== "") {
+            $villageDisplay.val(newSelectedName);
+            $villageIdHidden.val(newSelectedId);
+
+            // Keep original name updated → ensures blur/ESC revert to latest valid selection
+            $originalVillageName.val(newSelectedName);
+
+            console.log("New  selected: ID=" + newSelectedId + ", Name=" + newSelectedName);
         } else {
-            $statusDisplay.val($originalStatusValue.val());
-            currentDisplayStatusText = $originalStatusValue.val();
-            console.log("Selected placeholder, reverting to original:", currentDisplayStatusText);
+            // If "Select Any One" chosen, restore last valid
+            $villageDisplay.val($originalVillageName.val());
+            $villageDropdown.val($villageIdHidden.val());
+            console.log("Selected 'Select Any One' → reverting to last valid.");
         }
-        $statusDropdown.hide();
-        $statusDisplay.show();
+
+        $villageDropdown.hide();
+        $villageDisplay.show();
     });
 
-    // --- ESC Key Reset ---
-    $(document).off('keydown.' + statusFieldSelector).on('keydown.' + statusFieldSelector, function(e) {
-        if (e.key === "Escape" && $statusDropdown.is(':visible')) {
-            $statusDropdown.val(currentDisplayStatusText).hide();
-            $statusDisplay.show();
+    // --- ESC Reset ---
+    $(document).off('keydown.villageField').on('keydown.villageField', function(e) {
+        if (e.key === "Escape" && $villageDropdown.is(':visible')) {
+            console.log("Escape pressed → reverting to last valid selection.");
+
+            $villageDropdown.val($villageIdHidden.val());
+            $villageDisplay.val($originalVillageName.val());
+
+            $villageDropdown.hide();
+            $villageDisplay.show();
             e.preventDefault();
         }
     });
 }
 
-function updateblockvalues()
+function updatefloorvalues()
 {
-	
-	let blocid=$("#udepid").val(); 
+	let floid=$("#udepid").val(); 
+	let blocid=$("#villageIdHidden").val(); 
 	let blockname = $("#uabbre").val();
-	let alias=$('#ualias').val();
+	let description1=$('#udescription').val();
 	let sta1=$("#statusField").val();
-	let description1=$("#udescription").val();
 	
-		if(blockname === 'null' || blockname === '' || blockname === null || blockname===0)
+	if(blockname === 'null' || blockname === '' || blockname === null || blockname===0)
 		{
 		$('#uabbre').addClass('green-border');
-	  	alert("Enter proper Block name");
+		$('#villageIdHidden').removeClass('green-border');
+	  	alert("Enter proper Floor name");
 		}
-		else if(alias === 'null' || alias === '' || alias === null || alias===0)
-				{
-				$('#ualias').addClass('green-border');
-				$('#uabbre').removeClass('green-border');
-			  	alert("Enter proper alias");
-				}
-		
-		else if(description1 === 'null' || description1 === '' || description1 === null || description1===0)
+				
+	else if(description1 === 'null' || description1 === '' || description1 === null || description1===0)
 		{
-		$('#ualias').removeClass('green-border');
-		$('#uabbre').removeClass('green-border');
-		$('#udescription').addClass('green-border');
-		  alert("Enter valid description");
-	}
-		
-		else if(sta1 === 'null' || sta1 === '' || sta1 === null || sta1===0)
-		{
-			$('#ualias').removeClass('green-border');
 			$('#uabbre').removeClass('green-border');
-			$('#udescription').removeClass('green-border');
-		$('#uselectstatus').addClass('green-border');
+			$('#villageIdHidden').removeClass('green-border');
+			$('#udescription').addClass('green-border');
+		  alert("Enter valid description");
+		}
+		
+	else if(sta1 === 'null' || sta1 === '' || sta1 === null || sta1===0)
+		{
+			$('#uabbre').removeClass('green-border');
+			$('#villageIdHidden').removeClass('green-border');
+			$('#udescription').addClass('green-border');
 		
 		  alert("Select Proper Status");
-	}
+		}
 			
-		else if(blocid === 'null' || blocid === '' || blocid === null)
+	else if(blocid === 'null' || blocid === '' || blocid === null)
 		{
-			$('#ualias').removeClass('green-border');
 			$('#uabbre').removeClass('green-border');
+			$('#villageIdHidden').removeClass('green-border');
 			$('#udescription').removeClass('green-border');
-			$('#uselectstatus').removeClass('green-border');
 			
 		  alert("Refresh the page and try again");
 		}
 		else{
-			    dataString1="gblockid="+blocid+"&blockname="+blockname+"&alias="+alias+"&description="+description1+"&depstatus="+sta1;
+			    dataString1="gblockid="+blocid+"&floorname="+blockname+"&description="+description1+"&depstatus="+sta1+"&floid="+floid;
 			    $.ajax({
 		        type:"POST",
-		        url:"UpdateBlockSettings",
+		        url:"UpdateFloorSettings",
 		        async: true,
 		        data: dataString1,
 		        success: function(data){
 				isFormValid1=data;
-		        	 $("#updateyearbtn").attr("disabled", true);
+		        $("#updateyearbtn").attr("disabled", true);
 		        	       $('.content-wrapper').html(data);
 						   $('html, body').animate({
 						   scrollTop: $el.offset().top - 100 // adjust offset for header
@@ -1110,13 +1146,13 @@ function updateblockvalues()
 		}
 }
 
-function deleteblock(id) 
+function deletefloor(id) 
 {
     if (confirm("Are you sure?, Do you want to delete this?")) {
     	var value=id;
     	
     		$.ajax({
-    		url:"DeleteBlockSettings",
+    		url:"DeleteFloorSettings",
     		type:"post",
     		data:"values="+value,
     		async: false,
@@ -2158,11 +2194,11 @@ function initializeVillageFieldBehavior(initialVillageId) {
 
         // AJAX fetch
         $.ajax({
-            url: 'GetVillagesAjax',
+            url: 'GetBlock',
             method: 'GET',
             dataType: 'json',
             success: function(data) {
-                console.log("Villages fetched:", data);
+                console.log("Blocks fetched:", data);
                 $loadingIndicator.hide();
 
                 $villageDropdown.empty().append($('<option>', {
@@ -2172,8 +2208,8 @@ function initializeVillageFieldBehavior(initialVillageId) {
 
                 $.each(data, function(i, village) {
                     $villageDropdown.append($('<option>', {
-                        value: village.villid,
-                        text: village.villagename
+                        value: village.bloid,
+                        text: village.blockname
                     }));
                 });
 

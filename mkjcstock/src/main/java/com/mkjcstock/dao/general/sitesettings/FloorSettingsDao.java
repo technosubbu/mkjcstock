@@ -94,27 +94,30 @@ public class FloorSettingsDao {
 	    }
 		
 		public List<FloorSettingsBean> getAllFloorNamelist(FloorSettingsBean bb) {
+			System.out.println("floid: "+bb.getFloid());
 	        List<FloorSettingsBean> baseClasses = new ArrayList<>();
-	        StringBuilder sqlBuilder = new StringBuilder("select f.bloid,f.floid,b.blockname,f.floorname,f.floorcode,"
-	        		+ "f.alias,b.blockcode,f.description,f.status from floor as f join block as b where f.bloid=b.bloid");
+	        StringBuilder sqlBuilder = new StringBuilder("select f.bloid as bloid,f.floid as floid,"
+	        		+ "b.blockname as blockname,f.floorname as floorname,f.floorcode as floorcode,"
+	        		+ "f.alias as alias,b.blockcode as blockcode,f.description as description,f.status as status"
+	        		+ " from floor as f join block as b on f.bloid=b.bloid");
 	        List<String> conditions = new ArrayList<>();
 	        List<Object> parameters = new ArrayList<>();
 
 	        if (bb != null) {
 	            if (bb.getBloid() != null && !bb.getBloid().isEmpty()) {
-	                conditions.add("f.bloid = ?");
+	                conditions.add("bloid = ?");
 	                parameters.add(bb.getBloid());
 	            }
 	            if (bb.getFloid() != null && !bb.getFloid().isEmpty()) {
-	                conditions.add("f.floid = ?");
+	                conditions.add("floid = ?");
 	                parameters.add(bb.getFloid());
 	            }
 	            if (bb.getFloorname() != null && !bb.getFloorname().isEmpty()) {
-	                conditions.add("f.floorname = ?");
+	                conditions.add("floorname = ?");
 	                parameters.add(bb.getFloorname());
 	            }
 	            if (bb.getFloorcode() != null && !bb.getFloorcode().isEmpty()) {
-	                conditions.add("f.floorcode = ?");
+	                conditions.add("floorcode = ?");
 	                parameters.add(bb.getFloorcode());
 	            }
 	            if (bb.getStatus() != null && !bb.getStatus().isEmpty()) {
@@ -126,13 +129,15 @@ public class FloorSettingsDao {
 	                parameters.add(bb.getAlias()); 
 	            }
 	            if (bb.getBlockname() != null && !bb.getBlockname().isEmpty()) {
-	                conditions.add("block = ?"); 
+	                conditions.add("blockname = ?"); 
 	                parameters.add(bb.getBlockname()); 
 	            }
 	        	}
 
 	        if (!conditions.isEmpty()) {
 	            sqlBuilder.append(" where ").append(String.join(" and ", conditions));
+	            System.out.println("Final SQL: " + sqlBuilder.toString());
+	            System.out.println("Parameters: " + parameters);
 	        }
 
 	        try (Connection cn = new DBConnection().getconnection();
@@ -144,15 +149,15 @@ public class FloorSettingsDao {
 	            try (ResultSet rs = s.executeQuery()) {
 	                while (rs.next()) {
 	                	FloorSettingsBean currentBb = new FloorSettingsBean();
-	                	currentBb.setFloid(rs.getString("f.floid"));
-	                	currentBb.setBloid(rs.getString("f.bloid"));
-	                    currentBb.setBlockname(rs.getString("b.blockname"));
-	                    currentBb.setFloorname(rs.getString("f.floorname"));
-	                    currentBb.setFloorcode(rs.getString("f.floorcode"));
-	                    currentBb.setBlockcode(rs.getString("b.blockcode"));
-	                    currentBb.setAlias(rs.getString("f.alias"));
-	                    currentBb.setDescription(rs.getString("f.description"));
-	                    currentBb.setStatus(rs.getString("f.status"));
+	                	currentBb.setFloid(rs.getString("floid"));
+	                	currentBb.setBloid(rs.getString("bloid"));
+	                    currentBb.setBlockname(rs.getString("blockname"));
+	                    currentBb.setFloorname(rs.getString("floorname"));
+	                    currentBb.setFloorcode(rs.getString("floorcode"));
+	                    currentBb.setBlockcode(rs.getString("blockcode"));
+	                    currentBb.setAlias(rs.getString("alias"));
+	                    currentBb.setDescription(rs.getString("description"));
+	                    currentBb.setStatus(rs.getString("status"));
 	                    baseClasses.add(currentBb);
 	                }
 	            }
@@ -384,7 +389,7 @@ public class FloorSettingsDao {
 
 			        // Use try-with-resources for automatic closing of Connection and PreparedStatement
 			        try (
-			             PreparedStatement ps = connection.prepareStatement("delete from Floor where floid=?")) {
+			             PreparedStatement ps = connection.prepareStatement("delete from floor where floid=?")) {
 
 			            connection.setAutoCommit(false); // Start transaction
 

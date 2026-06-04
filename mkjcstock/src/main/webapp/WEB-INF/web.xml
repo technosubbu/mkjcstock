@@ -217,6 +217,26 @@
     <url-pattern>/portal/AddFloorSettings</url-pattern>
   </servlet-mapping>
   
+  <servlet>
+    <description></description>
+    <display-name>UpdateFloorSettings</display-name>
+    <servlet-name>UpdateFloorSettings</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.sitesettings.floor.UpdateFloorSettings</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>UpdateFloorSettings</servlet-name>
+    <url-pattern>/portal/UpdateFloorSettings</url-pattern>
+  </servlet-mapping>
   
+  <servlet>
+    <description></description>
+    <display-name>DeleteFloorSettings</display-name>
+    <servlet-name>DeleteFloorSettings</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.sitesettings.floor.DeleteFloorSettings</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>DeleteFloorSettings</servlet-name>
+    <url-pattern>/portal/DeleteFloorSettings</url-pattern>
+  </servlet-mapping>
   
 </web-app>

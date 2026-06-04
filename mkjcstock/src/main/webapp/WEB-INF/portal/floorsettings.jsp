@@ -162,8 +162,7 @@ if (getdelmessage !=null) {
             
                       <div class="form-group">
                       <label for="blockname">BLOCK NAME<span>**</span></label>
-                      
-            			
+                                  			
             			<select class="form-control" id="blockname" name="blockname">
         				<option value="">Select Any One</option>
         					<% 
@@ -241,11 +240,11 @@ while(itr.hasNext())
                       <td><%=sb.getFloorname() %></td>
                       <td><%=sb.getDescription() %></td>
                       <td><span><%=sb.getStatus() %></span></td>
-                      <td><button class="btn btn-info" id="<%=sb.getBloid() %>" data-toggle="modal" 
+                      <td><button class="btn btn-info" id="<%=sb.getFloid() %>" data-toggle="modal" 
                       data-target="#updatefloor-modal" onclick="updatefloor(this.id)">
                     <i class="fas fa-edit"></i> update
                   </button>
-                  <button class="btn btn-warning" id="<%=sb.getBloid() %>" onclick="deleteblock(this.id)">
+                  <button class="btn btn-warning" id="<%=sb.getFloid() %>" onclick="deletefloor(this.id)">
                     <i class="fas fa-times"></i> delete
                   </button></td>
                     </tr>

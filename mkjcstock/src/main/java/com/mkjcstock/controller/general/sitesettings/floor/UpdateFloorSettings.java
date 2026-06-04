@@ -14,8 +14,6 @@ import org.apache.logging.log4j.Logger;
 import com.mkjcstock.bean.general.sitesettings.floor.FloorSettingsBean;
 import com.mkjcstock.service.general.sitesettings.floor.FloorSettingsService;
 
-
-
 @WebServlet("/UpdateFloorSettings")
 public class UpdateFloorSettings extends HttpServlet {
     private static final long serialVersionUID = 1L;
@@ -27,14 +25,12 @@ public class UpdateFloorSettings extends HttpServlet {
     }
 
     protected void doPost(HttpServletRequest request, HttpServletResponse response) {
-
     	FloorSettingsService bs = new FloorSettingsService();
     	FloorSettingsBean bb = new FloorSettingsBean();
     	String jspPath = "/WEB-INF/portal/floorsettings.jsp";
     	RequestDispatcher dispatcher = request.getRequestDispatcher(jspPath);
-    	
-    	try{
-        String a = request.getParameter("gbloid");
+    	 	try{
+        String a = request.getParameter("gblockid");
         String b = request.getParameter("floorname");
         String c = request.getParameter("description");
         String d = request.getParameter("depstatus");

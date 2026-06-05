@@ -1167,10 +1167,228 @@ function deletefloor(id)
     return false;
 }
 
+function roompurpose()
+{
+	$.ajax({
+		            url: "UpdateAcademicFileHandler", 
+		            type: "POST",
+		            data: {
+		                page: "roompurposesettings",
+		                },
+		            success: function(data){
+		              	$('.content-wrapper').html(data);
+		             	},
+		            error: function(xhr, status, error) {
+		                console.error("AJAX Error:", error);
+		                alert("Could not load form.");
+		            }
+		        });
+}
 
+function createroompurpose()
+{
+	let roompurpose=$('#roompurpose').val();
+	let description=$('#description').val();
+	if(roompurpose === 'null' || roompurpose === '' || roompurpose === null || roompurpose===0)
+		{
+		$('#roompurpose').addClass('green-border');
+		$('#blockname').removeClass('green-border');
+		alert("Enter Room Purpose");
+		}
+		
+	else if(description === 'null' || description=== '' || description=== null || description===0)
+		{
+		$('#roompurpose').removeClass('green-border');
+		$('#udescription').addClass('green-border');
+		alert("Enter valid description");
+		}
+	$.ajax({
+		url:"AddRoomPurposeSettings",
+		type:"post",
+		data:{
+			roompurpose:roompurpose,
+			description:description
+		},
+		success: function(data){
+		  
+		       $('.content-wrapper').html(data);
+			   },
+		error:function(error){
+			console.log('error shown');
+		}
+	})
+	}
+	
+	function updateroompurpose(value){
+	           var depid = value;  
+			        
+			$.ajax({
+			       url: "UpdateAcademicFileHandler", // This targets your servlet
+			       type: "POST",
+			       data: {
+			                page: "updateroompurposecontent", // This tells the servlet which content you need
+			                upacaid: depid        // This passes the ID of the academic year to update
+			             },
+	        
+	            success: function(data){
+					console.log("AJAX Response:", data);
+	                $("#updatedeptmodalbodycontent").html(data);
+					initializeStatusFieldBehavior();
+					//initializeVillageFieldBehavior();
+					$('#updateacademicyear-modal').modal('show'); 
+	            },
+	            error: function(xhr, status, error) {
+	                console.error("AJAX Error:", error);
+	                alert("Could not load form.");
+	            }
+	        });
+	   }
 
+	   function updateroompurposevalues()
+	   {
+	   	let rpid=$("#udepid").val(); 
+	   	let roompurose = $("#uabbre").val();
+	   	let description1=$('#udescription').val();
+	   	let sta1=$("#statusField").val();
+	   	console.log("rpid: "+rpid);
+	   	if(roompurose === 'null' || roompurose === '' || roompurose === null || roompurose===0)
+	   		{
+	   		$('#uabbre').addClass('green-border');
+	   		alert("Enter proper Room Purpose");
+	   		}
+	   				
+	   	else if(description1 === 'null' || description1 === '' || description1 === null || description1===0)
+	   		{
+	   			$('#uabbre').removeClass('green-border');
+	   			$('#udescription').addClass('green-border');
+	   		    alert("Enter valid description");
+	   		}
+	   		
+	   	else if(sta1 === 'null' || sta1 === '' || sta1 === null || sta1===0)
+	   		{
+	   			$('#uabbre').removeClass('green-border');
+	   			$('#udescription').removeClass('green-border');
+	   			$('#statusField').addClass('green-border');
+	   		
+	   		  alert("Select Proper Status");
+	   		}
+	   			
+	   	else if(rpid === 'null' || rpid === '' || rpid === null)
+	   		{
+	   			$('#uabbre').removeClass('green-border');
+	   			$('#villageIdHidden').removeClass('green-border');
+	   			$('#udescription').removeClass('green-border');
+	   			
+	   		  alert("Refresh the page and try again");
+	   		}
+	   		else{
+	   			    dataString1="grpid="+rpid+"&roompurose="+roompurose+"&description="+description1+"&sta1="+sta1;
+	   			    $.ajax({
+	   		        type:"POST",
+	   		        url:"UpdateRoomPurposeSettings",
+	   		        async: true,
+	   		        data: dataString1,
+	   		        success: function(data){
+	   				isFormValid1=data;
+	   		        $("#updateyearbtn").attr("disabled", true);
+	   		        $('.content-wrapper').html(data);
+	   				$('html, body').animate({
+	   				scrollTop: $el.offset().top - 100 // adjust offset for header
+	   				}, 400);
+	   		   }
+	   		 });
+	   		}
+	   }
+	   
+	   function deleteroompurpose(id) 
+	   {
+	       if (confirm("Are you sure?, Do you want to delete this?")) {
+	       	var value=id;
+	       		$.ajax({
+	       		url:"DeleteRoomPurposeSettings",
+	       		type:"post",
+	       		data:"values="+value,
+	       		async: false,
+	       		success:function(data){
+	   			$(".content-wrapper").html(data);
+	   			$('html, body').animate({
+	   			    scrollTop: $el.offset().top - 100 // adjust offset for header
+	   			    }, 400);
+	       			}
+	       			});
+	       }
+	       return false;
+	   }
+	   	   
+	   
+	   function roomsettings()
+	   {
+	   	$.ajax({
+	   		            url: "UpdateAcademicFileHandler", 
+	   		            type: "POST",
+	   		            data: {
+	   		                page: "roomsettings",
+	   		                },
+	   		            success: function(data){
+	   		              	$('.content-wrapper').html(data);
+	   		             	},
+	   		            error: function(xhr, status, error) {
+	   		                console.error("AJAX Error:", error);
+	   		                alert("Could not load form.");
+	   		            }
+	   		        });
+	   }
+	   
+	   
+	   $(function () {
 
+	       // When Academic Year is changed
+	       $(document).on('change', '.getfloorbafloor', function () {
+	       	let statusvalue="active";
+	          
+	           const blockid = $('#blockname').val();
+	           
+	           // Reset dependent dropdown
+	           $('#floorname')
+	               .empty()
+	               .append('<option value="">Loading...</option>');
 
+	           if (!blockid) return;
+
+	           // AJAX → fetch dependent data
+	           $.ajax({
+	               url: 'GetFloorBlockBasedAjax',
+	               type: 'GET',
+	               dataType: 'json',
+	               data: { blockid: blockid,
+	               	statusvalue:statusvalue},
+	               success: function (data) {
+
+	                   const $class = $('#floorname');
+	                   $class.empty()
+	                         .append('<option value="">Select Floor</option>');
+
+	                   $.each(data, function (_, cls) {
+	                       $class.append(
+	                           `<option value="${cls.floid}">
+	                          
+	                               ${cls.floorname}
+	                            </option>`
+	                       );
+	                   });
+
+	                   /*$class.prop('disabled', false);*/
+	               },
+	               error: function () {
+	                   alert("Failed to load floors");
+	               }
+	           });
+	       });
+
+	   });
+	   
+	   
+	   
 $(document).ready(function () {  
     $(document).off("click", "#villageortown").on("click", "#villageortown", function(e){
 
@@ -1273,6 +1491,8 @@ function updatevillageortown(value){
         });
   
 }
+
+
 
 function updatevillagename()
 {

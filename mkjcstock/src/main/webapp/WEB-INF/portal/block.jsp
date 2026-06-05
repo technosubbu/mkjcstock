@@ -121,9 +121,18 @@ if (getdelmessage !=null) {
                   </button>
 </div>
 </div>
+
 <div class="card-tools">
 <div class="col">
-    <button type="button" class="btn btn-secondary" data-toggle="modal" data-target="#adddept-modal">
+    <button type="button" class="btn btn-secondary" onclick="roompurpose()">
+                    <i class="fas fa-plus"></i> Room Purpose
+                  </button>
+</div>
+</div>
+
+<div class="card-tools">
+<div class="col">
+    <button type="button" class="btn btn-secondary" onclick="roomsettings()">
                     <i class="fas fa-plus"></i> Room
                   </button>
 </div>

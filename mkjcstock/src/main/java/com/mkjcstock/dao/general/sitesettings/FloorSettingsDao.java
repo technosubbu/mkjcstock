@@ -94,9 +94,9 @@ public class FloorSettingsDao {
 	    }
 		
 		public List<FloorSettingsBean> getAllFloorNamelist(FloorSettingsBean bb) {
-			System.out.println("floid: "+bb.getFloid());
+			
 	        List<FloorSettingsBean> baseClasses = new ArrayList<>();
-	        StringBuilder sqlBuilder = new StringBuilder("select f.bloid as bloid,f.floid as floid,"
+	        StringBuilder sqlBuilder = new StringBuilder("select b.bloid as bloid,f.floid as floid,"
 	        		+ "b.blockname as blockname,f.floorname as floorname,f.floorcode as floorcode,"
 	        		+ "f.alias as alias,b.blockcode as blockcode,f.description as description,f.status as status"
 	        		+ " from floor as f join block as b on f.bloid=b.bloid");
@@ -105,31 +105,31 @@ public class FloorSettingsDao {
 
 	        if (bb != null) {
 	            if (bb.getBloid() != null && !bb.getBloid().isEmpty()) {
-	                conditions.add("bloid = ?");
+	                conditions.add(" b.bloid = ?");
 	                parameters.add(bb.getBloid());
 	            }
 	            if (bb.getFloid() != null && !bb.getFloid().isEmpty()) {
-	                conditions.add("floid = ?");
+	                conditions.add(" floid = ?");
 	                parameters.add(bb.getFloid());
 	            }
 	            if (bb.getFloorname() != null && !bb.getFloorname().isEmpty()) {
-	                conditions.add("floorname = ?");
+	                conditions.add(" floorname = ?");
 	                parameters.add(bb.getFloorname());
 	            }
 	            if (bb.getFloorcode() != null && !bb.getFloorcode().isEmpty()) {
-	                conditions.add("floorcode = ?");
+	                conditions.add(" floorcode = ?");
 	                parameters.add(bb.getFloorcode());
 	            }
 	            if (bb.getStatus() != null && !bb.getStatus().isEmpty()) {
-	                conditions.add("status = ?"); 
+	                conditions.add("f.status = ?"); 
 	                parameters.add(bb.getStatus()); 
 	            }
 	            if (bb.getAlias() != null && !bb.getAlias().isEmpty()) {
-	                conditions.add("alias = ?"); 
+	                conditions.add(" alias = ?"); 
 	                parameters.add(bb.getAlias()); 
 	            }
 	            if (bb.getBlockname() != null && !bb.getBlockname().isEmpty()) {
-	                conditions.add("blockname = ?"); 
+	                conditions.add(" blockname = ?"); 
 	                parameters.add(bb.getBlockname()); 
 	            }
 	        	}

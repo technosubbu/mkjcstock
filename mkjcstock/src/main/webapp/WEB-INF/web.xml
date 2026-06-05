@@ -239,4 +239,49 @@
     <url-pattern>/portal/DeleteFloorSettings</url-pattern>
   </servlet-mapping>
   
+  <servlet>
+    <description></description>
+    <display-name>AddRoomPurposeSettings</display-name>
+    <servlet-name>AddRoomPurposeSettings</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.sitesettings.roompurpose.AddRoomPurposeSettings</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>AddRoomPurposeSettings</servlet-name>
+    <url-pattern>/portal/AddRoomPurposeSettings</url-pattern>
+  </servlet-mapping>
+  
+  <servlet>
+    <description></description>
+    <display-name>UpdateRoomPurposeSettings</display-name>
+    <servlet-name>UpdateRoomPurposeSettings</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.sitesettings.roompurpose.UpdateRoomPurposeSettings</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>UpdateRoomPurposeSettings</servlet-name>
+    <url-pattern>/portal/UpdateRoomPurposeSettings</url-pattern>
+  </servlet-mapping>
+  
+  <servlet>
+    <description></description>
+    <display-name>DeleteRoomPurposeSettings</display-name>
+    <servlet-name>DeleteRoomPurposeSettings</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.sitesettings.roompurpose.DeleteRoomPurposeSettings</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>DeleteRoomPurposeSettings</servlet-name>
+    <url-pattern>/portal/DeleteRoomPurposeSettings</url-pattern>
+  </servlet-mapping>
+  
+  
+  <servlet>
+    <description></description>
+    <display-name>GetFloorBlockBasedAjax</display-name>
+    <servlet-name>GetFloorBlockBasedAjax</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.sitesettings.floor.GetFloorBlockBasedAjax</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>GetFloorBlockBasedAjax</servlet-name>
+    <url-pattern>/portal/GetFloorBlockBasedAjax</url-pattern>
+  </servlet-mapping>
+  
 </web-app>

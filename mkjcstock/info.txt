@@ -14,7 +14,7 @@ description varchar(300),status varchar(20));
 create table room(romid int(3)primary key auto_increment, bloid int(3),floid int(3),
 rpid int(3),roomnumber varchar(5),status varchar(20),description varchar(300),
 foreign key(bloid) references block(bloid),foreign key(floid) references floor(floid),
-foreign key(rpid) references roompurpose(rpid));
+foreign key(rpid) references purposeofroom(rpid));
 
 create table cabin(cabid int(3)primary key auto_increment,bloid int(3),floid int(3),rpid int(3),romid int(3),
 cabinname varchar(200),description varchar(300),status varchar(30),foreign key(bloid) references block(bloid),

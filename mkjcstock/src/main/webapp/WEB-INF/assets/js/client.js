@@ -1376,8 +1376,7 @@ function createroompurpose()
 	                            </option>`
 	                       );
 	                   });
-
-	                   /*$class.prop('disabled', false);*/
+                   
 	               },
 	               error: function () {
 	                   alert("Failed to load floors");
@@ -1387,8 +1386,173 @@ function createroompurpose()
 
 	   });
 	   
+	   function createroomnumber()
+	   {
+		let blockname=$('#blockname').val();
+		let floorname=$('#floorname').val();
+	   	let roompurpose=$('#roompurpose').val();
+		let roomnumber=$('#roomnumber').val();
+	   	let description=$('#description').val();
+		
+		if(blockname === 'null' || blockname === '' || blockname === null || blockname===0)
+		    {
+			$('#blockname').addClass('green-border');
+			alert("Select proper Block");
+			}
+		
+	    else if(floorname === 'null' || floorname === '' || floorname === null || floorname===0)
+	   		{
+	   		$('#floorname').addClass('green-border');
+	   		$('#blockname').removeClass('green-border');
+	   		alert("Select proper floorname");
+	   		}
+		else if(roompurpose === 'null' || roompurpose=== '' || roompurpose=== null || roompurpose===0)
+			{
+			$('#floorname').removeClass('green-border');
+			$('#blockname').removeClass('green-border');
+			$('#roompurpose').addClass('green-border');
+			$('#udescription').removeClass('green-border');
+			alert("Select proper purpose of room");
+			}
+		else if(roomnumber === 'null' || roomnumber=== '' || roomnumber=== null || roomnumber===0)
+			{
+			$('#floorname').removeClass('green-border');
+			$('#blockname').removeClass('green-border');
+			$('#roompurpose').removeClass('green-border');
+			$('#roomnumber').addClass('green-border');
+			alert("Enter room number like 01 or 10 or 100");
+			}	
+	    else if(description === 'null' || description=== '' || description=== null || description===0)
+	   		{
+			$('#floorname').removeClass('green-border');
+			$('#blockname').removeClass('green-border');
+			$('#roompurpose').removeClass('green-border');
+			$('#roomnumber').removeClass('green-border');
+	   		$('#description').addClass('green-border');
+	   		alert("Enter valid description");
+	   		}
+	   	$.ajax({
+	   		url:"AddRoomSettings",
+	   		type:"post",
+	   		data:{
+	   			blockname:blockname,
+	   			floorname:floorname,
+				roompurpose:roompurpose,
+				roomnumber:roomnumber,
+				description:description
+	   		},
+	   		success: function(data){
+	   		  $('.content-wrapper').html(data);
+	   			},
+	   		error:function(error){
+	   			console.log('error shown');
+	   			}
+	   			})
+	   		}
 	   
-	   
+			function updateroomnumber(value){
+				console.log("updated value: "+value);
+				           var depid = value;  
+						        
+						$.ajax({
+						       url: "UpdateAcademicFileHandler", // This targets your servlet
+						       type: "POST",
+						       data: {
+						                page: "updateroomnumbercontent", // This tells the servlet which content you need
+						                upacaid: depid        // This passes the ID of the academic year to update
+						             },
+				        
+				            success: function(data){
+								console.log("AJAX Response:", data);
+				                $("#updatedeptmodalbodycontent").html(data);
+								initializeStatusFieldBehavior();
+								//initializeVillageFieldBehavior();
+								$('#updateacademicyear-modal').modal('show'); 
+				            },
+				            error: function(xhr, status, error) {
+				                console.error("AJAX Error:", error);
+				                alert("Could not load form.");
+				            }
+				        });
+				   }			
+			
+				   function getupdateroomnumbervalues()
+				   	   {
+				   	   	let rpid=$("#udepid").val(); 
+				   	   	let roompurose = $("#uabbre").val();
+				   	   	let description1=$('#udescription').val();
+				   	   	let sta1=$("#statusField").val();
+				   	  
+				   	   	if(roompurose === 'null' || roompurose === '' || roompurose === null || roompurose===0)
+				   	   		{
+				   	   		$('#uabbre').addClass('green-border');
+				   	   		alert("Enter proper Room Purpose");
+				   	   		}
+				   	   				
+				   	   	else if(description1 === 'null' || description1 === '' || description1 === null || description1===0)
+				   	   		{
+				   	   			$('#uabbre').removeClass('green-border');
+				   	   			$('#udescription').addClass('green-border');
+				   	   		    alert("Enter valid description");
+				   	   		}
+				   	   		
+				   	   	else if(sta1 === 'null' || sta1 === '' || sta1 === null || sta1===0)
+				   	   		{
+				   	   			$('#uabbre').removeClass('green-border');
+				   	   			$('#udescription').removeClass('green-border');
+				   	   			$('#statusField').addClass('green-border');
+				   	   		
+				   	   		  alert("Select Proper Status");
+				   	   		}
+				   	   			
+				   	   	else if(rpid === 'null' || rpid === '' || rpid === null)
+				   	   		{
+				   	   			$('#uabbre').removeClass('green-border');
+				   	   			$('#villageIdHidden').removeClass('green-border');
+				   	   			$('#udescription').removeClass('green-border');
+				   	   			
+				   	   		  alert("Refresh the page and try again");
+				   	   		}
+				   	   		else{
+				   	   			    dataString1="groomid="+rpid+"&&description="+description1+"&sta1="+sta1;
+				   	   			    $.ajax({
+				   	   		        type:"POST",
+				   	   		        url:"UpdateRoomSettings",
+				   	   		        async: true,
+				   	   		        data: dataString1,
+				   	   		        success: function(data){
+				   	   				isFormValid1=data;
+				   	   		        $("#updateyearbtn").attr("disabled", true);
+				   	   		        $('.content-wrapper').html(data);
+				   	   				$('html, body').animate({
+				   	   				scrollTop: $el.offset().top - 100 // adjust offset for header
+				   	   				}, 400);
+				   	   		   }
+				   	   		 });
+				   	   		}
+				   	   }
+				   
+					   function deleteroomnumber(id) 
+					   	   {
+					   	       if (confirm("Are you sure?, Do you want to delete this?")) {
+					   	       	var value=id;
+					   	       		$.ajax({
+					   	       		url:"DeleteRoomSettings",
+					   	       		type:"post",
+					   	       		data:"values="+value,
+					   	       		async: false,
+					   	       		success:function(data){
+					   	   			$(".content-wrapper").html(data);
+					   	   			$('html, body').animate({
+					   	   			    scrollTop: $el.offset().top - 100 // adjust offset for header
+					   	   			    }, 400);
+					   	       			}
+					   	       			});
+					   	       }
+					   	       return false;
+					   	   }			   
+					   
+					   
 $(document).ready(function () {  
     $(document).off("click", "#villageortown").on("click", "#villageortown", function(e){
 

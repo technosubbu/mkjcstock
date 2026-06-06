@@ -271,8 +271,7 @@
     <servlet-name>DeleteRoomPurposeSettings</servlet-name>
     <url-pattern>/portal/DeleteRoomPurposeSettings</url-pattern>
   </servlet-mapping>
-  
-  
+    
   <servlet>
     <description></description>
     <display-name>GetFloorBlockBasedAjax</display-name>
@@ -284,4 +283,37 @@
     <url-pattern>/portal/GetFloorBlockBasedAjax</url-pattern>
   </servlet-mapping>
   
+  <servlet>
+    <description></description>
+    <display-name>AddRoomSettings</display-name>
+    <servlet-name>AddRoomSettings</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.sitesettings.room.AddRoomSettings</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>AddRoomSettings</servlet-name>
+    <url-pattern>/portal/AddRoomSettings</url-pattern>
+  </servlet-mapping>
+  
+  <servlet>
+    <description></description>
+    <display-name>UpdateRoomSettings</display-name>
+    <servlet-name>UpdateRoomSettings</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.sitesettings.room.UpdateRoomSettings</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>UpdateRoomSettings</servlet-name>
+    <url-pattern>/portal/UpdateRoomSettings</url-pattern>
+  </servlet-mapping>
+  
+  <servlet>
+    <description></description>
+    <display-name>DeleteRoomSettings</display-name>
+    <servlet-name>DeleteRoomSettings</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.sitesettings.room.DeleteRoomSettings</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>DeleteRoomSettings</servlet-name>
+    <url-pattern>/portal/DeleteRoomSettings</url-pattern>
+  </servlet-mapping>
+ 
 </web-app>

@@ -1,3 +1,4 @@
+<%@page import="com.mkjcstock.service.general.sitesettings.room.RoomSettingsService"%>
 <%@page import="com.mkjcstock.bean.general.sitesettings.floor.FloorSettingsBean"%>
 <%@page import="com.mkjcstock.service.general.sitesettings.floor.FloorSettingsService"%>
 <%@page import="com.mkjcstock.bean.general.sitesettings.block.BlockSettingsBean"%>
@@ -144,9 +145,6 @@ if (getdelmessage !=null) {
 </div>
           </div>
             </div>
-                  
-            
-            
           </div>
           
 <div id="adddept-modal" class="modal fade" id="modal-default" data-backdrop="false" tabindex="-1" aria-hidden="true">
@@ -219,10 +217,10 @@ if (getdelmessage !=null) {
                       </div>
             
                       <div class="form-group">
-                      <label for="roompurpose">Room Number<span>**</span></label>
-                      <input type="text" class="form-control" id="roompurpose" name="roompurpose" 
-                      placeholder="Enter Room Purpose" 
-                      maxlength="299" title="Room Purpose" required value="">
+                      <label for="roomnumber">Room Number<span>**</span></label>
+                      <input type="text" class="form-control" id="roomnumber" name="roomnumber" 
+                      placeholder="23 or 3" 
+                      maxlength="6" title="Room Purpose" required value="">
                       </div>
                                         
                       <div class="form-group">
@@ -235,7 +233,7 @@ if (getdelmessage !=null) {
               
             <div class="modal-footer justify-content-between">
               <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
-              <input type="button" class="btn btn-primary" value="Add" onclick="createroompurpose()">
+              <input type="button" class="btn btn-primary" value="Add" onclick="createroomnumber()">
             </div> 
               </form>
               </div>
@@ -262,8 +260,9 @@ if (getdelmessage !=null) {
                   <tbody id="tbodyid">
                     <%! int x = 1; %>
                       <%int count=0; %>
-                  <% RoomPurposeSettingsService ss=new RoomPurposeSettingsService();
-     List<RoomSettingsBean> l=ss.getRoomList();
+                  <% RoomSettingsService ss=new RoomSettingsService();
+                  RoomSettingsBean bbean=new RoomSettingsBean();
+     List<RoomSettingsBean> l=ss.getRoomNumberList(bbean);
 Iterator<RoomSettingsBean> itr=l.listIterator();
 while(itr.hasNext())
 {
@@ -279,10 +278,10 @@ while(itr.hasNext())
                       <td><%=sb.getDescription() %></td>
                       <td><span><%=sb.getStatus() %></span></td>
                       <td><button class="btn btn-info" id="<%=sb.getRomid() %>" data-toggle="modal" 
-                      data-target="#updatefloor-modal" onclick="updateroompurpose(this.id)">
+                      data-target="#updatefloor-modal" onclick="updateroomnumber(this.id)">
                     <i class="fas fa-edit"></i> update
                   </button>
-                  <button class="btn btn-warning" id="<%=sb.getRomid() %>" onclick="deleteroompurpose(this.id)">
+                  <button class="btn btn-warning" id="<%=sb.getRomid() %>" onclick="deleteroomnumber(this.id)">
                     <i class="fas fa-times"></i> delete
                   </button></td>
                     </tr>
@@ -301,7 +300,7 @@ while(itr.hasNext())
           <div class="modal-content">
             <form class="updatedepartment" name="updatedepartment" method="post" action="">
                 <div class="modal-header">
-              <h4 class="modal-title">Update Floor</h4> <%-- Changed from "Update Department" --%>
+              <h4 class="modal-title">Update Room Number</h4> <%-- Changed from "Update Department" --%>
               <button type="button" class="close" data-dismiss="modal" aria-label="Close">
               <span aria-hidden="true">&times;</span>
               </button>
@@ -312,7 +311,7 @@ while(itr.hasNext())
             
             <div class="modal-footer justify-content-between">
               <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
-              <input type="button"  class="btn btn-primary" value="Update" onclick="updateroompurposevalues()">
+              <input type="button"  class="btn btn-primary" value="Update" onclick="getupdateroomnumbervalues()">
             </div> 
             </form>
               </div>

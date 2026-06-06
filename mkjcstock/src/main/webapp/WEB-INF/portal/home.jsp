@@ -338,21 +338,7 @@ if(cokname==null)
                  <p>SITE SETTINGS</p>
                  </a>
                  </li>
-                
-                <li class="nav-item" onclick="floorpage()">
-                <a href="#" class="nav-link">
-                    <i class="far fa-circle nav-icon"></i>
-                  <p>FLOOR</p>
-                </a>
-                </li>
-                
-                <li class="nav-item" id="classes">
-                <a href="#" class="nav-link">
-                    <i class="far fa-circle nav-icon"></i>
-                  <p>ROOM</p>
-                </a>
-                </li>
-                
+                   
                 <li class="nav-item" id="studentcategory">
                 <a href="#" class="nav-link">
                     <i class="far fa-circle nav-icon"></i>

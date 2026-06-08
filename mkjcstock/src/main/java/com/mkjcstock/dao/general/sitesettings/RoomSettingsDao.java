@@ -165,6 +165,7 @@ public class RoomSettingsDao {
 	                    currentBb.setAlias(rs.getString("alias"));
 	                    currentBb.setDescription(rs.getString("description"));
 	                    currentBb.setStatus(rs.getString("status"));
+	                    currentBb.setRpid(rs.getString("rpid"));
 	                    baseClasses.add(currentBb);
 	                }
 	            }
@@ -173,6 +174,270 @@ public class RoomSettingsDao {
 	        }
 	        return baseClasses;
 	    	}
+		
+public List<RoomSettingsBean> getRoomNumberPurposelist(RoomSettingsBean bb) {
+			
+	        List<RoomSettingsBean> baseClasses = new ArrayList<>();
+	        StringBuilder sqlBuilder = new StringBuilder("select r.romid as roomid,r.bloid as bloid,r.roomnumber as roomnumber,"
+	        		+ "f.floid as floid,rp.roompurpose as purposeofroom,r.status as roomstatus,r.rpid as rpid,"
+	        		+ "b.blockname as blockname,f.floorname as floorname,f.floorcode as floorcode,"
+	        		+ "f.alias as alias,b.blockcode as blockcode,f.description as description,r.status as status"
+	        		+ " from room as r join purposeofroom as rp on rp.rpid=r.rpid "
+	        		+ "join floor as f on r.floid=f.floid join block as b on r.bloid=b.bloid");
+	        List<String> conditions = new ArrayList<>();
+	        List<Object> parameters = new ArrayList<>();
+
+	        if (bb != null) {
+	            if (bb.getBloid() != null && !bb.getBloid().isEmpty()) {
+	                conditions.add("r.bloid = ?");
+	                parameters.add(bb.getBloid());
+	            }
+	            if (bb.getFloid() != null && !bb.getFloid().isEmpty()) {
+	                conditions.add("floid = ?");
+	                parameters.add(bb.getFloid());
+	            }
+	            if (bb.getFloorname() != null && !bb.getFloorname().isEmpty()) {
+	                conditions.add("floorname = ?");
+	                parameters.add(bb.getFloorname());
+	            }
+	            if (bb.getFloorcode() != null && !bb.getFloorcode().isEmpty()) {
+	                conditions.add("floorcode = ?");
+	                parameters.add(bb.getFloorcode());
+	            }
+	            if (bb.getStatus() != null && !bb.getStatus().isEmpty()) {
+	                conditions.add("status = ?"); 
+	                parameters.add(bb.getStatus()); 
+	            }
+	            if (bb.getAlias() != null && !bb.getAlias().isEmpty()) {
+	                conditions.add("alias = ?"); 
+	                parameters.add(bb.getAlias()); 
+	            }
+	            if (bb.getBlockname() != null && !bb.getBlockname().isEmpty()) {
+	                conditions.add("blockname = ?"); 
+	                parameters.add(bb.getBlockname()); 
+	            }
+	            if (bb.getRpid() != null && !bb.getRpid().isEmpty()) {
+	                conditions.add("rpid = ?");
+	                parameters.add(bb.getBloid());
+	            }
+	            if (bb.getRomid() != null && !bb.getRomid().isEmpty()) {
+	                conditions.add("romid = ?");
+	                parameters.add(bb.getRomid());
+	            }
+	        	}
+
+	        	if (!conditions.isEmpty()) {
+	        		sqlBuilder.append(" where ").append(String.join(" and ", conditions));
+	        		System.out.println("Final SQL: " + sqlBuilder.toString());
+	        		System.out.println("Parameters: " + parameters);
+	        	}
+
+	        try (Connection cn = new DBConnection().getconnection();
+	             PreparedStatement s = cn.prepareStatement(sqlBuilder.toString())) {
+
+	            for (int i = 0; i < parameters.size(); i++) {
+	                s.setObject(i + 1, parameters.get(i));
+	            }
+	            try (ResultSet rs = s.executeQuery()) {
+	                while (rs.next()) {
+	                	RoomSettingsBean currentBb = new RoomSettingsBean();
+	                	currentBb.setRomid(rs.getString("roomid"));
+	                	currentBb.setFloid(rs.getString("floid"));
+	                	currentBb.setBloid(rs.getString("r.bloid"));
+	                    currentBb.setBlockname(rs.getString("blockname"));
+	                    currentBb.setFloorname(rs.getString("floorname"));
+	                    currentBb.setFloorcode(rs.getString("floorcode"));
+	                    currentBb.setBlockcode(rs.getString("blockcode"));
+	                    currentBb.setRoomnumber(rs.getString("roomnumber"));
+	                    currentBb.setRoompurpose(rs.getString("purposeofroom"));
+	                    currentBb.setAlias(rs.getString("alias"));
+	                    currentBb.setDescription(rs.getString("description"));
+	                    currentBb.setStatus(rs.getString("status"));
+	                    currentBb.setRpid(rs.getString("rpid"));
+	                    baseClasses.add(currentBb);
+	                }
+	            }
+	        } catch (SQLException e) {
+	            log.error("Error retrieving room number with complete list(filter applied): " + e.getMessage());
+	        }
+	        return baseClasses;
+	    	}
+
+public List<RoomSettingsBean> getCabinNameDetailslist(RoomSettingsBean bb) {
+	
+    List<RoomSettingsBean> baseClasses = new ArrayList<>();
+    StringBuilder sqlBuilder = new StringBuilder("select r.romid as roomid,r.bloid as bloid,r.roomnumber as roomnumber,"
+    		+ "f.floid as floid,rp.roompurpose as purposeofroom,r.status as roomstatus,r.rpid,"
+    		+ "b.blockname as blockname,f.floorname as floorname,f.floorcode as floorcode,"
+    		+ "f.alias as alias,b.blockcode as blockcode,f.description as description,r.status as status"
+    		+ " from room as r join purposeofroom as rp on rp.rpid=r.rpid "
+    		+ "join floor as f on r.floid=f.floid join block as b on r.bloid=b.bloid");
+    List<String> conditions = new ArrayList<>();
+    List<Object> parameters = new ArrayList<>();
+
+    if (bb != null) {
+        if (bb.getBloid() != null && !bb.getBloid().isEmpty()) {
+            conditions.add("r.bloid = ?");
+            parameters.add(bb.getBloid());
+        }
+        if (bb.getFloid() != null && !bb.getFloid().isEmpty()) {
+            conditions.add("r.floid = ?");
+            parameters.add(bb.getFloid());
+        }
+        if (bb.getFloorname() != null && !bb.getFloorname().isEmpty()) {
+            conditions.add("floorname = ?");
+            parameters.add(bb.getFloorname());
+        }
+        if (bb.getFloorcode() != null && !bb.getFloorcode().isEmpty()) {
+            conditions.add("floorcode = ?");
+            parameters.add(bb.getFloorcode());
+        }
+        if (bb.getStatus() != null && !bb.getStatus().isEmpty()) {
+            conditions.add("r.status = ?"); 
+            parameters.add(bb.getStatus()); 
+        }
+        if (bb.getAlias() != null && !bb.getAlias().isEmpty()) {
+            conditions.add("alias = ?"); 
+            parameters.add(bb.getAlias()); 
+        }
+        if (bb.getBlockname() != null && !bb.getBlockname().isEmpty()) {
+            conditions.add("blockname = ?"); 
+            parameters.add(bb.getBlockname()); 
+        }
+        if (bb.getRpid() != null && !bb.getRpid().isEmpty()) {
+            conditions.add("rpid = ?");
+            parameters.add(bb.getRpid());
+        }
+        if (bb.getRomid() != null && !bb.getRomid().isEmpty()) {
+            conditions.add("romid = ?");
+            parameters.add(bb.getRomid());
+        }
+    	}
+
+    	if (!conditions.isEmpty()) {
+    		sqlBuilder.append(" where ").append(String.join(" and ", conditions));
+    		System.out.println("Final SQL: " + sqlBuilder.toString());
+    		System.out.println("Parameters: " + parameters);
+    	}
+
+    try (Connection cn = new DBConnection().getconnection();
+         PreparedStatement s = cn.prepareStatement(sqlBuilder.toString())) {
+
+        for (int i = 0; i < parameters.size(); i++) {
+            s.setObject(i + 1, parameters.get(i));
+        }
+        try (ResultSet rs = s.executeQuery()) {
+            while (rs.next()) {
+            	RoomSettingsBean currentBb = new RoomSettingsBean();
+            	currentBb.setRomid(rs.getString("roomid"));
+            	currentBb.setFloid(rs.getString("floid"));
+            	currentBb.setBloid(rs.getString("r.bloid"));
+                currentBb.setBlockname(rs.getString("blockname"));
+                currentBb.setFloorname(rs.getString("floorname"));
+                currentBb.setFloorcode(rs.getString("floorcode"));
+                currentBb.setBlockcode(rs.getString("blockcode"));
+                currentBb.setRoomnumber(rs.getString("roomnumber"));
+                currentBb.setRoompurpose(rs.getString("purposeofroom"));
+                currentBb.setAlias(rs.getString("alias"));
+                currentBb.setDescription(rs.getString("description"));
+                currentBb.setStatus(rs.getString("status"));
+                currentBb.setRpid(rs.getString("rpid"));
+                baseClasses.add(currentBb);
+            }
+        }
+    } catch (SQLException e) {
+        log.error("Error retrieving room number with complete list(filter applied): " + e.getMessage());
+    }
+    return baseClasses;
+	}
+
+public List<RoomSettingsBean> getRoomNumberforCabinNameDetailslist(RoomSettingsBean bb) {
+	
+    List<RoomSettingsBean> baseClasses = new ArrayList<>();
+    StringBuilder sqlBuilder = new StringBuilder("select r.romid as roomid,r.bloid as bloid,r.roomnumber as roomnumber,"
+    		+ "r.floid as floid,rp.roompurpose as purposeofroom,r.status as roomstatus,r.rpid as rpid,"
+    		+ "b.blockname as blockname,f.floorname as floorname,f.floorcode as floorcode,"
+    		+ "f.alias as alias,b.blockcode as blockcode,f.description as description,r.status as status"
+    		+ " from room as r join purposeofroom as rp on rp.rpid=r.rpid "
+    		+ "join floor as f on r.floid=f.floid join block as b on r.bloid=b.bloid");
+    List<String> conditions = new ArrayList<>();
+    List<Object> parameters = new ArrayList<>();
+
+    if (bb != null) {
+        if (bb.getBloid() != null && !bb.getBloid().isEmpty()) {
+            conditions.add("r.bloid = ?");
+            parameters.add(bb.getBloid());
+        }
+        if (bb.getFloid() != null && !bb.getFloid().isEmpty()) {
+            conditions.add("r.floid = ?");
+            parameters.add(bb.getFloid());
+        }
+        if (bb.getFloorname() != null && !bb.getFloorname().isEmpty()) {
+            conditions.add("floorname = ?");
+            parameters.add(bb.getFloorname());
+        }
+        if (bb.getFloorcode() != null && !bb.getFloorcode().isEmpty()) {
+            conditions.add("floorcode = ?");
+            parameters.add(bb.getFloorcode());
+        }
+        if (bb.getStatus() != null && !bb.getStatus().isEmpty()) {
+            conditions.add("r.status = ?"); 
+            parameters.add(bb.getStatus()); 
+        }
+        if (bb.getAlias() != null && !bb.getAlias().isEmpty()) {
+            conditions.add("alias = ?"); 
+            parameters.add(bb.getAlias()); 
+        }
+        if (bb.getBlockname() != null && !bb.getBlockname().isEmpty()) {
+            conditions.add("blockname = ?"); 
+            parameters.add(bb.getBlockname()); 
+        }
+        if (bb.getRpid() != null && !bb.getRpid().isEmpty()) {
+            conditions.add("r.rpid = ?");
+            parameters.add(bb.getRpid());
+        }
+        if (bb.getRomid() != null && !bb.getRomid().isEmpty()) {
+            conditions.add("romid = ?");
+            parameters.add(bb.getRomid());
+        }
+    	}
+
+    	if (!conditions.isEmpty()) {
+    		sqlBuilder.append(" where ").append(String.join(" and ", conditions));
+    		System.out.println("Final SQL: " + sqlBuilder.toString());
+    		System.out.println("Parameters: " + parameters);
+    	}
+
+    try (Connection cn = new DBConnection().getconnection();
+         PreparedStatement s = cn.prepareStatement(sqlBuilder.toString())) {
+
+        for (int i = 0; i < parameters.size(); i++) {
+            s.setObject(i + 1, parameters.get(i));
+        }
+        try (ResultSet rs = s.executeQuery()) {
+            while (rs.next()) {
+            	RoomSettingsBean currentBb = new RoomSettingsBean();
+            	currentBb.setRomid(rs.getString("roomid"));
+            	currentBb.setFloid(rs.getString("floid"));
+            	currentBb.setBloid(rs.getString("r.bloid"));
+                currentBb.setBlockname(rs.getString("blockname"));
+                currentBb.setFloorname(rs.getString("floorname"));
+                currentBb.setFloorcode(rs.getString("floorcode"));
+                currentBb.setBlockcode(rs.getString("blockcode"));
+                currentBb.setRoomnumber(rs.getString("roomnumber"));
+                currentBb.setRoompurpose(rs.getString("purposeofroom"));
+                currentBb.setAlias(rs.getString("alias"));
+                currentBb.setDescription(rs.getString("description"));
+                currentBb.setStatus(rs.getString("status"));
+                currentBb.setRpid(rs.getString("rpid"));
+                baseClasses.add(currentBb);
+            }
+        }
+    } catch (SQLException e) {
+        log.error("Error retrieving room number with complete list(filter applied): " + e.getMessage());
+    }
+    return baseClasses;
+	}
 							
 				public boolean updateRoomNumber(RoomSettingsBean cb) {
 					System.out.println("getting status is "+cb.getStatus());
@@ -220,6 +485,8 @@ public class RoomSettingsDao {
 					return updateSuccessfulm;
 					}
 		
+				
+				
 				public boolean deleteRoomNumber(RoomSettingsBean sb) {
 			        boolean deletionSuccessful = false; // Initialize status to false
 			        Connection connection = new DBConnection().getconnection();

@@ -135,7 +135,7 @@ public class LoginPage extends HttpServlet {
                 session.setMaxInactiveInterval(12 * 60 * 60); // 12 hours (Better than unlimited -1)
                 redirectPath = "/WEB-INF/portal/home.jsp";
             }
-            case "accounts" -> redirectPath = "/WEB-INF/portal/acchome.jsp";
+            case "siteincharge" -> redirectPath = "/WEB-INF/portal/siteuserincharge.jsp";
             case "inventory" -> redirectPath = "/WEB-INF/portal/invhome.jsp";
             case "stock" -> redirectPath = "/WEB-INF/portal/stockhome.jsp";
             default -> {

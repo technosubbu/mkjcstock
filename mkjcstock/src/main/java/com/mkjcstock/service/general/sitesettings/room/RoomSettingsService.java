@@ -67,6 +67,21 @@ public List<RoomSettingsBean> getRoomNumberList(RoomSettingsBean bbean)
 	return bd.getAllRoomNumberlist(bbean);
 }
 
+public List<RoomSettingsBean> getRoomNumberPurposelist(RoomSettingsBean bbean)
+{
+	return bd.getRoomNumberPurposelist(bbean);
+}
+
+public List<RoomSettingsBean> getCabinNameDetailslist(RoomSettingsBean bbean)
+{
+	return bd.getCabinNameDetailslist(bbean);
+}
+
+public List<RoomSettingsBean> getRoomNumberforCabinNameDetailslist(RoomSettingsBean bbean)
+{
+	return bd.getRoomNumberforCabinNameDetailslist(bbean);
+}
+
 public List<RoomSettingsBean> getRoomNumberDetail(String romid)
 {
 	RoomSettingsBean sb=new RoomSettingsBean();

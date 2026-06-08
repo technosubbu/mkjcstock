@@ -948,7 +948,7 @@ function updatefloor(value){
 		            },
         
             success: function(data){
-				console.log("AJAX Response:", data);
+				//console.log("AJAX Response:", data);
                 $("#updatedeptmodalbodycontent").html(data);
 				
 				initializeStatusFieldBehavior();
@@ -1231,7 +1231,7 @@ function createroompurpose()
 			             },
 	        
 	            success: function(data){
-					console.log("AJAX Response:", data);
+					//console.log("AJAX Response:", data);
 	                $("#updatedeptmodalbodycontent").html(data);
 					initializeStatusFieldBehavior();
 					//initializeVillageFieldBehavior();
@@ -1352,6 +1352,14 @@ function createroompurpose()
 	           $('#floorname')
 	               .empty()
 	               .append('<option value="">Loading...</option>');
+				   
+			    $('#roompurpose')
+				    .empty()
+				    .append('<option value="">Loading...</option>');
+					
+				$('#roomnumber').val('');
+				$('#cabinnumber').val('');
+				
 
 	           if (!blockid) return;
 
@@ -1463,7 +1471,7 @@ function createroompurpose()
 						             },
 				        
 				            success: function(data){
-								console.log("AJAX Response:", data);
+								//console.log("AJAX Response:", data);
 				                $("#updatedeptmodalbodycontent").html(data);
 								initializeStatusFieldBehavior();
 								//initializeVillageFieldBehavior();
@@ -1514,7 +1522,7 @@ function createroompurpose()
 				   	   		  alert("Refresh the page and try again");
 				   	   		}
 				   	   		else{
-				   	   			    dataString1="groomid="+rpid+"&&description="+description1+"&sta1="+sta1;
+				   	   			    dataString1="groomid="+rpid+"&description="+description1+"&sta1="+sta1;
 				   	   			    $.ajax({
 				   	   		        type:"POST",
 				   	   		        url:"UpdateRoomSettings",
@@ -1552,7 +1560,311 @@ function createroompurpose()
 					   	       return false;
 					   	   }			   
 					   
-					   
+						   function cabinsettings()
+						   {
+						   	$.ajax({
+						   		       url: "UpdateAcademicFileHandler", 
+						   		       type: "POST",
+						   		       data: {
+						   		            page: "cabinsettings",
+						   		             },
+						   		       success: function(data){
+						   		             $('.content-wrapper').html(data);
+						   		            },
+						   		       error: function(xhr, status, error) {
+						   		              console.error("AJAX Error:", error);
+						   		              alert("Could not load form.");
+						   		            }
+						   		        });
+						   }
+
+						   
+		
+		$(function () {
+
+		       // When Academic Year is changed
+		       $(document).on('change', '.getroompurposebafloor', function () {
+		       	let statusvalue="active";
+		          
+		           const blockid = $('#blockname').val();
+		           const floid=$('#floorname').val();
+		           // Reset dependent dropdown
+		           $('#roompurpose')
+		               .empty()
+		               .append('<option value="">Loading...</option>');
+					  $('#roomnumber').val('');
+					  $('#cabinnumber').val('');
+		           if (!blockid) return;
+				   if (!floid) return;
+
+		           // AJAX → fetch dependent data
+		           $.ajax({
+		               url: 'GetRoomBasedonPurpose',
+		               type: 'GET',
+		               dataType: 'json',
+		               data: { blockid: blockid,
+						floid:floid,
+		               	statusvalue:statusvalue},
+		               success: function (data) {
+
+		                   const $class = $('#roompurpose');
+		                   $class.empty()
+		                         .append('<option value="">Select Purpose of room</option>');
+
+		                   $.each(data, function (_, cls) {
+		                       $class.append(
+		                           `<option value="${cls.rpid}">
+		                          
+		                               ${cls.roompurpose}
+		                            </option>`
+		                       );
+		                   });
+		                  
+		               },
+		               error: function () {
+		                   alert("Failed to load floors");
+		               }
+		           });
+		       });
+
+		   });				   
+							 
+		  $(function () {
+
+		   		       // When Academic Year is changed
+		   		       $(document).on('change', '.getroomnumberbarompur', function () {
+		   		       	let statusvalue="active";
+		   		          
+		   		           const blockid = $('#blockname').val();
+		   		           const floid=$('#floorname').val();
+						   const rpid=$('#roompurpose').val();
+		   		           // Reset dependent dropdown
+		   		           $('#roomnumber')
+		   		               .empty()
+		   		               .val('Loading please wait....!');
+							   $('#hiddenromid').val("");
+		   		           if (!blockid) return;
+						   if(!floid) return;
+						   if(!rpid) return;
+
+		   		           // AJAX → fetch dependent data
+		   		           $.ajax({
+		   		               url: 'GetRoomNumberBasedonPurpose',
+		   		               type: 'GET',
+		   		               dataType: 'json',
+		   		               data: { blockid: blockid,
+		   						floid:floid,
+		   		               	statusvalue:statusvalue,
+								rpid:rpid},
+								success: function (data) {
+								       const $room = $('#roomnumber');
+								       $room.empty(); 
+								       $('#hiddenromid').val("");
+
+								       $.each(data, function (_, cls) {
+								           // If single input
+								           $room.val(cls.roomnumber);
+								           $('#hiddenromid').val(cls.romid);
+									  });
+								   },
+		   		               error: function () {
+		   		                   alert("Failed to load room numbers");
+								   $('#roomnumber').val('');
+								   $('#cabinnumber').val('');
+		   		               }
+		   		           });
+		   		       });
+		   		   });
+		     
+				function createcabinname()
+						   {
+					let blockname=$('#blockname').val();
+					let floorname=$('#floorname').val();
+					let roomnumber=$('#roomnumber').val();
+					let roompurpose=$('#roompurpose').val();
+					let cabin=$('#cabinnumber').val();
+					let romid=$('#hiddenromid').val();
+					let description=$('#description').val();
+					
+					if(blockname === 'null' || blockname === '' || blockname === null || blockname===0)
+							{
+							$('#blockname').addClass('green-border');
+							alert("Select Block Name");
+							}
+					
+					else if(floorname === 'null' || floorname === '' || floorname === null || floorname===0)
+							{
+							$('#floorname').addClass('green-border');
+							$('#blockname').removeClass('green-border');
+							alert("Select Floor Name");
+							}
+					
+					else if(roomnumber === 'null' || roomnumber === '' || roomnumber === null || roomnumber===0)
+							{
+							$('#roomnumber').addClass('green-border');
+							$('#floorname').removeClass('green-border');
+							$('#blockname').removeClass('green-border');
+							alert("Select Room Number");
+							}
+					else if(roompurpose === 'null' || roompurpose === '' || roompurpose === null || roompurpose===0)
+							{
+							$('#roompurpose').addClass('green-border');
+							$('#floorname').removeClass('green-border');
+							$('#blockname').removeClass('green-border');
+							alert("Select Room Purpose");
+							}
+					else if(cabin === 'null' || cabin === '' || cabin === null || cabin===0)
+						   	{
+						   		$('#cabinnumber').addClass('green-border');
+								$('#roompurpose').removeClass('green-border');
+								$('#floorname').removeClass('green-border');
+								$('#blockname').removeClass('green-border');
+						   		alert("Enter Cabin number or Faculty name ");
+						   	}
+						   		
+					else if(description === 'null' || description=== '' || description=== null || description===0)
+						   		{
+								$('#cabinnumber').removeClass('green-border');
+								$('#roompurpose').removeClass('green-border');
+								$('#floorname').removeClass('green-border');
+								$('#blockname').removeClass('green-border');
+						   		$('#udescription').addClass('green-border');
+						   		alert("Enter valid description");
+						   		}
+								else if (romid === 'null' || romid=== '' || romid=== null || romid===0){
+									$('#romid').removeClass('green-border');
+								alert("Refresh the page and try again");
+								}
+								else{
+									$('#cabinnumber').removeClass('green-border');
+									$('#roompurpose').removeClass('green-border');
+									$('#floorname').removeClass('green-border');
+									$('#blockname').removeClass('green-border');
+									$('#udescription').removeClass('green-border');
+						   	$.ajax({
+						   		url:"AddCabinSettings",
+						   		type:"post",
+						   		data:{
+						   			blockname:blockname,
+									floorname:floorname,
+									roomnumber:roomnumber,
+									roompurpose:roompurpose,
+									cabinname:cabin,
+						   			description:description,
+									romid:romid
+						   		},
+						   		success: function(data){
+						   		      $('.content-wrapper').html(data);
+						   			   },
+						   		error:function(error){
+						   			console.log('error shown');
+						   		}
+						   	})
+							}
+						   	}
+						   	
+		  	function updatecabin(value){
+				           var depid = value;  
+				  			        
+						$.ajax({
+						      url: "UpdateAcademicFileHandler", // This targets your servlet
+						   	  type: "POST",
+						   	  data: {
+						   	        page: "updatecabincontent", // This tells the servlet which content you need
+						   	        upacaid: depid        // This passes the ID of the academic year to update
+						   	        },
+						   	        
+						   	            success: function(data){
+						   					//console.log("AJAX Response:", data);
+						   	                $("#updatedeptmodalbodycontent").html(data);
+						   					initializeStatusFieldBehavior();
+						   					//initializeVillageFieldBehavior();
+						   					$('#updateacademicyear-modal').modal('show'); 
+						   	            },
+						   	            error: function(xhr, status, error) {
+						   	                console.error("AJAX Error:", error);
+						   	                alert("Could not load form.");
+						   	            }
+						   	        });
+						   	   }
+		function getupdatecabinnumbervalues()
+		{
+			let cabid=$("#udepid").val(); 
+			let cabinnumber = $("#ucabin").val();
+			let udescription=$('#udescription').val();
+			let sta1=$("#statusField").val();
+							   	  
+			if(cabinnumber === 'null' || cabinnumber === '' || cabinnumber === null || cabinnumber===0)
+				{
+					$('#ucabin').addClass('green-border');
+					alert("Enter proper Cabin Number");
+					}
+							   	   				
+			else if(udescription === 'null' || udescription === '' || udescription === null || udescription===0)
+				{
+					$('#ucabin').removeClass('green-border');
+					$('#udescription').addClass('green-border');
+					alert("Enter valid description");
+				}
+							   	   		
+			else if(sta1 === 'null' || sta1 === '' || sta1 === null || sta1===0)
+				{
+					$('#ucabin').removeClass('green-border');
+					$('#udescription').removeClass('green-border');
+					$('#statusField').addClass('green-border');
+					alert("Select Proper Status");
+				}
+							   	   			
+			else if(cabid === 'null' || cabid === '' || cabid === null)
+				{
+					alert("Refresh the page and try again");
+				}
+			else{
+					dataString1="gcabid="+cabid+"&cabinnumber="+cabinnumber+"&description="+udescription+"&sta1="+sta1;
+					$.ajax({
+							type:"POST",
+							url:"UpdateCabinSettings",
+							async: true,
+							data: dataString1,
+							success: function(data){
+							isFormValid1=data;
+							$("#updateyearbtn").attr("disabled", true);
+							$('.content-wrapper').html(data);
+							$('html, body').animate({
+							scrollTop: $el.offset().top - 100 // adjust offset for header
+							   	  }, 400);
+							   	  }
+							   	  });
+							   	  }
+		}		   
+
+		function deletecabinname(id) 
+				 {
+						if (confirm("Are you sure?, Do you want to delete this?")) {
+							var value=id;
+							$.ajax({
+							   	 url:"DeleteCabinSettings",
+							   	 type:"post",
+							   	 data:"values="+value,
+							   	 async: false,
+							   	 success:function(data){
+							   	 $(".content-wrapper").html(data);
+							   	 $('html, body').animate({
+							   	   	 scrollTop: $el.offset().top - 100 // adjust offset for header
+							   	   	}, 400);
+							   	       	}
+							   	       	});
+							   	       }
+							   	       return false;
+							   	   }
+		
+			 $(document).ready(function () {
+				  $('#downblockfileExcel').click(function () {
+						window.location.href = contextPath + '/SiteSettingsExcel';
+							});
+						  });				   
+								   
+								      
 $(document).ready(function () {  
     $(document).off("click", "#villageortown").on("click", "#villageortown", function(e){
 

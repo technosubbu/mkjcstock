@@ -315,5 +315,72 @@
     <servlet-name>DeleteRoomSettings</servlet-name>
     <url-pattern>/portal/DeleteRoomSettings</url-pattern>
   </servlet-mapping>
+  
+ <servlet>
+    <description></description>
+    <display-name>GetRoomBasedonPurpose</display-name>
+    <servlet-name>GetRoomBasedonPurpose</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.sitesettings.room.GetRoomBasedonPurpose</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>GetRoomBasedonPurpose</servlet-name>
+    <url-pattern>/portal/GetRoomBasedonPurpose</url-pattern>
+  </servlet-mapping>
+    
+  <servlet>
+    <description></description>
+    <display-name>GetRoomNumberBasedonPurpose</display-name>
+    <servlet-name>GetRoomNumberBasedonPurpose</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.sitesettings.room.GetRoomNumberBasedonPurpose</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>GetRoomNumberBasedonPurpose</servlet-name>
+    <url-pattern>/portal/GetRoomNumberBasedonPurpose</url-pattern>
+  </servlet-mapping>
+  
+  <servlet>
+    <description></description>
+    <display-name>AddCabinSettings</display-name>
+    <servlet-name>AddCabinSettings</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.sitesettings.cabin.AddCabinSettings</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>AddCabinSettings</servlet-name>
+    <url-pattern>/portal/AddCabinSettings</url-pattern>
+  </servlet-mapping>
+  
+  <servlet>
+    <description></description>
+    <display-name>UpdateCabinSettings</display-name>
+    <servlet-name>UpdateCabinSettings</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.sitesettings.cabin.UpdateCabinSettings</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>UpdateCabinSettings</servlet-name>
+    <url-pattern>/portal/UpdateCabinSettings</url-pattern>
+  </servlet-mapping>
+  
+  <servlet>
+    <description></description>
+    <display-name>DeleteCabinSettings</display-name>
+    <servlet-name>DeleteCabinSettings</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.sitesettings.cabin.DeleteCabinSettings</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>DeleteCabinSettings</servlet-name>
+    <url-pattern>/portal/DeleteCabinSettings</url-pattern>
+  </servlet-mapping>
+ 
+ 
+ <servlet>
+    <description></description>
+    <display-name>SiteSettingsExcel</display-name>
+    <servlet-name>SiteSettingsExcel</servlet-name>
+    <servlet-class>com.mkjcstock.export.excel.general.sitesettings.SiteSettingsExcel</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>SiteSettingsExcel</servlet-name>
+    <url-pattern>/portal/SiteSettingsExcel</url-pattern>
+  </servlet-mapping>
  
 </web-app>

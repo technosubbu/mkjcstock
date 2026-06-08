@@ -139,7 +139,7 @@ if (getdelmessage !=null) {
 </div>
 <div class="card-tools">
 <div class="col" id="adddept">
-    <button type="button" class="btn btn-secondary" data-toggle="modal" data-target="#adddept-modal">
+    <button type="button" class="btn btn-secondary" onclick="cabinsettings()">
                     <i class="fas fa-plus"></i> Cabin
                   </button>
 </div>
@@ -151,16 +151,27 @@ if (getdelmessage !=null) {
          </div>
      
       <div class="card" id="workarea">
+      <div class="card-header">
+       <div class="card-tools">
+<div class="col" id="adddept">
+    <button type="button" class="btn btn-light" id="downblockfileExcel">
+                    <i class="fas fa-file-excel"></i> 
+                    EXCEL    
+       </button>
+       
+</div>
+</div>  
+      </div>
       <div class="card-body">
                 <span ><h5>Please select which option do I display</h5></span>   
               </div>
               </div>
             <div id="updateacademicyear-modal" class="modal fade" data-backdrop="false" tabindex="-1" aria-hidden="true">
                       
-        <div class="modal-dialog">
-          <div class="modal-content">
+        	<div class="modal-dialog">
+          	<div class="modal-content">
             <form class="updatedepartment" name="updatedepartment" method="post" action="">
-                <div class="modal-header">
+            <div class="modal-header">
               <h4 class="modal-title">Update Block Name</h4> <%-- Changed from "Update Department" --%>
               <button type="button" class="close" data-dismiss="modal" aria-label="Close">
               <span aria-hidden="true">&times;</span>

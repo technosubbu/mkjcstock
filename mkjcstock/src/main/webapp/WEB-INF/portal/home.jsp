@@ -338,21 +338,7 @@ if(cokname==null)
                  <p>SITE SETTINGS</p>
                  </a>
                  </li>
-                   
-                <li class="nav-item" id="studentcategory">
-                <a href="#" class="nav-link">
-                    <i class="far fa-circle nav-icon"></i>
-                  <p>4</p>
-                </a>
-                </li>
-                
-                <li class="nav-item" id="accounttype">
-                <a href="#" class="nav-link">
-                    <i class="far fa-circle nav-icon"></i>
-                  <p>5</p>
-                </a>
-                </li>
-                
+                                                
                 </ul>
                 </ul>
                 
@@ -361,7 +347,7 @@ if(cokname==null)
               <li class="nav-item">
                 <a href="#" class="nav-link" style="background:#5d5c61;font-weight: bold; color:white;">
                   <i class="fas fa-users nav-icon"></i>
-                  <p>6
+                  <p>STOCK SETTINGS
                   <i class="nav-icon fas fa-angle-left right"></i></p>
                 </a>
             
@@ -369,14 +355,14 @@ if(cokname==null)
               <li class="nav-item">
                 <a href="#" class="nav-link">
                   <i class="fas fa-hand-holding-usd nav-icon"></i>
-                  <p>7
+                  <p>DEPARTMENTS
                   <i class="nav-icon fas fa-angle-left right"></i></p>
                 </a>
                 <ul class="nav nav-treeview">
-                <li class="nav-item" id="admissionfee">
+                <li class="nav-item" id="department">
                     <a href="#" class="nav-link">
                       <i class="far fa-circle nav-icon"></i>
-                      <p>8</p>
+                      <p>Department</p>
                     </a>
                   </li>
                  <li class="nav-item" id="addcommonfeesetup">

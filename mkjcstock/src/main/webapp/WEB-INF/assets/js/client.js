@@ -1858,13 +1858,34 @@ function createroompurpose()
 							   	       return false;
 							   	   }
 		
-			 $(document).ready(function () {
-				  $('#downblockfileExcel').click(function () {
-						window.location.href = contextPath + '/SiteSettingsExcel';
-							});
-						  });				   
+	 $(document).ready(function () {
+		  $('#downblockfileExcel').click(function () {
+			window.location.href = contextPath + '/SiteSettingsExcel';
+				});
+			  });				   
 								   
-								      
+			  
+			  	
+			  $(document).ready(function () {
+			      $(document).off("click", "#department").on("click", "#department", function(e){
+			          e.preventDefault();
+
+			          $.ajax({
+			              url: "JSPFileHandler",
+			              type: "GET",
+			              data: { page: "departmentsettings" },
+			              success: function(result){
+			                  $(".content-wrapper").html(result);
+			              },
+			              error: function(xhr, status, error) {
+			                  console.error("AJAX Error loading Department settings:", status, error, xhr.responseText);
+			                  alert("Error loading Department Settings content.");
+			              }
+			          });
+			      });
+			  });
+			  
+			  			      
 $(document).ready(function () {  
     $(document).off("click", "#villageortown").on("click", "#villageortown", function(e){
 

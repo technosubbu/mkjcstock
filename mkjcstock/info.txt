@@ -1,4 +1,5 @@
 table list
+
 create table academicyear(acadid int(3)primary key auto_increment,
 academicyear varchar(20),description varchar(30),status varchar(30));
 
@@ -22,3 +23,9 @@ status varchar(30),foreign key(bloid) references block(bloid),
 foreign key(floid) references floor(floid),
 foreign key(rpid) references purposeofroom(rpid),
 foreign key(romid) references room(romid));
+
+//
+create table departmenttype(depid int(3)primary key auto_increment not null, departmentname varchar(300),depcode varchar(30),
+description varchar(300),status varchar(30));
+
+create table genericitem(itemid )

@@ -1885,7 +1885,614 @@ function createroompurpose()
 			      });
 			  });
 			  
-			  			      
+			  $('#depcode').on('keypress', function(e) {
+			      // Only allow capital letters (ASCII 65 to 90)
+			      if (e.which < 65 || e.which > 90) {
+			          e.preventDefault();
+			      }
+			  });
+			  
+			  function createdepartment()
+			  {
+			  	let departmentname=$('#departmentname').val();
+			  	let depcode=$('#depcode').val();
+			  	let description=$('#description').val();
+			  	if(departmentname === 'null' || departmentname === '' || departmentname === null || departmentname===0)
+			  		{
+			  		$('#departmentname').addClass('green-border');
+			  		alert("Enter proper department name");
+			  	}
+			  		
+			  	else if(depcode === 'null' || depcode === '' || depcode === null || depcode===0)
+			  				{
+			  				$('#depcode').addClass('green-border');
+			  				$('#departmentname').removeClass('green-border');
+			  				  alert("Enter depcode");
+			  			}
+			  		
+			  		else if(description === 'null' || description=== '' || description=== null || description===0)
+			  			{
+			  				$('#depcode').removeClass('green-border');
+			  				$('#departmentname').removeClass('green-border');
+			  				$('#udescription').addClass('green-border');
+			  			  alert("Enter valid description");
+			  		}
+					else{
+						$('#departmentname').removeClass('green-border');
+						$('#udescription').removeClass('green-border');
+						$('#depcode').removeClass('green-border');
+			  	$.ajax({
+			  		url:"AddDepartmentSettings",
+			  		type:"post",
+			  		data:{departmentname:departmentname,
+			  			depcode:depcode,
+			  			description:description
+			  		},
+			  		success: function(data){
+			  		  
+			  		       $('.content-wrapper').html(data);
+			  			   },
+			  		error:function(error){
+			  			console.log('error shown');
+			  		}
+			  	})
+				}
+			  	
+			  }		  	
+			  
+			  function updatedepartmentpage(value){
+			  	       var depid = value; 
+					   			  				  			        
+			  	$.ajax({
+			  			url: "UpdateAcademicFileHandler", // This targets your servlet
+			  			type: "POST",
+			  			data: {
+			  				page: "updatedepartmentcontent", // This tells the servlet which content you need
+			  				upacaid: depid        // This passes the ID of the academic year to update
+			  					},
+			  					success: function(data){
+			  					//console.log("AJAX Response:", data);
+			  					$("#updatedeptmodalbodycontent").html(data);
+			  					initializeStatusFieldBehavior();
+			  					//initializeVillageFieldBehavior();
+			  					$('#updateacademicyear-modal').modal('show'); 
+			  					},
+			  					error: function(xhr, status, error) {
+			  					console.error("AJAX Error:", error);
+			  				alert("Could not load form.");
+			  						   	            }
+			  						   	        });
+			  						   	   }	
+		
+				function getupdatedepartmentvalues()
+					  		{
+						 			let depid=$("#udepid").val(); 
+									let departmentname = $("#uabbre").val();
+									//let depcode=$('#udepcode').val();
+									let udescription=$('#udescription').val();
+									let sta1=$("#statusField").val();
+													   	  
+								if(departmentname === 'null' || departmentname === '' || departmentname === null || departmentname===0)
+									{
+										$('#uabbre').addClass('green-border');
+										alert("Enter proper Department Name");
+									}
+									
+								  							   	   				
+								else if(udescription === 'null' || udescription === '' || udescription === null || udescription===0)
+									{
+										$('#depcode').removeClass('green-border');
+										$('#uabbre').removeClass('green-border');
+										$('#udescription').addClass('green-border');
+										alert("Enter valid description");
+									}
+										   							   	   		
+								else if(sta1 === 'null' || sta1 === '' || sta1 === null || sta1===0)
+									{
+										$('#depcode').removeClass('green-border');
+										$('#uabbre').removeClass('green-border');
+										$('#udescription').removeClass('green-border');
+										$('#statusField').addClass('green-border');
+										alert("Select Proper Status");
+									}
+										   							   	   			
+								else if(depid === 'null' || depid === '' || depid === null)
+									{
+										 alert("Refresh the page and try again");
+									}
+								else{
+										 dataString1="gdepid="+depid+"&departmentname="+departmentname+"&description="+udescription+"&sta1="+sta1;
+										 $.ajax({
+										   		type:"POST",
+										   		url:"UpdateDepartmentSettings",
+										   		async: true,
+										   		data: dataString1,
+										   		success: function(data){
+										   		isFormValid1=data;
+										   		$("#updateyearbtn").attr("disabled", true);
+										   		$('.content-wrapper').html(data);
+										   		$('html, body').animate({
+										   		scrollTop: $el.offset().top - 100 // adjust offset for header
+										   		}, 400);
+										   			}
+										   			});
+										   			 }
+										   		}
+												
+					
+			function deletedepartment(id) 
+					 {
+						if (confirm("Are you sure?, Do you want to delete this?")) {
+						var value=id;
+						$.ajax({
+						   	 url:"DeleteDepartmentSettings",
+						   	 type:"post",
+						   	 data:"values="+value,
+						   	 async: false,
+						   	 success:function(data){
+						  	 $(".content-wrapper").html(data);
+						   	 $('html, body').animate({
+									 	 scrollTop: $el.offset().top - 100 // adjust offset for header
+									   	   	}, 400);
+									  	       	}
+									 	       	});
+											   	       }
+							   	       return false;
+								   	   }					
+										   	 
+				$(document).ready(function () {
+				$(document).off("click", "#userprofiles").on("click", "#userprofiles", function(e){
+			     e.preventDefault();
+
+				    $.ajax({
+						 url: "JSPFileHandler",
+					 type: "GET",
+					 data: { page: "stockusersettings" },
+					   success: function(result){
+			 			$(".content-wrapper").html(result);
+							  },
+						    error: function(xhr, status, error) {
+						    console.error("AJAX Error loading user profiles:", status, error, xhr.responseText);
+						    alert("Error loading User profiles Settings content.");
+				        }
+				     });
+						  });
+					  });	
+	
+			  function stockuserimageadd()
+				 {
+				 	$(document).ready(function(){
+				 		 		 
+					var fd = new FormData();  
+					let filesize=($("#userphotoattachmentfile")[0].files[0].size / 1024);
+					if(filesize<90)
+					  	{
+					  fd.append('file', $('#userphotoattachmentfile')[0].files[0] );
+					  	}
+					else
+					  	{
+					  	alert("Image File maximum size must be 90 kb");
+					  	$("#userphotoattachmentfile").val("");
+					  	return false;
+					  	}
+					  	});
+				}
+
+				$(document).ready(function() {
+				    $('#username').on('input blur', function() {
+				        var inputVal = $(this).val();
+				        // Regex: 1st word -> exactly one space -> 2nd word (no leading/trailing spaces)
+				        //var regex = /^[^\s]+\s[^\s]+$/; // two words allowed
+						var regex = /^[^\s]+$/;
+
+				        if (regex.test(inputVal)) {
+				            // Success: Apply Bootstrap valid state
+				            $(this).removeClass('is-invalid').addClass('is-valid');
+				            
+				        } else {
+				            // Failure: Apply Bootstrap invalid state (shows the error text)
+				            $(this).removeClass('is-valid').addClass('is-invalid');
+				            
+				        }
+				    });
+				});
+				
+					  function addstockuserdetails()
+					  {
+					  	var fd = new FormData();  
+					  	fd.append('file', $('#userphotoattachmentfile')[0].files[0]);
+					  	let staffname=$('#staffname').val();
+					  	let staferrorvalue='ERROR';
+					  	let emailid=$('#userEmail').val();
+						
+						//const emailInput = $(this).find('.email-validate').val().trim();
+						   const pattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+						// user name pattern check
+						var usernamepattern = /^[^\s]+$/;
+						 
+						   if (!pattern.test(emailid)) {
+						      
+						       alert("Please enter a valid email before submitting");
+
+						       $('.email-validate')
+						           .removeClass('is-valid')
+						           .addClass('is-invalid');
+
+						       return false;
+						   } 
+						   
+						   
+					  	let username=$('#username').val();
+					  	let password = $('#uppassword').val();
+					  	let description=$('#description').val();
+					  	let status="created";
+						if (!usernamepattern.test(username))
+							{
+							alert("please enter a valid username that is single word");
+							$('.username-validate')
+							.removeClass('is-valid')
+							.addClass('is-invalid');
+							return false;
+							}
+					  	if ($('#userphotoattachmentfile').get(0).files.length === 0) {
+					  		alert("Attach concern staff photo below 90 KB");
+					  		$('#userphotoattachmentfile').addClass('green-border');
+					  		return false;
+					  	}
+					  	
+					  	else if(staffname==='null' || staffname===''||staffname===null || staffname===0|| staffname.startsWith(staferrorvalue))
+					  	{
+					  		alert("Enter Proper Staff name");
+					  	  $('#staffname').addClass('green-border');
+					  		return false;
+					  	}
+					  	
+					  	else if(emailid==='null' || emailid===''||emailid===null || emailid===0)
+					  	{
+					  		alert("Enter proper emailid");
+					  	  $('#userEmail').addClass('green-border');
+					  		return false;
+					  	}
+
+					  	else if(username==='null' || username===''||username===null || username===0)
+					  	{
+					  		alert("enter stock user name");
+							$('#staffname').removeClass('green-border');
+							$('#userEmail').removeClass('green-border');
+					  		$('#username').addClass('green-border');
+					  		return false;
+					  	}
+					  	
+					  	else if(password==='null' || password===''||password===null || password===0)
+					  	  {
+					  	  alert("Enter stock user password");
+						  $('#staffname').removeClass('green-border');
+						  $('#userEmail').removeClass('green-border');
+						  $('#username').removeClass('green-border');
+					  	  $('#uppassword').addClass('green-border');
+					  		return false;
+					  	  }
+						  
+					      else if(description==='null' || description===''||description===null || description===0 )
+					  	  {
+					  	  alert("Enter Stock user name description");
+					  	  $('#description').addClass('green-border');
+						  $('#staffname').removeClass('green-border');
+						  $('#userEmail').removeClass('green-border');
+						  $('#username').removeClass('green-border');
+						  $('#password').removeClass('green-border');
+					  		return false;
+					  	  }
+					     					  	
+					      else{	
+							$('#description').removeClass('green-border');
+							$('#staffname').removeClass('green-border');
+							$('#userEmail').removeClass('green-border');
+							$('#username').removeClass('green-border');
+							$('#password').removeClass('green-border');
+					  	    $.ajax({
+					          	 url:'AddStockUserProfilesSettings?staffname='+staffname+"&emailid="+emailid+"&username="+username+"&password="+password+"&description="+description+"&status="+status,
+					                  	    data: fd,
+					                        type: "post",
+					                        processData: false,
+					                    	contentType: false,
+					                    	 beforeSend: function () {
+					                           $('#loader').show(); // show loader div
+					                       },
+					                        success: function(data){
+					                      	  $('#loader').hide();
+					                       $(".content-wrapper").html(data);	
+					                       $(window).scrollTop(0);
+					                        	},
+					                       error: function(xhr, status, error) {
+					                  	$('#loader').hide();
+					                      console.error("AJAX Error loading file:");
+					                      alert("Error loading file.");
+					                  }
+					  });
+					    }
+
+					  }				  
+				
+		function updatestockuserpage(value){
+				var depid = value; 
+							   			  				  			        
+				$.ajax({
+				url: "UpdateAcademicFileHandler", // This targets your servlet
+				type: "POST",
+					data: {
+					 page: "updatestockusercontent", // This tells the servlet which content you need
+					  	upacaid: depid        // This passes the ID of the academic year to update
+					  	},
+					  	success: function(data){
+					  	//console.log("AJAX Response:", data);
+					  	$("#updatedeptmodalbodycontent").html(data);
+					  	initializeStatusFieldBehavior();
+					  	//initializeVillageFieldBehavior();
+					  	$('#updateacademicyear-modal').modal('show'); 
+					  	},
+					  	error: function(xhr, status, error) {
+					  	console.error("AJAX Error:", error);
+					  	alert("Could not load form.");
+					 }
+				});
+			}			  
+	
+			$(document).on('input', '.email-validate', function () {
+
+			    const pattern = /^[^\s@]+@[^\s@]+\.[a-zA-Z]{2,}$/;
+			    const emailValue = $(this).val().trim();
+
+			    if (pattern.test(emailValue)) {
+			        $(this).removeClass('is-invalid').addClass('is-valid');
+			    } else {
+			        $(this).removeClass('is-valid').addClass('is-invalid');
+			    }
+
+			});
+
+			function getupdatestockuserprofilevalues()
+					{
+						let userid=$("#udepid").val(); 
+						let staffname = $("#ustaffname").val();
+						let emailid=$('#uuserEmail').val();
+						let username=$('#uusername').val();
+						let password=$('#upassword').val();
+						let udescription=$('#udescription').val();
+						let sta1=$("#statusField").val();
+														
+						const pattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+
+						if (!pattern.test(emailid)) {
+						//e.preventDefault();   // 
+						alert("Please enter a valid email before submitting");
+						$('.email-validate')
+						.removeClass('is-valid')
+						.addClass('is-invalid');
+						return false;
+						} 
+								   	  
+						if(staffname === 'null' || staffname === '' || staffname === null || staffname===0)
+							{
+							$('#ustaffname').addClass('green-border');
+							alert("Enter proper Staff Name");
+							}
+						
+						else if(emailid === 'null' || emailid === '' || emailid === null || emailid===0)
+							{
+							$('#uuserEmail').addClass('green-border');
+							$('#ustaffname').removeClass('green-border');
+							alert("Enter proper Email id");
+							}	
+						else if(username==='null' || username===''|| username===null||username===0)
+						{
+							$('#username').addClass('green-border');
+							$('#uuserEmail').removeClass('green-border');
+							$('#ustaffname').removeClass('green-border');
+						}		
+						else if(password === 'null' || password === '' || password === null || password===0)
+							{
+						$('#username').removeClass('green-border');
+						$('#uuserEmail').removeClass('green-border');
+						$('#ustaffname').removeClass('green-border');
+						$('#upassword').addClass('green-border');
+							alert("Enter valid description");
+							}
+						else if(udescription === 'null' || udescription === '' || udescription === null || udescription===0)
+							{
+						$('#username').removeClass('green-border');
+						$('#uuserEmail').removeClass('green-border');
+						$('#ustaffname').removeClass('green-border');
+						$('#upassword').removeClass('green-border');
+						$('#udescription').addClass('green-border');
+						alert("Enter valid description");
+						}			
+							
+						else if(sta1 === 'null' || sta1 === '' || sta1 === null || sta1===0)
+							{
+								$('#username').removeClass('green-border');
+								$('#uuserEmail').removeClass('green-border');
+								$('#ustaffname').removeClass('green-border');
+								$('#upassword').removeClass('green-border');
+								$('#udescription').addClass('green-border');
+								$('#statusField').addClass();
+						alert("Select Proper Status");
+							}
+						else if(userid === 'null' || userid === '' || userid === null)
+							{
+							alert("Refresh the page and try again");
+							}
+						else{
+							dataString1="guserid="+userid+"&ustaffname="+staffname+"&uemailid="+emailid+"&uusername="+username+"&upassword="+password+"&udescription="+udescription+"&usta1="+sta1;
+							$.ajax({
+									type:"POST",
+									url:"UpdateStockUserProfilesSettings",
+									async: true,
+									data: dataString1,
+									success: function(data){
+									isFormValid1=data;
+									$("#updateyearbtn").attr("disabled", true);
+									$('.content-wrapper').html(data);
+									$('html, body').animate({
+									scrollTop: $el.offset().top - 100 // adjust offset for header
+									}, 400);
+								}
+								});
+						}
+				}
+			
+				function deletestockuser(id) 
+					{
+					if (confirm("Are you sure?, Do you want to delete this?")) {
+					var value=id;
+					$.ajax({
+					url:"DeleteStockUserProfilesSettings",
+					type:"post",
+					data:"values="+value,
+					async: false,
+					success:function(data){
+					$(".content-wrapper").html(data);
+					$('html, body').animate({
+					scrollTop: $el.offset().top - 100 
+					}, 400);
+					}
+					});
+					 }
+					return false;
+			}			
+	
+		function updatestockuserphoto(value)
+		{
+			
+			var depid = value; 
+		$.ajax({
+			url: "UpdateAcademicFileHandler", // This targets your servlet
+			type: "POST",
+			data: {
+				page: "updatestockuserphoto", // This tells the servlet which content you need
+				upacaid: depid        // This passes the ID of the academic year to update
+				},
+				success: function(data){
+				//console.log("AJAX Response:", data);
+				$("#updateusercontent").html(data);
+				//initializeStatusFieldBehavior();
+				//initializeVillageFieldBehavior();
+				$('#updatestaffphoto-modal').modal('show'); 
+				},
+			error: function(xhr, status, error) {
+			console.error("AJAX Error:", error);
+			alert("Could not load form.");
+			 }
+		});
+			
+		}							
+		
+			
+		$(document).on("change", "#parentimageadd", function () {
+		    let file = this.files[0];
+
+		    if (file) {
+		        let fileSize = file.size / 1024;
+		        let fileType = file.type;
+
+		        if (fileSize > 90) {
+		            alert("Image File maximum size must be 90 KB");
+		            $("#parentimageadd").val("");
+		            $("#parentImagePreview").attr("src", "/assets/img/noimage.png");
+		            return;
+		        }
+
+		        if (!fileType.match("image.*")) {
+		            alert("Only image files are allowed!");
+		            $("#parentimageadd").val("");
+		            $("#parentImagePreview").attr("src", "/assets/img/noimage.png");
+		            return;
+		        }
+
+		        let reader = new FileReader();
+		        reader.onload = function (e) {
+		            $("#parentImagePreview").attr("src", e.target.result);
+		        };
+		        reader.readAsDataURL(file);
+		    }
+		});
+		
+		$(document).on("click", "#removeParentImage", function () {
+		    $("#parentimageadd").val("");
+		    $("#parentImagePreview").attr("src", "/samridhi/assets/img/noimage.png");
+		});
+				
+		function updateuserstaffphoto() {
+					let guserid=$('#udepid').val();
+					let username=$('#upusername').val();
+					
+				    var fd = new FormData();
+
+				    let fileInput = $('#parentimageadd')[0];
+				    if (fileInput.files.length > 0) {
+				        fd.append('file', fileInput.files[0]);
+				    }
+
+				   
+				    // === Validations ===
+				    if (guserid === 'null' || guserid === '' || guserid === null || guserid === 0) {
+				        alert("Refresh and try again");
+				        return false;
+				    }
+				    
+				    else if (username === 'null' || username === '' || username === null || username === 0) {
+				        alert("Select proper student reset");
+				        $('#stunamevalue').addClass('green-border');
+				        return false;
+				    }
+				    else if ($('#parentimageadd').get(0).files.length === 0) {
+						alert("Attach concern file");
+						$('#parentimageadd').addClass('green-border');
+						
+						return false;
+					}
+				    // === If validations pass ===
+				    $('#upusername, #parentimageadd').removeClass('green-border');
+
+				    $.ajax({
+				        url: "UpdateStockUserPhoto?guserid=" + guserid + "&username=" + username,
+				        data: fd,
+				        type: "post",
+				        processData: false,
+				        contentType: false,
+				        beforeSend: function () {
+				            $('#loader').show();
+				        },
+				        success: function (data) {
+				            $('#loader').hide();
+				            $(".content-wrapper").html(data);
+				            $(window).scrollTop(0);
+				        },
+				        error: function (xhr, status, error) {
+				            $('#loader').hide();
+				            console.error("AJAX Error loading file:", error);
+				            alert("Error loading file.");
+				        }
+				    });
+				}
+		
+				function userassigning(){
+					$.ajax({
+					    url: "UpdateAcademicFileHandler", 
+					    type: "POST",
+					    data: {
+					           page: "stockuserassigning",
+					        },
+					         success: function(result){
+					         $(".content-wrapper").html(result);
+					        },
+					          error: function(xhr, status, error) {
+					          console.error("AJAX Error:", error);
+					          alert("Could not load form.");
+					        }
+					        });
+				}
+			  				  					      		      
 $(document).ready(function () {  
     $(document).off("click", "#villageortown").on("click", "#villageortown", function(e){
 
@@ -4823,10 +5430,7 @@ function studentparentimage() {
 }
 
 // Remove button
-$("#removeParentImage").on("click", function () {
-    $("#parentimageadd").val("");
-    $("#parentImagePreview").attr("src", "/samridhi/assets/img/noimage.png");
-});
+
 
 
 

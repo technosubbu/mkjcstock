@@ -352,27 +352,24 @@ if(cokname==null)
                 </a>
             
             <ul class="nav nav-treeview">
-              <li class="nav-item">
-                <a href="#" class="nav-link">
-                  <i class="fas fa-hand-holding-usd nav-icon"></i>
-                  <p>DEPARTMENTS
-                  <i class="nav-icon fas fa-angle-left right"></i></p>
-                </a>
-                <ul class="nav nav-treeview">
+                
                 <li class="nav-item" id="department">
                     <a href="#" class="nav-link">
                       <i class="far fa-circle nav-icon"></i>
-                      <p>Department</p>
+                      <p>DEPARTMENTS</p>
                     </a>
                   </li>
-                 <li class="nav-item" id="addcommonfeesetup">
-                <a href="#" class="nav-link">
-                    <i class="far fa-circle nav-icon"></i>
-                  <p>9</p>
-                </a>
-                </li>
-                
+                  
+                 <li class="nav-item" id="userprofiles">
+                 <a href="#" class="nav-link">
+                 <i class="far fa-circle nav-icon"></i>
+                 <p>USER PROFILE</p>
+                 </a>
+                 </li>
+                                                
                 </ul>
+            
+            
                 </ul>
             
             <ul class="nav nav-treeview">

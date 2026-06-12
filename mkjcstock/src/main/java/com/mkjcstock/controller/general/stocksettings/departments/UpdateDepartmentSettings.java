@@ -1,4 +1,4 @@
-package com.mkjcstock.controller.general.sitesettings.block;
+package com.mkjcstock.controller.general.stocksettings.departments;
 
 import java.io.IOException;
 
@@ -11,55 +11,58 @@ import jakarta.servlet.http.HttpServletResponse;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
-import com.mkjcstock.bean.general.sitesettings.block.BlockSettingsBean;
-import com.mkjcstock.service.general.sitesettings.block.BlockSettingsService;
+import com.mkjcstock.bean.general.stocksettings.departments.DepartmentSettingsBean;
+import com.mkjcstock.service.general.stocksettings.departments.DepartmentSettingsService;
 
-
-
-@WebServlet("/UpdateBlockSettings")
-public class UpdateBlockSettings extends HttpServlet {
+@WebServlet("/UpdateDepartmentSettings")
+public class UpdateDepartmentSettings extends HttpServlet {
     private static final long serialVersionUID = 1L;
 
-    final static Logger log = LogManager.getLogger(UpdateBlockSettings.class);
+    final static Logger log = LogManager.getLogger(UpdateDepartmentSettings.class);
 
-    public UpdateBlockSettings() {
+    public UpdateDepartmentSettings() {
         super();
     }
 
     protected void doPost(HttpServletRequest request, HttpServletResponse response) {
 
-    	BlockSettingsService bs = new BlockSettingsService();
-    	BlockSettingsBean bb = new BlockSettingsBean();
-    	String jspPath = "/WEB-INF/portal/blocksettings.jsp";
+    	DepartmentSettingsService bs = new DepartmentSettingsService();
+    	DepartmentSettingsBean bb = new DepartmentSettingsBean();
+    	String jspPath = "/WEB-INF/portal/departmentsettings.jsp";
     	RequestDispatcher dispatcher = request.getRequestDispatcher(jspPath);
+    	
     	try{
-        String a = request.getParameter("gblockid");
-        String f = request.getParameter("alias");
-        String b = request.getParameter("blockname");
+    		
+        String a = request.getParameter("gdepid");
+        //String f = request.getParameter("depcode");
+        String b = request.getParameter("departmentname");
         String d = request.getParameter("description");
-        String e = request.getParameter("depstatus");
+        String e = request.getParameter("sta1");
 
-        bb.setBloid(a);
-        bb.setBlockname(b);
-        bb.setAlias(f);
+        bb.setDepid(a);
+        bb.setDepartmentname(b);
+        //bb.setDepcode(f);
         bb.setDescription(d);
         bb.setStatus(e);
 
-        boolean updateSuccess= bs.updateBlockName(bb);
+        boolean updateSuccess= bs.updateDepartmentName(bb);
 
         if (updateSuccess) {
-            log.info("Controller: Block Name details for '" + bb.getBloid() + "' updated successfully.");
-            request.getSession().setAttribute("successMessage", "Block Name details for " + bb.getBlockname() + " (ID: " + bb.getBloid() + ") updated successfully!");
+            log.info("Controller: Department Name details for '" + bb.getDepid() + "' updated successfully.");
+            request.getSession().setAttribute("successMessage", "Department Name details "
+            		+ "for " + bb.getDepartmentname() + " (ID: " + bb.getDepid() + ") updated successfully!");
         } else {
             
-            log.warn("Controller: Block Name details for bloid '" + bb.getBloid() + "' could not be updated due to an unknown reason (service returned false).");
-            request.getSession().setAttribute("errorMessage", "Failed to update Block Name details for " + bb.getBlockname() + ". Please try again.");
+            log.warn("Controller: Department Name details for depid '" + bb.getDepid() + "' could not be "
+            		+ "updated due to an unknown reason (service returned false).");
+            request.getSession().setAttribute("errorMessage", "Failed to update Department Name details "
+            		+ "for " + bb.getDepartmentname() + ". Please try again.");
         }
             dispatcher.forward(request, response);
                                
             } catch (Exception e) {
                
-                log.error("Controller: An unexpected error occurred while processing class name update: " + bb.getBloid(), e);
+                log.error("Controller: An unexpected error occurred while processing class name update: " + bb.getDepid(), e);
                 request.getSession().setAttribute("errorMessage", "An unexpected system error occurred. Please contact support.");
                 try {
                 	try {

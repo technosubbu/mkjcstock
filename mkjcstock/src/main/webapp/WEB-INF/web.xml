@@ -370,8 +370,7 @@
     <servlet-name>DeleteCabinSettings</servlet-name>
     <url-pattern>/portal/DeleteCabinSettings</url-pattern>
   </servlet-mapping>
- 
- 
+  
  <servlet>
     <description></description>
     <display-name>SiteSettingsExcel</display-name>
@@ -381,6 +380,83 @@
   <servlet-mapping>
     <servlet-name>SiteSettingsExcel</servlet-name>
     <url-pattern>/portal/SiteSettingsExcel</url-pattern>
+  </servlet-mapping>
+  
+  <servlet>
+    <description></description>
+    <display-name>AddDepartmentSettings</display-name>
+    <servlet-name>AddDepartmentSettings</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.stocksettings.departments.AddDepartmentSettings</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>AddDepartmentSettings</servlet-name>
+    <url-pattern>/portal/AddDepartmentSettings</url-pattern>
+  </servlet-mapping>
+  
+  <servlet>
+    <description></description>
+    <display-name>UpdateDepartmentSettings</display-name>
+    <servlet-name>UpdateDepartmentSettings</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.stocksettings.departments.UpdateDepartmentSettings</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>UpdateDepartmentSettings</servlet-name>
+    <url-pattern>/portal/UpdateDepartmentSettings</url-pattern>
+  </servlet-mapping>
+    
+  <servlet>
+    <description></description>
+    <display-name>DeleteDepartmentSettings</display-name>
+    <servlet-name>DeleteDepartmentSettings</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.stocksettings.departments.DeleteDepartmentSettings</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>DeleteDepartmentSettings</servlet-name>
+    <url-pattern>/portal/DeleteDepartmentSettings</url-pattern>
+  </servlet-mapping>
+  
+  <servlet>
+    <description></description>
+    <display-name>AddStockUserProfilesSettings</display-name>
+    <servlet-name>AddStockUserProfilesSettings</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.stocksettings.userprofiles.AddStockUserProfilesSettings</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>AddStockUserProfilesSettings</servlet-name>
+    <url-pattern>/portal/AddStockUserProfilesSettings</url-pattern>
+  </servlet-mapping>
+    
+  <servlet>
+    <description></description>
+    <display-name>StockUserImageDelivery</display-name>
+    <servlet-name>StockUserImageDelivery</servlet-name>
+    <servlet-class>com.mkjcstock.utility.imagehandler.stockuserimages.StockUserImageDelivery</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>StockUserImageDelivery</servlet-name>
+    <url-pattern>/portal/StockUserImageDelivery</url-pattern>
+  </servlet-mapping>
+  
+ <servlet>
+    <description></description>
+    <display-name>UpdateStockUserProfilesSettings</display-name>
+    <servlet-name>UpdateStockUserProfilesSettings</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.stocksettings.userprofiles.UpdateStockUserProfilesSettings</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>UpdateStockUserProfilesSettings</servlet-name>
+    <url-pattern>/portal/UpdateStockUserProfilesSettings</url-pattern>
+  </servlet-mapping>
+  
+  <servlet>
+    <description></description>
+    <display-name>DeleteStockUserProfilesSettings</display-name>
+    <servlet-name>DeleteStockUserProfilesSettings</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.stocksettings.userprofiles.DeleteStockUserProfilesSettings</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>DeleteStockUserProfilesSettings</servlet-name>
+    <url-pattern>/portal/DeleteStockUserProfilesSettings</url-pattern>
   </servlet-mapping>
  
 </web-app>

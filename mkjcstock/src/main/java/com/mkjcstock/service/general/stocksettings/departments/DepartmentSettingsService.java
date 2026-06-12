@@ -18,18 +18,19 @@ public DepartmentSettingsService(){
 	bd=new DepartmentSettingsDao();
 }
 
-public DepartmentSettingsBean createNewBlockName(DepartmentSettingsBean bb)throws SQLException
+public DepartmentSettingsBean createNewService(DepartmentSettingsBean bb)throws SQLException
 {
 	try {
         if (bb == null || bb.getDepartmentname() == null || bb.getDepartmentname().isEmpty()) {
            
-            log.error("Error: Block name cannot be null or empty."); 
+            log.error("Error: Department name cannot be null or empty."); 
             return null;
         }
 
         String departmentname = bb.getDepartmentname();
+        String depcode=bb.getDepcode();
 
-        if (isDepartmentNameAvailable(departmentname)) {
+        if (isDepartmentNameAvailable(departmentname,depcode)) {
             log.error("Warning: Base class '" + departmentname + "' already exists.");
             return null; 
         }
@@ -44,18 +45,38 @@ public DepartmentSettingsBean createNewBlockName(DepartmentSettingsBean bb)throw
     }
 }
 
-public boolean isDepartmentNameAvailable(String departmentname) {
+public boolean isDepartmentNameAvailable(String departmentname,String depcode) {
     
-    if (departmentname == null || departmentname.isEmpty()) {
+    if (departmentname == null || departmentname.isEmpty() || depcode==null || depcode.isEmpty()) {
 
-        log.error("Warning: Attempted to check existence with null or empty base Department name."); 
+        log.error("Warning: Attempted to check existence with null or empty base "
+        		+ "Department name and depcode."); 
         return false;
     }
     try {
-    	DepartmentSettingsBean b = bd.get(departmentname);
+    	DepartmentSettingsBean b = bd.get(departmentname,depcode);
         return b != null; 
     } catch (Exception e) {
-        log.error("Error: Failed to check Department class existence for '" + departmentname + "': " + e.getMessage());       
+        log.error("Error: Failed to check Department class existence "
+        		+ "for '" + departmentname + "': " + e.getMessage());       
+        return false; 
+    }
+}
+
+public boolean isDepartmentCodeAvailable(String depcode) {
+    
+    if ( depcode==null || depcode.isEmpty()) {
+
+        log.error("Warning: Attempted to check existence with null "
+        		+ "or empty base Department name and depcode."); 
+        return false;
+    }
+    try {
+    	DepartmentSettingsBean b = bd.getCode(depcode);
+        return b != null; 
+    } catch (Exception e) {
+        log.error("Error: Failed to check Department class "
+        		+ "existence for '" + depcode + "': " + e.getMessage());       
         return false; 
     }
 }
@@ -77,15 +98,20 @@ public List<DepartmentSettingsBean> getDepartmentNameDetail(String depid)
 public boolean updateDepartmentName(DepartmentSettingsBean bb) {
 	DepartmentSettingsDao sd=new DepartmentSettingsDao();
 	
+			
     boolean updateResult = false;
 
     try {
+    	
+    	
+    	
         updateResult = sd.updateDepartmentName(bb);
 
         if (updateResult) {
             log.info("Service layer: Department Name details for updated successfully.");
         } else {
-            log.warn("Service layer: Department Name with id '" + bb.getDepid() + "' not found for update.");
+            log.warn("Service layer: Department Name with "
+            		+ "id '" + bb.getDepid() + "' not found for update.");
             log.error("Department Name with ID " + bb.getDepid() + " not found for update.");
            
         }
@@ -99,7 +125,8 @@ public boolean updateDepartmentName(DepartmentSettingsBean bb) {
             if (sqlEx.getSQLState() != null && sqlEx.getSQLState().startsWith("23")) {
                 // Integrity constraint violation (e.g. duplicate entry)
                 log.warn("Duplicate entry for Department name: " + bb.getDepid(), sqlEx);
-                log.error("A Department Name member with this unique detail already exists. Please check your input.", sqlEx);
+                log.error("A Department Name member with this unique detail "
+                		+ "already exists. Please check your input.", sqlEx);
             } else {
                 log.error("A SQL error occurred during Department Name update.", sqlEx);
             }
@@ -107,7 +134,8 @@ public boolean updateDepartmentName(DepartmentSettingsBean bb) {
             log.error("An internal application error occurred during Department Name update.", e);
         }
     } catch (Exception ex) {
-        log.error("Unexpected error in service while updating Department Name for class id: " + bb.getDepid(), ex);
+        log.error("Unexpected error in service while updating Department "
+        		+ "Name for class id: " + bb.getDepid(), ex);
     }
 
     return updateResult;
@@ -122,7 +150,8 @@ public boolean deleteDepartmentName(DepartmentSettingsBean bbean)
     
     // Handle null or empty input string
     if (depid == null || depid.trim().isEmpty()) {
-        log.warn("Service: Attempt to delete Department name with null or empty ID string. Returning false.");
+        log.warn("Service: Attempt to delete Department name with null "
+        		+ "or empty ID string. Returning false.");
         return false;
     }
 
@@ -144,7 +173,8 @@ public boolean deleteDepartmentName(DepartmentSettingsBean bbean)
         if (currentDeletionStatus) {
             log.info("Service: Successfully processed deletion for Department name ID: " + trimmedId);
         } else {
-            log.warn("Service: Failed to delete Department Name with ID: " + trimmedId + ". (DAO returned false)");
+            log.warn("Service: Failed to delete Department Name with "
+            		+ "ID: " + trimmedId + ". (DAO returned false)");
             allDeletionsSuccessful = false; // If even one deletion fails, the overall operation is not fully successful
         }
     }

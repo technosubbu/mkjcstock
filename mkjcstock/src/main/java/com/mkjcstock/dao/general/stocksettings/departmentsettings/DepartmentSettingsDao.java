@@ -77,15 +77,13 @@ public class DepartmentSettingsDao {
 	        return createdBean;
 	    }
 
-		public DepartmentSettingsBean get(String departmentname)  { 
+		public DepartmentSettingsBean get(String departmentname,String depcode)  { 
 			DepartmentSettingsBean bbean = null; 
        
 	        try (Connection c = new DBConnection().getconnection(); 
-	             PreparedStatement ps = c.prepareStatement("select departmentname from departmenttype where departmentname=?")) {
-	           
-
+	             PreparedStatement ps = c.prepareStatement("select departmentname,depcode from departmenttype where departmentname=?,depcode=?")) {
 	            ps.setString(1, departmentname); 
-
+	            ps.setString(2, depcode);
 	            try (ResultSet rs = ps.executeQuery()) {
 	                if (rs.next()) { 
 	                    bbean = new DepartmentSettingsBean();
@@ -96,6 +94,27 @@ public class DepartmentSettingsDao {
 
 	        } catch (SQLException e) {
 	            log.error("Database error during Department name retrieval for '" + departmentname + "': "+e);
+	        }
+	        return bbean; 
+	    }
+		
+		public DepartmentSettingsBean getCode(String depcode)  { 
+			DepartmentSettingsBean bbean = null; 
+       
+	        try (Connection c = new DBConnection().getconnection(); 
+	             PreparedStatement ps = c.prepareStatement("select depcode from departmenttype where depcode=?")) {
+	           
+	            ps.setString(1, depcode);
+	            try (ResultSet rs = ps.executeQuery()) {
+	                if (rs.next()) { 
+	                    bbean = new DepartmentSettingsBean();
+	                    
+	                    bbean.setDepcode(rs.getString("depcode"));
+	                    }
+	                }
+
+	        } catch (SQLException e) {
+	            log.error("Database error during Department Code retrieval for '" + depcode + "': "+e);
 	        }
 	        return bbean; 
 	    }
@@ -152,8 +171,7 @@ public class DepartmentSettingsDao {
 	        }
 	        return baseClasses;
 	    }
-		
-		
+				
 		//Get all Department List
 				public List<DepartmentSettingsBean> getDepartmentTypeList(DepartmentSettingsBean bb)
 				{
@@ -310,13 +328,13 @@ public class DepartmentSettingsDao {
 					try {
 						sbean = new DepartmentSettingsBean();
 						c = new DBConnection().getconnection();
-						ps = c.prepareStatement("update departmenttype set departmentname=?,depcode=?,description=?,status=? where depid=?");
+						ps = c.prepareStatement("update departmenttype set departmentname=?,description=?,status=? where depid=?");
 						c.setAutoCommit(false);
 						ps.setString(1, cb.getDepartmentname());
-						ps.setString(2, cb.getDepcode());
-						ps.setString(3, cb.getDescription());
-						ps.setString(4, cb.getStatus());
-						ps.setString(5, depid);
+						//ps.setString(2, cb.getDepcode());
+						ps.setString(2, cb.getDescription());
+						ps.setString(3, cb.getStatus());
+						ps.setString(4, depid);
 						int rowsAffected=ps.executeUpdate();
 						if (rowsAffected > 0) {
 							updateSuccessfulm=true;

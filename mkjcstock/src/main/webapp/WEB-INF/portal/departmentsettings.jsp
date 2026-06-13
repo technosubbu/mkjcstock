@@ -123,6 +123,15 @@ if (getdelmessage !=null) {
        
 </div>
 </div>  -->    
+
+<div class="card-tools">
+<div class="col" id="adddept">
+    <button type="button" class="btn btn-light" onclick="downdepartreport()">
+                    <i class="fas fa-file-pdf"></i> 
+                  PDF
+       </button>
+</div>
+</div>
 <div class="card-tools">
 <div class="col" id="adddept">
     <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#adddept-modal">

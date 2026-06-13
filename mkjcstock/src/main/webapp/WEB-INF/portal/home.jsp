@@ -208,13 +208,13 @@ if(cokname==null)
   Home</a>
 </li>
        
-     <% AcademicYearService ss=new AcademicYearService();
-  List<AcademicYearBean> l=ss.getStatusBasedAcademicYearList("active");
+     <% AcademicYearService cuacademicyear=new AcademicYearService();
+  List<AcademicYearBean> l=cuacademicyear.getStatusBasedAcademicYearList("active");
       
-	Iterator<AcademicYearBean> itr=l.listIterator();
-	while(itr.hasNext())
+	Iterator<AcademicYearBean> itraca=l.listIterator();
+	while(itraca.hasNext())
 	{
-		AcademicYearBean sb=(AcademicYearBean)itr.next();
+		AcademicYearBean sb=(AcademicYearBean)itraca.next();
 		activesession=sb.getAcademicyear();
 	%>
       <li class="nav-item d-none d-sm-inline-block">

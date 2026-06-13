@@ -136,9 +136,7 @@
     <servlet-name>DeleteAcademicYear</servlet-name>
     <url-pattern>/portal/DeleteAcademicYear</url-pattern>
   </servlet-mapping>
-  
-  
-  
+    
   <servlet>
     <description></description>
     <display-name>GenerateAcademicReport</display-name>
@@ -149,8 +147,7 @@
     <servlet-name>GenerateAcademicReport</servlet-name>
     <url-pattern>/portal/GenerateAcademicReport</url-pattern>
   </servlet-mapping>
-  
-  
+    
   <servlet>
     <description></description>
     <display-name>AcademicYearExcel</display-name>
@@ -458,5 +455,83 @@
     <servlet-name>DeleteStockUserProfilesSettings</servlet-name>
     <url-pattern>/portal/DeleteStockUserProfilesSettings</url-pattern>
   </servlet-mapping>
- 
+  
+  <servlet>
+    <description></description>
+    <display-name>StockUserIDBasedDetails</display-name>
+    <servlet-name>StockUserIDBasedDetails</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.stocksettings.userprofiles.StockUserIDBasedDetails</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>StockUserIDBasedDetails</servlet-name>
+    <url-pattern>/portal/StockUserIDBasedDetails</url-pattern>
+  </servlet-mapping>
+  
+  <servlet>
+    <description></description>
+    <display-name>AddAssignStafftoDept</display-name>
+    <servlet-name>AddAssignStafftoDept</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.stocksettings.staffuserassigndept.AddAssignStafftoDept</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>AddAssignStafftoDept</servlet-name>
+    <url-pattern>/portal/AddAssignStafftoDept</url-pattern>
+  </servlet-mapping>
+  
+  <servlet>
+    <description></description>
+    <display-name>UpdateAssignStafftoDept</display-name>
+    <servlet-name>UpdateAssignStafftoDept</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.stocksettings.staffuserassigndept.UpdateAssignStafftoDept</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>UpdateAssignStafftoDept</servlet-name>
+    <url-pattern>/portal/UpdateAssignStafftoDept</url-pattern>
+  </servlet-mapping>
+  
+  <servlet>
+    <description></description>
+    <display-name>DeleteAssignStafftoDept</display-name>
+    <servlet-name>DeleteAssignStafftoDept</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.stocksettings.staffuserassigndept.DeleteAssignStafftoDept</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>DeleteAssignStafftoDept</servlet-name>
+    <url-pattern>/portal/DeleteAssignStafftoDept</url-pattern>
+  </servlet-mapping>
+    
+  <servlet>
+    <description></description>
+    <display-name>GetStockUsersList</display-name>
+    <servlet-name>GetStockUsersList</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.stocksettings.userprofiles.GetStockUsersList</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>GetStockUsersList</servlet-name>
+    <url-pattern>/portal/GetStockUsersList</url-pattern>
+  </servlet-mapping>
+  
+    <servlet>
+    <description></description>
+    <display-name>GenerateDepartmentReport</display-name>
+    <servlet-name>GenerateDepartmentReport</servlet-name>
+    <servlet-class>com.mkjcstock.export.pdf.stocksettings.department.GenerateDepartmentReport</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>GenerateDepartmentReport</servlet-name>
+    <url-pattern>/portal/GenerateDepartmentReport</url-pattern>
+  </servlet-mapping>
+  
+  
+   <servlet>
+    <description></description>
+    <display-name>GenerateStockUserReport</display-name>
+    <servlet-name>GenerateStockUserReport</servlet-name>
+    <servlet-class>com.mkjcstock.export.pdf.stocksettings.userprofile.GenerateStockUserReport</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>GenerateStockUserReport</servlet-name>
+    <url-pattern>/portal/GenerateStockUserReport</url-pattern>
+  </servlet-mapping>
+   
 </web-app>

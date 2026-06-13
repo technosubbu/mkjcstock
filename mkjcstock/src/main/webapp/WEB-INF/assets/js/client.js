@@ -2492,7 +2492,291 @@ function createroompurpose()
 					        }
 					        });
 				}
-			  				  					      		      
+			  				
+				function getstockuserphoto(idvalue) {
+				console.log(idvalue+" id value is");
+				    $.ajax({
+				        url: 'StockUserIDBasedDetails',
+				        method: 'GET',
+				        data: {
+				            stockuserid: idvalue
+				        },
+				        dataType: 'json',
+
+				        success: function(data) {
+				            console.log("Staff details fetched:", data);
+
+				           // $loadingIndicator.hide();
+
+				            const photo = data.data[0].qeukgempphoto;
+
+				            $('#photoget1').html(
+				                $('<img>', {
+				                    src: 'StockUserImageDelivery?file=' + photo,
+				                    width: 150,
+				                    height: 200,
+				                    alt: 'Staff Photo'
+				                })
+				            );
+				        },
+
+				        error: function(xhr, status, error) {
+				            console.error("Error retrieving photo:", error);
+				            //$loadingIndicator.hide();
+				        }
+				    });
+				}
+	
+				$(function () {
+					       $(document).on('change', '.getstaffuserphoto', function () {
+					           const userid = $('#stockusersname').val();
+								if (!userid) return;
+					           $.ajax({
+					               url: 'StockUserIDBasedDetails',
+					               type: 'GET',
+					               dataType: 'json',
+								   data: {stockuserid: userid
+								   			},
+						success: function(data) {
+						        console.log("Staff details fetched:", data);
+								const photo = data[0].photo;
+								$('#photoget1').html(`
+								            <img src="StockUserImageDelivery?file=${photo}"
+								                 class="staff-photo"
+								                
+								                 alt="Staff Photo">
+								        `);
+								},
+					               error: function () {
+					                   alert("Failed to load floors");
+					               }
+					           });
+					       });
+
+					   });
+							   
+		function addstaffuserassigning()
+		{
+			let depid=$('#departmentname').val();
+			let userid=$('#stockusersname').val();
+			let description=$('#description').val();
+			
+			if(depid === 'null' || depid === '' || depid === null || depid===0)
+				{
+					$('#departmentname').addClass('green-border');
+					alert("Select proper department name");
+				}
+				else if(userid === 'null' || userid === '' || userid === null || userid===0)
+					{
+						  $('#stockusersname').addClass('green-border');
+						  $('#departmentname').removeClass('green-border');
+						  alert("Select Proper Staff name");
+					}
+						  		
+						  		else if(description === 'null' || description=== '' || description=== null || description===0)
+						  			{
+										$('#stockusersname').removeClass('green-border');
+										$('#departmentname').removeClass('green-border');
+						  				$('#udescription').addClass('green-border');
+						  			  alert("Enter valid description");
+						  		}
+								else{
+									$('#stockusersname').removeClass('green-border');
+									$('#departmentname').removeClass('green-border');
+									$('#udescription').removeClass('green-border');
+						  	$.ajax({
+						  		url:"AddAssignStafftoDept",
+						  		type:"post",
+						  		data:{depid:depid,
+						  			userid:userid,
+						  			description:description
+						  		},
+						  		success: function(data){
+						  		  
+						  		       $('.content-wrapper').html(data);
+						  			   },
+						  		error:function(error){
+						  			console.log('error shown');
+						  		}
+						  	})
+							}
+		}			   
+			
+		$(function () {
+					 $(document).on('change', '.getstafusrphoto', function () {
+					       const userid = $('#villageIdHidden').val();
+					   console.log("user id value "+userid);
+							if (!userid) return;
+					          $.ajax({
+					             url: 'StockUserIDBasedDetails',
+					             type: 'GET',
+					             dataType: 'json',
+							   data: {stockuserid: userid
+											},
+								success: function(data) {
+								        console.log("Staff details fetched:", data);
+										const photo = data[0].photo;
+										$('#photoget2').html(`
+										            <img src="StockUserImageDelivery?file=${photo}"
+										                 class="staff-photo"
+										                 alt="Staff Photo">
+										        `);
+										},
+							               error: function () {
+							                   alert("Failed to load floors");
+							               }
+							           });
+							       });
+
+							   });
+							   
+			function updateuserdepartmentvalues()
+			{
+				let asusdeid=$('#udepid').val();
+				let userid=$('#villageIdHidden').val();
+				let description =$('#descriptionvalue').val();
+				let statusfield=$('#statusField').val();	
+								
+				if (asusdeid === 'null' || asusdeid === '' || asusdeid === null || asusdeid === 0) 
+					{
+					alert("Refresh and try again");
+					return false;
+			 			}
+								    
+				else if (userid === 'null' || userid === '' || userid === null || userid === 0) {
+				        alert("Select proper user id");
+				       $('#villageIdHidden').addClass('green-border');
+				       return false;
+				    }
+					else if (description === 'null' || description === '' || description === null || description === 0) {
+						alert("Enter proper description");
+						$('#villageIdHidden').removeClass('green-border');
+						$('#descriptionvalue').addClass('green-border');
+						return false;
+						}
+						else if (statusfield === 'null' || statusfield === '' || statusfield === null || statusfield === 0) {
+						alert("Select the proper status");
+						$('#villageIdHidden').removeClass('green-border');
+						$('#descriptionvalue').removeClass('green-border');
+						$('#statusField').addClass('green-border');
+						return false;
+						}	
+						else{	
+								    // === If validations pass ===
+								    $('#villageIdHidden, #description,#statusField').removeClass('green-border');
+
+						$.ajax({
+													
+							url: "UpdateAssignStafftoDept",
+							type: "post",
+							async:true,
+							data: {gasusdeid:asusdeid,
+								userid:userid,
+								description:description,
+								statusfield:statusfield},
+							success: function (data) {
+								            
+								            $(".content-wrapper").html(data);
+								            $(window).scrollTop(0);
+								        },
+								        error: function (xhr, status, error) {
+								           
+								            console.error("AJAX Error loading file:", error);
+								            alert("Error loading file.");
+								        }
+								    });
+									}
+			}				   
+				
+			function deletestaffuserassign(id)
+			{
+					if (confirm("Are you sure?, Do you want to delete this?")) {
+									var value=id;
+									$.ajax({
+									url:"DeleteAssignStafftoDept",
+									type:"post",
+									data:"values="+value,
+									async: false,
+									success:function(data){
+									$(".content-wrapper").html(data);
+									$('html, body').animate({
+									scrollTop: $el.offset().top - 100 
+									}, 400);
+									}
+									});
+									 }
+									return false;
+							}
+				  					
+		function downdepartreport() {
+		$.ajax({
+			 url: "GenerateDepartmentReport",
+				type: "GET",
+				data: {}, // No date parameters are needed
+					// CRITICAL FIX: Direct the browser to parse the server data as binary, not text
+				xhr: function() {
+					var xhr = new window.XMLHttpRequest();
+				xhr.responseType = 'blob'; 
+					return xhr;
+					},
+					success: function (blob) {
+							// Check if a valid file payload arrived
+							 if (!blob || blob.size === 0) {
+							 alert("No PDF generated.");
+							 return;
+							}
+
+					// Create a virtual download link in memory
+						var link = document.createElement('a');
+						link.href = window.URL.createObjectURL(blob);
+						link.download = "Stock_Department_Report.pdf"; 
+							            
+						// Append, programmatically click, and clean up the DOM element
+						document.body.appendChild(link);
+						link.click();
+						document.body.removeChild(link);
+						},
+						error: function (xhr, status, error) {
+						console.error("Error details: ", error);
+						alert("Failed to generate report.");
+						}
+						});
+				}		
+				
+					
+				function downstockuserreport() {
+						$.ajax({
+							 url: "GenerateStockUserReport",
+								type: "GET",
+								data: {}, // No date parameters are needed
+									// CRITICAL FIX: Direct the browser to parse the server data as binary, not text
+								xhr: function() {
+									var xhr = new window.XMLHttpRequest();
+								xhr.responseType = 'blob'; 
+									return xhr;
+									},
+									success: function (blob) {
+											// Check if a valid file payload arrived
+											 if (!blob || blob.size === 0) {
+											 alert("No PDF generated.");
+											 return;
+											}
+									// Create a virtual download link in memory
+										var link = document.createElement('a');
+										link.href = window.URL.createObjectURL(blob);
+										link.download = "Stock_User_Report.pdf"; 
+								// Append, programmatically click, and clean up the DOM element
+										document.body.appendChild(link);
+										link.click();
+										document.body.removeChild(link);
+										},
+										error: function (xhr, status, error) {
+										console.error("Error details: ", error);
+										alert("Failed to generate report.");
+										}
+										});
+								}		
+							      		      
 $(document).ready(function () {  
     $(document).off("click", "#villageortown").on("click", "#villageortown", function(e){
 
@@ -2567,11 +2851,7 @@ function addvillageortown()
 		}
 }
 
-
-
 function updatevillageortown(value){
-   
-
         var depid = value;
         console.log("Clicked update village button. ID:", depid);
 
@@ -2593,10 +2873,7 @@ function updatevillageortown(value){
                 alert("Could not load form.");
             }
         });
-  
-}
-
-
+  }
 
 function updatevillagename()
 {
@@ -2605,9 +2882,7 @@ function updatevillagename()
 	let areatype=$("#uareatype").val();
 	let sta1=$("#statusField").val();
 	let description1=$("#udescription").val();
-	
-
-	
+		
 		if(villagename === 'null' || villagename === '' || villagename === null || villagename===0)
 			{
 			$('#uabbre').addClass('green-border');
@@ -2616,7 +2891,6 @@ function updatevillagename()
 		else if(areatype === 'null' || areatype === '' || areatype === null || areatype===0)
 		{
 		$('#uabbre').removeClass('green-border');
-		
 		$('#uareatype').addClass('green-border');
 		  alert("Enter valid area type");
 	}
@@ -4198,54 +4472,151 @@ function updateassignstaffdetails(value){
 
 }
 
- 			
- 
-function getstaffphoto(idvalue) {
-    console.log("--- START getstaffphoto function ---");
+function initializestockuserFieldBehavior(initialVillageId) {
+       var $villageDisplay = $('#uvillageDisplay');
+       var $villageDropdown = $('#selectVillageDropdown');
+       var $villageIdHidden = $('#villageIdHidden');
+       var $originalVillageName = $('#originalVillageName'); 
+       var $loadingIndicator = $('#villageLoadingIndicator'); 
 
-    let empidvalue = String(idvalue).trim();
-    console.log("1. Employee ID received:", empidvalue);
+       if ($villageDisplay.length === 0 || $villageDropdown.length === 0 || $villageIdHidden.length === 0) {
+           //console.warn("initializeVillageFieldBehavior: Required elements not found. Skipping binding.");
+           return;
+       }
 
-    if (!empidvalue || empidvalue === 'null' || empidvalue === '0') {
-        alert("Please select a proper staff ID.");
-        return;
-    }
+       //console.log("initializeVillageFieldBehavior: Binding events for #uvillageDisplay.");
 
-    console.log("2. Input validation passed. Fetching staff photo...");
+       // Make sure hidden ID is initialized correctly
+       if (!$villageIdHidden.val()) {
+           $villageIdHidden.val(initialVillageId);
+       }
 
-    $.ajax({
-        method: "GET",
-        url: "IDBasedStaffDetails",
-        data: { empidvalue: empidvalue },
-        dataType: 'json',
-        beforeSend: function () {
-            $('#loader').show(); // show loader div
-        },
-        success: function (json) {
-        	$('#loader').hide();
-            console.log("3. AJAX Success. Response:", json);
+       // --- Click to Edit ---
+       $villageDisplay.off('click').on('click', function() {
+           
 
-            const info1 = json.data;
-            if (!info1 || info1.length === 0) {
-                $('#photoget1').html('<p>No photo available.</p>');
-                return;
+           $(this).hide();
+           $villageDropdown.hide();
+           $loadingIndicator.show();
+
+           if ($villageDropdown.find('option').length > 1) {
+              // console.log("Villages already loaded, showing dropdown directly.");
+               $loadingIndicator.hide();
+               $villageDropdown.val($villageIdHidden.val());
+               $villageDropdown.show().focus();
+               return;
+           }
+
+           // AJAX fetch
+           $.ajax({
+               url: 'GetStockUsersList',
+               method: 'GET',
+               dataType: 'json',
+               success: function(data) {
+                   
+                   $loadingIndicator.hide();
+
+                   $villageDropdown.empty().append($('<option>', {
+                       value: '',
+                       text: 'Select Any One'
+                   }));
+
+                   $.each(data, function(i, village) {
+                       $villageDropdown.append($('<option>', {
+                           value: village.userid,
+                           text: village.staffname
+                       }));
+                   });
+
+                   $villageDropdown.val($villageIdHidden.val());
+                   $villageDropdown.show().focus();
+               },
+               error: function(xhr, status, error) {
+                   $loadingIndicator.hide();
+                   alert("Failed to load list. Please try again later.");
+                   $villageDisplay.show();
+               }
+           });
+       });
+
+       // --- Blur Event ---
+       $villageDropdown.off('blur').on('blur', function() {
+           const hiddenId = $villageIdHidden.val();
+           const hiddenName = $originalVillageName.val();
+
+           // Just restore the visible display
+           $(this).val(hiddenId);
+           $villageDisplay.val(hiddenName);
+
+           $villageDropdown.hide();
+           $villageDisplay.show();
+       });
+
+       // --- Change Event ---
+       $villageDropdown.off('change').on('change', function() {
+           console.log("dropdown value changed!");
+
+           var newSelectedId = $(this).val();
+           var newSelectedName = $(this).find('option:selected').text();
+
+           if (newSelectedId !== "") {
+               $villageDisplay.val(newSelectedName);
+               $villageIdHidden.val(newSelectedId);
+
+               // Keep original name updated → ensures blur/ESC revert to latest valid selection
+               $originalVillageName.val(newSelectedName);
+             
+           } else {
+               // If "Select Any One" chosen, restore last valid
+               $villageDisplay.val($originalVillageName.val());
+               $villageDropdown.val($villageIdHidden.val());
+               console.log("Selected 'Select Any One' → reverting to last valid.");
+           }
+
+           $villageDropdown.hide();
+           $villageDisplay.show();
+       });
+
+       // --- ESC Reset ---
+       $(document).off('keydown.villageField').on('keydown.villageField', function(e) {
+           if (e.key === "Escape" && $villageDropdown.is(':visible')) {
+               console.log("Escape pressed → reverting to last valid selection.");
+
+               $villageDropdown.val($villageIdHidden.val());
+               $villageDisplay.val($originalVillageName.val());
+
+               $villageDropdown.hide();
+               $villageDisplay.show();
+               e.preventDefault();
+           }
+       });
+   }
+
+function updatestaffassign(value){
+        var depid = value;  
+		$.ajax({
+		       url: "UpdateAcademicFileHandler", // This targets your servlet
+		       type: "POST",
+		       data: {
+		                page: "updatestockuserassigningcontent", // This tells the servlet which content you need
+		                upacaid: depid        // This passes the ID of the academic year to update
+		            },
+                success: function(data){
+				$("#updatedeptmodalbodycontent").html(data);
+				
+				initializeStatusFieldBehavior();
+				initializestockuserFieldBehavior();
+				
+                $('#updateacademicyear-modal').modal('show'); 
+            },
+            error: function(xhr, status, error) {
+                console.error("AJAX Error:", error);
+                alert("Could not load form.");
             }
-
-            const photoFileName = info1[0].qeukgempphoto;
-            console.log("4. Final image URL:", '/samridhi/ImageDelivery?file=' + photoFileName);
-
-            // Append image directly
-            $('#photoget1').html('<img src="/samridhi/ImageDelivery?file=' + encodeURIComponent(photoFileName) + '" width="150" height="200" onerror="this.src=\'/samridhi/assets/img/noimage.png\'" />');
-        },
-        error: function (xhr, status, error) {
-        	 $('#loader').hide();
-            console.error("Error retrieving photo info:", error);
-            $('#photoget1').html('<p class="text-red-500">Error loading photo.</p>');
-        }
-    });
-
-    
-}
+        });
+   }
+   
+   
 
 function updatechangedassignstaff()
 {
@@ -4287,8 +4658,6 @@ function updatechangedassignstaff()
 		}
 }
 
-
- 
 function assignedclassdelete(id) {
 
     if (confirm("Are you sure, Do you want to delete?")) {
@@ -4391,13 +4760,8 @@ function addstudentcategory()
  alert("Error loading file.");
 }
 	});
-		
 		}
 }
-
-
-
-
 
 function openupdatestudentcategory(value){
    
@@ -4477,9 +4841,8 @@ function updatestudentcategory()
 			$('#statusField').removeClass('green-border');
 			$('#udescription').removeClass('green-border');
 		  alert("Refresh the page and try again");
-	}
+		}
 		else{
-			
 			  dataString1="stucatcode="+stucatcode+"&stucatid="+stucatid+"&studentcategory="+studentcategory+"&description="+description1+"&depstatus="+sta1;
 			  $.ajax({
 		       type:"POST",

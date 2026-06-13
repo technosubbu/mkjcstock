@@ -1,3 +1,8 @@
+<%@page import="com.mkjcstock.bean.general.assigndepartmenttouser.AssignUsertoDeptBean"%>
+<%@page import="com.mkjcstock.service.general.stocksettings.assignstafdept.AssignStaffintoDeptService"%>
+
+<%@page import="com.mkjcstock.bean.general.userprofilesettings.StockUserProfileBean"%>
+<%@page import="com.mkjcstock.service.general.stocksettings.userprofiles.StockUserProfilesService"%>
 <%@page import="com.mkjcstock.bean.general.stocksettings.departments.DepartmentSettingsBean"%>
 <%@page import="com.mkjcstock.service.general.stocksettings.departments.DepartmentSettingsService"%>
 
@@ -102,7 +107,7 @@ if (getdelmessage !=null) {
           <div class="col-12">
             <div class="card">
               <div class="card-header">
-                <h3 class="card-title">Rooms List</h3>
+                <h3 class="card-title">Stock User Assigning List </h3>
           
           <!-- <div class="card-tools">
 <div class="col" id="adddept">
@@ -157,9 +162,9 @@ if (getdelmessage !=null) {
             <div class="modal-body">
             
             <div class="form-group">
-                      <label for="department">DEPARTMENT<span>**</span></label>
+                      <label for="departmentname">DEPARTMENT<span>**</span></label>
                                   			
-            			<select class="form-control" id="department" name="department">
+            			<select class="form-control" id="departmentname" name="departmentname">
         				<option value="">Select Any One</option>
         					<% 
         					DepartmentSettingsService service=new DepartmentSettingsService();
@@ -181,46 +186,57 @@ if (getdelmessage !=null) {
                       
                                          
                       <div class="form-group">
-                      <label for="stockusers">STOCK USERS<span>**</span></label>
+                      <label for="stockusersname">STOCK USERS<span>**</span></label>
                                   			
-            			<select class="form-control" id="stockusers" name="stockusers">
+            			<select class="form-control getstaffuserphoto" id="stockusersname" 
+            			name="stockusersname">
         				<option value="">Select Any One</option>
         				<% 
-                       RoomPurposeSettingsService roomService=new RoomPurposeSettingsService();
-                       RoomSettingsBean rbean=new RoomSettingsBean();	  
+        				StockUserProfilesService roomService=new StockUserProfilesService();
+                    	StockUserProfileBean rbean=new StockUserProfileBean();	  
         			   //String activestatus="active";
         			  // bean.setStatus(activestatus);
-                       List<RoomSettingsBean> rlistBean=roomService.getRoomPurposeList();
-    		  		   Iterator<RoomSettingsBean> racairb=rlistBean.listIterator();
+                       List<StockUserProfileBean> rlistBean=roomService.getFilterBasedStockUserNameList(rbean);
+    		  		   Iterator<StockUserProfileBean> racairb=rlistBean.listIterator();
 				       while(racairb.hasNext())
 				    {
-				    	   RoomSettingsBean sbd=new RoomSettingsBean();
-					sbd=(RoomSettingsBean)racairb.next();
+				    	   StockUserProfileBean sbd=new StockUserProfileBean();
+					sbd=(StockUserProfileBean)racairb.next();
 					%>
-       		 	<option value="<%=sbd.getRpid()%>"><%=sbd.getRoompurpose()%></option>
+       		 	<option value="<%=sbd.getUserid()%>"><%=sbd.getStaffname()%></option>
         			<%} %>	
     				</select>                   
                       
                       </div>
-            
-                      <div class="form-group">
-                      <label for="roomnumber">Room Number<span>**</span></label>
-                      <input type="text" class="form-control" id="roomnumber" name="roomnumber" 
-                      placeholder="23 or 3" 
-                      maxlength="6" title="Room Purpose" required value="">
-                      </div>
-                                        
+            		<div class="row">
+                     <div class="col-6">
+                      
+    				<div class="card">
+        <div class="card-header">
+            Staff Photo
+        </div>
+        <div class="card-body">
+            <div id="photoget1">
+                <img src="default-user.jpg"
+                     
+                     alt="Staff Photo">
+            	</div>
+        			</div>
+    					</div>
+							</div>
+							<div class="col-6">
                       <div class="form-group">
                       <label for="description">DESCRIPTION <span>**</span></label>
                       <textarea class="form-control" rows="8" id="description" name="description" maxlength="299" 
-                      title="Enter block description this block is admission block" required>DESCRIPTION</textarea>
+                      title="Enter stock user assigning description" required>DESCRIPTION</textarea>
                       </div>
-                                                               
-                      </div>
+							</div>
+							</div>
+            		</div>
               
             <div class="modal-footer justify-content-between">
               <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
-              <input type="button" class="btn btn-primary" value="Add" onclick="createroomnumber()">
+              <input type="button" class="btn btn-primary" value="Add" onclick="addstaffuserassigning()">
             </div> 
               </form>
               </div>
@@ -246,28 +262,34 @@ if (getdelmessage !=null) {
                   <tbody id="tbodyid">
                     <%! int x = 1; %>
                       <%int count=0; %>
-                  <% RoomSettingsService ss=new RoomSettingsService();
-                  RoomSettingsBean bbean=new RoomSettingsBean();
-     List<RoomSettingsBean> l=ss.getRoomNumberList(bbean);
-Iterator<RoomSettingsBean> itr=l.listIterator();
+                  <% AssignStaffintoDeptService ss=new AssignStaffintoDeptService();
+                  AssignUsertoDeptBean bbean=new AssignUsertoDeptBean();
+     List<AssignUsertoDeptBean> l=ss.getAllAssignStockUserintoDepartment(bbean);
+Iterator<AssignUsertoDeptBean> itr=l.listIterator();
 while(itr.hasNext())
 {
     if(count%2==0){
-    	RoomSettingsBean sb=(RoomSettingsBean)itr.next();
+    	AssignUsertoDeptBean sb=(AssignUsertoDeptBean)itr.next();
 %>
                     <tr>
                     <td><%=x %>.<%x++;%></td>
-                      <td><%=sb.getBlockname()%></td>
-                      <td><%=sb.getFloorname()%></td>
-                      <td><%=sb.getRoompurpose() %></td>
-                      <td><%=sb.getRoomnumber() %></td>
-                      <td><%=sb.getDescription() %></td>
+                      <td><%=sb.getDepartmentname()%></td>
+                      <td class="pop">
+				
+                <img src=${pageContext.request.contextPath}/StockUserImageDelivery?file=<%=sb.getPhoto() %> 
+                id="<%=sb.getUserid()%>" alt="Photo Not Available" title="Staff Photo" 
+                     width="100px" height="100px"> 
+                   	</td>
+                      <td><%=sb.getStaffname() %></td>
+                      <td title="<%=sb.getDescription() %>"><%=sb.getUsername() %></td>
+                 
                       <td><span><%=sb.getStatus() %></span></td>
-                      <td><button class="btn btn-info" id="<%=sb.getRomid() %>" data-toggle="modal" 
-                      data-target="#updatefloor-modal" onclick="updateroomnumber(this.id)">
+                      <td><button class="btn btn-info" id="<%=sb.getAsusdeid() %>" data-toggle="modal" 
+                      data-target="#updatefloor-modal" onclick="updatestaffassign(this.id)">
                     <i class="fas fa-edit"></i> update
                   </button>
-                  <button class="btn btn-warning" id="<%=sb.getRomid() %>" onclick="deleteroomnumber(this.id)">
+                  <button class="btn btn-warning" id="<%=sb.getAsusdeid() %>" 
+                  onclick="deletestaffuserassign(this.id)">
                     <i class="fas fa-times"></i> delete
                   </button></td>
                     </tr>
@@ -286,7 +308,7 @@ while(itr.hasNext())
           		<div class="modal-content">
             	<form class="updatedepartment" name="updatedepartment" method="post" action="">
                 <div class="modal-header">
-              	<h4 class="modal-title">Update Department to User</h4> <%-- Changed from "Update Department" --%>
+              	<h4 class="modal-title">Update User Department</h4> 
               	<button type="button" class="close" data-dismiss="modal" aria-label="Close">
              	<span aria-hidden="true">&times;</span>
              	</button>
@@ -296,7 +318,7 @@ while(itr.hasNext())
             
             <div class="modal-footer justify-content-between">
               <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
-              <input type="button"  class="btn btn-primary" value="Update" onclick="getupdateroomnumbervalues()">
+              <input type="button"  class="btn btn-primary" value="Update" onclick="updateuserdepartmentvalues()">
             </div> 
             </form>
               </div>

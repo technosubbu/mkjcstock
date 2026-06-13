@@ -125,7 +125,17 @@ if (getdelmessage !=null) {
        </button>
        
 </div>
-</div>  -->    
+</div>  -->   
+
+<div class="card-tools">
+<div class="col" id="adddept">
+    <button type="button" class="btn btn-light" onclick="downstockuserreport()">
+                    <i class="fas fa-file-pdf"></i> 
+                  PDF
+       </button>
+</div>
+</div>
+ 
 <div class="card-tools">
 <div class="col" id="adddept">
     <button type="button" class="btn btn-primary" data-toggle="modal" 
@@ -135,7 +145,6 @@ if (getdelmessage !=null) {
 </div>
 </div>
 
-
 <div class="card-tools">
 <div class="col" id="adddept">
     <button type="button" class="btn btn-default" onclick="userassigning()">
@@ -143,8 +152,6 @@ if (getdelmessage !=null) {
                   </button>
 </div>
 </div>
-
-      
 </div>
           </div>
             </div>
@@ -210,8 +217,7 @@ if (getdelmessage !=null) {
                       <textarea class="form-control" rows="8" id="description" name="description" maxlength="299" 
                       title="Enter stock user description" required>DESCRIPTION</textarea>
                       </div>
-                      
-                                         
+                                      
                       </div>
               
             <div class="modal-footer justify-content-between">

@@ -366,6 +366,13 @@ if(cokname==null)
                  <p>USER PROFILE</p>
                  </a>
                  </li>
+                 
+                 <li class="nav-item" id="genericitem">
+                 <a href="#" class="nav-link">
+                 <i class="far fa-circle nav-icon"></i>
+                 <p>GENERIC ITEM</p>
+                 </a>
+                 </li>
                                                 
                 </ul>
             

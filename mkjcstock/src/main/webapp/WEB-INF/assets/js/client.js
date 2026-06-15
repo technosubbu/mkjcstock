@@ -2731,6 +2731,27 @@ function downdeptinchnamereport() {
 	});
 }
 
+
+
+$(document).ready(function() {
+	$(document).off("click", "#genericitem").on("click", "#genericitem", function(e) {
+		e.preventDefault();
+
+		$.ajax({
+			url: "JSPFileHandler",
+			type: "GET",
+			data: { page: "genericitem" },
+			success: function(result) {
+				$(".content-wrapper").html(result);
+			},
+			error: function(xhr, status, error) {
+				console.error("AJAX Error loading Generic Item:", status, error, xhr.responseText);
+				alert("Error loading Generic Item Settings content.");
+			}
+		});
+	});
+});
+
 $(document).ready(function() {
 	$(document).off("click", "#villageortown").on("click", "#villageortown", function(e) {
 

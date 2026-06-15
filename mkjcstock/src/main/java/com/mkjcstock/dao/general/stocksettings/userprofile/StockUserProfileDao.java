@@ -12,6 +12,7 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
 import com.mkjcstock.bean.general.userprofilesettings.StockUserProfileBean;
+import com.mkjcstock.controller.cryptTool.CryptUtil;
 import com.mkjcstock.dao.connection.DBConnection;
 import com.mkjcstock.exception.DatabaseConnectionException;
 
@@ -29,7 +30,7 @@ public class StockUserProfileDao {
 	            c = new DBConnection().getconnection(); // Get connection
            
 	            String sql = "insert into stockuserprofiles(staffname,photo,emailid,"
-	            		+ "username,password,description,status) values(?,?,?,?,?,?,?)";
+	            		+ "username,password,description,status,type) values(?,?,?,?,?,?,?,?)";
 	            ps = c.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS); 
 
 	            ps.setString(1, bb.getStaffname());
@@ -39,6 +40,7 @@ public class StockUserProfileDao {
 	            ps.setString(5, bb.getPassword());
 	            ps.setString(6, bb.getDescription());
 	            ps.setString(7, bb.getStatus());
+	            ps.setString(8, bb.getUsertype());
 	            int affectedRows = ps.executeUpdate();
 
 	            if (affectedRows == 0) {
@@ -103,7 +105,8 @@ public class StockUserProfileDao {
 		
 		public List<StockUserProfileBean> getAllStockUserNamelist(StockUserProfileBean bb) {
 	        List<StockUserProfileBean> baseClasses = new ArrayList<>();
-	        StringBuilder sqlBuilder = new StringBuilder("select staffname,userid,photo,emailid,username,password,"
+	        StringBuilder sqlBuilder = new StringBuilder("select staffname,userid,photo,emailid,"
+	        		+ "username,password,type,"
 	        		+ "description,status from stockuserprofiles");
 	        List<String> conditions = new ArrayList<>();
 	        List<Object> parameters = new ArrayList<>();
@@ -152,6 +155,7 @@ public class StockUserProfileDao {
 	                    currentBb.setPassword(rs.getString("password"));
 	                    currentBb.setDescription(rs.getString("description"));
 	                    currentBb.setStatus(rs.getString("status"));
+	                    currentBb.setUsertype(rs.getString("type"));
 	                    baseClasses.add(currentBb);
 	                }
 	            }
@@ -171,7 +175,8 @@ public class StockUserProfileDao {
 					try {
 						cn=new DBConnection().getconnection();
 						cn.setAutoCommit(false);
-						s = cn.prepareStatement("select userid,staffname,photo,emailid,username,password,description,status "
+						s = cn.prepareStatement("select userid,staffname,photo,emailid,username,"
+								+ "password,description,status,type "
 								+ "from stockuserprofiles");
 					
 						rs = s.executeQuery();
@@ -187,6 +192,7 @@ public class StockUserProfileDao {
 							bb.setPassword(rs.getString("password"));
 							bb.setDescription(rs.getString("description"));
 							bb.setStatus(rs.getString("status"));
+							bb.setUsertype(rs.getString("usertype"));
 							al.add(bb);
 						}
 					} catch (SQLException e) {
@@ -223,7 +229,7 @@ public class StockUserProfileDao {
 						c=new DBConnection().getconnection();
 						c.setAutoCommit(false);
 						ps=c.prepareStatement("select userid,staffname,photo,emailid,username,password,"
-								+ "description, status from "
+								+ "description, status,type from "
 								+ "stockuserprofiles where userid=?");
 						ps.setString(1, bb.getUserid());
 						rs=ps.executeQuery();
@@ -239,6 +245,7 @@ public class StockUserProfileDao {
 							bbean.setPassword(rs.getString("password"));
 							bbean.setDescription(rs.getString("description"));
 							bbean.setStatus(rs.getString("status"));
+							bbean.setUsertype(rs.getString("usertype"));
 							list.add(bbean);
 										}
 					} catch (SQLException e) {

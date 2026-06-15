@@ -17,6 +17,7 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
 import com.mkjcstock.bean.general.userprofilesettings.StockUserProfileBean;
+import com.mkjcstock.controller.cryptTool.CryptUtil;
 import com.mkjcstock.service.general.stocksettings.userprofiles.StockUserProfilesService;
 
 @WebServlet("/AddStockUserProfilesSettings")
@@ -50,7 +51,9 @@ public class AddStockUserProfilesSettings extends HttpServlet {
         String staffname = request.getParameter("staffname");
         //String photo=request.getParameter("photo");
         String username=request.getParameter("username");
+        String usertype=request.getParameter("usertype");
         String password=request.getParameter("password");
+        String hashedPassword = CryptUtil.encode(password);
         String emailid = request.getParameter("emailid");
         String description = request.getParameter("description");
         String status = "active"; // Default status, ensure this is intended
@@ -88,6 +91,17 @@ public class AddStockUserProfilesSettings extends HttpServlet {
                 return; 
             }
             
+            else if (usertype == null || usertype.isEmpty()) { 
+                log.warn("Attempt to add User type with an invalid code: " + usertype); 
+                
+                request.getSession().setAttribute(
+                    "errorMessage", 
+                    "Stock user type must be a any one type."
+                ); 
+                
+                dispatcher.forward(request, response); 
+                return; 
+            }
             else if (password == null || password.isEmpty()) { 
                 log.warn("Attempt to add User name with an invalid code: " + password); 
                 
@@ -170,7 +184,8 @@ public class AddStockUserProfilesSettings extends HttpServlet {
                     // Set file details in StudentsBean
                     stockUserNameBean.setFilename(finalFileName);                 // just the file name
                     stockUserNameBean.setFilepath(baseDir.getAbsolutePath());  // folder path
-                    stockUserNameBean.setPhoto(finalFileName);                    // store filename as photo
+                    stockUserNameBean.setPhoto(finalFileName);   
+                    // store filename as photo
                 } else {
                     log.warn("No user photo uploaded for :" + username);
                 }
@@ -190,8 +205,8 @@ public class AddStockUserProfilesSettings extends HttpServlet {
             stockUserNameBean.setStaffname(staffname);
             stockUserNameBean.setUsername(username);
             stockUserNameBean.setEmailid(emailid);
-            stockUserNameBean.setPassword(password);
-            
+            stockUserNameBean.setPassword(hashedPassword);
+            stockUserNameBean.setUsertype(usertype);
             stockUserNameBean.setDescription(description);
             stockUserNameBean.setStatus(status);
             

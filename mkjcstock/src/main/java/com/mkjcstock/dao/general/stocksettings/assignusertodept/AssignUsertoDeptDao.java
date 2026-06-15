@@ -71,12 +71,12 @@ public class AssignUsertoDeptDao {
 	        return createdBean;
 	    }
 
-		public AssignUsertoDeptBean get(String userid,String depid)  { 
+		public AssignUsertoDeptBean get(String userid)  { 
 			AssignUsertoDeptBean bbean = null; 
             try (Connection c = new DBConnection().getconnection(); 
-	             PreparedStatement ps = c.prepareStatement("select depid,userid from assigndepartment where depid=? or userid=?")) {
-	            ps.setString(1, depid); 
-	            ps.setString(2, userid);
+	             PreparedStatement ps = c.prepareStatement("select depid,userid from assigndepartment where userid=?")) {
+	            //ps.setString(1, depid); 
+	            ps.setString(1, userid);
 	            try (ResultSet rs = ps.executeQuery()) {
 	                if (rs.next()) { 
 	                    bbean = new AssignUsertoDeptBean();

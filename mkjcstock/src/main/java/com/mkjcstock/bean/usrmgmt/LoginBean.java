@@ -7,7 +7,16 @@ private String role;
 private String username;
 private String password;
 private String type;
+private String depcode;
 
+
+
+public String getDepcode() {
+	return depcode;
+}
+public void setDepcode(String depcode) {
+	this.depcode = depcode;
+}
 public String getUserid() {
 	return userid;
 }

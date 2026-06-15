@@ -521,8 +521,7 @@
     <servlet-name>GenerateDepartmentReport</servlet-name>
     <url-pattern>/portal/GenerateDepartmentReport</url-pattern>
   </servlet-mapping>
-  
-  
+   
    <servlet>
     <description></description>
     <display-name>GenerateStockUserReport</display-name>
@@ -532,6 +531,29 @@
   <servlet-mapping>
     <servlet-name>GenerateStockUserReport</servlet-name>
     <url-pattern>/portal/GenerateStockUserReport</url-pattern>
+  </servlet-mapping>
+  
+  <servlet>
+    <description></description>
+    <display-name>GenerateUserAssigningReport</display-name>
+    <servlet-name>GenerateUserAssigningReport</servlet-name>
+    <servlet-class>com.mkjcstock.export.pdf.stocksettings.stockuserassigning.GenerateUserAssigningReport</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>GenerateUserAssigningReport</servlet-name>
+    <url-pattern>/portal/GenerateUserAssigningReport</url-pattern>
+  </servlet-mapping>
+   
+   
+   <servlet>
+    <description></description>
+    <display-name>JSPFileHandler</display-name>
+    <servlet-name>JSPFileHandler</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.filehandler.JSPFileHandler</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>JSPFileHandler</servlet-name>
+    <url-pattern>/portal/JSPFileHandler</url-pattern>
   </servlet-mapping>
    
 </web-app>

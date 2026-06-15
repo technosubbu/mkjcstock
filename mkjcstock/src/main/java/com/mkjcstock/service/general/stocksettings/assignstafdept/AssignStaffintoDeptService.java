@@ -53,7 +53,8 @@ public boolean isAssignedUserandDeptAvailable(String userid,String depid) {
         return false;
     }
     try {
-    	AssignUsertoDeptBean b = bd.get(userid,depid);
+    	
+    	AssignUsertoDeptBean b = bd.get(userid);
         return b != null; 
     } catch (Exception e) {
         log.error("Error: Failed to check the assigned user into department "

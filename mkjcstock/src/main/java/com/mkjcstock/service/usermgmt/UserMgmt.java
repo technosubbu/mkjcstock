@@ -1,11 +1,18 @@
 package com.mkjcstock.service.usermgmt;
 
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+
 import com.mkjcstock.bean.authentication.authtable.AuthTable;
 import com.mkjcstock.bean.usrmgmt.LoginBean;
 import com.mkjcstock.dao.authentication.authtable.AuthTableDao;
 import com.mkjcstock.dao.checkingconnection.LoginDao;
+import com.mkjcstock.dao.connection.DBConnection;
 
-
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 public class UserMgmt {
 	LoginDao ld;
@@ -15,7 +22,7 @@ public UserMgmt(){
 	ld=new LoginDao();
 	
 }
-	
+final static Logger log = LogManager.getLogger(LoginDao.class);
 public AuthTable getAuthList()
 {
 	AuthTable sb=new AuthTable();
@@ -75,6 +82,39 @@ public AuthTable createNewAuthentication(AuthTable bb)
 	    
 	    getBean = ld.logcheck(uname, password, type);
 	    return getBean;
+	}
+	
+	
+	
+	public String getDepartmentCode(String userId) {
+	    System.out.println("userid is "+userId);
+		 String depcode="";
+	    
+	    String sql = "SELECT d.depcode as depcode " +
+                "FROM stockuserprofiles s " +
+                "JOIN assigndepartment a ON s.userid = a.userid " +
+                "JOIN departmenttype d ON a.depid = d.depid " +
+                "WHERE s.userid = ?";
+	    
+	    try (Connection c = new DBConnection().getconnection()) {
+	        try (PreparedStatement s = c.prepareStatement(sql)) {
+	            s.setString(1, userId);
+
+	            try (ResultSet rs = s.executeQuery()) {
+	                if (rs.next()) {
+	                    depcode = rs.getString("depcode");
+	                    
+	                    System.out.println("Depcode is is "+depcode);
+	                } else {
+	                	log.info("FAILURE: Department '" + depcode + "' does not exist.");
+	                	System.out.println("Depcode is else "+depcode);
+	                }
+	            }
+	        }
+	    } catch (SQLException e) {
+	        log.error("Database error: " + e.getMessage(), e);
+	    }
+	    return depcode;
 	}
 
 	

@@ -7,6 +7,7 @@ import jakarta.servlet.ServletException;
 import jakarta.servlet.ServletRequest;
 import jakarta.servlet.ServletResponse;
 import jakarta.servlet.annotation.WebFilter;
+import jakarta.servlet.http.Cookie;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpSession;
 import java.io.IOException;
@@ -24,37 +25,38 @@ public class SessionTrackerFilter implements Filter {
         HttpServletRequest httpRequest = (HttpServletRequest) request;
         String uri = httpRequest.getRequestURI();
         String ip = httpRequest.getRemoteAddr();
-
+        HttpSession session = httpRequest.getSession(false);
+      
         
         if (uri.endsWith("/LoginPage") && "POST".equalsIgnoreCase(httpRequest.getMethod())) {
-            String username = httpRequest.getParameter("uname");
+            String username = httpRequest.getParameter("username");
             String jsessionId = getOrCreateSessionId(httpRequest);
-            
+            String cookieUsername = getCookieValue(httpRequest, "username");
            
-            repository.logSessionEvent(jsessionId, username, "TRY_LOGIN", ip);
+            repository.logSessionEvent(jsessionId, cookieUsername, "TRY_LOGIN", ip);
             
             
             chain.doFilter(request, response);
             
-            // 2. Intercept Post-Login Success (Evaluated AFTER the servlet executes)
-            HttpSession session = httpRequest.getSession(false);
+          
+          
             
             
-            if (session != null && (session.getAttribute("uname") != null || httpRequest.getRemoteUser() != null)) {
+            if (session != null && (session.getAttribute("username") != null || httpRequest.getRemoteUser() != null)) {
                 String postLoginId = session.getId();
-                repository.logSessionEvent(postLoginId, username, "SUCCESS_LOGIN", ip);
+                repository.logSessionEvent(postLoginId, cookieUsername, "SUCCESS_LOGIN", ip);
             }
             return;
         }
 
         // 3. Intercept Logout
         if (uri.endsWith("/LogoutServlet")) {
-            HttpSession session = httpRequest.getSession(false);
+           // HttpSession session = httpRequest.getSession(false);
             if (session != null) {
                 String jsessionId = session.getId();
                 
                 // Fetch username from session attribute before it gets destroyed
-                String username = (String) session.getAttribute("uname"); 
+                String username = (String) session.getAttribute("username"); 
                 if (username == null) {
                     username = httpRequest.getRemoteUser();
                 }
@@ -69,5 +71,18 @@ public class SessionTrackerFilter implements Filter {
     private String getOrCreateSessionId(HttpServletRequest request) {
         HttpSession session = request.getSession(true); // Forces session creation if missing
         return session.getId();
+    }
+    // Add it here
+    private String getCookieValue(HttpServletRequest request, String cookieName) {
+        Cookie[] cookies = request.getCookies();
+
+        if (cookies != null) {
+            for (Cookie cookie : cookies) {
+                if (cookieName.equals(cookie.getName())) {
+                    return cookie.getValue();
+                }
+            }
+        }
+        return null;
     }
 }

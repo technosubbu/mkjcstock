@@ -30,7 +30,7 @@ departmentname varchar(300),depcode varchar(30),description varchar(300),
 status varchar(30));
 
 create table stockuserprofiles(userid int(3)primary key auto_increment not null, 
-staffname varchar(300),photo varchar(300),emailid varchar(300),
+staffname varchar(300),type varchar(300),photo varchar(300),emailid varchar(300),
 username varchar(300),password varchar(300),
 description varchar(300),status varchar(30));
 

@@ -81,17 +81,17 @@ public class AddAssignStafftoDept extends HttpServlet {
             AssignUsertoDeptBean createdBean = departmentService.createNewService(departmentBean);
 
             // --- Process Service Response ---
-            if (createdBean != null && createdBean.getDepid() != null) {
-                log.info("Successfully Assigned user into Department with ID: " + createdBean.getDepid());
-                request.getSession().setAttribute("successMessage", depid + " (ID: " + createdBean.getDepid() + ") assigned successfully!");
+            if (createdBean != null && createdBean.getUserid() != null) {
+                log.info("Successfully Assigned user into Department with ID: " + createdBean.getUserid());
+                request.getSession().setAttribute("successMessage", depid + " (ID: " + createdBean.getUserid() + ") assigned successfully!");
                 // No redirect here because you are forwarding to a JSP for display
                 dispatcher.forward(request, response);
             } else {
                 // This block handles cases where service doesn't throw but fails (e.g., DB insertion failed silently)
                 log.error("Failed to create assigned user into Department name, "
-                		+ "service returned null or unpopulated bean for name: " + depid);
+                		+ "service returned null or unpopulated bean for name: " + userid);
                 request.getSession().setAttribute("errorMessage", "Failed to add user assigning into department "
-                		+ userid+" or Department "+depid+" already assigned. Please try again.");
+                		+ userid+" or Department "+userid+" already assigned. Please try again.");
                 dispatcher.forward(request, response);
             }
         } catch (IllegalArgumentException e) {
@@ -104,7 +104,7 @@ public class AddAssignStafftoDept extends HttpServlet {
             request.getSession().setAttribute("errorMessage", "A database error occurred. Please try again later or contact support.");
             dispatcher.forward(request, response);
         } catch (Exception e) { // Catch any other unexpected runtime exceptions
-            log.error("An unexpected error occurred while adding stock user into department '" + depid + "': " + e.getMessage(), e);
+            log.error("An unexpected error occurred while adding stock user into department '" + userid + "': " + e.getMessage(), e);
             request.getSession().setAttribute("errorMessage", "An unexpected error occurred. Please contact support.");
             dispatcher.forward(request, response);
         }

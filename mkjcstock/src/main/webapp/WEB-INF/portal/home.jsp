@@ -165,7 +165,7 @@ body {
 <%
 String activesession=null;
  String user=null;
-    if((session.getAttribute("uname"))==null)
+    if((session.getAttribute("username"))==null)
     {
     	response.sendRedirect(request.getContextPath()+"/index.html");
     	
@@ -173,7 +173,7 @@ String activesession=null;
     else
     %>
 <%
-user = (String) session.getAttribute("uname");
+user = (String) session.getAttribute("username");
 RequestDispatcher dis;
 String userName = null;
 String cokname=null;

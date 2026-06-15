@@ -20,18 +20,18 @@
 
 <body>
 <%
-    if((session.getAttribute("uname"))!=null)
+    if((session.getAttribute("username"))!=null)
     {
     %>
 <%
-String user = (String) session.getAttribute("uname");
+String user = (String) session.getAttribute("username");
 /* out.println(user); */
 String userName = null;
 String sessionID = null;
 Cookie[] cookies = request.getCookies();
 if(cookies !=null){
 for(Cookie cookie : cookies){
-    if(cookie.getName().equals("uname")) userName = cookie.getValue();
+    if(cookie.getName().equals("username")) userName = cookie.getValue();
     if(cookie.getName().equals("JSESSIONID")) sessionID = cookie.getValue();
 }
 }
@@ -196,7 +196,7 @@ if (getdelmessage !=null) {
     {
         
         HttpSession session1 = request.getSession();
-        session1.removeAttribute("uname");
+        session1.removeAttribute("username");
         
         session1.invalidate();
         response.sendRedirect(request.getContextPath());

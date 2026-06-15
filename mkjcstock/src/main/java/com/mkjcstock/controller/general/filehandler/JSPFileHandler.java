@@ -35,7 +35,7 @@ public class JSPFileHandler extends HttpServlet {
         HttpSession session = request.getSession(false);
 
         // Security check
-        if (session == null || session.getAttribute("uname") == null) {
+        if (session == null || session.getAttribute("username") == null) {
             log.warn("Unauthorized access attempt. Session null or uname not set. Request URI: " + request.getRequestURI());
             response.sendError(HttpServletResponse.SC_FORBIDDEN, "Access Denied. Please log in.");
             return;
@@ -43,20 +43,20 @@ public class JSPFileHandler extends HttpServlet {
 
         String pageName = request.getParameter("page");
         if (pageName == null || pageName.trim().isEmpty()) {
-            log.warn("Missing 'page' parameter in request from user: " + session.getAttribute("uname") + ". Request URI: " + request.getRequestURI());
+            log.warn("Missing 'page' parameter in request from user: " + session.getAttribute("username") + ". Request URI: " + request.getRequestURI());
             response.sendError(HttpServletResponse.SC_BAD_REQUEST, "Missing 'page' parameter.");
             return;
         }
 
         // Security: prevent directory traversal
         if (pageName.contains("..") || pageName.contains("/") || pageName.contains("\\")) {
-            log.warn("Attempted path traversal or invalid page name: " + pageName + " by user: " + session.getAttribute("uname"));
+            log.warn("Attempted path traversal or invalid page name: " + pageName + " by user: " + session.getAttribute("username"));
             response.sendError(HttpServletResponse.SC_BAD_REQUEST, "Invalid page name.");
             return;
         }
 
         String jspPath = "/WEB-INF/portal/" + pageName + ".jsp";
-        log.info("Attempting to forward to page: " + jspPath + " by user: " + session.getAttribute("uname"));
+        log.info("Attempting to forward to page: " + jspPath + " by user: " + session.getAttribute("username"));
 
         try {
             

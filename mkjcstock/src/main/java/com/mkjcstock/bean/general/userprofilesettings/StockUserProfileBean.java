@@ -12,7 +12,16 @@ public class StockUserProfileBean {
 	private String password;
 	private String description;
 	private String status;
+	private String usertype;
 	
+	
+	
+	public String getUsertype() {
+		return usertype;
+	}
+	public void setUsertype(String usertype) {
+		this.usertype = usertype;
+	}
 	public String getUserid() {
 		return userid;
 	}

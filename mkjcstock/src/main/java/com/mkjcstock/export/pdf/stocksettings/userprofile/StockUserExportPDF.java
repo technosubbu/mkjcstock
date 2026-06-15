@@ -26,14 +26,12 @@ public class StockUserExportPDF {
 
 	private final static Logger log = LogManager.getLogger(StockUserExportPDF.class);
 
-	
 	private static final float MARGIN = 40f;
 	private static final Color HEADER_BG = new Color(0, 102, 204); // table header cell
-	private static final Color ROW_ALT_BG = new Color(245, 245, 245); 
+	private static final Color ROW_ALT_BG = new Color(245, 245, 245);
 	private static final float PAGE_WIDTH = 841.89f;
-    private static final float PAGE_HEIGHT = 595.27f;
-	
-	
+	private static final float PAGE_HEIGHT = 595.27f;
+
 	private static final PDType1Font HELVETICA_BOLD = new PDType1Font(Standard14Fonts.FontName.HELVETICA_BOLD);
 	private static final PDType1Font COURIER = new PDType1Font(Standard14Fonts.FontName.COURIER);
 	private static final PDType1Font COURIER_BOLD_OBLIQUE = new PDType1Font(
@@ -45,15 +43,10 @@ public class StockUserExportPDF {
 	public static final PdfBoxFont CELL_FONT = new PdfBoxFont(COURIER, 12, Color.BLACK);
 	public static final PdfBoxFont ANS_FONT = new PdfBoxFont(COURIER_BOLD_OBLIQUE, 14, Color.BLACK);
 
-		
 	private Image img;
 
-	public static PDDocument createPDF(
-	        String fullPathFile,
-	        String fromdate,
-	        String todate,
-	        java.io.InputStream imgStream
-	       ) {
+	public static PDDocument createPDF(String fullPathFile, String fromdate, String todate,
+			java.io.InputStream imgStream) {
 
 		PDDocument document = new PDDocument();
 
@@ -62,29 +55,29 @@ public class StockUserExportPDF {
 			PDRectangle landscapeA4 = new PDRectangle(PDRectangle.A4.getHeight(), PDRectangle.A4.getWidth());
 			PDPage page = new PDPage(landscapeA4);
 			document.addPage(page);
-			float currentY = landscapeA4.getHeight() - MARGIN; 
-			
+			float currentY = landscapeA4.getHeight() - MARGIN;
+
 			// Open the content rendering stream
 			try (PDPageContentStream contentStream = new PDPageContentStream(document, page,
 					PDPageContentStream.AppendMode.APPEND, true)) {
 
 				addMetaData(document);
-				
+
 				// Improved header (logo + title + date-block)
 				try {
 					// 1. Capture the new coordinate position returned from your image header drawer
 					currentY = addReportHeader(document, contentStream, fromdate, imgStream, currentY);
 					currentY = createTotalDaysBetweenDates(document, contentStream, fromdate, todate, currentY);
-		            
+
 				} catch (Exception ex) {
 					log.warn("Failed loading primary image header, dropping back to title line fallback.", ex);
-					// FIX: Safely capture and re-assign the updated coordinate tracker to prevent overlapping
+					// FIX: Safely capture and re-assign the updated coordinate tracker to prevent
+					// overlapping
 					currentY = createTitleLine(contentStream, currentY);
 					currentY = createTotalDaysBetweenDates(document, contentStream, fromdate, todate, currentY);
 				}
-				
-				//currentY = createEmptyLineBetweenParagraph(currentY, 3); // empty line used
-				
+
+				// currentY = createEmptyLineBetweenParagraph(currentY, 3); // empty line used
 
 				// Fetch and render core data segments
 				// getClassWiseStudentFeeDetails(document, contentStream, fromdate, todate);
@@ -93,9 +86,9 @@ public class StockUserExportPDF {
 				// Optional paths can pass signpath variable here if required
 				// addSignatureToReport(document, contentStream, signpath);
 				finalizeDocumentLayers(document);
-				
+
 			}
-			 document.save(new File(fullPathFile)); 
+			document.save(new File(fullPathFile));
 		} catch (IOException e) {
 			log.error("Error creating PDF via PDFBox: " + e.getMessage(), e);
 		}
@@ -104,381 +97,281 @@ public class StockUserExportPDF {
 		return document;
 	}
 
-
 	private static void addMetaData(PDDocument document) {
 		document.getDocumentInformation().setCreator("MKJC");
 		document.getDocumentInformation().setTitle("Stock User Summary");
 	}
-	
-	//do add image header method
-	
-	
 
-	private static float addReportHeader(
-	        PDDocument document,
-	        PDPageContentStream contentStream,
-	        String fromdate,
-	        java.io.InputStream imgStream,
-	        float currentY) throws IOException {
+	// do add image header method
 
-	    PDImageXObject headerImg = null;
+	private static float addReportHeader(PDDocument document, PDPageContentStream contentStream, String fromdate,
+			java.io.InputStream imgStream, float currentY) throws IOException {
 
-	    float pageWidth = 841.89f;
+		PDImageXObject headerImg = null;
 
-	    try {
+		float pageWidth = 841.89f;
 
-	        if (imgStream != null) {
+		try {
 
-	            // READ IMAGE STREAM AS BYTES
-	            byte[] imageBytes = imgStream.readAllBytes();
+			if (imgStream != null) {
 
-	            System.out.println(
-	                    "HEADER IMAGE BYTES = "
-	                            + imageBytes.length);
+				// READ IMAGE STREAM AS BYTES
+				byte[] imageBytes = imgStream.readAllBytes();
 
-	            // CREATE PDFBOX IMAGE DIRECTLY
-	            headerImg = PDImageXObject.createFromByteArray(
-	                    document,
-	                    imageBytes,
-	                    "mkjc-header");
+				System.out.println("HEADER IMAGE BYTES = " + imageBytes.length);
 
-	        } else {
+				// CREATE PDFBOX IMAGE DIRECTLY
+				headerImg = PDImageXObject.createFromByteArray(document, imageBytes, "mkjc-header");
 
-	            System.out.println(
-	                    "HEADER IMAGE STREAM IS NULL");
-	        }
+			} else {
 
-	    } catch (Exception ex) {
+				System.out.println("HEADER IMAGE STREAM IS NULL");
+			}
 
-	        log.error(
-	                "Failed loading image stream",
-	                ex);
+		} catch (Exception ex) {
 
-	        headerImg = null;
-	    }
+			log.error("Failed loading image stream", ex);
 
-	    // IMAGE SUCCESS
-	    if (headerImg != null) {
+			headerImg = null;
+		}
 
-	        float availableWidth =
-	                pageWidth - (MARGIN * 2);
+		// IMAGE SUCCESS
+		if (headerImg != null) {
 
-	        float maxHeight = 140f;
+			float availableWidth = pageWidth - (MARGIN * 2);
 
-	        float imgWidth = headerImg.getWidth();
+			float maxHeight = 140f;
 
-	        float imgHeight = headerImg.getHeight();
+			float imgWidth = headerImg.getWidth();
 
-	        float scale = Math.min(
-	                availableWidth / imgWidth,
-	                maxHeight / imgHeight);
+			float imgHeight = headerImg.getHeight();
 
-	        float finalWidth = imgWidth * scale;
+			float scale = Math.min(availableWidth / imgWidth, maxHeight / imgHeight);
 
-	        float finalHeight = imgHeight * scale;
+			float finalWidth = imgWidth * scale;
 
-	        float imgX =
-	                MARGIN
-	                        + ((availableWidth - finalWidth) / 2);
+			float finalHeight = imgHeight * scale;
 
-	        float imgY =
-	                currentY - finalHeight - 10f;
+			float imgX = MARGIN + ((availableWidth - finalWidth) / 2);
 
-	        // BORDER
-	        float padding = 6f;
+			float imgY = currentY - finalHeight - 10f;
 
-	        float borderX = imgX - padding;
+			// BORDER
+			float padding = 6f;
 
-	        float borderY = imgY - padding;
+			float borderX = imgX - padding;
 
-	        float borderWidth =
-	                finalWidth + (padding * 2);
+			float borderY = imgY - padding;
 
-	        float borderHeight =
-	                finalHeight + (padding * 2);
+			float borderWidth = finalWidth + (padding * 2);
 
-	        contentStream.setLineWidth(2f);
+			float borderHeight = finalHeight + (padding * 2);
 
-	        contentStream.setStrokingColor(Color.BLACK);
+			contentStream.setLineWidth(2f);
 
-	        contentStream.addRect(
-	                borderX,
-	                borderY,
-	                borderWidth,
-	                borderHeight);
+			contentStream.setStrokingColor(Color.BLACK);
 
-	        contentStream.stroke();
+			contentStream.addRect(borderX, borderY, borderWidth, borderHeight);
 
-	        // DRAW IMAGE
-	        contentStream.drawImage(
-	                headerImg,
-	                imgX,
-	                imgY,
-	                finalWidth,
-	                finalHeight);
+			contentStream.stroke();
 
-	        return borderY - 20f;
+			// DRAW IMAGE
+			contentStream.drawImage(headerImg, imgX, imgY, finalWidth, finalHeight);
 
-	    } else {
+			return borderY - 20f;
 
-	        // FALLBACK TEXT
-	        String instiName =
-	                "MARUDHAR KESARI JAIN COLLEGE FOR WOMEN";
+		} else {
 
-	        contentStream.setFont(
-	                TITLE_FONT.getFont(),
-	                TITLE_FONT.getSize());
+			// FALLBACK TEXT
+			String instiName = "MARUDHAR KESARI JAIN COLLEGE FOR WOMEN";
 
-	        contentStream.setNonStrokingColor(
-	                TITLE_FONT.getColor());
+			contentStream.setFont(TITLE_FONT.getFont(), TITLE_FONT.getSize());
 
-	        float stringWidth =
-	                TITLE_FONT.getFont()
-	                        .getStringWidth(instiName)
-	                        * TITLE_FONT.getSize()
-	                        / 1000f;
+			contentStream.setNonStrokingColor(TITLE_FONT.getColor());
 
-	        float textX =
-	                (pageWidth - stringWidth) / 2f;
+			float stringWidth = TITLE_FONT.getFont().getStringWidth(instiName) * TITLE_FONT.getSize() / 1000f;
 
-	        float textY =
-	                currentY - 30f;
+			float textX = (pageWidth - stringWidth) / 2f;
 
-	        contentStream.beginText();
+			float textY = currentY - 30f;
 
-	        contentStream.newLineAtOffset(
-	                textX,
-	                textY);
+			contentStream.beginText();
 
-	        contentStream.showText(instiName);
+			contentStream.newLineAtOffset(textX, textY);
 
-	        contentStream.endText();
+			contentStream.showText(instiName);
 
-	        return textY - 20f;
-	    }
+			contentStream.endText();
+
+			return textY - 20f;
+		}
 	}
-	
+
 	private static float createTitleLine(PDPageContentStream contentStream, float currentY) throws IOException {
-	    String titleText = "Stock User Report";
-	    float pageWidth = 841.89f; // A4 Landscape Width
-	    
-	    // Use your custom font configuration rules (Mapping iText Times Roman to standard Serif Bold)
-	    contentStream.setFont(ANS_FONT.getFont(), ANS_FONT.getSize()); // Or use your TITLE_FONT
+		String titleText = "Stock User Report";
+		float pageWidth = 841.89f; // A4 Landscape Width
 
-	    // 1. Calculate precise text dimensions to center it horizontally
-	    float stringWidth = ANS_FONT.getFont().getStringWidth(titleText) * ANS_FONT.getSize() / 1000f;
-	    float textX = (pageWidth - stringWidth) / 2f;
-	    float textY = currentY - 25f; // Position text safely below the previous element
+		// Use your custom font configuration rules (Mapping iText Times Roman to
+		// standard Serif Bold)
+		contentStream.setFont(ANS_FONT.getFont(), ANS_FONT.getSize()); // Or use your TITLE_FONT
 
-	    // 2. Replicate iText Chunk background padding metrics
-	    // Background parameters: left, top, right, bottom padding mimics: 1.5f, 1.5f, 1.0f, 1.5f
-	    float padLeft = 1.5f;
-	    float padRight = 1.0f;
-	    float padTop = 1.5f;
-	    float padBottom = 1.5f;
-	    
-	    // Font height approximation (Cap height is roughly 70% of font size)
-	    float fontHeight = ANS_FONT.getSize() * 0.7f; 
+		// 1. Calculate precise text dimensions to center it horizontally
+		float stringWidth = ANS_FONT.getFont().getStringWidth(titleText) * ANS_FONT.getSize() / 1000f;
+		float textX = (pageWidth - stringWidth) / 2f;
+		float textY = currentY - 25f; // Position text safely below the previous element
 
-	    float boxX = textX - padLeft;
-	    float boxY = textY - padBottom;
-	    float boxWidth = stringWidth + padLeft + padRight;
-	    float boxHeight = fontHeight + padTop + padBottom;
+		// 2. Replicate iText Chunk background padding metrics
+		// Background parameters: left, top, right, bottom padding mimics: 1.5f, 1.5f,
+		// 1.0f, 1.5f
+		float padLeft = 1.5f;
+		float padRight = 1.0f;
+		float padTop = 1.5f;
+		float padBottom = 1.5f;
 
-	    // 3. Draw the background box FIRST (Underneath the text)
-	    contentStream.setNonStrokingColor(Color.LIGHT_GRAY);
-	    contentStream.addRect(boxX, boxY, boxWidth, boxHeight);
-	    contentStream.fill();
+		// Font height approximation (Cap height is roughly 70% of font size)
+		float fontHeight = ANS_FONT.getSize() * 0.7f;
 
-	    // 4. Draw the text string SECOND (On top of the background)
-	    contentStream.setNonStrokingColor(ANS_FONT.getColor()); // Reset to text color (Black)
-	    contentStream.beginText();
-	    contentStream.newLineAtOffset(textX, textY);
-	    contentStream.showText(titleText);
-	    contentStream.endText();
+		float boxX = textX - padLeft;
+		float boxY = textY - padBottom;
+		float boxWidth = stringWidth + padLeft + padRight;
+		float boxHeight = fontHeight + padTop + padBottom;
 
-	    // 5. Return the updated cursor position including baseline padding
-	    return textY - 30f; 
+		// 3. Draw the background box FIRST (Underneath the text)
+		contentStream.setNonStrokingColor(Color.LIGHT_GRAY);
+		contentStream.addRect(boxX, boxY, boxWidth, boxHeight);
+		contentStream.fill();
+
+		// 4. Draw the text string SECOND (On top of the background)
+		contentStream.setNonStrokingColor(ANS_FONT.getColor()); // Reset to text color (Black)
+		contentStream.beginText();
+		contentStream.newLineAtOffset(textX, textY);
+		contentStream.showText(titleText);
+		contentStream.endText();
+
+		// 5. Return the updated cursor position including baseline padding
+		return textY - 30f;
 	}
 
 	private static float createEmptyLineBetweenParagraph(float currentY, int number) {
-	    // 12 points is a standard font size baseline height for basic lines
-	    float standardLineHeight = 12f; 
-	    
-	    // Move the cursor down by the number of empty rows requested
-	    float updatedY = currentY - (number * standardLineHeight);
-	    
-	    return updatedY;
+		// 12 points is a standard font size baseline height for basic lines
+		float standardLineHeight = 12f;
+
+		// Move the cursor down by the number of empty rows requested
+		float updatedY = currentY - (number * standardLineHeight);
+
+		return updatedY;
 	}
-		
-	private static void createHeaderCell(
-	        PDPageContentStream contentStream,
-	        String text,
-	        float x,
-	        float y,
-	        float cellWidth,
-	        float cellHeight)
-	        throws IOException {
 
-	    // 1. Draw Header Background
-	    contentStream.setNonStrokingColor(HEADER_BG);
-	    contentStream.addRect(x, y, cellWidth, cellHeight);
-	    contentStream.fill();
+	private static void createHeaderCell(PDPageContentStream contentStream, String text, float x, float y,
+			float cellWidth, float cellHeight) throws IOException {
 
-	    // 2. Draw Border
-	    contentStream.setStrokingColor(Color.WHITE);
-	    contentStream.setLineWidth(1f);
-	    contentStream.addRect(x, y, cellWidth, cellHeight);
-	    contentStream.stroke();
+		// 1. Draw Header Background
+		contentStream.setNonStrokingColor(HEADER_BG);
+		contentStream.addRect(x, y, cellWidth, cellHeight);
+		contentStream.fill();
 
-	    // 3. Font Settings
-	    contentStream.setFont(
-	            HEADER_FONT.getFont(),
-	            HEADER_FONT.getSize());
+		// 2. Draw Border
+		contentStream.setStrokingColor(Color.WHITE);
+		contentStream.setLineWidth(1f);
+		contentStream.addRect(x, y, cellWidth, cellHeight);
+		contentStream.stroke();
 
-	    contentStream.setNonStrokingColor(
-	            HEADER_FONT.getColor());
+		// 3. Font Settings
+		contentStream.setFont(HEADER_FONT.getFont(), HEADER_FONT.getSize());
 
-	    // 4. Wrap Header Text
-	    float padding = 4f;
+		contentStream.setNonStrokingColor(HEADER_FONT.getColor());
 
-	    float maxTextWidth =
-	            cellWidth - (padding * 2);
+		// 4. Wrap Header Text
+		float padding = 4f;
 
-	    List<String> lines =
-	            wrapText(
-	                    text,
-	                    HEADER_FONT.getFont(),
-	                    HEADER_FONT.getSize(),
-	                    maxTextWidth);
+		float maxTextWidth = cellWidth - (padding * 2);
 
-	    float fontSize =
-	            HEADER_FONT.getSize();
+		List<String> lines = wrapText(text, HEADER_FONT.getFont(), HEADER_FONT.getSize(), maxTextWidth);
 
-	    float lineHeight =
-	            fontSize * 1.2f;
+		float fontSize = HEADER_FONT.getSize();
 
-	    float totalTextHeight =
-	            lines.size() * lineHeight;
+		float lineHeight = fontSize * 1.2f;
 
-	    // 5. Vertical Center
-	    float startY =
-	            y +
-	            ((cellHeight - totalTextHeight) / 2f) +
-	            totalTextHeight -
-	            lineHeight;
+		float totalTextHeight = lines.size() * lineHeight;
 
-	    // 6. Draw Each Wrapped Line
-	    for (String line : lines) {
+		// 5. Vertical Center
+		float startY = y + ((cellHeight - totalTextHeight) / 2f) + totalTextHeight - lineHeight;
 
-	        float textWidth =
-	                HEADER_FONT.getFont()
-	                        .getStringWidth(line)
-	                        * fontSize
-	                        / 1000f;
+		// 6. Draw Each Wrapped Line
+		for (String line : lines) {
 
-	        float textX =
-	                x +
-	                ((cellWidth - textWidth) / 2f);
+			float textWidth = HEADER_FONT.getFont().getStringWidth(line) * fontSize / 1000f;
 
-	        contentStream.beginText();
-	        contentStream.newLineAtOffset(
-	                textX,
-	                startY);
-	        contentStream.showText(line);
-	        contentStream.endText();
+			float textX = x + ((cellWidth - textWidth) / 2f);
 
-	        startY -= lineHeight;
-	    }
+			contentStream.beginText();
+			contentStream.newLineAtOffset(textX, startY);
+			contentStream.showText(line);
+			contentStream.endText();
+
+			startY -= lineHeight;
+		}
 	}
-	private static void drawBodyCell(
-	        PDPageContentStream contentStream,
-	        String text,
-	        float x,
-	        float y,
-	        float cellWidth,
-	        float cellHeight)
-	        throws IOException {
 
-	    // 1. Null Handling
-	    String textToDraw =
-	            (text == null || text.trim().isEmpty())
-	                    ? "-"
-	                    : text.trim();
+	private static void drawBodyCell(PDPageContentStream contentStream, String text, float x, float y, float cellWidth,
+			float cellHeight) throws IOException {
 
-	    // 2. Draw Border
-	    contentStream.setStrokingColor(Color.LIGHT_GRAY);
-	    contentStream.setLineWidth(0.5f);
-	    contentStream.addRect(
-	            x,
-	            y,
-	            cellWidth,
-	            cellHeight);
-	    contentStream.stroke();
+		// 1. Null Handling
+		String textToDraw = (text == null || text.trim().isEmpty()) ? "-" : text.trim();
 
-	    // 3. Font Settings
-	    contentStream.setFont(
-	            CELL_FONT.getFont(),
-	            CELL_FONT.getSize());
+		// 2. Draw Border
+		contentStream.setStrokingColor(Color.LIGHT_GRAY);
+		contentStream.setLineWidth(0.5f);
+		contentStream.addRect(x, y, cellWidth, cellHeight);
+		contentStream.stroke();
 
-	    contentStream.setNonStrokingColor(
-	            CELL_FONT.getColor());
+		// 3. Font Settings
+		contentStream.setFont(CELL_FONT.getFont(), CELL_FONT.getSize());
 
-	    // 4. Wrapping Configuration
-	    float padding = 4f;
+		contentStream.setNonStrokingColor(CELL_FONT.getColor());
 
-	    float fontSize =
-	            CELL_FONT.getSize();
+		// 4. Wrapping Configuration
+		float padding = 4f;
 
-	    float lineHeight =
-	            fontSize * 1.2f;
+		float fontSize = CELL_FONT.getSize();
 
-	    float maxTextWidth =
-	            cellWidth - (padding * 2);
+		float lineHeight = fontSize * 1.2f;
 
-	    // 5. Wrap Text
-	    List<String> lines =
-	            wrapText(
-	                    textToDraw,
-	                    CELL_FONT.getFont(),
-	                    fontSize,
-	                    maxTextWidth);
+		float maxTextWidth = cellWidth - (padding * 2);
 
-	    // 6. Vertical Centering
-	    float totalTextHeight =
-	            lines.size() * lineHeight;
+		// 5. Wrap Text
+		List<String> lines = wrapText(textToDraw, CELL_FONT.getFont(), fontSize, maxTextWidth);
 
-	    float startY =
-	            y +
-	            ((cellHeight - totalTextHeight) / 2f) +
-	            totalTextHeight -
-	            lineHeight;
+		// 6. Vertical Centering
+		float totalTextHeight = lines.size() * lineHeight;
 
-	    // 7. Draw Wrapped Lines
-	    for (String line : lines) {
+		float startY = y + ((cellHeight - totalTextHeight) / 2f) + totalTextHeight - lineHeight;
 
-	        if (startY < y + 2f) {
-	            break;
-	        }
+		// 7. Draw Wrapped Lines
+		for (String line : lines) {
 
-	        contentStream.beginText();
+			if (startY < y + 2f) {
+				break;
+			}
 
-	        contentStream.newLineAtOffset(
-	                x + padding,
-	                startY);
+			contentStream.beginText();
 
-	        contentStream.showText(line);
+			contentStream.newLineAtOffset(x + padding, startY);
 
-	        contentStream.endText();
+			contentStream.showText(line);
 
-	        startY -= lineHeight;
-	    }
+			contentStream.endText();
+
+			startY -= lineHeight;
+		}
 	}
 
 	/**
-	 * Text wrapping helper method that splits a string into an array of lines based on the available width constraint.
+	 * Text wrapping helper method that splits a string into an array of lines based
+	 * on the available width constraint.
 	 */
-	private static List<String> wrapText(String text, org.apache.pdfbox.pdmodel.font.PDFont font, float fontSize, float allowedWidth) throws IOException {
+	private static List<String> wrapText(String text, org.apache.pdfbox.pdmodel.font.PDFont font, float fontSize,
+			float allowedWidth) throws IOException {
 		List<String> result = new ArrayList<>();
 		String[] words = text.split(" ");
 		StringBuilder currentLine = new StringBuilder();
@@ -492,7 +385,8 @@ public class StockUserExportPDF {
 					result.add(currentLine.toString());
 					currentLine = new StringBuilder(word);
 				} else {
-					// Singular word is longer than the entire column width constraint: force wrap it anyway
+					// Singular word is longer than the entire column width constraint: force wrap
+					// it anyway
 					result.add(testLine);
 					currentLine = new StringBuilder();
 				}
@@ -506,41 +400,28 @@ public class StockUserExportPDF {
 		}
 		return result;
 	}
-	
-	private static float calculateRowHeight(
-	        String[] values,
-	        float[] widths)
-	        throws IOException {
 
-	    float fontSize = CELL_FONT.getSize();
-	    float lineHeight = fontSize * 1.2f;
+	private static float calculateRowHeight(String[] values, float[] widths) throws IOException {
 
-	    int maxLines = 1;
+		float fontSize = CELL_FONT.getSize();
+		float lineHeight = fontSize * 1.2f;
 
-	    for (int i = 0; i < values.length; i++) {
+		int maxLines = 1;
 
-	        String value =
-	                values[i] == null ? "" : values[i];
+		for (int i = 0; i < values.length; i++) {
 
-	        List<String> lines =
-	                wrapText(
-	                        value,
-	                        CELL_FONT.getFont(),
-	                        fontSize,
-	                        widths[i] - 8f);
+			String value = values[i] == null ? "" : values[i];
 
-	        maxLines = Math.max(
-	                maxLines,
-	                lines.size());
-	    }
+			List<String> lines = wrapText(value, CELL_FONT.getFont(), fontSize, widths[i] - 8f);
 
-	    return Math.max(
-	            25f,
-	            (maxLines * lineHeight) + 8f);
+			maxLines = Math.max(maxLines, lines.size());
+		}
+
+		return Math.max(25f, (maxLines * lineHeight) + 8f);
 	}
 
-	private static void applyAltBackground(PDPageContentStream contentStream, int rowIndex, 
-			float x, float y, float cellWidth, float cellHeight) throws IOException {
+	private static void applyAltBackground(PDPageContentStream contentStream, int rowIndex, float x, float y,
+			float cellWidth, float cellHeight) throws IOException {
 		// Replicate the iText modulo calculation for even rows (0, 2, 4...)
 		if (rowIndex % 2 == 0) {
 			contentStream.setNonStrokingColor(ROW_ALT_BG);
@@ -549,8 +430,7 @@ public class StockUserExportPDF {
 		}
 	}
 
-	private static float createTotalDaysBetweenDates(PDDocument document, 
-			PDPageContentStream contentStream, 
+	private static float createTotalDaysBetweenDates(PDDocument document, PDPageContentStream contentStream,
 			String fromDate, String toDate, float currentY) throws IOException {
 
 		// 1. Format the current live system timestamp matching your pattern
@@ -567,21 +447,25 @@ public class StockUserExportPDF {
 		contentStream.showText("Report Generated on: " + formattedDate);
 		contentStream.endText();
 
-		/*// 3. Render line 2: "STARTING DATE: ... END DATE: ..." (Using your ANS_FONT)
-		contentStream.setFont(ANS_FONT.getFont(), ANS_FONT.getSize());
-		contentStream.setNonStrokingColor(ANS_FONT.getColor());
+		/*
+		 * // 3. Render line 2: "STARTING DATE: ... END DATE: ..." (Using your ANS_FONT)
+		 * contentStream.setFont(ANS_FONT.getFont(), ANS_FONT.getSize());
+		 * contentStream.setNonStrokingColor(ANS_FONT.getColor());
+		 * 
+		 * currentY -= 20f; // Drop down to create line spacing
+		 * contentStream.beginText(); contentStream.newLineAtOffset(40f, currentY);
+		 * contentStream.showText("STARTING DATE: " + fromDate + "        END DATE: " +
+		 * toDate); contentStream.endText();
+		 */
 
-		currentY -= 20f; // Drop down to create line spacing
-		contentStream.beginText();
-		contentStream.newLineAtOffset(40f, currentY);
-		contentStream.showText("STARTING DATE: " + fromDate + "        END DATE: " + toDate);
-		contentStream.endText();*/
+		// 4. Replicate the iText 'creteEmptyLineBetweenParagraph(preface, 1)' padding
+		// behavior
+		// currentY = createEmptyLineBetweenParagraph(currentY, 1); // Lowers cursor by
+		// ~12f
 
-		// 4. Replicate the iText 'creteEmptyLineBetweenParagraph(preface, 1)' padding behavior
-		//currentY = createEmptyLineBetweenParagraph(currentY, 1); // Lowers cursor by ~12f
-
-		// 5. Render line 3: "Fee Collection details" subtitle section 
-		// Assuming 'subtitalfont' maps to your custom TITLE_FONT or a similar layout standard
+		// 5. Render line 3: "Fee Collection details" subtitle section
+		// Assuming 'subtitalfont' maps to your custom TITLE_FONT or a similar layout
+		// standard
 		contentStream.setFont(TITLE_FONT.getFont(), TITLE_FONT.getSize());
 		contentStream.setNonStrokingColor(TITLE_FONT.getColor());
 
@@ -591,371 +475,256 @@ public class StockUserExportPDF {
 		contentStream.showText("Department Details");
 		contentStream.endText();
 
-		// 6. Return the updated layout coordinate safely positioned below this entire block
-		return currentY - 15f; 
+		// 6. Return the updated layout coordinate safely positioned below this entire
+		// block
+		return currentY - 15f;
 	}
 
-	private static void getSummaryDetails(
-	        PDDocument document,
-	        PDPageContentStream initialContentStream,
-	        String fromDate,
-	        String toDate) {
+	private static void getSummaryDetails(PDDocument document, PDPageContentStream initialContentStream,
+			String fromDate, String toDate) {
 
-		StockUserProfilesService service =
-	            new StockUserProfilesService();
+		StockUserProfilesService service = new StockUserProfilesService();
 
-		StockUserProfileBean bean =
-	            new StockUserProfileBean();
+		StockUserProfileBean bean = new StockUserProfileBean();
 
-	    try {
+		try {
 
-	        List<StockUserProfileBean> rawList =
-	                service.getFilterBasedStockUserNameList(bean);
+			List<StockUserProfileBean> rawList = service.getFilterBasedStockUserNameList(bean);
 
-	        float leftMargin = 40f;
-	        float rightMargin = 40f;
-	        float rowHeight = 40f;
+			float leftMargin = 40f;
+			float rightMargin = 40f;
+			float rowHeight = 40f;
 
-	        float tableWidth =
-	                PAGE_WIDTH - leftMargin - rightMargin;
+			float tableWidth = PAGE_WIDTH - leftMargin - rightMargin;
 
-	        float[] widths =
-	                calculateColumnWidths(
-	                        tableWidth,
-	                        new float[]{1f, 2f, 2f, 2f, 2f,2f});
+			float[] widths = calculateColumnWidths(tableWidth, new float[] { 1f, 2f, 2f, 2f, 2f, 2f });
 
-	        float[] yHolder = new float[]{320f};
+			float[] yHolder = new float[] { 320f };
 
-	        PDPageContentStream cs =
-	                initialContentStream;
+			PDPageContentStream cs = initialContentStream;
 
-	        // Title
+			// Title
 
-	        cs.setFont(
-	                TITLE_FONT.getFont(),
-	                TITLE_FONT.getSize());
+			cs.setFont(TITLE_FONT.getFont(), TITLE_FONT.getSize());
 
-	        cs.setNonStrokingColor(
-	                TITLE_FONT.getColor());
+			cs.setNonStrokingColor(TITLE_FONT.getColor());
 
-	        cs.beginText();
-	        cs.newLineAtOffset(
-	                leftMargin,
-	                yHolder[0]);
-	        cs.showText("1. Stock User Summary");
-	        cs.endText();
+			cs.beginText();
+			cs.newLineAtOffset(leftMargin, yHolder[0]);
+			cs.showText("1. Stock User Summary");
+			cs.endText();
 
-	        yHolder[0] -= 20f;
+			yHolder[0] -= 20f;
 
-	        drawDepartmentTableHeader(
-	                cs,
-	                leftMargin,
-	                yHolder[0] - rowHeight,
-	                rowHeight,
-	                widths);
+			drawDepartmentTableHeader(cs, leftMargin, yHolder[0] - rowHeight, rowHeight, widths);
 
-	        yHolder[0] -= rowHeight;
+			yHolder[0] -= rowHeight;
 
-	        int rowIndex = 0;
+			int rowIndex = 0;
 
-	        for (StockUserProfileBean depBean : rawList) {
+			for (StockUserProfileBean depBean : rawList) {
 
-	            String[] values = {
+				String[] values = {
 
-	                    String.valueOf(rowIndex + 1),
+						String.valueOf(rowIndex + 1),
 
-	                    depBean.getStaffname() == null
-	                            ? ""
-	                            : depBean.getStaffname(),
+						depBean.getStaffname() == null ? "" : depBean.getStaffname(),
 
-	                    depBean.getUsername() == null
-	                            ? ""
-	                            : depBean.getUsername(),
-	                    depBean.getEmailid()== null
-	                            ? ""
-	                            : depBean.getEmailid(),
+						depBean.getUsername() == null ? "" : depBean.getUsername(),
+						depBean.getEmailid() == null ? "" : depBean.getEmailid(),
 
-	                    depBean.getDescription() == null
-	                            ? ""
-	                            : depBean.getDescription(),
+						depBean.getDescription() == null ? "" : depBean.getDescription(),
 
-	                    depBean.getStatus() == null
-	                            ? ""
-	                            : depBean.getStatus()
-	            };
+						depBean.getStatus() == null ? "" : depBean.getStatus() };
 
-	            float actualRowHeight =
-	                    calculateRowHeight(
-	                            values,
-	                            widths);
+				float actualRowHeight = calculateRowHeight(values, widths);
 
-	            if (yHolder[0] - actualRowHeight < MARGIN + 40f) {
+				if (yHolder[0] - actualRowHeight < MARGIN + 40f) {
 
-	                cs.close();
+					cs.close();
 
-	                cs = createLandscapePage(document);
+					cs = createLandscapePage(document);
 
-	                yHolder[0] = 520f;
+					yHolder[0] = 520f;
 
-	                drawDepartmentTableHeader(
-	                        cs,
-	                        leftMargin,
-	                        yHolder[0] - rowHeight,
-	                        rowHeight,
-	                        widths);
+					drawDepartmentTableHeader(cs, leftMargin, yHolder[0] - rowHeight, rowHeight, widths);
 
-	                yHolder[0] -= rowHeight;
-	            }
+					yHolder[0] -= rowHeight;
+				}
 
-	            float currentCellY =
-	                    yHolder[0] - actualRowHeight;
+				float currentCellY = yHolder[0] - actualRowHeight;
 
-	            drawRowBackground(
-	                    cs,
-	                    rowIndex,
-	                    leftMargin,
-	                    currentCellY,
-	                    actualRowHeight,
-	                    widths);
+				drawRowBackground(cs, rowIndex, leftMargin, currentCellY, actualRowHeight, widths);
 
-	            drawDepartmentRow(
-	                    cs,
-	                    leftMargin,
-	                    currentCellY,
-	                    actualRowHeight,
-	                    widths,
-	                    values);
+				drawDepartmentRow(cs, leftMargin, currentCellY, actualRowHeight, widths, values);
 
-	            yHolder[0] -= actualRowHeight;
+				yHolder[0] -= actualRowHeight;
 
-	            rowIndex++;
-	        }
+				rowIndex++;
+			}
 
-	        float endY =
-	                yHolder[0] - rowHeight;
+			float endY = yHolder[0] - rowHeight;
 
-	        applyAltBackground(
-	                cs,
-	                rowIndex,
-	                leftMargin,
-	                endY,
-	                tableWidth,
-	                rowHeight);
+			applyAltBackground(cs, rowIndex, leftMargin, endY, tableWidth, rowHeight);
 
-	        drawBodyCell(
-	                cs,
-	                "End of Summary",
-	                leftMargin,
-	                endY,
-	                tableWidth,
-	                rowHeight);
+			drawBodyCell(cs, "End of Summary", leftMargin, endY, tableWidth, rowHeight);
 
-	        cs.close();
+			cs.close();
 
-	    } catch (Exception e) {
+		} catch (Exception e) {
 
-	        log.error(
-	                "Error drawing Stock user Summary table in PDF",
-	                e);
-	    }
+			log.error("Error drawing Stock user Summary table in PDF", e);
+		}
 	}
 
-	private static PDPageContentStream createLandscapePage(
-	        PDDocument document)
-	        throws IOException {
+	private static PDPageContentStream createLandscapePage(PDDocument document) throws IOException {
 
-	    PDPage page =
-	            new PDPage(
-	                    new PDRectangle(
-	                            PDRectangle.A4.getHeight(),
-	                            PDRectangle.A4.getWidth()));
+		PDPage page = new PDPage(new PDRectangle(PDRectangle.A4.getHeight(), PDRectangle.A4.getWidth()));
 
-	    document.addPage(page);
+		document.addPage(page);
 
-	    return new PDPageContentStream(
-	            document,
-	            page,
-	            PDPageContentStream.AppendMode.APPEND,
-	            true,
-	            true);
+		return new PDPageContentStream(document, page, PDPageContentStream.AppendMode.APPEND, true, true);
 	}
-	private static void drawDepartmentRow(
-	        PDPageContentStream cs,
-	        float leftMargin,
-	        float currentY,
-	        float rowHeight,
-	        float[] widths,
-	        String[] values)
-	        throws IOException {
 
-	    float x = leftMargin;
+	private static void drawDepartmentRow(PDPageContentStream cs, float leftMargin, float currentY, float rowHeight,
+			float[] widths, String[] values) throws IOException {
 
-	    for (int i = 0; i < values.length; i++) {
+		float x = leftMargin;
 
-	        drawBodyCell(
-	                cs,
-	                values[i],
-	                x,
-	                currentY,
-	                widths[i],
-	                rowHeight);
+		for (int i = 0; i < values.length; i++) {
 
-	        x += widths[i];
-	    }
+			drawBodyCell(cs, values[i], x, currentY, widths[i], rowHeight);
+
+			x += widths[i];
+		}
 	}
-	private static void drawRowBackground(
-	        PDPageContentStream cs,
-	        int rowIndex,
-	        float leftMargin,
-	        float currentY,
-	        float rowHeight,
-	        float[] widths)
-	        throws IOException {
 
-	    float x = leftMargin;
+	private static void drawRowBackground(PDPageContentStream cs, int rowIndex, float leftMargin, float currentY,
+			float rowHeight, float[] widths) throws IOException {
 
-	    for (float width : widths) {
+		float x = leftMargin;
 
-	        applyAltBackground(
-	                cs,
-	                rowIndex,
-	                x,
-	                currentY,
-	                width,
-	                rowHeight);
+		for (float width : widths) {
 
-	        x += width;
-	    }
+			applyAltBackground(cs, rowIndex, x, currentY, width, rowHeight);
+
+			x += width;
+		}
 	}
-	private static void drawDepartmentTableHeader(
-	        PDPageContentStream cs,
-	        float leftMargin,
-	        float y,
-	        float rowHeight,
-	        float[] widths)
-	        throws IOException {
 
-	    String[] headers = {
-	            "S.No",
-	            "Staff Name",
-	            "User Name",
-	            "Email Id.",
-	            "Description",
-	            "Status"
-	    };
+	private static void drawDepartmentTableHeader(PDPageContentStream cs, float leftMargin, float y, float rowHeight,
+			float[] widths) throws IOException {
 
-	    float x = leftMargin;
+		String[] headers = { "S.No", "Staff Name", "User Name", "Email Id.", "Description", "Status" };
 
-	    for (int i = 0; i < headers.length; i++) {
+		float x = leftMargin;
 
-	        createHeaderCell(
-	                cs,
-	                headers[i],
-	                x,
-	                y,
-	                widths[i],
-	                rowHeight);
+		for (int i = 0; i < headers.length; i++) {
 
-	        x += widths[i];
-	    }
+			createHeaderCell(cs, headers[i], x, y, widths[i], rowHeight);
+
+			x += widths[i];
+		}
 	}
-	private static float[] calculateColumnWidths(
-	        float tableWidth,
-	        float[] weights) {
 
-	    float totalWeight = 0f;
+	private static float[] calculateColumnWidths(float tableWidth, float[] weights) {
 
-	    for (float weight : weights) {
-	        totalWeight += weight;
-	    }
+		float totalWeight = 0f;
 
-	    float[] widths = new float[weights.length];
+		for (float weight : weights) {
+			totalWeight += weight;
+		}
 
-	    for (int i = 0; i < weights.length; i++) {
-	        widths[i] = (weights[i] / totalWeight) * tableWidth;
-	    }
+		float[] widths = new float[weights.length];
 
-	    return widths;
+		for (int i = 0; i < weights.length; i++) {
+			widths[i] = (weights[i] / totalWeight) * tableWidth;
+		}
+
+		return widths;
 	}
-	
-		 public static void finalizeDocumentLayers(PDDocument document) throws IOException {
-		        int totalPages = document.getNumberOfPages();
-		        
-		        for (int i = 0; i < totalPages; i++) {
-		            PDPage page = document.getPage(i);
-		            int pageNumber = i + 1;
 
-		            // 1. DRAW THE BACKGROUND WATERMARK ("MKJC")
-		            try (PDPageContentStream bgStream = new PDPageContentStream(document, page, PDPageContentStream.AppendMode.PREPEND, true, true)) {
-		                PDType1Font watermarkFont = new PDType1Font(Standard14Fonts.FontName.HELVETICA);
-		                float fontSize = 52f;
-		                bgStream.setFont(watermarkFont, fontSize);
-		                bgStream.setNonStrokingColor(new Color(217, 217, 217)); // 85% GrayColor equivalent
+	public static void finalizeDocumentLayers(PDDocument document) throws IOException {
+		int totalPages = document.getNumberOfPages();
 
-		                String watermarkText = "MKJC";
-		                float stringWidth = watermarkFont.getStringWidth(watermarkText) * fontSize / 1000f;
-		                
-		                // Centered at X=420, Y=300 based on your iText configuration
-		                float textX = 420f - (stringWidth / 2f);
-		                float textY = 300f;
+		for (int i = 0; i < totalPages; i++) {
+			PDPage page = document.getPage(i);
+			int pageNumber = i + 1;
 
-		                bgStream.beginText();
-		                bgStream.newLineAtOffset(textX, textY);
-		                bgStream.showText(watermarkText);
-		                bgStream.endText();
-		            }
+			// 1. DRAW THE BACKGROUND WATERMARK ("MKJC")
+			try (PDPageContentStream bgStream = new PDPageContentStream(document, page,
+					PDPageContentStream.AppendMode.PREPEND, true, true)) {
+				PDType1Font watermarkFont = new PDType1Font(Standard14Fonts.FontName.HELVETICA);
+				float fontSize = 52f;
+				bgStream.setFont(watermarkFont, fontSize);
+				bgStream.setNonStrokingColor(new Color(217, 217, 217)); // 85% GrayColor equivalent
 
-		            // 2. DRAW THE FOREGROUND FOOTER 
-		            try (PDPageContentStream footerStream = new PDPageContentStream(document, page, PDPageContentStream.AppendMode.APPEND, true, true)) {
-		                addFooter(footerStream, pageNumber, totalPages);
-		            }
-		        }
-		    }
+				String watermarkText = "MKJC";
+				float stringWidth = watermarkFont.getStringWidth(watermarkText) * fontSize / 1000f;
 
-		    /**
-		     * PdfPTable footer layout precisely using pixel coordinates.
-		     */
-		    private static void addFooter(PDPageContentStream canvas, int pageNumber, int totalPages) throws IOException {
-		        // Layout alignments configured from your: footer.writeSelectedRows(0, 7, 44, 50, canvas);
-		        float footerX = 44f; 
-		        float footerY = 50f; // Top-line coordinate boundary anchor
-		        float footerWidth = 760f; // Exact total width requested
-		        
-		        // 1. Draw the top bounding border line across the footer space
-		        canvas.setStrokingColor(Color.LIGHT_GRAY);
-		        canvas.setLineWidth(1f);
-		        canvas.moveTo(footerX, footerY);
-		        canvas.lineTo(footerX + footerWidth, footerY);
-		        canvas.stroke();
+				// Centered at X=420, Y=300 based on your iText configuration
+				float textX = 420f - (stringWidth / 2f);
+				float textY = 300f;
 
-		        // Baseline text coordinates placed cleanly below the drawn border line
-		        float textY = footerY - 20f; 
+				bgStream.beginText();
+				bgStream.newLineAtOffset(textX, textY);
+				bgStream.showText(watermarkText);
+				bgStream.endText();
+			}
 
-		        // 2. Draw Column 1: Copyright text (Left Aligned)
-		        PDType1Font boldFont = new PDType1Font(Standard14Fonts.FontName.HELVETICA_BOLD);
-		        canvas.setFont(boldFont, 12f);
-		        canvas.setNonStrokingColor(Color.BLACK);
-		        
-		        canvas.beginText();
-		        canvas.newLineAtOffset(footerX, textY);
-		        canvas.showText("\u00A9 MARUDHAR KESARI JAIN COLLEGE FOR WOMEN");
-		        canvas.endText();
-
-		        // 3. Draw Column 2 & 3 combined: Page Numbering (Right Aligned)
-		        PDType1Font regularFont = new PDType1Font(Standard14Fonts.FontName.HELVETICA);
-		        canvas.setFont(regularFont, 8f);
-		        
-		        String pageString = String.format("Page %d of %d", pageNumber, totalPages);
-		        float stringWidth = regularFont.getStringWidth(pageString) * 8f / 1000f;
-		        
-		        // Push the X anchor rightward so the text elements flush perfectly with the right margin end
-		        float rightTextX = (footerX + footerWidth) - stringWidth;
-
-		        canvas.beginText();
-		        canvas.newLineAtOffset(rightTextX, textY);
-		        canvas.showText(pageString);
-		        canvas.endText();
-		    }
-
-		
+			// 2. DRAW THE FOREGROUND FOOTER
+			try (PDPageContentStream footerStream = new PDPageContentStream(document, page,
+					PDPageContentStream.AppendMode.APPEND, true, true)) {
+				addFooter(footerStream, pageNumber, totalPages);
+			}
+		}
 	}
+
+	/**
+	 * PdfPTable footer layout precisely using pixel coordinates.
+	 */
+	private static void addFooter(PDPageContentStream canvas, int pageNumber, int totalPages) throws IOException {
+		// Layout alignments configured from your: footer.writeSelectedRows(0, 7, 44,
+		// 50, canvas);
+		float footerX = 44f;
+		float footerY = 50f; // Top-line coordinate boundary anchor
+		float footerWidth = 760f; // Exact total width requested
+
+		// 1. Draw the top bounding border line across the footer space
+		canvas.setStrokingColor(Color.LIGHT_GRAY);
+		canvas.setLineWidth(1f);
+		canvas.moveTo(footerX, footerY);
+		canvas.lineTo(footerX + footerWidth, footerY);
+		canvas.stroke();
+
+		// Baseline text coordinates placed cleanly below the drawn border line
+		float textY = footerY - 20f;
+
+		// 2. Draw Column 1: Copyright text (Left Aligned)
+		PDType1Font boldFont = new PDType1Font(Standard14Fonts.FontName.HELVETICA_BOLD);
+		canvas.setFont(boldFont, 12f);
+		canvas.setNonStrokingColor(Color.BLACK);
+
+		canvas.beginText();
+		canvas.newLineAtOffset(footerX, textY);
+		canvas.showText("\u00A9 MARUDHAR KESARI JAIN COLLEGE FOR WOMEN");
+		canvas.endText();
+
+		// 3. Draw Column 2 & 3 combined: Page Numbering (Right Aligned)
+		PDType1Font regularFont = new PDType1Font(Standard14Fonts.FontName.HELVETICA);
+		canvas.setFont(regularFont, 8f);
+
+		String pageString = String.format("Page %d of %d", pageNumber, totalPages);
+		float stringWidth = regularFont.getStringWidth(pageString) * 8f / 1000f;
+
+		// Push the X anchor rightward so the text elements flush perfectly with the
+		// right margin end
+		float rightTextX = (footerX + footerWidth) - stringWidth;
+
+		canvas.beginText();
+		canvas.newLineAtOffset(rightTextX, textY);
+		canvas.showText(pageString);
+		canvas.endText();
+	}
+
+}

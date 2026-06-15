@@ -50,7 +50,7 @@ public class RequestLoggingFilter implements Filter {
 
 	        if (session != null) {
 	            sessionId = session.getId();
-	            Object usernameAttr = session.getAttribute("uname");
+	            Object usernameAttr = session.getAttribute("username");
 	            if (usernameAttr != null) {
 	                loginName = usernameAttr.toString();
 	            }

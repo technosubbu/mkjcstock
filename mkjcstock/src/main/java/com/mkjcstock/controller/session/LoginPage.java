@@ -80,19 +80,13 @@ public class LoginPage extends HttpServlet {
         	// 1. Get or create a session to hold the error temporarily
             HttpSession session = request.getSession(true);
             session.setAttribute("loginError", "Invalid Username or Password. Please try again.");
-            
            
             session.removeAttribute("USER_PRINCIPAL");
-            
-            
-            
-            
             response.sendRedirect(request.getContextPath() + "/?error=1");
-            
             return; 
         }
         
-        String userRole = authenticatedUser.getType(); 
+        String depCode = um.getDepartmentCode(authenticatedUser.getUserid());
        
         
         String actualUsername = authenticatedUser.getUsername(); 
@@ -107,40 +101,49 @@ public class LoginPage extends HttpServlet {
         // Session Management
         HttpSession session = request.getSession(true); 
      
-        session.setAttribute("USER_PRINCIPAL", authenticatedUser); 
-        session.setAttribute("USER_AGENT", request.getHeader("User-Agent"));
-        
-        
-        session.setAttribute("uname", user); 
-        session.setAttribute("username", actualUsername); 
+        session.setAttribute("USER_PRINCIPAL", authenticatedUser);
+        session.setAttribute("depcode", depCode);
+        session.setAttribute("username", authenticatedUser.getUsername());
 
         session.setMaxInactiveInterval(30 * 60); // 30 minutes default
 
         // Secure Cookie Allocation
         Cookie userNameCookie = new Cookie("cookiename", actualUsername);
+        Cookie customCookie = new Cookie("username", actualUsername);
+        
         userNameCookie.setMaxAge(15 * 60); 
         userNameCookie.setHttpOnly(true); 
         
+        customCookie.setMaxAge(15 * 60); 
+        customCookie.setHttpOnly(true); 
         // Java 21 Pattern: Check for HTTPS context to set secure flags automatically
         if (request.isSecure()) {
             userNameCookie.setSecure(true);
+            customCookie.setSecure(true);
         }
         response.addCookie(userNameCookie);
+        response.addCookie(customCookie);
+       // String depCode = authenticatedUser.getDepcode();
 
-        // Role-Based Forwarding Strategy
         String redirectPath;
-        // Java 21 Enhanced Pattern Matching Switch
-        switch (userRole) {
-            case "mkjcerp" -> {
-                session.setMaxInactiveInterval(12 * 60 * 60); // 12 hours (Better than unlimited -1)
-                redirectPath = "/WEB-INF/portal/home.jsp";
-            }
-            case "siteincharge" -> redirectPath = "/WEB-INF/portal/siteuserincharge.jsp";
-            case "inventory" -> redirectPath = "/WEB-INF/portal/invhome.jsp";
-            case "stock" -> redirectPath = "/WEB-INF/portal/stockhome.jsp";
+
+        switch (depCode) {
+        	case "admin" -> redirectPath = "/WEB-INF/portal/home.jsp";
+        
+            case "CSHR" -> redirectPath = "/WEB-INF/portal/computerhardwareuser.jsp";
+
+            case "ELSE" -> redirectPath = "/WEB-INF/portal/else.jsp";
+
+            // add more department codes here
+            // case "INV":
+            //     redirectPath = "/WEB-INF/portal/inventory.jsp";
+
             default -> {
-                sendErrorAlertAndRedirect(request, response, "Unknown user role. Contact administrator.");
-                
+                sendErrorAlertAndRedirect(
+                    request,
+                    response,
+                    "Department is not assigned. Contact administrator."
+                );
                 return;
             }
         }

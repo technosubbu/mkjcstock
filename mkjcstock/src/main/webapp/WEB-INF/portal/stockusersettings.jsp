@@ -23,18 +23,18 @@
 
 <body>
 <%
-    if((session.getAttribute("uname"))!=null)
+    if((session.getAttribute("username"))!=null)
     {
     %>
 <%
-String user = (String) session.getAttribute("uname");
+String user = (String) session.getAttribute("username");
 /* out.println(user); */
 String userName = null;
 String sessionID = null;
 Cookie[] cookies = request.getCookies();
 if(cookies !=null){
 for(Cookie cookie : cookies){
-    if(cookie.getName().equals("uname")) userName = cookie.getValue();
+    if(cookie.getName().equals("username")) userName = cookie.getValue();
     if(cookie.getName().equals("JSESSIONID")) sessionID = cookie.getValue();
 }
 }
@@ -169,6 +169,18 @@ if (getdelmessage !=null) {
             </div>
             
             <div class="modal-body">
+            		
+            		<div class="form-group">
+                      <label for="usertype">USER TYPE<span>**</span></label>
+                     
+                      <select class="form-control" id="usertype" name="usertype">
+        				<option value="">Select Any One</option>
+        				
+       		 			<option value="admin">ADMIN</option>
+       		 			<option value="user">USER</option>
+        			
+    			</select> 
+                      </div>	
             
                       <div class="form-group">
                       <label for="staffname">STAFF NAME<span>**</span></label>
@@ -296,7 +308,7 @@ if (getdelmessage !=null) {
           <div class="modal-content">
             <form class="updatedepartment" name="updatedepartment" method="post" action="">
                 <div class="modal-header">
-              <h4 class="modal-title">Update Stock User Photo</h4> 
+              <h4 class="modal-title">Update Stock User Profile Information</h4> 
               <button type="button" class="close" data-dismiss="modal" aria-label="Close">
               <span aria-hidden="true">&times;</span>
               </button>
@@ -307,7 +319,7 @@ if (getdelmessage !=null) {
             
             <div class="modal-footer justify-content-between">
               <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
-              <input type="button"  class="btn btn-primary" value="Update" onclick="getuserphotoupdate()">
+              <input type="button"  class="btn btn-primary" value="Update" onclick="getupdatestockuserprofilevalues()">
             </div> 
             </form>
               </div>
@@ -346,7 +358,7 @@ if (getdelmessage !=null) {
     {
         
         HttpSession session1 = request.getSession();
-        session1.removeAttribute("uname");
+        session1.removeAttribute("username");
         
         session1.invalidate();
         response.sendRedirect(request.getContextPath());

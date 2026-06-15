@@ -281,7 +281,7 @@ if(cokname==null)
       <nav class="mt-2">
         <ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" role="menu" data-accordion="false">
                         
-          <li class="nav-item">
+          <!-- <li class="nav-item">
             <a href="#" class="nav-link" style="background:#5b8c84;font-weight: bold; color:white;">
               <i class="fas fa-tachometer-alt nav-icon"></i>
               <p>
@@ -305,7 +305,7 @@ if(cokname==null)
                 </a>
                 </li>
             </ul>
-              </li>  
+              </li>  --> 
               
               <li class="nav-item">
                 <a href="#" class="nav-link" style="background:#1e3934;font-weight: bold;color:white;">
@@ -367,19 +367,11 @@ if(cokname==null)
                  </a>
                  </li>
                  
-                 <li class="nav-item" id="genericitem">
-                 <a href="#" class="nav-link">
-                 <i class="far fa-circle nav-icon"></i>
-                 <p>GENERIC ITEM</p>
-                 </a>
-                 </li>
-                                                
+                 
+                </ul>
                 </ul>
             
-            
-                </ul>
-            
-            <ul class="nav nav-treeview">
+           <!--  <ul class="nav nav-treeview">
               <li class="nav-item">
                 <a href="#" class="nav-link">
                   <i class="fas fa-hand-holding-usd nav-icon"></i>
@@ -401,26 +393,26 @@ if(cokname==null)
                 </li>
                 
                 </ul>
-                </ul>
+                </ul> -->
                 
                 <ul class="nav nav-treeview">
               <li class="nav-item">
                 <a href="#" class="nav-link">
                   <i class="fas fa-hand-holding-usd nav-icon"></i>
-                  <p>13
+                  <p>GENERIC ITEM
                   <i class="nav-icon fas fa-angle-left right"></i></p>
                 </a>
                 <ul class="nav nav-treeview">
-                <li class="nav-item" id="feecategory">
+                <li class="nav-item" id="genericitem">
                     <a href="#" class="nav-link">
                       <i class="far fa-circle nav-icon"></i>
-                      <p>14</p>
+                      <p>ITEM NAME</p>
                     </a>
                   </li>
                  <li class="nav-item" id="tuitionfeesetup">
                 <a href="#" class="nav-link">
                     <i class="far fa-circle nav-icon"></i>
-                  <p>15</p>
+                  <p>UPDATE PHOTO</p>
                 </a>
                 </li>
                  

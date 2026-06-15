@@ -2731,12 +2731,9 @@ function downdeptinchnamereport() {
 	});
 }
 
-
-
 $(document).ready(function() {
 	$(document).off("click", "#genericitem").on("click", "#genericitem", function(e) {
 		e.preventDefault();
-
 		$.ajax({
 			url: "JSPFileHandler",
 			type: "GET",
@@ -2751,6 +2748,78 @@ $(document).ready(function() {
 		});
 	});
 });
+
+function addgenericitem() {
+	var fd = new FormData();
+	fd.append('file', $('#genitemphotofile')[0].files[0]);
+	let genericitemname = $('#genitemname').val();
+
+	let description = $('#description').val();
+	let status = "created";
+	
+	if ($('#genitemphotofile').get(0).files.length === 0) {
+		alert("Attach concern Generic Item photo below 20 KB");
+		$('#genitemphotofile').addClass('green-border');
+		return false;
+	}
+	
+	else if (genericitemname === 'null' || genericitemname === '' || genericitemname === null || genericitemname === 0) {
+			alert("Enter Proper Generic Item Name");
+			$('#genitemname').addClass('green-border');
+			return false;
+		}
+	
+	else if (description === 'null' || description === '' || description === null || description === 0) {
+		alert("Enter Item description");
+		$('#description').addClass('green-border');
+		$('#genitemname').removeClass('green-border');
+		
+		return false;
+	}
+
+	else {
+		$('#description').removeClass('green-border');
+		$('#genitemname').removeClass('green-border');
+		
+		$.ajax({
+			url: 'AddGenericItemProfilesSettings?genericitemname=' + genericitemname+"&description=" + description + "&status=" + status,
+			data: fd,
+			type: "post",
+			processData: false,
+			contentType: false,
+			beforeSend: function() {
+				$('#loader').show(); // show loader div
+			},
+			success: function(data) {
+				
+				$(".content-wrapper").html(data);
+				$(window).scrollTop(0);
+			},
+			error: function(xhr, status, error) {
+				
+				console.error("AJAX Error loading file:");
+				alert("Error loading file.");
+			}
+		});
+	}
+}
+
+function genitemimgadd() {
+	$(document).ready(function() {
+		var fd = new FormData();
+		let filesize = ($("#genitemphotofile")[0].files[0].size / 1024);
+		if (filesize < 20) {
+			fd.append('file', $('#genitemphotofile')[0].files[0]);
+		}
+		else {
+			alert("Image File maximum size must be 20 kb");
+			$("#genitemphotofile").val("");
+			return false;
+		}
+	});
+}
+
+
 
 $(document).ready(function() {
 	$(document).off("click", "#villageortown").on("click", "#villageortown", function(e) {

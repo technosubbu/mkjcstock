@@ -1,6 +1,6 @@
 
-<%@page import="com.mkjcstock.bean.general.userprofilesettings.StockUserProfileBean"%>
-<%@page import="com.mkjcstock.service.general.stocksettings.userprofiles.StockUserProfilesService"%>
+<%@page import="com.mkjcstock.bean.general.stocksettings.genericitem.GenericItemSettingsBean"%>
+<%@page import="com.mkjcstock.service.general.stocksettings.genitem.GenItemSettingsService"%>
 <%@page import="com.mkjcstock.utility.imagehandler.stockuserimages.StockUserImageDelivery"%>
 <%@page import="java.util.List"%>
 <%@page import="java.util.HashMap"%>
@@ -69,7 +69,6 @@ if (getdelmessage !=null) {
 	session.removeAttribute("delmessage");
 }
 
-
 %>
 
 <% if (message!="") {%>
@@ -104,9 +103,7 @@ if (getdelmessage !=null) {
           <div class="col-12">
             <div class="card">
               <div class="card-header">
-                <h3 class="card-title">Stock User Profiles List</h3>
-                
-                
+                <h3 class="card-title">Generic Item Name List</h3>
           
           <!-- <div class="card-tools">
 <div class="col" id="adddept">
@@ -127,14 +124,14 @@ if (getdelmessage !=null) {
 </div>
 </div>  -->   
 
-<div class="card-tools">
+<!-- <div class="card-tools">
 <div class="col" id="adddept">
     <button type="button" class="btn btn-light" onclick="downstockuserreport()">
                     <i class="fas fa-file-pdf"></i> 
                   PDF
        </button>
 </div>
-</div>
+</div> -->
  
 <div class="card-tools">
 <div class="col" id="adddept">
@@ -145,24 +142,25 @@ if (getdelmessage !=null) {
 </div>
 </div>
 
-<div class="card-tools">
+<!-- <div class="card-tools">
 <div class="col" id="adddept">
     <button type="button" class="btn btn-default" onclick="userassigning()">
                     <i class="fa fa-id-badge" aria-hidden="true"></i> &nbsp; <b>USER ASSIGNING</b>
                   </button>
 </div>
-</div>
+</div> -->
 </div>
           </div>
             </div>
             
           </div>
+          
 <div id="adddept-modal" class="modal fade" id="modal-default" data-backdrop="false" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog">
           <div class="modal-content">
             <form class="adddepartment" name="adddepartment" method="post" action="">
                 <div class="modal-header">
-              <h4 class="modal-title">Add Stock Users</h4>
+              <h4 class="modal-title">Add Generic Item Name</h4>
               <button type="button" class="close" data-dismiss="modal" aria-label="Close">
               <span aria-hidden="true">&times;</span>
               </button>
@@ -171,59 +169,20 @@ if (getdelmessage !=null) {
             <div class="modal-body">
             		
             		<div class="form-group">
-                      <label for="usertype">USER TYPE<span>**</span></label>
-                     
-                      <select class="form-control" id="usertype" name="usertype">
-        				<option value="">Select Any One</option>
-        				
-       		 			<option value="admin">ADMIN</option>
-       		 			<option value="user">USER</option>
-        			
-    			</select> 
-                      </div>	
-            
-                      <div class="form-group">
-                      <label for="staffname">STAFF NAME<span>**</span></label>
-                      <input type="text" class="form-control" id="staffname" name="staffname" 
-                      placeholder="STAFF NAME" maxlength="299" 
-                      title="STAFF NAME MUST BE FULL NAME" required value="">
+                      <label for="genitemname">GENERIC ITEM NAME<span>**</span></label>
+                      <input type="text" class="form-control" id="genitemname" name="genitemname" 
+                      placeholder="Item Name" maxlength="299" 
+                      title="GENERIC ITEM NAME MUST BE FULL NAME" required value="">
                       </div>
                       
                       <div class="form-group">
-						<label for="userphotoattachmentfile">User Photo</label> <input
-						type="file" class="form-control" id="userphotoattachmentfile"
-						name="userphotoattachmentfile" accept="image/jpeg" 
-						onchange="stockuserimageadd()"
+						<label for="genitemphotofile">Item Photo</label> <input
+						type="file" class="form-control" id="genitemphotofile"
+						name="genitemphotofile" accept="image/jpeg" 
+						onchange="genitemimgadd()"
 						required>
 						</div>
-                      
-                       <div class="form-group">
-                      <label for="userEmail">EMAIL ID<span>**</span></label>
-                      <input type="email" class="form-control email-validate" id="userEmail" name="userEmail" 
-                      placeholder="email@domain.com" 
-                      maxlength="99" title="Enter proper user email id" required value="">
-                      <small class="errorMessage text-danger" style="display:none;"></small>
-                      </div>
-                      <!-- <div class="form-group">
-                      <label for="blocode">BLOCK CODE<span>**</span></label>
-                      <input type="text" class="form-control" id="blocode" name="blocode" placeholder="Enter block code" 
-                      maxlength="7" title="block code" required value="">
-                      </div> -->
-                      <div class="form-group">
-                      <label for="username">USER NAME<span>**</span></label>
-                      <input type="text" class="form-control username-validate" id="username" name="username" 
-                      placeholder="unique username" 
-                      maxlength="20" title="Enter unique user name " required value="">
-                      </div>
-                      
-                      <div class="form-group">
-                      <label for="uppassword">PASSWORD<span>**</span></label>
-                      <input type="password" class="form-control" id="uppassword" name="uppassword" 
-                      placeholder="Enter your password" 
-                      maxlength="20" title="Enter user password only alphabets and numbers " 
-                      required value="">
-                      </div>
-                    
+                                          
                       <div class="form-group">
                       <label for="description">DESCRIPTION <span>**</span></label>
                       <textarea class="form-control" rows="8" id="description" name="description" maxlength="299" 
@@ -234,7 +193,7 @@ if (getdelmessage !=null) {
               
             <div class="modal-footer justify-content-between">
               <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
-              <input type="button" class="btn btn-primary" value="Add" onclick="addstockuserdetails()">
+              <input type="button" class="btn btn-primary" value="Add" onclick="addgenericitem()">
             </div> 
               </form>
               </div>
@@ -249,7 +208,7 @@ if (getdelmessage !=null) {
                   <thead>
                     <tr>
                     <th>SI. NO.</th>
-                      <th>STAFF NAME</th>
+                      <th>GENERIC ITEM NAME</th>
                       <th>PHOTO</th> 
                       <th>USERNAME</th>
                       <th>STATUS</th>
@@ -259,35 +218,35 @@ if (getdelmessage !=null) {
                   <tbody id="tbodyid">
                     <%! int x = 1; %>
                       <%int count=0; %>
-                  <% StockUserProfilesService ss=new StockUserProfilesService();
-                  StockUserProfileBean bbean=new StockUserProfileBean();
-     				List<StockUserProfileBean> l=ss.getFilterBasedStockUserNameList(bbean);
-					Iterator<StockUserProfileBean> itr=l.listIterator();
+                  <% GenItemSettingsService ss=new GenItemSettingsService();
+                  GenericItemSettingsBean bbean=new GenericItemSettingsBean();
+     				List<GenericItemSettingsBean> l=ss.getAllGenericNamelist(bbean);
+					Iterator<GenericItemSettingsBean> itr=l.listIterator();
 					while(itr.hasNext())
 					{
     				if(count%2==0){
-    				StockUserProfileBean sb=(StockUserProfileBean)itr.next();
+    					GenericItemSettingsBean sb=(GenericItemSettingsBean)itr.next();
 						%>
                     <tr>
                     <td><%=x %>.<%x++;%></td>
                       
-                      <td><%=sb.getStaffname() %></td>
+                      <td title=<%=sb.getDescription() %>> <%=sb.getGenitemname() %> </td>
                       <td class="pop">
 				
                 <img src=${pageContext.request.contextPath}/StockUserImageDelivery?file=<%=sb.getPhoto() %> 
-                id="<%=sb.getUserid()%>" alt="Photo Not Available" title="Staff Photo" 
+                id="<%=sb.getGenitemid()%>" alt="Photo Not Available" title="Staff Photo" 
                      width="100px" height="100px"> 
                    	</td>
-                      <td><%=sb.getUsername()%></td>
+                      
                       <td><span><%=sb.getStatus() %></span></td>
-                      <td><button class="btn btn-info" id="<%=sb.getUserid() %>" data-toggle="modal" 
+                      <td><button class="btn btn-info" id="<%=sb.getGenitemid()%>" data-toggle="modal" 
                       data-target="#updateacademicyear-modal" onclick="updatestockuserpage(this.id)">
                     <i class="fas fa-edit"></i> update
                   </button>
-                  <button class="btn btn-warning" id="<%=sb.getUserid() %>" onclick="deletestockuser(this.id)">
+                  <button class="btn btn-warning" id="<%=sb.getGenitemid() %>" onclick="deletestockuser(this.id)">
                     <i class="fas fa-times"></i> delete
                   </button>
-                  <button class="btn btn-info" id="<%=sb.getUserid() %>" data-toggle="modal" 
+                  <button class="btn btn-info" id="<%=sb.getGenitemid() %>" data-toggle="modal" 
                       data-target="#updatestaffphoto-modal" onclick="updatestockuserphoto(this.id)">
                     <i class="fas fa-edit"></i> update photo
                   </button>
@@ -308,7 +267,7 @@ if (getdelmessage !=null) {
           <div class="modal-content">
             <form class="updatedepartment" name="updatedepartment" method="post" action="">
                 <div class="modal-header">
-              <h4 class="modal-title">Update Stock User Profile Information</h4> 
+              <h4 class="modal-title">Update Generic Item Name Information</h4> 
               <button type="button" class="close" data-dismiss="modal" aria-label="Close">
               <span aria-hidden="true">&times;</span>
               </button>
@@ -333,7 +292,7 @@ if (getdelmessage !=null) {
           <div class="modal-content">
             <form class="updatedepartment" name="updatedepartment" method="post" action="">
                 <div class="modal-header">
-              <h4 class="modal-title">Update Stock User Photo</h4> <%-- Changed from "Update Department" --%>
+              <h4 class="modal-title">Update Generic Item Photo</h4> <%-- Changed from "Update Department" --%>
               <button type="button" class="close" data-dismiss="modal" aria-label="Close">
               <span aria-hidden="true">&times;</span>
               </button>
@@ -349,10 +308,8 @@ if (getdelmessage !=null) {
             </form>
               </div>
               </div>
-          
-            </div>
-            
-          
+      	</div>
+           
 <%} 
     else
     {

@@ -39,4 +39,5 @@ depid int(3),userid int(3), description varchar(300), status varchar(300),
 foreign key(depid) references departmenttype(depid),
 foreign key(userid) references stockuserprofiles(userid));
 
-create table genericitem(itemid )
+create table genericitem(genitemid int(8)primary key auto_increment not null,
+genitem varchar(300),photo varchar(300),description varchar(300),status varchar(30));

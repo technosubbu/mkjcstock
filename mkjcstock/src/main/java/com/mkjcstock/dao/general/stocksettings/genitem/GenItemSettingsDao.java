@@ -25,11 +25,14 @@ public class GenItemSettingsDao {
 		GenericItemSettingsBean createdBean = new GenericItemSettingsBean();
 		try {
 			c = new DBConnection().getconnection(); // Get connection
-			String sql = "insert into genericitem(genitem,description,status) values(?,?,?)";
+			String sql = "insert into genericitem(genitem,description,status,photo,username,createdat) "
+					+ "values(?,?,?,?,?,now())";
 			ps = c.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS);
 			ps.setString(1, bb.getGenitemname());
 			ps.setString(2, bb.getDescription());
 			ps.setString(3, bb.getStatus());
+			ps.setString(4, bb.getPhoto());
+			ps.setString(5, bb.getUsername());
 			int affectedRows = ps.executeUpdate();
 			if (affectedRows == 0) {
 
@@ -84,13 +87,13 @@ public class GenItemSettingsDao {
 	public List<GenericItemSettingsBean> getAllGenericNamelist(GenericItemSettingsBean bb) {
 
 		List<GenericItemSettingsBean> baseClasses = new ArrayList<>();
-		StringBuilder sqlBuilder = new StringBuilder("select geniteid,genitem,desciption,status from genericitem");
+		StringBuilder sqlBuilder = new StringBuilder("select genitemid,genitem,description,status,photo from genericitem");
 		List<String> conditions = new ArrayList<>();
 		List<Object> parameters = new ArrayList<>();
 
 		if (bb != null) {
 			if (bb.getGenitemid() != null && !bb.getGenitemid().isEmpty()) {
-				conditions.add("geniteid = ?");
+				conditions.add("genitemid = ?");
 				parameters.add(bb.getGenitemid());
 			}
 			if (bb.getGenitemname() != null && !bb.getGenitemname().isEmpty()) {
@@ -120,10 +123,11 @@ public class GenItemSettingsDao {
 			try (ResultSet rs = s.executeQuery()) {
 				while (rs.next()) {
 					GenericItemSettingsBean currentBb = new GenericItemSettingsBean();
-					currentBb.setGenitemid(rs.getString("geniteid"));
+					currentBb.setGenitemid(rs.getString("genitemid"));
 					currentBb.setGenitemname(rs.getString("genitem"));
 					currentBb.setDescription(rs.getString("description"));
 					currentBb.setStatus(rs.getString("status"));
+					currentBb.setPhoto(rs.getString("photo"));
 					baseClasses.add(currentBb);
 				}
 			}

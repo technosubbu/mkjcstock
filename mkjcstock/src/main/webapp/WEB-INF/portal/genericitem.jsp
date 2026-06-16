@@ -1,7 +1,7 @@
 
 <%@page import="com.mkjcstock.bean.general.stocksettings.genericitem.GenericItemSettingsBean"%>
 <%@page import="com.mkjcstock.service.general.stocksettings.genitem.GenItemSettingsService"%>
-<%@page import="com.mkjcstock.utility.imagehandler.stockuserimages.StockUserImageDelivery"%>
+<%@page import="com.mkjcstock.utility.imagehandler.stockuserimages.GenericItemImageDelivery"%>
 <%@page import="java.util.List"%>
 <%@page import="java.util.HashMap"%>
 <%@page import="java.util.Iterator"%>
@@ -233,7 +233,7 @@ if (getdelmessage !=null) {
                       <td title=<%=sb.getDescription() %>> <%=sb.getGenitemname() %> </td>
                       <td class="pop">
 				
-                <img src=${pageContext.request.contextPath}/StockUserImageDelivery?file=<%=sb.getPhoto() %> 
+                <img src=${pageContext.request.contextPath}/GenericItemImageDelivery?file=<%=sb.getPhoto() %> 
                 id="<%=sb.getGenitemid()%>" alt="Photo Not Available" title="Staff Photo" 
                      width="100px" height="100px"> 
                    	</td>

@@ -8,7 +8,15 @@ private String genitemname;
 private String description;
 private String filepath;
 private String filename;
+private String username;
 
+
+public String getUsername() {
+	return username;
+}
+public void setUsername(String username) {
+	this.username = username;
+}
 public String getFilepath() {
 	return filepath;
 }

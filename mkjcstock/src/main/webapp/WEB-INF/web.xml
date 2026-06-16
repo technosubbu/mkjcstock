@@ -588,4 +588,16 @@
     <url-pattern>/portal/DeleteGenItemSettings</url-pattern>
   </servlet-mapping>
    
+   
+    <servlet>
+    <description></description>
+    <display-name>GenericItemImageDelivery</display-name>
+    <servlet-name>GenericItemImageDelivery</servlet-name>
+    <servlet-class>com.mkjcstock.utility.imagehandler.stockuserimages.GenericItemImageDelivery</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>GenericItemImageDelivery</servlet-name>
+    <url-pattern>/portal/GenericItemImageDelivery</url-pattern>
+  </servlet-mapping>
+   
 </web-app>

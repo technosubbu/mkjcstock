@@ -11,6 +11,7 @@ import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpSession;
 import jakarta.servlet.http.Part;
 
 import org.apache.logging.log4j.LogManager;
@@ -45,16 +46,23 @@ public class AddGenericItemProfilesSettings extends HttpServlet {
     	GenItemSettingsService genItemService = new GenItemSettingsService();
     	GenericItemSettingsBean genItemBean = new GenericItemSettingsBean(); 
         String jspPath = "/WEB-INF/portal/genericitem.jsp"; 
+        HttpSession sessionobj=request.getSession(false);
+        String settedusername=(sessionobj!=null)?
+        		(String)sessionobj.getAttribute("username")
+        		:"unknownUser";
         
         RequestDispatcher dispatcher = request.getRequestDispatcher(jspPath);
 
         // Retrieve parameters early
-        String genitemname = request.getParameter("genitemname");
+        String genitemname = request.getParameter("genericitemname");
         //String photo=request.getParameter("photo");
        
         String description = request.getParameter("description");
         String status = "active"; // Default status, ensure this is intended
 
+        System.out.println("Generic item name: "+genitemname);
+        System.out.println("description: "+description);
+        
         try {
             
             if (genitemname == null || genitemname.isEmpty()) { // Use .trim() to handle whitespace
@@ -90,7 +98,7 @@ public class AddGenericItemProfilesSettings extends HttpServlet {
             try {
                 Part filePart = request.getPart("file"); // "file" is the input name
                 String submittedFileName = filePart.getSubmittedFileName();
-
+                System.out.println("submitted file name is "+submittedFileName);
                 if (submittedFileName != null && !submittedFileName.trim().isEmpty()) {
                     // Get file extension
                     String fileExtension = "";
@@ -119,7 +127,7 @@ public class AddGenericItemProfilesSettings extends HttpServlet {
                    // finalFileName = username.trim() + (fileExtension.isEmpty() ? "" : "." + fileExtension);
 
                     finalFileName = genitemname.trim() + ".jpeg";
-                    
+                    System.out.println("final file name is "+finalFileName);
                     // Create base folder if not exists
                     File baseDir = new File(UPLOAD_DIR);
                     if (!baseDir.exists()) {
@@ -146,7 +154,9 @@ public class AddGenericItemProfilesSettings extends HttpServlet {
                     // Set file details in StudentsBean
                     genItemBean.setFilename(finalFileName);                 // just the file name
                     genItemBean.setFilepath(baseDir.getAbsolutePath());  // folder path
-                    genItemBean.setPhoto(finalFileName);   
+                    genItemBean.setPhoto(finalFileName.trim());
+                    
+                    System.out.println("final final namme is "+genItemBean.getPhoto());
                     // store filename as photo
                 } else {
                     log.warn("No user photo uploaded for :" + genitemname);
@@ -167,7 +177,7 @@ public class AddGenericItemProfilesSettings extends HttpServlet {
             genItemBean.setGenitemname(genitemname);
             genItemBean.setDescription(description);
             genItemBean.setStatus(status);
-            
+            genItemBean.setUsername(settedusername);
             GenericItemSettingsBean createdBean = genItemService.createNewGenItm(genItemBean);
 
             // --- Process Service Response ---

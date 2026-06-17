@@ -94,18 +94,21 @@ public class LoginPage extends HttpServlet {
 
      // 1. Fetch any existing unauthenticated session
         HttpSession oldSession = request.getSession(false);
+
         if (oldSession != null) {
-            oldSession.invalidate(); // Destroys the pre-login session ID
+            oldSession.removeAttribute("username");
+            oldSession.removeAttribute("USER_PRINCIPAL");
+            oldSession.invalidate();
         }
-        
+
+       
         // Session Management
         HttpSession session = request.getSession(true); 
      
-        session.setAttribute("USER_PRINCIPAL", authenticatedUser);
+        //session.setAttribute("USER_PRINCIPAL", authenticatedUser);
         session.setAttribute("depcode", depCode);
         session.setAttribute("username", authenticatedUser.getUsername());
-        System.out.println("login servlet depcode "+depCode);
-        System.out.println("login servlet username "+actualUsername);
+        
         
         session.setMaxInactiveInterval(30 * 60); // 30 minutes default
 

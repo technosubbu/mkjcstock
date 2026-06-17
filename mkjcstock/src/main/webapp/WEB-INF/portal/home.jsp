@@ -409,10 +409,10 @@ if(cokname==null)
                       <p>ITEM NAME</p>
                     </a>
                   </li>
-                 <li class="nav-item" id="tuitionfeesetup">
+                 <li class="nav-item" id="genericitemproperties">
                 <a href="#" class="nav-link">
                     <i class="far fa-circle nav-icon"></i>
-                  <p>UPDATE PHOTO</p>
+                  <p>ITEM DETAILS (properties)</p>
                 </a>
                 </li>
                  

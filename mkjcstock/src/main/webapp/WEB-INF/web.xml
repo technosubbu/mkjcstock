@@ -639,8 +639,7 @@
     <servlet-name>SignUpPage</servlet-name>
     <url-pattern>/portal/SignUpPage</url-pattern>
   </servlet-mapping>
-  
-  
+    
   <servlet>
     <description></description>
     <display-name>RegisterUser</display-name>
@@ -650,6 +649,39 @@
   <servlet-mapping>
     <servlet-name>RegisterUser</servlet-name>
     <url-pattern>/portal/RegisterUser</url-pattern>
+  </servlet-mapping>
+      
+   <servlet>
+    <description></description>
+    <display-name>AddGenericItemPropertySettings</display-name>
+    <servlet-name>AddGenericItemPropertySettings</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.stocksettings.genitemproperty.AddGenericItemPropertySettings</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>AddGenericItemPropertySettings</servlet-name>
+    <url-pattern>/portal/AddGenericItemPropertySettings</url-pattern>
+  </servlet-mapping>
+      
+   <servlet>
+    <description></description>
+    <display-name>UpdateGenItemPropertySettings</display-name>
+    <servlet-name>UpdateGenItemPropertySettings</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.stocksettings.genitemproperty.UpdateGenItemPropertySettings</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>UpdateGenItemPropertySettings</servlet-name>
+    <url-pattern>/portal/UpdateGenItemPropertySettings</url-pattern>
+  </servlet-mapping>
+      
+   <servlet>
+    <description></description>
+    <display-name>DeleteGenItemPropertySettings</display-name>
+    <servlet-name>DeleteGenItemPropertySettings</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.stocksettings.genitemproperty.DeleteGenItemPropertySettings</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>DeleteGenItemPropertySettings</servlet-name>
+    <url-pattern>/portal/DeleteGenItemPropertySettings</url-pattern>
   </servlet-mapping>
    
 </web-app>

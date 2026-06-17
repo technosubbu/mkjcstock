@@ -2537,10 +2537,10 @@ $(function() {
 				console.log("Staff details fetched:", data);
 				const photo = data[0].photo;
 				$('#photoget2').html(`
-										            <img src="StockUserImageDelivery?file=${photo}"
-										                 class="staff-photo"
-										                 alt="Staff Photo">
-										        `);
+				<img src="StockUserImageDelivery?file=${photo}"
+				class="staff-photo"
+				alt="Staff Photo">
+				 `);
 			},
 			error: function() {
 				alert("Failed to load floors");
@@ -3002,6 +3002,149 @@ function signuppage() {
 			alert("Could not load form.");
 		}
 	});
+}
+
+$(document).ready(function() {
+	$(document).off("click", "#genericitemproperties").on("click", "#genericitemproperties", function(e) {
+		e.preventDefault();
+		$.ajax({
+			url: "JSPFileHandler",
+			type: "GET",
+			data: { page: "genericitemproperties" },
+			success: function(result) {
+				$(".content-wrapper").html(result);
+			},
+			error: function(xhr, status, error) {
+				console.error("AJAX Error loading Generic Item:", status, error, xhr.responseText);
+				alert("Error loading Generic Item Settings content.");
+			}
+		});
+	});
+});
+
+function creategenericproperty() {
+	let genitemproperty = $('#genitemproperty').val();
+	let description = $('#description').val();
+	
+	if (genitemproperty === 'null' || genitemproperty === '' || genitemproperty === null || genitemproperty === 0) {
+		$('#genitemproperty').addClass('green-border');
+		alert("Enter proper Generic Item property name");
+	}
+	else if (description === 'null' || description === '' || description === null || description === 0) {
+		
+		$('#genitemproperty').removeClass('green-border');
+		$('#udescription').addClass('green-border');
+		alert("Enter valid description");
+	}
+	else {
+		$('#genitemproperty').removeClass('green-border');
+		$('#udescription').removeClass('green-border');
+		$.ajax({
+			url: "AddGenericItemPropertySettings",
+			type: "post",
+			data: {
+				genitemproperty: genitemproperty,
+				description: description
+			},
+			success: function(data) {
+				$('.content-wrapper').html(data);
+			},
+			error: function(error) {
+				console.log('error shown');
+			}
+		})
+	}
+}
+
+function updategenericproperty(value) {
+	var depid = value;
+
+	$.ajax({
+		url: "UpdateAcademicFileHandler", // This targets your servlet
+		type: "POST",
+		data: {
+			page: "updategenericitempropertycontent", // This tells the servlet which content you need
+			upacaid: depid        // This passes the ID of the academic year to update
+		},
+		success: function(data) {
+			//console.log("AJAX Response:", data);
+			$("#updatedeptmodalbodycontent").html(data);
+			initializeStatusFieldBehavior();
+			//initializeVillageFieldBehavior();
+			$('#updateacademicyear-modal').modal('show');
+		},
+		error: function(xhr, status, error) {
+			console.error("AJAX Error:", error);
+			alert("Could not load form.");
+		}
+	});
+}
+
+function getupdategenitemproperty() {
+	let gitpid = $("#udepid").val();
+	let propertyname = $("#ugenitemproperty").val();
+	let udescription = $('#udescription').val();
+	let sta1 = $("#statusField").val();
+
+	
+
+	if (propertyname === 'null' || propertyname === '' || propertyname === null || propertyname === 0) {
+		$('#ugenitemproperty').addClass('green-border');
+		alert("Enter Proper Property Name");
+	}
+
+	else if (udescription === 'null' || udescription === '' || udescription === null || udescription === 0) {
+		$('#ugenitemproperty').removeClass('green-border');
+		$('#udescription').addClass('green-border');
+		alert("Enter valid description");
+	}
+
+	else if (sta1 === 'null' || sta1 === '' || sta1 === null || sta1 === 0) {
+		
+		$('#ugenitemproperty').removeClass('green-border');
+		$('#udescription').removeClass('green-border');
+		$('#statusField').addClass();
+		alert("Select Proper Status");
+	}
+	else if (gitpid === 'null' || gitpid === '' || gitpid === null) {
+		alert("Refresh the page and try again");
+	}
+	else {
+		dataString1 = "gitpid=" + gitpid + "&propertyname=" + propertyname + "&udescription=" + udescription + "&usta1=" + sta1;
+		$.ajax({
+			type: "POST",
+			url: "UpdateGenItemPropertySettings",
+			async: true,
+			data: dataString1,
+			success: function(data) {
+				isFormValid1 = data;
+				$("#updateyearbtn").attr("disabled", true);
+				$('.content-wrapper').html(data);
+				$('html, body').animate({
+					scrollTop: $el.offset().top - 100 // adjust offset for header
+				}, 400);
+			}
+		});
+	}
+}
+
+function deletegenericitemproperty(id) {
+	if (confirm("Are you sure?, Do you want to delete this?")) {
+		var value = id;
+		$.ajax({
+			url: "DeleteGenItemPropertySettings",
+			type: "post",
+			data: "values=" + value,
+			async: false,
+			success: function(data) {
+				$(".content-wrapper").html(data);
+				$('html, body').animate({
+					scrollTop: $el.offset().top - 100
+				}, 400);
+			}
+		});
+	}
+	return false;
 }
 
 $(document).ready(function() {

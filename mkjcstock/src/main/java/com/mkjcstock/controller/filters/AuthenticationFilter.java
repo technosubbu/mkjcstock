@@ -70,20 +70,29 @@ public class AuthenticationFilter implements Filter {
 	        HttpSession session = req.getSession(false);
 	        
 	     // Session and user check
-	        if (session == null || session.getAttribute("username") == null) {
-	            log.log(Level.WARN, "Unauthorized access to: {0}", requestURI);
+	        try {
+	            if (session == null || session.getAttribute("username") == null) {
+	                try {
+						redirectToLogin(req, res);
+					} catch (IOException e) {
+						// TODO Auto-generated catch block
+						e.printStackTrace();
+					}
+	                return;
+	            }
+	        } catch (IllegalStateException e) {
+	            log.error("Session already invalidated", e);
 	            try {
 					redirectToLogin(req, res);
-				} catch (IOException e) {
+				} catch (IOException e1) {
 					// TODO Auto-generated catch block
-					System.out.print("session unauthorised entry ");
-					 log.info("Error handling: Unauthorized access to: {0}\", requestURI");
+					e1.printStackTrace();
 				}
 	            return;
 	        }
 	        
 	     // Anti-hijacking check
-	        String storedUserAgent = (String) session.getAttribute("USER_AGENT");
+	        String storedUserAgent = (String) session.getAttribute("username");
 	        String currentUserAgent = req.getHeader("User-Agent");
 	        
 	        if (storedUserAgent == null || !storedUserAgent.equals(currentUserAgent)) {

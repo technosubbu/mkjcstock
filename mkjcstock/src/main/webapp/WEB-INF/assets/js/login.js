@@ -43,3 +43,82 @@ document.addEventListener("DOMContentLoaded", function() {
         });
     });
 });
+
+function showAlert(msg) {
+	$('#alertBox').text(msg).fadeIn();
+	setTimeout(() => { $('#alertBox').fadeOut(); }, 4000);
+}
+//alert box ends
+$(document).ready(function() {
+	var alertBox = $('#alertContainer .alert');
+	if (alertBox.length) {
+		$('html, body').animate({
+			scrollTop: alertBox.first().offset().top - 100
+		}, 500);
+	}
+});
+
+
+// for alert box for departments page
+$(document).ready(function() {
+	$("#success-alert").fadeTo(500, 1).delay(10000).slideUp(1000, function() {
+		$(this).remove();
+	});
+});
+
+
+$(document).ready(function() {
+	$("#warning-alert").fadeTo(500, 1).delay(10000).slideUp(1000, function() {
+		$(this).remove();
+	});
+});
+
+
+$(document).ready(function() {
+	$("#info-alert").fadeTo(500, 1).delay(10000).slideUp(1000, function() {
+		$(this).remove();
+	});
+});
+
+
+
+$(document).ready(function() {
+	$("#danger-alert").fadeTo(500, 1).delay(10000).slideUp(1000, function() {
+		$(this).remove();
+	});
+});
+
+
+function signuppage() {
+    window.location.href = "SignUpPage";
+}
+
+$(document).on('input', '.email-validate', function() {
+
+	const pattern = /^[^\s@]+@[^\s@]+\.[a-zA-Z]{2,}$/;
+	const emailValue = $(this).val().trim();
+
+	if (pattern.test(emailValue)) {
+		$(this).removeClass('is-invalid').addClass('is-valid');
+	} else {
+		$(this).removeClass('is-valid').addClass('is-invalid');
+	}
+
+});
+
+$(document).ready(function() {
+    $('#mkjcuseruser').on('input blur', function() {
+
+        var inputVal = $(this).val();
+
+        // only lowercase alphabets allowed
+        var regex = /^[a-z]+$/;
+
+        if (regex.test(inputVal)) {
+            $(this).removeClass('is-invalid').addClass('is-valid');
+        } else {
+            $(this).removeClass('is-valid').addClass('is-invalid');
+        }
+    });
+});
+

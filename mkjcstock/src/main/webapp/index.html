@@ -1,97 +1,157 @@
 <!DOCTYPE html>
 <html>
 <head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 
- <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1" charset="utf-8">
-<link rel="icon" type="image/x-icon" href="assets/img/logo.png" >
+<title>MKJC Login</title>
+<link rel="stylesheet" href="/mkjcstock/assets/css/all.min.css">
+<link rel="icon" href="/mkjcstock/assets/img/logo.png">
 
-<link rel="stylesheet" href="assets/css/loginpage.css">
+<!-- Bootstrap 4 -->
+<link rel="stylesheet" href="/mkjcstock/assets/css/dataTables.bootstrap4.min.css">
 
-<title>MKJC</title>
-<style>
-  /* Your existing input styles */
-  #uname, #pass {
-      border: 2px solid #bdc3c7; 
-      border-radius: 4px;        
-      padding: 10px;             
-      outline: none;             
-      transition: border-color 0.3s ease; 
-  }
+<!-- AdminLTE -->
+<link rel="stylesheet" href="/mkjcstock/assets/css/adminlte.min.css">
+<link rel="stylesheet" href="/mkjcstock/assets/css/fontawesome.min.css">
+<link rel="stylesheet" href="/mkjcstock/assets/css/responsive.bootstrap4.min.css">
 
-  #uname:focus, #pass:focus {
-      border-color: #3498db;    
-  }
-
-  /* NEW: Style applied only when login fails */
-  .error-border {
-      border-color: #e74c3c !important; /* Soft Red Border */
-      background-color: #fdf2f2;        /* Very light red background tint */
-  }
-</style>
-<style>
-  /* Define the keyframe animation for blinking effect */
-  @keyframes blinker {
-      0% { opacity: 1.0; }
-      50% { opacity: 0.2; }
-      100% { opacity: 1.0; }
-  }
-
-  
-  #errorBanner {
-      animation: blinker 1.2s linear infinite;
-  }
-</style>
 
 </head>
-<body>
+
+<body class="hold-transition">
+
+<div class="container-fluid">
+    <div class="row vh-100">
+
+        <!-- ================= LEFT PANEL (ERP BRANDING) ================= -->
+        <div class="col-md-7 d-none d-md-flex align-items-center p-0"
+             style="background:url('assets/img/login-bg.jpg') center/cover no-repeat;">
+
+            <!-- ERP OVERLAY -->
+            <div class="w-100 h-100 d-flex align-items-center"
+                 style="background:rgba(0,0,0,0.55);">
+
+                <div class="p-5 text-white">
+
+                    <!-- MAIN TITLE -->
+                    <h1 class="display-3 font-weight-bold mb-3">
+                        MKJC STOCK
+                    </h1>
+
+                    <!-- SUB TITLE -->
+                    <p class="lead mb-4">
+                        Smart Stock Management System
+                    </p>
+
+                    <!-- DESCRIPTION -->
+                    <p class="mb-0">
+    Streamline the tracking of electrical components, computer hardware, 
+    raw materials and much more required 
+    for your daily operations. <br>
+   <!--  Our centralized, secure ERP platform offers real-time inventory updates, automated low-stock alerts, and seamless vendor management. -->
+</p>
 
 
+                </div>
 
-<form action="LoginPage" method="post" accept-charset="UTF-8" onsubmit="maskServletUrl()">
+            </div>
+        </div>
 
-  <div class="imgcontainer">
-    <img src="/mkjcstock/assets/img/logo.png" alt="Avatar" class="avatar">
+        <!-- ================= RIGHT PANEL (LOGIN) ================= -->
+        <div class="col-md-5 d-flex align-items-center justify-content-center">
 
+            <div class="login-box w-100" style="max-width:380px;">
 
-  </div>
+                <div class="card shadow">
+
+                    <div class="card-body login-card-body">
+
+                        <!-- LOGO -->
+                        <div class="text-center mb-3">
+                            <img src="assets/img/logo.png" width="75">
+                        </div>
+
+                        <!-- TITLE -->
+                        <p class="login-box-msg font-weight-bold">
+                            Sign in to ERP System
+                        </p>
+
+                        <!-- FORM -->
+                        <form action="LoginPage" method="post" onsubmit="maskServletUrl()">
 <div id="errorBanner" style="display:none; background-color: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; padding: 4px; margin: 8px auto; max-width: 250px; border-radius: 4px; text-align: center; font-weight: bold;">
     Credentials are invalid. <br>Please try again.
 </div>
+                            <!-- USERNAME -->
+                            <div class="input-group mb-3">
+                                <input type="text"
+                                       name="uname"
+                                       class="form-control"
+                                       placeholder="Username"
+                                       required>
 
-  <div class="container">
-    <label for="uname"><b>User Name</b></label>
-    <input type="text" placeholder="Enter Username" id="uname" name="uname" maxlength="20" 
-    required value="">
-<br><br>
-    <label for="psw"><b>Password</b></label>
-    
-    <input type="password" class="form-control" id="pass" name="pass" 
-    placeholder="Enter Password" required value="">
-      <br><br>
-    <label for="type"><b>Page</b></label>
-    <select id="type" name="type" required>
-    <option value="">Select any one</option>
-    <option value="admin" selected>Admin</option>
-    <option value="users">Users</option>
-        
-    </select>
-    <br><br>
-    <button type="submit" autofocus="autofocus"><b>Login</b></button>
-    <div id="errorBanner" style="display:none; background-color: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; padding: 4px; margin: 8px auto; max-width: 250px; border-radius: 4px; text-align: center; font-weight: bold;">
+                                <div class="input-group-append">
+                                    <div class="input-group-text">
+                                        <span class="fa fa-user"></span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- PASSWORD -->
+                            <div class="input-group mb-3">
+                                <input type="password"
+                                       name="pass"
+                                       class="form-control"
+                                       placeholder="Password"
+                                       required>
+
+                                <div class="input-group-append">
+                                    <div class="input-group-text">
+                                        <span class="fa fa-lock"></span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- ROLE -->
+                            <div class="form-group mb-3">
+                                <select name="type" id="type" class="form-control" required>
+                                    <option value="">Select Role</option>
+                                    <option value="admin">Admin</option>
+                                    <option value="users">Users</option>
+                                </select>
+                            </div>
+
+                            <!-- LOGIN BUTTON -->
+                            <button type="submit"
+                                    class="btn btn-primary btn-block">
+                                Login
+                            </button>
+                           <div id="errorBanner" style="display:none; background-color: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; padding: 4px; margin: 8px auto; max-width: 250px; border-radius: 4px; text-align: center; font-weight: bold;">
     Credentials are invalid. <br>Please try again.
 </div>
-  </div>
 
-    <div class="container" style="background-color:#f1f1f1">
-    <button type="reset" class="cancelbtn">Reset</button>
-   </div>
-</form>
+                        </form>
 
-<script src="assets/js/jquery/jquery.js"></script>
-<script src="assets/js/jquery/jquery.min.js"></script>
+                        <!-- SIGNUP -->
+                        <p class="text-center mt-3 mb-0">
+                            <a href="#" onclick="signuppage()">Create Account</a>
+                        </p>
 
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+<!-- JS -->
+<script src="/mkjcstock/assets/js/jquery/jquery.min.js"></script>
+<script src="/mkjcstock/assets/js/bootstrap.bundle.min.js"></script>
+<script src="/mkjcstock/assets/js/adminlte.min.js"></script>
 <script src="/mkjcstock/assets/js/login.js?v=2" type="text/javascript"></script>
-
 </body>
 </html>

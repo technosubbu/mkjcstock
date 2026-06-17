@@ -33,10 +33,10 @@ public class UpdateGenItemSettings extends HttpServlet {
     	
     	try{
     		
-        String a = request.getParameter("ugenitemid");
-        String b = request.getParameter("ugenitemname");
-        String d = request.getParameter("description");
-        String e = request.getParameter("sta1");
+        String a = request.getParameter("ggenitemid");
+        String b = request.getParameter("geneitemname");
+        String d = request.getParameter("udescription");
+        String e = request.getParameter("usta1");
 
         bb.setGenitemid(a);
         bb.setGenitemname(b);

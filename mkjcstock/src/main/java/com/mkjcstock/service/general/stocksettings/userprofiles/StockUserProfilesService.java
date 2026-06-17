@@ -27,8 +27,31 @@ public StockUserProfileBean createNewService(StockUserProfileBean bb)throws SQLE
         }
 
         String username = bb.getUsername();
-        String emailid=bb.getEmailid();
-        String password=bb.getPassword();
+       
+        if (isStockUserNameAvailable(username)) {
+            log.error("Warning: User name = '" + username + "' already exists.");
+            return null; 
+        }
+        StockUserProfileBean createdBean = bd.create(bb);
+        log.info("Info: Successfully created user name: " + createdBean.getUsername()); 
+        return createdBean;
+
+    }catch (Exception e) { 
+        log.error("Critical Error: An unexpected error occurred while "
+        		+ "creating user name: " + e.getMessage()); 
+        return null; 
+    }
+}
+public StockUserProfileBean createNewUserSignup(StockUserProfileBean bb)throws SQLException
+{
+	try {
+        if (bb == null || bb.getUsername() == null || bb.getUsername().isEmpty()) {
+            log.error("Error: Stock user Name cannot be null or empty."); 
+            return null;
+        }
+
+        String username = bb.getUsername();
+       
         if (isStockUserNameAvailable(username)) {
             log.error("Warning: User name = '" + username + "' already exists.");
             return null; 

@@ -210,7 +210,6 @@ if (getdelmessage !=null) {
                     <th>SI. NO.</th>
                       <th>GENERIC ITEM NAME</th>
                       <th>PHOTO</th> 
-                      <th>USERNAME</th>
                       <th>STATUS</th>
                       <th>ACTION</th>
                       </tr>
@@ -234,20 +233,20 @@ if (getdelmessage !=null) {
                       <td class="pop">
 				
                 <img src=${pageContext.request.contextPath}/GenericItemImageDelivery?file=<%=sb.getPhoto() %> 
-                id="<%=sb.getGenitemid()%>" alt="Photo Not Available" title="Staff Photo" 
-                     width="100px" height="100px"> 
+                id="<%=sb.getGenitemid()%>" alt="Photo Not Available" title="Generic Item Photo" 
+                     width="150px" height="80px"> 
                    	</td>
                       
                       <td><span><%=sb.getStatus() %></span></td>
                       <td><button class="btn btn-info" id="<%=sb.getGenitemid()%>" data-toggle="modal" 
-                      data-target="#updateacademicyear-modal" onclick="updatestockuserpage(this.id)">
+                      data-target="#updateacademicyear-modal" onclick="updategenericitem(this.id)">
                     <i class="fas fa-edit"></i> update
                   </button>
-                  <button class="btn btn-warning" id="<%=sb.getGenitemid() %>" onclick="deletestockuser(this.id)">
+                  <button class="btn btn-warning" id="<%=sb.getGenitemid() %>" onclick="deletegenericitem(this.id)">
                     <i class="fas fa-times"></i> delete
                   </button>
                   <button class="btn btn-info" id="<%=sb.getGenitemid() %>" data-toggle="modal" 
-                      data-target="#updatestaffphoto-modal" onclick="updatestockuserphoto(this.id)">
+                      data-target="#updatestaffphoto-modal" onclick="updategenericitemphoto(this.id)">
                     <i class="fas fa-edit"></i> update photo
                   </button>
                   </td>
@@ -278,7 +277,7 @@ if (getdelmessage !=null) {
             
             <div class="modal-footer justify-content-between">
               <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
-              <input type="button"  class="btn btn-primary" value="Update" onclick="getupdatestockuserprofilevalues()">
+              <input type="button"  class="btn btn-primary" value="Update" onclick="getupdategenitemdetails()">
             </div> 
             </form>
               </div>
@@ -303,7 +302,7 @@ if (getdelmessage !=null) {
             
             <div class="modal-footer justify-content-between">
               <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
-              <input type="button"  class="btn btn-primary" value="Update" onclick="updateuserstaffphoto()">
+              <input type="button"  class="btn btn-primary" value="Update" onclick="updategenericitemnewphoto()">
             </div> 
             </form>
               </div>

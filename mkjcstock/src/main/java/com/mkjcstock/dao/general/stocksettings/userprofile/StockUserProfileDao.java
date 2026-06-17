@@ -20,6 +20,65 @@ public class StockUserProfileDao {
 	
 	final static Logger log = LogManager.getLogger(StockUserProfileDao.class);
 
+	
+	
+	public StockUserProfileBean createNewUserSignup(StockUserProfileBean bb) 
+	{
+	Connection c = null;
+    PreparedStatement ps = null;
+    StockUserProfileBean createdBean = new StockUserProfileBean();
+
+    try {
+        c = new DBConnection().getconnection(); // Get connection
+   
+        String sql = "insert into stockuserprofiles(staffname,emailid,"
+        		+ "username,password,type) values(?,?,?,?,?)";
+        ps = c.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS); 
+
+        ps.setString(1, bb.getStaffname());
+        ps.setString(2, bb.getEmailid());
+        ps.setString(3, bb.getUsername());
+        ps.setString(4, bb.getPassword());
+        ps.setString(5, bb.getUsertype());
+        int affectedRows = ps.executeUpdate();
+
+        if (affectedRows == 0) {
+            
+            log.error("Creating Stock profile failed, no rows affected ");
+        }
+        
+        try (ResultSet generatedKeys = ps.getGeneratedKeys()) {
+            if (generatedKeys.next()) {
+                createdBean.setUserid(String.valueOf(generatedKeys.getInt(1))); 
+            } else {
+        
+            	log.error("Creating User profile failed, no ID obtained.");
+            }
+        }
+        createdBean.setStaffname(bb.getStaffname()); 
+
+    } catch (SQLException e) {
+    	
+        
+    	log.error("SQL Exception is "+e);
+    	
+    } finally {
+        
+        try {
+            if (ps != null) {
+                ps.close();
+            }
+        } catch (SQLException e) {
+            System.err.println("Error closing PreparedStatement: " + e.getMessage());
+        }
+        if (c != null) {
+		    
+		    new DBConnection().closeConnection(c);
+		  }
+    }
+    return createdBean;
+}
+	
 		public StockUserProfileBean create(StockUserProfileBean bb) 
 			{
 			Connection c = null;

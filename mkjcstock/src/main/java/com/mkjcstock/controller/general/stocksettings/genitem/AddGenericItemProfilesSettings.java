@@ -127,7 +127,9 @@ public class AddGenericItemProfilesSettings extends HttpServlet {
                    // finalFileName = username.trim() + (fileExtension.isEmpty() ? "" : "." + fileExtension);
 
                     finalFileName = genitemname.trim() + ".jpeg";
-                    System.out.println("final file name is "+finalFileName);
+                    String input = finalFileName;
+                    String result = input.replace(" ", "");
+                    
                     // Create base folder if not exists
                     File baseDir = new File(UPLOAD_DIR);
                     if (!baseDir.exists()) {
@@ -145,16 +147,16 @@ public class AddGenericItemProfilesSettings extends HttpServlet {
 
                     // Save file inside staffcode folder
                     //File saveFile = new File(studentDir, finalFileName);
-                    File saveFile = new File(baseDir, finalFileName);
+                    File saveFile = new File(baseDir, result);
                     absoluteFilePath = saveFile.getAbsolutePath();
 
                     filePart.write(absoluteFilePath);
                     log.info("Uploaded Generic Item name photo saved to: " + absoluteFilePath);
 
                     // Set file details in StudentsBean
-                    genItemBean.setFilename(finalFileName);                 // just the file name
+                    genItemBean.setFilename(result);                 // just the file name
                     genItemBean.setFilepath(baseDir.getAbsolutePath());  // folder path
-                    genItemBean.setPhoto(finalFileName.trim());
+                    genItemBean.setPhoto(result);
                     
                     System.out.println("final final namme is "+genItemBean.getPhoto());
                     // store filename as photo

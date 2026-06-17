@@ -104,7 +104,9 @@ public class LoginPage extends HttpServlet {
         session.setAttribute("USER_PRINCIPAL", authenticatedUser);
         session.setAttribute("depcode", depCode);
         session.setAttribute("username", authenticatedUser.getUsername());
-
+        System.out.println("login servlet depcode "+depCode);
+        System.out.println("login servlet username "+actualUsername);
+        
         session.setMaxInactiveInterval(30 * 60); // 30 minutes default
 
         // Secure Cookie Allocation

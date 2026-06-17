@@ -12,6 +12,7 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
 import com.mkjcstock.bean.general.stocksettings.genericitem.GenericItemSettingsBean;
+import com.mkjcstock.bean.general.userprofilesettings.StockUserProfileBean;
 import com.mkjcstock.dao.connection.DBConnection;
 import com.mkjcstock.exception.DatabaseConnectionException;
 
@@ -152,7 +153,7 @@ public class GenItemSettingsDao {
 			ps.setString(1, cb.getGenitemname());
 			ps.setString(2, cb.getDescription());
 			ps.setString(3, cb.getStatus());
-			ps.setString(3, genitemid);
+			ps.setString(4, genitemid);
 
 			int rowsAffected = ps.executeUpdate();
 			if (rowsAffected > 0) {
@@ -236,4 +237,48 @@ public class GenItemSettingsDao {
 		}
 		return deletionSuccessful; // Return the final status
 	}
+	
+	public boolean updateGenItemnewPhotoDetail(GenericItemSettingsBean cb) {
+		
+		Connection c = null;
+		PreparedStatement ps = null;
+		boolean updateSuccessfulm = false;
+		String genitemid = cb.getGenitemid();
+		GenericItemSettingsBean sbean = null;
+		try {
+			sbean = new GenericItemSettingsBean();
+			c = new DBConnection().getconnection();
+			ps = c.prepareStatement("update genericitem set photo=? where genitemid=?");
+			c.setAutoCommit(false);
+			ps.setString(1, cb.getPhoto());
+			ps.setString(2, genitemid);
+			int rowsAffected=ps.executeUpdate();
+			if (rowsAffected > 0) {
+				updateSuccessfulm=true;
+				c.commit();
+				sbean.setGenitemid(cb.getGenitemid());
+				}
+			else {
+                c.rollback(); 
+                updateSuccessfulm=false;
+                 }
+		} catch (SQLException e) {
+            log.error("SQL Error during Generic Item photo details update : " + genitemid, e);
+            try {
+                if (c != null && !c.isClosed()) {
+                    log.info("Attempting rollback for Generic Item photo id details: " + genitemid);
+                    c.rollback();
+                }
+            } catch (SQLException rollbackEx) {
+                log.error("Error during rollback for Generic Item photo details id: " + genitemid, rollbackEx);
+            }
+
+            throw new DatabaseConnectionException("Database error occurred while updating Generic Item photo "
+            		+ "details for ID: " + genitemid, e);
+   
+			}finally {
+			      new DBConnection().closeConnection(c);
+		}
+		return updateSuccessfulm;
+		}
 }

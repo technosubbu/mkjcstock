@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+ <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1" charset="utf-8">
+<link rel="icon" type="image/x-icon" href="assets/img/logo.png" >
+
+<link rel="stylesheet" href="assets/css/loginpage.css">
+
+<title>MKJC</title>
+<style>
+  /* Your existing input styles */
+  #uname, #pass {
+      border: 2px solid #bdc3c7; 
+      border-radius: 4px;        
+      padding: 10px;             
+      outline: none;             
+      transition: border-color 0.3s ease; 
+  }
+
+  #uname:focus, #pass:focus {
+      border-color: #3498db;    
+  }
+
+  /* NEW: Style applied only when login fails */
+  .error-border {
+      border-color: #e74c3c !important; /* Soft Red Border */
+      background-color: #fdf2f2;        /* Very light red background tint */
+  }
+</style>
+<style>
+  /* Define the keyframe animation for blinking effect */
+  @keyframes blinker {
+      0% { opacity: 1.0; }
+      50% { opacity: 0.2; }
+      100% { opacity: 1.0; }
+  }
+
+  
+  #errorBanner {
+      animation: blinker 1.2s linear infinite;
+  }
+</style>
+
+</head>
+<body>
+
+
+
+<form action="LoginPage" method="post" accept-charset="UTF-8" onsubmit="maskServletUrl()">
+
+  <div class="imgcontainer">
+    <img src="/mkjcstock/assets/img/logo.png" alt="Avatar" class="avatar">
+
+
+  </div>
+<div id="errorBanner" style="display:none; background-color: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; padding: 4px; margin: 8px auto; max-width: 250px; border-radius: 4px; text-align: center; font-weight: bold;">
+    Credentials are invalid. <br>Please try again.
+</div>
+
+  <div class="container">
+    <label for="uname"><b>User Name</b></label>
+    <input type="text" placeholder="Enter Username" id="uname" name="uname" maxlength="20" 
+    required value="">
+<br><br>
+    <label for="psw"><b>Password</b></label>
+    
+    <input type="password" class="form-control" id="pass" name="pass" 
+    placeholder="Enter Password" required value="">
+      <br><br>
+    <label for="type"><b>Page</b></label>
+    <select id="type" name="type" required>
+    <option value="">Select any one</option>
+    <option value="admin" selected>Admin</option>
+    <option value="users">Users</option>
+        
+    </select>
+    <br><br>
+    <button type="submit" autofocus="autofocus"><b>Login</b></button>
+    <div id="errorBanner" style="display:none; background-color: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; padding: 4px; margin: 8px auto; max-width: 250px; border-radius: 4px; text-align: center; font-weight: bold;">
+    Credentials are invalid. <br>Please try again.
+</div>
+  </div>
+
+    <div class="button-group">
+    <button type="reset" class="cancelbtn">Reset</button>
+    <button type="button" class="signupbtn" onclick="signuppage()">Sign-Up</button>
+   </div>
+   
+   
+   
+</form>
+
+<script src="assets/js/jquery/jquery.js"></script>
+<script src="assets/js/jquery/jquery.min.js"></script>
+
+<script src="/mkjcstock/assets/js/login.js?v=2" type="text/javascript"></script>
+
+</body>
+</html>

@@ -7,6 +7,7 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
 import com.mkjcstock.bean.general.stocksettings.genericitem.GenericItemSettingsBean;
+import com.mkjcstock.bean.general.userprofilesettings.StockUserProfileBean;
 import com.mkjcstock.dao.general.stocksettings.genitem.GenItemSettingsDao;
 import com.mkjcstock.exception.DatabaseConnectionException;
 
@@ -119,7 +120,7 @@ public boolean deleteGenericItemName(GenericItemSettingsBean bbean)
         GenericItemSettingsBean currentDeleteBean = new GenericItemSettingsBean();
         currentDeleteBean.setGenitemid(trimmedId); // Set the ID for the current deletion attempt
         // Call the DAO method, which now returns a boolean
-        boolean currentDeletionStatus = bd.deleteGenericItem(currentDeleteBean);
+        boolean currentDeletionStatus = bd.updateGenItemnewPhotoDetail(currentDeleteBean);
         if (currentDeletionStatus) {
             log.info("Service: Successfully processed deletion for Generic Item ID: " + trimmedId);
         } else {
@@ -128,5 +129,44 @@ public boolean deleteGenericItemName(GenericItemSettingsBean bbean)
         }
     }
     return allDeletionsSuccessful; // Return overall status
+}
+
+public boolean updateGenItemImage(GenericItemSettingsBean bb) {
+
+    boolean updateResult = false;
+    try {
+    	updateResult = bd.updateGenItemnewPhotoDetail(bb);
+
+        if (updateResult) {
+            log.info("Service layer: Generic Item Name details for updated successfully.");
+        } else {
+            log.warn("Service layer: Generic Item Name with id '" + bb.getGenitemid()+ "' "
+            		+ "not found for update.");
+            log.error("Generic Item Name with ID " + bb.getGenitemid() + " not found for update.");
+           
+        }
+
+    } catch (DatabaseConnectionException e) {
+        log.error("Service layer: DAO error occurred for Generic Item Name " + bb.getGenitemid(), e);
+
+        Throwable cause = e.getCause();
+        if (cause instanceof SQLException) {
+            SQLException sqlEx = (SQLException) cause;
+            if (sqlEx.getSQLState() != null && sqlEx.getSQLState().startsWith("23")) {
+                // Integrity constraint violation (e.g. duplicate entry)
+                log.warn("Duplicate entry for Generic Item Name: " + bb.getGenitemid(), sqlEx);
+                log.error("A Generic Item Name with this unique detail already exists. "
+                		+ "Please check your input.", sqlEx);
+            } else {
+                log.error("A SQL error occurred during Generic Item Name update.", sqlEx);
+            }
+        } else {
+            log.error("An internal application error occurred during Generic Item Name update.", e);
+        }
+    } catch (Exception ex) {
+        log.error("Unexpected error in service while updating "
+        		+ "Generic Item Name for class id: " + bb.getGenitemid(), ex);
+    }
+    return updateResult;
 }
 }

@@ -30,16 +30,14 @@ public class AuthenticationFilter implements Filter {
 	
 	 private static final Logger log = LogManager.getLogger(AuthenticationFilter.class.getName());
 	 private static final Set<String> ALLOWED_PATHS = Collections.newSetFromMap(new ConcurrentHashMap<>());
-
-	
-	
-	
 	
 	@Override
     public void init(FilterConfig filterConfig) throws ServletException {
         // Paths relative to the root of your context (/mkjcstock)
         ALLOWED_PATHS.add("/login.html");
-        ALLOWED_PATHS.add("/login"); 
+        ALLOWED_PATHS.add("/login");
+        ALLOWED_PATHS.add("/SignUpPage"); 
+        ALLOWED_PATHS.add("/WEB-INF/portal/signup.jsp");
         ALLOWED_PATHS.add("/favicon.ico");
         log.info("AuthenticationFilter initialized for /mkjcstock context.");
     }
@@ -72,7 +70,7 @@ public class AuthenticationFilter implements Filter {
 	        HttpSession session = req.getSession(false);
 	        
 	     // Session and user check
-	        if (session == null || session.getAttribute("USER_PRINCIPAL") == null) {
+	        if (session == null || session.getAttribute("username") == null) {
 	            log.log(Level.WARN, "Unauthorized access to: {0}", requestURI);
 	            try {
 					redirectToLogin(req, res);

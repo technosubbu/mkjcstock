@@ -122,3 +122,36 @@ img
 	padding:10px;
 	text-align:center;
 } */
+/* Container that forces buttons onto the same line */
+.button-group {
+  display: flex;
+  gap: 12px;          /* Adds clean spacing between the two buttons */
+  margin: 16px 0 8px; /* Adds spacing above and below the button row */
+  width: 80%;
+}
+
+/* Base style for BOTH buttons */
+.button-group button {
+  flex: 1;            /* Forces both buttons to take up equal (50/50) width */
+  color: white;
+  padding: 8px 8px;
+  border: none;
+  border-radius: 4px; /* Optional: rounds corners to match your input fields */
+  cursor: pointer;
+  font-size: 16px;
+}
+
+/* Hover state for both buttons */
+.button-group button:hover {
+  opacity: 0.8;
+}
+
+/* Red color for Reset */
+.cancelbtn {
+  background-color: #f44336;
+}
+
+/* Green color for Sign-Up */
+.signupbtn {
+  background-color: #4CAF50;
+}

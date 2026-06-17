@@ -1734,6 +1734,7 @@ function updatecabin(value) {
 		}
 	});
 }
+
 function getupdatecabinnumbervalues() {
 	let cabid = $("#udepid").val();
 	let cabinnumber = $("#ucabin").val();
@@ -1952,7 +1953,6 @@ function getupdatedepartmentvalues() {
 	}
 }
 
-
 function deletedepartment(id) {
 	if (confirm("Are you sure?, Do you want to delete this?")) {
 		var value = id;
@@ -2054,9 +2054,7 @@ function addstockuserdetails() {
 	let password = $('#uppassword').val();
 	let description = $('#description').val();
 	let status = "created";
-	
-	
-	
+		
 	if (!usernamepattern.test(username)) {
 		alert("please enter a valid username that is single word");
 		$('.username-validate')
@@ -2307,9 +2305,7 @@ function updatestockuserphoto(value) {
 			alert("Could not load form.");
 		}
 	});
-
 }
-
 
 $(document).on("change", "#parentimageadd", function() {
 	let file = this.files[0];
@@ -2399,23 +2395,6 @@ function updateuserstaffphoto() {
 	});
 }
 
-function userassigning() {
-	$.ajax({
-		url: "UpdateAcademicFileHandler",
-		type: "POST",
-		data: {
-			page: "stockuserassigning",
-		},
-		success: function(result) {
-			$(".content-wrapper").html(result);
-		},
-		error: function(xhr, status, error) {
-			console.error("AJAX Error:", error);
-			alert("Could not load form.");
-		}
-	});
-}
-
 function getstockuserphoto(idvalue) {
 	console.log(idvalue + " id value is");
 	$.ajax({
@@ -2449,6 +2428,25 @@ function getstockuserphoto(idvalue) {
 		}
 	});
 }
+
+function userassigning() {
+	$.ajax({
+		url: "UpdateAcademicFileHandler",
+		type: "POST",
+		data: {
+			page: "stockuserassigning",
+		},
+		success: function(result) {
+			$(".content-wrapper").html(result);
+		},
+		error: function(xhr, status, error) {
+			console.error("AJAX Error:", error);
+			alert("Could not load form.");
+		}
+	});
+}
+
+
 
 $(function() {
 	$(document).on('change', '.getstaffuserphoto', function() {
@@ -2819,7 +2817,192 @@ function genitemimgadd() {
 	});
 }
 
+function updategenericitem(value) {
+	var depid = value;
 
+	$.ajax({
+		url: "UpdateAcademicFileHandler", // This targets your servlet
+		type: "POST",
+		data: {
+			page: "updategenericitemcontent", // This tells the servlet which content you need
+			upacaid: depid        // This passes the ID of the academic year to update
+		},
+		success: function(data) {
+			//console.log("AJAX Response:", data);
+			$("#updatedeptmodalbodycontent").html(data);
+			initializeStatusFieldBehavior();
+			//initializeVillageFieldBehavior();
+			$('#updateacademicyear-modal').modal('show');
+		},
+		error: function(xhr, status, error) {
+			console.error("AJAX Error:", error);
+			alert("Could not load form.");
+		}
+	});
+}
+
+function getupdategenitemdetails() {
+	let genitemid = $("#udepid").val();
+	let geneitemname = $("#ugenitemname").val();
+	let udescription = $('#udescription').val();
+	let sta1 = $("#statusField").val();
+
+	
+
+	if (geneitemname === 'null' || geneitemname === '' || geneitemname === null || geneitemname === 0) {
+		$('#ustaffname').addClass('green-border');
+		alert("Enter proper Staff Name");
+	}
+
+	else if (udescription === 'null' || udescription === '' || udescription === null || udescription === 0) {
+		$('#ustaffname').removeClass('green-border');
+		$('#udescription').addClass('green-border');
+		alert("Enter valid description");
+	}
+
+	else if (sta1 === 'null' || sta1 === '' || sta1 === null || sta1 === 0) {
+		
+		$('#ustaffname').removeClass('green-border');
+		$('#udescription').addClass('green-border');
+		$('#statusField').addClass();
+		alert("Select Proper Status");
+	}
+	else if (genitemid === 'null' || genitemid === '' || genitemid === null) {
+		alert("Refresh the page and try again");
+	}
+	else {
+		dataString1 = "ggenitemid=" + genitemid + "&geneitemname=" + geneitemname + "&udescription=" + udescription + "&usta1=" + sta1;
+		$.ajax({
+			type: "POST",
+			url: "UpdateGenItemSettings",
+			async: true,
+			data: dataString1,
+			success: function(data) {
+				isFormValid1 = data;
+				$("#updateyearbtn").attr("disabled", true);
+				$('.content-wrapper').html(data);
+				$('html, body').animate({
+					scrollTop: $el.offset().top - 100 // adjust offset for header
+				}, 400);
+			}
+		});
+	}
+}
+
+function deletegenericitem(id) {
+	if (confirm("Are you sure?, Do you want to delete this?")) {
+		var value = id;
+		$.ajax({
+			url: "DeleteGenItemSettings",
+			type: "post",
+			data: "values=" + value,
+			async: false,
+			success: function(data) {
+				$(".content-wrapper").html(data);
+				$('html, body').animate({
+					scrollTop: $el.offset().top - 100
+				}, 400);
+			}
+		});
+	}
+	return false;
+}
+
+function updategenericitemphoto(value) {
+
+	var depid = value;
+	$.ajax({
+		url: "UpdateAcademicFileHandler", // This targets your servlet
+		type: "POST",
+		data: {
+			page: "updategenericitemphoto", // This tells the servlet which content you need
+			upacaid: depid        // This passes the ID of the academic year to update
+		},
+		success: function(data) {
+			//console.log("AJAX Response:", data);
+			$("#updateusercontent").html(data);
+			//initializeStatusFieldBehavior();
+			//initializeVillageFieldBehavior();
+			$('#updatestaffphoto-modal').modal('show');
+		},
+		error: function(xhr, status, error) {
+			console.error("AJAX Error:", error);
+			alert("Could not load form.");
+		}
+	});
+
+}
+
+function updategenericitemnewphoto() {
+	let ugenitemid = $('#undepid').val();
+	let itemname = $('#ungenitemname').val();
+
+	var fd = new FormData();
+
+	let fileInput = $('#parentimageadd')[0];
+	if (fileInput.files.length > 0) {
+		fd.append('file', fileInput.files[0]);
+	}
+
+
+	// === Validations ===
+	if (ugenitemid === 'null' || ugenitemid === '' || ugenitemid === null || ugenitemid === 0) {
+		alert("Refresh and try again");
+		return false;
+	}
+
+	else if (itemname === 'null' || itemname === '' || itemname === null || itemname === 0) {
+		alert("Refrsh the page and try again");
+		
+		return false;
+	}
+	else if ($('#parentimageadd').get(0).files.length === 0) {
+		alert("Attach concern file");
+		$('#parentimageadd').addClass('green-border');
+
+		return false;
+	}
+	// === If validations pass ===
+	$('#parentimageadd').removeClass('green-border');
+
+	$.ajax({
+		url: "UpdateGenItemPhoto?ugenitemid=" + ugenitemid + "&itemname=" + itemname,
+		data: fd,
+		type: "post",
+		processData: false,
+		contentType: false,
+		beforeSend: function() {
+			$('#loader').show();
+		},
+		success: function(data) {
+			$('#loader').hide();
+			$(".content-wrapper").html(data);
+			$(window).scrollTop(0);
+		},
+		error: function(xhr, status, error) {
+			$('#loader').hide();
+			console.error("AJAX Error loading file:", error);
+			alert("Error loading file.");
+		}
+	});
+}
+
+function signuppage() {
+	$.ajax({
+		url: "UpdateAcademicFileHandler",
+		type: "POST",
+		data: {
+			page: "stockuserassigning",
+		},
+		success: function(result) {
+			$(".content-wrapper").html(result);
+		},
+		error: function(xhr, status, error) {
+			console.error("AJAX Error:", error);
+			alert("Could not load form.");
+		}
+	});
+}
 
 $(document).ready(function() {
 	$(document).off("click", "#villageortown").on("click", "#villageortown", function(e) {
@@ -8436,10 +8619,7 @@ function studentattendancereportmonthwise() {
 				getbaseclassvalue: baseclassvaluename,
 				getsetclaid: baseclassvalue
 			},
-			beforeSend: function() {
-				$('#loader').show(); // show loader div
-
-			},
+			
 			success: function(result) {
 				$('#loader').hide();
 				$(".content-wrapper").html(result);

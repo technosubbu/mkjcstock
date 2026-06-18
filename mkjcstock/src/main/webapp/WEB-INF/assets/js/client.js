@@ -3147,6 +3147,95 @@ function deletegenericitemproperty(id) {
 	return false;
 }
 
+function propertyassigning() {
+	$.ajax({
+		url: "UpdateAcademicFileHandler",
+		type: "POST",
+		data: {
+			page: "geneitemprtyassign",
+		},
+		success: function(result) {
+			$(".content-wrapper").html(result);
+		},
+		error: function(xhr, status, error) {
+			console.error("AJAX Error:", error);
+			alert("Could not load form.");
+		}
+	});
+}
+
+function addprosettoitem() {
+
+    let gitpids = [];
+  
+    $("input[name='gitpid']:checked").each(function () {
+        gitpids.push($(this).val());
+    });
+
+    let genitemid = $("input[name='genitemid']:checked").val();
+    if (gitpids.length === 0) {
+        alert("Please select concern properties (You can select multiple)");
+        return;
+    }
+
+    if (!genitemid) {
+        alert("Select proper generic item id");
+        return;
+    }
+    
+    $.ajax({
+        url: "AddProtoItem",   
+        type: "POST",
+        data: {
+            gitpids: gitpids.join(","), 
+			genitemid:genitemid    
+        },
+        success: function (response) {
+            
+            $('.content-wrapper').html(response);
+        },
+        error: function () {
+            alert("Error while setting fee");
+        }
+    });
+	}
+
+	function deleteasspropertogenitem(id) {
+		if (confirm("Are you sure?, Do you want to delete this?")) {
+			var value = id;
+			$.ajax({
+				url: "DeleteAssignPropertySettings",
+				type: "post",
+				data: "values=" + value,
+				async: false,
+				success: function(data) {
+					$(".content-wrapper").html(data);
+					$('html, body').animate({
+						scrollTop: $el.offset().top - 100
+					}, 400);
+				}
+			});
+		}
+		return false;
+	}
+		
+	function depatassigntoitem() {
+		$.ajax({
+			url: "UpdateAcademicFileHandler",
+			type: "POST",
+			data: {
+				page: "geneitemdeptassign",
+			},
+			success: function(result) {
+				$(".content-wrapper").html(result);
+			},
+			error: function(xhr, status, error) {
+				console.error("AJAX Error:", error);
+				alert("Could not load form.");
+			}
+		});
+	}
+	
 $(document).ready(function() {
 	$(document).off("click", "#villageortown").on("click", "#villageortown", function(e) {
 
@@ -3170,6 +3259,8 @@ $(document).ready(function() {
 		});
 	});
 });
+
+
 function addvillageortown() {
 
 	let villagename = $('#villagenamevalue').val();

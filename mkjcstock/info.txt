@@ -47,4 +47,8 @@ propertyname varchar(300), description varchar(300),status varchar(30),
 username varchar(300),createdat datetime);
 
 //
+create table propertysetup(prosid int(8)primary key auto_increment not null,
+genitemid int(8),gitpid int(4), description varchar(300),status varchar(30),
+username varchar(300),createdat datetime, foreign key(genitemid) references genericitem(genitemid),
+foreign key(gitpid) references genericitemproperties(gitpid));
 

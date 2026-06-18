@@ -683,5 +683,28 @@
     <servlet-name>DeleteGenItemPropertySettings</servlet-name>
     <url-pattern>/portal/DeleteGenItemPropertySettings</url-pattern>
   </servlet-mapping>
+      
+   <servlet>
+    <description></description>
+    <display-name>AddProtoItem</display-name>
+    <servlet-name>AddProtoItem</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.stocksettings.proassigntoitem.AddProtoItem</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>AddProtoItem</servlet-name>
+    <url-pattern>/portal/AddProtoItem</url-pattern>
+  </servlet-mapping>
+  
+  
+  <servlet>
+    <description></description>
+    <display-name>DeleteAssignPropertySettings</display-name>
+    <servlet-name>DeleteAssignPropertySettings</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.stocksettings.proassigntoitem.DeleteAssignPropertySettings</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>DeleteAssignPropertySettings</servlet-name>
+    <url-pattern>/portal/DeleteAssignPropertySettings</url-pattern>
+  </servlet-mapping>
    
 </web-app>

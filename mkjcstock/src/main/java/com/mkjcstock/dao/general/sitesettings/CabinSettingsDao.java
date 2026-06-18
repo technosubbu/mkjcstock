@@ -92,7 +92,7 @@ public class CabinSettingsDao {
 	    }
 		
 		public List<CabinSettingsBean> getAllCabinnamelist(CabinSettingsBean bb) {
-			System.out.println("cabid is dao "+bb.getCabid());
+			
 	        List<CabinSettingsBean> baseClasses = new ArrayList<>();
 	        StringBuilder sqlBuilder = new StringBuilder("select c.cabid as cabid,r.romid as roomid,f.bloid as bloid,r.roomnumber as roomnumber,"
 	        		+ "f.floid as floid,rp.roompurpose as purposeofroom,r.status as roomstatus,r.rpid as rpid,"

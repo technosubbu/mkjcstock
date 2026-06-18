@@ -144,13 +144,13 @@ if (getdelmessage !=null) {
 </div>
 </div>
 
-<!-- <div class="card-tools">
+<div class="card-tools">
 <div class="col" id="adddept">
-    <button type="button" class="btn btn-default" onclick="userassigning()">
-                    <i class="fa fa-id-badge" aria-hidden="true"></i> &nbsp; <b>USER ASSIGNING</b>
+    <button type="button" class="btn btn-default" onclick="propertyassigning()">
+                    <i class="fa fa-id-badge" aria-hidden="true"></i> &nbsp; <b>ASSIGN GENERIC ITEM PROPERTY</b>
                   </button>
 </div>
-</div> -->
+</div>
 </div>
           </div>
             </div>

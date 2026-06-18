@@ -37,15 +37,27 @@ public class SessionTrackerFilter implements Filter {
             
             
             chain.doFilter(request, response);
-            
-          
-          
-            
-            
-            if (session != null && (session.getAttribute("username") != null || httpRequest.getRemoteUser() != null)) {
-                String postLoginId = session.getId();
-                repository.logSessionEvent(postLoginId, cookieUsername, "SUCCESS_LOGIN", ip);
-            }
+
+         // re-fetch session AFTER chain
+         HttpSession sessionAfter = httpRequest.getSession(false);
+
+         if (sessionAfter != null) {
+             Object usernameAttr = null;
+             try {
+                 usernameAttr = sessionAfter.getAttribute("username");
+             } catch (IllegalStateException e) {
+                 // session was invalidated in downstream code
+             }
+
+             if (usernameAttr != null || httpRequest.getRemoteUser() != null) {
+                 repository.logSessionEvent(
+                     sessionAfter.getId(),
+                     String.valueOf(usernameAttr),
+                     "SUCCESS_LOGIN",
+                     ip
+                 );
+             }
+         }
             return;
         }
 

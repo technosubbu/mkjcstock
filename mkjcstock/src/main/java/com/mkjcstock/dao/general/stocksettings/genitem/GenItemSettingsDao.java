@@ -88,7 +88,8 @@ public class GenItemSettingsDao {
 	public List<GenericItemSettingsBean> getAllGenericNamelist(GenericItemSettingsBean bb) {
 
 		List<GenericItemSettingsBean> baseClasses = new ArrayList<>();
-		StringBuilder sqlBuilder = new StringBuilder("select genitemid,genitem,description,status,photo from genericitem");
+		StringBuilder sqlBuilder = new StringBuilder("select genitemid,genitem,description,"
+				+ "status,photo,username,createdat from genericitem");
 		List<String> conditions = new ArrayList<>();
 		List<Object> parameters = new ArrayList<>();
 
@@ -129,6 +130,8 @@ public class GenItemSettingsDao {
 					currentBb.setDescription(rs.getString("description"));
 					currentBb.setStatus(rs.getString("status"));
 					currentBb.setPhoto(rs.getString("photo"));
+					currentBb.setUsername(rs.getString("username"));
+					currentBb.setCreatedat(rs.getString("createdat"));
 					baseClasses.add(currentBb);
 				}
 			}

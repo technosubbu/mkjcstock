@@ -18,7 +18,6 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
 import com.mkjcstock.bean.general.stocksettings.genericitem.GenericItemSettingsBean;
-import com.mkjcstock.controller.cryptTool.CryptUtil;
 import com.mkjcstock.service.general.stocksettings.genitem.GenItemSettingsService;
 
 

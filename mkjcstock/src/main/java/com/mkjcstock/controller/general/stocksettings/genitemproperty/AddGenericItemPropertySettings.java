@@ -8,6 +8,7 @@ import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpSession;
 
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -42,7 +43,10 @@ public class AddGenericItemPropertySettings extends HttpServlet {
         String genitemproperty = request.getParameter("genitemproperty");
         String description = request.getParameter("description");
         String status = "active"; // Default status, ensure this is intended
-
+        HttpSession sessionobj=request.getSession(false);
+        String settedusername=(sessionobj!=null)?
+        		(String)sessionobj.getAttribute("username")
+        		:"unknownUser";
         try {
             
             if (genitemproperty == null || genitemproperty.isEmpty()) { // Use .trim() to handle whitespace
@@ -62,7 +66,7 @@ public class AddGenericItemPropertySettings extends HttpServlet {
             propertyBean.setPropertyname(genitemproperty);
             propertyBean.setDescription(description);
             propertyBean.setStatus(status);
-            
+            propertyBean.setUsername(settedusername);
             GenericItemPropertiesSettingsBean createdBean = propertyService.createNewGenItmProperty(propertyBean);
             // --- Process Service Response ---
             if (createdBean != null && createdBean.getGitpid() != null) {

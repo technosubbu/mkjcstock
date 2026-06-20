@@ -6,8 +6,6 @@ import java.util.List;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
-import com.mkjcstock.exception.DatabaseConnectionException;
-
 import com.mkjcstock.bean.general.stocksettings.assignprotoitem.PropertiesAssigningtoItemBean;
 import com.mkjcstock.dao.general.stocksettings.prosetuponitem.PropertiesSetupItemDao;
 

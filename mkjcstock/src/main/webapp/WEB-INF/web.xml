@@ -694,8 +694,7 @@
     <servlet-name>AddProtoItem</servlet-name>
     <url-pattern>/portal/AddProtoItem</url-pattern>
   </servlet-mapping>
-  
-  
+   
   <servlet>
     <description></description>
     <display-name>DeleteAssignPropertySettings</display-name>
@@ -705,6 +704,62 @@
   <servlet-mapping>
     <servlet-name>DeleteAssignPropertySettings</servlet-name>
     <url-pattern>/portal/DeleteAssignPropertySettings</url-pattern>
+  </servlet-mapping>
+  
+  <servlet>
+    <description></description>
+    <display-name>AddGenitemtoDept</display-name>
+    <servlet-name>AddGenitemtoDept</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.stocksettings.genitemtodept.AddGenitemtoDept</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>AddGenitemtoDept</servlet-name>
+    <url-pattern>/portal/AddGenitemtoDept</url-pattern>
+  </servlet-mapping>
+  
+  <servlet>
+    <description></description>
+    <display-name>DeleteAssignGenitemtoDeptSettings</display-name>
+    <servlet-name>DeleteAssignGenitemtoDeptSettings</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.stocksettings.genitemtodept.DeleteAssignGenitemtoDeptSettings</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>DeleteAssignGenitemtoDeptSettings</servlet-name>
+    <url-pattern>/portal/DeleteAssignGenitemtoDeptSettings</url-pattern>
+  </servlet-mapping>
+  
+  <servlet>
+    <description></description>
+    <display-name>GenerateGeneItemReport</display-name>
+    <servlet-name>GenerateGeneItemReport</servlet-name>
+    <servlet-class>com.mkjcstock.export.pdf.stocksettings.genitemreport.GenerateGeneItemReport</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>GenerateGeneItemReport</servlet-name>
+    <url-pattern>/portal/GenerateGeneItemReport</url-pattern>
+  </servlet-mapping>
+  
+  <servlet>
+    <description></description>
+    <display-name>GenItemtoDepartmentExcel</display-name>
+    <servlet-name>GenItemtoDepartmentExcel</servlet-name>
+    <servlet-class>com.mkjcstock.export.excel.general.itemassigntodept.GenItemtoDepartmentExcel</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>GenItemtoDepartmentExcel</servlet-name>
+    <url-pattern>/portal/GenItemtoDepartmentExcel</url-pattern>
+  </servlet-mapping>
+  
+  
+  <servlet>
+    <description></description>
+    <display-name>GenerateGeneItemPropertyReport</display-name>
+    <servlet-name>GenerateGeneItemPropertyReport</servlet-name>
+    <servlet-class>com.mkjcstock.export.pdf.stocksettings.genitempropertyreport.GenerateGeneItemPropertyReport</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>GenerateGeneItemPropertyReport</servlet-name>
+    <url-pattern>/portal/GenerateGeneItemPropertyReport</url-pattern>
   </servlet-mapping>
    
 </web-app>

@@ -7,7 +7,6 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
 import com.mkjcstock.bean.general.stocksettings.genericitem.GenericItemSettingsBean;
-import com.mkjcstock.bean.general.userprofilesettings.StockUserProfileBean;
 import com.mkjcstock.dao.general.stocksettings.genitem.GenItemSettingsDao;
 import com.mkjcstock.exception.DatabaseConnectionException;
 

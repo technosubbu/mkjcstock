@@ -124,14 +124,14 @@ if (getdelmessage !=null) {
 </div>
 </div>  -->   
 
-<!-- <div class="card-tools">
+ <div class="card-tools">
 <div class="col" id="adddept">
-    <button type="button" class="btn btn-light" onclick="downstockuserreport()">
+    <button type="button" class="btn btn-light" onclick="downgenitemreport()">
                     <i class="fas fa-file-pdf"></i> 
                   PDF
        </button>
 </div>
-</div> -->
+</div>
  
 <div class="card-tools">
 <div class="col" id="adddept">

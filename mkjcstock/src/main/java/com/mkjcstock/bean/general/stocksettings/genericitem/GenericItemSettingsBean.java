@@ -9,7 +9,7 @@ private String description;
 private String filepath;
 private String filename;
 private String username;
-
+private String createdat;
 
 public String getUsername() {
 	return username;
@@ -61,4 +61,12 @@ public String getStatus() {
 public void setStatus(String status) {
 	this.status = status;
 }
+public String getCreatedat() {
+	return createdat;
+}
+public void setCreatedat(String createdat) {
+	this.createdat = createdat;
+}
+
+
 }

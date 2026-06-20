@@ -149,8 +149,9 @@ public class PropertiesSetupItemDao {
 	public List<PropertiesAssigningtoItemBean> getAllAssignedProertiestoGenericItems(PropertiesAssigningtoItemBean bb) {
 
 		List<PropertiesAssigningtoItemBean> baseClasses = new ArrayList<>();
-		StringBuilder sqlBuilder = new StringBuilder("select g.genitemid,g.genitem as itemname,g.photo as photo,"
-				+ "p.gitpid,p.propertyname as propertyname,a.prosid as prosid,a.gitpid,a.genitemid "
+		StringBuilder sqlBuilder = new StringBuilder("select g.genitemid,g.genitem as itemname,"
+				+ "g.photo as photo,a.description,p.gitpid,p.propertyname as propertyname,"
+				+ "a.prosid as prosid,a.gitpid,a.genitemid,a.status,a.username "
 				+ " from propertysetup as a join genericitem as g on g.genitemid=a.genitemid "
 				+ "join genericitemproperties as p on p.gitpid=a.gitpid ");
 		List<String> conditions = new ArrayList<>();
@@ -201,6 +202,9 @@ public class PropertiesSetupItemDao {
 					currentBb.setGenericitemname(rs.getString("itemname"));
 					currentBb.setGenitemid(rs.getString("a.genitemid"));
 					currentBb.setProsid(rs.getString("prosid"));
+					currentBb.setStatus(rs.getString("a.status"));
+					currentBb.setUsername(rs.getString("a.username"));
+					currentBb.setDescription(rs.getString("a.description"));
 					baseClasses.add(currentBb);
 				}
 			}

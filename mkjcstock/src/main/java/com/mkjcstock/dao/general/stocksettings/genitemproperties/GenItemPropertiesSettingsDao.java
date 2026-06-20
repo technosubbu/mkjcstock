@@ -86,7 +86,7 @@ public class GenItemPropertiesSettingsDao {
 	public List<GenericItemPropertiesSettingsBean> getAllGenericNamePropertyList(GenericItemPropertiesSettingsBean bb) {
 
 		List<GenericItemPropertiesSettingsBean> baseClasses = new ArrayList<>();
-		StringBuilder sqlBuilder = new StringBuilder("select gitpid,propertyname,description,status from genericitemproperties");
+		StringBuilder sqlBuilder = new StringBuilder("select gitpid,propertyname,description,status,username,createdat from genericitemproperties");
 		List<String> conditions = new ArrayList<>();
 		List<Object> parameters = new ArrayList<>();
 
@@ -126,6 +126,8 @@ public class GenItemPropertiesSettingsDao {
 					currentBb.setPropertyname(rs.getString("propertyname"));
 					currentBb.setDescription(rs.getString("description"));
 					currentBb.setStatus(rs.getString("status"));
+					currentBb.setUsername(rs.getString("username"));
+					currentBb.setCreatedat(rs.getString("createdat"));
 					baseClasses.add(currentBb);
 				}
 			}

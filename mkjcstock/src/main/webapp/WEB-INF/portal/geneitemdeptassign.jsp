@@ -1,3 +1,5 @@
+<%@page import="com.mkjcstock.bean.general.stocksettings.assignitemtodepartment.AssignGenItemtoDeptBean"%>
+<%@page import="com.mkjcstock.service.general.stocksettings.assigngenitemtodept.AssignGenItemDeptService"%>
 
 <%@page import="com.mkjcstock.bean.general.stocksettings.departments.DepartmentSettingsBean"%>
 <%@page import="com.mkjcstock.service.general.stocksettings.departments.DepartmentSettingsService"%>
@@ -16,10 +18,9 @@
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
 
-
 <link rel="stylesheet" href="assets/css/dataTables.bootstrap4.min.css">
- <link rel="stylesheet" href="assets/css/responsive.bootstrap4.min.css">
- <link rel="stylesheet" href="assets/css/sansuriya.css">
+<link rel="stylesheet" href="assets/css/responsive.bootstrap4.min.css">
+<link rel="stylesheet" href="assets/css/sansuriya.css">
 
 </head>
 <body>
@@ -71,7 +72,6 @@ if (getdelmessage !=null) {
 	session.removeAttribute("delmessage");
 }
 
-
 %>
 
 <% if (message!="") {%>
@@ -116,23 +116,23 @@ if (getdelmessage !=null) {
 								
 				<div class="row">	
 				<div class="form-group col-lg-6">
-						<label for="baseclassname">GENERIC ITEM LIST</label>
+						<label for="gitpid">GENERIC ITEM LIST</label>
 						  <% 
-						  DepartmentSettingsService ss=new DepartmentSettingsService();
+						  GenItemSettingsService ss=new GenItemSettingsService();
                         		String statusvalue="active";
-								DepartmentSettingsBean inputBean1=new DepartmentSettingsBean();
+								GenericItemSettingsBean inputBean1=new GenericItemSettingsBean();
                         		inputBean1.setStatus(statusvalue);
-                       List<DepartmentSettingsBean> sb1=ss.getFilterBasedDepartmentNameList(inputBean1);
-    		  Iterator<DepartmentSettingsBean> irb=sb1.listIterator();
+                       List<GenericItemSettingsBean> sb1=ss.getAllGenericNamelist(inputBean1);
+    		  Iterator<GenericItemSettingsBean> irb=sb1.listIterator();
 				while(irb.hasNext())
 				{
-					DepartmentSettingsBean sbd=new DepartmentSettingsBean();
-					sbd=(DepartmentSettingsBean)irb.next();
+					GenericItemSettingsBean sbd=new GenericItemSettingsBean();
+					sbd=(GenericItemSettingsBean)irb.next();
 					%>
 						<div class="form-check" >
-                        <input type="checkbox" class="form-check-input" name="gitpid" id="class_<%= sbd.getDepid()%>" 
-                        data-acadid="<%= sbd.getDepid() %>" value="<%= sbd.getDepid() %>">
-                        <label class="form-check-label" for="class_<%= sbd.getDepid() %>"><%= sbd.getDepartmentname()%></label>
+                        <input type="checkbox" class="form-check-input" name="genitemid" id="class_<%= sbd.getGenitemid()%>" 
+                        data-acadid="<%= sbd.getGenitemid() %>" value="<%= sbd.getGenitemid() %>">
+                        <label class="form-check-label" for="class_<%= sbd.getGenitemid() %>"><%= sbd.getGenitemname()%></label>
                       </div>	
 					
 					<% }
@@ -141,7 +141,7 @@ if (getdelmessage !=null) {
 					</div>
 					
 					<div class="form-group col-lg-6">
-						<label for="commfeeid">GENERIC ITEM LIST</label>
+						<label for="commfeeid">DEPARTMENT LIST</label>
 						  <%
 						  DepartmentSettingsService stuservice = new DepartmentSettingsService();
 								DepartmentSettingsBean bean = new DepartmentSettingsBean();
@@ -152,36 +152,24 @@ if (getdelmessage !=null) {
 											sbd = (DepartmentSettingsBean) irbcate.next();
 								%>
 						<div class="form-check">
-                        <input type="radio" class="form-check-input" name="genitemid" id="comfee_<%= sbd.getDepid() %>" value="<%= sbd.getDepid() %>">
+                        <input type="radio" class="form-check-input" name="depid" id="comfee_<%= sbd.getDepid() %>" value="<%= sbd.getDepid() %>">
                         <label class="form-check-label" for="comfee_<%= sbd.getDepid() %>"><%= sbd.getDepartmentname() %></label>
                       </div>	
-										
-                   
 					<% }
 					  %>
                       
 					</div>
 					</div>
-					
-					
-  						
 					<!-- <div id="importmessage" style="color:red;font-weight: bold;font-size:12px;"><marquee>The above is not for gender based fee (uniform fee, etc).</marquee></div> --> 
 				</form>
 			</div>
 			<div class="card-footer justify-content-between" id="normalFeeFooter">
 				<!-- <button type="button" class="btn btn-default">Close</button> -->
-				
-				<button type="reset" id="genericitemproperties" class="btn btn-dark ml-2" onclick="()"> 
+			<button type="reset" id="genericitem" class="btn btn-dark ml-2"> 
                     <i class="fa fa-backward" aria-hidden="true"></i> &nbsp; BACK
                   </button>
-				
-				<button  type="button" class="btn btn-primary ml-8" id="normalSetBtn" onclick="addprosettoitem()">Set Property</button> 
-				
-				
-				
-				
-
-
+			<button type="button" class="btn btn-primary ml-8" id="normalSetBtn" onclick="additemtodept()">Set Item</button> 
+			<button type="button" class="btn btn-light ml-8" id="downitemsetodept" ><i class="fas fa-file-excel"></i> &nbsp; EXCEL</button>
 			</div>
 		</div>
 		 </section>
@@ -189,15 +177,6 @@ if (getdelmessage !=null) {
 		<div class="card">
 			<div class="card-header">
 				<div class="card-tools">
-				
-				
-				<%-- <div class="btn btn-light">
-     	<i class="fas fa-file-pdf"></i> 
-     	<%String setstatus="active"; %>
-     	<a onclick="location.href='CommonFeeSetPrintClasReport?setstatus=<%=setstatus%>'">REPORT</a>
-                
-		</div> --%>
-				
 					<button type="button" class="btn btn-tool"
 						data-card-widget="collapse">
 						<i class="fas fa-minus"></i>
@@ -206,14 +185,11 @@ if (getdelmessage !=null) {
 						data-card-widget="remove">
 						<i class="fas fa-times"></i>
 					</button>
-					
-		
 				</div>
 				
-				<h3 class="card-title">Assigned Properties Item List</h3>
+				<h3 class="card-title">Assigned Generic Item to Department List</h3>
 				<div class="card-tools form-inline">
-				
-					
+									
 				</div>
 				
 			</div>
@@ -223,8 +199,8 @@ if (getdelmessage !=null) {
 					<thead>
 						<tr>
 							<th>SI. NO.</th>
-							<th>ITEM NAME</th>
-							<th>PROPERTY</th>
+							<th>DEPARTMENT</th>
+							<th>GENERIC ITEM</th>
 							<th>ACTION</th>
 						</tr>
 					</thead>
@@ -234,31 +210,29 @@ if (getdelmessage !=null) {
 							int count1 = 0;
 						%>
 						<%
-						AssignPro2itemService ss3 = new AssignPro2itemService();
-						PropertiesAssigningtoItemBean inputBean=new PropertiesAssigningtoItemBean();
-								List<PropertiesAssigningtoItemBean> l2 = ss3.getAllAssignedProertiestoGenericItems(inputBean);
-								Iterator<PropertiesAssigningtoItemBean> itr2 = l2.listIterator();
+						AssignGenItemDeptService ss3 = new AssignGenItemDeptService();
+						AssignGenItemtoDeptBean inputBean=new AssignGenItemtoDeptBean();
+								List<AssignGenItemtoDeptBean> l2 = ss3.getAllAssItemtpDept(inputBean);
+								Iterator<AssignGenItemtoDeptBean> itr2 = l2.listIterator();
 								while (itr2.hasNext()) {
 									if (count1 % 2 == 0) {
-										PropertiesAssigningtoItemBean sb = (PropertiesAssigningtoItemBean) itr2.next();
+										AssignGenItemtoDeptBean sb = (AssignGenItemtoDeptBean) itr2.next();
 						%>
 						<tr>
 							<td><%=x1%>.<%
 								x1++;
 							%></td>
-						
-							<td><%=sb.getGenericitemname()%></td>
-							<TD><%=sb.getPropertyname() %></TD>
-							
+							<td><%=sb.getDeptname()%></td>
+							<TD><%=sb.getGenitemname() %></TD>
 							<td>
-                <button class="btn btn-warning" id="<%= sb.getProsid() %>"
-                         onclick="deleteasspropertogenitem(this.id)">
+                <button class="btn btn-warning" id="<%= sb.getIadpid()%>"
+                         onclick="delalassitetodept(this.id)">
                   <i class="fas fa-times"></i> delete
                 </button></td>
 						</tr>
 						<%
 							}
-									count1++;
+							count1++;
 						%>
 						<%
 							}

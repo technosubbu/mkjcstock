@@ -178,7 +178,8 @@ if (getdelmessage !=null) {
 				
 				<button  type="button" class="btn btn-primary ml-8" id="normalSetBtn" onclick="addprosettoitem()">Set Property</button> 
 				
-				
+				<button type="button" class="btn btn-light ml-8" id="downprotoitemreport">
+				<i class="fas fa-file-excel"></i> &nbsp; EXCEL</button>
 				
 				
 

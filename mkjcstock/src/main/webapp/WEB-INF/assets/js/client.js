@@ -2049,12 +2049,12 @@ function addstockuserdetails() {
 		return false;
 	}
 
-	let usertype=$('#usertype').val();
+	let usertype = $('#usertype').val();
 	let username = $('#username').val();
 	let password = $('#uppassword').val();
 	let description = $('#description').val();
 	let status = "created";
-		
+
 	if (!usernamepattern.test(username)) {
 		alert("please enter a valid username that is single word");
 		$('.username-validate')
@@ -2062,19 +2062,19 @@ function addstockuserdetails() {
 			.addClass('is-invalid');
 		return false;
 	}
-	
+
 	if ($('#userphotoattachmentfile').get(0).files.length === 0) {
 		alert("Attach concern staff photo below 90 KB");
 		$('#userphotoattachmentfile').addClass('green-border');
 		return false;
 	}
-	
+
 	else if (usertype === 'null' || usertype === '' || usertype === null || usertype === 0) {
-			alert("Select Proper Staff type");
-			$('#usertype').addClass('green-border');
-			return false;
-		}
-	
+		alert("Select Proper Staff type");
+		$('#usertype').addClass('green-border');
+		return false;
+	}
+
 	else if (staffname === 'null' || staffname === '' || staffname === null || staffname === 0 || staffname.startsWith(staferrorvalue)) {
 		alert("Enter Proper Staff name");
 		$('#staffname').addClass('green-border');
@@ -2122,7 +2122,7 @@ function addstockuserdetails() {
 		$('#password').removeClass('green-border');
 		$('#usertype').removeClass('green-border');
 		$.ajax({
-			url: 'AddStockUserProfilesSettings?staffname=' + staffname + "&emailid=" + emailid + "&username=" + username + "&password=" + password + "&description=" + description + "&status=" + status+"&usertype="+usertype,
+			url: 'AddStockUserProfilesSettings?staffname=' + staffname + "&emailid=" + emailid + "&username=" + username + "&password=" + password + "&description=" + description + "&status=" + status + "&usertype=" + usertype,
 			data: fd,
 			type: "post",
 			processData: false,
@@ -2754,33 +2754,33 @@ function addgenericitem() {
 
 	let description = $('#description').val();
 	let status = "created";
-	
+
 	if ($('#genitemphotofile').get(0).files.length === 0) {
 		alert("Attach concern Generic Item photo below 20 KB");
 		$('#genitemphotofile').addClass('green-border');
 		return false;
 	}
-	
+
 	else if (genericitemname === 'null' || genericitemname === '' || genericitemname === null || genericitemname === 0) {
-			alert("Enter Proper Generic Item Name");
-			$('#genitemname').addClass('green-border');
-			return false;
-		}
-	
+		alert("Enter Proper Generic Item Name");
+		$('#genitemname').addClass('green-border');
+		return false;
+	}
+
 	else if (description === 'null' || description === '' || description === null || description === 0) {
 		alert("Enter Item description");
 		$('#description').addClass('green-border');
 		$('#genitemname').removeClass('green-border');
-		
+
 		return false;
 	}
 
 	else {
 		$('#description').removeClass('green-border');
 		$('#genitemname').removeClass('green-border');
-		
+
 		$.ajax({
-			url: 'AddGenericItemProfilesSettings?genericitemname=' + genericitemname+"&description=" + description + "&status=" + status,
+			url: 'AddGenericItemProfilesSettings?genericitemname=' + genericitemname + "&description=" + description + "&status=" + status,
 			data: fd,
 			type: "post",
 			processData: false,
@@ -2789,12 +2789,12 @@ function addgenericitem() {
 				$('#loader').show(); // show loader div
 			},
 			success: function(data) {
-				
+
 				$(".content-wrapper").html(data);
 				$(window).scrollTop(0);
 			},
 			error: function(xhr, status, error) {
-				
+
 				console.error("AJAX Error loading file:");
 				alert("Error loading file.");
 			}
@@ -2847,7 +2847,7 @@ function getupdategenitemdetails() {
 	let udescription = $('#udescription').val();
 	let sta1 = $("#statusField").val();
 
-	
+
 
 	if (geneitemname === 'null' || geneitemname === '' || geneitemname === null || geneitemname === 0) {
 		$('#ustaffname').addClass('green-border');
@@ -2861,7 +2861,7 @@ function getupdategenitemdetails() {
 	}
 
 	else if (sta1 === 'null' || sta1 === '' || sta1 === null || sta1 === 0) {
-		
+
 		$('#ustaffname').removeClass('green-border');
 		$('#udescription').addClass('green-border');
 		$('#statusField').addClass();
@@ -2953,7 +2953,7 @@ function updategenericitemnewphoto() {
 
 	else if (itemname === 'null' || itemname === '' || itemname === null || itemname === 0) {
 		alert("Refrsh the page and try again");
-		
+
 		return false;
 	}
 	else if ($('#parentimageadd').get(0).files.length === 0) {
@@ -3025,13 +3025,13 @@ $(document).ready(function() {
 function creategenericproperty() {
 	let genitemproperty = $('#genitemproperty').val();
 	let description = $('#description').val();
-	
+
 	if (genitemproperty === 'null' || genitemproperty === '' || genitemproperty === null || genitemproperty === 0) {
 		$('#genitemproperty').addClass('green-border');
 		alert("Enter proper Generic Item property name");
 	}
 	else if (description === 'null' || description === '' || description === null || description === 0) {
-		
+
 		$('#genitemproperty').removeClass('green-border');
 		$('#udescription').addClass('green-border');
 		alert("Enter valid description");
@@ -3086,7 +3086,7 @@ function getupdategenitemproperty() {
 	let udescription = $('#udescription').val();
 	let sta1 = $("#statusField").val();
 
-	
+
 
 	if (propertyname === 'null' || propertyname === '' || propertyname === null || propertyname === 0) {
 		$('#ugenitemproperty').addClass('green-border');
@@ -3100,7 +3100,7 @@ function getupdategenitemproperty() {
 	}
 
 	else if (sta1 === 'null' || sta1 === '' || sta1 === null || sta1 === 0) {
-		
+
 		$('#ugenitemproperty').removeClass('green-border');
 		$('#udescription').removeClass('green-border');
 		$('#statusField').addClass();
@@ -3166,76 +3166,242 @@ function propertyassigning() {
 
 function addprosettoitem() {
 
-    let gitpids = [];
-  
-    $("input[name='gitpid']:checked").each(function () {
-        gitpids.push($(this).val());
-    });
+	let gitpids = [];
 
-    let genitemid = $("input[name='genitemid']:checked").val();
-    if (gitpids.length === 0) {
-        alert("Please select concern properties (You can select multiple)");
-        return;
-    }
+	$("input[name='gitpid']:checked").each(function() {
+		gitpids.push($(this).val());
+	});
 
-    if (!genitemid) {
-        alert("Select proper generic item id");
-        return;
-    }
-    
-    $.ajax({
-        url: "AddProtoItem",   
-        type: "POST",
-        data: {
-            gitpids: gitpids.join(","), 
-			genitemid:genitemid    
-        },
-        success: function (response) {
-            
-            $('.content-wrapper').html(response);
-        },
-        error: function () {
-            alert("Error while setting fee");
-        }
-    });
+	let genitemid = $("input[name='genitemid']:checked").val();
+	if (gitpids.length === 0) {
+		alert("Please select concern properties (You can select multiple)");
+		return;
 	}
 
-	function deleteasspropertogenitem(id) {
-		if (confirm("Are you sure?, Do you want to delete this?")) {
-			var value = id;
-			$.ajax({
-				url: "DeleteAssignPropertySettings",
-				type: "post",
-				data: "values=" + value,
-				async: false,
-				success: function(data) {
-					$(".content-wrapper").html(data);
-					$('html, body').animate({
-						scrollTop: $el.offset().top - 100
-					}, 400);
-				}
-			});
+	if (!genitemid) {
+		alert("Select proper generic item id");
+		return;
+	}
+
+	$.ajax({
+		url: "AddProtoItem",
+		type: "POST",
+		data: {
+			gitpids: gitpids.join(","),
+			genitemid: genitemid
+		},
+		success: function(response) {
+
+			$('.content-wrapper').html(response);
+		},
+		error: function() {
+			alert("Error while setting Property to Generic Item");
 		}
-		return false;
-	}
-		
-	function depatassigntoitem() {
+	});
+}
+
+function deleteasspropertogenitem(id) {
+	if (confirm("Are you sure?, Do you want to delete this?")) {
+		var value = id;
 		$.ajax({
-			url: "UpdateAcademicFileHandler",
-			type: "POST",
-			data: {
-				page: "geneitemdeptassign",
-			},
-			success: function(result) {
-				$(".content-wrapper").html(result);
-			},
-			error: function(xhr, status, error) {
-				console.error("AJAX Error:", error);
-				alert("Could not load form.");
+			url: "DeleteAssignPropertySettings",
+			type: "post",
+			data: "values=" + value,
+			async: false,
+			success: function(data) {
+				$(".content-wrapper").html(data);
+				$('html, body').animate({
+					scrollTop: $el.offset().top - 100
+				}, 400);
 			}
 		});
 	}
-	
+	return false;
+}
+
+function depatassigntoitem() {
+	$.ajax({
+		url: "UpdateAcademicFileHandler",
+		type: "POST",
+		data: {
+			page: "geneitemdeptassign",
+		},
+		success: function(result) {
+			$(".content-wrapper").html(result);
+		},
+		error: function(xhr, status, error) {
+			console.error("AJAX Error:", error);
+			alert("Could not load form.");
+		}
+	});
+}
+
+function additemtodept() {
+	let genitemids = [];
+	$("input[name='genitemid']:checked").each(function() {
+		genitemids.push($(this).val());
+	});
+
+	let depid = $("input[name='depid']:checked").val();
+
+	if (genitemids.length === 0) {
+		alert("Please select concern Generics Item (You can select multiple)");
+		return;
+	}
+
+	if (!depid) {
+		alert("Select proper Department");
+		return;
+	}
+
+	$.ajax({
+		url: "AddGenitemtoDept",
+		type: "POST",
+		data: {
+			genitemids: genitemids.join(","),
+			depid: depid
+		},
+		success: function(response) {
+
+			$('.content-wrapper').html(response);
+		},
+		error: function() {
+			alert("Error while setting Generic Item to Department");
+		}
+	});
+}
+
+function delalassitetodept(id) {
+	if (confirm("Are you sure?, Do you want to delete this?")) {
+		var value = id;
+		$.ajax({
+			url: "DeleteAssignGenitemtoDeptSettings",
+			type: "post",
+			data: "values=" + value,
+			async: false,
+			success: function(data) {
+				$(".content-wrapper").html(data);
+				$('html, body').animate({
+					scrollTop: $el.offset().top - 100
+				}, 400);
+			}
+		});
+	}
+	return false;
+}
+
+function downgenitemreport() {
+	$.ajax({
+		url: "GenerateGeneItemReport",
+		type: "GET",
+		data: {}, // No date parameters are needed
+		// CRITICAL FIX: Direct the browser to parse the server data as binary, not text
+		xhr: function() {
+			var xhr = new window.XMLHttpRequest();
+			xhr.responseType = 'blob';
+			return xhr;
+		},
+		success: function(blob) {
+			// Check if a valid file payload arrived
+			if (!blob || blob.size === 0) {
+				alert("No PDF generated.");
+				return;
+			}
+			// Create a virtual download link in memory
+			var link = document.createElement('a');
+			link.href = window.URL.createObjectURL(blob);
+			link.download = "Generic_Item_Report.pdf";
+			// Append, programmatically click, and clean up the DOM element
+			document.body.appendChild(link);
+			link.click();
+			document.body.removeChild(link);
+		},
+		error: function(xhr, status, error) {
+			console.error("Error details: ", error);
+			alert("Failed to generate report.");
+		}
+	});
+}
+
+function downassigngenitemdept() {
+	$.ajax({
+		url: "GenerateGeneItemReport",
+		type: "GET",
+		data: {}, // No date parameters are needed
+		// CRITICAL FIX: Direct the browser to parse the server data as binary, not text
+		xhr: function() {
+			var xhr = new window.XMLHttpRequest();
+			xhr.responseType = 'blob';
+			return xhr;
+		},
+		success: function(blob) {
+			// Check if a valid file payload arrived
+			if (!blob || blob.size === 0) {
+				alert("No PDF generated.");
+				return;
+			}
+			// Create a virtual download link in memory
+			var link = document.createElement('a');
+			link.href = window.URL.createObjectURL(blob);
+			link.download = "Generic_Item_Report.pdf";
+			// Append, programmatically click, and clean up the DOM element
+			document.body.appendChild(link);
+			link.click();
+			document.body.removeChild(link);
+		},
+		error: function(xhr, status, error) {
+			console.error("Error details: ", error);
+			alert("Failed to generate report.");
+		}
+	});
+}
+
+$(document).ready(function() {
+	$('#downitemsetodept').click(function() {
+		window.location.href = contextPath + '/GenItemtoDepartmentExcel';//AcademicYearExcel
+	});
+});
+
+function downpropereport() {
+	$.ajax({
+		url: "GenerateGeneItemPropertyReport",
+		type: "GET",
+		data: {}, // No date parameters are needed
+		// CRITICAL FIX: Direct the browser to parse the server data as binary, not text
+		xhr: function() {
+			var xhr = new window.XMLHttpRequest();
+			xhr.responseType = 'blob';
+			return xhr;
+		},
+		success: function(blob) {
+			// Check if a valid file payload arrived
+			if (!blob || blob.size === 0) {
+				alert("No PDF generated.");
+				return;
+			}
+			// Create a virtual download link in memory
+			var link = document.createElement('a');
+			link.href = window.URL.createObjectURL(blob);
+			link.download = "Item_Property_Report.pdf";
+			// Append, programmatically click, and clean up the DOM element
+			document.body.appendChild(link);
+			link.click();
+			document.body.removeChild(link);
+		},
+		error: function(xhr, status, error) {
+			console.error("Error details: ", error);
+			alert("Failed to generate report.");
+		}
+	});
+}
+
+
+$(document).ready(function() {
+	$('#downprotoitemreport').click(function() {
+		window.location.href = contextPath + '/PropertytoItemSettingsExcel';//AcademicYearExcel
+	});
+});
+
 $(document).ready(function() {
 	$(document).off("click", "#villageortown").on("click", "#villageortown", function(e) {
 
@@ -8853,7 +9019,7 @@ function studentattendancereportmonthwise() {
 				getbaseclassvalue: baseclassvaluename,
 				getsetclaid: baseclassvalue
 			},
-			
+
 			success: function(result) {
 				$('#loader').hide();
 				$(".content-wrapper").html(result);

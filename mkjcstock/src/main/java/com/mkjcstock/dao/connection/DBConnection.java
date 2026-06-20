@@ -29,8 +29,8 @@ public class DBConnection {
 
     public Connection getconnection() {
         String uniCode = "useUnicode=true&allowPublicKeyRetrieval=true&characterEncoding=utf8&useSSL=false";
-        //String url = "jdbc:mysql://localhost:3306/mkjcerpstock?" + uniCode;//server
-        String url = "jdbc:mysql://localhost:3306/mkjcerpstocktest?" + uniCode;//development
+        String url = "jdbc:mysql://localhost:3306/mkjcerpstock?" + uniCode;//server
+        //String url = "jdbc:mysql://localhost:3306/mkjcerpstocktest?" + uniCode;//development
         String user = "root";
         String pass = "Ymkjcerp1234*";
 

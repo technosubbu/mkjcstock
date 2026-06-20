@@ -135,10 +135,24 @@ public class LoginPage extends HttpServlet {
         switch (depCode) {
         	case "admin" -> redirectPath = "/WEB-INF/portal/home.jsp";
         
-            case "CSHR" -> redirectPath = "/WEB-INF/portal/computerhardwareuser.jsp";
+            case "CSHD" -> redirectPath = "/WEB-INF/portal/computerhardwareuser.jsp";
 
-            case "ELSE" -> redirectPath = "/WEB-INF/portal/else.jsp";
+            case "ELPL" -> redirectPath = "/WEB-INF/portal/computerhardwareuser.jsp";
+            
+            case "TRPT" -> redirectPath = "/WEB-INF/portal/computerhardwareuser.jsp";
+            
+            case "HOKM" -> redirectPath = "/WEB-INF/portal/computerhardwareuser.jsp";
+            
+            case "INFR" -> redirectPath = "/WEB-INF/portal/computerhardwareuser.jsp";
+            
+            case "SCLB" -> redirectPath = "/WEB-INF/portal/computerhardwareuser.jsp";
+            
+            case "MESS" -> redirectPath = "/WEB-INF/portal/computerhardwareuser.jsp";
+            
+            case "ACCT" -> redirectPath = "/WEB-INF/portal/computerhardwareuser.jsp";
 
+            case "STMD" -> redirectPath = "/WEB-INF/portal/computerhardwareuser.jsp";
+            
             // add more department codes here
             // case "INV":
             //     redirectPath = "/WEB-INF/portal/inventory.jsp";
@@ -147,7 +161,7 @@ public class LoginPage extends HttpServlet {
                 sendErrorAlertAndRedirect(
                     request,
                     response,
-                    "Department is not assigned. Contact administrator."
+                    "Department is not assigned. Contact Support."
                 );
                 return;
             }

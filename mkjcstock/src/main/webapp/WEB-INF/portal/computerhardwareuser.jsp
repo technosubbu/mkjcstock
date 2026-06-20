@@ -174,6 +174,7 @@ String activesession=null;
     %>
 <%
 user = (String) session.getAttribute("username");
+String photovalue=user+".jpeg";
 RequestDispatcher dis;
 String userName = null;
 String cokname=null;
@@ -208,13 +209,13 @@ if(cokname==null)
   Home</a>
 </li>
        
-     <% AcademicYearService ss=new AcademicYearService();
-  List<AcademicYearBean> l=ss.getStatusBasedAcademicYearList("active");
+     <% AcademicYearService cuacademicyear=new AcademicYearService();
+  List<AcademicYearBean> l=cuacademicyear.getStatusBasedAcademicYearList("active");
       
-	Iterator<AcademicYearBean> itr=l.listIterator();
-	while(itr.hasNext())
+	Iterator<AcademicYearBean> itraca=l.listIterator();
+	while(itraca.hasNext())
 	{
-		AcademicYearBean sb=(AcademicYearBean)itr.next();
+		AcademicYearBean sb=(AcademicYearBean)itraca.next();
 		activesession=sb.getAcademicyear();
 	%>
       <li class="nav-item d-none d-sm-inline-block">
@@ -270,7 +271,10 @@ if(cokname==null)
       <!-- Sidebar user panel (optional) -->
       <div class="user-panel mt-3 pb-3 mb-3 d-flex">
         <div class="image">
-          <img src="img/collogo123.jpg" class="img-circle elevation-2" alt="User Image">
+         <!--  <img src="img/collogo123.jpg" class="img-circle elevation-2" alt="User Image"> -->
+         <img src=${pageContext.request.contextPath}/StockUserImageDelivery?file=<%=photovalue%> 
+               alt="Photo Not Available" title="User Photo" 
+                     width="100px" height="100px"> 
         </div>
         <div class="info">
           <a href="#" class="d-block" ><%=user %></a>  <!-- onclick="changeinadminpage()" -->
@@ -324,7 +328,13 @@ if(cokname==null)
                 </a>
                 
                 <ul class="nav nav-treeview">
-                            
+                
+                <li class="nav-item" id="academicyear">
+                    <a href="#" class="nav-link">
+                      <i class="far fa-circle nav-icon"></i>
+                      <p>ACADEMIC YEAR</p>
+                    </a>
+                  </li>
                   
                  <li class="nav-item" id="block">
                  <a href="#" class="nav-link">
@@ -332,21 +342,7 @@ if(cokname==null)
                  <p>SITE SETTINGS</p>
                  </a>
                  </li>
-                   
-                <li class="nav-item" id="studentcategory">
-                <a href="#" class="nav-link">
-                    <i class="far fa-circle nav-icon"></i>
-                  <p>4</p>
-                </a>
-                </li>
-                
-                <li class="nav-item" id="accounttype">
-                <a href="#" class="nav-link">
-                    <i class="far fa-circle nav-icon"></i>
-                  <p>5</p>
-                </a>
-                </li>
-                
+                                                
                 </ul>
                 </ul>
                 
@@ -355,35 +351,31 @@ if(cokname==null)
               <li class="nav-item">
                 <a href="#" class="nav-link" style="background:#5d5c61;font-weight: bold; color:white;">
                   <i class="fas fa-users nav-icon"></i>
-                  <p>6
+                  <p>STOCK SETTINGS
                   <i class="nav-icon fas fa-angle-left right"></i></p>
                 </a>
             
             <ul class="nav nav-treeview">
-              <li class="nav-item">
-                <a href="#" class="nav-link">
-                  <i class="fas fa-hand-holding-usd nav-icon"></i>
-                  <p>7
-                  <i class="nav-icon fas fa-angle-left right"></i></p>
-                </a>
-                <ul class="nav nav-treeview">
-                <li class="nav-item" id="admissionfee">
+                
+                <li class="nav-item" id="department">
                     <a href="#" class="nav-link">
                       <i class="far fa-circle nav-icon"></i>
-                      <p>8</p>
+                      <p>DEPARTMENTS</p>
                     </a>
                   </li>
-                 <li class="nav-item" id="addcommonfeesetup">
-                <a href="#" class="nav-link">
-                    <i class="far fa-circle nav-icon"></i>
-                  <p>9</p>
-                </a>
-                </li>
-                
+                  
+                 <li class="nav-item" id="userprofiles">
+                 <a href="#" class="nav-link">
+                 <i class="far fa-circle nav-icon"></i>
+                 <p>USER PROFILE</p>
+                 </a>
+                 </li>
+                 
+                 
                 </ul>
                 </ul>
             
-            <ul class="nav nav-treeview">
+           <!--  <ul class="nav nav-treeview">
               <li class="nav-item">
                 <a href="#" class="nav-link">
                   <i class="fas fa-hand-holding-usd nav-icon"></i>
@@ -405,26 +397,26 @@ if(cokname==null)
                 </li>
                 
                 </ul>
-                </ul>
+                </ul> -->
                 
                 <ul class="nav nav-treeview">
               <li class="nav-item">
                 <a href="#" class="nav-link">
                   <i class="fas fa-hand-holding-usd nav-icon"></i>
-                  <p>13
+                  <p>GENERIC ITEM
                   <i class="nav-icon fas fa-angle-left right"></i></p>
                 </a>
                 <ul class="nav nav-treeview">
-                <li class="nav-item" id="feecategory">
+                <li class="nav-item" id="genericitem">
                     <a href="#" class="nav-link">
                       <i class="far fa-circle nav-icon"></i>
-                      <p>14</p>
+                      <p>ITEM NAME</p>
                     </a>
                   </li>
-                 <li class="nav-item" id="tuitionfeesetup">
+                 <li class="nav-item" id="genericitemproperties">
                 <a href="#" class="nav-link">
                     <i class="far fa-circle nav-icon"></i>
-                  <p>15</p>
+                  <p>ITEM DETAILS (properties)</p>
                 </a>
                 </li>
                  
@@ -529,7 +521,7 @@ if(cokname==null)
 <script src="<%= request.getContextPath() %>/assets/js/jquery-validation/jquery.validate.min.js" type="text/javascript"></script>
 <script src="<%= request.getContextPath() %>/assets/js/jquery-validation/additional-methods.js" type="text/javascript"></script>
 <script src="<%= request.getContextPath() %>/assets/js/form-validation.js" type="text/javascript"></script>
-<script src="<%= request.getContextPath() %>/assets/js/client.js" type="text/javascript"></script>
+<script src="<%= request.getContextPath() %>/assets/js/userclient.js" type="text/javascript"></script>
 
 
 	 <script>

@@ -186,7 +186,7 @@ if (getdelmessage !=null) {
                       <div class="form-group">
                       <label for="floorname">FLOOR NAME<span>**</span></label>
                                   			
-            			<select class="form-control getroompurposebafloor" id="floorname" name="floorname">
+            			<select class="form-control" id="floorname" name="floorname">
         				<option value="">Select Any One</option>
         				        				
         				</select>                   

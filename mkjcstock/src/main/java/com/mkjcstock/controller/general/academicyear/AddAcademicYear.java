@@ -19,6 +19,7 @@ import com.mkjcstock.service.general.academicyear.AcademicYearService;
 public class AddAcademicYear extends HttpServlet {
     private static final long serialVersionUID = 1L;
     final static Logger log = LogManager.getLogger(AddAcademicYear.class);
+    String jspPath = "/WEB-INF/portal/academicyear.jsp"; 
     
     public AddAcademicYear() {
         super();
@@ -32,11 +33,20 @@ public class AddAcademicYear extends HttpServlet {
     
     @Override // Good practice to use @Override when overriding methods
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+    	RequestDispatcher dispatcher = request.getRequestDispatcher(jspPath);
+		/*
+		 * if (!request.isUserInRole("admin")) {
+		 * response.sendError(HttpServletResponse.SC_FORBIDDEN,
+		 * "Only admins can add data.");
+		 * request.getSession().setAttribute("errorMessage",
+		 * "Only admins can add data"); dispatcher.forward(request, response); return;
+		 * 
+		 * }
+		 */
     	
         AcademicYearService academicYearService = new AcademicYearService();
         AcademicYearBean academicYearBean = new AcademicYearBean(); 
-        String jspPath = "/WEB-INF/portal/academicyear.jsp"; 
-        RequestDispatcher dispatcher = request.getRequestDispatcher(jspPath);
+       
 
         // Retrieve parameters early
         String academicyear = request.getParameter("academicyear");

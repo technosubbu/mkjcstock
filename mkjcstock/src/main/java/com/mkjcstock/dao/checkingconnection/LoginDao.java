@@ -65,7 +65,7 @@ public LoginBean logcheck(String username, String password, String type) {
  
 		   /* String sql = "SELECT userid, username, password, type, role FROM user WHERE username=?";*/
 		    
-		    String sql =" SELECT s.username,s.userid, s.staffname,d.depcode, d.departmentname,s.password FROM stockuserprofiles s"+
+		    String sql =" SELECT s.username,s.userid, s.staffname,s.type,d.depcode, d.departmentname,s.password FROM stockuserprofiles s"+
 		    		" INNER JOIN assigndepartment a ON s.userid = a.userid INNER JOIN "
 		    		+ "departmenttype d ON a.depid = d.depid where s.username=?";
 		    
@@ -77,13 +77,15 @@ public LoginBean logcheck(String username, String password, String type) {
 		                if (rs.next()) {
 		                    String dbPass = rs.getString("s.password");
 		                    String dbType = rs.getString("d.depcode");
+		                    String dbRole = rs.getString("s.type");
 		                    	                    
-		                    if (dbPass.equals(password) && dbType.equals(type)) {
+		                    if (dbPass.equals(password) && dbRole.equals(type)) {
 		                        bbean = new LoginBean();
 		                        bbean.setUsername(rs.getString("s.username"));
 		                        bbean.setType(rs.getString("d.depcode"));
 		                        bbean.setUserid(rs.getString("s.userid"));
 		                        log.info("SUCCESS: Password and Type matched perfectly.");
+		                        System.out.println("type is "+bbean.getType());
 		                    } else {
 		                    	log.info("FAILURE: Password or Type did not match Java inputs.");
 		                    }

@@ -305,7 +305,7 @@ $(document).ready(function() {
 		e.preventDefault();
 
 		$.ajax({
-			url: "JSPFileHandler",
+			url: "portal/JSPFileHandler",
 			type: "GET",
 			data: { page: "academicyear" },
 			success: function(result) {
@@ -409,7 +409,7 @@ function addpendingcommonfee() {
 function updateacademicyear(value) {
 	var depid = value;
 	$.ajax({
-		url: "UpdateAcademicFileHandler",
+		url: "portal/UpdateAcademicFileHandler",
 		type: "POST",
 		data: {
 			page: "updateAcademicYearModalContent",
@@ -457,7 +457,8 @@ function academicyear() {
 
 			$.ajax({
 				type: "POST",
-				url: "AddAcademicYear",
+				url: "portal/AddAcademicYear",
+				//url: "portal/DeleteAcademicYear",
 				async: false,
 				data: dataString,
 
@@ -467,6 +468,13 @@ function academicyear() {
 					$('html, body').animate({
 						scrollTop: $el.offset().top - 100 // adjust offset for header
 					}, 400);
+				},
+				error: function(xhr, status, error) {
+					if (xhr.status === 403) {
+						alert("Security Error: You are not authorized.");
+					} else {
+						alert("An unexpected error occurred. Please try again.");
+					}
 				}
 			});
 
@@ -587,7 +595,7 @@ function updatedepart() {
 		dataString1 = "gacadid=" + acaid + "&abbrevation=" + abbre1 + "&description=" + description1 + "&depstatus=" + sta1;
 		$.ajax({
 			type: "POST",
-			url: "UpdateAcademicYear",
+			url: "portal/UpdateAcademicYear",
 			async: true,
 			data: dataString1,
 
@@ -599,6 +607,13 @@ function updatedepart() {
 				$('html, body').animate({
 					scrollTop: $el.offset().top - 100 // adjust offset for header
 				}, 400);
+			},
+			error: function(xhr, status, error) {
+				if (xhr.status === 403) {
+					alert("Security Error: You are not authorized.");
+				} else {
+					alert("An unexpected error occurred. Please try again.");
+				}
 			}
 		});
 	}
@@ -610,7 +625,7 @@ function deleteitem(id) {
 		var value = id;
 
 		$.ajax({
-			url: "DeleteAcademicYear",
+			url: "portal/DeleteAcademicYear",
 			type: "post",
 			data: "values=" + value,
 			async: false,
@@ -620,6 +635,13 @@ function deleteitem(id) {
 				$('html, body').animate({
 					scrollTop: $el.offset().top - 100 // adjust offset for header
 				}, 400);
+			},
+			error: function(xhr, status, error) {
+				if (xhr.status === 403) {
+					alert("Security Error: You are not authorized.");
+				} else {
+					alert("An unexpected error occurred. Please try again.");
+				}
 			}
 
 		});
@@ -656,8 +678,11 @@ function downacayearreport() {
 			document.body.removeChild(link);
 		},
 		error: function(xhr, status, error) {
-			console.error("AJAX Error details: ", error);
-			alert("Failed to generate report.");
+			if (xhr.status === 403) {
+				alert("Security Error: You are not authorized.");
+			} else {
+				alert("An unexpected error occurred. Please try again.");
+			}
 		}
 	});
 }
@@ -673,15 +698,18 @@ $(document).ready(function() {
 		e.preventDefault();
 
 		$.ajax({
-			url: "JSPFileHandler",
+			url: "portal/JSPFileHandler",
 			type: "GET",
 			data: { page: "block" },
 			success: function(result) {
 				$(".content-wrapper").html(result);
 			},
 			error: function(xhr, status, error) {
-				console.error("AJAX Error loading site settings:", status, error, xhr.responseText);
-				alert("Error loading Site Settings content.");
+				if (xhr.status === 403) {
+					alert("Security Error: You are not authorized.");
+				} else {
+					alert("An unexpected error occurred. Please try again.");
+				}
 			}
 		});
 	});
@@ -689,7 +717,7 @@ $(document).ready(function() {
 
 function blockpage() {
 	$.ajax({
-		url: "UpdateAcademicFileHandler",
+		url: "portal/UpdateAcademicFileHandler",
 		type: "POST",
 		data: {
 			page: "blocksettings",
@@ -701,8 +729,11 @@ function blockpage() {
 
 		},
 		error: function(xhr, status, error) {
-			console.error("AJAX Error:", error);
-			alert("Could not load form.");
+			if (xhr.status === 403) {
+				alert("Security Error: You are not authorized.");
+			} else {
+				alert("An unexpected error occurred. Please try again.");
+			}
 		}
 	});
 }
@@ -731,7 +762,7 @@ function createblock() {
 	}
 
 	$.ajax({
-		url: "AddBlockSettings",
+		url: "portal/AddBlockSettings",
 		type: "post",
 		data: {
 			blockname: blockname,
@@ -742,8 +773,12 @@ function createblock() {
 
 			$('.content-wrapper').html(data);
 		},
-		error: function(error) {
-			console.log('error shown');
+		error: function(xhr, status, error) {
+			if (xhr.status === 403) {
+				alert("Security Error: You are not authorized.");
+			} else {
+				alert("An unexpected error occurred. Please try again.");
+			}
 		}
 	})
 
@@ -752,7 +787,7 @@ function createblock() {
 function updateblock(value) {
 	var depid = value;
 	$.ajax({
-		url: "UpdateAcademicFileHandler", // This targets your servlet
+		url: "portal/UpdateAcademicFileHandler", // This targets your servlet
 		type: "POST",
 		data: {
 			page: "updateblockcontent", // This tells the servlet which content you need
@@ -768,8 +803,11 @@ function updateblock(value) {
 			$('#updateacademicyear-modal').modal('show');
 		},
 		error: function(xhr, status, error) {
-			console.error("AJAX Error:", error);
-			alert("Could not load form.");
+			if (xhr.status === 403) {
+				alert("Security Error: You are not authorized.");
+			} else {
+				alert("An unexpected error occurred. Please try again.");
+			}
 		}
 	});
 
@@ -820,7 +858,7 @@ function updateblockvalues() {
 		dataString1 = "gblockid=" + blocid + "&blockname=" + blockname + "&alias=" + alias + "&description=" + description1 + "&depstatus=" + sta1;
 		$.ajax({
 			type: "POST",
-			url: "UpdateBlockSettings",
+			url: "portal/UpdateBlockSettings",
 			async: true,
 			data: dataString1,
 			success: function(data) {
@@ -830,6 +868,13 @@ function updateblockvalues() {
 				$('html, body').animate({
 					scrollTop: $el.offset().top - 100 // adjust offset for header
 				}, 400);
+			},
+			error: function(xhr, status, error) {
+				if (xhr.status === 403) {
+					alert("Security Error: You are not authorized.");
+				} else {
+					alert("An unexpected error occurred. Please try again.");
+				}
 			}
 		});
 	}
@@ -840,7 +885,7 @@ function deleteblock(id) {
 		var value = id;
 
 		$.ajax({
-			url: "DeleteBlockSettings",
+			url: "portal/DeleteBlockSettings",
 			type: "post",
 			data: "values=" + value,
 			async: false,
@@ -849,6 +894,13 @@ function deleteblock(id) {
 				$('html, body').animate({
 					scrollTop: $el.offset().top - 100 // adjust offset for header
 				}, 400);
+			},
+			error: function(xhr, status, error) {
+				if (xhr.status === 403) {
+					alert("Security Error: You are not authorized.");
+				} else {
+					alert("An unexpected error occurred. Please try again.");
+				}
 			}
 		});
 	}
@@ -857,7 +909,7 @@ function deleteblock(id) {
 
 function floorpage() {
 	$.ajax({
-		url: "UpdateAcademicFileHandler",
+		url: "portal/UpdateAcademicFileHandler",
 		type: "POST",
 		data: {
 			page: "floorsettings",
@@ -869,8 +921,11 @@ function floorpage() {
 
 		},
 		error: function(xhr, status, error) {
-			console.error("AJAX Error:", error);
-			alert("Could not load form.");
+			if (xhr.status === 403) {
+				alert("Security Error: You are not authorized.");
+			} else {
+				alert("An unexpected error occurred. Please try again.");
+			}
 		}
 	});
 }
@@ -897,7 +952,7 @@ function createfloor() {
 		alert("Enter valid description");
 	}
 	$.ajax({
-		url: "AddFloorSettings",
+		url: "portal/AddFloorSettings",
 		type: "post",
 		data: {
 			floorname: floorname,
@@ -908,8 +963,12 @@ function createfloor() {
 
 			$('.content-wrapper').html(data);
 		},
-		error: function(error) {
-			console.log('error shown');
+		error: function(xhr, status, error) {
+			if (xhr.status === 403) {
+				alert("Security Error: You are not authorized.");
+			} else {
+				alert("An unexpected error occurred. Please try again.");
+			}
 		}
 	})
 }
@@ -918,7 +977,7 @@ function updatefloor(value) {
 	var depid = value;
 
 	$.ajax({
-		url: "UpdateAcademicFileHandler", // This targets your servlet
+		url: "portal/UpdateAcademicFileHandler", // This targets your servlet
 		type: "POST",
 		data: {
 			page: "updatefloorcontent", // This tells the servlet which content you need
@@ -935,8 +994,11 @@ function updatefloor(value) {
 			$('#updateacademicyear-modal').modal('show');
 		},
 		error: function(xhr, status, error) {
-			console.error("AJAX Error:", error);
-			alert("Could not load form.");
+			if (xhr.status === 403) {
+				alert("Security Error: You are not authorized.");
+			} else {
+				alert("An unexpected error occurred. Please try again.");
+			}
 		}
 	});
 }
@@ -1104,7 +1166,7 @@ function updatefloorvalues() {
 		dataString1 = "gblockid=" + blocid + "&floorname=" + blockname + "&description=" + description1 + "&depstatus=" + sta1 + "&floid=" + floid;
 		$.ajax({
 			type: "POST",
-			url: "UpdateFloorSettings",
+			url: "portal/UpdateFloorSettings",
 			async: true,
 			data: dataString1,
 			success: function(data) {
@@ -1114,6 +1176,13 @@ function updatefloorvalues() {
 				$('html, body').animate({
 					scrollTop: $el.offset().top - 100 // adjust offset for header
 				}, 400);
+			},
+			error: function(xhr, status, error) {
+				if (xhr.status === 403) {
+					alert("Security Error: You are not authorized.");
+				} else {
+					alert("An unexpected error occurred. Please try again.");
+				}
 			}
 		});
 	}
@@ -1124,7 +1193,7 @@ function deletefloor(id) {
 		var value = id;
 
 		$.ajax({
-			url: "DeleteFloorSettings",
+			url: "portal/DeleteFloorSettings",
 			type: "post",
 			data: "values=" + value,
 			async: false,
@@ -1133,6 +1202,13 @@ function deletefloor(id) {
 				$('html, body').animate({
 					scrollTop: $el.offset().top - 100 // adjust offset for header
 				}, 400);
+			},
+			error: function(xhr, status, error) {
+				if (xhr.status === 403) {
+					alert("Security Error: You are not authorized.");
+				} else {
+					alert("An unexpected error occurred. Please try again.");
+				}
 			}
 		});
 	}
@@ -1141,7 +1217,7 @@ function deletefloor(id) {
 
 function roompurpose() {
 	$.ajax({
-		url: "UpdateAcademicFileHandler",
+		url: "portal/UpdateAcademicFileHandler",
 		type: "POST",
 		data: {
 			page: "roompurposesettings",
@@ -1150,8 +1226,11 @@ function roompurpose() {
 			$('.content-wrapper').html(data);
 		},
 		error: function(xhr, status, error) {
-			console.error("AJAX Error:", error);
-			alert("Could not load form.");
+			if (xhr.status === 403) {
+				alert("Security Error: You are not authorized.");
+			} else {
+				alert("An unexpected error occurred. Please try again.");
+			}
 		}
 	});
 }
@@ -1171,7 +1250,7 @@ function createroompurpose() {
 		alert("Enter valid description");
 	}
 	$.ajax({
-		url: "AddRoomPurposeSettings",
+		url: "portal/AddRoomPurposeSettings",
 		type: "post",
 		data: {
 			roompurpose: roompurpose,
@@ -1181,8 +1260,12 @@ function createroompurpose() {
 
 			$('.content-wrapper').html(data);
 		},
-		error: function(error) {
-			console.log('error shown');
+		error: function(xhr, status, error) {
+			if (xhr.status === 403) {
+				alert("Security Error: You are not authorized.");
+			} else {
+				alert("An unexpected error occurred. Please try again.");
+			}
 		}
 	})
 }
@@ -1191,7 +1274,7 @@ function updateroompurpose(value) {
 	var depid = value;
 
 	$.ajax({
-		url: "UpdateAcademicFileHandler", // This targets your servlet
+		url: "portal/UpdateAcademicFileHandler", // This targets your servlet
 		type: "POST",
 		data: {
 			page: "updateroompurposecontent", // This tells the servlet which content you need
@@ -1206,8 +1289,11 @@ function updateroompurpose(value) {
 			$('#updateacademicyear-modal').modal('show');
 		},
 		error: function(xhr, status, error) {
-			console.error("AJAX Error:", error);
-			alert("Could not load form.");
+			if (xhr.status === 403) {
+				alert("Security Error: You are not authorized.");
+			} else {
+				alert("An unexpected error occurred. Please try again.");
+			}
 		}
 	});
 }
@@ -1248,7 +1334,7 @@ function updateroompurposevalues() {
 		dataString1 = "grpid=" + rpid + "&roompurose=" + roompurose + "&description=" + description1 + "&sta1=" + sta1;
 		$.ajax({
 			type: "POST",
-			url: "UpdateRoomPurposeSettings",
+			url: "portal/UpdateRoomPurposeSettings",
 			async: true,
 			data: dataString1,
 			success: function(data) {
@@ -1258,6 +1344,13 @@ function updateroompurposevalues() {
 				$('html, body').animate({
 					scrollTop: $el.offset().top - 100 // adjust offset for header
 				}, 400);
+			},
+			error: function(xhr, status, error) {
+				if (xhr.status === 403) {
+					alert("Security Error: You are not authorized.");
+				} else {
+					alert("An unexpected error occurred. Please try again.");
+				}
 			}
 		});
 	}
@@ -1267,7 +1360,7 @@ function deleteroompurpose(id) {
 	if (confirm("Are you sure?, Do you want to delete this?")) {
 		var value = id;
 		$.ajax({
-			url: "DeleteRoomPurposeSettings",
+			url: "portal/DeleteRoomPurposeSettings",
 			type: "post",
 			data: "values=" + value,
 			async: false,
@@ -1276,6 +1369,13 @@ function deleteroompurpose(id) {
 				$('html, body').animate({
 					scrollTop: $el.offset().top - 100 // adjust offset for header
 				}, 400);
+			},
+			error: function(xhr, status, error) {
+				if (xhr.status === 403) {
+					alert("Security Error: You are not authorized.");
+				} else {
+					alert("An unexpected error occurred. Please try again.");
+				}
 			}
 		});
 	}
@@ -1285,7 +1385,7 @@ function deleteroompurpose(id) {
 
 function roomsettings() {
 	$.ajax({
-		url: "UpdateAcademicFileHandler",
+		url: "portal/UpdateAcademicFileHandler",
 		type: "POST",
 		data: {
 			page: "roomsettings",
@@ -1294,8 +1394,11 @@ function roomsettings() {
 			$('.content-wrapper').html(data);
 		},
 		error: function(xhr, status, error) {
-			console.error("AJAX Error:", error);
-			alert("Could not load form.");
+			if (xhr.status === 403) {
+				alert("Security Error: You are not authorized.");
+			} else {
+				alert("An unexpected error occurred. Please try again.");
+			}
 		}
 	});
 }
@@ -1314,9 +1417,7 @@ $(function() {
 			.empty()
 			.append('<option value="">Loading...</option>');
 
-		$('#roompurpose')
-			.empty()
-			.append('<option value="">Loading...</option>');
+		
 
 		$('#roomnumber').val('');
 		$('#cabinnumber').val('');
@@ -1326,7 +1427,7 @@ $(function() {
 
 		// AJAX → fetch dependent data
 		$.ajax({
-			url: 'GetFloorBlockBasedAjax',
+			url: 'portal/GetFloorBlockBasedAjax',
 			type: 'GET',
 			dataType: 'json',
 			data: {
@@ -1349,8 +1450,12 @@ $(function() {
 				});
 
 			},
-			error: function() {
-				alert("Failed to load floors");
+			error: function(xhr, status, error) {
+				if (xhr.status === 403) {
+					alert("Security Error: You are not authorized.");
+				} else {
+					alert("An unexpected error occurred. Please try again.");
+				}
 			}
 		});
 	});
@@ -1397,7 +1502,7 @@ function createroomnumber() {
 		alert("Enter valid description");
 	}
 	$.ajax({
-		url: "AddRoomSettings",
+		url: "portal/AddRoomSettings",
 		type: "post",
 		data: {
 			blockname: blockname,
@@ -1409,8 +1514,12 @@ function createroomnumber() {
 		success: function(data) {
 			$('.content-wrapper').html(data);
 		},
-		error: function(error) {
-			console.log('error shown');
+		error: function(xhr, status, error) {
+			if (xhr.status === 403) {
+				alert("Security Error: You are not authorized.");
+			} else {
+				alert("An unexpected error occurred. Please try again.");
+			}
 		}
 	})
 }
@@ -1420,7 +1529,7 @@ function updateroomnumber(value) {
 	var depid = value;
 
 	$.ajax({
-		url: "UpdateAcademicFileHandler", // This targets your servlet
+		url: "portal/UpdateAcademicFileHandler", // This targets your servlet
 		type: "POST",
 		data: {
 			page: "updateroomnumbercontent", // This tells the servlet which content you need
@@ -1435,8 +1544,11 @@ function updateroomnumber(value) {
 			$('#updateacademicyear-modal').modal('show');
 		},
 		error: function(xhr, status, error) {
-			console.error("AJAX Error:", error);
-			alert("Could not load form.");
+			if (xhr.status === 403) {
+				alert("Security Error: You are not authorized.");
+			} else {
+				alert("An unexpected error occurred. Please try again.");
+			}
 		}
 	});
 }
@@ -1477,7 +1589,7 @@ function getupdateroomnumbervalues() {
 		dataString1 = "groomid=" + rpid + "&description=" + description1 + "&sta1=" + sta1;
 		$.ajax({
 			type: "POST",
-			url: "UpdateRoomSettings",
+			url: "portal/UpdateRoomSettings",
 			async: true,
 			data: dataString1,
 			success: function(data) {
@@ -1487,6 +1599,13 @@ function getupdateroomnumbervalues() {
 				$('html, body').animate({
 					scrollTop: $el.offset().top - 100 // adjust offset for header
 				}, 400);
+			},
+			error: function(xhr, status, error) {
+				if (xhr.status === 403) {
+					alert("Security Error: You are not authorized.");
+				} else {
+					alert("An unexpected error occurred. Please try again.");
+				}
 			}
 		});
 	}
@@ -1496,7 +1615,7 @@ function deleteroomnumber(id) {
 	if (confirm("Are you sure?, Do you want to delete this?")) {
 		var value = id;
 		$.ajax({
-			url: "DeleteRoomSettings",
+			url: "portal/DeleteRoomSettings",
 			type: "post",
 			data: "values=" + value,
 			async: false,
@@ -1505,6 +1624,13 @@ function deleteroomnumber(id) {
 				$('html, body').animate({
 					scrollTop: $el.offset().top - 100 // adjust offset for header
 				}, 400);
+			},
+			error: function(xhr, status, error) {
+				if (xhr.status === 403) {
+					alert("Security Error: You are not authorized.");
+				} else {
+					alert("An unexpected error occurred. Please try again.");
+				}
 			}
 		});
 	}
@@ -1513,7 +1639,7 @@ function deleteroomnumber(id) {
 
 function cabinsettings() {
 	$.ajax({
-		url: "UpdateAcademicFileHandler",
+		url: "portal/UpdateAcademicFileHandler",
 		type: "POST",
 		data: {
 			page: "cabinsettings",
@@ -1522,8 +1648,11 @@ function cabinsettings() {
 			$('.content-wrapper').html(data);
 		},
 		error: function(xhr, status, error) {
-			console.error("AJAX Error:", error);
-			alert("Could not load form.");
+			if (xhr.status === 403) {
+				alert("Security Error: You are not authorized.");
+			} else {
+				alert("An unexpected error occurred. Please try again.");
+			}
 		}
 	});
 }
@@ -1573,8 +1702,12 @@ $(function() {
 				});
 
 			},
-			error: function() {
-				alert("Failed to load floors");
+			error: function(xhr, status, error) {
+				if (xhr.status === 403) {
+					alert("Security Error: You are not authorized.");
+				} else {
+					alert("An unexpected error occurred. Please try again.");
+				}
 			}
 		});
 	});
@@ -1601,7 +1734,7 @@ $(function() {
 
 		// AJAX → fetch dependent data
 		$.ajax({
-			url: 'GetRoomNumberBasedonPurpose',
+			url: 'portal/GetRoomNumberBasedonPurpose',
 			type: 'GET',
 			dataType: 'json',
 			data: {
@@ -1689,7 +1822,7 @@ function createcabinname() {
 		$('#blockname').removeClass('green-border');
 		$('#udescription').removeClass('green-border');
 		$.ajax({
-			url: "AddCabinSettings",
+			url: "portal/AddCabinSettings",
 			type: "post",
 			data: {
 				blockname: blockname,
@@ -1703,8 +1836,12 @@ function createcabinname() {
 			success: function(data) {
 				$('.content-wrapper').html(data);
 			},
-			error: function(error) {
-				console.log('error shown');
+			error: function(xhr, status, error) {
+				if (xhr.status === 403) {
+					alert("Security Error: You are not authorized.");
+				} else {
+					alert("An unexpected error occurred. Please try again.");
+				}
 			}
 		})
 	}
@@ -1729,8 +1866,11 @@ function updatecabin(value) {
 			$('#updateacademicyear-modal').modal('show');
 		},
 		error: function(xhr, status, error) {
-			console.error("AJAX Error:", error);
-			alert("Could not load form.");
+			if (xhr.status === 403) {
+				alert("Security Error: You are not authorized.");
+			} else {
+				alert("An unexpected error occurred. Please try again.");
+			}
 		}
 	});
 }
@@ -1766,7 +1906,7 @@ function getupdatecabinnumbervalues() {
 		dataString1 = "gcabid=" + cabid + "&cabinnumber=" + cabinnumber + "&description=" + udescription + "&sta1=" + sta1;
 		$.ajax({
 			type: "POST",
-			url: "UpdateCabinSettings",
+			url: "portal/UpdateCabinSettings",
 			async: true,
 			data: dataString1,
 			success: function(data) {
@@ -1776,6 +1916,13 @@ function getupdatecabinnumbervalues() {
 				$('html, body').animate({
 					scrollTop: $el.offset().top - 100 // adjust offset for header
 				}, 400);
+			},
+			error: function(xhr, status, error) {
+				if (xhr.status === 403) {
+					alert("Security Error: You are not authorized.");
+				} else {
+					alert("An unexpected error occurred. Please try again.");
+				}
 			}
 		});
 	}
@@ -1785,7 +1932,7 @@ function deletecabinname(id) {
 	if (confirm("Are you sure?, Do you want to delete this?")) {
 		var value = id;
 		$.ajax({
-			url: "DeleteCabinSettings",
+			url: "portal/DeleteCabinSettings",
 			type: "post",
 			data: "values=" + value,
 			async: false,
@@ -1794,6 +1941,13 @@ function deletecabinname(id) {
 				$('html, body').animate({
 					scrollTop: $el.offset().top - 100 // adjust offset for header
 				}, 400);
+			},
+			error: function(xhr, status, error) {
+				if (xhr.status === 403) {
+					alert("Security Error: You are not authorized.");
+				} else {
+					alert("An unexpected error occurred. Please try again.");
+				}
 			}
 		});
 	}
@@ -1813,15 +1967,18 @@ $(document).ready(function() {
 		e.preventDefault();
 
 		$.ajax({
-			url: "JSPFileHandler",
+			url: "portal/JSPFileHandler",
 			type: "GET",
 			data: { page: "departmentsettings" },
 			success: function(result) {
 				$(".content-wrapper").html(result);
 			},
 			error: function(xhr, status, error) {
-				console.error("AJAX Error loading Department settings:", status, error, xhr.responseText);
-				alert("Error loading Department Settings content.");
+				if (xhr.status === 403) {
+					alert("Security Error: You are not authorized.");
+				} else {
+					alert("An unexpected error occurred. Please try again.");
+				}
 			}
 		});
 	});
@@ -1860,7 +2017,7 @@ function createdepartment() {
 		$('#udescription').removeClass('green-border');
 		$('#depcode').removeClass('green-border');
 		$.ajax({
-			url: "AddDepartmentSettings",
+			url: "portal/AddDepartmentSettings",
 			type: "post",
 			data: {
 				departmentname: departmentname,
@@ -1871,8 +2028,12 @@ function createdepartment() {
 
 				$('.content-wrapper').html(data);
 			},
-			error: function(error) {
-				console.log('error shown');
+			error: function(xhr, status, error) {
+				if (xhr.status === 403) {
+					alert("Security Error: You are not authorized.");
+				} else {
+					alert("An unexpected error occurred. Please try again.");
+				}
 			}
 		})
 	}
@@ -1883,7 +2044,7 @@ function updatedepartmentpage(value) {
 	var depid = value;
 
 	$.ajax({
-		url: "UpdateAcademicFileHandler", // This targets your servlet
+		url: "portal/UpdateAcademicFileHandler", // This targets your servlet
 		type: "POST",
 		data: {
 			page: "updatedepartmentcontent", // This tells the servlet which content you need
@@ -1897,8 +2058,11 @@ function updatedepartmentpage(value) {
 			$('#updateacademicyear-modal').modal('show');
 		},
 		error: function(xhr, status, error) {
-			console.error("AJAX Error:", error);
-			alert("Could not load form.");
+			if (xhr.status === 403) {
+				alert("Security Error: You are not authorized.");
+			} else {
+				alert("An unexpected error occurred. Please try again.");
+			}
 		}
 	});
 }
@@ -1938,7 +2102,7 @@ function getupdatedepartmentvalues() {
 		dataString1 = "gdepid=" + depid + "&departmentname=" + departmentname + "&description=" + udescription + "&sta1=" + sta1;
 		$.ajax({
 			type: "POST",
-			url: "UpdateDepartmentSettings",
+			url: "portal/UpdateDepartmentSettings",
 			async: true,
 			data: dataString1,
 			success: function(data) {
@@ -1948,6 +2112,13 @@ function getupdatedepartmentvalues() {
 				$('html, body').animate({
 					scrollTop: $el.offset().top - 100 // adjust offset for header
 				}, 400);
+			},
+			error: function(xhr, status, error) {
+				if (xhr.status === 403) {
+					alert("Security Error: You are not authorized.");
+				} else {
+					alert("An unexpected error occurred. Please try again.");
+				}
 			}
 		});
 	}
@@ -1957,7 +2128,7 @@ function deletedepartment(id) {
 	if (confirm("Are you sure?, Do you want to delete this?")) {
 		var value = id;
 		$.ajax({
-			url: "DeleteDepartmentSettings",
+			url: "portal/DeleteDepartmentSettings",
 			type: "post",
 			data: "values=" + value,
 			async: false,
@@ -1966,6 +2137,13 @@ function deletedepartment(id) {
 				$('html, body').animate({
 					scrollTop: $el.offset().top - 100 // adjust offset for header
 				}, 400);
+			},
+			error: function(xhr, status, error) {
+				if (xhr.status === 403) {
+					alert("Security Error: You are not authorized.");
+				} else {
+					alert("An unexpected error occurred. Please try again.");
+				}
 			}
 		});
 	}
@@ -1977,15 +2155,18 @@ $(document).ready(function() {
 		e.preventDefault();
 
 		$.ajax({
-			url: "JSPFileHandler",
+			url: "portal/JSPFileHandler",
 			type: "GET",
 			data: { page: "stockusersettings" },
 			success: function(result) {
 				$(".content-wrapper").html(result);
 			},
 			error: function(xhr, status, error) {
-				console.error("AJAX Error loading user profiles:", status, error, xhr.responseText);
-				alert("Error loading User profiles Settings content.");
+				if (xhr.status === 403) {
+					alert("Security Error: You are not authorized.");
+				} else {
+					alert("An unexpected error occurred. Please try again.");
+				}
 			}
 		});
 	});
@@ -2122,23 +2303,23 @@ function addstockuserdetails() {
 		$('#password').removeClass('green-border');
 		$('#usertype').removeClass('green-border');
 		$.ajax({
-			url: 'AddStockUserProfilesSettings?staffname=' + staffname + "&emailid=" + emailid + "&username=" + username + "&password=" + password + "&description=" + description + "&status=" + status + "&usertype=" + usertype,
+			url: 'portal/AddStockUserProfilesSettings?staffname=' + staffname + "&emailid=" + emailid + "&username=" + username + "&password=" + password + "&description=" + description + "&status=" + status + "&usertype=" + usertype,
 			data: fd,
 			type: "post",
 			processData: false,
 			contentType: false,
-			beforeSend: function() {
-				$('#loader').show(); // show loader div
-			},
+
 			success: function(data) {
-				$('#loader').hide();
+
 				$(".content-wrapper").html(data);
 				$(window).scrollTop(0);
 			},
 			error: function(xhr, status, error) {
-				$('#loader').hide();
-				console.error("AJAX Error loading file:");
-				alert("Error loading file.");
+				if (xhr.status === 403) {
+					alert("Security Error: You are not authorized.");
+				} else {
+					alert("An unexpected error occurred. Please try again.");
+				}
 			}
 		});
 	}
@@ -2149,7 +2330,7 @@ function updatestockuserpage(value) {
 	var depid = value;
 
 	$.ajax({
-		url: "UpdateAcademicFileHandler", // This targets your servlet
+		url: "portal/UpdateAcademicFileHandler", // This targets your servlet
 		type: "POST",
 		data: {
 			page: "updatestockusercontent", // This tells the servlet which content you need
@@ -2249,7 +2430,7 @@ function getupdatestockuserprofilevalues() {
 		dataString1 = "guserid=" + userid + "&ustaffname=" + staffname + "&uemailid=" + emailid + "&uusername=" + username + "&upassword=" + password + "&udescription=" + udescription + "&usta1=" + sta1;
 		$.ajax({
 			type: "POST",
-			url: "UpdateStockUserProfilesSettings",
+			url: "portal/UpdateStockUserProfilesSettings",
 			async: true,
 			data: dataString1,
 			success: function(data) {
@@ -2259,6 +2440,13 @@ function getupdatestockuserprofilevalues() {
 				$('html, body').animate({
 					scrollTop: $el.offset().top - 100 // adjust offset for header
 				}, 400);
+			},
+			error: function(xhr, status, error) {
+				if (xhr.status === 403) {
+					alert("Security Error: You are not authorized.");
+				} else {
+					alert("An unexpected error occurred. Please try again.");
+				}
 			}
 		});
 	}
@@ -2268,7 +2456,7 @@ function deletestockuser(id) {
 	if (confirm("Are you sure?, Do you want to delete this?")) {
 		var value = id;
 		$.ajax({
-			url: "DeleteStockUserProfilesSettings",
+			url: "portal/DeleteStockUserProfilesSettings",
 			type: "post",
 			data: "values=" + value,
 			async: false,
@@ -2277,6 +2465,13 @@ function deletestockuser(id) {
 				$('html, body').animate({
 					scrollTop: $el.offset().top - 100
 				}, 400);
+			},
+			error: function(xhr, status, error) {
+				if (xhr.status === 403) {
+					alert("Security Error: You are not authorized.");
+				} else {
+					alert("An unexpected error occurred. Please try again.");
+				}
 			}
 		});
 	}
@@ -2287,7 +2482,7 @@ function updatestockuserphoto(value) {
 
 	var depid = value;
 	$.ajax({
-		url: "UpdateAcademicFileHandler", // This targets your servlet
+		url: "portal/UpdateAcademicFileHandler", // This targets your servlet
 		type: "POST",
 		data: {
 			page: "updatestockuserphoto", // This tells the servlet which content you need
@@ -2301,8 +2496,11 @@ function updatestockuserphoto(value) {
 			$('#updatestaffphoto-modal').modal('show');
 		},
 		error: function(xhr, status, error) {
-			console.error("AJAX Error:", error);
-			alert("Could not load form.");
+			if (xhr.status === 403) {
+				alert("Security Error: You are not authorized.");
+			} else {
+				alert("An unexpected error occurred. Please try again.");
+			}
 		}
 	});
 }
@@ -2374,7 +2572,7 @@ function updateuserstaffphoto() {
 	$('#upusername, #parentimageadd').removeClass('green-border');
 
 	$.ajax({
-		url: "UpdateStockUserPhoto?guserid=" + guserid + "&username=" + username,
+		url: "portal/UpdateStockUserPhoto?guserid=" + guserid + "&username=" + username,
 		data: fd,
 		type: "post",
 		processData: false,
@@ -2388,9 +2586,11 @@ function updateuserstaffphoto() {
 			$(window).scrollTop(0);
 		},
 		error: function(xhr, status, error) {
-			$('#loader').hide();
-			console.error("AJAX Error loading file:", error);
-			alert("Error loading file.");
+			if (xhr.status === 403) {
+				alert("Security Error: You are not authorized.");
+			} else {
+				alert("An unexpected error occurred. Please try again.");
+			}
 		}
 	});
 }
@@ -2431,7 +2631,7 @@ function getstockuserphoto(idvalue) {
 
 function userassigning() {
 	$.ajax({
-		url: "UpdateAcademicFileHandler",
+		url: "portal/UpdateAcademicFileHandler",
 		type: "POST",
 		data: {
 			page: "stockuserassigning",
@@ -2440,8 +2640,11 @@ function userassigning() {
 			$(".content-wrapper").html(result);
 		},
 		error: function(xhr, status, error) {
-			console.error("AJAX Error:", error);
-			alert("Could not load form.");
+			if (xhr.status === 403) {
+				alert("Security Error: You are not authorized.");
+			} else {
+				alert("An unexpected error occurred. Please try again.");
+			}
 		}
 	});
 }
@@ -2453,7 +2656,7 @@ $(function() {
 		const userid = $('#stockusersname').val();
 		if (!userid) return;
 		$.ajax({
-			url: 'StockUserIDBasedDetails',
+			url: 'portal/StockUserIDBasedDetails',
 			type: 'GET',
 			dataType: 'json',
 			data: {
@@ -2503,7 +2706,7 @@ function addstaffuserassigning() {
 		$('#departmentname').removeClass('green-border');
 		$('#udescription').removeClass('green-border');
 		$.ajax({
-			url: "AddAssignStafftoDept",
+			url: "portal/AddAssignStafftoDept",
 			type: "post",
 			data: {
 				depid: depid,
@@ -2514,8 +2717,12 @@ function addstaffuserassigning() {
 
 				$('.content-wrapper').html(data);
 			},
-			error: function(error) {
-				console.log('error shown');
+			error: function(xhr, status, error) {
+				if (xhr.status === 403) {
+					alert("Security Error: You are not authorized.");
+				} else {
+					alert("An unexpected error occurred. Please try again.");
+				}
 			}
 		})
 	}
@@ -2527,7 +2734,7 @@ $(function() {
 		console.log("user id value " + userid);
 		if (!userid) return;
 		$.ajax({
-			url: 'StockUserIDBasedDetails',
+			url: 'portal/StockUserIDBasedDetails',
 			type: 'GET',
 			dataType: 'json',
 			data: {
@@ -2585,7 +2792,7 @@ function updateuserdepartmentvalues() {
 
 		$.ajax({
 
-			url: "UpdateAssignStafftoDept",
+			url: "portal/UpdateAssignStafftoDept",
 			type: "post",
 			async: true,
 			data: {
@@ -2600,9 +2807,11 @@ function updateuserdepartmentvalues() {
 				$(window).scrollTop(0);
 			},
 			error: function(xhr, status, error) {
-
-				console.error("AJAX Error loading file:", error);
-				alert("Error loading file.");
+				if (xhr.status === 403) {
+					alert("Security Error: You are not authorized.");
+				} else {
+					alert("An unexpected error occurred. Please try again.");
+				}
 			}
 		});
 	}
@@ -2612,7 +2821,7 @@ function deletestaffuserassign(id) {
 	if (confirm("Are you sure?, Do you want to delete this?")) {
 		var value = id;
 		$.ajax({
-			url: "DeleteAssignStafftoDept",
+			url: "portal/DeleteAssignStafftoDept",
 			type: "post",
 			data: "values=" + value,
 			async: false,
@@ -2621,6 +2830,13 @@ function deletestaffuserassign(id) {
 				$('html, body').animate({
 					scrollTop: $el.offset().top - 100
 				}, 400);
+			},
+			error: function(xhr, status, error) {
+				if (xhr.status === 403) {
+					alert("Security Error: You are not authorized.");
+				} else {
+					alert("An unexpected error occurred. Please try again.");
+				}
 			}
 		});
 	}
@@ -2629,7 +2845,7 @@ function deletestaffuserassign(id) {
 
 function downdepartreport() {
 	$.ajax({
-		url: "GenerateDepartmentReport",
+		url: "portal/GenerateDepartmentReport",
 		type: "GET",
 		data: {}, // No date parameters are needed
 		// CRITICAL FIX: Direct the browser to parse the server data as binary, not text
@@ -2733,7 +2949,7 @@ $(document).ready(function() {
 	$(document).off("click", "#genericitem").on("click", "#genericitem", function(e) {
 		e.preventDefault();
 		$.ajax({
-			url: "JSPFileHandler",
+			url: "portal/JSPFileHandler",
 			type: "GET",
 			data: { page: "genericitem" },
 			success: function(result) {
@@ -2780,7 +2996,7 @@ function addgenericitem() {
 		$('#genitemname').removeClass('green-border');
 
 		$.ajax({
-			url: 'AddGenericItemProfilesSettings?genericitemname=' + genericitemname + "&description=" + description + "&status=" + status,
+			url: 'portal/AddGenericItemProfilesSettings?genericitemname=' + genericitemname + "&description=" + description + "&status=" + status,
 			data: fd,
 			type: "post",
 			processData: false,
@@ -2794,9 +3010,11 @@ function addgenericitem() {
 				$(window).scrollTop(0);
 			},
 			error: function(xhr, status, error) {
-
-				console.error("AJAX Error loading file:");
-				alert("Error loading file.");
+				if (xhr.status === 403) {
+					alert("Security Error: You are not authorized.");
+				} else {
+					alert("An unexpected error occurred. Please try again.");
+				}
 			}
 		});
 	}
@@ -2821,7 +3039,7 @@ function updategenericitem(value) {
 	var depid = value;
 
 	$.ajax({
-		url: "UpdateAcademicFileHandler", // This targets your servlet
+		url: "portal/UpdateAcademicFileHandler", // This targets your servlet
 		type: "POST",
 		data: {
 			page: "updategenericitemcontent", // This tells the servlet which content you need
@@ -2835,8 +3053,11 @@ function updategenericitem(value) {
 			$('#updateacademicyear-modal').modal('show');
 		},
 		error: function(xhr, status, error) {
-			console.error("AJAX Error:", error);
-			alert("Could not load form.");
+			if (xhr.status === 403) {
+				alert("Security Error: You are not authorized.");
+			} else {
+				alert("An unexpected error occurred. Please try again.");
+			}
 		}
 	});
 }
@@ -2874,7 +3095,7 @@ function getupdategenitemdetails() {
 		dataString1 = "ggenitemid=" + genitemid + "&geneitemname=" + geneitemname + "&udescription=" + udescription + "&usta1=" + sta1;
 		$.ajax({
 			type: "POST",
-			url: "UpdateGenItemSettings",
+			url: "portal/UpdateGenItemSettings",
 			async: true,
 			data: dataString1,
 			success: function(data) {
@@ -2884,6 +3105,13 @@ function getupdategenitemdetails() {
 				$('html, body').animate({
 					scrollTop: $el.offset().top - 100 // adjust offset for header
 				}, 400);
+			},
+			error: function(xhr, status, error) {
+				if (xhr.status === 403) {
+					alert("Security Error: You are not authorized.");
+				} else {
+					alert("An unexpected error occurred. Please try again.");
+				}
 			}
 		});
 	}
@@ -2893,7 +3121,7 @@ function deletegenericitem(id) {
 	if (confirm("Are you sure?, Do you want to delete this?")) {
 		var value = id;
 		$.ajax({
-			url: "DeleteGenItemSettings",
+			url: "portal/DeleteGenItemSettings",
 			type: "post",
 			data: "values=" + value,
 			async: false,
@@ -2902,6 +3130,13 @@ function deletegenericitem(id) {
 				$('html, body').animate({
 					scrollTop: $el.offset().top - 100
 				}, 400);
+			},
+			error: function(xhr, status, error) {
+				if (xhr.status === 403) {
+					alert("Security Error: You are not authorized.");
+				} else {
+					alert("An unexpected error occurred. Please try again.");
+				}
 			}
 		});
 	}
@@ -2912,7 +3147,7 @@ function updategenericitemphoto(value) {
 
 	var depid = value;
 	$.ajax({
-		url: "UpdateAcademicFileHandler", // This targets your servlet
+		url: "portal/UpdateAcademicFileHandler", // This targets your servlet
 		type: "POST",
 		data: {
 			page: "updategenericitemphoto", // This tells the servlet which content you need
@@ -2926,8 +3161,11 @@ function updategenericitemphoto(value) {
 			$('#updatestaffphoto-modal').modal('show');
 		},
 		error: function(xhr, status, error) {
-			console.error("AJAX Error:", error);
-			alert("Could not load form.");
+			if (xhr.status === 403) {
+				alert("Security Error: You are not authorized.");
+			} else {
+				alert("An unexpected error occurred. Please try again.");
+			}
 		}
 	});
 
@@ -2966,30 +3204,29 @@ function updategenericitemnewphoto() {
 	$('#parentimageadd').removeClass('green-border');
 
 	$.ajax({
-		url: "UpdateGenItemPhoto?ugenitemid=" + ugenitemid + "&itemname=" + itemname,
+		url: "portal/UpdateGenItemPhoto?ugenitemid=" + ugenitemid + "&itemname=" + itemname,
 		data: fd,
 		type: "post",
 		processData: false,
 		contentType: false,
-		beforeSend: function() {
-			$('#loader').show();
-		},
 		success: function(data) {
-			$('#loader').hide();
+
 			$(".content-wrapper").html(data);
 			$(window).scrollTop(0);
 		},
 		error: function(xhr, status, error) {
-			$('#loader').hide();
-			console.error("AJAX Error loading file:", error);
-			alert("Error loading file.");
+			if (xhr.status === 403) {
+				alert("Security Error: You are not authorized.");
+			} else {
+				alert("An unexpected error occurred. Please try again.");
+			}
 		}
 	});
 }
 
 function signuppage() {
 	$.ajax({
-		url: "UpdateAcademicFileHandler",
+		url: "portal/UpdateAcademicFileHandler",
 		type: "POST",
 		data: {
 			page: "stockuserassigning",
@@ -2998,8 +3235,11 @@ function signuppage() {
 			$(".content-wrapper").html(result);
 		},
 		error: function(xhr, status, error) {
-			console.error("AJAX Error:", error);
-			alert("Could not load form.");
+			if (xhr.status === 403) {
+				alert("Security Error: You are not authorized.");
+			} else {
+				alert("An unexpected error occurred. Please try again.");
+			}
 		}
 	});
 }
@@ -3008,15 +3248,18 @@ $(document).ready(function() {
 	$(document).off("click", "#genericitemproperties").on("click", "#genericitemproperties", function(e) {
 		e.preventDefault();
 		$.ajax({
-			url: "JSPFileHandler",
+			url: "portal/JSPFileHandler",
 			type: "GET",
 			data: { page: "genericitemproperties" },
 			success: function(result) {
 				$(".content-wrapper").html(result);
 			},
 			error: function(xhr, status, error) {
-				console.error("AJAX Error loading Generic Item:", status, error, xhr.responseText);
-				alert("Error loading Generic Item Settings content.");
+				if (xhr.status === 403) {
+					alert("Security Error: You are not authorized.");
+				} else {
+					alert("An unexpected error occurred. Please try again.");
+				}
 			}
 		});
 	});
@@ -3040,7 +3283,7 @@ function creategenericproperty() {
 		$('#genitemproperty').removeClass('green-border');
 		$('#udescription').removeClass('green-border');
 		$.ajax({
-			url: "AddGenericItemPropertySettings",
+			url: "portal/AddGenericItemPropertySettings",
 			type: "post",
 			data: {
 				genitemproperty: genitemproperty,
@@ -3049,8 +3292,12 @@ function creategenericproperty() {
 			success: function(data) {
 				$('.content-wrapper').html(data);
 			},
-			error: function(error) {
-				console.log('error shown');
+			error: function(xhr, status, error) {
+				if (xhr.status === 403) {
+					alert("Security Error: You are not authorized.");
+				} else {
+					alert("An unexpected error occurred. Please try again.");
+				}
 			}
 		})
 	}
@@ -3060,7 +3307,7 @@ function updategenericproperty(value) {
 	var depid = value;
 
 	$.ajax({
-		url: "UpdateAcademicFileHandler", // This targets your servlet
+		url: "portal/UpdateAcademicFileHandler", // This targets your servlet
 		type: "POST",
 		data: {
 			page: "updategenericitempropertycontent", // This tells the servlet which content you need
@@ -3074,8 +3321,11 @@ function updategenericproperty(value) {
 			$('#updateacademicyear-modal').modal('show');
 		},
 		error: function(xhr, status, error) {
-			console.error("AJAX Error:", error);
-			alert("Could not load form.");
+			if (xhr.status === 403) {
+				alert("Security Error: You are not authorized.");
+			} else {
+				alert("An unexpected error occurred. Please try again.");
+			}
 		}
 	});
 }
@@ -3113,7 +3363,7 @@ function getupdategenitemproperty() {
 		dataString1 = "gitpid=" + gitpid + "&propertyname=" + propertyname + "&udescription=" + udescription + "&usta1=" + sta1;
 		$.ajax({
 			type: "POST",
-			url: "UpdateGenItemPropertySettings",
+			url: "portal/UpdateGenItemPropertySettings",
 			async: true,
 			data: dataString1,
 			success: function(data) {
@@ -3123,6 +3373,13 @@ function getupdategenitemproperty() {
 				$('html, body').animate({
 					scrollTop: $el.offset().top - 100 // adjust offset for header
 				}, 400);
+			},
+			error: function(xhr, status, error) {
+				if (xhr.status === 403) {
+					alert("Security Error: You are not authorized.");
+				} else {
+					alert("An unexpected error occurred. Please try again.");
+				}
 			}
 		});
 	}
@@ -3132,7 +3389,7 @@ function deletegenericitemproperty(id) {
 	if (confirm("Are you sure?, Do you want to delete this?")) {
 		var value = id;
 		$.ajax({
-			url: "DeleteGenItemPropertySettings",
+			url: "portal/DeleteGenItemPropertySettings",
 			type: "post",
 			data: "values=" + value,
 			async: false,
@@ -3141,6 +3398,13 @@ function deletegenericitemproperty(id) {
 				$('html, body').animate({
 					scrollTop: $el.offset().top - 100
 				}, 400);
+			},
+			error: function(xhr, status, error) {
+				if (xhr.status === 403) {
+					alert("Security Error: You are not authorized.");
+				} else {
+					alert("An unexpected error occurred. Please try again.");
+				}
 			}
 		});
 	}
@@ -3149,7 +3413,7 @@ function deletegenericitemproperty(id) {
 
 function propertyassigning() {
 	$.ajax({
-		url: "UpdateAcademicFileHandler",
+		url: "portal/UpdateAcademicFileHandler",
 		type: "POST",
 		data: {
 			page: "geneitemprtyassign",
@@ -3158,8 +3422,11 @@ function propertyassigning() {
 			$(".content-wrapper").html(result);
 		},
 		error: function(xhr, status, error) {
-			console.error("AJAX Error:", error);
-			alert("Could not load form.");
+			if (xhr.status === 403) {
+				alert("Security Error: You are not authorized.");
+			} else {
+				alert("An unexpected error occurred. Please try again.");
+			}
 		}
 	});
 }
@@ -3184,7 +3451,7 @@ function addprosettoitem() {
 	}
 
 	$.ajax({
-		url: "AddProtoItem",
+		url: "portal/AddProtoItem",
 		type: "POST",
 		data: {
 			gitpids: gitpids.join(","),
@@ -3194,8 +3461,12 @@ function addprosettoitem() {
 
 			$('.content-wrapper').html(response);
 		},
-		error: function() {
-			alert("Error while setting Property to Generic Item");
+		error: function(xhr, status, error) {
+			if (xhr.status === 403) {
+				alert("Security Error: You are not authorized.");
+			} else {
+				alert("An unexpected error occurred. Please try again.");
+			}
 		}
 	});
 }
@@ -3204,7 +3475,7 @@ function deleteasspropertogenitem(id) {
 	if (confirm("Are you sure?, Do you want to delete this?")) {
 		var value = id;
 		$.ajax({
-			url: "DeleteAssignPropertySettings",
+			url: "portal/DeleteAssignPropertySettings",
 			type: "post",
 			data: "values=" + value,
 			async: false,
@@ -3213,6 +3484,13 @@ function deleteasspropertogenitem(id) {
 				$('html, body').animate({
 					scrollTop: $el.offset().top - 100
 				}, 400);
+			},
+			error: function(xhr, status, error) {
+				if (xhr.status === 403) {
+					alert("Security Error: You are not authorized.");
+				} else {
+					alert("An unexpected error occurred. Please try again.");
+				}
 			}
 		});
 	}
@@ -3221,7 +3499,7 @@ function deleteasspropertogenitem(id) {
 
 function depatassigntoitem() {
 	$.ajax({
-		url: "UpdateAcademicFileHandler",
+		url: "portal/UpdateAcademicFileHandler",
 		type: "POST",
 		data: {
 			page: "geneitemdeptassign",
@@ -3230,8 +3508,11 @@ function depatassigntoitem() {
 			$(".content-wrapper").html(result);
 		},
 		error: function(xhr, status, error) {
-			console.error("AJAX Error:", error);
-			alert("Could not load form.");
+			if (xhr.status === 403) {
+				alert("Security Error: You are not authorized.");
+			} else {
+				alert("An unexpected error occurred. Please try again.");
+			}
 		}
 	});
 }
@@ -3255,7 +3536,7 @@ function additemtodept() {
 	}
 
 	$.ajax({
-		url: "AddGenitemtoDept",
+		url: "portal/AddGenitemtoDept",
 		type: "POST",
 		data: {
 			genitemids: genitemids.join(","),
@@ -3265,8 +3546,12 @@ function additemtodept() {
 
 			$('.content-wrapper').html(response);
 		},
-		error: function() {
-			alert("Error while setting Generic Item to Department");
+		error: function(xhr, status, error) {
+			if (xhr.status === 403) {
+				alert("Security Error: You are not authorized.");
+			} else {
+				alert("An unexpected error occurred. Please try again.");
+			}
 		}
 	});
 }
@@ -3275,7 +3560,7 @@ function delalassitetodept(id) {
 	if (confirm("Are you sure?, Do you want to delete this?")) {
 		var value = id;
 		$.ajax({
-			url: "DeleteAssignGenitemtoDeptSettings",
+			url: "portal/DeleteAssignGenitemtoDeptSettings",
 			type: "post",
 			data: "values=" + value,
 			async: false,
@@ -3284,6 +3569,13 @@ function delalassitetodept(id) {
 				$('html, body').animate({
 					scrollTop: $el.offset().top - 100
 				}, 400);
+			},
+			error: function(xhr, status, error) {
+				if (xhr.status === 403) {
+					alert("Security Error: You are not authorized.");
+				} else {
+					alert("An unexpected error occurred. Please try again.");
+				}
 			}
 		});
 	}
@@ -3410,7 +3702,7 @@ $(document).ready(function() {
 		//e.stopPropagation();
 
 		$.ajax({
-			url: "JSPFileHandler", // Target the new dispatcher servlet
+			url: "portal/JSPFileHandler", // Target the new dispatcher servlet
 			type: "GET", // Use GET for simply loading the page
 			data: { page: "villagename" }, // Tell the servlet which page to load
 			success: function(result) {

@@ -521,7 +521,7 @@ if(cokname==null)
 <script src="<%= request.getContextPath() %>/assets/js/jquery-validation/jquery.validate.min.js" type="text/javascript"></script>
 <script src="<%= request.getContextPath() %>/assets/js/jquery-validation/additional-methods.js" type="text/javascript"></script>
 <script src="<%= request.getContextPath() %>/assets/js/form-validation.js" type="text/javascript"></script>
-<script src="<%= request.getContextPath() %>/assets/js/userclient.js" type="text/javascript"></script>
+<script src="<%= request.getContextPath() %>/assets/js/client.js" type="text/javascript"></script>
 
 
 	 <script>

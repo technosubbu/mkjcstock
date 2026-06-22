@@ -45,15 +45,20 @@ public class LogoutServlet extends HttpServlet {
             session.invalidate(); 
         }
 
-        // 2. Clear and expire the tracking cookie
+        // 2. Clear and expire the tracking cookies ('username' and 'JSESSIONID')
         Cookie[] cookies = request.getCookies();
         if (cookies != null) {
             for (Cookie cookie : cookies) {
-                if ("cookiename".equals(cookie.getName())) {
-                    Cookie overwriteCookie = new Cookie("cookiename", "");
+                String name = cookie.getName();
+                // Match the exact cookie names found in your browser storage
+                if ("username".equals(name) || "JSESSIONID".equals(name) || "cookiename".equals(name)|| "dep".equals(name)) {
+                    Cookie overwriteCookie = new Cookie(name, "");
                     overwriteCookie.setMaxAge(0); // Immediately delete cookie on the browser
                     overwriteCookie.setHttpOnly(true);
-                    overwriteCookie.setPath(request.getContextPath() != null && !request.getContextPath().isEmpty() ? request.getContextPath() : "/");
+                    
+                    // Set the context path explicitly to match your app path (/mkjcstock)
+                    String contextPath = request.getContextPath();
+                    overwriteCookie.setPath(contextPath != null && !contextPath.isEmpty() ? contextPath : "/");
                     
                     if (request.isSecure()) {
                         overwriteCookie.setSecure(true);
@@ -69,7 +74,6 @@ public class LogoutServlet extends HttpServlet {
         response.setDateHeader("Expires", 0);
 
         // 4. Clean redirect back to the home/login page
-        //response.sendRedirect(request.getContextPath() + "/login.html");
-        response.sendRedirect(request.getContextPath() );
+        response.sendRedirect(request.getContextPath());
     }
 }

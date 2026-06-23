@@ -88,6 +88,7 @@ public AuthTable createNewAuthentication(AuthTable bb)
 	
 	public String getDepartmentCode(String userId) {
 	    System.out.println("userid is "+userId);
+	    log.info("User id is "+userId );
 		 String depcode="";
 	    
 	    String sql = "SELECT d.depcode as depcode " +
@@ -105,6 +106,7 @@ public AuthTable createNewAuthentication(AuthTable bb)
 	                    depcode = rs.getString("depcode");
 	                    
 	                    System.out.println("Depcode is is "+depcode);
+	                    log.info("depcode is  "+depcode );
 	                } else {
 	                	log.info("FAILURE: Department '" + depcode + "' does not exist.");
 	                	System.out.println("Depcode is else "+depcode);

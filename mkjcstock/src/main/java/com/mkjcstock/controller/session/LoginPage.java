@@ -74,10 +74,8 @@ public class LoginPage extends HttpServlet {
 
         LoginBean authenticatedUser = um.getUserDetail(lb);
         
-
         if (authenticatedUser == null) {
-        	
-        	// 1. Get or create a session to hold the error temporarily
+           	// 1. Get or create a session to hold the error temporarily
             HttpSession session = request.getSession(true);
             session.setAttribute("loginError", "Invalid Username or Password. Please try again.");
             session.removeAttribute("username");
@@ -88,7 +86,7 @@ public class LoginPage extends HttpServlet {
         
         String depCode = um.getDepartmentCode(authenticatedUser.getUserid());
        
-        
+        log.info("the actual depcode is "+depCode);
         String actualUsername = authenticatedUser.getUsername(); 
         String depcode=authenticatedUser.getType();
 
@@ -100,7 +98,6 @@ public class LoginPage extends HttpServlet {
             oldSession.removeAttribute("USER_PRINCIPAL");
             oldSession.invalidate();
         }
-
        
         // Session Management
         HttpSession session = request.getSession(true); 
@@ -133,45 +130,39 @@ public class LoginPage extends HttpServlet {
         response.addCookie(userNameCookie);
         response.addCookie(customCookie);
         response.addCookie(customdepcode);
-       // String depCode = authenticatedUser.getDepcode();
+       
+        // --- 1. Fetch department metrics securely ---
+        String depCode1 = um.getDepartmentCode(authenticatedUser.getUserid());
+        log.info("Evaluating destination mapping for department code: {}", depCode1);
 
-        String redirectPath;
-
-        switch (depCode) {
-        	case "admin" -> redirectPath = "/WEB-INF/portal/home.jsp";
-        
-            case "CSHD" -> redirectPath = "/WEB-INF/portal/computerhardwareuser.jsp";
-
-            case "ELPL" -> redirectPath = "/WEB-INF/portal/computerhardwareuser.jsp";
-            
-            case "TRPT" -> redirectPath = "/WEB-INF/portal/computerhardwareuser.jsp";
-            
-            case "HOKM" -> redirectPath = "/WEB-INF/portal/computerhardwareuser.jsp";
-            
-            case "INFR" -> redirectPath = "/WEB-INF/portal/computerhardwareuser.jsp";
-            
-            case "SCLB" -> redirectPath = "/WEB-INF/portal/computerhardwareuser.jsp";
-            
-            case "MESS" -> redirectPath = "/WEB-INF/portal/computerhardwareuser.jsp";
-            
-            case "ACCT" -> redirectPath = "/WEB-INF/portal/computerhardwareuser.jsp";
-
-            case "STMD" -> redirectPath = "/WEB-INF/portal/computerhardwareuser.jsp";
-            
-            // add more department codes here
-            // case "INV":
-            //     redirectPath = "/WEB-INF/portal/inventory.jsp";
-
-         //  WITH THIS SECURE, COMPILING BLOCK:
-            default -> {
-                response.sendRedirect(request.getContextPath() + "/index.html");
-                return;
-            }
-
+        if (depCode1 == null) {
+        	log.info(depCode1 +" this is final and empty code");
+            response.sendRedirect(request.getContextPath() + "/index.html");
+            return;
         }
-        
+
+        // --- 2. Java 21 Expression Assignment Block ---
+        // Added "COHD" to match your production database environment variables cleanly
+        String redirectPath = switch (depCode1.trim()) {
+            case "admin" -> "/WEB-INF/portal/home.jsp";
+
+            case "COHD", "CSHD", "ELPL", "TRPT", "HOKM", "INFR", "SCLB", "MESS", "ACCT", "STMD" -> 
+                "/WEB-INF/portal/computerhardwareuser.jsp";
+
+            default -> "REDIRECT_TO_INDEX"; 
+        }; 
+
+        // --- 3. Execute Post-Switch Control Logic ---
+        if ("REDIRECT_TO_INDEX".equals(redirectPath)) {
+            log.warn("Unknown department code context: '{}'. Redirecting to index.", depCode);
+            response.sendRedirect(request.getContextPath() + "/index.html");
+            return;
+        }
+
+        // --- 4. Request Dispatch Forwarding Pipeline ---
         RequestDispatcher rd = request.getRequestDispatcher(redirectPath); 
         rd.forward(request, response);
+
     }
 
     private void sendErrorAlertAndRedirect(HttpServletRequest request, HttpServletResponse response, String message) 

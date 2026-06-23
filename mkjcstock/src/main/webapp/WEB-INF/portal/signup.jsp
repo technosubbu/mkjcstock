@@ -124,7 +124,7 @@ if (getdelmessage !=null) {
                                 <select name="type" class="form-control" id="type" required>
                                     <option value="">Select Role</option>
                                     <option value="admin">Admin</option>
-                                    <option value="users">Users</option>
+                                    <option value="user">Users</option>
                                 </select>
                             </div>
            

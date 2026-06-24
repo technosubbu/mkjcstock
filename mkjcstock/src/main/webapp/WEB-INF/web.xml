@@ -749,8 +749,7 @@
     <servlet-name>GenItemtoDepartmentExcel</servlet-name>
     <url-pattern>/portal/GenItemtoDepartmentExcel</url-pattern>
   </servlet-mapping>
-  
-  
+    
   <servlet>
     <description></description>
     <display-name>GenerateGeneItemPropertyReport</display-name>
@@ -760,6 +759,61 @@
   <servlet-mapping>
     <servlet-name>GenerateGeneItemPropertyReport</servlet-name>
     <url-pattern>/portal/GenerateGeneItemPropertyReport</url-pattern>
+  </servlet-mapping>
+   
+   <servlet>
+    <description></description>
+    <display-name>AddVendorProfilesSettings</display-name>
+    <servlet-name>AddVendorProfilesSettings</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.accounts.vendorprofile.AddVendorProfilesSettings</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>AddVendorProfilesSettings</servlet-name>
+    <url-pattern>/portal/AddVendorProfilesSettings</url-pattern>
+  </servlet-mapping>
+   
+  <servlet>
+    <description></description>
+    <display-name>VendorPrfylImgDelivery</display-name>
+    <servlet-name>VendorPrfylImgDelivery</servlet-name>
+    <servlet-class>com.mkjcstock.utility.imagehandler.genericitemimages.VendorPrfylImgDelivery</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>VendorPrfylImgDelivery</servlet-name>
+    <url-pattern>/portal/VendorPrfylImgDelivery</url-pattern>
+  </servlet-mapping>
+      
+   <servlet>
+    <description></description>
+    <display-name>UpdateVendorProfilesSettings</display-name>
+    <servlet-name>UpdateVendorProfilesSettings</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.accounts.vendorprofile.UpdateVendorProfilesSettings</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>UpdateVendorProfilesSettings</servlet-name>
+    <url-pattern>/portal/UpdateVendorProfilesSettings</url-pattern>
+  </servlet-mapping>
+      
+   <servlet>
+    <description></description>
+    <display-name>UpdateVendorPhoto</display-name>
+    <servlet-name>UpdateVendorPhoto</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.accounts.vendorprofile.UpdateVendorPhoto</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>UpdateVendorPhoto</servlet-name>
+    <url-pattern>/portal/UpdateVendorPhoto</url-pattern>
+  </servlet-mapping>
+      
+   <servlet>
+    <description></description>
+    <display-name>DeleteVendorProfilesSettings</display-name>
+    <servlet-name>DeleteVendorProfilesSettings</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.accounts.vendorprofile.DeleteVendorProfilesSettings</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>DeleteVendorProfilesSettings</servlet-name>
+    <url-pattern>/portal/DeleteVendorProfilesSettings</url-pattern>
   </servlet-mapping>
    
 </web-app>

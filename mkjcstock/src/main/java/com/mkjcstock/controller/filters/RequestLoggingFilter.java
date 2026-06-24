@@ -22,7 +22,7 @@ import jakarta.servlet.http.HttpSession;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
-@WebFilter("/samridhi/*")
+@WebFilter("/mkjcstock/*")
 public class RequestLoggingFilter implements Filter {
 	final static Logger log = LogManager.getLogger(RequestLoggingFilter.class);
 	private static final List<String> SENSITIVE_KEYS = List.of("username","password", "creditcardnumber", "cvv", "secret");

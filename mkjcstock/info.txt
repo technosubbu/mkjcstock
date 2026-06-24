@@ -58,3 +58,10 @@ foreign key(genitemid) references genericitem(genitemid),
 foreign key(depid) references departmenttype(depid));
 
 //
+create table vendorprofile(vdrid int(8)primary key auto_increment not null,builogo varchar(200),
+businessname varchar(300),ownername varchar(40),address varchar(300),emailid varchar(300),
+gstno varchar(60),pancard varchar(20),contactno varchar(40),contactperson varchar(40),
+contperconta varchar(60),description varchar(300),status varchar(30),username varchar(60),createdat datetime);
+
+
+

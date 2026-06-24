@@ -36,7 +36,7 @@ public final class CryptUtil {
             return new String(decodedBytes, StandardCharsets.UTF_8);
         } catch (IllegalArgumentException e) {
             log.error("Failed to decode invalid Base64 payload: {}", encrypted, e);
-            throw e; // Rethrow to prevent corrupted data from corrupting application state
+            throw e; 
         }
     }
 }

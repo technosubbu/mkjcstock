@@ -41,7 +41,6 @@ public class LogoutServlet extends HttpServlet {
             session.removeAttribute("USER_PRINCIPAL");
             session.removeAttribute("USER_AGENT");
             session.removeAttribute("username");
-            
             session.invalidate(); 
         }
 

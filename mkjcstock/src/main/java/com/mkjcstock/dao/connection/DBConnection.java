@@ -29,8 +29,8 @@ public class DBConnection {
 
     public Connection getconnection() {
         String uniCode = "useUnicode=true&allowPublicKeyRetrieval=true&characterEncoding=utf8&useSSL=false";
-        String url = "jdbc:mysql://localhost:3306/mkjcerpstock?" + uniCode;//server
-        //String url = "jdbc:mysql://localhost:3306/mkjcerpstocktest?" + uniCode;//development
+        //String url = "jdbc:mysql://localhost:3306/mkjcerpstock?" + uniCode;//server
+        String url = "jdbc:mysql://localhost:3306/mkjcerpstocktest?" + uniCode;//development
         String user = "root";
         String pass = "Ymkjcerp1234*";
 
@@ -42,12 +42,8 @@ public class DBConnection {
                 throw new SQLException("DriverManager returned a null connection object.");
             }
             return c;
-            
-        } catch (SQLException e) {
-           
+            } catch (SQLException e) {
             log.error("Database connection establishment failed. URL: {} | Error: {}", url, e.getMessage(), e);
-            
-           
             throw new DatabaseConnectionException("Unable to establish connection to the data store.", e);
         }
     }

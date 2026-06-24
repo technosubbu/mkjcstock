@@ -1,4 +1,3 @@
-
 <%@page import="com.mkjcstock.bean.general.academicyear.AcademicYearBean"%>
 <%@page import="com.mkjcstock.service.general.academicyear.AcademicYearService"%>
 <%@page import="java.util.List"%>
@@ -160,7 +159,7 @@ if (getdelmessage !=null) {
                       <label for="description">Description <span>**</span></label>
                       <textarea class="form-control" rows="8" id="description" name="description"  placeholder="This is first academic year" maxlength="30" title="Enter Academic year description" required>DESCRIPTION</textarea>
                       </div>
-                    
+                                                         
                       </div>
               
             <div class="modal-footer justify-content-between">

@@ -427,12 +427,12 @@ if(cokname==null)
               <li class="nav-item">
                 <a href="#" class="nav-link">
                   <i class="fas fa-hand-holding-usd nav-icon"></i>
-                  <p>PURCHASE SETTINGS
+                  <p>ACCOUNTS SETTINGS
                   <i class="nav-icon fas fa-angle-left right"></i></p>
                 </a>
                 
                 <ul class="nav nav-treeview">
-                <li class="nav-item" id="">
+                <li class="nav-item" id="vendorprofile">
                     <a href="#" class="nav-link">
                       <i class="far fa-circle nav-icon"></i>
                       <p>VENDOR PROFILES</p>

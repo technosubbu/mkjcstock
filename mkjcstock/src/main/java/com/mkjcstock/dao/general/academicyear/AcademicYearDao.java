@@ -81,18 +81,14 @@ public class AcademicYearDao {
        
 	        try (Connection c = new DBConnection().getconnection(); 
 	             PreparedStatement ps = c.prepareStatement("select academicyear from academicyear where academicyear=?")) {
-	           
-
-	            ps.setString(1, academicyear); 
+	             ps.setString(1, academicyear); 
 
 	            try (ResultSet rs = ps.executeQuery()) {
 	                if (rs.next()) { 
 	                    bbean = new AcademicYearBean();
-	                    
 	                    bbean.setAcademicyear(rs.getString("academicyear"));
 	                    }
 	                }
-
 	        } catch (SQLException e) {
 	            log.error("Database error during academic year retrieval for '" + academicyear + "': "+e);
 	        }

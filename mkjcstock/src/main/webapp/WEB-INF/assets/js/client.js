@@ -451,7 +451,7 @@ function academicyear() {
 		else {
 			var acayear = $("#acayear").val();
 			var description = $("#description").val();
-			//var sta=$("#selectstatus").val();
+			//var status=$("#acastatus").val();
 
 			var dataString = "academicyear=" + acayear + "&description=" + description;
 
@@ -1416,12 +1416,8 @@ $(function() {
 		$('#floorname')
 			.empty()
 			.append('<option value="">Loading...</option>');
-
-		
-
 		$('#roomnumber').val('');
 		$('#cabinnumber').val('');
-
 
 		if (!blockid) return;
 
@@ -2596,7 +2592,7 @@ function updateuserstaffphoto() {
 }
 
 function getstockuserphoto(idvalue) {
-	console.log(idvalue + " id value is");
+
 	$.ajax({
 		url: 'StockUserIDBasedDetails',
 		method: 'GET',
@@ -2606,8 +2602,6 @@ function getstockuserphoto(idvalue) {
 		dataType: 'json',
 
 		success: function(data) {
-			console.log("Staff details fetched:", data);
-
 			// $loadingIndicator.hide();
 
 			const photo = data.data[0].qeukgempphoto;
@@ -2731,7 +2725,7 @@ function addstaffuserassigning() {
 $(function() {
 	$(document).on('change', '.getstafusrphoto', function() {
 		const userid = $('#villageIdHidden').val();
-		console.log("user id value " + userid);
+
 		if (!userid) return;
 		$.ajax({
 			url: 'portal/StockUserIDBasedDetails',
@@ -3068,8 +3062,6 @@ function getupdategenitemdetails() {
 	let udescription = $('#udescription').val();
 	let sta1 = $("#statusField").val();
 
-
-
 	if (geneitemname === 'null' || geneitemname === '' || geneitemname === null || geneitemname === 0) {
 		$('#ustaffname').addClass('green-border');
 		alert("Enter proper Staff Name");
@@ -3168,7 +3160,6 @@ function updategenericitemphoto(value) {
 			}
 		}
 	});
-
 }
 
 function updategenericitemnewphoto() {
@@ -3181,8 +3172,6 @@ function updategenericitemnewphoto() {
 	if (fileInput.files.length > 0) {
 		fd.append('file', fileInput.files[0]);
 	}
-
-
 	// === Validations ===
 	if (ugenitemid === 'null' || ugenitemid === '' || ugenitemid === null || ugenitemid === 0) {
 		alert("Refresh and try again");
@@ -3335,8 +3324,6 @@ function getupdategenitemproperty() {
 	let propertyname = $("#ugenitemproperty").val();
 	let udescription = $('#udescription').val();
 	let sta1 = $("#statusField").val();
-
-
 
 	if (propertyname === 'null' || propertyname === '' || propertyname === null || propertyname === 0) {
 		$('#ugenitemproperty').addClass('green-border');
@@ -3693,6 +3680,402 @@ $(document).ready(function() {
 		window.location.href = contextPath + '/PropertytoItemSettingsExcel';//AcademicYearExcel
 	});
 });
+
+$(document).ready(function() {
+	$(document).off("click", "#vendorprofile").on("click", "#vendorprofile", function(e) {
+		e.preventDefault();
+		$.ajax({
+			url: "portal/JSPFileHandler",
+			type: "GET",
+			data: { page: "vendorprofilesettings" },
+			success: function(result) {
+				$(".content-wrapper").html(result);
+			},
+			error: function(xhr, status, error) {
+				if (xhr.status === 403) {
+					alert("Security Error: You are not authorized.");
+				} else {
+					alert("An unexpected error occurred. Please try again.");
+				}
+			}
+		});
+	});
+});
+
+
+function addbususrprofl() {
+
+	var businame = $('#businessname').val();
+	let ownername = $('#ownername').val();
+	let address = $('#address').val();
+	let gstno = $('#gstno').val();
+	let pancard = $('#pancard').val();
+	let contactno = $('#contactno').val();
+	let conpernam = $('#contactpersonname').val();
+	let conperconno = $('#conperconno').val();
+	let emailid = $('#userEmail').val();
+	let description = $('#description').val();
+
+	var fd = new FormData();
+	let fileInput = $('#userphotoattachmentfile')[0];
+	if (fileInput.files.length === 0) {
+		alert("Please select a business logo image.");
+		$('#userphotoattachmentfile').addClass('green-border').focus();
+		return false;
+	}
+	else {
+		fd.append('file', fileInput.files[0]);
+	}
+
+	function isEmpty(v) {
+		return v === undefined || v === null || v === '' || v === 'null';
+	}
+
+	// clear previous highlights
+	$('.green-border').removeClass('green-border');
+
+	// validation rules (easy to maintain)
+	const checks = [
+		{ val: businame, id: '#businessname', msg: 'Enter Business name' },
+		{ val: ownername, id: '#ownername', msg: 'Enter owner name' },
+		{ val: address, id: '#address', msg: 'Enter Business Address' },
+		{ val: gstno, id: '#gstno', msg: 'Enter GST Number.' },
+		{ val: pancard, id: '#pancard', msg: 'Enter PAN Card Details' },
+		{ val: contactno, id: '#contactno', msg: 'Enter Contact No.' },
+		{ val: conpernam, id: '#contactpersonname', msg: 'Enter Contact Person Name' },
+		{ val: conperconno, id: '#conperconno', msg: 'Enter Contact Person contact No.' },
+		{ val: emailid, id: '#userEmail', msg: 'Enter Business Email id' },
+		{ val: description, id: '#description', msg: 'Enter the Business description' }
+
+	];
+
+	// loop and validate
+	for (const check of checks) {
+		if (isEmpty(check.val)) {
+			alert(check.msg);
+			const $el = $(check.id);
+			$el.addClass('green-border').focus();
+
+			// smooth scroll to invalid element
+			$('html, body').animate({
+				scrollTop: $el.offset().top - 100 // adjust offset for header
+			}, 400);
+			/*$('html, body').animate({
+					scrollTop: $('#acadid').offset().top
+				}, 800);*/
+			return false; // stop validation here
+		}
+	}
+	// === If validations pass ===
+	$('#businessname,#ownername,#address,#gstno,#pancard,#contactno,#contactpersonname,#conperconno,#userEmail,#description').removeClass('green-border');
+
+	$.ajax({
+		url: "portal/AddVendorProfilesSettings?businame=" + businame + "&ownername=" + ownername + "&address=" + address + "&gstno=" + gstno + "&pancard=" + pancard + "&contactno=" + contactno + "&conpernam=" + conpernam + "&conperconno=" + conperconno + "&emailid=" + emailid + "&description=" + description,
+		data: fd,
+		type: "post",
+		processData: false,
+		contentType: false,
+		success: function(data) {
+			applyStatusColor();
+
+			$(".content-wrapper").html(data);
+			$(window).scrollTop(0);
+		},
+		error: function(xhr, status, error) {
+			console.error("AJAX Error loading file:", error);
+			alert("Error loading file.");
+		}
+	});
+}
+
+function upvendorprofil(value) {
+	var depid = value;
+
+	$.ajax({
+		url: "portal/UpdateAcademicFileHandler", // This targets your servlet
+		type: "POST",
+		data: {
+			page: "updatevendorprofilecontent", // This tells the servlet which content you need
+			upacaid: depid        // This passes the ID of the academic year to update
+		},
+		success: function(data) {
+			//console.log("AJAX Response:", data);
+			$("#updatedeptmodalbodycontent").html(data);
+			initializeStatusFieldBehavior();
+			//initializeVillageFieldBehavior();
+			$('#updateacademicyear-modal').modal('show');
+		},
+		error: function(xhr, status, error) {
+			if (xhr.status === 403) {
+				alert("Security Error: You are not authorized.");
+			} else {
+				alert("An unexpected error occurred. Please try again.");
+			}
+		}
+	});
+}
+
+function getupdatevenprofyl() {
+	let vdrid = $("#udepid").val();
+	let businesname = $("#ubusiname").val();
+	let pancard = $("#upancard").val();
+	let ownername = $("#uownername").val();
+	let address = $("#uaddress").val();
+	let gstno = $("#ugstno").val();
+	let contactno = $("#ucontactno").val();
+	let conpername = $("#ucontactperson").val();
+	let contactpercontact = $("#ucontperconno").val();
+	let emailid = $("#uemailid").val();
+	let udescription = $('#udescription').val();
+	let sta1 = $("#statusField").val();
+
+	if (businesname === 'null' || businesname === '' || businesname === null || businesname === 0) {
+		$('#ubusiname').addClass('green-border');
+		alert("Enter Proper Business Name");
+	}
+
+	if (pancard === 'null' || pancard === '' || pancard === null || pancard === 0) {
+		$('#ubusiname').removeClass('green-border');
+		$('#upancard').addClass('green-border');
+		alert("Enter Proper Pan Card");
+	}
+
+	if (ownername === 'null' || ownername === '' || ownername === null || ownername === 0) {
+		$('#ubusiname').removeClass('green-border');
+		$('#upancard').removeClass('green-border');
+		$('#uownername').addClass('green-border');
+		alert("Enter Proper Owner Name");
+	}
+
+	if (address === 'null' || address === '' || address === null || address === 0) {
+		$('#ubusiname').removeClass('green-border');
+		$('#upancard').removeClass('green-border');
+		$('#uownername').removeClass('green-border');
+		$('#uaddress').addClass('green-border');
+		alert("Enter Proper Address");
+	}
+
+	if (gstno === 'null' || gstno === '' || gstno === null || gstno === 0) {
+		$('#ubusiname').removeClass('green-border');
+		$('#upancard').removeClass('green-border');
+		$('#uownername').removeClass('green-border');
+		$('#uaddress').removeClass('green-border');
+		$('#ugstno').addClass('green-border');
+		alert("Enter Proper GST No.");
+	}
+
+	if (contactno === 'null' || contactno === '' || contactno === null || contactno === 0) {
+		$('#ubusiname').removeClass('green-border');
+		$('#upancard').removeClass('green-border');
+		$('#uownername').removeClass('green-border');
+		$('#uaddress').removeClass('green-border');
+		$('#ugstno').removeClass('green-border');
+		$('#ucontactno').addClass('green-border');
+		alert("Enter Proper Contact No.");
+	}
+
+	if (conpername === 'null' || conpername === '' || conpername === null || conpername === 0) {
+		$('#ubusiname').removeClass('green-border');
+		$('#upancard').removeClass('green-border');
+		$('#uownername').removeClass('green-border');
+		$('#uaddress').removeClass('green-border');
+		$('#ugstno').removeClass('green-border');
+		$('#ucontactno').removeClass('green-border');
+		$('#ucontactperson').addClass('green-border');
+		alert("Enter Proper Contact Person Name");
+	}
+
+	if (contactpercontact === 'null' || contactpercontact === '' || contactpercontact === null || contactpercontact === 0) {
+		$('#ucontperconno').addClass('green-border');
+		$('#ubusiname').removeClass('green-border');
+		$('#upancard').removeClass('green-border');
+		$('#uownername').removeClass('green-border');
+		$('#uaddress').removeClass('green-border');
+		$('#ugstno').removeClass('green-border');
+		$('#ucontactno').removeClass('green-border');
+		$('#ucontactperson').removeClass('green-border');
+		alert("Enter Proper Business Name");
+	}
+
+	if (emailid === 'null' || emailid === '' || emailid === null || emailid === 0) {
+		$('#uemailid').addClass('green-border');
+		$('#ucontperconno').removeClass('green-border');
+		$('#ubusiname').removeClass('green-border');
+		$('#upancard').removeClass('green-border');
+		$('#uownername').removeClass('green-border');
+		$('#uaddress').removeClass('green-border');
+		$('#ugstno').removeClass('green-border');
+		$('#ucontactno').removeClass('green-border');
+		$('#ucontactperson').removeClass('green-border');
+		alert("Enter Proper Business Email Id");
+	}
+
+	else if (udescription === 'null' || udescription === '' || udescription === null || udescription === 0) {
+		$('#uemailid').removeClass('green-border');
+		$('#ucontperconno').removeClass('green-border');
+		$('#ubusiname').removeClass('green-border');
+		$('#upancard').removeClass('green-border');
+		$('#uownername').removeClass('green-border');
+		$('#uaddress').removeClass('green-border');
+		$('#ugstno').removeClass('green-border');
+		$('#ucontactno').removeClass('green-border');
+		$('#ucontactperson').removeClass('green-border');
+		$('#udescription').addClass('green-border');
+		alert("Enter valid description");
+	}
+
+	else if (sta1 === 'null' || sta1 === '' || sta1 === null || sta1 === 0) {
+
+		$('#uemailid').removeClass('green-border');
+		$('#ucontperconno').removeClass('green-border');
+		$('#ubusiname').removeClass('green-border');
+		$('#upancard').removeClass('green-border');
+		$('#uownername').removeClass('green-border');
+		$('#uaddress').removeClass('green-border');
+		$('#ugstno').removeClass('green-border');
+		$('#ucontactno').removeClass('green-border');
+		$('#ucontactperson').removeClass('green-border');
+		$('#udescription').removeClass('green-border');
+		$('#statusField').addClass();
+		alert("Select Proper Status");
+	}
+	else if (vdrid === 'null' || vdrid === '' || vdrid === null) {
+		alert("Refresh the page and try again");
+	}
+	else {
+		dataString1 = "vdrid=" + vdrid + "&businesname=" + businesname +"&pancard="+pancard+"&ownername="+ownername+"&address="+address+"&gstno="+gstno+"&contactno="+contactno+"&conpername="+conpername+"&contactpercontact="+contactpercontact+"&emailid="+emailid+"&udescription=" + udescription + "&usta1=" + sta1;
+		$.ajax({
+			type: "POST",
+			url: "portal/UpdateVendorProfilesSettings",
+			async: true,
+			data: dataString1,
+			success: function(data) {
+				isFormValid1 = data;
+				$("#updateyearbtn").attr("disabled", true);
+				$('.content-wrapper').html(data);
+				$('html, body').animate({
+					scrollTop: $el.offset().top - 100 // adjust offset for header
+				}, 400);
+			},
+			error: function(xhr, status, error) {
+				if (xhr.status === 403) {
+					alert("Security Error: You are not authorized.");
+				} else {
+					alert("An unexpected error occurred. Please try again.");
+				}
+			}
+		});
+	}
+}
+
+function updatvndrprfilphoto(value) {
+
+	var depid = value;
+	$.ajax({
+		url: "portal/UpdateAcademicFileHandler", // This targets your servlet
+		type: "POST",
+		data: {
+			page: "updatevendorprofilephoto", // This tells the servlet which content you need
+			upacaid: depid        // This passes the ID of the academic year to update
+		},
+		success: function(data) {
+			//console.log("AJAX Response:", data);
+			$("#updateusercontent").html(data);
+			//initializeStatusFieldBehavior();
+			//initializeVillageFieldBehavior();
+			$('#updatestaffphoto-modal').modal('show');
+		},
+		error: function(xhr, status, error) {
+			if (xhr.status === 403) {
+				alert("Security Error: You are not authorized.");
+			} else {
+				alert("An unexpected error occurred. Please try again.");
+			}
+		}
+	});
+}
+
+function updabusiprofyl() {
+	let gvdrid = $('#udepid').val();
+	let panno = $('#hpanid').val();
+
+	var fd = new FormData();
+
+	let fileInput = $('#parentimageadd')[0];
+	if (fileInput.files.length > 0) {
+		fd.append('file', fileInput.files[0]);
+	}
+
+
+	// === Validations ===
+	if (gvdrid === 'null' || gvdrid === '' || gvdrid === null || gvdrid === 0) {
+		alert("Refresh and try again");
+		return false;
+	}
+
+	else if (panno === 'null' || panno === '' || panno === null || panno === 0) {
+		alert("Refresh the page and try again");
+		
+		return false;
+	}
+	else if ($('#parentimageadd').get(0).files.length === 0) {
+		alert("Attach concern file");
+		$('#parentimageadd').addClass('green-border');
+
+		return false;
+	}
+	// === If validations pass ===
+	$('#parentimageadd').removeClass('green-border');
+
+	$.ajax({
+		url: "portal/UpdateVendorPhoto?gvdrid=" + gvdrid + "&panno=" + panno,
+		data: fd,
+		type: "post",
+		processData: false,
+		contentType: false,
+		beforeSend: function() {
+			$('#loader').show();
+		},
+		success: function(data) {
+			$('#loader').hide();
+			$(".content-wrapper").html(data);
+			$(window).scrollTop(0);
+		},
+		error: function(xhr, status, error) {
+			if (xhr.status === 403) {
+				alert("Security Error: You are not authorized.");
+			} else {
+				alert("An unexpected error occurred. Please try again.");
+			}
+		}
+	});
+}
+
+function delvndrprfyl(id) {
+	if (confirm("Are you sure?, Do you want to delete this?")) {
+		var value = id;
+		$.ajax({
+			url: "portal/DeleteVendorProfilesSettings",
+			type: "post",
+			data: "values=" + value,
+			async: false,
+			success: function(data) {
+				$(".content-wrapper").html(data);
+				$('html, body').animate({
+					scrollTop: $el.offset().top - 100
+				}, 400);
+			},
+			error: function(xhr, status, error) {
+				if (xhr.status === 403) {
+					alert("Security Error: You are not authorized.");
+				} else {
+					alert("An unexpected error occurred. Please try again.");
+				}
+			}
+		});
+	}
+	return false;
+}
 
 $(document).ready(function() {
 	$(document).off("click", "#villageortown").on("click", "#villageortown", function(e) {
@@ -5195,8 +5578,6 @@ function baseclassnamedelete(id) {
 	return false;
 }
 
-
-
 function assignclassincharge() {
 
 	$.ajax({
@@ -5213,8 +5594,8 @@ function assignclassincharge() {
 			alert("Error loading classes page content.");
 		}
 	});
-
 }
+
 function quckentryempphoto(idvalue) {
 	$('#photogetvalue').val();
 	let empidvalue = idvalue;
@@ -14434,17 +14815,13 @@ $(document).ready(function() {
 
 		}
 		else if (newPaid >= total) {
-
 			$("#cfoldstatus").val("Complete").css({
 				"background-color": "green",
 				"color": "white",
 				"font-weight": "bold"
 			});
-
 		}
-
 	});
-
 });
 
 $(document).ready(function() {
@@ -14642,7 +15019,6 @@ function downloadcommonfeereceipt(stufeepayid) {
 
 
 $(document).on("change", "#conceclassnamelist", function() {
-
 	var setclaid = $(this).val();
 	var acadid = $(this).find(":selected").data("acadid");
 	$("#totalfee").val("");
@@ -14663,18 +15039,13 @@ $(document).on("change", "#conceclassnamelist", function() {
 		success: function(response) {
 			$('#loader').hide();
 			$("#confsetstuname").html(response);
-
-
-
 		},
 
 		error: function() {
 			$('#loader').hide();
 			alert("Error loading students");
 		}
-
 	});
-
 });
 
 

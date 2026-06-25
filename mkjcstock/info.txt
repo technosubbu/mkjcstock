@@ -63,5 +63,9 @@ businessname varchar(300),ownername varchar(40),address varchar(300),emailid var
 gstno varchar(60),pancard varchar(20),contactno varchar(40),contactperson varchar(40),
 contperconta varchar(60),description varchar(300),status varchar(30),username varchar(60),createdat datetime);
 
-
+create table quotationregister(qureid int(3)primary key auto_increment not null, 
+acadid int(3),depid int(3),romid int(3),rpid int(3),quotationno varchar(300),totalamount varchar(8),
+username varchar(60),description varchar(300),status varchar(30),createdat datetime,
+foreign key(depid) references departmenttype(depid),foreign key(rpid) references purposeofroom(rpid),
+foreign key(acadid) references academicyear(acadid),foreign key(romid) references room(romid));
 

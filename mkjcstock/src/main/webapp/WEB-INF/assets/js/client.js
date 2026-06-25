@@ -3943,7 +3943,7 @@ function getupdatevenprofyl() {
 		alert("Refresh the page and try again");
 	}
 	else {
-		dataString1 = "vdrid=" + vdrid + "&businesname=" + businesname +"&pancard="+pancard+"&ownername="+ownername+"&address="+address+"&gstno="+gstno+"&contactno="+contactno+"&conpername="+conpername+"&contactpercontact="+contactpercontact+"&emailid="+emailid+"&udescription=" + udescription + "&usta1=" + sta1;
+		dataString1 = "vdrid=" + vdrid + "&businesname=" + businesname + "&pancard=" + pancard + "&ownername=" + ownername + "&address=" + address + "&gstno=" + gstno + "&contactno=" + contactno + "&conpername=" + conpername + "&contactpercontact=" + contactpercontact + "&emailid=" + emailid + "&udescription=" + udescription + "&usta1=" + sta1;
 		$.ajax({
 			type: "POST",
 			url: "portal/UpdateVendorProfilesSettings",
@@ -4015,7 +4015,7 @@ function updabusiprofyl() {
 
 	else if (panno === 'null' || panno === '' || panno === null || panno === 0) {
 		alert("Refresh the page and try again");
-		
+
 		return false;
 	}
 	else if ($('#parentimageadd').get(0).files.length === 0) {
@@ -4075,6 +4075,109 @@ function delvndrprfyl(id) {
 		});
 	}
 	return false;
+}
+
+$(function() {
+
+	$(document).on('change', '.getroombasflorblk', function() {
+
+
+		const blockid = $('#blockname').val();
+		const floid = $('#floorname').val();
+		// Reset dependent dropdown
+		$('#room')
+			.empty()
+			.append('<option value="">Loading...</option>');
+
+
+		if (!blockid) return;
+
+		// fetch dependent data
+		$.ajax({
+			url: 'portal/GetRoomBasedBlkFloor',
+			type: 'GET',
+			dataType: 'json',
+			data: {
+				blockid: blockid,
+				floid: floid
+			},
+			success: function(data) {
+
+				const $class = $('#room');
+				$class.empty()
+					.append('<option value="">Select Room</option>');
+
+				$.each(data, function(_, cls) {
+					$class.append(
+						`<option value="${cls.romid}">${cls.roomnumber} -- ${cls.roompurpose}</option>`
+					);
+				});
+
+			},
+			error: function(xhr, status, error) {
+				if (xhr.status === 403) {
+					alert("Security Error: You are not authorized.");
+				} else {
+					alert("An unexpected error occurred. Please try again.");
+				}
+			}
+		});
+	});
+
+});
+
+$(document).ready(function() {
+	$(document).off("click", "#quoteregister").on("click", "#quoteregister", function(e) {
+		e.preventDefault();
+		$.ajax({
+			url: "portal/JSPFileHandler",
+			type: "GET",
+			data: { page: "quotationregister" },
+			success: function(result) {
+				$(".content-wrapper").html(result);
+			},
+			error: function(xhr, status, error) {
+				if (xhr.status === 403) {
+					alert("Security Error: You are not authorized.");
+				} else {
+					alert("An unexpected error occurred. Please try again.");
+				}
+			}
+		});
+	});
+});
+
+function getquoteno()
+{
+		$(document).ready(function() {
+		$('#gquoteno, .gquoteno').find('input').remove();
+		$('#gquoteno, .gquoteno').find('label').remove();
+		$('.gquoteno').remove();
+		let staffcatidg=$('#stucate').val();
+		$.ajax({
+						method:'POST',
+			            url: "GetQuoteNo",
+			            data:{stucatid:staffcatidg},
+			              dataType: 'json',
+			              beforeSend: function () {
+			                  $('#loader').show(); // show loader div
+			              },
+						  success : function(json) {
+						  		            
+						  		 	          var info1=json.data;
+						  		 	          //console.log(info1);
+						  		 	         $.each(info1, function(index, element) {
+						  			           $('#gquoteno').val(element.studentcodevalue);
+						  			          });
+						  		            },	                                          
+			            async: false,
+			           global: false,
+			           error: function () {
+			        	   $('#loader').hide();
+			        	   $('#stucate').after('<input type="text" disabled="disabled" value="No Value"/>');
+				 	       }
+			          });
+			});
 }
 
 $(document).ready(function() {

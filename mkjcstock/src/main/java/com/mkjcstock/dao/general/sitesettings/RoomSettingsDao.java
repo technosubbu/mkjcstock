@@ -90,8 +90,8 @@ public class RoomSettingsDao {
 		public List<RoomSettingsBean> getAllRoomNumberlist(RoomSettingsBean bb) {
 			
 	        List<RoomSettingsBean> baseClasses = new ArrayList<>();
-	        StringBuilder sqlBuilder = new StringBuilder("select r.romid as roomid,f.bloid as bloid,r.roomnumber as roomnumber,"
-	        		+ "f.floid as floid,rp.roompurpose as purposeofroom,r.status as roomstatus,r.rpid as rpid,"
+	        StringBuilder sqlBuilder = new StringBuilder("select r.romid as roomid,r.bloid as bloid,r.roomnumber as roomnumber,"
+	        		+ "r.floid as floid,rp.roompurpose as purposeofroom,r.status as roomstatus,r.rpid as rpid,"
 	        		+ "b.blockname as blockname,f.floorname as floorname,f.floorcode as floorcode,"
 	        		+ "f.alias as alias,b.blockcode as blockcode,f.description as description,r.status as status"
 	        		+ " from room as r join purposeofroom as rp on rp.rpid=r.rpid "
@@ -101,11 +101,11 @@ public class RoomSettingsDao {
 
 	        if (bb != null) {
 	            if (bb.getBloid() != null && !bb.getBloid().isEmpty()) {
-	                conditions.add("bloid = ?");
+	                conditions.add("r.bloid = ?");
 	                parameters.add(bb.getBloid());
 	            }
 	            if (bb.getFloid() != null && !bb.getFloid().isEmpty()) {
-	                conditions.add("floid = ?");
+	                conditions.add("r.floid = ?");
 	                parameters.add(bb.getFloid());
 	            }
 	            if (bb.getFloorname() != null && !bb.getFloorname().isEmpty()) {

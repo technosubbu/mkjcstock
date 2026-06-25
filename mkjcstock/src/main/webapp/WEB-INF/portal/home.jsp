@@ -443,6 +443,26 @@ if(cokname==null)
                 </ul>
                 </ul>
                 
+                <ul class="nav nav-treeview">
+              <li class="nav-item">
+                <a href="#" class="nav-link">
+                  <i class="fas fa-hand-holding-usd nav-icon"></i>
+                  <p>BILLING
+                  <i class="nav-icon fas fa-angle-left right"></i></p>
+                </a>
+                
+                <ul class="nav nav-treeview">
+                <li class="nav-item" id="quoteregister">
+                    <a href="#" class="nav-link">
+                      <i class="far fa-circle nav-icon"></i>
+                      <p>QUOTATION REGISTER</p>
+                    </a>
+                  </li>
+                 
+                 
+                </ul>
+                </ul>
+                
                 </li>
                 </ul>
                 

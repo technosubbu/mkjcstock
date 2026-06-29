@@ -9,14 +9,15 @@ import jakarta.servlet.http.HttpServletResponse;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
-import com.mkjcstock.bean.general.userprofilesettings.StockUserProfileBean;
-import com.mkjcstock.service.general.stocksettings.userprofiles.StockUserProfilesService;
+import com.mkjcstock.bean.quotation.register.QuotationRegisterBean;
+import com.mkjcstock.service.quotation.quotationregister.QuotationRegisterService;
+
 
 @WebServlet("/DeleteQuotationRegisterSettings")
 public class DeleteQuotationRegisterSettings extends HttpServlet {
     private static final long serialVersionUID = 1L;
     final static Logger log = LogManager.getLogger(DeleteQuotationRegisterSettings.class);
-    StockUserProfilesService cs = new StockUserProfilesService();
+    QuotationRegisterService cs = new QuotationRegisterService();
 
     public DeleteQuotationRegisterSettings() {
         super();
@@ -33,10 +34,11 @@ public class DeleteQuotationRegisterSettings extends HttpServlet {
     }
 
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-        log.info("Handling POST request for /stockusersettings");
-        String jspPath = "/WEB-INF/portal/stockusersettings.jsp"; // Path to your JSP for forwarding
+        log.info("Handling POST request for /quotationregister");
+       // private static final String DEL_DIR = "/opt/stockerp/quotationrequirement/";
+        String jspPath = "/WEB-INF/portal/quotationregister.jsp"; // Path to your JSP for forwarding
         // RequestDispatcher dispatcher = request.getRequestDispatcher(jspPath); // No need to initialize here
-        StockUserProfileBean inputBean = new StockUserProfileBean();
+        QuotationRegisterBean inputBean = new QuotationRegisterBean();
         boolean overallDeletionSuccess = false; // Flag to store the result from service
 
         try {
@@ -45,8 +47,8 @@ public class DeleteQuotationRegisterSettings extends HttpServlet {
 
             // Basic validation: Check if any IDs were selected
             if (selectedIds == null || selectedIds.length == 0) {
-                log.warn("Controller: No Stock user name are selected for deletion.");
-                request.getSession().setAttribute("delmessage", "Stock User Name cannot be empty.");
+                log.warn("Controller: No Quotation are selected for deletion.");
+                request.getSession().setAttribute("delmessage", "Quotation cannot be empty.");
                 // Forward immediately and return
                 request.getRequestDispatcher(jspPath).forward(request, response);
                 return;
@@ -57,10 +59,10 @@ public class DeleteQuotationRegisterSettings extends HttpServlet {
             log.debug("Controller: IDs received for deletion: " + idsToProcess);
 
             // Prepare the bean for the service call
-            inputBean.setUserid(idsToProcess);
+            inputBean.setQureid(idsToProcess);
 
             // Call the service layer method, which now returns a boolean
-            overallDeletionSuccess = cs.deleteStockUserName(inputBean);
+            overallDeletionSuccess = cs.deleteQuotationRegister(inputBean);
 
             // Determine message based on the service result
             if (overallDeletionSuccess) {

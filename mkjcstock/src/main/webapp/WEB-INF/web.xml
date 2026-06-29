@@ -859,5 +859,51 @@
     <servlet-name>DeleteQuotationRegisterSettings</servlet-name>
     <url-pattern>/portal/DeleteQuotationRegisterSettings</url-pattern>
   </servlet-mapping>
+  
+  <servlet>
+    <description></description>
+    <display-name>GetQuoteNo</display-name>
+    <servlet-name>GetQuoteNo</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.accounts.quotationregister.GetQuoteNo</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>GetQuoteNo</servlet-name>
+    <url-pattern>/portal/GetQuoteNo</url-pattern>
+  </servlet-mapping>
+      
+   <servlet>
+    <description></description>
+    <display-name>AddQuotationRegisterValues</display-name>
+    <servlet-name>AddQuotationRegisterValues</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.accounts.quotationregister.AddQuotationRegisterValues</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>AddQuotationRegisterValues</servlet-name>
+    <url-pattern>/portal/AddQuotationRegisterValues</url-pattern>
+  </servlet-mapping>
+      
+   <servlet>
+    <description></description>
+    <display-name>UpdateQuoteAttachFile</display-name>
+    <servlet-name>UpdateQuoteAttachFile</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.accounts.quotationregister.UpdateQuoteAttachFile</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>UpdateQuoteAttachFile</servlet-name>
+    <url-pattern>/portal/UpdateQuoteAttachFile</url-pattern>
+  </servlet-mapping>
+   
+   
+   <servlet>
+    <description></description>
+    <display-name>QuotationRequirementFileDelivery</display-name>
+    <servlet-name>QuotationRequirementFileDelivery</servlet-name>
+    <servlet-class>com.mkjcstock.export.download.accounts.quotationrequirement.QuotationRequirementFileDelivery</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>QuotationRequirementFileDelivery</servlet-name>
+    <url-pattern>/portal/QuotationRequirementFileDelivery</url-pattern>
+  </servlet-mapping>
+   
    
 </web-app>

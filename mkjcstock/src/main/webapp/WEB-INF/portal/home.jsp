@@ -443,27 +443,36 @@ if(cokname==null)
                 </ul>
                 </ul>
                 
-                <ul class="nav nav-treeview">
-              <li class="nav-item">
-                <a href="#" class="nav-link">
-                  <i class="fas fa-hand-holding-usd nav-icon"></i>
-                  <p>BILLING
-                  <i class="nav-icon fas fa-angle-left right"></i></p>
-                </a>
                 
-                <ul class="nav nav-treeview">
-                <li class="nav-item" id="quoteregister">
-                    <a href="#" class="nav-link">
-                      <i class="far fa-circle nav-icon"></i>
-                      <p>QUOTATION REGISTER</p>
-                    </a>
-                  </li>
-                 
-                 
-                </ul>
-                </ul>
                 
                 </li>
+                
+                <li class="nav-item">
+            <a href="#" class="nav-link" style="background:#5b8c84;font-weight: bold; color:white;">
+              <i class="fas fa-tachometer-alt nav-icon"></i>
+              <p>
+                QUOTATION
+                <i class="right fas fa-angle-left"></i>
+              </p>
+            </a>
+            
+            <ul class="nav nav-treeview">
+           <li class="nav-item" id="quoteregister">
+                <a href="#" class="nav-link">
+                    <i class="far fa-circle nav-icon"></i>
+                  <p>REQUIREMENT</p>
+                </a>
+                </li>
+                
+                <li class="nav-item" id="">
+                <a href="#" class="nav-link">
+                    <i class="far fa-circle nav-icon"></i>
+                  <p>1</p>
+                </a>
+                </li>
+            </ul>
+              </li> 
+                
                 </ul>
                 
           		</li>

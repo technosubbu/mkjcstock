@@ -35,7 +35,7 @@ public QuotationRegisterBean createNewQuotation(QuotationRegisterBean bb)throws 
             return null; 
         }
         QuotationRegisterBean createdBean = bd.createQuotation(bb);
-        log.info("Info: Successfully created user name: " + createdBean.getUsername()); 
+        log.info("Info: Successfully submitted quotation: " + createdBean.getQureid()); 
         return createdBean;
 
     }catch (Exception e) { 
@@ -70,8 +70,10 @@ public List<QuotationRegisterBean> getAllQuotationNumberlist(QuotationRegisterBe
 public boolean updateQuotationDetails(QuotationRegisterBean bb) {
     boolean updateResult = false;
     try {
+    	
     	updateResult = bd.updateQuotationDetails(bb);
         if (updateResult) {
+        	
             log.info("Service layer: Quotation Register details for updated successfully.");
         } else {
             log.warn("Service layer: Quotation Register with id '" + bb.getQureid()+ "' "
@@ -107,7 +109,10 @@ public boolean deleteQuotationRegister(QuotationRegisterBean bbean)
 {
 	boolean allDeletionsSuccessful = true; // Assume success initially
     String qureid = bbean.getQureid();
-    
+       
+    QuotationRegisterBean beanValue=bd.getQuotationNumberDetails(qureid);
+    String filename=beanValue.getFilename();
+    String depcode=beanValue.getDepcode();
     // Handle null or empty input string
     if (qureid == null || qureid.trim().isEmpty()) {
         log.warn("Service: Attempt to delete Quotation Register with null "
@@ -127,6 +132,8 @@ public boolean deleteQuotationRegister(QuotationRegisterBean bbean)
         }
         QuotationRegisterBean currentDeleteBean = new QuotationRegisterBean();
         currentDeleteBean.setQureid(trimmedId); 
+        currentDeleteBean.setFilename(filename);
+        currentDeleteBean.setDepcode(depcode);
         // Set the ID for the current deletion attempt
         // Call the DAO method, which now returns a boolean
         boolean currentDeletionStatus = bd.deleteQuotationRegister(currentDeleteBean);
@@ -141,4 +148,36 @@ public boolean deleteQuotationRegister(QuotationRegisterBean bbean)
     }
     return allDeletionsSuccessful; // Return overall status
 }
+
+
+public QuotationRegisterBean getQuoteIncre(QuotationRegisterBean bbean)
+{
+	return bd.getQuoteIncre(bbean);
+}
+
+public QuotationRegisterBean updateQuotationAttachment(QuotationRegisterBean bb)throws SQLException
+{
+	String qureid=bb.getQureid();
+	QuotationRegisterBean beanValue=bd.getQuotationNumberDetails(qureid);
+    
+    String depcode=beanValue.getDepcode();
+    
+	bb.setOldfilename(beanValue.getFilename());
+	bb.setDepcode(depcode);
+	try {
+        if (bb == null || bb.getQureid() == null || bb.getFilename().isEmpty()) {
+            log.error("Error: Quotation Register cannot be null or empty."); 
+            return null;
+        }
+        QuotationRegisterBean createdBean = bd.updateQuotationAttachment(bb);
+        log.info("Info: Successfully submitted quotation: " + createdBean.getQureid()); 
+        return createdBean;
+
+    }catch (Exception e) { 
+        log.error("Critical Error: An unexpected error occurred while "
+        		+ "creating user name: " + e.getMessage()); 
+        return null; 
+    }
+}
+
 }

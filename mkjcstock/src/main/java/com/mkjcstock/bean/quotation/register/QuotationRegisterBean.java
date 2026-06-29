@@ -5,6 +5,7 @@ public class QuotationRegisterBean {
 private String qureid;
 private String acadid;
 private String academicyear;
+private String datevalue;
 private String romid;
 private String depid;
 private String depcode;
@@ -18,7 +19,16 @@ private String username;
 private String createdat;
 private String description;
 private String status;
+private String filename;
+private String filepath;
+private String oldfilename;
 
+public String getDatevalue() {
+	return datevalue;
+}
+public void setDatevalue(String datevalue) {
+	this.datevalue = datevalue;
+}
 public String getQureid() {
 	return qureid;
 }
@@ -114,6 +124,24 @@ public String getDepcode() {
 }
 public void setDepcode(String depcode) {
 	this.depcode = depcode;
+}
+public String getFilename() {
+	return filename;
+}
+public void setFilename(String filename) {
+	this.filename = filename;
+}
+public String getFilepath() {
+	return filepath;
+}
+public void setFilepath(String filepath) {
+	this.filepath = filepath;
+}
+public String getOldfilename() {
+	return oldfilename;
+}
+public void setOldfilename(String oldfilename) {
+	this.oldfilename = oldfilename;
 }
 
 }

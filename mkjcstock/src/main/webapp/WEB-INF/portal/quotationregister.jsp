@@ -1,5 +1,7 @@
 
 <%@page
+	import="com.mkjcstock.export.download.accounts.quotationrequirement.QuotationRequirementFileDelivery"%>
+<%@page
 	import="com.mkjcstock.bean.general.sitesettings.block.BlockSettingsBean"%>
 <%@page
 	import="com.mkjcstock.service.general.sitesettings.block.BlockSettingsService"%>
@@ -199,6 +201,15 @@
 
 					<div class="modal-body">
 
+						
+							<div class="form-group">
+								<label for="datevalue">Date (Requirement Received)<span>**</span></label> 
+								<input type="date" class="form-control" id="datevalue"
+									name="datevalue" value="">
+									
+							</div>
+						
+
 						<div class="form-group">
 							<label for="acayr">Academic Year<span>**</span></label> <select
 								class="form-control" id="acayr" name="acayr">
@@ -223,9 +234,10 @@
 						</div>
 
 						<div class="form-group">
-							<label for="dept">Department<span>**</span></label> <select
-								class="form-control" id="dept" name="dept">
-								<option value="" onchange="getquoteno()">Select Any One</option>
+							<label for="deptvalue">Department<span>**</span></label> <select
+								class="form-control getquotenoincr" id="deptvalue"
+								name="deptvalue">
+								<option value="">Select Any One</option>
 								<%
 								DepartmentSettingsService depservice = new DepartmentSettingsService();
 								DepartmentSettingsBean dbean = new DepartmentSettingsBean();
@@ -245,7 +257,8 @@
 
 						<div class="form-group p-0 gquoteno">
 							<label for="gquoteno">Quotation Number</label> <input type="text"
-								class="form-control" id="gquoteno" name="gquoteno" readonly required
+								class="form-control" id="gquoteno" name="gquoteno"
+								style="font-weight: bold; color: red; font-size: 24px;" readonly
 								value="">
 						</div>
 
@@ -253,7 +266,8 @@
 							<div class="col-4">
 								<div class="form-group">
 									<label for="blockname">Block<span>**</span></label> <select
-										class="form-control getfloorbafloor" id="blockname" name="blockname">
+										class="form-control getfloorbafloor" id="blockname"
+										name="blockname">
 										<option value="">Select Any One</option>
 										<%
 										BlockSettingsService blkervice = new BlockSettingsService();
@@ -276,7 +290,8 @@
 							<div class="col-4">
 								<div class="form-group">
 									<label for="floorname">Floor<span>**</span></label> <select
-										class="form-control getroombasflorblk" id="floorname" name="floorname">
+										class="form-control getroombasflorblk" id="floorname"
+										name="floorname">
 										<option value="">Select Any One</option>
 									</select>
 								</div>
@@ -287,7 +302,6 @@
 									<label for="room">Room<span>**</span></label> <select
 										class="form-control" id="room" name="room">
 										<option value="">Select Any One</option>
-
 									</select>
 								</div>
 
@@ -295,65 +309,31 @@
 
 						</div>
 
-
 						<div class="form-group">
-							<label for="ownername">OWNER NAME<span>**</span></label> <input
-								type="text" class="form-control" id="ownername" name="ownername"
-								placeholder="Owner name ..." maxlength="39" title="OWNER NAME"
-								required value="">
+							<label for="totalamount">TOTAL AMOUNT (Approx. Value)<span>**</span></label>
+							<div class="input-group mb-3">
+								<span class="input-group-text"> <b
+									style="font-weight: bold; color: red; font-size: 14px;">
+										&#8377;</b></span> <input type="text" class="form-control user-amount"
+									title="Enter total amount (Approximate)" id="totalamount" name="totalamount" value="" required
+									style="font-weight: bold; color: #333333; font-size: 22px;">
+
+							</div>
 						</div>
 
 						<div class="form-group">
-							<label for="address">ADDRESS <span>**</span></label>
-							<textarea class="form-control" rows="8" id="address"
-								name="address" maxlength="299" title="Enter Business's address"
-								required>address</textarea>
+							<label for="qattachment">UPLOAD DOCUMENT (PDF Only)<span>**</span></label>
+							<div class="input-group">
+								<!-- accept=".pdf" filters out non-PDF files in the file explorer window -->
+								<input type="file" class="form-control pdf-only-input"
+									id="qattachment" name="qattachment" accept=".pdf" required>
+							</div>
+							<!-- Error message container -->
+							<div class="pdf-error-msg"
+								style="color: red; font-size: 14px; font-weight: bold; margin-top: 5px; display: none;">
+								Invalid file type! Please select a PDF file only.</div>
 						</div>
 
-						<div class="form-group">
-							<label for="gstno">GST NO.<span>**</span></label> <input
-								type="text" class="form-control" id="gstno" name="gstno"
-								placeholder="GST Number ..." maxlength="59" title="GST Number"
-								required value="">
-						</div>
-
-						<div class="form-group">
-							<label for="pancard">PAN CARD.<span>**</span></label> <input
-								type="text" class="form-control" id="pancard" name="pancard"
-								placeholder="ABCD1234IK" maxlength="10" title="PAN CARD"
-								required value="">
-						</div>
-
-						<div class="form-group">
-							<label for="contactno">CONTACT NO.<span>**</span></label> <input
-								type="text" class="form-control" id="contactno" name="contactno"
-								placeholder="9876543210,9876543210" maxlength="35"
-								title="Business Contact No." required value="">
-						</div>
-
-						<div class="form-group">
-							<label for="contactpersonname">CONTACT PERSON NAME.<span>**</span></label>
-							<input type="text" class="form-control" id="contactpersonname"
-								name="contactpersonname" placeholder="Contact Person"
-								maxlength="39" title="Business Contact Person Name" required
-								value="">
-						</div>
-
-						<div class="form-group">
-							<label for="conperconno">CONTACT NO.(Contact Person)<span>**</span></label>
-							<input type="text" class="form-control" id="conperconno"
-								name="conperconno"
-								placeholder="9876543210,9876543210,9876543210" maxlength="59"
-								title="Business Contact Person Name" required value="">
-						</div>
-
-						<div class="form-group">
-							<label for="userEmail">EMAIL ID<span>**</span></label> <input
-								type="email" class="form-control email-validate" id="userEmail"
-								name="userEmail" placeholder="email@domain.com" maxlength="99"
-								title="Enter proper user email id" required value=""> <small
-								class="errorMessage text-danger" style="display: none;"></small>
-						</div>
 
 						<div class="form-group">
 							<label for="description">DESCRIPTION <span>**</span></label>
@@ -367,7 +347,7 @@
 					<div class="modal-footer justify-content-between">
 						<button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
 						<input type="button" class="btn btn-primary" value="Add"
-							onclick="addbususrprofl()">
+							onclick="addquotationfile()">
 					</div>
 				</form>
 			</div>
@@ -376,18 +356,47 @@
 	</div>
 
 	<div class="card">
+	<div class="card-header"><div class="card-tools form-inline">
+				
+				<div class="form-group">
+						<label for="setclassname">Departments</label>
+						<select class="form-control" id="setclassname" name="setclassname"  required>
+                        <option value="">Select Any One</option>
+                        <%
+								DepartmentSettingsService depService = new DepartmentSettingsService();
+								DepartmentSettingsBean dBean = new DepartmentSettingsBean();
 
-		<div class="card-body table-responsive p-0 empbasic">
-			<%-- <table id="dataTable"
+								List<DepartmentSettingsBean> dListBean = depService.getFilterBasedDepartmentNameList(dBean);
+								Iterator<DepartmentSettingsBean> dItrBean = dListBean.listIterator();
+								while (dItrBean.hasNext()) {
+									DepartmentSettingsBean sbd = new DepartmentSettingsBean();
+									sbd = (DepartmentSettingsBean) dItrBean.next();
+								%>
+					<option value="<%= sbd.getDepid() %>">
+                <%= sbd.getDepcode() %> -- <%= sbd.getDepartmentname() %>
+            </option>
+					<% }
+					  %>
+                        </select>
+					</div>
+					
+					<div class="form-group"><button class="btn btn-info" onclick="getclabaconcesfee()">GET DETAILS</button></div>
+					<div class="form-group"><button type="button" class="btn btn-secondary" onclick="loadallclassconcessfees()">
+    SHOW ALL
+</button></div>
+				</div></div>
+		<div class="card-body table-responsive p-0">
+			<table id="dataTable"
 				class="table table-head-fixed table-hover text-nowrap"
 				class="display" style="width: 100%">
 				<thead>
 					<tr>
 						<th>SI. NO.</th>
-						<th>BUSINESS NAME</th>
-						<th>PHOTO</th>
-						<th>CONTACT PERSON</th>
-						<th>CONTACT NO.</th>
+						<th>ACA. YEAR</th>
+						<th>DEPARTMENT</th>
+						<th>ROOM</th>
+						<th>QUOTATION NO</th>
+						<th>TOTAL AMOUNT</th>
 						<th>ACTION</th>
 					</tr>
 				</thead>
@@ -397,38 +406,45 @@
 					int count = 0;
 					%>
 					<%
-					QuotationRegisterService ss = new QuotationRegisterService();
-					QuotationRegisterBean bbean = new QuotationRegisterBean();
-					List<QuotationRegisterBean> l = ss.getAllQuotationNumberlist(bbean);
+					QuotationRegisterService service = new QuotationRegisterService();
+					QuotationRegisterBean quoteBean = new QuotationRegisterBean();
+					List<QuotationRegisterBean> l = service.getAllQuotationNumberlist(quoteBean);
 					Iterator<QuotationRegisterBean> itr = l.listIterator();
 					while (itr.hasNext()) {
 						if (count % 2 == 0) {
-							QuotationRegisterBean sb = (QuotationRegisterBean) itr.next();
+							QuotationRegisterBean sbean = (QuotationRegisterBean) itr.next();
 					%>
 					<tr>
 						<td><%=x%>.<%x++;%></td>
 
-						<td title="<%=sb.getContactno()%>"><%=sb.getBusinessname()%></td>
-						<td class="pop"><img
-							src=${pageContext.request.contextPath}/VendorPrfylImgDelivery?file=
-							<%=sb.getBuilogo()%> id="<%=sb.getVdrid()%>"
-							alt="Photo Not Available" title="Business Logo" width="100px"
-							height="100px"></td>
-						<td title="<%=sb.getContactPersonContactno()%>"><%=sb.getContactperson()%></td>
-						<td><span><%=sb.getContactno()%></span></td>
-						<td><button class="btn btn-info" id="<%=sb.getVdrid()%>"
+						<td><%=sbean.getAcademicyear()%></td>
+
+						<td><%=sbean.getDepartment()%></td>
+						<td title="<%=sbean.getRoompurpose()%>"><%=sbean.getRoomnumber()%></td>
+						<td> 
+    <a href="javascript:void(0)" 
+       class="view-pdf-btn"
+       style="text-decoration:underline; color:#0d6efd; cursor:pointer;"
+       data-depcode="<%=sbean.getDepcode()%>"
+       data-file="<%=sbean.getFilename()%>">
+        <%=sbean.getQuotationno()%>
+    </a>
+</td>
+						<td><%=sbean.getTotalamount()%></td>
+
+						<td><button class="btn btn-info" id="<%=sbean.getQureid()%>"
 								data-toggle="modal" data-target="#updateacademicyear-modal"
-								onclick="upvendorprofil(this.id)">
+								onclick="updatequotano(this.id)">
 								<i class="fas fa-edit"></i> update
 							</button>
-							<button class="btn btn-warning" id="<%=sb.getVdrid()%>"
-								onclick="delvndrprfyl(this.id)">
+							<button class="btn btn-warning" id="<%=sbean.getQureid()%>"
+								onclick="delquoregstr(this.id)">
 								<i class="fas fa-times"></i> delete
 							</button>
-							<button class="btn btn-info" id="<%=sb.getVdrid()%>"
+							<button class="btn btn-info" id="<%=sbean.getQureid()%>"
 								data-toggle="modal" data-target="#updatestaffphoto-modal"
-								onclick="updatvndrprfilphoto(this.id)">
-								<i class="fas fa-edit"></i> update photo
+								onclick="updatquoteattach(this.id)">
+								<i class="fas fa-edit"></i> update attachment
 							</button></td>
 					</tr>
 					<%
@@ -449,8 +465,35 @@
 				<%
 				x = 1;
 				%>
-			</table> --%>
+			</table>
+			
+			<div class="modal fade" id="pdfModal" tabindex="-1" role="dialog">
+  <div class="modal-dialog modal-xl" role="document">
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <h5 class="modal-title">Requirement File</h5>
+        <button type="button" class="close" data-dismiss="modal">
+          <span>&times;</span>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <iframe id="pdfFrame"
+                style="width:100%; height:600px; border:none;">
+        </iframe>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">
+          Close
+        </button>
+      </div>
+
+    </div>
 		</div>
+	</div>
+	</div>
 	</div>
 	<div id="updateacademicyear-modal" class="modal fade"
 		data-backdrop="false" tabindex="-1" aria-hidden="true">
@@ -460,7 +503,7 @@
 				<form class="updatedepartment" name="updatedepartment" method="post"
 					action="">
 					<div class="modal-header">
-						<h4 class="modal-title">Update Business Profile Information</h4>
+						<h4 class="modal-title">Update Quotation Information</h4>
 						<button type="button" class="close" data-dismiss="modal"
 							aria-label="Close">
 							<span aria-hidden="true">&times;</span>
@@ -468,16 +511,14 @@
 					</div>
 
 					<div class="modal-body" id="updatedeptmodalbodycontent"></div>
-
 					<div class="modal-footer justify-content-between">
 						<button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
 						<input type="button" class="btn btn-primary" value="Update"
-							onclick="getupdatevenprofyl()">
+							onclick="getupdquoteno()">
 					</div>
 				</form>
 			</div>
 		</div>
-
 	</div>
 
 	<div id="updatestaffphoto-modal" class="modal fade"
@@ -488,7 +529,7 @@
 				<form class="updatedepartment" name="updatedepartment" method="post"
 					action="">
 					<div class="modal-header">
-						<h4 class="modal-title">Update Business Profile Photo</h4>
+						<h4 class="modal-title">Change the Requirement (Attachment)</h4>
 						<%-- Changed from "Update Department" --%>
 						<button type="button" class="close" data-dismiss="modal"
 							aria-label="Close">
@@ -501,14 +542,12 @@
 					<div class="modal-footer justify-content-between">
 						<button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
 						<input type="button" class="btn btn-primary" value="Update"
-							onclick="updabusiprofyl()">
+							onclick="updatequoatefile()">
 					</div>
 				</form>
 			</div>
 		</div>
-
 	</div>
-
 
 	<%
 	} else {
@@ -540,6 +579,11 @@
 <script
 	src="<%=request.getContextPath()%>/assets/js/jquery-validation/additional-methods.js"
 	type="text/javascript"></script>
+	<script>
+    var contextPathValue = "${pageContext.request.contextPath}";
+</script>
 <script src="<%=request.getContextPath()%>/assets/js/client.js"
 	type="text/javascript"></script>
+
+	
 </html>

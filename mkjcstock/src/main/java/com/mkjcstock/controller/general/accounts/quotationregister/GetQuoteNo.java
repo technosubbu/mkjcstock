@@ -1,27 +1,19 @@
 package com.mkjcstock.controller.general.accounts.quotationregister;
 
 import java.io.IOException;
-import java.sql.SQLException;
-import java.util.List;
 
-import jakarta.servlet.RequestDispatcher;
-import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-import jakarta.servlet.http.HttpSession;
-
 
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
 import com.google.gson.Gson;
-import com.mkjcstock.bean.general.sitesettings.room.RoomSettingsBean;
 import com.mkjcstock.bean.quotation.register.QuotationRegisterBean;
-
-import com.mkjcstock.service.general.sitesettings.room.RoomSettingsService;
 import com.mkjcstock.service.quotation.quotationregister.QuotationRegisterService;
+
 
 @WebServlet("/GetQuoteNo")
 public class GetQuoteNo extends HttpServlet {
@@ -35,42 +27,51 @@ public class GetQuoteNo extends HttpServlet {
     @Override
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) 
 	{
-		doPost(request, response);
+		try {
+			doPost(request, response);
+		} catch (IOException e) {
+			log.error(e);
+		}
     }
 		
-    protected void doPost(HttpServletRequest request, HttpServletResponse response) {
+    protected void doPost(HttpServletRequest request, HttpServletResponse response) throws IOException {
     	
-    	String bloid=request.getParameter("blockid");
-    	String floorid=request.getParameter("floid");
-	
-    response.setContentType("application/json");
-    response.setCharacterEncoding("UTF-8");
-    response.setHeader("Cache-Control", "no-cache, no-store, must-revalidate");
-    response.setHeader("Pragma", "no-cache");
-    response.setDateHeader("Expires", 0);
+    	String deptid=request.getParameter("deptid");
+    		
+    	response.setContentType("application/json");
+    	response.setCharacterEncoding("UTF-8");
+    	response.setHeader("Cache-Control", "no-cache, no-store, must-revalidate");
+    	response.setHeader("Pragma", "no-cache");
+    	response.setDateHeader("Expires", 0);
     
-    RoomSettingsBean bean=new RoomSettingsBean();
-    bean.setBloid(bloid);
-    bean.setFloid(floorid);
-    
-    RoomSettingsService roomService =
-            new RoomSettingsService();
+    QuotationRegisterBean bean=new QuotationRegisterBean();
+    bean.setDepid(deptid);
+     
+    QuotationRegisterService roomService =
+            new QuotationRegisterService();
     Gson gson = new Gson();
 
     try {
-        List<RoomSettingsBean> list =
-        		roomService.getRoomNumberList(bean);
+        QuotationRegisterBean value=
+        		roomService.getQuoteIncre(bean);
 
-        response.getWriter().write(gson.toJson(list));
-        log.info("Returned " + list.size() + " Rooms list ");
+        response.getWriter().write(gson.toJson(value));
+        log.info("Returned " + value.getDepid()+ " Quoate No size ");
 
     } catch (Exception e) {
-        log.error("Error fetching Floor List", e);
+        log.error("Error fetching Quoate No", e);
 
         response.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
         response.getWriter().write(
                 gson.toJson(new ErrorResponse(
-                        "Failed to load Rooms List"))
+                        "Failed to load Quotation No"))
         );
-    }}
+    }
+    }
+    private static class ErrorResponse {
+        String message;
+        ErrorResponse(String message) {
+            this.message = message;
+        }
+    }
 }

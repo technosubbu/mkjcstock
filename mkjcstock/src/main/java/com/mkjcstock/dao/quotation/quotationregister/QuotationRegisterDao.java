@@ -1,5 +1,7 @@
 package com.mkjcstock.dao.quotation.quotationregister;
 
+import java.io.File;
+import java.math.BigDecimal;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -14,8 +16,7 @@ import org.apache.logging.log4j.Logger;
 import com.mkjcstock.bean.quotation.register.QuotationRegisterBean;
 import com.mkjcstock.dao.connection.DBConnection;
 import com.mkjcstock.exception.DatabaseConnectionException;
-import com.mkjcstock.service.quotation.quotationregister.DbCon;
-import com.mkjcstock.service.quotation.quotationregister.StudentsBean;
+import com.mkjcstock.utility.amount.scitonormal.NumberUtil;
 
 public class QuotationRegisterDao {
 	
@@ -29,8 +30,8 @@ public class QuotationRegisterDao {
 	        try {
 	            c = new DBConnection().getconnection(); // Get connection
                 String sql = "insert into quotationregister(acadid,depid,romid,rpid,"
-                		+ "quotationno,username,description,status,createdat) "
-                		+ "values(?,?,?,?,?,?,?,?,now())";
+                		+ "quotationno,username,description,status,createdat,datevalue,filename,totalamount) "
+                		+ "values(?,?,?,?,?,?,?,?,now(),?,?,?)";
 	            ps = c.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS); 
 	            ps.setString(1, bb.getAcadid());
 	            ps.setString(2, bb.getDepid());
@@ -40,6 +41,11 @@ public class QuotationRegisterDao {
 	            ps.setString(6, bb.getUsername());
 	            ps.setString(7, bb.getDescription());
 	            ps.setString(8, bb.getStatus());
+	            ps.setString(9, bb.getDatevalue());
+	            ps.setString(10, bb.getFilename());
+	            ps.setString(11, bb.getTotalamount());
+	            
+	            
 	            int affectedRows = ps.executeUpdate();
 	            if (affectedRows == 0) {
               
@@ -47,12 +53,13 @@ public class QuotationRegisterDao {
 	            }
 	            try (ResultSet generatedKeys = ps.getGeneratedKeys()) {
 	                if (generatedKeys.next()) {
-	                    createdBean.setRomid(String.valueOf(generatedKeys.getInt(1))); 
+	                    createdBean.setQureid(String.valueOf(generatedKeys.getInt(1))); 
+	                    System.out.println("after in dao "+createdBean.getQureid());
 	                } else {
 	                   	log.error("Creating Quotation Register creation failed, no ID obtained.");
 	                }
 	            }
-	            		createdBean.setRoomnumber(bb.getRoomnumber()); 
+	            		
 	        	} catch (SQLException e) {
 	        		log.error("SQL Exception is "+e);
 	        	} finally {
@@ -92,12 +99,33 @@ public class QuotationRegisterDao {
 	        return bbean; 
 	    }
 		
+		public QuotationRegisterBean getQuotationNumberDetails(String qureid)  { 
+			QuotationRegisterBean bbean = null; 
+              try (Connection c = new DBConnection().getconnection(); 
+	             PreparedStatement ps = c.prepareStatement("select q.filename,d.depcode from quotationregister as q "
+	             		+ "join departmenttype as d on d.depid=q.depid where q.qureid=? ")) {
+	            ps.setString(1, qureid);
+	                       
+	            try (ResultSet rs = ps.executeQuery()) {
+	                if (rs.next()) { 
+	                    bbean = new QuotationRegisterBean();
+	                    bbean.setFilename(rs.getString("q.filename"));
+	                    bbean.setDepcode(rs.getString("d.depcode"));
+	                    }
+	                }
+	        } catch (SQLException e) {
+	            log.error("Database error during getting quotation details retrieval for '" + qureid + "': "+e);
+	        }
+	        return bbean; 
+	    }
+		
 		public List<QuotationRegisterBean> getAllQuotationNumberlist(QuotationRegisterBean bb) {
 			
 	        List<QuotationRegisterBean> baseClasses = new ArrayList<>();
 	        StringBuilder sqlBuilder = new StringBuilder("select q.qureid,q.acadid,q.depid,q.romid,"
 	        		+ "q.rpid,q.quotationno as quoteno,q.totalamount as totamt,q.username,q.description,"
-	        		+ "q.status,r.roomnumber as roomnumber,rp.roompurpose as purposeofroom,q.createdat,"
+	        		+ "q.status,r.roomnumber as roomnumber,rp.roompurpose as purposeofroom,d.depcode,q.filename,"
+	        		+ "q.createdat,q.datevalue,q.filename,"
 	        		+ "d.departmentname as departmentname,a.academicyear as academicyear "
 	        		+ " from quotationregister as q join purposeofroom as rp on rp.rpid=q.rpid "
 	        		+ "join room as r on r.romid=q.romid join departmenttype as d on d.depid=q.depid "
@@ -160,7 +188,17 @@ public class QuotationRegisterDao {
 	                    currentBb.setDescription(rs.getString("q.description"));
 	                    currentBb.setUsername(rs.getString("q.username"));
 	                    currentBb.setStatus(rs.getString("q.status"));
-	                    currentBb.setTotalamount(rs.getString("totamt"));
+	                    currentBb.setDepcode(rs.getString("d.depcode"));
+	                    currentBb.setFilename(rs.getString("q.filename"));
+	                    
+	                    BigDecimal amount = rs.getBigDecimal("totamt");
+
+	                    String formatted = NumberUtil.toIndianFormat(amount);
+	                    currentBb.setTotalamount(String.valueOf("Rs."+formatted));
+	                    System.out.println(currentBb.getTotalamount());
+	                    
+	                    currentBb.setDatevalue(rs.getString("q.datevalue"));
+	                    currentBb.setFilename(rs.getString("q.filename"));
 	                    baseClasses.add(currentBb);
 	                }
 	            }
@@ -180,18 +218,20 @@ public class QuotationRegisterDao {
 					try {
 						sbean = new QuotationRegisterBean();
 						c = new DBConnection().getconnection();
-						ps = c.prepareStatement("update quotationregister set description=?,status=? where qureid=?");
-						c.setAutoCommit(false);
 						
-						ps.setString(1, cb.getDescription());
-						ps.setString(2, cb.getStatus());
-						ps.setString(3, qureid);
+						ps = c.prepareStatement("update quotationregister set datevalue=?,totalamount=?,description=? where qureid=?");
+						c.setAutoCommit(false);
+						ps.setString(1, cb.getDatevalue());
+						ps.setString(2, cb.getTotalamount());
+						ps.setString(3, cb.getDescription());
+						ps.setString(4, qureid);
 						
 						int rowsAffected=ps.executeUpdate();
 						if (rowsAffected > 0) {
+							System.out.println("updation complete ");
 							updateSuccessfulm=true;
 							c.commit();
-							sbean.setRomid(cb.getRomid());
+							sbean.setQureid(cb.getQureid());
 							}
 						else {
 			                c.rollback(); 
@@ -215,68 +255,114 @@ public class QuotationRegisterDao {
 					return updateSuccessfulm;
 					}
 						
+					/*
+					 * public boolean deleteQuotationRegister(QuotationRegisterBean sb) { boolean
+					 * deletionSuccessful = false; // Initialize status to false Connection
+					 * connection = new DBConnection().getconnection(); String qureid =
+					 * sb.getQureid(); int rowsAffected = 0;
+					 * 
+					 * // Basic validation for the ID if (qureid == null || qureid.trim().isEmpty())
+					 * { log.
+					 * warn("DAO: Attempt to delete Quotation Register with null or empty ID. Returning false."
+					 * ); // No exception thrown, just log and return false return false; }
+					 * 
+					 * // Use try-with-resources for automatic closing of Connection and
+					 * PreparedStatement try ( PreparedStatement ps =
+					 * connection.prepareStatement("delete from quotationregister where qureid=?"))
+					 * {
+					 * 
+					 * connection.setAutoCommit(false); // Start transaction
+					 * 
+					 * ps.setString(1, qureid); rowsAffected = ps.executeUpdate(); // Execute delete
+					 * 
+					 * if (rowsAffected > 0) { connection.commit(); // Commit transaction if
+					 * successful log.info("DAO: Successfully deleted Quotation Register with ID: "
+					 * + qureid); deletionSuccessful = true; // Set flag to true on success } else {
+					 * connection.rollback(); // Rollback if no rows were affected (ID not found)
+					 * log.warn("DAO: No Quotation Register with ID: " + qureid + " for deletion. "
+					 * + "Rolling back and returning false."); // deletionSuccessful remains false }
+					 * 
+					 * } catch (SQLException e) { // Log the SQL exception details log.
+					 * error("DAO: Database error during deletion of Quotation Register with ID: " +
+					 * qureid + ". Error: " + e.getMessage(), e); try { // Attempt rollback on error
+					 * if (e.getSQLState() != null && connection != null &&
+					 * !connection.getAutoCommit()) { connection.rollback(); } } catch (SQLException
+					 * rollbackEx) { log.
+					 * error("DAO: Error during rollback after failed deletion of Quotation Register with ID: "
+					 * + qureid + ". Error: " + rollbackEx.getMessage(), rollbackEx); } //
+					 * deletionSuccessful remains false } catch (Exception e) { // Catch any other
+					 * unexpected exceptions log.
+					 * error("DAO: An unexpected error occurred while deleting Quotation Register with ID: "
+					 * + qureid + ". Error: " + e.getMessage(), e); // deletionSuccessful remains
+					 * false } return deletionSuccessful; // Return the final status }
+					 */
+
 				public boolean deleteQuotationRegister(QuotationRegisterBean sb) {
-			        boolean deletionSuccessful = false; // Initialize status to false
-			        Connection connection = new DBConnection().getconnection();
-			        String qureid = sb.getQureid();
-			        int rowsAffected = 0;
+				    boolean deletionSuccessful = false;
+				    String qureid = sb.getQureid();
+				    String depcode=sb.getDepcode();		    
+				    String filename = sb.getFilename();
+				    
+				    // Base storage path matching your configuration
+				    final String UPLOAD_DIR = "/opt/stockerp/quotationrequirement/";
 
-			        // Basic validation for the ID
-			        if (qureid == null || qureid.trim().isEmpty()) {
-			            log.warn("DAO: Attempt to delete Quotation Register with null or empty ID. Returning false.");
-			            // No exception thrown, just log and return false
-			            return false;
-			        }
+				    if (qureid == null || qureid.trim().isEmpty()) {
+				        log.warn("DAO: Attempt to delete Quotation Register with null or empty ID. Returning false.");
+				        return false;
+				    }
 
-			        // Use try-with-resources for automatic closing of Connection and PreparedStatement
-			        try (
-			             PreparedStatement ps = connection.prepareStatement("delete from quotationregister where qureid=?")) {
+				    // Step 1: Handle physical file deletion first while data exists
+				    if (filename != null && !filename.trim().isEmpty() && depcode != null && !depcode.trim().isEmpty()) {
+				        try {
+				            File fileToDelete = new File(UPLOAD_DIR + depcode + File.separator + filename);
+				            if (fileToDelete.exists()) {
+				                if (fileToDelete.delete()) {
+				                    log.info("DAO: Associated file deleted successfully from storage: " + fileToDelete.getAbsolutePath());
+				                } else {
+				                    log.error("DAO: Failed to delete physical file: " + fileToDelete.getAbsolutePath());
+				                }
+				            } else {
+				                log.warn("DAO: Physical file not found on disk, continuing with database record deletion: " + fileToDelete.getAbsolutePath());
+				            }
+				        } catch (Exception e) {
+				            log.error("DAO: Error trying to delete physical file: " + e.getMessage(), e);
+				            // We continue anyway so database cleanup isn't blocked by OS filesystem anomalies
+				        }
+				    }
 
-			            connection.setAutoCommit(false); // Start transaction
+				    // Step 2: Perform the database row deletion (Connection is inside try-with-resources to prevent memory leaks)
+				    try (Connection connection = new DBConnection().getconnection();
+				         PreparedStatement ps = connection.prepareStatement("delete from quotationregister where qureid=?")) {
 
-			            ps.setString(1, qureid);
-			            rowsAffected = ps.executeUpdate(); // Execute delete
+				        connection.setAutoCommit(false); // Start transaction
 
-			            if (rowsAffected > 0) {
-			                connection.commit(); // Commit transaction if successful
-			                log.info("DAO: Successfully deleted Quotation Register with ID: " + qureid);
-			                deletionSuccessful = true; // Set flag to true on success
-			            } else {
-			                connection.rollback(); // Rollback if no rows were affected (ID not found)
-			                log.warn("DAO: No Quotation Register with ID: " + qureid + " for deletion. "
-			                		+ "Rolling back and returning false.");
-			                // deletionSuccessful remains false
-			            }
+				        ps.setString(1, qureid);
+				        int rowsAffected = ps.executeUpdate(); // Execute delete
 
-			        } catch (SQLException e) {
-			            // Log the SQL exception details
-			            log.error("DAO: Database error during deletion of Quotation Register with ID: " + qureid + ". Error: " + e.getMessage(), e);
-			            try {
-			                // Attempt rollback on error
-			                if (e.getSQLState() != null && connection != null && !connection.getAutoCommit()) {
-			                     connection.rollback();
-			                }
-			            } catch (SQLException rollbackEx) {
-			                log.error("DAO: Error during rollback after failed deletion of Quotation Register with ID: " 
-			            + qureid + ". Error: " + rollbackEx.getMessage(), rollbackEx);
-			            }
-			            // deletionSuccessful remains false
-			        } catch (Exception e) {
-			            // Catch any other unexpected exceptions
-			            log.error("DAO: An unexpected error occurred while deleting Quotation Register with ID: " 
-			            + qureid + ". Error: " + e.getMessage(), e);
-			            // deletionSuccessful remains false
-			        }
-			        return deletionSuccessful; // Return the final status
-			    	}
+				        if (rowsAffected > 0) {
+				            connection.commit(); // Commit transaction if successful
+				            log.info("DAO: Successfully deleted Quotation Register with ID: " + qureid);
+				            deletionSuccessful = true;
+				        } else {
+				            connection.rollback(); // Rollback if no rows were affected (ID not found)
+				            log.warn("DAO: No Quotation Register row found with ID " + qureid + " for deletion. Rolling back.");
+				        }
 
+				    } catch (SQLException e) {
+				        log.error("DAO: Database error during deletion of Quotation Register with ID: " + qureid + ". Error: " + e.getMessage(), e);
+				    } catch (Exception e) {
+				        log.error("DAO: An unexpected error occurred while deleting Quotation Register with ID: " + qureid + ". Error: " + e.getMessage(), e);
+				    }
+				    
+				    return deletionSuccessful;
+				}
+				
 public QuotationRegisterBean getQuoteIncre(QuotationRegisterBean inputBean) {
+	
 	QuotationRegisterBean resultBean = new QuotationRegisterBean();
-
     String query = "select depcode, departmentname " +
                    "from departmenttype " +
                    "where depid = ?";
-
     try (Connection cn = new DBConnection().getconnection();
          PreparedStatement ps = cn.prepareStatement(query)) {
 
@@ -310,11 +396,12 @@ public QuotationRegisterBean getQuoteIncre(QuotationRegisterBean inputBean) {
                             } catch (NumberFormatException e) {
                                 number = 1; // 
                             }
-                            resultBean.setQuotationno(depCode + number);
+                            resultBean.setQuotationno(depCode+"Q"+number);
                         } else {
                             
-                            resultBean.setQuotationno(depCode + "1");
+                            resultBean.setQuotationno(depCode+"Q"+"1");
                         }
+                        
                     }
                 }
             }
@@ -323,6 +410,72 @@ public QuotationRegisterBean getQuoteIncre(QuotationRegisterBean inputBean) {
         e.printStackTrace();
     }
     return resultBean;
-}
-					
+}	
+
+public QuotationRegisterBean updateQuotationAttachment(QuotationRegisterBean bb) 
+{
+Connection c = null;
+PreparedStatement ps = null;
+QuotationRegisterBean createdBean = new QuotationRegisterBean();
+try {
+		String qureid=bb.getQureid();
+	 	String depcode=bb.getDepcode();		    
+	    String filename = bb.getOldfilename();
+	    
+	    // Base storage path matching your configuration
+	    final String UPLOAD_DIR = "/opt/stockerp/quotationrequirement/";
+
+	    // Step 1: Handle physical file deletion first while data exists
+	    if (filename != null && !filename.trim().isEmpty() && depcode != null && !depcode.trim().isEmpty()) {
+	        try {
+	            File fileToDelete = new File(UPLOAD_DIR + depcode + File.separator + filename);
+	            if (fileToDelete.exists()) {
+	                if (fileToDelete.delete()) {
+	                    log.info("DAO: Associated file deleted successfully from storage: " + fileToDelete.getAbsolutePath());
+	                } else {
+	                    log.error("DAO: Failed to delete physical file: " + fileToDelete.getAbsolutePath());
+	                }
+	            } else {
+	                log.warn("DAO: Physical file not found on disk, continuing with database record deletion: " + fileToDelete.getAbsolutePath());
+	            }
+	        } catch (Exception e) {
+	            log.error("DAO: Error trying to delete physical file: " + e.getMessage(), e);
+	        }
+	    }
+	
+    c = new DBConnection().getconnection(); 
+    
+    ps = c.prepareStatement("update quotationregister set filename=? where qureid=?");
+    
+	c.setAutoCommit(false);
+	ps.setString(1, bb.getFilename());
+	ps.setString(2, bb.getQureid());
+       
+	int rowsAffected=ps.executeUpdate();
+	if (rowsAffected > 0) {
+		c.commit();
+		createdBean.setQureid(bb.getQureid());
+		}
+	else {
+        c.rollback(); 
+         }
+   } catch (SQLException e) {
+		log.error("SQL Exception is "+e);
+	} finally {
+    
+    try {
+        if (ps != null) {
+            ps.close();
+        }
+    } catch (SQLException e) {
+    	log.error(e.getMessage());
+    }
+    if (c != null) {
+	    
+	    new DBConnection().closeConnection(c);
+	  }
+		}
+return createdBean;
+	}
+
 }

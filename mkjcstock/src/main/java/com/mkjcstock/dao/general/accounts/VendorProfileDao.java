@@ -256,7 +256,8 @@ public class VendorProfileDao {
 			}
 		} catch (SQLException e) {
 			// Log the SQL exception details
-			log.error("DAO: Database error during deletion of Business Profile with ID: " + vdrid + ". Error: "
+			log.error("DAO: Database error during deletion of "
+					+ "Business Profile with ID: " + vdrid + ". Error: "
 					+ e.getMessage(), e);
 			try {
 				// Attempt rollback on error
@@ -264,13 +265,15 @@ public class VendorProfileDao {
 					connection.rollback();
 				}
 			} catch (SQLException rollbackEx) {
-				log.error("DAO: Error during rollback after failed deletion of Business Profile with ID: " + vdrid
+				log.error("DAO: Error during rollback after failed deletion of "
+						+ "Business Profile with ID: " + vdrid
 						+ ". Error: " + rollbackEx.getMessage(), rollbackEx);
 			}
 			// deletionSuccessful remains false
 		} catch (Exception e) {
 			// Catch any other unexpected exceptions
-			log.error("DAO: An unexpected error occurred while deleting Business Profile with ID: " + vdrid + ". Error: "
+			log.error("DAO: An unexpected error occurred while deleting "
+					+ "Business Profile with ID: " + vdrid + ". Error: "
 					+ e.getMessage(), e);
 			// deletionSuccessful remains false
 		}

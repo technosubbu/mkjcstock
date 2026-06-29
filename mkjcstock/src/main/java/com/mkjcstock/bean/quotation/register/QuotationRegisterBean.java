@@ -22,7 +22,15 @@ private String status;
 private String filename;
 private String filepath;
 private String oldfilename;
+private String academystatus;
 
+
+public String getAcademystatus() {
+	return academystatus;
+}
+public void setAcademystatus(String academystatus) {
+	this.academystatus = academystatus;
+}
 public String getDatevalue() {
 	return datevalue;
 }

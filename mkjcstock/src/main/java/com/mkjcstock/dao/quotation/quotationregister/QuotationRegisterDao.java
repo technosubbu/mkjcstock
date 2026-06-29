@@ -158,6 +158,10 @@ public class QuotationRegisterDao {
 	                conditions.add("q.status = ?"); 
 	                parameters.add(bb.getStatus()); 
 	            }
+	            if(bb.getAcademystatus()!=null && !bb.getAcademystatus().isEmpty()) {
+	            	   	 conditions.add("a.status = ?"); 
+		                parameters.add(bb.getAcademystatus()); 
+	            }
 	            }
 
 	        	if (!conditions.isEmpty()) {

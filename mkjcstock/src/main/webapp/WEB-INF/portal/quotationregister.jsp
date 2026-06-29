@@ -356,11 +356,36 @@
 	</div>
 
 	<div class="card">
-	<div class="card-header"><div class="card-tools form-inline">
+	<div class="card-header">
+	
+	<div class="card-tools form-inline">
 				
 				<div class="form-group">
-						<label for="setclassname">Departments</label>
-						<select class="form-control" id="setclassname" name="setclassname"  required>
+						<label for="academicyear">Academic Year</label>
+						<select
+								class="form-control" id="acayr" name="acayr">
+								<option value="">Select Any One</option>
+								<%
+								AcademicYearService acaYearService = new AcademicYearService();
+								AcademicYearBean rbean = new AcademicYearBean();
+								String activestatus = "active";
+
+								List<AcademicYearBean> rlistBean = acaYearService.getStatusBasedAcademicYearList(activestatus);
+								Iterator<AcademicYearBean> racairb = rlistBean.listIterator();
+								while (racairb.hasNext()) {
+									AcademicYearBean sbd = new AcademicYearBean();
+									sbd = (AcademicYearBean) racairb.next();
+								%>
+								<option value="<%=sbd.getAcadid()%>"><%=sbd.getAcademicyear()%></option>
+								<%
+								}
+								%>
+							</select>
+					</div>
+				
+				<div class="form-group">
+						<label for="getdept">Departments</label>
+						<select class="form-control" id="getdept" name="getdept"  required>
                         <option value="">Select Any One</option>
                         <%
 								DepartmentSettingsService depService = new DepartmentSettingsService();
@@ -408,6 +433,7 @@
 					<%
 					QuotationRegisterService service = new QuotationRegisterService();
 					QuotationRegisterBean quoteBean = new QuotationRegisterBean();
+					quoteBean.setAcademystatus("active");
 					List<QuotationRegisterBean> l = service.getAllQuotationNumberlist(quoteBean);
 					Iterator<QuotationRegisterBean> itr = l.listIterator();
 					while (itr.hasNext()) {

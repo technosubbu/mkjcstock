@@ -4597,6 +4597,39 @@ function updatequoatefile() {
 	    $("#pdfModal").modal("show");
 	});
 	
+	function getclabaconcesfee() {
+
+		    let setclaid = $("#setclassname").val();
+
+		    if (!setclaid) {
+		        alert("Please select a class");
+		        return;
+		    }
+
+		    $.ajax({
+		        url: "GetConcessionFeeDetailsBasedonParameter",
+		        type: "GET",
+		        data: { setclaid: setclaid },
+		        success: function (html) {
+		            //  Replace ALL existing rows
+		            $("#tbodyid").html(html);
+		        },
+		        error: function () {
+		            alert("Error loading details");
+		        }
+		    });
+		}
+		
+		function loadallclassconcessfees() {
+		    $.ajax({
+		        url: "GetConcessionFeeDetailsBasedonParameter",
+		        type: "GET",
+		        success: function (html) {
+		            $("#tbodyid").html(html);
+		        }
+		    });
+		}
+	
 	$(document).ready(function() {
 		$(document).off("click", "#villageortown").on("click", "#villageortown", function(e) {
 

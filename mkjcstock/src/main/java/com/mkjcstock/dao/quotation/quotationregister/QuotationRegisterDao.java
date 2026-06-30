@@ -122,6 +122,7 @@ public class QuotationRegisterDao {
 		public List<QuotationRegisterBean> getAllQuotationNumberlist(QuotationRegisterBean bb) {
 			
 	        List<QuotationRegisterBean> baseClasses = new ArrayList<>();
+	        
 	        StringBuilder sqlBuilder = new StringBuilder("select q.qureid,q.acadid,q.depid,q.romid,"
 	        		+ "q.rpid,q.quotationno as quoteno,q.totalamount as totamt,q.username,q.description,"
 	        		+ "q.status,r.roomnumber as roomnumber,rp.roompurpose as purposeofroom,d.depcode,q.filename,"
@@ -130,6 +131,7 @@ public class QuotationRegisterDao {
 	        		+ " from quotationregister as q join purposeofroom as rp on rp.rpid=q.rpid "
 	        		+ "join room as r on r.romid=q.romid join departmenttype as d on d.depid=q.depid "
 	        		+ "join academicyear as a on a.acadid=q.acadid");
+	        
 	        List<String> conditions = new ArrayList<>();
 	        List<Object> parameters = new ArrayList<>();
 
@@ -162,6 +164,11 @@ public class QuotationRegisterDao {
 	            	   	 conditions.add("a.status = ?"); 
 		                parameters.add(bb.getAcademystatus()); 
 	            }
+	                        
+	            if(bb.getDepid()!=null && !bb.getDepid().isEmpty()) {
+           	   	 conditions.add("q.depid = ?"); 
+	                parameters.add(bb.getDepid()); 
+           }
 	            }
 
 	        	if (!conditions.isEmpty()) {
@@ -361,60 +368,63 @@ public class QuotationRegisterDao {
 				    return deletionSuccessful;
 				}
 				
-public QuotationRegisterBean getQuoteIncre(QuotationRegisterBean inputBean) {
-	
-	QuotationRegisterBean resultBean = new QuotationRegisterBean();
-    String query = "select depcode, departmentname " +
-                   "from departmenttype " +
-                   "where depid = ?";
-    try (Connection cn = new DBConnection().getconnection();
-         PreparedStatement ps = cn.prepareStatement(query)) {
+				public QuotationRegisterBean getQuoteIncre(QuotationRegisterBean inputBean) {
+				    
+				    QuotationRegisterBean resultBean = new QuotationRegisterBean();
+				    String query = "select depcode, departmentname " +
+				                   "from departmenttype " +
+				                   "where depid = ?";
+				    try (Connection cn = new DBConnection().getconnection();
+				         PreparedStatement ps = cn.prepareStatement(query)) {
 
-        ps.setString(1, inputBean.getDepid());
+				        ps.setString(1, inputBean.getDepid());
 
-        try (ResultSet rs = ps.executeQuery()) {
-            if (rs.next()) {
-                String depCode = rs.getString("depcode");  
-                String depName = rs.getString("departmentname");
+				        try (ResultSet rs = ps.executeQuery()) {
+				            if (rs.next()) {
+				                String depCode = rs.getString("depcode");  
+				                String depName = rs.getString("departmentname");
 
-                resultBean.setDepcode(depCode);
-                resultBean.setDepartment(depName);
+				                resultBean.setDepcode(depCode);
+				                resultBean.setDepartment(depName);
 
-                String quoteNoQuery =
-                        "select quotationno " +
-                        "from quotationregister " +
-                        "where quotationno like ? " +
-                        "order by cast(substring(quotationno, length(?) + 1) as unsigned) desc " +
-                        "limit 1";
-                try (PreparedStatement ps1 = cn.prepareStatement(quoteNoQuery)) {
-                    ps1.setString(1, depCode + "%");
-                    ps1.setString(2, depCode);
+				                // Added 'Q' to the prefix variable for easier reuse
+				                String prefix = depCode + "Q"; 
 
-                    try (ResultSet rs1 = ps1.executeQuery()) {
-                        if (rs1.next()) {
-                            String lastCode = rs1.getString("quotationno");
-                            String numberPart = lastCode.substring(depCode.length());
-                            int number;
-                            try {
-                                number = Integer.parseInt(numberPart) + 1;
-                            } catch (NumberFormatException e) {
-                                number = 1; // 
-                            }
-                            resultBean.setQuotationno(depCode+"Q"+number);
-                        } else {
-                            
-                            resultBean.setQuotationno(depCode+"Q"+"1");
-                        }
-                        
-                    }
-                }
-            }
-        }
-    } catch (SQLException e) {
-        e.printStackTrace();
-    }
-    return resultBean;
-}	
+				                String quoteNoQuery =
+				                        "select quotationno " +
+				                        "from quotationregister " +
+				                        "where quotationno like ? " +
+				                        "order by cast(substring(quotationno, length(?) + 1) as unsigned) desc " +
+				                        "limit 1";
+				                        
+				                try (PreparedStatement ps1 = cn.prepareStatement(quoteNoQuery)) {
+				                    ps1.setString(1, prefix + "%"); // Matches DEPCODEQ%
+				                    ps1.setString(2, prefix);      // Strips DEPCODEQ to sort properly
+
+				                    try (ResultSet rs1 = ps1.executeQuery()) {
+				                        if (rs1.next()) {
+				                            String lastCode = rs1.getString("quotationno");
+				                            // Substring starts after "DEPCODEQ"
+				                            String numberPart = lastCode.substring(prefix.length());
+				                            int number;
+				                            try {
+				                                number = Integer.parseInt(numberPart) + 1;
+				                            } catch (NumberFormatException e) {
+				                                number = 1; 
+				                            }
+				                            resultBean.setQuotationno(prefix + number);
+				                        } else {
+				                            resultBean.setQuotationno(prefix + "1");
+				                        }
+				                    }
+				                }
+				            }
+				        }
+				    } catch (SQLException e) {
+				        e.printStackTrace();
+				    }
+				    return resultBean;
+				}	
 
 public QuotationRegisterBean updateQuotationAttachment(QuotationRegisterBean bb) 
 {

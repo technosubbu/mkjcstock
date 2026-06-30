@@ -12,7 +12,6 @@ import org.apache.logging.log4j.Logger;
 import com.mkjcstock.bean.quotation.register.QuotationRegisterBean;
 import com.mkjcstock.service.quotation.quotationregister.QuotationRegisterService;
 
-
 @WebServlet("/DeleteQuotationRegisterSettings")
 public class DeleteQuotationRegisterSettings extends HttpServlet {
     private static final long serialVersionUID = 1L;
@@ -66,17 +65,16 @@ public class DeleteQuotationRegisterSettings extends HttpServlet {
 
             // Determine message based on the service result
             if (overallDeletionSuccess) {
-                log.info("Controller: Stock User Name deleted successfully. IDs: " + idsToProcess);
-                request.getSession().setAttribute("delmessage", "Stock User Name deleted successfully.");
+                log.info("Controller: Quotation deleted successfully. IDs: " + idsToProcess);
+                request.getSession().setAttribute("delmessage", "Quotation deleted successfully.");
             } else {
-                log.warn("Controller: Some or all Stock User Name failed to delete. IDs: " + idsToProcess);
-                request.getSession().setAttribute("delmessage", "Stock User Name deletion failed.");
+                log.warn("Controller: Some or all Quotation failed to delete. IDs: " + idsToProcess);
+                request.getSession().setAttribute("delmessage", "Quotation deletion failed.");
             }
 
         } catch (Exception e) { // Catch any unexpected runtime exceptions
-            log.error("Controller: An unexpected error occurred during Stock User Name deletion: " + e.getMessage(), e);
-            request.getSession().setAttribute("delmessage", "Stock User"
-            		+ " Name unable to delete due to an error.");
+            log.error("Controller: An unexpected error occurred during Quotation deletion: " + e.getMessage(), e);
+            request.getSession().setAttribute("delmessage", "Quotation unable to delete due to an error.");
         } finally {
             // Always perform the forward here, and only here
             // This ensures that regardless of success or failure, the page is displayed
@@ -85,7 +83,7 @@ public class DeleteQuotationRegisterSettings extends HttpServlet {
             } catch (ServletException | IOException e) {
                 // Log this as a critical error, as the user won't get a proper response
                 log.fatal("FATAL ERROR: Failed to forward to JSP after "
-                		+ "Stock User Name processing: " + e.getMessage(), e);
+                		+ "Quotation deletion processing: " + e.getMessage(), e);
             }
         }
     }

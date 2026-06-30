@@ -108,15 +108,7 @@ if (getdelmessage !=null) {
        </button>
 </div>
 </div>
-            <div class="card-tools">
-<div class="col" id="adddept">
-    <button type="button" class="btn btn-light" id="downloadacademicyearExcel">
-                    <i class="fas fa-file-excel"></i> 
-                    EXCEL
-                  
-       </button>
-       
-</div>
+           
 </div>  -->   
 
 <!-- <div class="card-tools">
@@ -127,7 +119,16 @@ if (getdelmessage !=null) {
        </button>
 </div>
 </div> -->
- 
+  <div class="card-tools">
+<div class="col" id="adddept">
+    <button type="button" class="btn btn-light" onclick="vendorprofiledown()">
+                    <i class="fas fa-file-excel"></i> 
+                    EXCEL
+                  
+       </button>
+       
+</div>
+</div>
 <div class="card-tools">
 <div class="col" id="adddept">
     <button type="button" class="btn btn-primary" data-toggle="modal" 

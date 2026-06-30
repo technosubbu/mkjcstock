@@ -243,16 +243,12 @@ AcademicYearBean sb=(AcademicYearBean)itr.next();
             </form>
               </div>
               </div>
-          
-            </div>
-          
+ 				</div>
 <%} 
     else
     {
-        
         HttpSession session1 = request.getSession();
         session1.removeAttribute("username");
-        
         session1.invalidate();
         response.sendRedirect(request.getContextPath());
     

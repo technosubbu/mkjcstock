@@ -155,14 +155,14 @@
 </div>
 </div>  -->
 
-					<!-- <div class="card-tools">
+					<div class="card-tools">
 <div class="col" id="adddept">
-    <button type="button" class="btn btn-light" onclick="downstockuserreport()">
+    <button type="button" class="btn btn-light" onclick="downquotereport()">
                     <i class="fas fa-file-pdf"></i> 
                   PDF
        </button>
 </div>
-</div> -->
+</div>
 
 					<div class="card-tools">
 						<div class="col" id="adddept">
@@ -361,20 +361,20 @@
 	<div class="card-tools form-inline">
 				
 				<div class="form-group">
-						<label for="academicyear">Academic Year</label>
+						<label for="tacayr">Academic Year</label>
 						<select
-								class="form-control" id="acayr" name="acayr">
+								class="form-control" id="tacayr" name="tacayr">
 								<option value="">Select Any One</option>
 								<%
-								AcademicYearService acaYearService = new AcademicYearService();
-								AcademicYearBean rbean = new AcademicYearBean();
-								String activestatus = "active";
+								AcademicYearService ayservice = new AcademicYearService();
+								AcademicYearBean aybean = new AcademicYearBean();
+								
 
-								List<AcademicYearBean> rlistBean = acaYearService.getStatusBasedAcademicYearList(activestatus);
-								Iterator<AcademicYearBean> racairb = rlistBean.listIterator();
-								while (racairb.hasNext()) {
+								List<AcademicYearBean> rlBean = ayservice.getAcademicYearList();
+								Iterator<AcademicYearBean> iraay = rlBean.listIterator();
+								while (iraay.hasNext()) {
 									AcademicYearBean sbd = new AcademicYearBean();
-									sbd = (AcademicYearBean) racairb.next();
+									sbd = (AcademicYearBean) iraay.next();
 								%>
 								<option value="<%=sbd.getAcadid()%>"><%=sbd.getAcademicyear()%></option>
 								<%
@@ -384,8 +384,8 @@
 					</div>
 				
 				<div class="form-group">
-						<label for="getdept">Departments</label>
-						<select class="form-control" id="getdept" name="getdept"  required>
+						<label for="tgetdept">Departments</label>
+						<select class="form-control" id="tgetdept" name="tgetdept"  required>
                         <option value="">Select Any One</option>
                         <%
 								DepartmentSettingsService depService = new DepartmentSettingsService();
@@ -405,8 +405,8 @@
                         </select>
 					</div>
 					
-					<div class="form-group"><button class="btn btn-info" onclick="getclabaconcesfee()">GET DETAILS</button></div>
-					<div class="form-group"><button type="button" class="btn btn-secondary" onclick="loadallclassconcessfees()">
+					<div class="form-group"><button class="btn btn-info" onclick="getacaddepdetails()">GET DETAILS</button></div>
+					<div class="form-group"><button type="button" class="btn btn-secondary" onclick="loadallacaddept()">
     SHOW ALL
 </button></div>
 				</div></div>
@@ -419,7 +419,7 @@
 						<th>SI. NO.</th>
 						<th>ACA. YEAR</th>
 						<th>DEPARTMENT</th>
-						<th>ROOM</th>
+						<th>ROOM (Room Purpose)</th>
 						<th>QUOTATION NO</th>
 						<th>TOTAL AMOUNT</th>
 						<th>ACTION</th>
@@ -446,7 +446,7 @@
 						<td><%=sbean.getAcademicyear()%></td>
 
 						<td><%=sbean.getDepartment()%></td>
-						<td title="<%=sbean.getRoompurpose()%>"><%=sbean.getRoomnumber()%></td>
+						<td><%=sbean.getRoomnumber()%> (<%=sbean.getRoompurpose()%>)</td>
 						<td> 
     <a href="javascript:void(0)" 
        class="view-pdf-btn"

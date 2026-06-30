@@ -14,7 +14,6 @@ import com.google.gson.Gson;
 import com.mkjcstock.bean.quotation.register.QuotationRegisterBean;
 import com.mkjcstock.service.quotation.quotationregister.QuotationRegisterService;
 
-
 @WebServlet("/GetQuoteNo")
 public class GetQuoteNo extends HttpServlet {
 	private static final long serialVersionUID = 1L;

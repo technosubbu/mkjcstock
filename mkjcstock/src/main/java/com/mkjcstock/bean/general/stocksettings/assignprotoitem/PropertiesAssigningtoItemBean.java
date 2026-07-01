@@ -4,6 +4,9 @@ public class PropertiesAssigningtoItemBean {
 	
 private String prosid;	
 private String gitpid;
+private String depid;
+private String departmentname;
+private String iadpid;
 private String propertyname;
 private String propertydescription;
 private String propertystatus;
@@ -93,6 +96,24 @@ public String getStatus() {
 }
 public void setStatus(String status) {
 	this.status = status;
+}
+public String getDepid() {
+	return depid;
+}
+public void setDepid(String depid) {
+	this.depid = depid;
+}
+public String getDepartmentname() {
+	return departmentname;
+}
+public void setDepartmentname(String departmentname) {
+	this.departmentname = departmentname;
+}
+public String getIadpid() {
+	return iadpid;
+}
+public void setIadpid(String iadpid) {
+	this.iadpid = iadpid;
 }
 
 }

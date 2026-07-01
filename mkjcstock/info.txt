@@ -70,3 +70,11 @@ createdat datetime,
 foreign key(depid) references departmenttype(depid),foreign key(rpid) references purposeofroom(rpid),
 foreign key(acadid) references academicyear(acadid),foreign key(romid) references room(romid));
 
+create table quoteprep(qupre int(8)primary key auto_increment not null,qureid int(3),acadid int(3),
+depid int(3),datevalue date,genitemid int(8),gitpid int(4),totalamount double(19,2),
+description varchar(300), status varchar(30),username varchar(30),createdat datetime,
+foreign key(depid) references departmenttype(depid),
+foreign key(acadid) references academicyear(acadid),foreign key(qureid) references quotationregister(qureid),
+foreign key(genitemid) references genericitem(genitemid),foreign key(gitpid) references genericitemproperties(gitpid));
+
+

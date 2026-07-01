@@ -273,4 +273,48 @@ public class PropertiesSetupItemDao {
 		return deletionSuccessful; // Return the final status
 	}
 
+	public List<PropertiesAssigningtoItemBean> getAllGenItemProperties(PropertiesAssigningtoItemBean bb) {
+		List<PropertiesAssigningtoItemBean> baseClasses = new ArrayList<>();
+		StringBuilder sqlBuilder = new StringBuilder("select ps.prosid,gp.gitpid,gp.propertyname,"
+				+"gp.status,gp.username from propertysetup as ps "
+				+ "inner join assitemsettodept as a on a.genitemid=ps.genitemid "
+				+ "inner join genericitemproperties as gp on gp.gitpid=ps.gitpid ");
+		List<String> conditions = new ArrayList<>();
+		List<Object> parameters = new ArrayList<>();
+		if (bb != null) {
+				if (bb.getIadpid() != null && !bb.getIadpid().isEmpty()) {
+				conditions.add("a.iadpid = ?");
+				parameters.add(bb.getIadpid());
+			}
+		}
+		if (!conditions.isEmpty()) {
+			sqlBuilder.append(" where ").append(String.join(" and ", conditions));
+			// System.out.println("Final SQL: " + sqlBuilder.toString());
+			// System.out.println("Parameters: " + parameters);
+		}
+		try (Connection cn = new DBConnection().getconnection();
+			PreparedStatement s = cn.prepareStatement(sqlBuilder.toString())) {
+			
+			for (int i = 0; i < parameters.size(); i++) {
+				s.setObject(i + 1, parameters.get(i));
+			}
+			
+			try (ResultSet rs = s.executeQuery()) {
+				while (rs.next()) {
+					PropertiesAssigningtoItemBean currentBb = new PropertiesAssigningtoItemBean();
+					currentBb.setProsid(rs.getString("ps.prosid"));
+					currentBb.setGitpid(rs.getString("gp.gitpid"));
+					currentBb.setPropertyname(rs.getString("gp.propertyname"));
+					currentBb.setStatus(rs.getString("gp.status"));
+					currentBb.setUsername(rs.getString("gp.username"));
+					
+					baseClasses.add(currentBb);
+				}
+			}
+		} catch (SQLException e) {
+			log.error("Error retrieving complete list(filter applied): "
+					+ e.getMessage());
+		}
+		return baseClasses;
+	}
 }

@@ -12,7 +12,6 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
 import com.mkjcstock.bean.general.stocksettings.genericitem.GenericItemSettingsBean;
-import com.mkjcstock.bean.general.userprofilesettings.StockUserProfileBean;
 import com.mkjcstock.dao.connection.DBConnection;
 import com.mkjcstock.exception.DatabaseConnectionException;
 
@@ -284,4 +283,6 @@ public class GenItemSettingsDao {
 		}
 		return updateSuccessfulm;
 		}
+	
+	
 }

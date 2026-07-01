@@ -14,6 +14,7 @@ import org.apache.logging.log4j.Logger;
 import com.mkjcstock.bean.general.stocksettings.assignitemtodepartment.AssignGenItemtoDeptBean;
 import com.mkjcstock.dao.connection.DBConnection;
 
+
 public class AssignGenItetoDeptDao {
 
 	final static Logger log = LogManager.getLogger(AssignGenItetoDeptDao.class);
@@ -272,5 +273,43 @@ public class AssignGenItetoDeptDao {
 			// deletionSuccessful remains false
 		}
 		return deletionSuccessful; // Return the final status
+	}
+	
+public List<AssignGenItemtoDeptBean> searchGenItems(String itemname,String depid) {
+		
+	    List<AssignGenItemtoDeptBean> list = new ArrayList<>();
+	    
+	    String sql;
+	   
+	    sql ="select a.iadpid,g.genitemid,g.genitem,g.photo,d.departmentname,d.depcode from assitemsettodept as a "
+	    		+ "join genericitem as g on g.genitemid=a.genitemid join departmenttype as d on d.depid=a.depid "
+	    		+ "where a.depid=? and g.genitem like ? or g.genitem like CONCAT('% ', ?) LIMIT 5";
+	    
+		/*
+		 * sql = "select genitemid, genitem, photo from genericitem " +
+		 * "where genitem LIKE ? OR genitem LIKE CONCAT('% ', ?) LIMIT 5";
+		 */
+	   
+	    try (Connection cn = new DBConnection().getconnection();
+	         PreparedStatement ps = cn.prepareStatement(sql)) {
+	    	
+	    	ps.setString(1,depid);
+	        ps.setString(2, itemname + "%");
+	        ps.setString(3, itemname + "%");
+	        try (ResultSet rs = ps.executeQuery()) {
+	            while (rs.next()) {
+	            	AssignGenItemtoDeptBean bean = new AssignGenItemtoDeptBean();
+	                bean.setGenitemid(rs.getString("g.genitemid"));
+	                bean.setDepcode(rs.getString("d.depcode"));
+	                bean.setGenitemname(rs.getString("g.genitem"));
+	                bean.setPhoto(rs.getString("g.photo")); 
+	                bean.setIadpid(rs.getString("a.iadpid"));
+	                list.add(bean);
+	            }
+	        }
+	    } catch (Exception e) {
+	        e.printStackTrace();
+	    }
+	    return list;
 	}
 }

@@ -7,6 +7,7 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
 import com.mkjcstock.bean.general.stocksettings.assignitemtodepartment.AssignGenItemtoDeptBean;
+import com.mkjcstock.bean.general.stocksettings.genericitem.GenericItemSettingsBean;
 import com.mkjcstock.dao.general.stocksettings.assgenittodept.AssignGenItetoDeptDao;
 
 public class AssignGenItemDeptService {
@@ -113,5 +114,7 @@ public boolean deleteAssignedItemintoDept(AssignGenItemtoDeptBean bbean)
     }
     return allDeletionsSuccessful; // Return overall status
 }
-
+public List<AssignGenItemtoDeptBean> searchGenItems(String itemname,String depid) {
+    return dao.searchGenItems(itemname,depid);
+}
 }

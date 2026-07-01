@@ -925,8 +925,7 @@
     <servlet-name>GenerateQuotationReport</servlet-name>
     <url-pattern>/portal/GenerateQuotationReport</url-pattern>
   </servlet-mapping>
-   
-   
+      
    <servlet>
     <description></description>
     <display-name>VendorProfileExcel</display-name>
@@ -936,6 +935,28 @@
   <servlet-mapping>
     <servlet-name>VendorProfileExcel</servlet-name>
     <url-pattern>/portal/VendorProfileExcel</url-pattern>
+  </servlet-mapping>
+    
+  <servlet>
+    <description></description>
+    <display-name>SearchGenericItem</display-name>
+    <servlet-name>SearchGenericItem</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.stocksettings.genitemtodept.SearchGenericItem</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>SearchGenericItem</servlet-name>
+    <url-pattern>/portal/SearchGenericItem</url-pattern>
+  </servlet-mapping>
+    
+  <servlet>
+    <description></description>
+    <display-name>GetGenItemProperDetails</display-name>
+    <servlet-name>GetGenItemProperDetails</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.stocksettings.proassigntoitem.GetGenItemProperDetails</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>GetGenItemProperDetails</servlet-name>
+    <url-pattern>/portal/GetGenItemProperDetails</url-pattern>
   </servlet-mapping>
    
 </web-app>

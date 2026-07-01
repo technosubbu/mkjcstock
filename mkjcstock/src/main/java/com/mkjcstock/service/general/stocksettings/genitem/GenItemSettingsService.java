@@ -10,6 +10,7 @@ import com.mkjcstock.bean.general.stocksettings.genericitem.GenericItemSettingsB
 import com.mkjcstock.dao.general.stocksettings.genitem.GenItemSettingsDao;
 import com.mkjcstock.exception.DatabaseConnectionException;
 
+
 public class GenItemSettingsService {
 	
 	final static Logger log = LogManager.getLogger(GenItemSettingsService.class);
@@ -168,4 +169,7 @@ public boolean updateGenItemImage(GenericItemSettingsBean bb) {
     }
     return updateResult;
 }
+
+
+
 }

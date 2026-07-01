@@ -464,10 +464,10 @@ if(cokname==null)
                 </a>
                 </li>
                 
-                <li class="nav-item" id="">
+                <li class="nav-item" id="quoteprep">
                 <a href="#" class="nav-link">
                     <i class="far fa-circle nav-icon"></i>
-                  <p>1</p>
+                  <p>QUOTATION PREPARATIONS</p>
                 </a>
                 </li>
             </ul>

@@ -113,4 +113,9 @@ public boolean deleteAssignGenericItemPropertyName(PropertiesAssigningtoItemBean
     return allDeletionsSuccessful; // Return overall status
 }
 
+public List<PropertiesAssigningtoItemBean> getAllGenItemProperties(PropertiesAssigningtoItemBean bbean)
+{
+	return dao.getAllGenItemProperties(bbean);
+}
+
 }

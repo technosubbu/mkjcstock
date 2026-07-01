@@ -1081,7 +1081,6 @@ function createfloor() {
 
 function updatefloor(value) {
 	var depid = value;
-
 	$.ajax({
 		url: "portal/UpdateAcademicFileHandler", // This targets your servlet
 		type: "POST",
@@ -2974,7 +2973,6 @@ function downdepartreport() {
 	});
 }
 
-
 function downstockuserreport() {
 	$.ajax({
 		url: "GenerateStockUserReport",
@@ -4543,7 +4541,6 @@ function updatequoatefile() {
 		return false;
 	}
 	if (qureid === 'null' || qureid === '' || qureid === null) {
-
 		{
 			alert('Refresh the page and try again.');
 		}
@@ -4593,17 +4590,18 @@ function getacaddepdetails() {
 
 	// Runs if either acayearid OR depid has a value
 	if (acayearid || depid) {
-	    console.log("Proceeding with available filters...");
-	    // Put your AJAX or data loading function here
+		console.log("Proceeding with available filters...");
+		// Put your AJAX or data loading function here
 	} else {
-	    alert("Please select at least one filter to proceed.");
+		alert("Please select at least one filter to proceed.");
 	}
 	$.ajax({
 		url: "GetRequirmentFileDetails",
 		type: "GET",
-		data: { gacadid: acayearid,
-				gdepid:depid
-		 },
+		data: {
+			gacadid: acayearid,
+			gdepid: depid
+		},
 		success: function(html) {
 			//  Replace ALL existing rows
 			$("#tbodyid").html(html);
@@ -4658,21 +4656,183 @@ function downquotereport() {
 }
 
 
-    function vendorprofiledown()
-	{
-        console.log("Button clicked!"); // Check if this logs
-        
-        // Debug contextPath
-        if (typeof contextPath !== 'undefined') {
-			
-            console.log("URL:", contextPath + '/VendorProfileExcel');
-            window.location.href = contextPath + '/VendorProfileExcel';
-        } else {
-            console.error("contextPath is not defined!");
-        }
-    }
+function vendorprofiledown() {
+	console.log("Button clicked!"); // Check if this logs
 
+	// Debug contextPath
+	if (typeof contextPath !== 'undefined') {
+
+		console.log("URL:", contextPath + '/VendorProfileExcel');
+		window.location.href = contextPath + '/VendorProfileExcel';
+	} else {
+		console.error("contextPath is not defined!");
+	}
+}
+
+$(document).ready(function() {
+	$(document).off("click", "#quoteprep").on("click", "#quoteprep", function(e) {
+		e.preventDefault();
+		$.ajax({
+			url: "portal/JSPFileHandler",
+			type: "GET",
+			data: { page: "quotepreparation" },
+			success: function(result) {
+				$(".content-wrapper").html(result);
+			},
+			error: function(xhr, status, error) {
+				if (xhr.status === 403) {
+					alert("Security Error: You are not authorized.");
+				} else {
+					alert("An unexpected error occurred. Please try again.");
+				}
+			}
+		});
+	});
+});
+
+function changesomevalue() {
+	$('#selected-display').hide();
+	$('#sel-img').hide();
+	$('#itemNameInput').val('');
+	$('#totamt').val("0");
+	$('#ratevalue').val("0");
+	$('#stockvalue').val("");
+}
+function clearrateandtotamount() {
+	$('#totamt').val("0");
+	$('#ratevalue').val("0");
+}
+function dchecktotalamount(amount) {
+	let gramvalue;
+	let calculations;
+	let finalstockvalue;
+
+	let itemid = $('#hidden-itemid').val();
+	let stockValue = $('#stockvalue').val();
+	let unit = $('#unitLabel').text();
+	let finalunitvalue = stockValue + ' ' + unit;
+	let rate = $('#ratevalue').val();
+
+	function isEmpty(v) {
+		return v === undefined || v === null || v === '' || v === 'null' || Number(v) === 0;
+	}
+
+	// clear previous highlights
+	$('.green-border').removeClass('green-border');
+
+	// validation rules (easy to maintain)
+	const checks = [
+
+		{ val: itemid, id: '#radiobutton', msg: 'Select proper Item' },
+		{ val: stockValue, id: '#stockvalue', msg: 'Enter valid stock unit with quantity' },
+
+	];
+
+	// loop and validate
+	for (const check of checks) {
+		if (isEmpty(check.val)) {
+			alert(check.msg);
+			const $el = $(check.id);
+			$el.addClass('green-border').focus();
+
+			// smooth scroll to invalid element
+			$('html, body').animate({
+				scrollTop: $el.offset().top - 100 // adjust offset for header
+			}, 400);
+
+			return false; // stop validation here
+		}
+	}
+
+	// === If validations pass ===
+	$('#radiobutton, #stockvalue, #ratevalue').removeClass('green-border');
+
+	let convertstockvalue = parseFloat(stockValue);
+	let amountval = parseFloat(amount);
+
+	if (unit === 'gms') {
+		gramvalue = (convertstockvalue / 1000).toFixed(3);
+		calculations = gramvalue * amountval;
+
+	}
+	else {
+		calculations = convertstockvalue * amountval;
+	}
+
+	finalstockvalue = calculations;
+	let ratevalue = parseFloat(rate);
+	// $('#totamt').val(calculations);
+
+	if (ratevalue === 0.0 || rate === null || rate === "") {
+		$('#totamt').val("0");
+
+	}
+	else {
+		$('#totamt').val(calculations.toFixed(2));
+
+	}
+}
+
+
+$(document).ready(function() {
+  // Targets the specific ID on mouse entering and leaving
+  $('#sel-img').on('mouseenter', function() {
+    $(this).addClass('zoom-active');
+  }).on('mouseleave', function() {
+    $(this).removeClass('zoom-active');
+  });
+});
+
+
+$(document)
+    .off('click', '.autocomplete-item')
+    .on('click', '.autocomplete-item', function () {
+		
+		let depid=$('#tgetdept').val();
+		let itemid=$('#hidden-itemid').val();
 	
+		$.ajax({
+		    url: 'portal/GetGenItemProperDetails',
+		    type: 'GET',
+		    dataType: 'json',
+		    data: {
+		        depid: depid,
+				giadpid:itemid
+		    },
+			success: function(data) {
+	   				var html = '<table class="table table-bordered">';
+					html += '<thead><tr><th width="35%">Property</th><th>Value</th></tr></thead><tbody>';
+
+					$.each(data, function(index, item) {
+
+					    html += `
+					        <tr>
+					            <td>${item.propertyname}</td>
+					            <td>
+					                <input type="text"
+					                       class="form-control propertyValue"
+					                       data-prosid="${item.prosid}"
+					                       data-gitpid="${item.gitpid}">
+					            </td>
+					        </tr>
+					    `;
+
+					});
+
+					html += '</tbody></table>';
+
+					$("#propertyContainer").html(html);
+			},
+		
+			error: function(xhr, status, error) {
+				if (xhr.status === 403) {
+					alert("Security Error: You are not authorized.");
+				} else {
+					alert("An unexpected error occurred. Please try again.");
+				}
+			}
+		});
+	});
 
 
 $(document).ready(function() {

@@ -11,6 +11,8 @@ private String depcode;
 private String username;
 private String description;
 private String status;
+private String photo;
+
 
 public String getIadpid() {
 	return iadpid;
@@ -65,6 +67,12 @@ public String getUsername() {
 }
 public void setUsername(String username) {
 	this.username = username;
+}
+public String getPhoto() {
+	return photo;
+}
+public void setPhoto(String photo) {
+	this.photo = photo;
 }
 
 }

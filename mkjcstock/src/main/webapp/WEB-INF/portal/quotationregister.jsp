@@ -218,7 +218,6 @@
 								AcademicYearService acaYearService = new AcademicYearService();
 								AcademicYearBean rbean = new AcademicYearBean();
 								String activestatus = "active";
-
 								List<AcademicYearBean> rlistBean = acaYearService.getStatusBasedAcademicYearList(activestatus);
 								Iterator<AcademicYearBean> racairb = rlistBean.listIterator();
 								while (racairb.hasNext()) {
@@ -230,7 +229,6 @@
 								}
 								%>
 							</select>
-
 						</div>
 
 						<div class="form-group">

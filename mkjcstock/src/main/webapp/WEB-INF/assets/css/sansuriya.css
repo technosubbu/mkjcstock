@@ -177,3 +177,18 @@ input.form-control:disabled.highlight {
     background: #fff;
     padding: 3px;
 }
+
+
+/* Base image styling with a smooth animation transition */
+#sel-img {
+  width: 500%;
+  height: 500%;
+  object-fit: cover;
+  transition: transform 0.3s ease; 
+}
+
+/* The active zoom class that jQuery triggers */
+.zoom-active {
+  transform: scale(2.0); /* Magnifies the image to 200% */
+  transform-origin: 50% 50%;
+}

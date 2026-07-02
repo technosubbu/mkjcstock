@@ -90,38 +90,21 @@
 	String getgstbillno = (gstbillno == null) ? "not set" : gstbillno;
 	String getcgst = (cgst == null) ? "not set" : cgst;
 	String getsgst = (sgst == null) ? "not set" : sgst;
-	String message = "";
-	String errormessage = "";
-	String umessage = "";
-	String gdelmessage = "";
+	String message="";
+	String errormessage="";
+	String umessage="";
+	String delmessage="";
 	String successMessage="";
 	String errorMessage="";
 	String getdelmessage="";
-	String filetoview = request.getParameter("filepathtoview");
-	String geterror = request.getParameter("error");
+	String geterror=request.getParameter("error");
 	String getmessage = request.getParameter("message");
-	String updatemessage = request.getParameter("updatemess");
-	String delmessage = request.getParameter("delmessage");
-	String billnovalue = request.getParameter("billno");
-	String datevalueget = request.getParameter("datevalue");
+	String updatemessage=request.getParameter("updatemess");
+	
 	successMessage = (String) session.getAttribute("successMessage");
 	errorMessage = (String) session.getAttribute("errorMessage");
 	getdelmessage = (String) session.getAttribute("delmessage");
-	if (getmessage != "" & getmessage != null) {
-		message = getmessage + "  Added Successfully   ............";
-	}
-	if (geterror != "" & geterror != null) {
-		errormessage = geterror + " Profile or GST No or Licence No already exist";
-	}
-	if (updatemessage != "" & updatemessage != null) {
-		umessage = "Profile updated Successfully   ............";
-	}
-	if (updatemessage == "" & updatemessage == null) {
-		message = "failed";
-	}
-	if (delmessage != "" & delmessage != null) {
-		gdelmessage = "Profile deleted Successfully";
-	}
+	
 	if (successMessage !=null) {
 		message = successMessage;
 		session.removeAttribute("successMessage");
@@ -137,57 +120,38 @@
 	}
 	%>
 
-	<%
-	if (message != "") {
-	%>
-	<div class="alert alert-success" id="success-alert">
-		<button type="button" class="close" data-dismiss="alert">x</button>
-		<strong>Success! </strong>
-		<%=message%>
-	</div>
-	<%
-	}
-	%>
-
-	<%
-	if (errormessage != "") {
-	%>
-	<div class="alert alert-warning" id="warning-alert">
-		<button type="button" class="close" data-dismiss="alert">x</button>
-		<strong>Warning! </strong>
-		<%=errormessage%>
-	</div>
-	<%
-	}
-	%>
-
-	<%
-	if (umessage != "") {
-	%>
-	<div class="alert alert-info" id="info-alert">
-		<button type="button" class="close" data-dismiss="alert">x</button>
-		<strong>Info! </strong>
-		<%=umessage%>
-	</div>
-	<%
-	}
-	%>
-
-	<%
-	if (gdelmessage != "") {
-	%>
-	<div class="alert alert-danger" id="danger-alert">
-		<button type="button" class="close" data-dismiss="alert">x</button>
-		<strong>Info! </strong>
-		<%=gdelmessage%>
-	</div>
-	<%
-	}
-	%>
+	
+<% if (message!="") {%>
+  <div class="alert alert-success" id="success-alert">
+  <button type="button" class="close" data-dismiss="alert">x</button>
+  <strong>Success! </strong> <%= message %>
+</div>     
+<% } %>
+        
+        <% if (errormessage!="") {%>
+   <div class="alert alert-warning" id="warning-alert">
+<button type="button" class="close" data-dismiss="alert">x</button>
+  <strong>Warning! </strong> <%= errormessage %>
+</div>
+   <% } %>     
+            
+             <% if (umessage!="") {%>
+   <div class="alert alert-info" id="info-alert">
+<button type="button" class="close" data-dismiss="alert">x</button>
+  <strong>Info! </strong> <%= umessage %>
+</div>
+   <% } %>
+                
+                  <% if (delmessage!="") {%>
+   <div class="alert alert-danger" id="danger-alert">
+<button type="button" class="close" data-dismiss="alert">x</button>
+  <strong>Info! </strong> <%= delmessage %>
+</div>
+   <% } %>
 
 	<div class="row">
 
-		<section class="col-lg-5 connectedSortable"> <!--    <div class="col-md-6 mx-auto"> -->
+		<div class="col-lg-5"> <!--    <div class="col-md-6 mx-auto"> -->
 		<div class="card card-secondary" id="billentrycard">
 			<div class="card-header">
 				<h3 class="card-title">Quotation Preparation</h3>
@@ -402,9 +366,9 @@
 					onclick="addquoteprep()">
 			</div>
 		</div>
-		<!-- </div> --> </section>
+		<!-- </div> --> </div>
 
-		<section class="col-lg-7 connectedSortable">
+		<div class="col-lg-7">
 		<div class="card card-secondary">
 			<div class="card-header">
 				<div class="card-tools">
@@ -612,7 +576,7 @@
 			</div>
 			<div class="card-footer"> <button class="btn btn-success" id="dummymoveAllBtn">Move GST Bill</button>
 <div id="resultMessage" style="margin-top:10px; font-weight:bold;"></div></div>
-		</div> --> </section>
+		</div> --> </div>
 
 	</div>
 	<%

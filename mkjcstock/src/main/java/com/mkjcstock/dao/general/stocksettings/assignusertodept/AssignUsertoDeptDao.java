@@ -127,6 +127,10 @@ public class AssignUsertoDeptDao {
 	            	conditions.add("s.userid=?");
 	            	parameters.add(bb.getUserid());
 	            }
+	            if(bb.getUsername()!=null && !bb.getUsername().isEmpty()) {
+	            	conditions.add("s.username=?");
+	            	parameters.add(bb.getUsername());
+	            }
 	            }
 
 	        if (!conditions.isEmpty()) {

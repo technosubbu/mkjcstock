@@ -12,7 +12,8 @@
 <%@page import="java.util.List"%>
 <%@page import="java.util.HashMap"%>
 <%@page import="java.util.Iterator"%>
-
+<%@page import="jakarta.servlet.*"%>
+<%@page import="jakarta.servlet.http.*"%>
 
 <%@ page language="java" contentType="text/html; charset=ISO-8859-1"
 	pageEncoding="ISO-8859-1"%>
@@ -22,9 +23,9 @@
 <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
 <title>Quotation Preparation</title>
 
-<link rel="stylesheet" href="css/dataTables.bootstrap4.min.css">
-<link rel="stylesheet" href="css/responsive.bootstrap4.min.css">
-<link rel="stylesheet" href="css/sansuriya.css">
+ <link rel="stylesheet" href="assets/css/dataTables.bootstrap4.min.css">
+ <link rel="stylesheet" href="assets/css/responsive.bootstrap4.min.css">
+ <link rel="stylesheet" href="assets/css/sansuriya.css">
 <style>
 .form-control {
 	width: 100%;
@@ -93,6 +94,9 @@
 	String errormessage = "";
 	String umessage = "";
 	String gdelmessage = "";
+	String successMessage="";
+	String errorMessage="";
+	String getdelmessage="";
 	String filetoview = request.getParameter("filepathtoview");
 	String geterror = request.getParameter("error");
 	String getmessage = request.getParameter("message");
@@ -100,6 +104,9 @@
 	String delmessage = request.getParameter("delmessage");
 	String billnovalue = request.getParameter("billno");
 	String datevalueget = request.getParameter("datevalue");
+	successMessage = (String) session.getAttribute("successMessage");
+	errorMessage = (String) session.getAttribute("errorMessage");
+	getdelmessage = (String) session.getAttribute("delmessage");
 	if (getmessage != "" & getmessage != null) {
 		message = getmessage + "  Added Successfully   ............";
 	}
@@ -114,6 +121,19 @@
 	}
 	if (delmessage != "" & delmessage != null) {
 		gdelmessage = "Profile deleted Successfully";
+	}
+	if (successMessage !=null) {
+		message = successMessage;
+		session.removeAttribute("successMessage");
+	}
+	if (errorMessage !=null) {
+		errormessage = errorMessage;
+		session.removeAttribute("errorMessage");
+	}
+
+	if (getdelmessage !=null) {
+		delmessage = getdelmessage;
+		session.removeAttribute("delmessage");
 	}
 	%>
 
@@ -836,7 +856,7 @@ $(function () {
 	    kgs: 'kgs',
 	    ltr: 'ltr',
 	    mtr: 'mtr',
-	    fet: 'ft',
+	    ft: 'ft',
 	    gms: 'gms'
 	  };
 

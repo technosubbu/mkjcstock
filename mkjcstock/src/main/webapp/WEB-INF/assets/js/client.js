@@ -4823,7 +4823,11 @@ $(document)
 		let acadid = $('#acayr').val();
 		let depid = $('#tgetdept').val();
 		let iadpid = $('#hidden-itemid').val();
-		let totquan = $('#stockvalue').val();
+		
+		var stockQty = $('#stockvalue').val();
+
+		var stockUnit = $('#unitLabel').text();
+		//let totquan = stockQty+stockUnit;
 		let unitprice = $('#ratevalue').val();
 		let totamt = $('#totamt').val();
 		
@@ -4846,11 +4850,17 @@ $(document)
 			alert("Select or Enter appropriate Item");
 			return false;
 		}
-		else if (totquan === 'null' || totquan === '' || totquan === null || totquan === 0) {
+		else if (stockQty === 'null' || stockQty === '' || stockQty === null || stockQty === 0) {
 			$('#stockvalue').addClass('green-border');
 			alert("Enter the total quantity");
 			return false;
 		}
+		else if (stockUnit === 'null' || stockUnit === '' || stockUnit === null || stockUnit === 0) {
+			$('#stockvalue').addClass('green-border');
+			alert("Enter the total quantity");
+			return false;
+				}
+				
 		else if (!$.isNumeric(unitprice) || parseFloat(unitprice) <= 0) {
 			$('#ratevalue').addClass('green-border');
 			alert("Enter how much cost for single unit or pc");
@@ -4899,7 +4909,8 @@ $(document)
 			acadid: acadid,
 			depid: depid,
 			iadpid: iadpid,
-			totquan: totquan,
+			stockUnit: stockUnit,
+			stockQty:stockQty,
 			unitprice: unitprice,
 			totamt: totamt,
 			appropriatetyList: appropriatetyList 

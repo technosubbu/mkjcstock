@@ -28,7 +28,8 @@ public class QuotationPreparationBean {
 	private String gitpidlist;
 	private String valuelist;
 	private String prosid;
-	
+	private String stockunit;
+	private String stockqty;
 	
 	public String getQupreid() {
 		return qupreid;
@@ -185,6 +186,18 @@ public class QuotationPreparationBean {
 	}
 	public void setProsid(String prosid) {
 		this.prosid = prosid;
+	}
+	public String getStockunit() {
+		return stockunit;
+	}
+	public void setStockunit(String stockunit) {
+		this.stockunit = stockunit;
+	}
+	public String getStockqty() {
+		return stockqty;
+	}
+	public void setStockqty(String stockqty) {
+		this.stockqty = stockqty;
 	}
 	
 }

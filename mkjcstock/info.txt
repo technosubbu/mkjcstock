@@ -70,11 +70,18 @@ createdat datetime,
 foreign key(depid) references departmenttype(depid),foreign key(rpid) references purposeofroom(rpid),
 foreign key(acadid) references academicyear(acadid),foreign key(romid) references room(romid));
 
-create table quoteprep(qupre int(8)primary key auto_increment not null,qureid int(3),acadid int(3),
-depid int(3),datevalue date,genitemid int(8),gitpid int(4),totalamount double(19,2),
-description varchar(300), status varchar(30),username varchar(30),createdat datetime,
-foreign key(depid) references departmenttype(depid),
+create table quotepreparation(qupre int(8)primary key auto_increment not null,qureid int(3),acadid int(3),
+asusdeid int(3),iadpid int(8),depid int(3),datevalue date,genitemid int(8),
+totalquantity varchar(60),unitprice double(19,2),totalamount double(19,2),
+description varchar(300),status varchar(30),username varchar(30),
+createdat datetime,foreign key(depid) references departmenttype(depid),
 foreign key(acadid) references academicyear(acadid),foreign key(qureid) references quotationregister(qureid),
-foreign key(genitemid) references genericitem(genitemid),foreign key(gitpid) references genericitemproperties(gitpid));
+foreign key(genitemid) references genericitem(genitemid),
+foreign key(asusdeid) references assigndepartment(asusdeid),foreign key(iadpid) references assitemsettodept(iadpid));
 
+create table quoteprepitemprop(qupripid int(8)primary key auto_increment not null,qupre int(8), 
+qureid int(3),genitemid int(8),iadpid int(8),prosid int(8), propvalue varchar(300),gitpid int(4),
+foreign key(gitpid) references genericitemproperties(gitpid),
+foreign key(qupre) references quotepreparation(qupre),foreign key(qureid) references quotationregister(qureid),
+foreign key(genitemid) references genericitem(genitemid),foreign key(iadpid) references assitemsettodept(iadpid));
 

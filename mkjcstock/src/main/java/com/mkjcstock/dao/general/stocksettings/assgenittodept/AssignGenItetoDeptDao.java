@@ -285,12 +285,7 @@ public List<AssignGenItemtoDeptBean> searchGenItems(String itemname,String depid
 	    		+ "join genericitem as g on g.genitemid=a.genitemid join departmenttype as d on d.depid=a.depid "
 	    		+ "where a.depid=? and g.genitem like ? or g.genitem like CONCAT('% ', ?) LIMIT 5";
 	    
-		/*
-		 * sql = "select genitemid, genitem, photo from genericitem " +
-		 * "where genitem LIKE ? OR genitem LIKE CONCAT('% ', ?) LIMIT 5";
-		 */
-	   
-	    try (Connection cn = new DBConnection().getconnection();
+			    try (Connection cn = new DBConnection().getconnection();
 	         PreparedStatement ps = cn.prepareStatement(sql)) {
 	    	
 	    	ps.setString(1,depid);

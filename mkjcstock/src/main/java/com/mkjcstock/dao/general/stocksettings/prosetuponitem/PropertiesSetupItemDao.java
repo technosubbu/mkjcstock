@@ -278,7 +278,8 @@ public class PropertiesSetupItemDao {
 		StringBuilder sqlBuilder = new StringBuilder("select ps.prosid,gp.gitpid,gp.propertyname,"
 				+"gp.status,gp.username from propertysetup as ps "
 				+ "inner join assitemsettodept as a on a.genitemid=ps.genitemid "
-				+ "inner join genericitemproperties as gp on gp.gitpid=ps.gitpid ");
+				+ "inner join genericitemproperties as gp on gp.gitpid=ps.gitpid "
+				+ "where propertyname!='photo'");
 		List<String> conditions = new ArrayList<>();
 		List<Object> parameters = new ArrayList<>();
 		if (bb != null) {
@@ -288,7 +289,7 @@ public class PropertiesSetupItemDao {
 			}
 		}
 		if (!conditions.isEmpty()) {
-			sqlBuilder.append(" where ").append(String.join(" and ", conditions));
+			sqlBuilder.append(" and ").append(String.join(" and ", conditions));
 			// System.out.println("Final SQL: " + sqlBuilder.toString());
 			// System.out.println("Parameters: " + parameters);
 		}
@@ -307,7 +308,6 @@ public class PropertiesSetupItemDao {
 					currentBb.setPropertyname(rs.getString("gp.propertyname"));
 					currentBb.setStatus(rs.getString("gp.status"));
 					currentBb.setUsername(rs.getString("gp.username"));
-					
 					baseClasses.add(currentBb);
 				}
 			}

@@ -280,7 +280,7 @@ $(document).ready(function() {
 
 
 // amount value checkup
-$(document).on('input propertychange paste', '.user-amount', function() {
+$(document).on('input appropriatetychange paste', '.user-amount', function() {
 	let inputField = $(this);
 
 
@@ -453,19 +453,19 @@ function addpendingcommonfee() {
 
 	// validation rules (easy to maintain)
 	const checks = [
-		{ val: acadid, id: '#acadid', msg: 'Select proper ACADEMIC YEAR' },
-		{ val: setclaid, id: '#tclassDropdown', msg: 'Select proper Class' },
-		{ val: claid, id: '#tclassDropdown', msg: 'Select proper Class' },
-		{ val: studid, id: '#settypestunamedetails', msg: 'Select proper Student' },
+		{ val: acadid, id: '#acadid', msg: 'Select appropriate ACADEMIC YEAR' },
+		{ val: setclaid, id: '#tclassDropdown', msg: 'Select appropriate Class' },
+		{ val: claid, id: '#tclassDropdown', msg: 'Select appropriate Class' },
+		{ val: studid, id: '#settypestunamedetails', msg: 'Select appropriate Student' },
 		{ val: datevalue, id: '#datevalue', msg: 'Enter date' },
 		{ val: totfee, id: '#totfee', msg: 'Enter Total fee' },
-		{ val: adfid, id: '#adfid', msg: 'Select the proper fee category' },
+		{ val: adfid, id: '#adfid', msg: 'Select the appropriate fee category' },
 		{ val: comfeeid, id: '#adfid', msg: 'Reload the page and try again' },
 		{ val: code, id: '#adfid', msg: 'Reload the page and try again' },
 		{ val: codetext, id: '#adfid', msg: 'Reload the page and try again' },
 		{ val: receivedamt, id: '#pcfreceivamt', msg: 'Enter Received amount' },
 
-		{ val: selectedText, id: '#settypestunamedetails', msg: 'Select proper Student' }
+		{ val: selectedText, id: '#settypestunamedetails', msg: 'Select appropriate Student' }
 	];
 
 	// loop and validate
@@ -672,7 +672,7 @@ function updatedepart() {
 
 	if (abbre1 === 'null' || abbre1 === '' || abbre1 === null || abbre1 === 0) {
 		$('#uabbre').addClass('green-border');
-		alert("Enter proper academic year");
+		alert("Enter appropriate academic year");
 	}
 
 	else if (description1 === 'null' || description1 === '' || description1 === null || description1 === 0) {
@@ -687,7 +687,7 @@ function updatedepart() {
 		$('#udescription').removeClass('green-border');
 		$('#uselectstatus').addClass('green-border');
 
-		alert("Select Proper Status");
+		alert("Select appropriate Status");
 	}
 
 	else if (acaid === 'null' || acaid === '' || acaid === null) {
@@ -851,7 +851,7 @@ function createblock() {
 	let description = $('#description').val();
 	if (blockname === 'null' || blockname === '' || blockname === null || blockname === 0) {
 		$('#blockname').addClass('green-border');
-		alert("Enter proper block name");
+		alert("Enter appropriate block name");
 	}
 
 	else if (alias === 'null' || alias === '' || alias === null || alias === 0) {
@@ -928,12 +928,12 @@ function updateblockvalues() {
 
 	if (blockname === 'null' || blockname === '' || blockname === null || blockname === 0) {
 		$('#uabbre').addClass('green-border');
-		alert("Enter proper Block name");
+		alert("Enter appropriate Block name");
 	}
 	else if (alias === 'null' || alias === '' || alias === null || alias === 0) {
 		$('#ualias').addClass('green-border');
 		$('#uabbre').removeClass('green-border');
-		alert("Enter proper alias");
+		alert("Enter appropriate alias");
 	}
 
 	else if (description1 === 'null' || description1 === '' || description1 === null || description1 === 0) {
@@ -949,7 +949,7 @@ function updateblockvalues() {
 		$('#udescription').removeClass('green-border');
 		$('#uselectstatus').addClass('green-border');
 
-		alert("Select Proper Status");
+		alert("Select appropriate Status");
 	}
 
 	else if (blocid === 'null' || blocid === '' || blocid === null) {
@@ -1042,7 +1042,7 @@ function createfloor() {
 	let description = $('#description').val();
 	if (bloid === 'null' || bloid === '' || bloid === null || bloid === 0) {
 		$('#blockname').addClass('green-border');
-		alert("Enter proper block name");
+		alert("Enter appropriate block name");
 	}
 
 	else if (floorname === 'null' || floorname === '' || floorname === null || floorname === 0) {
@@ -1242,7 +1242,7 @@ function updatefloorvalues() {
 	if (blockname === 'null' || blockname === '' || blockname === null || blockname === 0) {
 		$('#uabbre').addClass('green-border');
 		$('#villageIdHidden').removeClass('green-border');
-		alert("Enter proper Floor name");
+		alert("Enter appropriate Floor name");
 	}
 
 	else if (description1 === 'null' || description1 === '' || description1 === null || description1 === 0) {
@@ -1257,7 +1257,7 @@ function updatefloorvalues() {
 		$('#villageIdHidden').removeClass('green-border');
 		$('#udescription').addClass('green-border');
 
-		alert("Select Proper Status");
+		alert("Select appropriate Status");
 	}
 
 	else if (blocid === 'null' || blocid === '' || blocid === null) {
@@ -1411,7 +1411,7 @@ function updateroompurposevalues() {
 	console.log("rpid: " + rpid);
 	if (roompurose === 'null' || roompurose === '' || roompurose === null || roompurose === 0) {
 		$('#uabbre').addClass('green-border');
-		alert("Enter proper Room Purpose");
+		alert("Enter appropriate Room Purpose");
 	}
 
 	else if (description1 === 'null' || description1 === '' || description1 === null || description1 === 0) {
@@ -1425,7 +1425,7 @@ function updateroompurposevalues() {
 		$('#udescription').removeClass('green-border');
 		$('#statusField').addClass('green-border');
 
-		alert("Select Proper Status");
+		alert("Select appropriate Status");
 	}
 
 	else if (rpid === 'null' || rpid === '' || rpid === null) {
@@ -1570,20 +1570,20 @@ function createroomnumber() {
 
 	if (blockname === 'null' || blockname === '' || blockname === null || blockname === 0) {
 		$('#blockname').addClass('green-border');
-		alert("Select proper Block");
+		alert("Select appropriate Block");
 	}
 
 	else if (floorname === 'null' || floorname === '' || floorname === null || floorname === 0) {
 		$('#floorname').addClass('green-border');
 		$('#blockname').removeClass('green-border');
-		alert("Select proper floorname");
+		alert("Select appropriate floorname");
 	}
 	else if (roompurpose === 'null' || roompurpose === '' || roompurpose === null || roompurpose === 0) {
 		$('#floorname').removeClass('green-border');
 		$('#blockname').removeClass('green-border');
 		$('#roompurpose').addClass('green-border');
 		$('#udescription').removeClass('green-border');
-		alert("Select proper purpose of room");
+		alert("Select appropriate purpose of room");
 	}
 	else if (roomnumber === 'null' || roomnumber === '' || roomnumber === null || roomnumber === 0) {
 		$('#floorname').removeClass('green-border');
@@ -1660,7 +1660,7 @@ function getupdateroomnumbervalues() {
 
 	if (roompurose === 'null' || roompurose === '' || roompurose === null || roompurose === 0) {
 		$('#uabbre').addClass('green-border');
-		alert("Enter proper Room Purpose");
+		alert("Enter appropriate Room Purpose");
 	}
 
 	else if (description1 === 'null' || description1 === '' || description1 === null || description1 === 0) {
@@ -1674,7 +1674,7 @@ function getupdateroomnumbervalues() {
 		$('#udescription').removeClass('green-border');
 		$('#statusField').addClass('green-border');
 
-		alert("Select Proper Status");
+		alert("Select appropriate Status");
 	}
 
 	else if (rpid === 'null' || rpid === '' || rpid === null) {
@@ -1980,7 +1980,7 @@ function getupdatecabinnumbervalues() {
 
 	if (cabinnumber === 'null' || cabinnumber === '' || cabinnumber === null || cabinnumber === 0) {
 		$('#ucabin').addClass('green-border');
-		alert("Enter proper Cabin Number");
+		alert("Enter appropriate Cabin Number");
 	}
 
 	else if (udescription === 'null' || udescription === '' || udescription === null || udescription === 0) {
@@ -1993,7 +1993,7 @@ function getupdatecabinnumbervalues() {
 		$('#ucabin').removeClass('green-border');
 		$('#udescription').removeClass('green-border');
 		$('#statusField').addClass('green-border');
-		alert("Select Proper Status");
+		alert("Select appropriate Status");
 	}
 
 	else if (cabid === 'null' || cabid === '' || cabid === null) {
@@ -2094,7 +2094,7 @@ function createdepartment() {
 	let description = $('#description').val();
 	if (departmentname === 'null' || departmentname === '' || departmentname === null || departmentname === 0) {
 		$('#departmentname').addClass('green-border');
-		alert("Enter proper department name");
+		alert("Enter appropriate department name");
 	}
 
 	else if (depcode === 'null' || depcode === '' || depcode === null || depcode === 0) {
@@ -2173,7 +2173,7 @@ function getupdatedepartmentvalues() {
 
 	if (departmentname === 'null' || departmentname === '' || departmentname === null || departmentname === 0) {
 		$('#uabbre').addClass('green-border');
-		alert("Enter proper Department Name");
+		alert("Enter appropriate Department Name");
 	}
 
 
@@ -2189,7 +2189,7 @@ function getupdatedepartmentvalues() {
 		$('#uabbre').removeClass('green-border');
 		$('#udescription').removeClass('green-border');
 		$('#statusField').addClass('green-border');
-		alert("Select Proper Status");
+		alert("Select appropriate Status");
 	}
 
 	else if (depid === 'null' || depid === '' || depid === null) {
@@ -2348,19 +2348,19 @@ function addstockuserdetails() {
 	}
 
 	else if (usertype === 'null' || usertype === '' || usertype === null || usertype === 0) {
-		alert("Select Proper Staff type");
+		alert("Select appropriate Staff type");
 		$('#usertype').addClass('green-border');
 		return false;
 	}
 
 	else if (staffname === 'null' || staffname === '' || staffname === null || staffname === 0 || staffname.startsWith(staferrorvalue)) {
-		alert("Enter Proper Staff name");
+		alert("Enter appropriate Staff name");
 		$('#staffname').addClass('green-border');
 		return false;
 	}
 
 	else if (emailid === 'null' || emailid === '' || emailid === null || emailid === 0) {
-		alert("Enter proper emailid");
+		alert("Enter appropriate emailid");
 		$('#userEmail').addClass('green-border');
 		return false;
 	}
@@ -2482,13 +2482,13 @@ function getupdatestockuserprofilevalues() {
 
 	if (staffname === 'null' || staffname === '' || staffname === null || staffname === 0) {
 		$('#ustaffname').addClass('green-border');
-		alert("Enter proper Staff Name");
+		alert("Enter appropriate Staff Name");
 	}
 
 	else if (emailid === 'null' || emailid === '' || emailid === null || emailid === 0) {
 		$('#uuserEmail').addClass('green-border');
 		$('#ustaffname').removeClass('green-border');
-		alert("Enter proper Email id");
+		alert("Enter appropriate Email id");
 	}
 	else if (username === 'null' || username === '' || username === null || username === 0) {
 		$('#username').addClass('green-border');
@@ -2518,7 +2518,7 @@ function getupdatestockuserprofilevalues() {
 		$('#upassword').removeClass('green-border');
 		$('#udescription').addClass('green-border');
 		$('#statusField').addClass();
-		alert("Select Proper Status");
+		alert("Select appropriate Status");
 	}
 	else if (userid === 'null' || userid === '' || userid === null) {
 		alert("Refresh the page and try again");
@@ -2655,7 +2655,7 @@ function updateuserstaffphoto() {
 	}
 
 	else if (username === 'null' || username === '' || username === null || username === 0) {
-		alert("Select proper student reset");
+		alert("Select appropriate student reset");
 		$('#stunamevalue').addClass('green-border');
 		return false;
 	}
@@ -2782,12 +2782,12 @@ function addstaffuserassigning() {
 
 	if (depid === 'null' || depid === '' || depid === null || depid === 0) {
 		$('#departmentname').addClass('green-border');
-		alert("Select proper department name");
+		alert("Select appropriate department name");
 	}
 	else if (userid === 'null' || userid === '' || userid === null || userid === 0) {
 		$('#stockusersname').addClass('green-border');
 		$('#departmentname').removeClass('green-border');
-		alert("Select Proper Staff name");
+		alert("Select appropriate Staff name");
 	}
 
 	else if (description === 'null' || description === '' || description === null || description === 0) {
@@ -2864,18 +2864,18 @@ function updateuserdepartmentvalues() {
 	}
 
 	else if (userid === 'null' || userid === '' || userid === null || userid === 0) {
-		alert("Select proper user id");
+		alert("Select appropriate user id");
 		$('#villageIdHidden').addClass('green-border');
 		return false;
 	}
 	else if (description === 'null' || description === '' || description === null || description === 0) {
-		alert("Enter proper description");
+		alert("Enter appropriate description");
 		$('#villageIdHidden').removeClass('green-border');
 		$('#descriptionvalue').addClass('green-border');
 		return false;
 	}
 	else if (statusfield === 'null' || statusfield === '' || statusfield === null || statusfield === 0) {
-		alert("Select the proper status");
+		alert("Select the appropriate status");
 		$('#villageIdHidden').removeClass('green-border');
 		$('#descriptionvalue').removeClass('green-border');
 		$('#statusField').addClass('green-border');
@@ -3072,7 +3072,7 @@ function addgenericitem() {
 	}
 
 	else if (genericitemname === 'null' || genericitemname === '' || genericitemname === null || genericitemname === 0) {
-		alert("Enter Proper Generic Item Name");
+		alert("Enter appropriate Generic Item Name");
 		$('#genitemname').addClass('green-border');
 		return false;
 	}
@@ -3164,7 +3164,7 @@ function getupdategenitemdetails() {
 
 	if (geneitemname === 'null' || geneitemname === '' || geneitemname === null || geneitemname === 0) {
 		$('#ustaffname').addClass('green-border');
-		alert("Enter proper Staff Name");
+		alert("Enter appropriate Staff Name");
 	}
 
 	else if (udescription === 'null' || udescription === '' || udescription === null || udescription === 0) {
@@ -3178,7 +3178,7 @@ function getupdategenitemdetails() {
 		$('#ustaffname').removeClass('green-border');
 		$('#udescription').addClass('green-border');
 		$('#statusField').addClass();
-		alert("Select Proper Status");
+		alert("Select appropriate Status");
 	}
 	else if (genitemid === 'null' || genitemid === '' || genitemid === null) {
 		alert("Refresh the page and try again");
@@ -3334,12 +3334,12 @@ function signuppage() {
 }
 
 $(document).ready(function() {
-	$(document).off("click", "#genericitemproperties").on("click", "#genericitemproperties", function(e) {
+	$(document).off("click", "#genericitemappropriateties").on("click", "#genericitemappropriateties", function(e) {
 		e.preventDefault();
 		$.ajax({
 			url: "portal/JSPFileHandler",
 			type: "GET",
-			data: { page: "genericitemproperties" },
+			data: { page: "genericitemappropriateties" },
 			success: function(result) {
 				$(".content-wrapper").html(result);
 			},
@@ -3354,28 +3354,28 @@ $(document).ready(function() {
 	});
 });
 
-function creategenericproperty() {
-	let genitemproperty = $('#genitemproperty').val();
+function creategenericappropriatety() {
+	let genitemappropriatety = $('#genitemappropriatety').val();
 	let description = $('#description').val();
 
-	if (genitemproperty === 'null' || genitemproperty === '' || genitemproperty === null || genitemproperty === 0) {
-		$('#genitemproperty').addClass('green-border');
-		alert("Enter proper Generic Item property name");
+	if (genitemappropriatety === 'null' || genitemappropriatety === '' || genitemappropriatety === null || genitemappropriatety === 0) {
+		$('#genitemappropriatety').addClass('green-border');
+		alert("Enter appropriate Generic Item appropriatety name");
 	}
 	else if (description === 'null' || description === '' || description === null || description === 0) {
 
-		$('#genitemproperty').removeClass('green-border');
+		$('#genitemappropriatety').removeClass('green-border');
 		$('#udescription').addClass('green-border');
 		alert("Enter valid description");
 	}
 	else {
-		$('#genitemproperty').removeClass('green-border');
+		$('#genitemappropriatety').removeClass('green-border');
 		$('#udescription').removeClass('green-border');
 		$.ajax({
-			url: "portal/AddGenericItemPropertySettings",
+			url: "portal/AddGenericItemappropriatetySettings",
 			type: "post",
 			data: {
-				genitemproperty: genitemproperty,
+				genitemappropriatety: genitemappropriatety,
 				description: description
 			},
 			success: function(data) {
@@ -3392,14 +3392,14 @@ function creategenericproperty() {
 	}
 }
 
-function updategenericproperty(value) {
+function updategenericappropriatety(value) {
 	var depid = value;
 
 	$.ajax({
 		url: "portal/UpdateAcademicFileHandler", // This targets your servlet
 		type: "POST",
 		data: {
-			page: "updategenericitempropertycontent", // This tells the servlet which content you need
+			page: "updategenericitemappropriatetycontent", // This tells the servlet which content you need
 			upacaid: depid        // This passes the ID of the academic year to update
 		},
 		success: function(data) {
@@ -3419,38 +3419,38 @@ function updategenericproperty(value) {
 	});
 }
 
-function getupdategenitemproperty() {
+function getupdategenitemappropriatety() {
 	let gitpid = $("#udepid").val();
-	let propertyname = $("#ugenitemproperty").val();
+	let appropriatetyname = $("#ugenitemappropriatety").val();
 	let udescription = $('#udescription').val();
 	let sta1 = $("#statusField").val();
 
-	if (propertyname === 'null' || propertyname === '' || propertyname === null || propertyname === 0) {
-		$('#ugenitemproperty').addClass('green-border');
-		alert("Enter Proper Property Name");
+	if (appropriatetyname === 'null' || appropriatetyname === '' || appropriatetyname === null || appropriatetyname === 0) {
+		$('#ugenitemappropriatety').addClass('green-border');
+		alert("Enter appropriate appropriatety Name");
 	}
 
 	else if (udescription === 'null' || udescription === '' || udescription === null || udescription === 0) {
-		$('#ugenitemproperty').removeClass('green-border');
+		$('#ugenitemappropriatety').removeClass('green-border');
 		$('#udescription').addClass('green-border');
 		alert("Enter valid description");
 	}
 
 	else if (sta1 === 'null' || sta1 === '' || sta1 === null || sta1 === 0) {
 
-		$('#ugenitemproperty').removeClass('green-border');
+		$('#ugenitemappropriatety').removeClass('green-border');
 		$('#udescription').removeClass('green-border');
 		$('#statusField').addClass();
-		alert("Select Proper Status");
+		alert("Select appropriate Status");
 	}
 	else if (gitpid === 'null' || gitpid === '' || gitpid === null) {
 		alert("Refresh the page and try again");
 	}
 	else {
-		dataString1 = "gitpid=" + gitpid + "&propertyname=" + propertyname + "&udescription=" + udescription + "&usta1=" + sta1;
+		dataString1 = "gitpid=" + gitpid + "&appropriatetyname=" + appropriatetyname + "&udescription=" + udescription + "&usta1=" + sta1;
 		$.ajax({
 			type: "POST",
-			url: "portal/UpdateGenItemPropertySettings",
+			url: "portal/UpdateGenItemappropriatetySettings",
 			async: true,
 			data: dataString1,
 			success: function(data) {
@@ -3472,11 +3472,11 @@ function getupdategenitemproperty() {
 	}
 }
 
-function deletegenericitemproperty(id) {
+function deletegenericitemappropriatety(id) {
 	if (confirm("Are you sure?, Do you want to delete this?")) {
 		var value = id;
 		$.ajax({
-			url: "portal/DeleteGenItemPropertySettings",
+			url: "portal/DeleteGenItemappropriatetySettings",
 			type: "post",
 			data: "values=" + value,
 			async: false,
@@ -3498,7 +3498,7 @@ function deletegenericitemproperty(id) {
 	return false;
 }
 
-function propertyassigning() {
+function appropriatetyassigning() {
 	$.ajax({
 		url: "portal/UpdateAcademicFileHandler",
 		type: "POST",
@@ -3528,12 +3528,12 @@ function addprosettoitem() {
 
 	let genitemid = $("input[name='genitemid']:checked").val();
 	if (gitpids.length === 0) {
-		alert("Please select concern properties (You can select multiple)");
+		alert("Please select concern appropriateties (You can select multiple)");
 		return;
 	}
 
 	if (!genitemid) {
-		alert("Select proper generic item id");
+		alert("Select appropriate generic item id");
 		return;
 	}
 
@@ -3558,11 +3558,11 @@ function addprosettoitem() {
 	});
 }
 
-function deleteasspropertogenitem(id) {
+function deleteassappropriatetogenitem(id) {
 	if (confirm("Are you sure?, Do you want to delete this?")) {
 		var value = id;
 		$.ajax({
-			url: "portal/DeleteAssignPropertySettings",
+			url: "portal/DeleteAssignappropriatetySettings",
 			type: "post",
 			data: "values=" + value,
 			async: false,
@@ -3618,7 +3618,7 @@ function additemtodept() {
 	}
 
 	if (!depid) {
-		alert("Select proper Department");
+		alert("Select appropriate Department");
 		return;
 	}
 
@@ -3741,9 +3741,9 @@ $(document).ready(function() {
 	});
 });
 
-function downpropereport() {
+function downappropriateeport() {
 	$.ajax({
-		url: "GenerateGeneItemPropertyReport",
+		url: "GenerateGeneItemappropriatetyReport",
 		type: "GET",
 		data: {}, // No date parameters are needed
 		// CRITICAL FIX: Direct the browser to parse the server data as binary, not text
@@ -3761,7 +3761,7 @@ function downpropereport() {
 			// Create a virtual download link in memory
 			var link = document.createElement('a');
 			link.href = window.URL.createObjectURL(blob);
-			link.download = "Item_Property_Report.pdf";
+			link.download = "Item_appropriatety_Report.pdf";
 			// Append, programmatically click, and clean up the DOM element
 			document.body.appendChild(link);
 			link.click();
@@ -3777,7 +3777,7 @@ function downpropereport() {
 
 $(document).ready(function() {
 	$('#downprotoitemreport').click(function() {
-		window.location.href = contextPath + '/PropertytoItemSettingsExcel';//AcademicYearExcel
+		window.location.href = contextPath + '/appropriatetytoItemSettingsExcel';//AcademicYearExcel
 	});
 });
 
@@ -3931,20 +3931,20 @@ function getupdatevenprofyl() {
 
 	if (businesname === 'null' || businesname === '' || businesname === null || businesname === 0) {
 		$('#ubusiname').addClass('green-border');
-		alert("Enter Proper Business Name");
+		alert("Enter appropriate Business Name");
 	}
 
 	if (pancard === 'null' || pancard === '' || pancard === null || pancard === 0) {
 		$('#ubusiname').removeClass('green-border');
 		$('#upancard').addClass('green-border');
-		alert("Enter Proper Pan Card");
+		alert("Enter appropriate Pan Card");
 	}
 
 	if (ownername === 'null' || ownername === '' || ownername === null || ownername === 0) {
 		$('#ubusiname').removeClass('green-border');
 		$('#upancard').removeClass('green-border');
 		$('#uownername').addClass('green-border');
-		alert("Enter Proper Owner Name");
+		alert("Enter appropriate Owner Name");
 	}
 
 	if (address === 'null' || address === '' || address === null || address === 0) {
@@ -3952,7 +3952,7 @@ function getupdatevenprofyl() {
 		$('#upancard').removeClass('green-border');
 		$('#uownername').removeClass('green-border');
 		$('#uaddress').addClass('green-border');
-		alert("Enter Proper Address");
+		alert("Enter appropriate Address");
 	}
 
 	if (gstno === 'null' || gstno === '' || gstno === null || gstno === 0) {
@@ -3961,7 +3961,7 @@ function getupdatevenprofyl() {
 		$('#uownername').removeClass('green-border');
 		$('#uaddress').removeClass('green-border');
 		$('#ugstno').addClass('green-border');
-		alert("Enter Proper GST No.");
+		alert("Enter appropriate GST No.");
 	}
 
 	if (contactno === 'null' || contactno === '' || contactno === null || contactno === 0) {
@@ -3971,7 +3971,7 @@ function getupdatevenprofyl() {
 		$('#uaddress').removeClass('green-border');
 		$('#ugstno').removeClass('green-border');
 		$('#ucontactno').addClass('green-border');
-		alert("Enter Proper Contact No.");
+		alert("Enter appropriate Contact No.");
 	}
 
 	if (conpername === 'null' || conpername === '' || conpername === null || conpername === 0) {
@@ -3982,7 +3982,7 @@ function getupdatevenprofyl() {
 		$('#ugstno').removeClass('green-border');
 		$('#ucontactno').removeClass('green-border');
 		$('#ucontactperson').addClass('green-border');
-		alert("Enter Proper Contact Person Name");
+		alert("Enter appropriate Contact Person Name");
 	}
 
 	if (contactpercontact === 'null' || contactpercontact === '' || contactpercontact === null || contactpercontact === 0) {
@@ -3994,7 +3994,7 @@ function getupdatevenprofyl() {
 		$('#ugstno').removeClass('green-border');
 		$('#ucontactno').removeClass('green-border');
 		$('#ucontactperson').removeClass('green-border');
-		alert("Enter Proper Business Name");
+		alert("Enter appropriate Business Name");
 	}
 
 	if (emailid === 'null' || emailid === '' || emailid === null || emailid === 0) {
@@ -4007,7 +4007,7 @@ function getupdatevenprofyl() {
 		$('#ugstno').removeClass('green-border');
 		$('#ucontactno').removeClass('green-border');
 		$('#ucontactperson').removeClass('green-border');
-		alert("Enter Proper Business Email Id");
+		alert("Enter appropriate Business Email Id");
 	}
 
 	else if (udescription === 'null' || udescription === '' || udescription === null || udescription === 0) {
@@ -4037,7 +4037,7 @@ function getupdatevenprofyl() {
 		$('#ucontactperson').removeClass('green-border');
 		$('#udescription').removeClass('green-border');
 		$('#statusField').addClass();
-		alert("Select Proper Status");
+		alert("Select appropriate Status");
 	}
 	else if (vdrid === 'null' || vdrid === '' || vdrid === null) {
 		alert("Refresh the page and try again");
@@ -4278,7 +4278,6 @@ function getquoteno() {
 }
 
 $(function() {
-
 	$(document).on('change', '.getquotenoincr', function() {
 		const deptid = $('#deptvalue').val();
 		// Reset dependent dropdown
@@ -4293,9 +4292,7 @@ $(function() {
 				deptid: deptid
 			},
 			success: function(data) {
-
 				$('#gquoteno').val(data.quotationno);
-
 			},
 			error: function(xhr, status, error) {
 				if (xhr.status === 403) {
@@ -4306,7 +4303,6 @@ $(function() {
 			}
 		});
 	});
-
 });
 
 
@@ -4317,7 +4313,6 @@ function addquotationfile() {
 	if (fileInput.files.length > 0) {
 		fd.append('file', fileInput.files[0]);
 	}
-
 	var acadid = $('#acayr').val();
 	let depid = $('#deptvalue').val();
 	let datevalue = $('#datevalue').val();
@@ -4325,33 +4320,27 @@ function addquotationfile() {
 	let romid = $('#room').val();
 	let totalamount = $('#totalamount').val();
 	let description = $('#description').val();
-
-
 	if (quotano === 'null' || quotano === '' || quotano === null) {
 		$('#deptvalue').addClass('green-border');
 		alert("Refresh the page and try again...!");
 		return false;
 	}
-
-
 	if ($('#qattachment').get(0).files.length === 0) {
 		alert("Attach concern file");
 		$('#qattachment').addClass('green-border');
-
 		return false;
 	}
-
 	function isEmpty(v) {
 		return v === undefined || v === null || v === '' || v === 'null' || Number(v) === 0;
 	}
 	$('.green-border').removeClass('green-border');
 	const checks = [
-		{ val: datevalue, id: '#datevalue', msg: 'Select the proper date value' },
-		{ val: acadid, id: '#acayr', msg: 'Select proper academic year' },
-		{ val: depid, id: '#deptvalue', msg: 'Select proper Department' },
-		{ val: romid, id: '#room', msg: 'Select proper values or check block and concern floors' },
-		{ val: totalamount, id: '#totalamount', msg: 'Enter proper amount' },
-		{ val: description, id: '#description', msg: 'Enter the proper description' }
+		{ val: datevalue, id: '#datevalue', msg: 'Select the appropriate date value' },
+		{ val: acadid, id: '#acayr', msg: 'Select appropriate academic year' },
+		{ val: depid, id: '#deptvalue', msg: 'Select appropriate Department' },
+		{ val: romid, id: '#room', msg: 'Select appropriate values or check block and concern floors' },
+		{ val: totalamount, id: '#totalamount', msg: 'Enter appropriate amount' },
+		{ val: description, id: '#description', msg: 'Enter the appropriate description' }
 	];
 	for (const check of checks) {
 		if (isEmpty(check.val)) {
@@ -4364,24 +4353,19 @@ function addquotationfile() {
 			return false;
 		}
 	}
-
 	// === If validations pass ===
 	$('#datevalue,#acayr, #deptvalue, #room,#totalamount, #description').removeClass('green-border');
-
 	$.ajax({
 		url: "AddQuotationRegisterValues?acadid=" + acadid + "&quotano=" + quotano + "&depid=" + depid + "&datevalue=" + datevalue + "&romid=" + romid + "&totalamount=" + totalamount + "&description=" + description,
 		data: fd,
 		type: "post",
 		processData: false,
 		contentType: false,
-
 		success: function(data) {
-
 			$(".content-wrapper").html(data);
 			$(window).scrollTop(0);
 		},
 		error: function(xhr, status, error) {
-
 			console.error("AJAX Error loading file:", error);
 			alert("Error loading file.");
 		}
@@ -4723,7 +4707,7 @@ function dchecktotalamount(amount) {
 	// validation rules (easy to maintain)
 	const checks = [
 
-		{ val: itemid, id: '#radiobutton', msg: 'Select proper Item' },
+		{ val: itemid, id: '#radiobutton', msg: 'Select appropriate Item' },
 		{ val: stockValue, id: '#stockvalue', msg: 'Enter valid stock unit with quantity' },
 
 	];
@@ -4775,37 +4759,37 @@ function dchecktotalamount(amount) {
 
 
 $(document).ready(function() {
-  // Targets the specific ID on mouse entering and leaving
-  $('#sel-img').on('mouseenter', function() {
-    $(this).addClass('zoom-active');
-  }).on('mouseleave', function() {
-    $(this).removeClass('zoom-active');
-  });
+	// Targets the specific ID on mouse entering and leaving
+	$('#sel-img').on('mouseenter', function() {
+		$(this).addClass('zoom-active');
+	}).on('mouseleave', function() {
+		$(this).removeClass('zoom-active');
+	});
 });
 
 
 $(document)
-    .off('click', '.autocomplete-item')
-    .on('click', '.autocomplete-item', function () {
-		
-		let depid=$('#tgetdept').val();
-		let itemid=$('#hidden-itemid').val();
-	
+	.off('click', '.autocomplete-item')
+	.on('click', '.autocomplete-item', function() {
+
+		let depid = $('#tgetdept').val();
+		let itemid = $('#hidden-itemid').val();
+
 		$.ajax({
-		    url: 'portal/GetGenItemProperDetails',
-		    type: 'GET',
-		    dataType: 'json',
-		    data: {
-		        depid: depid,
-				giadpid:itemid
-		    },
+			url: 'portal/GetGenItemProperDetails',
+			type: 'GET',
+			dataType: 'json',
+			data: {
+				depid: depid,
+				giadpid: itemid
+			},
 			success: function(data) {
-	   				var html = '<table class="table table-bordered">';
-					html += '<thead><tr><th width="35%">Property</th><th>Value</th></tr></thead><tbody>';
+				var html = '<table class="table table-bordered">';
+				html += '<thead><tr><th width="35%">property</th><th>Value</th></tr></thead><tbody>';
 
-					$.each(data, function(index, item) {
+				$.each(data, function(index, item) {
 
-					    html += `
+					html += `
 					        <tr>
 					            <td>${item.propertyname}</td>
 					            <td>
@@ -4817,13 +4801,13 @@ $(document)
 					        </tr>
 					    `;
 
-					});
+				});
 
-					html += '</tbody></table>';
+				html += '</tbody></table>';
 
-					$("#propertyContainer").html(html);
+				$("#propertyContainer").html(html);
 			},
-		
+
 			error: function(xhr, status, error) {
 				if (xhr.status === 403) {
 					alert("Security Error: You are not authorized.");
@@ -4834,6 +4818,114 @@ $(document)
 		});
 	});
 
+	function addquoteprep() 
+	{
+		let acadid = $('#acayr').val();
+		let depid = $('#tgetdept').val();
+		let iadpid = $('#hidden-itemid').val();
+		let totquan = $('#stockvalue').val();
+		let unitprice = $('#ratevalue').val();
+		let totamt = $('#totamt').val();
+		
+		// Remove error borders from everything before starting validation
+		$('#acayr, #tgetdept, #itemNameInput, #stockvalue, #ratevalue, .propertyValue').removeClass('green-border');
+
+		// --- Primary Form Fields Validation ---
+		if (acadid === 'null' || acadid === '' || acadid === null || acadid === 0) {
+			alert("Select appropriate Academic Year");
+			$('#acayr').addClass('green-border');
+			return false;
+		}
+		else if (depid === 'null' || depid === '' || depid === null || depid === 0) {
+			$('#tgetdept').addClass('green-border');
+			alert("Select appropriate Department");
+			return false;
+		}
+		else if (iadpid === 'null' || iadpid === '' || iadpid === null || iadpid === 0) {
+			$('#itemNameInput').addClass('green-border');
+			alert("Select or Enter appropriate Item");
+			return false;
+		}
+		else if (totquan === 'null' || totquan === '' || totquan === null || totquan === 0) {
+			$('#stockvalue').addClass('green-border');
+			alert("Enter the total quantity");
+			return false;
+		}
+		else if (!$.isNumeric(unitprice) || parseFloat(unitprice) <= 0) {
+			$('#ratevalue').addClass('green-border');
+			alert("Enter how much cost for single unit or pc");
+			return false;
+		}
+		else if (totamt === 'null' || totamt === '' || totamt === null || totamt === 0) {
+			$('#stockvalue, #ratevalue').addClass('green-border');
+			alert("Check the total quantity and unit price");
+			return false;
+		}
+
+		// --- Dynamic DB Table Properties Validation ---
+		var appropriatetyList = [];
+		var isPropertyValid = true;
+
+		$(".propertyValue").each(function() {
+			let $input = $(this);
+			let val = $input.val() ? $input.val().trim() : '';
+			let propertyName = $input.closest('tr').find('td:first').text().trim();
+
+			if (val === '' || val === 'null' || val === null) {
+				alert("Please enter a value for " + propertyName);
+				$input.addClass('green-border').focus();
+				isPropertyValid = false;
+				return false; // Breaks jQuery loop
+			}
+
+			appropriatetyList.push({
+				prosid: $input.data("prosid"),
+				gitpid: $input.data("gitpid"),
+				value: val
+			});
+		});
+
+		// If table properties validation failed, halt processing
+		if (!isPropertyValid) {
+			return false; 
+		}
+		if (appropriatetyList.length === 0) {
+			alert("The property list table contains no data.");
+			return false;
+		}
+
+		// --- All Checks Passed, Submit AJAX ---
+		let requestData = {
+			acadid: acadid,
+			depid: depid,
+			iadpid: iadpid,
+			totquan: totquan,
+			unitprice: unitprice,
+			totamt: totamt,
+			appropriatetyList: appropriatetyList 
+		};
+
+		$.ajax({
+			type: "POST",
+			url: "portal/AddQuotationPreparation",
+			contentType: "application/json; charset=utf-8", 
+			dataType: "html", 
+			data: JSON.stringify(requestData),
+			success: function(data) {
+				$('.content-wrapper').html(data);
+				$('html, body').animate({
+					scrollTop: $('.content-wrapper').offset().top - 100 
+				}, 400);
+			},
+			error: function(xhr, status, error) {
+				if (xhr.status === 403) {
+					alert("Security Error: You are not authorized.");
+				} else {
+					alert("An unexpected error occurred. Please try again.");
+				}
+			}
+		});
+	}
 
 $(document).ready(function() {
 	$(document).off("click", "#villageortown").on("click", "#villageortown", function(e) {
@@ -4866,13 +4958,13 @@ function addvillageortown() {
 	let areatype = $('#areatype').val();
 	let description = $('#description').val();
 	if (villagename === 'null' || villagename === '' || villagename === null || villagename === 0) {
-		alert("Enter proper village name and town name");
+		alert("Enter appropriate village name and town name");
 		$('#villagenamevalue').addClass('green-border');
 		$("#villagenamevalue").fadeIn("slow");
 		return false;
 	}
 	else if (areatype === 'null' || areatype === '' || areatype === null) {
-		alert("Select proper Area Type");
+		alert("Select appropriate Area Type");
 		$('#villagenamevalue').removeClass('green-border');
 		$('#areatype').addClass('green-border');
 		$("#description").fadeIn("slow");
@@ -4880,7 +4972,7 @@ function addvillageortown() {
 	}
 
 	else if (description === 'null' || description === '' || description === null) {
-		alert("Enter proper description");
+		alert("Enter appropriate description");
 		$('#villagenamevalue').removeClass('green-border');
 		$('#areatype').removeClass('green-border');
 		$('#description').addClass('green-border');
@@ -4939,7 +5031,7 @@ function updatevillagename() {
 
 	if (villagename === 'null' || villagename === '' || villagename === null || villagename === 0) {
 		$('#uabbre').addClass('green-border');
-		alert("Enter proper village name");
+		alert("Enter appropriate village name");
 	}
 	else if (areatype === 'null' || areatype === '' || areatype === null || areatype === 0) {
 		$('#uabbre').removeClass('green-border');
@@ -4960,7 +5052,7 @@ function updatevillagename() {
 		$('#udescription').removeClass('green-border');
 		$('#statusField').addClass('green-border');
 
-		alert("Select Proper Status");
+		alert("Select appropriate Status");
 	}
 
 	else if (villid === 'null' || villid === '' || villid === null) {
@@ -5047,13 +5139,13 @@ function addstaffcategory() {
 	let staffcategory = $('#stcatname').val();
 	let description = $('#description').val();
 	if (staffcategory === 'null' || staffcategory === '' || staffcategory === null || staffcategory === 0) {
-		alert("Enter proper Staff Category details");
+		alert("Enter appropriate Staff Category details");
 		$('#stcatname').addClass('green-border');
 		$("#stcatname").fadeIn("slow");
 		return false;
 	}
 	else if (description === 'null' || description === '' || description === null) {
-		alert("Enter proper description");
+		alert("Enter appropriate description");
 		$('#stcatname').removeClass('green-border');
 		$('#description').addClass('green-border');
 		$("#description").fadeIn("slow");
@@ -5137,7 +5229,7 @@ function updatestaffcategory() {
 
 	if (staffcategory === 'null' || staffcategory === '' || staffcategory === null || staffcategory === 0) {
 		$('#ustcatname').addClass('green-border');
-		alert("Enter proper Staff Category");
+		alert("Enter appropriate Staff Category");
 	}
 
 	else if (description1 === 'null' || description1 === '' || description1 === null || description1 === 0) {
@@ -5152,7 +5244,7 @@ function updatestaffcategory() {
 		$('#udescription').removeClass('green-border');
 		$('#statusField').addClass('green-border');
 
-		alert("Select Proper Status");
+		alert("Select appropriate Status");
 	}
 
 	else if (stcatid === 'null' || stcatid === '' || stcatid === null) {
@@ -5346,7 +5438,7 @@ function addempdetails() {
 	}
 
 	else if (staffcate === 'null' || staffcate === '' || staffcate === null || staffcate === 0) {
-		alert("Select proper Staff Category");
+		alert("Select appropriate Staff Category");
 		$('#staffcate').addClass('green-border');
 		return false;
 	}
@@ -5357,14 +5449,14 @@ function addempdetails() {
 		return false;
 	}
 	else if (staffname === 'null' || staffname === '' || staffname === null || staffname === 0) {
-		alert("Enter proper Staff name");
+		alert("Enter appropriate Staff name");
 		$('#staffname').addClass('green-border');
 		$('#staffcode').removeClass('green-border');
 		$('#staffcate').removeClass('green-border');
 		return false;
 	}
 	else if (edate === 'null' || edate === '' || edate === null || edate === 0) {
-		alert("Enter proper Staff date of birth");
+		alert("Enter appropriate Staff date of birth");
 		$('#edate').addClass('green-border');
 		$('#staffname').removeClass('green-border');
 		$('#staffcode').removeClass('green-border');
@@ -5372,7 +5464,7 @@ function addempdetails() {
 		return false;
 	}
 	else if (gender === 'null' || gender === '' || gender === null || gender === 0) {
-		alert("Select proper gender");
+		alert("Select appropriate gender");
 		$('#gender').addClass('green-border');
 		$('#edate').removeClass('green-border');
 		$('#staffname').removeClass('green-border');
@@ -5381,7 +5473,7 @@ function addempdetails() {
 		return false;
 	}
 	else if (fathername === 'null' || fathername === '' || fathername === null || fathername === 0) {
-		alert("Enter proper father name");
+		alert("Enter appropriate father name");
 		$('#fathername').addClass('green-border');
 		$('#gender').removeClass('green-border');
 		$('#edate').removeClass('green-border');
@@ -5391,7 +5483,7 @@ function addempdetails() {
 		return false;
 	}
 	else if (mothername === 'null' || mothername === '' || mothername === null || mothername === 0) {
-		alert("Enter proper mother name");
+		alert("Enter appropriate mother name");
 		$('#mothername').addClass('green-border');
 		$('#fathername').removeClass('green-border');
 		$('#gender').removeClass('green-border');
@@ -5402,7 +5494,7 @@ function addempdetails() {
 		return false;
 	}
 	else if (maritsta === 'null' || maritsta === '' || maritsta === null || maritsta === 0) {
-		alert("Select proper Status");
+		alert("Select appropriate Status");
 		$('#maritsta').addClass('green-border');
 		$('#mothername').removeClass('green-border');
 		$('#fathername').removeClass('green-border');
@@ -5414,7 +5506,7 @@ function addempdetails() {
 		return false;
 	}
 	else if (spousename === 'null' || spousename === '' || spousename === null || spousename === 0) {
-		alert("Enter proper spouce name");
+		alert("Enter appropriate spouce name");
 		$('#spousename').addClass('green-border');
 		$('#maritsta').removeClass('green-border');
 		$('#mothername').removeClass('green-border');
@@ -5429,7 +5521,7 @@ function addempdetails() {
 
 
 	else if (religion === 'null' || religion === '' || religion === null || religion === 0) {
-		alert("Select proper religion");
+		alert("Select appropriate religion");
 		$('#religion').addClass('green-border');
 		$('#spousename').removeClass('green-border');
 		$('#maritsta').removeClass('green-border');
@@ -5443,7 +5535,7 @@ function addempdetails() {
 		return false;
 	}
 	else if (community === 'null' || community === '' || community === null || community === 0) {
-		alert("select proper community");
+		alert("select appropriate community");
 		$('#community').addClass('green-border');
 		$('#religion').removeClass('green-border');
 		$('#spousename').removeClass('green-border');
@@ -5458,7 +5550,7 @@ function addempdetails() {
 		return false;
 	}
 	else if (caste === 'null' || caste === '' || caste === null || caste === 0) {
-		alert("Enter proper caste");
+		alert("Enter appropriate caste");
 		$('#caste').addClass('green-border');
 		$('#community').removeClass('green-border');
 		$('#religion').removeClass('green-border');
@@ -5475,7 +5567,7 @@ function addempdetails() {
 	}
 
 	else if (blood === 'null' || blood === '' || blood === null || blood === 0) {
-		alert("Select proper blood group");
+		alert("Select appropriate blood group");
 		$('#blood').addClass('green-border');
 		$('#caste').removeClass('green-border');
 		$('#community').removeClass('green-border');
@@ -5493,7 +5585,7 @@ function addempdetails() {
 		return false;
 	}
 	else if (empmob === 'null' || empmob === '' || empmob === null || empmob === 0) {
-		alert("Enter proper staff mobile no");
+		alert("Enter appropriate staff mobile no");
 		$('#empmob').addClass('green-border');
 		$('#caste').removeClass('green-border');
 		$('#community').removeClass('green-border');
@@ -5511,7 +5603,7 @@ function addempdetails() {
 		return false;
 	}
 	else if (empmoba === 'null' || empmoba === '' || empmoba === null || empmoba === 0) {
-		alert("Enter proper staff alternate mobile no");
+		alert("Enter appropriate staff alternate mobile no");
 		$('#empmoba').addClass('green-border');
 		$('#caste').removeClass('green-border');
 		$('#community').removeClass('green-border');
@@ -5531,7 +5623,7 @@ function addempdetails() {
 	}
 
 	else if (commadd === 'null' || commadd === '' || commadd === null || commadd === 0) {
-		alert("Enter proper staff communication address");
+		alert("Enter appropriate staff communication address");
 		$('#caste').removeClass('green-border');
 		$('#community').removeClass('green-border');
 		$('#religion').removeClass('green-border');
@@ -5552,7 +5644,7 @@ function addempdetails() {
 	}
 
 	else if (permaadd === 'null' || permaadd === '' || permaadd === null || permaadd === 0) {
-		alert("Enter proper staff permanent address");
+		alert("Enter appropriate staff permanent address");
 		$('#caste').removeClass('green-border');
 		$('#community').removeClass('green-border');
 		$('#religion').removeClass('green-border');
@@ -5574,7 +5666,7 @@ function addempdetails() {
 	}
 
 	else if (village === 'null' || village === '' || village === null || village === 0) {
-		alert("Enter proper staff area");
+		alert("Enter appropriate staff area");
 		$('#getvillage').addClass('green-border');
 		$('#caste').removeClass('green-border');
 		$('#community').removeClass('green-border');
@@ -5596,7 +5688,7 @@ function addempdetails() {
 		return false;
 	}
 	else if (dateofjoin === 'null' || dateofjoin === '' || dateofjoin === null || dateofjoin === 0) {
-		alert("Enter proper staff dateof joining");
+		alert("Enter appropriate staff dateof joining");
 		$('#dateofjoin').addClass('green-border');
 		$('#caste').removeClass('green-border');
 		$('#community').removeClass('green-border');
@@ -5620,7 +5712,7 @@ function addempdetails() {
 	}
 
 	else if (aatharno === 'null' || aatharno === '' || aatharno === null || aatharno === 0) {
-		alert("Enter proper staff aathaar no");
+		alert("Enter appropriate staff aathaar no");
 		$('#aatharno').addClass('green-border');
 		$('#caste').removeClass('green-border');
 		$('#community').removeClass('green-border');
@@ -5645,7 +5737,7 @@ function addempdetails() {
 	}
 
 	else if (pan === 'null' || pan === '' || pan === null || pan === 0) {
-		alert("Enter proper staff PAN no");
+		alert("Enter appropriate staff PAN no");
 		$('#pan').addClass('green-border');
 		$('#caste').removeClass('green-border');
 		$('#community').removeClass('green-border');
@@ -5979,42 +6071,42 @@ $(document).ready(function() {
 		messages: {
 
 			uempname: {
-				required: "Enter Proper Staff Name with initial",
+				required: "Enter appropriate Staff Name with initial",
 				maxlength: "You crossed Maximum length"
 			},
 
 			ugendervalue: {
-				required: "Select proper gender",
+				required: "Select appropriate gender",
 			},
 
 			ufathername: {
-				required: "Enter proper Staff's Father name",
+				required: "Enter appropriate Staff's Father name",
 				maxlength: "You crossed maximum length"
 			},
 
 			umothername: {
-				required: "Enter Proper Staff's Mother name",
+				required: "Enter appropriate Staff's Mother name",
 			},
 			umarit:
 			{
-				required: "select proper marital status",
+				required: "select appropriate marital status",
 
 			},
 
 			uspouse: {
 				required: "Enter spouse name husband name or wife name",
 			},
-			ureligion: { required: "Enter proper religion", },
-			ucommunity: { required: "Enter proper community", },
+			ureligion: { required: "Enter appropriate religion", },
+			ucommunity: { required: "Enter appropriate community", },
 			ucaste: {
-				required: "Enter proper caste or subcaste",
+				required: "Enter appropriate caste or subcaste",
 				maxlength: "You crossed maximum length(49)",
 			},
 
 
 			ublood:
 			{
-				required: "Select Proper staff's blood group",
+				required: "Select appropriate staff's blood group",
 			},
 			umobno: {
 				required: "Enter staff mobile no",
@@ -6028,23 +6120,23 @@ $(document).ready(function() {
 				digits: "Enter numbers only"
 			},
 			ucommadd: {
-				required: "Enter proper Communication address",
+				required: "Enter appropriate Communication address",
 				maxlength: "You crossed maximum length"
 			},
 			upermaadd:
 			{
-				required: "Enter proper permanent address",
+				required: "Enter appropriate permanent address",
 				maxlength: "You crossed maximum length"
 			},
 
 			uaathar: {
-				required: "enter proper aadhaar no",
+				required: "enter appropriate aadhaar no",
 				digits: "Number only allowed",
 				maxlength: "You crossed maximum length"
 			},
 
 			upan: {
-				required: "Enter Proper pan number",
+				required: "Enter appropriate pan number",
 			},
 		},
 		submitHandler: function(form) {
@@ -6156,7 +6248,7 @@ function addbankdetails() {
 	let ifsc = $('#ifsc').val();
 	if (accholdname === 'null' || accholdname === '' || accholdname === null) {
 		$('#accholdname').addClass('green-border');
-		alert("Enter proper Account holder name");
+		alert("Enter appropriate Account holder name");
 	}
 	else if (bankname === 'null' || bankname === '' || bankname === null) {
 		$('#accholdname').removeClass('green-border');
@@ -6231,7 +6323,7 @@ function addbaseclassfile() {
 	let classnamefile = $('#baseclasnameget').val();
 
 	if (classnamefile === 'null' || classnamefile === '' || classnamefile === null || classnamefile === 0) {
-		alert("Enter proper class name details");
+		alert("Enter appropriate class name details");
 		$('#baseclasnameget').addClass('green-border');
 		$("#baseclasnameget").fadeIn("slow");
 		return false;
@@ -6288,7 +6380,7 @@ function updatebaseclasses() {
 
 	if (baseclassname === 'null' || baseclassname === '' || baseclassname === null || baseclassname === 0) {
 		$('#utbaseclassname').addClass('green-border');
-		alert("Enter proper base class name");
+		alert("Enter appropriate base class name");
 	}
 
 
@@ -6366,7 +6458,7 @@ function quckentryempphoto(idvalue) {
 
 	if (empidvalue === 'null' || empidvalue === '' || empidvalue === null || empidvalue === 0) {
 		$('#assignstaffintoclass').addClass('green-border');
-		alert("Select proper staff");
+		alert("Select appropriate staff");
 	} else {
 		$('#assignstaffintoclass').removeClass('green-border');
 
@@ -6410,7 +6502,7 @@ function assignstaffintoclass() {
 	let baseclassid = $('#nonassclassname').val();
 	let staffid = $('#asstaffname').val();
 	if (baseclassid === 'null' || baseclassid === '' || baseclassid === null || baseclassid === 0) {
-		alert("Select proper class");
+		alert("Select appropriate class");
 		$('#nonassclassname').addClass('green-border');
 		$("#nonassclassname").fadeIn("slow");
 		return false;
@@ -6618,7 +6710,7 @@ function updatechangedassignstaff() {
 
 	if (newstaffname === 'null' || newstaffname === '' || newstaffname === null || newstaffname === 0) {
 		$('#nasstaffname').addClass('green-border');
-		alert("Enter proper staff name");
+		alert("Enter appropriate staff name");
 	}
 
 
@@ -6704,21 +6796,21 @@ function addstudentcategory() {
 	let description = $('#description').val();
 
 	if (code === 'null' || code === '' || code === null || code === 0) {
-		alert("Enter proper Student code details");
+		alert("Enter appropriate Student code details");
 		$('#stucatcode').addClass('green-border');
 		$("#stcatname").fadeIn("slow");
 		return false;
 	}
 
 	else if (studentcategory === 'null' || studentcategory === '' || studentcategory === null || studentcategory === 0) {
-		alert("Enter proper Student Category details");
+		alert("Enter appropriate Student Category details");
 		$('#stucatname').addClass('green-border');
 		$('#stucatcode').removeClass('green-border');
 		$("#stcatname").fadeIn("slow");
 		return false;
 	}
 	else if (description === 'null' || description === '' || description === null) {
-		alert("Enter proper description");
+		alert("Enter appropriate description");
 		$('#stucatname').removeClass('green-border');
 		$('#stucatcode').removeClass('green-border');
 		$('#description').addClass('green-border');
@@ -6791,13 +6883,13 @@ function updatestudentcategory() {
 
 	if (stucatcode === 'null' || stucatcode === '' || stucatcode === null || stucatcode === 0) {
 		$('#ustucode').addClass('green-border');
-		alert("Enter proper Student Category Code");
+		alert("Enter appropriate Student Category Code");
 	}
 
 	else if (studentcategory === 'null' || studentcategory === '' || studentcategory === null || studentcategory === 0) {
 		$('#ustucode').removeClass('green-border');
 		$('#ustucatname').addClass('green-border');
-		alert("Enter proper Staff Category");
+		alert("Enter appropriate Staff Category");
 	}
 
 	else if (description1 === 'null' || description1 === '' || description1 === null || description1 === 0) {
@@ -6814,7 +6906,7 @@ function updatestudentcategory() {
 		$('#udescription').removeClass('green-border');
 		$('#statusField').addClass('green-border');
 
-		alert("Select Proper Status");
+		alert("Select appropriate Status");
 	}
 
 	else if (stucatid === 'null' || stucatid === '' || stucatid === null) {
@@ -7026,13 +7118,13 @@ function addstudentdetails() {
 	}
 
 	else if (claid === 'null' || claid === '' || claid === null || claid === 0) {
-		alert("select Proper class");
+		alert("select appropriate class");
 		$('#baseclasslist').addClass('green-border');
 		return false;
 	}
 
 	else if (setclaid === 'null' || setclaid === '' || setclaid === null || setclaid === 0) {
-		alert("select Proper class");
+		alert("select appropriate class");
 		$('#baseclasslist').addClass('green-border');
 		return false;
 	}
@@ -7044,7 +7136,7 @@ function addstudentdetails() {
 	}
 
 	else if (staffcate === 'null' || staffcate === '' || staffcate === null || staffcate === 0) {
-		alert("Select proper Student Category");
+		alert("Select appropriate Student Category");
 		$('#staffcate').addClass('green-border');
 		return false;
 	}
@@ -7055,14 +7147,14 @@ function addstudentdetails() {
 		return false;
 	}
 	else if (staffname === 'null' || staffname === '' || staffname === null || staffname === 0) {
-		alert("Enter proper student name");
+		alert("Enter appropriate student name");
 		$('#staffname').addClass('green-border');
 		$('#staffcode').removeClass('green-border');
 		$('#staffcate').removeClass('green-border');
 		return false;
 	}
 	else if (edate === 'null' || edate === '' || edate === null || edate === 0) {
-		alert("Enter proper student date of birth");
+		alert("Enter appropriate student date of birth");
 		$('#edate').addClass('green-border');
 		$('#staffname').removeClass('green-border');
 		$('#staffcode').removeClass('green-border');
@@ -7071,7 +7163,7 @@ function addstudentdetails() {
 		return false;
 	}
 	else if (gender === 'null' || gender === '' || gender === null || gender === 0) {
-		alert("Select proper gender");
+		alert("Select appropriate gender");
 		$('#gender').addClass('green-border');
 		$('#edate').removeClass('green-border');
 		$('#staffname').removeClass('green-border');
@@ -7080,7 +7172,7 @@ function addstudentdetails() {
 		return false;
 	}
 	else if (fathername === 'null' || fathername === '' || fathername === null || fathername === 0) {
-		alert("Enter proper father name");
+		alert("Enter appropriate father name");
 		$('#fathername').addClass('green-border');
 		$('#gender').removeClass('green-border');
 		$('#edate').removeClass('green-border');
@@ -7090,7 +7182,7 @@ function addstudentdetails() {
 		return false;
 	}
 	else if (mothername === 'null' || mothername === '' || mothername === null || mothername === 0) {
-		alert("Enter proper mother name");
+		alert("Enter appropriate mother name");
 		$('#mothername').addClass('green-border');
 		$('#fathername').removeClass('green-border');
 		$('#gender').removeClass('green-border');
@@ -7113,7 +7205,7 @@ function addstudentdetails() {
 		return false;
 	}
 	else if (fedu === 'null' || fedu === '' || fedu === null || fedu === 0) {
-		alert("Enter proper spouce name");
+		alert("Enter appropriate spouce name");
 		$('#fatheredu').addClass('green-border');
 		$('#fathocc').removeClass('green-border');
 		$('#mothername').removeClass('green-border');
@@ -7141,7 +7233,7 @@ function addstudentdetails() {
 		return false;
 	}
 	else if (medu === 'null' || medu === '' || medu === null || medu === 0) {
-		alert("Enter proper spouce name");
+		alert("Enter appropriate spouce name");
 		$('#momedu').addClass('green-border');
 		$('#momocc').removeClass('green-border');
 		$('#fatheredu').removeClass('green-border');
@@ -7156,7 +7248,7 @@ function addstudentdetails() {
 		return false;
 	}
 	else if (religion === 'null' || religion === '' || religion === null || religion === 0) {
-		alert("Select proper religion");
+		alert("Select appropriate religion");
 		$('#religion').addClass('green-border');
 		//$('#spousename').removeClass('green-border');
 		//$('#maritsta').removeClass('green-border');
@@ -7170,7 +7262,7 @@ function addstudentdetails() {
 		return false;
 	}
 	else if (community === 'null' || community === '' || community === null || community === 0) {
-		alert("select proper community");
+		alert("select appropriate community");
 		$('#community').addClass('green-border');
 		$('#religion').removeClass('green-border');
 		//$('#spousename').removeClass('green-border');
@@ -7185,7 +7277,7 @@ function addstudentdetails() {
 		return false;
 	}
 	else if (caste === 'null' || caste === '' || caste === null || caste === 0) {
-		alert("Enter proper caste");
+		alert("Enter appropriate caste");
 		$('#caste').addClass('green-border');
 		$('#community').removeClass('green-border');
 		$('#religion').removeClass('green-border');
@@ -7202,7 +7294,7 @@ function addstudentdetails() {
 	}
 
 	else if (blood === 'null' || blood === '' || blood === null || blood === 0) {
-		alert("Select proper blood group");
+		alert("Select appropriate blood group");
 		$('#blood').addClass('green-border');
 		$('#caste').removeClass('green-border');
 		$('#community').removeClass('green-border');
@@ -7220,7 +7312,7 @@ function addstudentdetails() {
 		return false;
 	}
 	else if (empmob === 'null' || empmob === '' || empmob === null || empmob === 0) {
-		alert("Enter proper mobile no");
+		alert("Enter appropriate mobile no");
 		$('#empmob').addClass('green-border');
 		$('#caste').removeClass('green-border');
 		$('#community').removeClass('green-border');
@@ -7238,7 +7330,7 @@ function addstudentdetails() {
 		return false;
 	}
 	else if (empmoba === 'null' || empmoba === '' || empmoba === null || empmoba === 0) {
-		alert("Enter proper alternate mobile no");
+		alert("Enter appropriate alternate mobile no");
 		$('#empmoba').addClass('green-border');
 		$('#caste').removeClass('green-border');
 		$('#community').removeClass('green-border');
@@ -7258,7 +7350,7 @@ function addstudentdetails() {
 	}
 
 	else if (commadd === 'null' || commadd === '' || commadd === null || commadd === 0) {
-		alert("Enter proper staff communication address");
+		alert("Enter appropriate staff communication address");
 		$('#caste').removeClass('green-border');
 		$('#community').removeClass('green-border');
 		$('#religion').removeClass('green-border');
@@ -7279,7 +7371,7 @@ function addstudentdetails() {
 	}
 
 	else if (permaadd === 'null' || permaadd === '' || permaadd === null || permaadd === 0) {
-		alert("Enter proper permanent address");
+		alert("Enter appropriate permanent address");
 		$('#caste').removeClass('green-border');
 		$('#community').removeClass('green-border');
 		$('#religion').removeClass('green-border');
@@ -7301,7 +7393,7 @@ function addstudentdetails() {
 	}
 
 	else if (village === 'null' || village === '' || village === null || village === 0) {
-		alert("Enter proper area");
+		alert("Enter appropriate area");
 		$('#getvillage').addClass('green-border');
 		$('#caste').removeClass('green-border');
 		$('#community').removeClass('green-border');
@@ -7324,7 +7416,7 @@ function addstudentdetails() {
 	}
 	/*else if(dateofjoin==='null' || dateofjoin===''||dateofjoin===null || dateofjoin===0)
 		{
-		alert("Enter proper staff dateof joining");
+		alert("Enter appropriate staff dateof joining");
 		$('#dateofjoin').addClass('green-border');
 		$('#caste').removeClass('green-border');
 		$('#community').removeClass('green-border');
@@ -7348,7 +7440,7 @@ function addstudentdetails() {
 		}*/
 
 	else if (aatharno === 'null' || aatharno === '' || aatharno === null || aatharno === 0) {
-		alert("Enter proper aathaar no");
+		alert("Enter appropriate aathaar no");
 		$('#aatharno').addClass('green-border');
 		$('#caste').removeClass('green-border');
 		$('#community').removeClass('green-border');
@@ -7374,7 +7466,7 @@ function addstudentdetails() {
 
 	/* else if(pan==='null' || pan===''||pan===null || pan===0)
 		 {
-		 alert("Enter proper staff PAN no");
+		 alert("Enter appropriate staff PAN no");
 		 $('#pan').addClass('green-border');
 		 $('#caste').removeClass('green-border');
 		 $('#community').removeClass('green-border');
@@ -7573,53 +7665,53 @@ $(document).ready(function() {
 		messages: {
 
 			uaddate: {
-				required: "select proper admission date",
+				required: "select appropriate admission date",
 			},
 			uempname: {
-				required: "Enter Proper Student Name followed by initial",
+				required: "Enter appropriate Student Name followed by initial",
 				maxlength: "You crossed Maximum length"
 			},
 
 			ugendervalue: {
-				required: "Select proper gender",
+				required: "Select appropriate gender",
 			},
 
 			ufathername: {
-				required: "Enter proper Student's Father name",
+				required: "Enter appropriate Student's Father name",
 				maxlength: "You crossed maximum length"
 			},
 
 			umothername: {
-				required: "Enter Proper Student's Mother name",
+				required: "Enter appropriate Student's Mother name",
 			},
 			ufathernameedu: {
-				required: "Enter proper Student's Father education",
+				required: "Enter appropriate Student's Father education",
 				maxlength: "You crossed maximum length"
 			},
 
 			ufatherocc: {
-				required: "Enter proper Student's Father occupation",
+				required: "Enter appropriate Student's Father occupation",
 				maxlength: "You crossed maximum length"
 			},
 			umothernameedu: {
-				required: "Enter proper Student's Mother education",
+				required: "Enter appropriate Student's Mother education",
 				maxlength: "You crossed maximum length"
 			},
 			umotherocc: {
-				required: "Enter proper Student's Mother occupation",
+				required: "Enter appropriate Student's Mother occupation",
 				maxlength: "You crossed maximum length"
 			},
-			ureligion: { required: "Enter proper religion", },
-			ucommunity: { required: "Enter proper community", },
+			ureligion: { required: "Enter appropriate religion", },
+			ucommunity: { required: "Enter appropriate community", },
 			ucaste: {
-				required: "Enter proper caste or subcaste",
+				required: "Enter appropriate caste or subcaste",
 				maxlength: "You crossed maximum length(49)",
 			},
 
 
 			ublood:
 			{
-				required: "Select Proper Student's blood group",
+				required: "Select appropriate Student's blood group",
 			},
 			umobno: {
 				required: "Enter mobile no",
@@ -7633,17 +7725,17 @@ $(document).ready(function() {
 				digits: "Enter numbers only"
 			},
 			ucommadd: {
-				required: "Enter proper Communication address",
+				required: "Enter appropriate Communication address",
 				maxlength: "You crossed maximum length"
 			},
 			upermaadd:
 			{
-				required: "Enter proper permanent address",
+				required: "Enter appropriate permanent address",
 				maxlength: "You crossed maximum length"
 			},
 
 			uaathar: {
-				required: "enter proper aadhaar no",
+				required: "enter appropriate aadhaar no",
 				digits: "Number only allowed",
 				maxlength: "You crossed maximum length"
 			}
@@ -7765,7 +7857,7 @@ function getsinglestudentdetails(idvalue) {
 	console.log("1. Student ID received:", studid);
 
 	if (!studid || studid === 'null' || studid === '0') {
-		alert("Please select a proper Student.");
+		alert("Please select a appropriate Student.");
 		return;
 	}
 
@@ -7829,18 +7921,18 @@ function addparentimagedetailsandadmisiondate() {
 
 	// === Validations ===
 	if (stuidvalue === 'null' || stuidvalue === '' || stuidvalue === null || stuidvalue === 0) {
-		alert("Select proper Student");
+		alert("Select appropriate Student");
 		$('#stunamevalue').addClass('green-border');
 		return false;
 	}
 	/* else if (admissiondate === 'null' || admissiondate === '' || admissiondate === null || admissiondate === 0) {
-		 alert("Select proper student Admission date");
+		 alert("Select appropriate student Admission date");
 		 $('#admissiondate').addClass('green-border');
 		 $('#stunamevalue').removeClass('green-border');
 		 return false;
 	 }*/
 	else if (partsfileget === 'null' || partsfileget === '' || partsfileget === null || partsfileget === 0) {
-		alert("Select proper student reset");
+		alert("Select appropriate student reset");
 		$('#stunamevalue').addClass('green-border');
 		return false;
 	}
@@ -7904,7 +7996,7 @@ function setallotstudents() {
 	let acadid = selectedOption.getAttribute("data-acadid");
 
 	if (baseclassname === 'null' || baseclassname === '' || baseclassname === null || baseclassname === 0) {
-		alert("Select proper class name");
+		alert("Select appropriate class name");
 		$('#baseclassname').addClass('green-border');
 		return false;
 	} else if (acadid === 'null' || acadid === '' || acadid === null || acadid === 0) {
@@ -7988,7 +8080,7 @@ function openclassbasedstudents() {
 	let acadid = selectedOption.getAttribute("data-acadid");
 	let status = "current";
 	if (baseclassname === 'null' || baseclassname === '' || baseclassname === null || baseclassname === 0) {
-		alert("Select proper class name");
+		alert("Select appropriate class name");
 		$('#baseclassname').addClass('green-border');
 		return false;
 	}
@@ -8092,7 +8184,7 @@ window.addemisno = function() {
 		return false;
 	}
 
-	//  Build proper payload for servlet
+	//  Build appropriate payload for servlet
 	let payload = {};
 	mappedData.forEach((item, idx) => {
 		payload[`mapped[${idx}][studentId]`] = item.studentId;
@@ -8105,7 +8197,7 @@ window.addemisno = function() {
 		url: "AddStudentEMISNo",
 		type: "post",
 		data: payload,
-		traditional: true, // ensures proper array serialization
+		traditional: true, // ensures appropriate array serialization
 		beforeSend: function() {
 			$('#loader').show();
 			$("button").prop("disabled", true);
@@ -8159,7 +8251,7 @@ function openclassbasedstudentsforemisno() {
 	let acadid = selectedOption.getAttribute("data-acadid");
 	let status = "current";
 	if (baseclassname === 'null' || baseclassname === '' || baseclassname === null || baseclassname === 0) {
-		alert("Select proper class name");
+		alert("Select appropriate class name");
 		$('#baseclassname').addClass('green-border');
 		return false;
 	}
@@ -8215,7 +8307,7 @@ window.updateemisnodetails = function() {
 		return false;
 	}
 
-	//  Build proper payload for servlet
+	//  Build appropriate payload for servlet
 	let payload = {};
 	mappedData.forEach((item, idx) => {
 		payload[`mapped[${idx}][studentId]`] = item.studentId;
@@ -8228,7 +8320,7 @@ window.updateemisnodetails = function() {
 		url: "UpdateStudentEMISNo",
 		type: "post",
 		data: payload,
-		traditional: true, // ensures proper array serialization
+		traditional: true, // ensures appropriate array serialization
 		beforeSend: function() {
 			$('#loader').show();
 			$("button").prop("disabled", true);
@@ -8312,13 +8404,13 @@ function addorupdatestudentphoto() {
 
 	// === Validations ===
 	if (stuidvalue === 'null' || stuidvalue === '' || stuidvalue === null || stuidvalue === 0) {
-		alert("Select proper Student");
+		alert("Select appropriate Student");
 		$('#stunamevalue').addClass('green-border');
 		return false;
 	}
 
 	else if (partsfileget === 'null' || partsfileget === '' || partsfileget === null || partsfileget === 0) {
-		alert("Select proper student reset");
+		alert("Select appropriate student reset");
 		$('#stunamevalue').addClass('green-border');
 		return false;
 	}
@@ -8386,7 +8478,7 @@ function openclassbasedstudentsexcel() {
 	let acadid = selectedOption.getAttribute("data-acadid");
 	let status = "current";
 	if (baseclassname === 'null' || baseclassname === '' || baseclassname === null || baseclassname === 0) {
-		alert("Select proper class name");
+		alert("Select appropriate class name");
 		$('#baseclassname').addClass('green-border');
 		return false;
 	}
@@ -8451,12 +8543,12 @@ function setdateandtimeforstaffattendance() {
 	let datevalue = $('#statdate').val();
 
 	if (datevalue === 'null' || datevalue === '' || datevalue === null || datevalue === 0) {
-		alert("Enter proper date");
+		alert("Enter appropriate date");
 		$('#statdate').addClass('green-border');
 		return false;
 	}
 	else if (attendancesession === 'null' || attendancesession === '' || attendancesession === null || attendancesession === 0) {
-		alert("Select proper session morning or afternoon");
+		alert("Select appropriate session morning or afternoon");
 		$('#statdate').removeClass('green-border');
 		$('#statsession').addClass('green-border');
 		return false;
@@ -8515,7 +8607,7 @@ function openaddstaffattendance() {
 	var statsession = $('#statsession').val();
 
 	if (datevalue === 'null' || datevalue === '' || datevalue === null || datevalue === 0) {
-		alert("Select proper date");
+		alert("Select appropriate date");
 		$('#statdate').addClass('green-border');
 		$('html, body').animate({
 			scrollTop: $('#statdate').offset().top
@@ -8523,7 +8615,7 @@ function openaddstaffattendance() {
 		return false;
 	}
 	else if (statsession === 'null' || statsession === '' || statsession === null || statsession === 0) {
-		alert("Select proper date");
+		alert("Select appropriate date");
 		$('#statsession').addClass('green-border');
 		$('#statdate').removeClass('green-border');
 		$('html, body').animate({
@@ -8666,7 +8758,7 @@ function updatestaffattendancepage() {
 	var statsession = $('#statsession').val();
 
 	if (datevalue === 'null' || datevalue === '' || datevalue === null || datevalue === 0) {
-		alert("Select proper date");
+		alert("Select appropriate date");
 		$('#statdate').addClass('green-border');
 		$('html, body').animate({
 			scrollTop: $('#statdate').offset().top
@@ -8674,7 +8766,7 @@ function updatestaffattendancepage() {
 		return false;
 	}
 	else if (statsession === 'null' || statsession === '' || statsession === null || statsession === 0) {
-		alert("Select proper date");
+		alert("Select appropriate date");
 		$('#statsession').addClass('green-border');
 		$('#statdate').removeClass('green-border');
 		$('html, body').animate({
@@ -8859,12 +8951,12 @@ function getdatebasedstaffattendance(idvalue) {
 	let dateValue = $('#udatevalue').val();
 	let attendanceValue = "absent";
 	if (!sessionValue || sessionValue === 'null' || sessionValue === '0') {
-		alert("Please select a proper session");
+		alert("Please select a appropriate session");
 		$("#session").addClass("green-border");
 		return false;
 	}
 	else if (!dateValue || dateValue === 'null' || dateValue === '0') {
-		alert("Please select a proper date");
+		alert("Please select a appropriate date");
 		$("#session").removeClass("green-border");
 		$("#udatevalue").addClass("green-border");
 		return false;
@@ -8962,7 +9054,7 @@ function addstaffabsentreason() {
 
 	// === Validation ===
 	if (staffid === 'null' || staffid === '' || staffid === null || staffid === '0') {
-		alert("Select proper Staff Name");
+		alert("Select appropriate Staff Name");
 		$('#atstaffname').addClass('green-border');
 		return false;
 	} else if (staffattid === 'null' || staffattid === '' || staffattid === null || staffattid === '0') {
@@ -8971,17 +9063,17 @@ function addstaffabsentreason() {
 		$('#atstaffname').removeClass('green-border');
 		return false;
 	} else if (atstafftype === 'null' || atstafftype === '' || atstafftype === null || atstafftype === '0') {
-		alert("Select proper Attendance Type");
+		alert("Select appropriate Attendance Type");
 		$('#atstafftype').addClass('green-border');
 		$('#hiddenstaffattid').removeClass('green-border');
 		return false;
 	} else if (permission === 'null' || permission === '' || permission === null || permission === '0') {
-		alert("Select proper Permission");
+		alert("Select appropriate Permission");
 		$('#permission').addClass('green-border');
 		$('#atstafftype').removeClass('green-border');
 		return false;
 	} else if (reason === 'null' || reason === '' || reason === null || reason === '0') {
-		alert("Enter proper Reason");
+		alert("Enter appropriate Reason");
 		$('#reason').addClass('green-border');
 		$('#permission').removeClass('green-border');
 		return false;
@@ -9073,7 +9165,7 @@ function updatestattregisdateses() {
 	var statsession = $('#statsession').val();
 
 	if (datevalue === 'null' || datevalue === '' || datevalue === null || datevalue === 0) {
-		alert("Select proper date");
+		alert("Select appropriate date");
 		$('#statdate').addClass('green-border');
 		$('html, body').animate({
 			scrollTop: $('#statdate').offset().top
@@ -9081,7 +9173,7 @@ function updatestattregisdateses() {
 		return false;
 	}
 	else if (statsession === 'null' || statsession === '' || statsession === null || statsession === 0) {
-		alert("Select proper date");
+		alert("Select appropriate date");
 		$('#statsession').addClass('green-border');
 		$('#statdate').removeClass('green-border');
 		$('html, body').animate({
@@ -9126,7 +9218,7 @@ function shmodviupstafattreason(btn) {
 	let statsession = $('#hiddensession').val();
 
 	if (datevalue === 'null' || datevalue === '' || datevalue === null || datevalue === 0) {
-		alert("Select proper date");
+		alert("Select appropriate date");
 		$('#statdate').addClass('green-border');
 		$('html, body').animate({
 			scrollTop: $('#statdate').offset().top
@@ -9134,7 +9226,7 @@ function shmodviupstafattreason(btn) {
 		return false;
 	}
 	else if (statsession === 'null' || statsession === '' || statsession === null || statsession === 0) {
-		alert("Select proper date");
+		alert("Select appropriate date");
 		$('#statsession').addClass('green-border');
 		$('#statdate').removeClass('green-border');
 		$('html, body').animate({
@@ -9271,17 +9363,17 @@ function saveEditedAttendance() {
 		$('#staffId').removeClass('green-border');
 		return false;
 	} else if (!attendancetype) {
-		alert("Select proper Attendance Type.");
+		alert("Select appropriate Attendance Type.");
 		$('#attType').addClass('green-border');
 		$('#staffAttId').removeClass('green-border');
 		return false;
 	} else if (!permission) {
-		alert("Select proper Permission.");
+		alert("Select appropriate Permission.");
 		$('#attPermission').addClass('green-border');
 		$('#attType').removeClass('green-border');
 		return false;
 	} else if (!reason) {
-		alert("Enter proper Reason.");
+		alert("Enter appropriate Reason.");
 		$('#attReason').addClass('green-border');
 		$('#attPermission').removeClass('green-border');
 		return false;
@@ -9404,7 +9496,7 @@ function staffattendancereportmonthwise() {
 	var datevalue2 = $('#endatdate').val();
 
 	if (datevalue === 'null' || datevalue === '' || datevalue === null || datevalue === 0) {
-		alert("Select proper date");
+		alert("Select appropriate date");
 		$('#statdate').addClass('green-border');
 		$('html, body').animate({
 			scrollTop: $('#statdate').offset().top
@@ -9412,7 +9504,7 @@ function staffattendancereportmonthwise() {
 		return false;
 	}
 	else if (datevalue2 === 'null' || datevalue2 === '' || datevalue2 === null || datevalue2 === 0) {
-		alert("Select proper date");
+		alert("Select appropriate date");
 		$('#endatdate').addClass('green-border');
 		$('#statdate').removeClass('green-border');
 		$('html, body').animate({
@@ -9489,7 +9581,7 @@ function openaddstudentattendance() {
 	let baseclassdataid = $("#baseclasslist > option:selected").attr('data-id');
 
 	if (datevalue === 'null' || datevalue === '' || datevalue === null || datevalue === 0) {
-		alert("Select proper date");
+		alert("Select appropriate date");
 		$('#statdate').addClass('green-border');
 		$('html, body').animate({
 			scrollTop: $('#statdate').offset().top
@@ -9497,7 +9589,7 @@ function openaddstudentattendance() {
 		return false;
 	}
 	else if (statsession === 'null' || statsession === '' || statsession === null || statsession === 0) {
-		alert("Select proper session");
+		alert("Select appropriate session");
 		$('#statsession').addClass('green-border');
 		$('#statdate').removeClass('green-border');
 		$('html, body').animate({
@@ -9506,7 +9598,7 @@ function openaddstudentattendance() {
 		return false;
 	}
 	else if (baseclassvalue === 'null' || baseclassvalue === '' || baseclassvalue === null || baseclassvalue === 0) {
-		alert("Select proper class ");
+		alert("Select appropriate class ");
 		$('#baseclasslist').addClass('green-border');
 		$('#statdate').removeClass('green-border');
 		$('#statsession').removeClass('green-border');
@@ -9666,7 +9758,7 @@ function updatestudentattendancepage() {
 	var statsession = $('#statsession').val();
 
 	if (datevalue === 'null' || datevalue === '' || datevalue === null || datevalue === 0) {
-		alert("Select proper date");
+		alert("Select appropriate date");
 		$('#statdate').addClass('green-border');
 		$('html, body').animate({
 			scrollTop: $('#statdate').offset().top
@@ -9674,7 +9766,7 @@ function updatestudentattendancepage() {
 		return false;
 	}
 	else if (statsession === 'null' || statsession === '' || statsession === null || statsession === 0) {
-		alert("Select proper date");
+		alert("Select appropriate date");
 		$('#statsession').addClass('green-border');
 		$('#statdate').removeClass('green-border');
 		$('html, body').animate({
@@ -9683,7 +9775,7 @@ function updatestudentattendancepage() {
 		return false;
 	}
 	else if (baseclassvalue === 'null' || baseclassvalue === '' || baseclassvalue === null || baseclassvalue === 0) {
-		alert("Select proper class ");
+		alert("Select appropriate class ");
 		$('#baseclasslist').addClass('green-border');
 		$('#statdate').removeClass('green-border');
 		$('#statsession').removeClass('green-border');
@@ -9851,12 +9943,12 @@ function getdatebasedstudentattendance(idvalue) {
 	let attendanceValue = "absent";
 	let valueofsetclaid = $('#baseclasslist').val();
 	if (!sessionValue || sessionValue === 'null' || sessionValue === '0') {
-		alert("Please select a proper session");
+		alert("Please select a appropriate session");
 		$("#session").addClass("green-border");
 		return false;
 	}
 	else if (!dateValue || dateValue === 'null' || dateValue === '0') {
-		alert("Please select a proper date");
+		alert("Please select a appropriate date");
 		$("#session").removeClass("green-border");
 		$("#udatevalue").addClass("green-border");
 		return false;
@@ -9960,7 +10052,7 @@ function addstudentabsentreason() {
 
 	// === Validation ===
 	if (studid === 'null' || studid === '' || studid === null || studid === '0') {
-		alert("Select proper Student Name");
+		alert("Select appropriate Student Name");
 		$('#atstuname').addClass('green-border');
 		return false;
 	} else if (stuattid === 'null' || stuattid === '' || stuattid === null || stuattid === '0') {
@@ -9969,19 +10061,19 @@ function addstudentabsentreason() {
 		$('#atstuname').removeClass('green-border');
 		return false;
 	} else if (atstafftype === 'null' || atstafftype === '' || atstafftype === null || atstafftype === '0') {
-		alert("Select proper Attendance Type");
+		alert("Select appropriate Attendance Type");
 		$('#atstafftype').addClass('green-border');
 		$('#hiddenstuattid').removeClass('green-border');
 		$('#atstuname').removeClass('green-border');
 		return false;
 	} else if (permission === 'null' || permission === '' || permission === null || permission === '0') {
-		alert("Select proper Permission");
+		alert("Select appropriate Permission");
 		$('#permission').addClass('green-border');
 		$('#atstafftype').removeClass('green-border');
 		$('#atstuname').removeClass('green-border');
 		return false;
 	} else if (reason === 'null' || reason === '' || reason === null || reason === '0') {
-		alert("Enter proper Reason");
+		alert("Enter appropriate Reason");
 		$('#reason').addClass('green-border');
 		$('#permission').removeClass('green-border');
 		$('#atstuname').removeClass('green-border');
@@ -10089,7 +10181,7 @@ function updatestudentattregisdateses() {
 	var statsession = $('#statsession').val();
 
 	if (datevalue === 'null' || datevalue === '' || datevalue === null || datevalue === 0) {
-		alert("Select proper date");
+		alert("Select appropriate date");
 		$('#statdate').addClass('green-border');
 		$('html, body').animate({
 			scrollTop: $('#statdate').offset().top
@@ -10097,7 +10189,7 @@ function updatestudentattregisdateses() {
 		return false;
 	}
 	else if (statsession === 'null' || statsession === '' || statsession === null || statsession === 0) {
-		alert("Select proper date");
+		alert("Select appropriate date");
 		$('#statsession').addClass('green-border');
 		$('#statdate').removeClass('green-border');
 		$('html, body').animate({
@@ -10106,7 +10198,7 @@ function updatestudentattregisdateses() {
 		return false;
 	}
 	else if (baseclassvalue === 'null' || baseclassvalue === '' || baseclassvalue === null || baseclassvalue === 0) {
-		alert("Select proper class ");
+		alert("Select appropriate class ");
 		$('#baseclasslist').addClass('green-border');
 		$('#statdate').removeClass('green-border');
 		$('#statsession').removeClass('green-border');
@@ -10154,7 +10246,7 @@ function shmodviupstudentattreason(btn) {
 	let statsession = $('#hiddensession').val();
 
 	if (datevalue === 'null' || datevalue === '' || datevalue === null || datevalue === 0) {
-		alert("Select proper date");
+		alert("Select appropriate date");
 		$('#statdate').addClass('green-border');
 		$('html, body').animate({
 			scrollTop: $('#statdate').offset().top
@@ -10162,7 +10254,7 @@ function shmodviupstudentattreason(btn) {
 		return false;
 	}
 	else if (statsession === 'null' || statsession === '' || statsession === null || statsession === 0) {
-		alert("Select proper date");
+		alert("Select appropriate date");
 		$('#statsession').addClass('green-border');
 		$('#statdate').removeClass('green-border');
 		$('html, body').animate({
@@ -10270,17 +10362,17 @@ function saveStudentEditedAttendance() {
 		$('#staffId').removeClass('green-border');
 		return false;
 	} else if (!attendancetype) {
-		alert("Select proper Attendance Type.");
+		alert("Select appropriate Attendance Type.");
 		$('#attType').addClass('green-border');
 		$('#staffAttId').removeClass('green-border');
 		return false;
 	} else if (!permission) {
-		alert("Select proper Permission.");
+		alert("Select appropriate Permission.");
 		$('#attPermission').addClass('green-border');
 		$('#attType').removeClass('green-border');
 		return false;
 	} else if (!reason) {
-		alert("Enter proper Reason.");
+		alert("Enter appropriate Reason.");
 		$('#attReason').addClass('green-border');
 		$('#attPermission').removeClass('green-border');
 		return false;
@@ -10409,7 +10501,7 @@ function studentattendancereportmonthwise() {
 	var datevalue2 = $('#endatdate').val();
 
 	if (datevalue === 'null' || datevalue === '' || datevalue === null || datevalue === 0) {
-		alert("Select proper date");
+		alert("Select appropriate date");
 		$('#statdate').addClass('green-border');
 		$('html, body').animate({
 			scrollTop: $('#statdate').offset().top
@@ -10417,7 +10509,7 @@ function studentattendancereportmonthwise() {
 		return false;
 	}
 	else if (datevalue2 === 'null' || datevalue2 === '' || datevalue2 === null || datevalue2 === 0) {
-		alert("Select proper date");
+		alert("Select appropriate date");
 		$('#endatdate').addClass('green-border');
 		$('#statdate').removeClass('green-border');
 		$('html, body').animate({
@@ -10426,7 +10518,7 @@ function studentattendancereportmonthwise() {
 		return false;
 	}
 	else if (baseclassvalue === 'null' || baseclassvalue === '' || baseclassvalue === null || baseclassvalue === 0) {
-		alert("Select proper class ");
+		alert("Select appropriate class ");
 		$('#baseclasslist').addClass('green-border');
 		$('#endatdate').removeClass('green-border');
 		$('#statdate').removeClass('green-border');
@@ -10495,7 +10587,7 @@ function addtransportareaname() {
 	let areaname = $('#villagenamevalue').val();
 
 	if (areaname === 'null' || areaname === '' || areaname === null || areaname === 0) {
-		alert("Enter proper transport area name");
+		alert("Enter appropriate transport area name");
 		$('#villagenamevalue').addClass('green-border');
 		return false;
 	}
@@ -10550,7 +10642,7 @@ function updatetransportareaname() {
 
 	if (baseclassname === 'null' || baseclassname === '' || baseclassname === null || baseclassname === 0) {
 		$('#getvillagenamevalue').addClass('green-border');
-		alert("Enter proper transport area name");
+		alert("Enter appropriate transport area name");
 	}
 
 
@@ -10645,7 +10737,7 @@ function addtransportareafeesetup() {
 	}
 
 	if (!taid) {
-		alert("Select proper AREA");
+		alert("Select appropriate AREA");
 		return;
 	}
 
@@ -11386,7 +11478,7 @@ function addfeecategory() {
 	let feehead = $('#feehead').val();
 
 	if (feehead === 'null' || feehead === '' || feehead === null || feehead === 0) {
-		alert("Enter proper Fee Head");
+		alert("Enter appropriate Fee Head");
 		$('#feehead').addClass('green-border');
 		return false;
 	}
@@ -11585,7 +11677,7 @@ function addgendertuifeesetclas() {
 	}
 
 	if (!setgender || setgender <= 0) {
-		alert("Select the proper gender");
+		alert("Select the appropriate gender");
 		$('#setgender').addClass('green-border');
 		return;
 	}
@@ -11872,7 +11964,7 @@ function openaddstudenttransport() {
 	let baseclassdataid = $("#baseclasslist > option:selected").attr('data-id');
 
 	if (baseclassvalue === 'null' || baseclassvalue === '' || baseclassvalue === null || baseclassvalue === 0) {
-		alert("Select proper class ");
+		alert("Select appropriate class ");
 		$('#baseclasslist').addClass('green-border');
 
 		$('html, body').animate({
@@ -11939,7 +12031,7 @@ window.addstudenttransfeesetupdetails = function() {
 	});
 
 	if (mappedData.length === 0) {
-		alert("! Please select at least one student(proper student) and choose area name.");
+		alert("! Please select at least one student(appropriate student) and choose area name.");
 		return false;
 	}
 
@@ -12019,7 +12111,7 @@ function updatestudenttransportfee() {
 	let baseclassdataid = $("#baseclasslist > option:selected").attr('data-id');
 
 	if (baseclassvalue === 'null' || baseclassvalue === '' || baseclassvalue === null || baseclassvalue === 0) {
-		alert("Select proper class ");
+		alert("Select appropriate class ");
 		$('#baseclasslist').addClass('green-border');
 		$('html, body').animate({
 			scrollTop: $('#baseclasslist').offset().top
@@ -12065,7 +12157,7 @@ function updatesinglestudenttransportfee(button) {
 	let selectedValue = $row.find(".stutranarea").val(); // selected dropdown value
 
 	if (!selectedValue) {
-		alert("Please select proper area name.");
+		alert("Please select appropriate area name.");
 		return;
 	}
 
@@ -12310,9 +12402,9 @@ function addstuconcessionfee() {
 
 	// validation rules (easy to maintain)
 	const checks = [
-		{ val: acadid, id: '#conceclassnamelist', msg: 'Select proper Class' },
-		{ val: setclaid, id: '#conceclassnamelist', msg: 'Select proper Class' },
-		{ val: stuidvalue, id: '#confsetstuname', msg: 'Select proper Student' },
+		{ val: acadid, id: '#conceclassnamelist', msg: 'Select appropriate Class' },
+		{ val: setclaid, id: '#conceclassnamelist', msg: 'Select appropriate Class' },
+		{ val: stuidvalue, id: '#confsetstuname', msg: 'Select appropriate Student' },
 		{ val: datevalue, id: '#datevalue', msg: 'Enter date' },
 		{ val: grantedby, id: '#grantedby', msg: 'Tell me his possision' },
 		{ val: concessionfor, id: '#concessionfor', msg: 'is this transport or tuition fee' },
@@ -12732,17 +12824,17 @@ function addstutransportfee() {
 
 	// validation rules (easy to maintain)
 	const checks = [
-		{ val: acadid, id: '#acadid', msg: 'Select proper ACADEMIC YEAR' },
-		{ val: setclaid, id: '#classDropdown', msg: 'Select proper Class' },
-		{ val: claid, id: '#classDropdown', msg: 'Select proper Class' },
-		{ val: studid, id: '#setstunamedetails', msg: 'Select proper Student' },
+		{ val: acadid, id: '#acadid', msg: 'Select appropriate ACADEMIC YEAR' },
+		{ val: setclaid, id: '#classDropdown', msg: 'Select appropriate Class' },
+		{ val: claid, id: '#classDropdown', msg: 'Select appropriate Class' },
+		{ val: studid, id: '#setstunamedetails', msg: 'Select appropriate Student' },
 		{ val: datevalue, id: '#datevalue', msg: 'Enter date' },
 		{ val: trfees, id: '#trfees', msg: 'Reload the page and try again' },
 		{ val: trpayamt, id: '#trpayamt', msg: 'Reload the page and try again' },
 		{ val: concesamt, id: '#concesamt', msg: 'Reload the page and try again' },
 		{ val: receivedamt, id: '#receivedamt', msg: 'Enter Received amount' },
 		{ val: hiddencstutrafeeid, id: '#hiddencstutrafeeid', msg: 'Reload the page and try again' },
-		{ val: selectedText, id: '#setstunamedetails', msg: 'Select proper Student' }
+		{ val: selectedText, id: '#setstunamedetails', msg: 'Select appropriate Student' }
 	];
 
 	// loop and validate
@@ -12918,16 +13010,16 @@ function addstutuitionfee() {
 
 	// validation rules (easy to maintain)
 	const checks = [
-		{ val: acadid, id: '#acadid', msg: 'Select proper ACADEMIC YEAR' },
-		{ val: setclaid, id: '#classDropdown', msg: 'Select proper Class' },
-		{ val: claid, id: '#classDropdown', msg: 'Select proper Class' },
-		{ val: studid, id: '#setstunamedetails', msg: 'Select proper Student' },
+		{ val: acadid, id: '#acadid', msg: 'Select appropriate ACADEMIC YEAR' },
+		{ val: setclaid, id: '#classDropdown', msg: 'Select appropriate Class' },
+		{ val: claid, id: '#classDropdown', msg: 'Select appropriate Class' },
+		{ val: studid, id: '#setstunamedetails', msg: 'Select appropriate Student' },
 		{ val: datevalue, id: '#datevalue', msg: 'Enter date' },
 		{ val: trfees, id: '#tutotalfee', msg: 'Reload the page and try again' },
 		{ val: trpayamt, id: '#tupaidamount', msg: 'Reload the page and try again' },
 		{ val: concesamt, id: '#tufeeconcess', msg: 'Reload the page and try again' },
 		{ val: receivedamt, id: '#tureceived', msg: 'Enter Received amount' },
-		{ val: selectedText, id: '#setstunamedetails', msg: 'Select proper Student' }
+		{ val: selectedText, id: '#setstunamedetails', msg: 'Select appropriate Student' }
 	];
 
 	// loop and validate
@@ -13592,15 +13684,15 @@ function addcurrentstutuitionfee() {
 
 	// validation rules (easy to maintain)
 	const checks = [
-		{ val: acadid, id: '#acadid', msg: 'Select proper ACADEMIC YEAR' },
-		{ val: setclaid, id: '#tclassDropdown', msg: 'Select proper Class' },
-		{ val: claid, id: '#tclassDropdown', msg: 'Select proper Class' },
-		{ val: studid, id: '#settypestunamedetails', msg: 'Select proper Student' },
+		{ val: acadid, id: '#acadid', msg: 'Select appropriate ACADEMIC YEAR' },
+		{ val: setclaid, id: '#tclassDropdown', msg: 'Select appropriate Class' },
+		{ val: claid, id: '#tclassDropdown', msg: 'Select appropriate Class' },
+		{ val: studid, id: '#settypestunamedetails', msg: 'Select appropriate Student' },
 		{ val: datevalue, id: '#datevalue', msg: 'Enter date' },
 		{ val: trfees, id: '#tutotalfee', msg: 'Reload the page and try again' },
 		{ val: trpayamt, id: '#tupaidamount', msg: 'Reload the page and try again' },
 		{ val: receivedamt, id: '#tureceived', msg: 'Enter Received amount' },
-		{ val: selectedText, id: '#settypestunamedetails', msg: 'Select proper Student' }
+		{ val: selectedText, id: '#settypestunamedetails', msg: 'Select appropriate Student' }
 	];
 
 	// loop and validate
@@ -13823,15 +13915,15 @@ function addreceivedamountadjustment() {
 
 	// validation rules (easy to maintain)
 	const checks = [
-		{ val: acadid, id: '#acadid', msg: 'Select proper ACADEMIC YEAR' },
-		{ val: setclaid, id: '#tclassDropdown', msg: 'Select proper Class' },
-		{ val: claid, id: '#tclassDropdown', msg: 'Select proper Class' },
-		{ val: studid, id: '#settypestunamedetails', msg: 'Select proper Student' },
+		{ val: acadid, id: '#acadid', msg: 'Select appropriate ACADEMIC YEAR' },
+		{ val: setclaid, id: '#tclassDropdown', msg: 'Select appropriate Class' },
+		{ val: claid, id: '#tclassDropdown', msg: 'Select appropriate Class' },
+		{ val: studid, id: '#settypestunamedetails', msg: 'Select appropriate Student' },
 		//{ val: datevalue,         id: '#datevalue',  msg: 'Enter date' },
-		{ val: feecategory, id: '#newfeecategory', msg: 'Select proper fee category' },
+		{ val: feecategory, id: '#newfeecategory', msg: 'Select appropriate fee category' },
 		{ val: adjustamt, id: '#newadjustamut', msg: 'Enter new Adjustment amount' },
 		{ val: allocationamt, id: '#allocationamount', msg: 'Reload the page and try again' },
-		{ val: selectedText, id: '#settypestunamedetails', msg: 'Select proper Student' }
+		{ val: selectedText, id: '#settypestunamedetails', msg: 'Select appropriate Student' }
 	];
 
 	// loop and validate
@@ -13950,17 +14042,17 @@ function newaddstutransportfee() {
 
 	// validation rules (easy to maintain)
 	const checks = [
-		{ val: acadid, id: '#acadid', msg: 'Select proper ACADEMIC YEAR' },
-		{ val: setclaid, id: '#tclassDropdown', msg: 'Select proper Class' },
-		{ val: claid, id: '#tclassDropdown', msg: 'Select proper Class' },
-		{ val: studid, id: '#settypestunamedetails', msg: 'Select proper Student' },
+		{ val: acadid, id: '#acadid', msg: 'Select appropriate ACADEMIC YEAR' },
+		{ val: setclaid, id: '#tclassDropdown', msg: 'Select appropriate Class' },
+		{ val: claid, id: '#tclassDropdown', msg: 'Select appropriate Class' },
+		{ val: studid, id: '#settypestunamedetails', msg: 'Select appropriate Student' },
 		{ val: datevalue, id: '#datevalue', msg: 'Enter date' },
 		{ val: trfees, id: '#trfees', msg: 'Reload the page and try again' },
 		{ val: trpayamt, id: '#trpayamt', msg: 'Reload the page and try again' },
 		{ val: concesamt, id: '#concesamt', msg: 'Reload the page and try again' },
 		{ val: receivedamt, id: '#receivedamt', msg: 'Enter Received amount' },
 		{ val: hiddencstutrafeeid, id: '#hiddencstutrafeeid', msg: 'Reload the page and try again' },
-		{ val: selectedText, id: '#settypestunamedetails', msg: 'Select proper Student' }
+		{ val: selectedText, id: '#settypestunamedetails', msg: 'Select appropriate Student' }
 	];
 
 	// loop and validate
@@ -14070,7 +14162,7 @@ function openclassbasestudetails() {
 	let acadid = selectedOption.getAttribute("data-acadid");
 	let status = "current";
 	if (baseclassname === 'null' || baseclassname === '' || baseclassname === null || baseclassname === 0) {
-		alert("Select proper class name");
+		alert("Select appropriate class name");
 		$('#baseclassname').addClass('green-border');
 		return false;
 	}
@@ -14219,55 +14311,55 @@ $(document).ready(function() {
 		},
 		messages: {
 			uaddate: {
-				required: "select proper admission date",
+				required: "select appropriate admission date",
 			},
 			uempname: {
-				required: "Enter Proper Student Name followed by initial",
+				required: "Enter appropriate Student Name followed by initial",
 				maxlength: "You crossed Maximum length"
 			},
 
 			ugendervalue: {
-				required: "Select proper gender",
+				required: "Select appropriate gender",
 			},
 
 			ufathername: {
-				required: "Enter proper Student's Father name",
+				required: "Enter appropriate Student's Father name",
 				maxlength: "You crossed maximum length"
 			},
 
 			umothername: {
-				required: "Enter Proper Student's Mother name",
+				required: "Enter appropriate Student's Mother name",
 			},
 
 			ufathernameedu: {
-				required: "Enter proper Student's Father education",
+				required: "Enter appropriate Student's Father education",
 				maxlength: "You crossed maximum length"
 			},
 
 			ufatherocc: {
-				required: "Enter proper Student's Father occupation",
+				required: "Enter appropriate Student's Father occupation",
 				maxlength: "You crossed maximum length"
 			},
 			umothernameedu: {
-				required: "Enter proper Student's Mother education",
+				required: "Enter appropriate Student's Mother education",
 				maxlength: "You crossed maximum length"
 			},
 			umotherocc: {
-				required: "Enter proper Student's Mother occupation",
+				required: "Enter appropriate Student's Mother occupation",
 				maxlength: "You crossed maximum length"
 			},
 
-			ureligion: { required: "Enter proper religion", },
-			ucommunity: { required: "Enter proper community", },
+			ureligion: { required: "Enter appropriate religion", },
+			ucommunity: { required: "Enter appropriate community", },
 			ucaste: {
-				required: "Enter proper caste or subcaste",
+				required: "Enter appropriate caste or subcaste",
 				maxlength: "You crossed maximum length(49)",
 			},
 
 
 			ublood:
 			{
-				required: "Select Proper Student's blood group",
+				required: "Select appropriate Student's blood group",
 			},
 			umobno: {
 				required: "Enter mobile no",
@@ -14281,17 +14373,17 @@ $(document).ready(function() {
 				digits: "Enter numbers only"
 			},
 			ucommadd: {
-				required: "Enter proper Communication address",
+				required: "Enter appropriate Communication address",
 				maxlength: "You crossed maximum length"
 			},
 			upermaadd:
 			{
-				required: "Enter proper permanent address",
+				required: "Enter appropriate permanent address",
 				maxlength: "You crossed maximum length"
 			},
 
 			uaathar: {
-				required: "enter proper aadhaar no",
+				required: "enter appropriate aadhaar no",
 				digits: "Number only allowed",
 				maxlength: "You crossed maximum length"
 			}
@@ -14373,7 +14465,7 @@ function updatereceamtdetails() {
 
 	if (amtrecdate === 'null' || amtrecdate === '' || amtrecdate === null) {
 		$('#amtrecdate').addClass('green-border');
-		alert("Enter proper date");
+		alert("Enter appropriate date");
 	}
 	else if (stuamtrece === 'null' || stuamtrece === '' || stuamtrece === null) {
 		$('#amtrecdate').removeClass('green-border');
@@ -14515,21 +14607,21 @@ function addaccounttype() {
 	let description = $('#description').val();
 
 	if (code === 'null' || code === '' || code === null || code === 0) {
-		alert("Enter proper code details");
+		alert("Enter appropriate code details");
 		$('#acccode').addClass('green-border');
 
 		return false;
 	}
 
 	else if (accounttype === 'null' || accounttype === '' || accounttype === null || studentcategory === 0) {
-		alert("Enter proper account type details");
+		alert("Enter appropriate account type details");
 		$('#accounttypevalue').addClass('green-border');
 		$('#acccode').removeClass('green-border');
 
 		return false;
 	}
 	else if (description === 'null' || description === '' || description === null) {
-		alert("Enter proper description");
+		alert("Enter appropriate description");
 		$('#accounttypevalue').removeClass('green-border');
 		$('#acccode').removeClass('green-border');
 		$('#description').addClass('green-border');
@@ -14603,13 +14695,13 @@ function updatestudentcategory() {
 
 	if (code === 'null' || code === '' || code === null || code === 0) {
 		$('#uaccountcode').addClass('green-border');
-		alert("Enter proper Code");
+		alert("Enter appropriate Code");
 	}
 
 	else if (accounttype === 'null' || accounttype === '' || accounttype === null || accounttype === 0) {
 		$('#uaccountcode').removeClass('green-border');
 		$('#uaccounttype').addClass('green-border');
-		alert("Enter proper type");
+		alert("Enter appropriate type");
 	}
 
 	else if (description1 === 'null' || description1 === '' || description1 === null || description1 === 0) {
@@ -14626,7 +14718,7 @@ function updatestudentcategory() {
 		$('#udescription').removeClass('green-border');
 		$('#statusField').addClass('green-border');
 
-		alert("Select Proper Status");
+		alert("Select appropriate Status");
 	}
 
 	else if (actyid === 'null' || actyid === '' || actyid === null) {
@@ -14853,14 +14945,14 @@ function addadmissionfee() {
 	let description = $('#description').val();
 
 	if (commonfee === 'null' || commonfee === '' || commonfee === null || commonfee === 0) {
-		alert("Enter proper common fee details");
+		alert("Enter appropriate common fee details");
 		$('#commonfee').addClass('green-border');
 
 
 		return false;
 	}
 	else if (description === 'null' || description === '' || description === null) {
-		alert("Enter proper description");
+		alert("Enter appropriate description");
 		$('#commonfee').removeClass('green-border');
 
 		$('#description').addClass('green-border');
@@ -14935,7 +15027,7 @@ function updatecommonfeecategory() {
 	if (accounttype === 'null' || accounttype === '' || accounttype === null || accounttype === 0) {
 
 		$('#ucommonfee').addClass('green-border');
-		alert("Enter proper type");
+		alert("Enter appropriate type");
 	}
 
 	else if (description1 === 'null' || description1 === '' || description1 === null || description1 === 0) {
@@ -14952,7 +15044,7 @@ function updatecommonfeecategory() {
 		$('#udescription').removeClass('green-border');
 		$('#statusField').addClass('green-border');
 
-		alert("Select Proper Status");
+		alert("Select appropriate Status");
 	}
 
 	else if (adfid === 'null' || adfid === '' || adfid === null) {
@@ -15062,12 +15154,12 @@ function addcommfeesetup() {
 	}
 
 	if (!commfeeid) {
-		alert("Select proper fee type");
+		alert("Select appropriate fee type");
 		return;
 	}
 
 	if (!actyid) {
-		alert("Select proper account type");
+		alert("Select appropriate account type");
 		return;
 	}
 
@@ -15292,22 +15384,22 @@ function getcffeecollectiondetails() {
 
 	// validation rules (easy to maintain)
 	const checks = [
-		{ val: doaofadmission, id: '#doaofadmission', msg: 'Select proper admission date' },
+		{ val: doaofadmission, id: '#doaofadmission', msg: 'Select appropriate admission date' },
 		{ val: acadid, id: '#acadid', msg: 'Select academic year' },
-		{ val: getclaidvalue, id: '#baseclasname', msg: 'Select proper Class' },
-		{ val: edate, id: '#edate', msg: 'Select proper Student date of birth' },
-		{ val: stucate, id: '#stucate', msg: 'choose proper studen category' },
+		{ val: getclaidvalue, id: '#baseclasname', msg: 'Select appropriate Class' },
+		{ val: edate, id: '#edate', msg: 'Select appropriate Student date of birth' },
+		{ val: stucate, id: '#stucate', msg: 'choose appropriate studen category' },
 		{ val: gstucode, id: '#gstucode', msg: 'Reload the page and try again' },
 		{ val: stuname, id: '#stuname', msg: 'Enter student name as aadhaar' },
 		{ val: fathername, id: '#fathername', msg: 'Enter father name' },
 		{ val: getvillage, id: '#getvillage', msg: 'Choose village name' },
 		{ val: empmob, id: '#empmob', msg: 'Enter students contact no' },
-		{ val: adfid, id: '#adfid', msg: 'Select proper fee type' },
+		{ val: adfid, id: '#adfid', msg: 'Select appropriate fee type' },
 		{ val: totfee, id: '#totfee', msg: 'Reload the page and try again or try again' },
 		{ val: cfreceivamt, id: '#cfreceivamt', msg: 'Enter Received amount' },
 		{ val: comfeeid, id: '#adfid', msg: 'Refresh the page and try again' },
 		{ val: code, id: '#adfid', msg: 'Refresh the page and try again' },
-		{ val: stugender, id: '#stugender', msg: 'Select proper gender' }
+		{ val: stugender, id: '#stugender', msg: 'Select appropriate gender' }
 
 	];
 
@@ -15470,19 +15562,19 @@ function addpendingcommonfee() {
 
 	// validation rules (easy to maintain)
 	const checks = [
-		{ val: acadid, id: '#acadid', msg: 'Select proper ACADEMIC YEAR' },
-		{ val: setclaid, id: '#tclassDropdown', msg: 'Select proper Class' },
-		{ val: claid, id: '#tclassDropdown', msg: 'Select proper Class' },
-		{ val: studid, id: '#settypestunamedetails', msg: 'Select proper Student' },
+		{ val: acadid, id: '#acadid', msg: 'Select appropriate ACADEMIC YEAR' },
+		{ val: setclaid, id: '#tclassDropdown', msg: 'Select appropriate Class' },
+		{ val: claid, id: '#tclassDropdown', msg: 'Select appropriate Class' },
+		{ val: studid, id: '#settypestunamedetails', msg: 'Select appropriate Student' },
 		{ val: datevalue, id: '#datevalue', msg: 'Enter date' },
 		{ val: totfee, id: '#totfee', msg: 'Enter Total fee' },
-		{ val: adfid, id: '#adfid', msg: 'Select the proper fee category' },
+		{ val: adfid, id: '#adfid', msg: 'Select the appropriate fee category' },
 		{ val: comfeeid, id: '#adfid', msg: 'Reload the page and try again' },
 		{ val: code, id: '#adfid', msg: 'Reload the page and try again' },
 		{ val: codetext, id: '#adfid', msg: 'Reload the page and try again' },
 		{ val: receivedamt, id: '#pcfreceivamt', msg: 'Enter Received amount' },
 
-		{ val: selectedText, id: '#settypestunamedetails', msg: 'Select proper Student' }
+		{ val: selectedText, id: '#settypestunamedetails', msg: 'Select appropriate Student' }
 	];
 
 	// loop and validate
@@ -15643,7 +15735,7 @@ function updatecomfeeamountdetails() {
 
 	if (amtrecdate === 'null' || amtrecdate === '' || amtrecdate === null) {
 		$('#amtrecdate').addClass('green-border');
-		alert("Enter proper date");
+		alert("Enter appropriate date");
 	}
 	else if (stuamtrece === 'null' || stuamtrece === '' || stuamtrece === null) {
 		$('#amtrecdate').removeClass('green-border');
@@ -15826,7 +15918,7 @@ $(document).on("change", "#confsetstuname", function() {
 
 			$('#loader').hide();
 
-			// assign response properly
+			// assign response appropriately
 			var rollno = response.rollno || "";
 			var photo = response.photo || "";
 
@@ -15881,7 +15973,7 @@ $(document).on("change", "#concessionfor", function() {
 
 				$('#loader').hide();
 
-				// assign response properly
+				// assign response appropriately
 				var totalfeeamount = response.totalfeeamt || "0.0";
 				var totalpaidamount = response.totalpaidamt || "0.0";
 				var totalconcessionamt = response.totalconces || "0.0";
@@ -15907,7 +15999,7 @@ $(document).on("change", "#concessionfor", function() {
 		});
 	}
 	else {
-		alert("check the proper fee type");
+		alert("check the appropriate fee type");
 		return false;
 	}
 
@@ -16019,7 +16111,7 @@ function updatevanreceamtdetails() {
 
 	if (amtrecdate === 'null' || amtrecdate === '' || amtrecdate === null) {
 		$('#amtrecdate').addClass('green-border');
-		alert("Enter proper date");
+		alert("Enter appropriate date");
 	}
 	else if (stuamtrece === 'null' || stuamtrece === '' || stuamtrece === null) {
 		$('#amtrecdate').removeClass('green-border');
@@ -16169,7 +16261,7 @@ function openclassbasedstuonpen() {
 	let acadid = selectedOption.getAttribute("data-acadid");
 	let status = "current";
 	if (baseclassname === 'null' || baseclassname === '' || baseclassname === null || baseclassname === 0) {
-		alert("Select proper class name");
+		alert("Select appropriate class name");
 		$('#baseclassname').addClass('green-border');
 		return false;
 	}
@@ -16273,7 +16365,7 @@ window.addpenno = function() {
 		return false;
 	}
 
-	//  Build proper payload for servlet
+	//  Build appropriate payload for servlet
 	let payload = {};
 	mappedData.forEach((item, idx) => {
 		payload[`mapped[${idx}][studentId]`] = item.studentId;
@@ -16286,7 +16378,7 @@ window.addpenno = function() {
 		url: "AddStudentPENNo",
 		type: "post",
 		data: payload,
-		traditional: true, // ensures proper array serialization
+		traditional: true, // ensures appropriate array serialization
 		beforeSend: function() {
 			$('#loader').show();
 			$("button").prop("disabled", true);
@@ -16341,7 +16433,7 @@ function openclassbasedstupenno() {
 	let status = "current";
 
 	if (baseclassname === 'null' || baseclassname === '' || baseclassname === null || baseclassname === 0) {
-		alert("Select proper class name");
+		alert("Select appropriate class name");
 		$('#baseclassname').addClass('green-border');
 		return false;
 	}
@@ -16397,7 +16489,7 @@ window.updatepennodetails = function() {
 		return false;
 	}
 
-	//  Build proper payload for servlet
+	//  Build appropriate payload for servlet
 	let payload = {};
 	mappedData.forEach((item, idx) => {
 		payload[`mapped[${idx}][studentId]`] = item.studentId;
@@ -16410,7 +16502,7 @@ window.updatepennodetails = function() {
 		url: "UpdateStudentPENNo",
 		type: "post",
 		data: payload,
-		traditional: true, // ensures proper array serialization
+		traditional: true, // ensures appropriate array serialization
 		beforeSend: function() {
 			$('#loader').show();
 			$("button").prop("disabled", true);
@@ -16479,7 +16571,7 @@ function downtuidatewre() {
 	let startdate = $('#statdate').val();
 	let enddate = $('#endatdate').val();
 	if (startdate === 'null' || startdate === '' || startdate === null || startdate === 0) {
-		alert("Select proper date");
+		alert("Select appropriate date");
 		$('#statdate').addClass('green-border');
 		$('html, body').animate({
 			scrollTop: $('#statdate').offset().top
@@ -16487,7 +16579,7 @@ function downtuidatewre() {
 		return false;
 	}
 	else if (enddate === 'null' || enddate === '' || enddate === null || enddate === 0) {
-		alert("Select proper date");
+		alert("Select appropriate date");
 		$('#endatdate').addClass('green-border');
 		$('#statdate').removeClass('green-border');
 		$('html, body').animate({
@@ -16523,7 +16615,7 @@ function admitstudetails() {
 	let acadid = $('#acadid').val();
 
 	if (acadid === 'null' || acadid === '' || acadid === null || acadid === 0) {
-		alert("Select proper academic year");
+		alert("Select appropriate academic year");
 		$('#acadid').addClass('green-border');
 		$('html, body').animate({
 			scrollTop: $('#acadid').offset().top
@@ -16582,7 +16674,7 @@ function alladmitstudetails() {
 	let acadid = $('#acadid').val();
 	let status = 'allotted';
 	if (acadid === 'null' || acadid === '' || acadid === null || acadid === 0) {
-		alert("Select proper academic year");
+		alert("Select appropriate academic year");
 		$('#acadid').addClass('green-border');
 		$('html, body').animate({
 			scrollTop: $('#acadid').offset().top
@@ -16621,14 +16713,14 @@ function downclawtuidatewre() {
 	let claid = $('#baseclasslist option:selected').data('id');
 
 	if (!startdate || startdate === 'null') {
-		alert("Select proper start date");
+		alert("Select appropriate start date");
 		$('#statdate').addClass('green-border');
 		$('#endatdate').removeClass('green-border');
 		return false;
 	}
 
 	if (!enddate || enddate === 'null') {
-		alert("Select proper end date");
+		alert("Select appropriate end date");
 		$('#endatdate').addClass('green-border');
 		$('#statdate').removeClass('green-border');
 		return false;
@@ -16673,14 +16765,14 @@ function downclawvanfeedatewre() {
 	let claid = $('#baseclasslist option:selected').data('id');
 
 	if (!startdate || startdate === 'null') {
-		alert("Select proper start date");
+		alert("Select appropriate start date");
 		$('#statdate').addClass('green-border');
 		$('#endatdate').removeClass('green-border');
 		return false;
 	}
 
 	if (!enddate || enddate === 'null') {
-		alert("Select proper end date");
+		alert("Select appropriate end date");
 		$('#endatdate').addClass('green-border');
 		$('#statdate').removeClass('green-border');
 		return false;
@@ -16725,14 +16817,14 @@ function downclawtuifeedatewre() {
 	let claid = $('#baseclasslist option:selected').data('id');
 
 	if (!startdate || startdate === 'null') {
-		alert("Select proper start date");
+		alert("Select appropriate start date");
 		$('#statdate').addClass('green-border');
 		$('#endatdate').removeClass('green-border');
 		return false;
 	}
 
 	if (!enddate || enddate === 'null') {
-		alert("Select proper end date");
+		alert("Select appropriate end date");
 		$('#endatdate').addClass('green-border');
 		$('#statdate').removeClass('green-border');
 		return false;
@@ -16778,14 +16870,14 @@ function downclawappadfeedatewre() {
 	let claid = $('#baseclasslist option:selected').data('id');
 
 	if (!startdate || startdate === 'null') {
-		alert("Select proper start date");
+		alert("Select appropriate start date");
 		$('#statdate').addClass('green-border');
 		$('#endatdate').removeClass('green-border');
 		return false;
 	}
 
 	if (!enddate || enddate === 'null') {
-		alert("Select proper end date");
+		alert("Select appropriate end date");
 		$('#endatdate').addClass('green-border');
 		$('#statdate').removeClass('green-border');
 		return false;
@@ -16831,14 +16923,14 @@ function downclavanfeebilldatewre() {
 	let claid = $('#baseclasslist option:selected').data('id');
 
 	if (!startdate || startdate === 'null') {
-		alert("Select proper start date");
+		alert("Select appropriate start date");
 		$('#statdate').addClass('green-border');
 		$('#endatdate').removeClass('green-border');
 		return false;
 	}
 
 	if (!enddate || enddate === 'null') {
-		alert("Select proper end date");
+		alert("Select appropriate end date");
 		$('#endatdate').addClass('green-border');
 		$('#statdate').removeClass('green-border');
 		return false;
@@ -16904,12 +16996,12 @@ function stufeedetaclawiinexcel() {
 	let setclaid = $('#baseclasslist').val();
 
 	if (!acadid || acadid === 'null') {
-		alert("Select proper academic year");
+		alert("Select appropriate academic year");
 		return false;
 	}
 
 	if (!setclaid || setclaid === 'null') {
-		alert("Select proper class name");
+		alert("Select appropriate class name");
 		return false;
 	}
 
@@ -16950,12 +17042,12 @@ function stutuitionfeecateexcel() {
 	let feecatid = $('#tuifee').val();
 
 	if (!acadid || acadid === 'null') {
-		alert("Select proper academic year");
+		alert("Select appropriate academic year");
 		return false;
 	}
 
 	if (!feecatid || feecatid === 'null') {
-		alert("Select proper fee type");
+		alert("Select appropriate fee type");
 		return false;
 	}
 
@@ -16973,12 +17065,12 @@ function stuappfeecateexcel() {
 	let adfid = $('#comfee').val();
 
 	if (!acadid || acadid === 'null') {
-		alert("Select proper academic year");
+		alert("Select appropriate academic year");
 		return false;
 	}
 
 	if (!adfid || adfid === 'null') {
-		alert("Select proper application type");
+		alert("Select appropriate application type");
 		return false;
 	}
 
@@ -16996,12 +17088,12 @@ function stuvanfeecateexcel() {
 	let area = $('#areaname').val();
 
 	if (!acadid || acadid === 'null') {
-		alert("Select proper academic year");
+		alert("Select appropriate academic year");
 		return false;
 	}
 
 	if (!area || area === 'null') {
-		alert("Select proper area");
+		alert("Select appropriate area");
 		return false;
 	}
 
@@ -17019,10 +17111,9 @@ function stufeeconcessionexcel() {
 
 
 	if (!acadid || acadid === 'null') {
-		alert("Select proper academic year");
+		alert("Select appropriate academic year");
 		return false;
 	}
-
 
 
 	window.location.href =

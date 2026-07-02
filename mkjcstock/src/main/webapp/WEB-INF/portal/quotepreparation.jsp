@@ -1,3 +1,5 @@
+<%@page import="com.mkjcstock.bean.quotation.quoteprep.QuotationPreparationBean"%>
+<%@page import="com.mkjcstock.service.quotation.quoteprep.QuotationPreparationService"%>
 <%@page
 	import="com.mkjcstock.bean.general.stocksettings.departments.DepartmentSettingsBean"%>
 <%@page
@@ -288,9 +290,7 @@
         </div> 
     </div> 
 </div>
-						
-						
-					</div>
+				</div>
 					</div>
 					</div>
 					</div>
@@ -379,7 +379,7 @@
 			<div class="card-footer justify-content-between">
 				<!-- <button type="button" class="btn btn-default">Close</button> -->
 				<input type="submit" class="btn btn-success ml-8" value="Add"
-					onclick="adddummytempgstbill()">
+					onclick="addquoteprep()">
 			</div>
 		</div>
 		<!-- </div> --> </section>
@@ -398,19 +398,18 @@
 					</button>
 				</div>
 				<h3 class="card-title">
-					<b>Item Details</b>
+					<b>Added Item Details</b>
 				</h3>
 			</div>
 			<div class="card-body">
 
-				<%-- <table id="dataTable"
+				<table id="dataTable"
 					class="table table-head-fixed table-hover text-nowrap"
 					class="display">
 					<thead>
 						<tr>
 							<th>SI. NO.</th>
 							<!-- <th><input class="checkbox" type="checkbox" id="checkall" value="" title="If you want to tick all the Checkboxes, You must click here..."></th> -->
-							<th>CODE</th>
 							<th>ITEM NAME</th>
 							<th>QUANTITY</th>
 							<th>RATE</th>
@@ -418,19 +417,19 @@
 							<th>ACTION</th>
 						</tr>
 					</thead>
-					  <tbody id="tbodyid">
+					 <%--  <tbody id="tbodyid">
 						<%!int x = 1;%>
 						<%
 							int count = 0;
 						%>
 						<%
-							GstBillDetailsService ss1 = new GstBillDetailsService();
-						GstBillingBean bbean=new GstBillingBean();
-								List<GstBillingBean> l = ss1.getAllDummyGstBillItems(bbean);
-								Iterator<GstBillingBean> itr = l.listIterator();
+						QuotationPreparationService ss1 = new QuotationPreparationService();
+						QuotationPreparationBean bbean=new QuotationPreparationBean();
+								List<QuotationPreparationBean> l = ss1.getAllDummyGstBillItems(bbean);
+								Iterator<QuotationPreparationBean> itr = l.listIterator();
 								while (itr.hasNext()) {
 									if (count % 2 == 0) {
-										GstBillingBean gbean = (GstBillingBean) itr.next();
+										QuotationPreparationBean gbean = (QuotationPreparationBean) itr.next();
 						%>
 						<tr>
 							<td><%=x%>.<%
@@ -468,12 +467,12 @@
 						<%
 							}
 						%>
-					</tbody>
+					</tbody> 
 					<%
 						x = 1;
 					%> 
-					
-				</table> --%>
+					--%>
+				</table>
 
 
 			</div>
@@ -837,8 +836,8 @@ $(function () {
 	    kgs: 'kgs',
 	    ltr: 'ltr',
 	    mtr: 'mtr',
-	    ft:'ft',
-	    gms:'gms'
+	    fet: 'ft',
+	    gms: 'gms'
 	  };
 
 	  // When page loads -> show with default radio (nos)

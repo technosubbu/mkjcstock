@@ -439,7 +439,7 @@ table {
 			</div>
 			<div class="card-body table-responsive p-0">
 			<table id="dataTable"
-				class="table table-head-fixed table-hover text-nowrap"
+				class="table table-head-fixed table-hover text-nowrap table-striped"
 				 style="width: 100%">
 					<thead>
 						<tr>
@@ -453,9 +453,11 @@ table {
 						</tr>
 					</thead>
 					  
+
+
 <tbody id="tbodyid">
 
-<%! int x = 1; %>
+<%! int x = 1; int row = 0; %>
 
 <%
 QuotationPreparationService ss1 = new QuotationPreparationService();
@@ -465,66 +467,76 @@ List<QuotationPreparationBean> l = ss1.getAllQuotePreparationNumberlist(bbean1);
 if (l != null && !l.isEmpty()) {
 
     for (QuotationPreparationBean gbean : l) {
+
+        String rowClass = (row++ % 2 == 0) ? "" : "table-secondary";
 %>
 
-<!-- First Row -->
-<tr>
+<!-- Item Row -->
+<tr class="<%= rowClass %>">
 
     <!-- SI NO -->
-    <td rowspan="2" class="text-center align-middle" style="vertical-align:middle;">
-        <%= x++ %> 
+    <td rowspan="2" class="text-center align-middle">
+        <%= x++ %>
     </td>
-<td><input class="checkbox" type="checkbox" id="checkvalue" value="<%=gbean.getQupreid()%>"></td>
-    <!-- ITEM NAME -->
-    <td style="font-weight:bold;">
+
+    <!-- Checkbox -->
+    <td class="text-center">
+        <input class="checkbox"
+               type="checkbox"
+               id="checkvalue"
+               value="<%=gbean.getQupreid()%>">
+    </td>
+
+    <!-- Item Name -->
+    <td class="font-weight-bold">
         <%= gbean.getGenitemname() %>
     </td>
 
-    <!-- QUANTITY -->
+    <!-- Quantity -->
     <td class="text-center">
         <%= gbean.getTotalquantity() %>
     </td>
 
-    <!-- UNIT PRICE -->
+    <!-- Unit Price -->
     <td class="text-center">
         <%= gbean.getUnitprice() %>
     </td>
 
-    <!-- AMOUNT -->
-    <td class="text-center">
+    <!-- Amount -->
+    <td class="text-center font-weight-bold">
         <%= gbean.getTotalamount() %>
     </td>
 
-    <!-- ACTION -->
-    <td  class="text-center align-middle">
+    <!-- Action -->
+    <td class="text-center align-middle">
 
         <button class="btn btn-info btn-sm"
-            id="<%= gbean.getQupreid() %>"
-            onclick="updatedummygstbill(this)">
-            <i class="fas fa-edit"></i> 
+                id="<%= gbean.getQupreid() %>"
+                onclick="updatedummygstbill(this)">
+            <i class="fas fa-edit"></i>
         </button>
 
-        
-
         <button class="btn btn-dark btn-sm"
-            id="<%= gbean.getQupreid() %>"
-            onclick="deletedummygstbillitem(this.id)">
-            <i class="fas fa-trash"></i> 
+                id="<%= gbean.getQupreid() %>"
+                onclick="deletedummygstbillitem(this.id)">
+            <i class="fas fa-trash"></i>
         </button>
 
     </td>
 
 </tr>
 
-<!-- Second Row -->
-<tr>
+<!-- Specification Row -->
+<tr class="<%= rowClass %>">
 
-    <td colspan="6">
+    <td colspan="6" class="py-1">
 
-        <div class="callout callout-primary mb-0 p-2">
-            <strong>Specifications :</strong>
-            <br>
+        <div class="callout callout-primary p-1 mb-0">
+
+            <strong>Specifications :</strong><br>
+
             <%= gbean.getGenitemproperty() %>
+
         </div>
 
     </td>
@@ -537,9 +549,13 @@ if (l != null && !l.isEmpty()) {
 %>
 
 <tr>
-    <td colspan="6" class="text-center">
+
+    <td colspan="7" class="text-center">
+
         No Records Found
+
     </td>
+
 </tr>
 
 <%

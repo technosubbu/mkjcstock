@@ -9,9 +9,7 @@ public class NumberUtil {
 	    }
 
 	 public static String toIndianFormat(BigDecimal value) {
-		    
 		 if (value == null) return "";
-
 		    // Force 2 decimal places and handle rounding if necessary
 		    BigDecimal scaledValue = value.setScale(2, RoundingMode.HALF_UP);
 		    String plainString = scaledValue.toPlainString();
@@ -37,6 +35,14 @@ public class NumberUtil {
 		    }
 		    return output.reverse().toString() + decimalPart;
 		}
+	 
+	 public static String toRsString(BigDecimal value) {
+		    if (value == null) {
+		        return "Rs.0.00"; 
+		    }
+		    return "Rs." + toIndianFormat(value);
+		}
+	 
 }
 	
 

@@ -1,3 +1,5 @@
+<%@page import="com.mkjcstock.bean.quotation.register.QuotationRegisterBean"%>
+<%@page import="com.mkjcstock.service.quotation.quotationregister.QuotationRegisterService"%>
 <%@page import="com.mkjcstock.bean.quotation.quoteprep.QuotationPreparationBean"%>
 <%@page import="com.mkjcstock.service.quotation.quoteprep.QuotationPreparationService"%>
 <%@page
@@ -22,17 +24,15 @@
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
 <title>Quotation Preparation</title>
-
  <link rel="stylesheet" href="assets/css/dataTables.bootstrap4.min.css">
  <link rel="stylesheet" href="assets/css/responsive.bootstrap4.min.css">
  <link rel="stylesheet" href="assets/css/sansuriya.css">
-<style>
+ <style>
 .form-control {
 	width: 100%;
 	padding: 6px;
 	box-sizing: border-box;
 }
-
 .autocomplete-item {
 	padding: 6px;
 	cursor: pointer;
@@ -40,6 +40,10 @@
 
 .autocomplete-item:hover, .autocomplete-item.active {
 	background: #efefef;
+}
+table {
+    width: 100% !important;
+    table-layout: fixed;
 }
 </style>
 </head>
@@ -148,7 +152,55 @@
   <strong>Info! </strong> <%= delmessage %>
 </div>
    <% } %>
+<div class="row">
+          <div class="col-12">
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title"><b>Quotation Preparation</b></h3>
+          
+          <!-- 
+            <div class="card-tools">
+<div class="col" id="adddept">
+    <button type="button" class="btn btn-light" id="downloadacademicyearExcel">
+                    <i class="fas fa-file-excel"></i> 
+                    EXCEL
+                  
+       </button>
+       
+</div>
+</div>  -->   
 
+<!--  <div class="card-tools">
+<div class="col" id="adddept">
+    <button type="button" class="btn btn-light" onclick="downgenitemreport()">
+                    <i class="fas fa-file-pdf"></i> 
+                  PDF
+       </button>
+</div>
+</div> -->
+ 
+<!-- <div class="card-tools">
+<div class="col" id="adddept">
+    <button type="button" class="btn btn-primary" data-toggle="modal" 
+    data-target="#adddept-modal">
+                    <i class="fas fa-plus"></i> Add
+                  </button>
+</div>
+</div> -->
+
+<!-- <div class="card-tools">
+<div class="col" id="adddept">
+    <button type="button" class="btn btn-default" onclick="depatassignt4oitem()">
+                    <i class="fa fa-id-badge" aria-hidden="true"></i> &nbsp; <b>pending</b>
+                  </button>
+</div>
+</div> -->
+
+</div>
+          </div>
+            </div>
+            
+          </div>
 	<div class="row">
 
 		<div class="col-lg-5"> <!--    <div class="col-md-6 mx-auto"> -->
@@ -385,82 +437,183 @@
 					<b>Added Item Details</b>
 				</h3>
 			</div>
-			<div class="card-body">
-
-				<table id="dataTable"
-					class="table table-head-fixed table-hover text-nowrap"
-					class="display">
+			<div class="card-body table-responsive p-0">
+			<table id="dataTable"
+				class="table table-head-fixed table-hover text-nowrap"
+				 style="width: 100%">
 					<thead>
 						<tr>
 							<th>SI. NO.</th>
-							<!-- <th><input class="checkbox" type="checkbox" id="checkall" value="" title="If you want to tick all the Checkboxes, You must click here..."></th> -->
+							<th><input class="checkbox" type="checkbox" id="checkall" value="" title="If you want to tick all the Checkboxes, You must click here..."></th>
 							<th>ITEM NAME</th>
 							<th>QUANTITY</th>
-							<th>RATE</th>
+							<th>UNIT PRICE</th>
 							<th>AMOUNT</th>
 							<th>ACTION</th>
 						</tr>
 					</thead>
-					 <%--  <tbody id="tbodyid">
-						<%!int x = 1;%>
-						<%
-							int count = 0;
-						%>
-						<%
-						QuotationPreparationService ss1 = new QuotationPreparationService();
-						QuotationPreparationBean bbean=new QuotationPreparationBean();
-								List<QuotationPreparationBean> l = ss1.getAllDummyGstBillItems(bbean);
-								Iterator<QuotationPreparationBean> itr = l.listIterator();
-								while (itr.hasNext()) {
-									if (count % 2 == 0) {
-										QuotationPreparationBean gbean = (QuotationPreparationBean) itr.next();
-						%>
-						<tr>
-							<td><%=x%>.<%
-								x++;
-							%></td>
-							<td><%=gbean.getItemcode()%></td>
-							<td><%=gbean.getItemname()%></td>
-							<td class="qty"><%=gbean.getQuantity()%></td>
-							<td class="urate"><%=gbean.getRate()%></td>
-							<td class="amt"><%=gbean.getTotalamount()%></td>
+					  
+<tbody id="tbodyid">
 
-							<td>
-							<button class="btn btn-info" id="<%=gbean.getItemid() %>" onclick="updatedummygstbill(this)">
-                  					<i class="fas fa-edit"></i> update
-                			</button>
-							<button class="btn btn-dark"
-									id="<%=gbean.getItemid()%>" onclick="deletedummygstbillitem(this.id)">
-									<i class="fas fa-times"></i> delete
-							</button>
-							</td>
-						</tr>
-						<%
-							}
-									count++;
-						%>
-						<%
-							}
-						%>
-						<%
-							if (count == 0) {
-						%>
-						<tr class="empty">
-							<td colspan="6">No Records Found</td>
-						</tr>
-						<%
-							}
-						%>
-					</tbody> 
+<%! int x = 1; %>
+
+<%
+QuotationPreparationService ss1 = new QuotationPreparationService();
+QuotationPreparationBean bbean1 = new QuotationPreparationBean();
+List<QuotationPreparationBean> l = ss1.getAllQuotePreparationNumberlist(bbean1);
+
+if (l != null && !l.isEmpty()) {
+
+    for (QuotationPreparationBean gbean : l) {
+%>
+
+<!-- First Row -->
+<tr>
+
+    <!-- SI NO -->
+    <td rowspan="2" class="text-center align-middle" style="vertical-align:middle;">
+        <%= x++ %> 
+    </td>
+<td><input class="checkbox" type="checkbox" id="checkvalue" value="<%=gbean.getQupreid()%>"></td>
+    <!-- ITEM NAME -->
+    <td style="font-weight:bold;">
+        <%= gbean.getGenitemname() %>
+    </td>
+
+    <!-- QUANTITY -->
+    <td class="text-center">
+        <%= gbean.getTotalquantity() %>
+    </td>
+
+    <!-- UNIT PRICE -->
+    <td class="text-center">
+        <%= gbean.getUnitprice() %>
+    </td>
+
+    <!-- AMOUNT -->
+    <td class="text-center">
+        <%= gbean.getTotalamount() %>
+    </td>
+
+    <!-- ACTION -->
+    <td  class="text-center align-middle">
+
+        <button class="btn btn-info btn-sm"
+            id="<%= gbean.getQupreid() %>"
+            onclick="updatedummygstbill(this)">
+            <i class="fas fa-edit"></i> 
+        </button>
+
+        
+
+        <button class="btn btn-dark btn-sm"
+            id="<%= gbean.getQupreid() %>"
+            onclick="deletedummygstbillitem(this.id)">
+            <i class="fas fa-trash"></i> 
+        </button>
+
+    </td>
+
+</tr>
+
+<!-- Second Row -->
+<tr>
+
+    <td colspan="6">
+
+        <div class="callout callout-primary mb-0 p-2">
+            <strong>Specifications :</strong>
+            <br>
+            <%= gbean.getGenitemproperty() %>
+        </div>
+
+    </td>
+
+</tr>
+
+<%
+    }
+} else {
+%>
+
+<tr>
+    <td colspan="6" class="text-center">
+        No Records Found
+    </td>
+</tr>
+
+<%
+}
+%>
+
+</tbody>
+
+<% x = 1; %>
 					<%
 						x = 1;
 					%> 
-					--%>
+					
 				</table>
 
 
 			</div>
+<div class="card-footer bg-light">
 
+    <div class="form-row align-items-end">
+
+        <!-- Quotation Number -->
+        <div class="col-lg-9 col-md-8 col-sm-12">
+            <div class="form-group mb-0">
+                <label for="acayr" class="font-weight-bold">
+                    Quotation Number <span class="text-danger">*</span>
+                </label>
+
+                <select class="form-control" id="acayr" name="acayr">
+                    <option value="">Select Quotation Number</option>
+                    <option value="" disabled>
+                        (Room No) Quote No --> Department --> (Total Amount)
+                    </option>
+
+                    <%
+                        QuotationRegisterService quoteService = new QuotationRegisterService();
+                        QuotationRegisterBean qBean = new QuotationRegisterBean();
+
+                        List<QuotationRegisterBean> qRBean = quoteService.getAllQuotationNumberlist(qBean);
+                        Iterator<QuotationRegisterBean> itrqrb = qRBean.listIterator();
+
+                        while (itrqrb.hasNext()) {
+                            QuotationRegisterBean sbd = itrqrb.next();
+                    %>
+
+                    <option value="<%=sbd.getQureid()%>">
+                        (<%=sbd.getRoomnumber()%>)
+                        <%=sbd.getQuotationno()%>
+                        -->
+                        <%=sbd.getDepartment()%>
+                        -->
+                        <%=sbd.getTotalamount()%>
+                    </option>
+
+                    <%
+                        }
+                    %>
+
+                </select>
+            </div>
+        </div>
+
+        <!-- Add Button -->
+        <div class="col-lg-3 col-md-4 col-sm-12 mt-3 mt-md-0">
+            <button type="button"
+                    class="btn btn-success btn-block"
+                    onclick="addquoteprep();">
+                <i class="fa fa-plus mr-1"></i> Move
+            </button>
+        </div>
+
+    </div>
+
+</div>
 		</div>
 
 		<!-- new table -->
@@ -891,122 +1044,6 @@ $(function() {
     // last resort: first table in DOM
     return $('table').first();
   }
-
-  // Try to find the summary row robustly:
-  function findGstSummaryRow(){
-    // Prefer id if you added it: #gstSummaryRow
-    if ($('#gstSummaryRow').length) return $('#gstSummaryRow');
-    // Find the GST Bill List card and pick its table row
-    var $card = $('h3.card-title').filter(function(){ return $(this).text().trim().indexOf('GST Bill List') === 0; }).closest('.card');
-    if ($card.length){
-      var $tr = $card.find('table tbody tr').first();
-      if ($tr.length) return $tr;
-    }
-    // fallback: the last table's first tbody row
-    var $tr = $('table').last().find('tbody tr').first();
-    return $tr;
-  }
-
-  // The core calculation
-  function recalcGstSummary(){
-    var $itemsTable = findItemsTable();
-    var total = 0;
-    // iterate item rows in that table
-    $itemsTable.find('tbody tr').each(function(){
-      var $tr = $(this);
-      if ($tr.hasClass('empty')) return; // skip "No Records Found" row
-      // get .amt cell text
-      var amtText = $tr.find('td.amt').first().text() || $tr.find('.amt').first().text();
-      var amt = parseNum(amtText);
-      // if row uses inputs (qty/rate) and amt is zero, try compute using qty * rate
-      if (amt === 0) {
-        var qty = parseNum($tr.find('input.qty-input').val() || $tr.find('td.qty').text());
-        var rate = parseNum($tr.find('input.rate-input').val() || $tr.find('td.urate').text());
-        if (qty && rate) amt = qty * rate;
-      }
-      total += amt;
-    });
-
-    // Read CGST/SGST percentage (prefer hidden inputs if present)
-    var cgstPercent = parseNum($('#hiddencgst').val() || $('#cgst').val() || $('#cgstAmountPercent').text());
-    var sgstPercent = parseNum($('#hiddensgst').val() || $('#sgst').val() || $('#sgstAmountPercent').text());
-
-    // If the values read look like rupee amounts (e.g., >1000), we guess they are rupee amounts:
-    // We'll check: if cgstPercent>100 (unlikely for percent) treat as rupee value.
-    var cgstAmount = 0, sgstAmount = 0;
-    if (cgstPercent > 100) {
-      cgstAmount = cgstPercent; // already rupee
-      cgstPercent = (total === 0) ? 0 : (cgstAmount/total * 100);
-    } else {
-      cgstAmount = total * cgstPercent / 100;
-    }
-    if (sgstPercent > 100) {
-      sgstAmount = sgstPercent;
-      sgstPercent = (total === 0) ? 0 : (sgstAmount/total * 100);
-    } else {
-      sgstAmount = total * sgstPercent / 100;
-    }
-
-    var rateOfGst = cgstAmount + sgstAmount;
-    var grandTotal = total + rateOfGst;
-
-    // Write into summary row cells
-    var $summaryRow = findGstSummaryRow();
-    if ($summaryRow && $summaryRow.length){
-      // Attempt to set in order: total, cgst, sgst, rateOfGst, grandTotal
-      var $cols = $summaryRow.find('td');
-      if ($cols.length >= 5){
-        $cols.eq(0).text(money(total));
-        // show CGST rupee with percent in parentheses
-        $cols.eq(1).text(money(cgstAmount) + ' (' + fmt(cgstPercent) + '%)');
-        $cols.eq(2).text(money(sgstAmount) + ' (' + fmt(sgstPercent) + '%)');
-        $cols.eq(3).text(money(rateOfGst));
-        $cols.eq(4).text(money(grandTotal));
-      } else {
-        // if markup differs, try IDs
-        $('#totalAmount').text(money(total));
-        $('#cgstAmount').text(money(cgstAmount));
-        $('#sgstAmount').text(money(sgstAmount));
-        $('#rateOfGst').text(money(rateOfGst));
-        $('#grandTotal').text(money(grandTotal));
-      }
-    } else {
-      // no summary row found; optionally log for debugging
-      console.warn('GST summary row not found  recalc values:', { total: total, cgstAmount: cgstAmount, sgstAmount: sgstAmount, grandTotal: grandTotal });
-    }
-  }
-
-  // Run a calculation now
-  $(function(){ recalcGstSummary(); });
-
-  // Trigger recalculation when user changes inputs you control
-  $(document).on('input', '#stockvalue, #ratevalue, .qty-input, .rate-input', function(){
-    recalcGstSummary();
-  });
-
-  // If you have buttons that update/add/delete (updategstbill, addtempgstbill, deletegstbillitem etc),
-  // call recalcGstSummary inside their success callbacks. But we also add a DOM observer fallback so you
-  // don't *have to* change all the existing code.
-  // MutationObserver: watches the items table body for added/removed/changed text content
-  (function attachObserver(){
-    var $itemsTable = findItemsTable();
-    if (!$itemsTable || !$itemsTable.length) return;
-    var target = $itemsTable.find('tbody')[0];
-    if (!target) return;
-    var mo = new MutationObserver(function(mutations){
-      // simple debounce: wait 80ms after mutation, then recalc
-      clearTimeout(window._gstRecalcTimer);
-      window._gstRecalcTimer = setTimeout(function(){
-        recalcGstSummary();
-      }, 80);
-    });
-    mo.observe(target, { childList: true, subtree: true, characterData: true });
-    // store so we can disconnect later if needed
-    window.__gstMutationObserver = mo;
-  })();
-
-  // Expose function for manual calls (from your ajax success handlers)
-  window.recalcGstSummary = recalcGstSummary;
 
 })(jQuery);
 </script>

@@ -30,7 +30,7 @@ public List<QuotationPreparationBean> createNewPreparationBatch(List<QuotationPr
 
 public List<QuotationPreparationBean> getAllQuotePreparationNumberlist(QuotationPreparationBean bbean)
 {
-	return bd.getAllQuotationNumberlist(bbean);
+	return bd.getAllQuotePreparationNumberlist(bbean);
 }
 
 public boolean updateQuotationDetails(QuotationRegisterBean bb) {

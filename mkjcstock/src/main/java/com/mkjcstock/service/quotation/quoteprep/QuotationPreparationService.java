@@ -146,4 +146,60 @@ public QuotationRegisterBean updateQuotationAttachment(QuotationRegisterBean bb)
     }
 }
 
+public boolean updateQuotationPreparationItem(QuotationPreparationBean bb) {
+
+    boolean updateResult = false;
+
+    try {
+
+        updateResult = bd.updateQuotationPreparationItem(bb);
+
+        if (updateResult) {
+
+            log.info("Service layer: Quotation Preparation item updated successfully.");
+
+        } else {
+
+            log.warn("Service layer: Quotation Preparation item with ID '" + bb.getQupreid()
+                    + "' not found for update.");
+
+            log.error("Quotation Preparation item with ID " + bb.getQupreid()
+                    + " not found for update.");
+        }
+
+    } catch (DatabaseConnectionException e) {
+
+        log.error("Service layer: DAO error occurred while updating Quotation Preparation item ID: "
+                + bb.getQupreid(), e);
+
+        Throwable cause = e.getCause();
+
+        if (cause instanceof SQLException) {
+
+            SQLException sqlEx = (SQLException) cause;
+
+            if (sqlEx.getSQLState() != null && sqlEx.getSQLState().startsWith("23")) {
+
+                log.warn("Integrity constraint violation while updating Quotation Preparation item ID: "
+                        + bb.getQupreid(), sqlEx);
+
+            } else {
+
+                log.error("A SQL error occurred during Quotation Preparation item update.", sqlEx);
+            }
+
+        } else {
+
+            log.error("An internal application error occurred during Quotation Preparation item update.", e);
+        }
+
+    } catch (Exception ex) {
+
+        log.error("Unexpected error in service while updating Quotation Preparation item ID: "
+                + bb.getQupreid(), ex);
+    }
+
+    return updateResult;
+}
+
 }

@@ -31,7 +31,7 @@ public class QuotationPreparationBean {
 	private String stockunit;
 	private String stockqty;
 	private String datevalue;
-	
+	private String qupripid;
 	
 	public String getQupreid() {
 		return qupreid;
@@ -206,6 +206,12 @@ public class QuotationPreparationBean {
 	}
 	public void setDatevalue(String datevalue) {
 		this.datevalue = datevalue;
+	}
+	public String getQupripid() {
+		return qupripid;
+	}
+	public void setQupripid(String qupripid) {
+		this.qupripid = qupripid;
 	}
 	
 }

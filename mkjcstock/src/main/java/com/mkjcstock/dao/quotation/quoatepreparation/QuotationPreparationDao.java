@@ -547,4 +547,83 @@ try {
 return createdBean;
 	}
 
+public boolean updateQuotationPreparationItem(QuotationPreparationBean bean) {
+
+    Connection con = null;
+    PreparedStatement ps = null;
+
+    boolean status = false;
+
+    String qupre = bean.getQupreid();
+
+    try {
+
+        con = new DBConnection().getconnection();
+
+        con.setAutoCommit(false);
+
+        ps = con.prepareStatement(
+                "UPDATE quotepreparation SET totalquantity=?, unitprice=?, totalamount=? WHERE qupre=?");
+
+        ps.setString(1, bean.getTotalquantity());
+        ps.setDouble(2, Double.parseDouble(bean.getUnitprice()));
+        ps.setDouble(3, Double.parseDouble(bean.getTotalamount()));
+        ps.setInt(4, Integer.parseInt(qupre));
+
+        int rowsAffected = ps.executeUpdate();
+
+        if (rowsAffected > 0) {
+
+            con.commit();
+            status = true;
+
+            log.info("Quotation Preparation item updated successfully. Item ID: {}", qupre);
+
+        } else {
+
+            con.rollback();
+            status = false;
+
+            log.warn("No record found for update. Item ID: {}", qupre);
+        }
+
+    } catch (SQLException e) {
+
+        log.error("SQL Error during Quotation Preparation item update. Item ID: " + qupre, e);
+
+        try {
+
+            if (con != null && !con.isClosed()) {
+
+                log.info("Attempting rollback for Item ID: " + qupre);
+                con.rollback();
+            }
+
+        } catch (SQLException rollbackEx) {
+
+            log.error("Rollback failed for Item ID: " + qupre, rollbackEx);
+        }
+
+        throw new DatabaseConnectionException(
+                "Database error occurred while updating Quotation Preparation item ID: " + qupre, e);
+
+    } finally {
+
+        try {
+
+            if (ps != null) {
+                ps.close();
+            }
+
+        } catch (SQLException e) {
+
+            log.error("Error closing PreparedStatement", e);
+        }
+
+        new DBConnection().closeConnection(con);
+    }
+
+    return status;
+}
+
 }

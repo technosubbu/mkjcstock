@@ -970,4 +970,16 @@
     <url-pattern>/portal/AddQuotationPreparation</url-pattern>
   </servlet-mapping>
    
+   
+   <servlet>
+    <description></description>
+    <display-name>UpdateQuotationPreparationItem</display-name>
+    <servlet-name>UpdateQuotationPreparationItem</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.accounts.quoteprep.UpdateQuotationPreparationItem</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>UpdateQuotationPreparationItem</servlet-name>
+    <url-pattern>/portal/UpdateQuotationPreparationItem</url-pattern>
+  </servlet-mapping>
+   
 </web-app>

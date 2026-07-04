@@ -1,7 +1,11 @@
-<%@page import="com.mkjcstock.bean.quotation.register.QuotationRegisterBean"%>
-<%@page import="com.mkjcstock.service.quotation.quotationregister.QuotationRegisterService"%>
-<%@page import="com.mkjcstock.bean.quotation.quoteprep.QuotationPreparationBean"%>
-<%@page import="com.mkjcstock.service.quotation.quoteprep.QuotationPreparationService"%>
+<%@page
+	import="com.mkjcstock.bean.quotation.register.QuotationRegisterBean"%>
+<%@page
+	import="com.mkjcstock.service.quotation.quotationregister.QuotationRegisterService"%>
+<%@page
+	import="com.mkjcstock.bean.quotation.quoteprep.QuotationPreparationBean"%>
+<%@page
+	import="com.mkjcstock.service.quotation.quoteprep.QuotationPreparationService"%>
 <%@page
 	import="com.mkjcstock.bean.general.stocksettings.departments.DepartmentSettingsBean"%>
 <%@page
@@ -24,15 +28,10 @@
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
 <title>Quotation Preparation</title>
- <link rel="stylesheet" href="assets/css/dataTables.bootstrap4.min.css">
- <link rel="stylesheet" href="assets/css/responsive.bootstrap4.min.css">
- <link rel="stylesheet" href="assets/css/sansuriya.css">
- <style>
-.form-control {
-	width: 100%;
-	padding: 6px;
-	box-sizing: border-box;
-}
+<link rel="stylesheet" href="assets/css/dataTables.bootstrap4.min.css">
+<link rel="stylesheet" href="assets/css/responsive.bootstrap4.min.css">
+<link rel="stylesheet" href="assets/css/sansuriya.css">
+<style>
 .autocomplete-item {
 	padding: 6px;
 	cursor: pointer;
@@ -41,9 +40,90 @@
 .autocomplete-item:hover, .autocomplete-item.active {
 	background: #efefef;
 }
+
 table {
-    width: 100% !important;
-    table-layout: fixed;
+	width: 100% !important;
+	table-layout: fixed;
+	font-size: 12px;
+}
+
+.btn-xxs {
+	padding: 1px 4px;
+	font-size: 10px;
+	line-height: 1;
+	border-radius: 2px;
+}
+
+.table td {
+	padding: .15rem .3rem !important;
+}
+
+/* Header */
+.table-head-fixed thead th {
+	position: sticky;
+	top: 0;
+	z-index: 20;
+	color: #fff;
+	font-size: 12px;
+	font-weight: 600;
+	text-transform: uppercase;
+}
+
+/* Hover */
+.table-hover tbody tr:hover {
+	background: #fff3cd;
+}
+
+/* Item Name */
+.item-name {
+	color: #0d6efd;
+	font-weight: 600;
+}
+
+/* Quantity */
+.qty {
+	color: #6c757d;
+}
+
+/* Price */
+.price {
+	color: #17a2b8;
+}
+
+/* Amount */
+.amount {
+	color: #28a745;
+	font-weight: bold;
+}
+
+/* Specifications box */
+.spec-box {
+	background: #f4f6f9;
+	border-left: 4px solid #17a2b8;
+	border-radius: 4px;
+	padding: 6px 10px;
+	font-size: 11px;
+}
+
+.spec-box strong {
+	color: #343a40;
+}
+
+/* Edit button */
+.btn-edit {
+	background: #17a2b8;
+	border-color: #17a2b8;
+}
+
+/* Delete button */
+.btn-delete {
+	background: #dc3545;
+	border-color: #dc3545;
+}
+
+.table-head-fixed thead th {
+	background: #fff;
+	color: #000 !important;
 }
 </style>
 </head>
@@ -94,71 +174,93 @@ table {
 	String getgstbillno = (gstbillno == null) ? "not set" : gstbillno;
 	String getcgst = (cgst == null) ? "not set" : cgst;
 	String getsgst = (sgst == null) ? "not set" : sgst;
-	String message="";
-	String errormessage="";
-	String umessage="";
-	String delmessage="";
-	String successMessage="";
-	String errorMessage="";
-	String getdelmessage="";
-	String geterror=request.getParameter("error");
+	String message = "";
+	String errormessage = "";
+	String umessage = "";
+	String delmessage = "";
+	String successMessage = "";
+	String errorMessage = "";
+	String getdelmessage = "";
+	String geterror = request.getParameter("error");
 	String getmessage = request.getParameter("message");
-	String updatemessage=request.getParameter("updatemess");
-	
+	String updatemessage = request.getParameter("updatemess");
+
 	successMessage = (String) session.getAttribute("successMessage");
 	errorMessage = (String) session.getAttribute("errorMessage");
 	getdelmessage = (String) session.getAttribute("delmessage");
-	
-	if (successMessage !=null) {
+
+	if (successMessage != null) {
 		message = successMessage;
 		session.removeAttribute("successMessage");
 	}
-	if (errorMessage !=null) {
+	if (errorMessage != null) {
 		errormessage = errorMessage;
 		session.removeAttribute("errorMessage");
 	}
 
-	if (getdelmessage !=null) {
+	if (getdelmessage != null) {
 		delmessage = getdelmessage;
 		session.removeAttribute("delmessage");
 	}
 	%>
 
-	
-<% if (message!="") {%>
-  <div class="alert alert-success" id="success-alert">
-  <button type="button" class="close" data-dismiss="alert">x</button>
-  <strong>Success! </strong> <%= message %>
-</div>     
-<% } %>
-        
-        <% if (errormessage!="") {%>
-   <div class="alert alert-warning" id="warning-alert">
-<button type="button" class="close" data-dismiss="alert">x</button>
-  <strong>Warning! </strong> <%= errormessage %>
-</div>
-   <% } %>     
-            
-             <% if (umessage!="") {%>
-   <div class="alert alert-info" id="info-alert">
-<button type="button" class="close" data-dismiss="alert">x</button>
-  <strong>Info! </strong> <%= umessage %>
-</div>
-   <% } %>
-                
-                  <% if (delmessage!="") {%>
-   <div class="alert alert-danger" id="danger-alert">
-<button type="button" class="close" data-dismiss="alert">x</button>
-  <strong>Info! </strong> <%= delmessage %>
-</div>
-   <% } %>
-<div class="row">
-          <div class="col-12">
-            <div class="card">
-              <div class="card-header">
-                <h3 class="card-title"><b>Quotation Preparation</b></h3>
-          
-          <!-- 
+
+	<%
+	if (message != "") {
+	%>
+	<div class="alert alert-success" id="success-alert">
+		<button type="button" class="close" data-dismiss="alert">x</button>
+		<strong>Success! </strong>
+		<%=message%>
+	</div>
+	<%
+	}
+	%>
+
+	<%
+	if (errormessage != "") {
+	%>
+	<div class="alert alert-warning" id="warning-alert">
+		<button type="button" class="close" data-dismiss="alert">x</button>
+		<strong>Warning! </strong>
+		<%=errormessage%>
+	</div>
+	<%
+	}
+	%>
+
+	<%
+	if (umessage != "") {
+	%>
+	<div class="alert alert-info" id="info-alert">
+		<button type="button" class="close" data-dismiss="alert">x</button>
+		<strong>Info! </strong>
+		<%=umessage%>
+	</div>
+	<%
+	}
+	%>
+
+	<%
+	if (delmessage != "") {
+	%>
+	<div class="alert alert-danger" id="danger-alert">
+		<button type="button" class="close" data-dismiss="alert">x</button>
+		<strong>Info! </strong>
+		<%=delmessage%>
+	</div>
+	<%
+	}
+	%>
+	<div class="row">
+		<div class="col-12">
+			<div class="card">
+				<div class="card-header">
+					<h3 class="card-title">
+						<b>Quotation Preparation</b>
+					</h3>
+
+					<!-- 
             <div class="card-tools">
 <div class="col" id="adddept">
     <button type="button" class="btn btn-light" id="downloadacademicyearExcel">
@@ -168,9 +270,9 @@ table {
        </button>
        
 </div>
-</div>  -->   
+</div>  -->
 
-<!--  <div class="card-tools">
+					<!--  <div class="card-tools">
 <div class="col" id="adddept">
     <button type="button" class="btn btn-light" onclick="downgenitemreport()">
                     <i class="fas fa-file-pdf"></i> 
@@ -178,8 +280,8 @@ table {
        </button>
 </div>
 </div> -->
- 
-<!-- <div class="card-tools">
+
+					<!-- <div class="card-tools">
 <div class="col" id="adddept">
     <button type="button" class="btn btn-primary" data-toggle="modal" 
     data-target="#adddept-modal">
@@ -188,7 +290,7 @@ table {
 </div>
 </div> -->
 
-<!-- <div class="card-tools">
+					<!-- <div class="card-tools">
 <div class="col" id="adddept">
     <button type="button" class="btn btn-default" onclick="depatassignt4oitem()">
                     <i class="fa fa-id-badge" aria-hidden="true"></i> &nbsp; <b>pending</b>
@@ -196,446 +298,439 @@ table {
 </div>
 </div> -->
 
-</div>
-          </div>
-            </div>
-            
-          </div>
-	<div class="row">
-
-		<div class="col-lg-5"> <!--    <div class="col-md-6 mx-auto"> -->
-		<div class="card card-secondary" id="billentrycard">
-			<div class="card-header">
-				<h3 class="card-title">Quotation Preparation</h3>
-				<!-- /.modal-content -->
-			</div>
-			<!-- /.card-header -->
-			<div class="card-body table-responsive">
-				<form autocomplete="off">
-				<div class="row">
-				<div class="card col-12">
-				<div class="card-body">
-				<div class="row">
-				<div class="col-6">
-				<div class="form-group">
-						<label for="acayr">Academic Year<span>**</span></label> <select
-							class="form-control" id="acayr" name="acayr">
-							<option value="">Select Any One</option>
-							<%
-							AcademicYearService acaYearService = new AcademicYearService();
-							AcademicYearBean rbean = new AcademicYearBean();
-							String activestatus = "active";
-							List<AcademicYearBean> rlistBean = acaYearService.getStatusBasedAcademicYearList(activestatus);
-							Iterator<AcademicYearBean> racairb = rlistBean.listIterator();
-							while (racairb.hasNext()) {
-								AcademicYearBean sbd = new AcademicYearBean();
-								sbd = (AcademicYearBean) racairb.next();
-							%>
-							<option value="<%=sbd.getAcadid()%>"><%=sbd.getAcademicyear()%></option>
-							<%
-							}
-							%>
-						</select>
-					</div>
 				</div>
-				<div class="col-6">
-				<div class="form-group">
-						<label for="tgetdept">Departments</label> <select
-							class="form-control" id="tgetdept" name="tgetdept" onchange="changesomevalue()" required>
-							<option value="">Select Any One</option>
-							<%
-							DepartmentSettingsService depService = new DepartmentSettingsService();
-							DepartmentSettingsBean dBean = new DepartmentSettingsBean();
-
-							List<DepartmentSettingsBean> dListBean = depService.getFilterBasedDepartmentNameList(dBean);
-							Iterator<DepartmentSettingsBean> dItrBean = dListBean.listIterator();
-							while (dItrBean.hasNext()) {
-								DepartmentSettingsBean sbd = new DepartmentSettingsBean();
-								sbd = (DepartmentSettingsBean) dItrBean.next();
-							%>
-							<option value="<%=sbd.getDepid()%>">
-								<%=sbd.getDepcode()%> --
-								<%=sbd.getDepartmentname()%>
-							</option>
-							<%
-							}
-							%>
-						</select>
-					</div>
-				</div>
-				</div>
-				</div>
-				</div>
-				</div>
-					
-
-					
-		<div class="row">
-		<div class="col-6">
-		<div class="card">
-		<div class="card-body">
-		<div class="col-12">
-					<div class="form-group">
-						<label>Choose Item</label><br>
-						<!-- <label><input type="radio" name="optionsRadios" id="radiobutton" value="itemid" > Item SKU</label> -->
-						<label><input type="radio" name="optionsRadios"
-							id="radiobutton" value="itemname" checked> Item Name</label>
-
-						<div id="textbox-container" style="margin-top: 10px;">
-							<!-- existing SKU input (static) -->
-							<!--  <input type="number" id="itemSkuInput" name="itemid" placeholder="Enter SKU No...." class="form-control" /> -->
-							<input type="text" id="itemNameInput" name="itemname"
-								placeholder="Enter Generic Item name..." class="form-control"
-								value="" />
-
-						</div>
-
-						<!-- simple dropdown (kept as sibling so we can reuse for both inputs) -->
-						<div id="autocompleteList" class="autocomplete-list"
-							style="display: none; border: 1px solid #ccc; background: #fff; max-height: 200px; overflow: auto;"></div>
-						<div id="selected-display" style="display: none; margin-top: 8px;">
-							<div class="form-group">
-								<label>Gen. Item Name</label><br>
-								<h6 style="color: red">
-									<strong id="sel-name"></strong>
-								</h6>
-							</div>
-							<div class="form-group">
-								<label>Dep. Code</label><br>
-								<h4 style="color: red">
-									<small>Code: <span id="sel-code"></span>
-									</small>
-								</h4>
-							</div>
-							<input type="hidden" id="hidden-itemid" name="itemid"> <input
-								type="hidden" id="hidden-itemcode" name="itemcode">
-						</div>
-						<!-- image container -->
-						
-						<div class="col-6">
-						<div id="sel-photo" >
-							<img id="sel-img" src="" style="max-width:100px;height:auto">
-						</div>
-						</div>
-						
-						
-						<div class="row"> 
-    <div class="col-12"> 
-        <div id="sel-photo" class="p-0 overflow-hidden"> 
-            <img id="sel-img" src="" alt="item photo" > 
-        </div> 
-    </div> 
-</div>
-				</div>
-					</div>
-					</div>
-					</div>
-					</div>
-					
-					<div class="col-6">
-					<div class="card">
-					<div class="card-body">
-					<div class="row">
-					<div class="form-group">
-						    <label for="meatype">Unit</label><br> <label>
-						    <input
-							type="radio" name="qtyUnit" value="nos" checked> Nos.</label> <label><input
-							type="radio" name="qtyUnit" value="kgs"> Kgs.</label> <label><input
-							type="radio" name="qtyUnit" value="ltr"> L.</label> 
-							<label><input type="radio" name="qtyUnit" value="mtr"> m.</label>
-							<label><input type="radio" name="qtyUnit" value="ft"> Ft.</label>
-							<label><input type="radio" name="qtyUnit" value="gms"> gm.</label>
-					</div>
-					</div>
-					<div class="row">
-					<div id="stockField" class="form-group" style="display: none;">
-						<label for="stockvalue">Total Quantity</label>
-						<div class="input-group">
-							<input type="number" class="form-control" id="stockvalue"
-								name="stockvalue" min="0" placeholder="Enter stock value..."
-								maxlength="13" autocomplete="off" required
-								style="color: blue; font-size: 15px; font-weight: bold;"
-								onkeyup="clearrateandtotamount()">
-							<div class="input-group-prepend">
-								<span class="input-group-text" id="unitLabel">Nos</span>
-							</div>
-						</div>
-					</div>
-					</div>
-					<div class="row">
-					<div class="form-group">
-						<label for="ratevalue">Approx. Unit Price (Inclu. GST)</label>
-						<div class="input-group ">
-							<input type="number" class="form-control" id="ratevalue" min="0"
-								name="ratevalue" placeholder="10000" maxlength="13"
-								autocomplete="off" title="Enter Rate"
-								onkeyup="dchecktotalamount(this.value)" required value=""
-								style="color: green; font-size: 15px; font-weight: bold;">
-							<div class="input-group-prepend">
-								<span class="input-group-text">Rs.</span>
-							</div>
-						</div>
-					</div>
-					</div>
-					<div class="row">
-					<div class="form-group">
-						<label for="totamt">Total Amount (Rs.)</label>
-						<div class="input-group ">
-							<input type="number" class="form-control" id="totamt" min="0"
-								name="totamt" placeholder="10000" maxlength="13"
-								autocomplete="off" title="Enter Total Amount" readonly value=""
-								style="color: red; font-size: 15px; font-weight: bold;">
-							<div class="input-group-prepend">
-								<span class="input-group-text">Rs.</span>
-							</div>
-						</div>
-					</div>
-					</div>
-					</div>
-					</div>
-					</div>
-</div>
-				<div class="row">
-    <div class="col-12">
-        <div class="card">
-            <div class="card-header">
-                Item Details
-            </div>
-
-            <div class="card-body" id="propertyContainer">
-                <!-- Properties will be loaded here -->
-            </div>
-
-        </div>
-    </div>
-</div>	
-				
-				</form>
-			</div>
-			<div class="card-footer justify-content-between">
-				<!-- <button type="button" class="btn btn-default">Close</button> -->
-				<input type="submit" class="btn btn-success ml-8" value="Add"
-					onclick="addquoteprep()">
 			</div>
 		</div>
-		<!-- </div> --> </div>
+
+	</div>
+	<div class="row">
+
+		<div class="col-lg-5">
+			<!--    <div class="col-md-6 mx-auto"> -->
+			<div class="card card-secondary" id="billentrycard">
+				<div class="card-header">
+					<h3 class="card-title">Quotation Preparation</h3>
+					<!-- /.modal-content -->
+				</div>
+				<!-- /.card-header -->
+				<div class="card-body table-responsive">
+					<form autocomplete="off">
+						<div class="row">
+							<div class="card col-12">
+								<div class="card-body">
+									<div class="row">
+										<div class="col-6">
+											<div class="form-group">
+												<label for="acayr">Academic Year<span>**</span></label> <select
+													class="form-control" id="acayr" name="acayr">
+													<option value="">Select Any One</option>
+													<%
+													AcademicYearService acaYearService = new AcademicYearService();
+													AcademicYearBean rbean = new AcademicYearBean();
+													String activestatus = "active";
+													List<AcademicYearBean> rlistBean = acaYearService.getStatusBasedAcademicYearList(activestatus);
+													Iterator<AcademicYearBean> racairb = rlistBean.listIterator();
+													while (racairb.hasNext()) {
+														AcademicYearBean sbd = new AcademicYearBean();
+														sbd = (AcademicYearBean) racairb.next();
+													%>
+													<option value="<%=sbd.getAcadid()%>"><%=sbd.getAcademicyear()%></option>
+													<%
+													}
+													%>
+												</select>
+											</div>
+										</div>
+										<div class="col-6">
+											<div class="form-group">
+												<label for="tgetdept">Departments</label> <select
+													class="form-control" id="tgetdept" name="tgetdept"
+													onchange="changesomevalue()" required>
+													<option value="">Select Any One</option>
+													<%
+													DepartmentSettingsService depService = new DepartmentSettingsService();
+													DepartmentSettingsBean dBean = new DepartmentSettingsBean();
+
+													List<DepartmentSettingsBean> dListBean = depService.getFilterBasedDepartmentNameList(dBean);
+													Iterator<DepartmentSettingsBean> dItrBean = dListBean.listIterator();
+													while (dItrBean.hasNext()) {
+														DepartmentSettingsBean sbd = new DepartmentSettingsBean();
+														sbd = (DepartmentSettingsBean) dItrBean.next();
+													%>
+													<option value="<%=sbd.getDepid()%>">
+														<%=sbd.getDepcode()%> --
+														<%=sbd.getDepartmentname()%>
+													</option>
+													<%
+													}
+													%>
+												</select>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+
+
+
+						<div class="row">
+							<div class="col-6">
+								<div class="card">
+									<div class="card-body">
+										<div class="col-12">
+											<div class="form-group">
+												<label>Choose Item</label><br>
+												<!-- <label><input type="radio" name="optionsRadios" id="radiobutton" value="itemid" > Item SKU</label> -->
+												<label><input type="radio" name="optionsRadios"
+													id="radiobutton" value="itemname" checked> Item
+													Name</label>
+
+												<div id="textbox-container" style="margin-top: 10px;">
+													<!-- existing SKU input (static) -->
+													<!--  <input type="number" id="itemSkuInput" name="itemid" placeholder="Enter SKU No...." class="form-control" /> -->
+													<input type="text" id="itemNameInput" name="itemname"
+														placeholder="Enter Generic Item name..."
+														class="form-control" value="" />
+
+												</div>
+
+												<!-- simple dropdown (kept as sibling so we can reuse for both inputs) -->
+												<div id="autocompleteList" class="autocomplete-list"
+													style="display: none; border: 1px solid #ccc; background: #fff; max-height: 200px; overflow: auto;"></div>
+
+												<div id="selected-display"
+													style="display: none; margin-top: 8px;">
+
+													<small class="text-muted d-block"> Generic Item </small>
+													<h6 class="text-primary font-weight-bold mb-2"
+														id="sel-name"></h6>
+													<div class="form-group">
+														<small class="text-muted d-block"> Department </small> <span
+															class="badge badge-info" id="sel-code"></span>
+													</div>
+													<input type="hidden" id="hidden-itemid" name="itemid">
+													<input type="hidden" id="hidden-itemcode" name="itemcode">
+												</div>
+												<!-- image container -->
+
+												<div class="row">
+													<div class="col-12">
+														<div id="sel-photo">
+															<img id="sel-img" class="img-thumbnail img-fluid"
+																style="width: 100px; height: 100px; object-fit: contain; display: none;">
+														</div>
+													</div>
+
+												</div>
+
+
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+
+							<div class="col-6">
+								<div class="card">
+									<div class="card-body">
+										<div class="row">
+
+											<div class="form-group">
+
+												<label class="font-weight-bold">Unit</label>
+
+												<div class="card card-outline card-info mb-0">
+													<div class="card-body p-2">
+
+														<label class="mr-3 mb-2"> <input type="radio"
+															name="qtyUnit" value="nos" checked> <b>Nos.</b>
+														</label> <label class="mr-3 mb-2"> <input type="radio"
+															name="qtyUnit" value="kgs"> <b>Kgs.</b>
+														</label> <label class="mr-3 mb-2"> <input type="radio"
+															name="qtyUnit" value="ltr"> <b>L.</b>
+														</label> <label class="mr-3 mb-2"> <input type="radio"
+															name="qtyUnit" value="mtr"> <b>m.</b>
+														</label> <label class="mr-3 mb-2"> <input type="radio"
+															name="qtyUnit" value="ft"> <b>Ft.</b>
+														</label> <label class="mb-2"> <input type="radio"
+															name="qtyUnit" value="gms"> <b>gm.</b>
+														</label>
+
+													</div>
+												</div>
+
+											</div>
+										</div>
+										<div class="row">
+											<div id="stockField" class="form-group"
+												style="display: none;">
+												<label for="stockvalue">Total Quantity</label>
+												<div class="input-group">
+													<input type="number" class="form-control" id="stockvalue"
+														name="stockvalue" min="0"
+														placeholder="Enter stock value..." maxlength="13"
+														autocomplete="off" required
+														style="color: blue; font-size: 15px; font-weight: bold;"
+														onkeyup="clearrateandtotamount()">
+													<div class="input-group-prepend">
+														<span class="input-group-text" id="unitLabel">Nos</span>
+													</div>
+												</div>
+											</div>
+										</div>
+										<div class="row">
+											<div class="form-group">
+												<label for="ratevalue">Approx. Unit Price <small
+													class="text-muted"> (Inclu. GST)</small></label>
+												<div class="input-group ">
+													<input type="number" class="form-control" id="ratevalue"
+														min="0" name="ratevalue" placeholder="10000"
+														maxlength="13" autocomplete="off" title="Enter Rate"
+														onkeyup="dchecktotalamount(this.value)" required value=""
+														style="color: green; font-size: 15px; font-weight: bold;">
+													<div class="input-group-prepend">
+														<span class="input-group-text">Rs.</span>
+													</div>
+												</div>
+											</div>
+										</div>
+										<div class="row">
+											<div class="form-group">
+												<label for="totamt">Total Amount <small
+													class="text-muted">(Rs.)</small></label>
+												<div class="input-group ">
+													<input type="number" class="form-control" id="totamt"
+														min="0" name="totamt" placeholder="10000" maxlength="13"
+														autocomplete="off" title="Enter Total Amount" readonly
+														value=""
+														style="color: red; font-size: 15px; font-weight: bold;">
+													<div class="input-group-prepend">
+														<span class="input-group-text">Rs.</span>
+													</div>
+												</div>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="row">
+							<div class="col-12">
+								<div class="card">
+									<div class="card-header">Generic Item Properties (Specifications)</div>
+
+									<div class="card-body" id="propertyContainer">
+										<!-- Properties will be loaded here -->
+									</div>
+
+								</div>
+							</div>
+						</div>
+
+					</form>
+				</div>
+				<div class="card-footer justify-content-between">
+					<!-- <button type="button" class="btn btn-default">Close</button> -->
+					<input type="submit" class="btn btn-success ml-8" value="Add"
+						onclick="addquoteprep()">
+				</div>
+			</div>
+			<!-- </div> -->
+		</div>
 
 		<div class="col-lg-7">
-		<div class="card card-secondary">
-			<div class="card-header">
-				<div class="card-tools">
-					<button type="button" class="btn btn-tool"
-						data-card-widget="collapse">
-						<i class="fas fa-minus"></i>
-					</button>
-					<button type="button" class="btn btn-tool"
-						data-card-widget="remove">
-						<i class="fas fa-times"></i>
-					</button>
+			<div class="card card-secondary">
+				<div class="card-header">
+					<div class="card-tools">
+						<button type="button" class="btn btn-tool"
+							data-card-widget="collapse">
+							<i class="fas fa-minus"></i>
+						</button>
+						<button type="button" class="btn btn-tool"
+							data-card-widget="remove">
+							<i class="fas fa-times"></i>
+						</button>
+					</div>
+					<h3 class="card-title">
+						<b>Added Item Details</b>
+					</h3>
 				</div>
-				<h3 class="card-title">
-					<b>Added Item Details</b>
-				</h3>
-			</div>
-			<div class="card-body table-responsive p-0">
-			<table id="dataTable"
-				class="table table-head-fixed table-hover text-nowrap table-striped"
-				 style="width: 100%">
-					<thead>
-						<tr>
-							<th>SI. NO.</th>
-							<th><input class="checkbox" type="checkbox" id="checkall" value="" title="If you want to tick all the Checkboxes, You must click here..."></th>
-							<th>ITEM NAME</th>
-							<th>QUANTITY</th>
-							<th>UNIT PRICE</th>
-							<th>AMOUNT</th>
-							<th>ACTION</th>
-						</tr>
-					</thead>
-					  
+				<div class="table-responsive"
+					style="max-height: 600px; overflow-y: auto;">
+					<table class="table table-hover table-sm table-head-fixed">
+						<thead
+							style="position: sticky; top: 0; z-index: 1020; background: #6c757d">
+							<tr>
+								<th>SI. NO.</th>
+								<th class="text-center px-1"><input class="checkbox"
+									type="checkbox" id="checkall" value=""
+									title="If you want to tick all the Checkboxes, You must click here..."></th>
+								<th>ITEM NAME</th>
+								<th>QUANTITY</th>
+								<th>UNIT PRICE</th>
+								<th>AMOUNT</th>
+								<th>ACTION</th>
+							</tr>
+						</thead>
 
+						<tbody id="tbodyid">
 
-<tbody id="tbodyid">
+							<%!int x = 1;
+	int row = 0;%>
 
-<%! int x = 1; int row = 0; %>
+							<%
+							QuotationPreparationService ss1 = new QuotationPreparationService();
+							QuotationPreparationBean bbean1 = new QuotationPreparationBean();
+							List<QuotationPreparationBean> l = ss1.getAllQuotePreparationNumberlist(bbean1);
 
-<%
-QuotationPreparationService ss1 = new QuotationPreparationService();
-QuotationPreparationBean bbean1 = new QuotationPreparationBean();
-List<QuotationPreparationBean> l = ss1.getAllQuotePreparationNumberlist(bbean1);
+							if (l != null && !l.isEmpty()) {
+								for (QuotationPreparationBean gbean : l) {
+									String rowClass = (row++ % 2 == 0) ? "" : "table-secondary";
+							%>
+							<!-- Item Row -->
+							<tr class="<%=rowClass%>">
 
-if (l != null && !l.isEmpty()) {
+								<!-- SI NO -->
+								<td rowspan="2" class="text-center align-middle"><%=x++%></td>
 
-    for (QuotationPreparationBean gbean : l) {
+								<!-- Checkbox -->
+								<td class="text-center px-1"><input class="checkbox"
+									type="checkbox" id="checkvalue" value="<%=gbean.getQupreid()%>">
+								</td>
 
-        String rowClass = (row++ % 2 == 0) ? "" : "table-secondary";
-%>
+								<td class="font-weight-bold text-primary"><%=gbean.getGenitemname()%>
+								</td>
 
-<!-- Item Row -->
-<tr class="<%= rowClass %>">
+								<td class="text-center text-muted gqty"><%=gbean.getTotalquantity()%>
+								</td>
 
-    <!-- SI NO -->
-    <td rowspan="2" class="text-center align-middle">
-        <%= x++ %>
-    </td>
+								<td class="text-center text-dark gprice"><%=gbean.getUnitprice()%>
+								</td>
 
-    <!-- Checkbox -->
-    <td class="text-center">
-        <input class="checkbox"
-               type="checkbox"
-               id="checkvalue"
-               value="<%=gbean.getQupreid()%>">
-    </td>
+								<td class="text-center font-weight-bold text-success gamount"><%=gbean.getTotalamount()%>
+								</td>
 
-    <!-- Item Name -->
-    <td class="font-weight-bold">
-        <%= gbean.getGenitemname() %>
-    </td>
+								<!-- Action -->
+								<td class="text-center align-middle">
 
-    <!-- Quantity -->
-    <td class="text-center">
-        <%= gbean.getTotalquantity() %>
-    </td>
+									<button class="btn btn-info btn-xxs"
+										id="<%=gbean.getQupreid()%>"
+										onclick="shortupitemdeta(this)">
+										<i class="fas fa-edit"></i>
+									</button>
 
-    <!-- Unit Price -->
-    <td class="text-center">
-        <%= gbean.getUnitprice() %>
-    </td>
+									<button class="btn btn-dark btn-xxs"
+										id="<%=gbean.getQupreid()%>"
+										onclick="deletedummygstbillitem(this.id)">
+										<i class="fas fa-trash"></i>
+									</button>
 
-    <!-- Amount -->
-    <td class="text-center font-weight-bold">
-        <%= gbean.getTotalamount() %>
-    </td>
+								</td>
 
-    <!-- Action -->
-    <td class="text-center align-middle">
+							</tr>
 
-        <button class="btn btn-info btn-sm"
-                id="<%= gbean.getQupreid() %>"
-                onclick="updatedummygstbill(this)">
-            <i class="fas fa-edit"></i>
-        </button>
+							<!-- Specification Row -->
+							<tr>
+								<td colspan="6" class="py-1">
+									<div class="spec-box">
+										(<strong>Specifications:</strong>
+										<%=gbean.getGenitemproperty()%>)
+										<button class="btn btn-info btn-xxs"
+											id="<%=gbean.getQupreid()%>"
+											onclick="updatedummygstbill(this)">
+											<i class="fas fa-edit"></i>
+										</button>
+									</div>
 
-        <button class="btn btn-dark btn-sm"
-                id="<%= gbean.getQupreid() %>"
-                onclick="deletedummygstbillitem(this.id)">
-            <i class="fas fa-trash"></i>
-        </button>
+								</td>
 
-    </td>
+							</tr>
 
-</tr>
+							<%
+							}
+							} else {
+							%>
 
-<!-- Specification Row -->
-<tr class="<%= rowClass %>">
+							<tr>
 
-    <td colspan="6" class="py-1">
+								<td colspan="7" class="text-center">No Records Found</td>
 
-        <div class="callout callout-primary p-1 mb-0">
+							</tr>
 
-            <strong>Specifications :</strong><br>
-
-            <%= gbean.getGenitemproperty() %>
-
-        </div>
-
-    </td>
-
-</tr>
-
-<%
-    }
-} else {
-%>
-
-<tr>
-
-    <td colspan="7" class="text-center">
-
-        No Records Found
-
-    </td>
-
-</tr>
-
-<%
+							<%
 }
 %>
 
-</tbody>
+						</tbody>
 
-<% x = 1; %>
-					<%
+						<%
 						x = 1;
-					%> 
-					
-				</table>
+						%>
+						<%
+						x = 1;
+						%>
+
+					</table>
 
 
+				</div>
+				<div class="card-footer bg-light">
+
+					<div class="form-row align-items-end">
+
+						<!-- Quotation Number -->
+						<div class="col-lg-9 col-md-8 col-sm-12">
+							<div class="form-group mb-0">
+								<label for="acayr" class="font-weight-bold"> Quotation
+									Number <span class="text-danger">*</span>
+								</label> <select class="form-control" id="acayr" name="acayr">
+									<option value="">Select Quotation Number</option>
+									<option value="" disabled>(Room No) Quote No -->
+										Department --> (Total Amount)</option>
+
+									<%
+									QuotationRegisterService quoteService = new QuotationRegisterService();
+									QuotationRegisterBean qBean = new QuotationRegisterBean();
+
+									List<QuotationRegisterBean> qRBean = quoteService.getAllQuotationNumberlist(qBean);
+									Iterator<QuotationRegisterBean> itrqrb = qRBean.listIterator();
+
+									while (itrqrb.hasNext()) {
+										QuotationRegisterBean sbd = itrqrb.next();
+									%>
+
+									<option value="<%=sbd.getQureid()%>">(<%=sbd.getRoomnumber()%>)
+										<%=sbd.getQuotationno()%> -->
+										<%=sbd.getDepartment()%> -->
+										<%=sbd.getTotalamount()%>
+									</option>
+
+									<%
+									}
+									%>
+
+								</select>
+							</div>
+						</div>
+
+						<!-- Add Button -->
+						<div class="col-lg-3 col-md-4 col-sm-12 mt-3 mt-md-0">
+							<button type="button" class="btn btn-success btn-block"
+								onclick="addquoteprep();">
+								<i class="fa fa-plus mr-1"></i> Move
+							</button>
+						</div>
+
+					</div>
+
+				</div>
 			</div>
-<div class="card-footer bg-light">
 
-    <div class="form-row align-items-end">
-
-        <!-- Quotation Number -->
-        <div class="col-lg-9 col-md-8 col-sm-12">
-            <div class="form-group mb-0">
-                <label for="acayr" class="font-weight-bold">
-                    Quotation Number <span class="text-danger">*</span>
-                </label>
-
-                <select class="form-control" id="acayr" name="acayr">
-                    <option value="">Select Quotation Number</option>
-                    <option value="" disabled>
-                        (Room No) Quote No --> Department --> (Total Amount)
-                    </option>
-
-                    <%
-                        QuotationRegisterService quoteService = new QuotationRegisterService();
-                        QuotationRegisterBean qBean = new QuotationRegisterBean();
-
-                        List<QuotationRegisterBean> qRBean = quoteService.getAllQuotationNumberlist(qBean);
-                        Iterator<QuotationRegisterBean> itrqrb = qRBean.listIterator();
-
-                        while (itrqrb.hasNext()) {
-                            QuotationRegisterBean sbd = itrqrb.next();
-                    %>
-
-                    <option value="<%=sbd.getQureid()%>">
-                        (<%=sbd.getRoomnumber()%>)
-                        <%=sbd.getQuotationno()%>
-                        -->
-                        <%=sbd.getDepartment()%>
-                        -->
-                        <%=sbd.getTotalamount()%>
-                    </option>
-
-                    <%
-                        }
-                    %>
-
-                </select>
-            </div>
-        </div>
-
-        <!-- Add Button -->
-        <div class="col-lg-3 col-md-4 col-sm-12 mt-3 mt-md-0">
-            <button type="button"
-                    class="btn btn-success btn-block"
-                    onclick="addquoteprep();">
-                <i class="fa fa-plus mr-1"></i> Move
-            </button>
-        </div>
-
-    </div>
-
-</div>
-		</div>
-
-		<!-- new table -->
+			<!-- new table -->
 
 
-		<!-- <div class="card card-secondary">
+			<!-- <div class="card card-secondary">
 			<div class="card-header">
 				<div class="card-tools">
 					<button type="button" class="btn btn-tool"
@@ -690,9 +785,10 @@ if (l != null && !l.isEmpty()) {
 			</div>
 
 		</div> -->
-		
-		
-		<!-- deleted --> <!-- <div class="card card-secondary">
+
+
+			<!-- deleted -->
+			<!-- <div class="card card-secondary">
 			<div class="card-header">
 				<h3 class="card-title">CUSTOMER DETAILS</h3>
 				/.modal-content
@@ -745,7 +841,8 @@ if (l != null && !l.isEmpty()) {
 			</div>
 			<div class="card-footer"> <button class="btn btn-success" id="dummymoveAllBtn">Move GST Bill</button>
 <div id="resultMessage" style="margin-top:10px; font-weight:bold;"></div></div>
-		</div> --> </div>
+		</div> -->
+		</div>
 
 	</div>
 	<%

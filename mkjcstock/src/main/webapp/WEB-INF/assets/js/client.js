@@ -3334,12 +3334,12 @@ function signuppage() {
 }
 
 $(document).ready(function() {
-	$(document).off("click", "#genericitemappropriateties").on("click", "#genericitemappropriateties", function(e) {
+	$(document).off("click", "#genericitemproperties").on("click", "#genericitemproperties", function(e) {
 		e.preventDefault();
 		$.ajax({
 			url: "portal/JSPFileHandler",
 			type: "GET",
-			data: { page: "genericitemappropriateties" },
+			data: { page: "genericitemproperties" },
 			success: function(result) {
 				$(".content-wrapper").html(result);
 			},
@@ -3354,28 +3354,28 @@ $(document).ready(function() {
 	});
 });
 
-function creategenericappropriatety() {
-	let genitemappropriatety = $('#genitemappropriatety').val();
+function creategenericproperty() {
+	let genitemproperty = $('#genitemproperty').val();
 	let description = $('#description').val();
 
-	if (genitemappropriatety === 'null' || genitemappropriatety === '' || genitemappropriatety === null || genitemappropriatety === 0) {
-		$('#genitemappropriatety').addClass('green-border');
-		alert("Enter appropriate Generic Item appropriatety name");
+	if (genitemproperty === 'null' || genitemproperty === '' || genitemproperty === null || genitemproperty === 0) {
+		$('#genitemproperty').addClass('green-border');
+		alert("Enter appropriate Generic Item property name");
 	}
 	else if (description === 'null' || description === '' || description === null || description === 0) {
 
-		$('#genitemappropriatety').removeClass('green-border');
+		$('#genitemproperty').removeClass('green-border');
 		$('#udescription').addClass('green-border');
 		alert("Enter valid description");
 	}
 	else {
-		$('#genitemappropriatety').removeClass('green-border');
+		$('#genitemproperty').removeClass('green-border');
 		$('#udescription').removeClass('green-border');
 		$.ajax({
-			url: "portal/AddGenericItemappropriatetySettings",
+			url: "portal/AddGenericItemPropertySettings",
 			type: "post",
 			data: {
-				genitemappropriatety: genitemappropriatety,
+				genitemproperty: genitemproperty,
 				description: description
 			},
 			success: function(data) {
@@ -3399,7 +3399,7 @@ function updategenericappropriatety(value) {
 		url: "portal/UpdateAcademicFileHandler", // This targets your servlet
 		type: "POST",
 		data: {
-			page: "updategenericitemappropriatetycontent", // This tells the servlet which content you need
+			page: "updategenericitempropertycontent", // This tells the servlet which content you need
 			upacaid: depid        // This passes the ID of the academic year to update
 		},
 		success: function(data) {
@@ -3419,26 +3419,26 @@ function updategenericappropriatety(value) {
 	});
 }
 
-function getupdategenitemappropriatety() {
+function getupdategenitemproperty() {
 	let gitpid = $("#udepid").val();
-	let appropriatetyname = $("#ugenitemappropriatety").val();
+	let propertyname = $("#ugenitemproperty").val();
 	let udescription = $('#udescription').val();
 	let sta1 = $("#statusField").val();
 
-	if (appropriatetyname === 'null' || appropriatetyname === '' || appropriatetyname === null || appropriatetyname === 0) {
-		$('#ugenitemappropriatety').addClass('green-border');
-		alert("Enter appropriate appropriatety Name");
+	if (propertyname === 'null' || propertyname === '' || propertyname === null || propertyname === 0) {
+		$('#ugenitemproperty').addClass('green-border');
+		alert("Enter appropriate property Name");
 	}
 
 	else if (udescription === 'null' || udescription === '' || udescription === null || udescription === 0) {
-		$('#ugenitemappropriatety').removeClass('green-border');
+		$('#ugenitemproperty').removeClass('green-border');
 		$('#udescription').addClass('green-border');
 		alert("Enter valid description");
 	}
 
 	else if (sta1 === 'null' || sta1 === '' || sta1 === null || sta1 === 0) {
 
-		$('#ugenitemappropriatety').removeClass('green-border');
+		$('#ugenitemproperty').removeClass('green-border');
 		$('#udescription').removeClass('green-border');
 		$('#statusField').addClass();
 		alert("Select appropriate Status");
@@ -3447,10 +3447,10 @@ function getupdategenitemappropriatety() {
 		alert("Refresh the page and try again");
 	}
 	else {
-		dataString1 = "gitpid=" + gitpid + "&appropriatetyname=" + appropriatetyname + "&udescription=" + udescription + "&usta1=" + sta1;
+		dataString1 = "gitpid=" + gitpid + "&appropriatetyname=" + propertyname + "&udescription=" + udescription + "&usta1=" + sta1;
 		$.ajax({
 			type: "POST",
-			url: "portal/UpdateGenItemappropriatetySettings",
+			url: "portal/UpdateGenItemPropertySettings",
 			async: true,
 			data: dataString1,
 			success: function(data) {
@@ -3472,11 +3472,11 @@ function getupdategenitemappropriatety() {
 	}
 }
 
-function deletegenericitemappropriatety(id) {
+function deletegenericitemproperty(id) {
 	if (confirm("Are you sure?, Do you want to delete this?")) {
 		var value = id;
 		$.ajax({
-			url: "portal/DeleteGenItemappropriatetySettings",
+			url: "portal/DeleteGenItemPropertySettings",
 			type: "post",
 			data: "values=" + value,
 			async: false,
@@ -3498,7 +3498,7 @@ function deletegenericitemappropriatety(id) {
 	return false;
 }
 
-function appropriatetyassigning() {
+function propertyassigning() {
 	$.ajax({
 		url: "portal/UpdateAcademicFileHandler",
 		type: "POST",
@@ -3528,7 +3528,7 @@ function addprosettoitem() {
 
 	let genitemid = $("input[name='genitemid']:checked").val();
 	if (gitpids.length === 0) {
-		alert("Please select concern appropriateties (You can select multiple)");
+		alert("Please select concern properties (You can select multiple)");
 		return;
 	}
 
@@ -3558,11 +3558,11 @@ function addprosettoitem() {
 	});
 }
 
-function deleteassappropriatetogenitem(id) {
+function deleteasspropertogenitem(id) {
 	if (confirm("Are you sure?, Do you want to delete this?")) {
 		var value = id;
 		$.ajax({
-			url: "portal/DeleteAssignappropriatetySettings",
+			url: "portal/DeleteAssignPropertySettings",
 			type: "post",
 			data: "values=" + value,
 			async: false,
@@ -3777,7 +3777,7 @@ function downappropriateeport() {
 
 $(document).ready(function() {
 	$('#downprotoitemreport').click(function() {
-		window.location.href = contextPath + '/appropriatetytoItemSettingsExcel';//AcademicYearExcel
+		window.location.href = contextPath + '/PropertytoItemSettingsExcel';//AcademicYearExcel
 	});
 });
 
@@ -4943,6 +4943,156 @@ $(document)
 		});
 	}
 
+	function shortupitemdeta(btn){
+
+	    var tr = $(btn).closest("tr");
+
+	    if(tr.hasClass("editing")){
+	        return;
+	    }
+
+	    tr.addClass("editing");
+
+	    var qtyTd    = tr.find(".gqty");
+	    var priceTd  = tr.find(".gprice");
+	    var amountTd = tr.find(".gamount");
+
+	    // Save original values
+	    tr.data("qty", qtyTd.html());
+	    tr.data("price", priceTd.html());
+	    tr.data("amount", amountTd.html());
+	    tr.data("action", $(btn).parent().html());
+
+	    // Save Primary Key
+	    var qupre = $(btn).attr("id");
+	    tr.data("qupre", qupre);
+
+	    // Quantity
+	    var qtyText = $.trim(qtyTd.text());
+
+	    var arr = qtyText.split(" ");
+
+	    var qty  = arr[0];
+	    var unit = arr.slice(1).join(" ");
+
+	    tr.data("unit", unit);
+
+	    // Price
+	    var price = priceTd.text()
+	                    .replace("Rs.","")
+	                    .replace(/,/g,"")
+	                    .trim();
+
+	    qtyTd.html(
+	        "<input type='number' class='form-control form-control-sm qtyBox' style='width:70px;display:inline-block' value='"+qty+"'> "+unit
+	    );
+
+	    priceTd.html(
+	        "<input type='number' step='0.01' class='form-control form-control-sm priceBox' style='width:90px' value='"+price+"'>"
+	    );
+
+	    function calculate(){
+
+	        var q = parseFloat(tr.find(".qtyBox").val()) || 0;
+	        var p = parseFloat(tr.find(".priceBox").val()) || 0;
+
+	        var calcQty = q;
+
+	        if(unit.toLowerCase()=="gms" || unit.toLowerCase()=="gm"){
+	            calcQty = q/1000;
+	        }
+
+	        var total = calcQty * p;
+
+	        amountTd.html("<b>Rs."+total.toFixed(2)+"</b>");
+	    }
+
+	    tr.off("keyup change",".qtyBox,.priceBox");
+
+	    tr.on("keyup change",".qtyBox,.priceBox",calculate);
+
+	    calculate();
+
+	    $(btn).parent().html(
+	        '<button class="btn btn-success btn-xxs mr-1" id="'+qupre+'" onclick="itemsaveRow(this)">' +
+	        '<i class="fas fa-save"></i></button>' +
+
+	        '<button class="btn btn-secondary btn-xxs" onclick="itemcancelRow(this)">' +
+	        '<i class="fas fa-times"></i></button>'
+	    );
+
+	}
+	function itemcancelRow(btn){
+
+	    var tr = $(btn).closest("tr");
+
+	    tr.find(".gqty").html(tr.data("qty"));
+	    tr.find(".gprice").html(tr.data("price"));
+	    tr.find(".gamount").html(tr.data("amount"));
+
+	    $(btn).parent().html(tr.data("action"));
+
+	    tr.removeClass("editing");
+	}
+	
+	function itemsaveRow(btn){
+
+		    var tr = $(btn).closest("tr");
+
+		    var qupre = tr.data("qupre");   // Primary Key
+
+		    var unit = tr.data("unit");     // gms, nos, kg...
+
+		    var qty = parseFloat(tr.find(".qtyBox").val()) || 0;
+
+		    var price = parseFloat(tr.find(".priceBox").val()) || 0;
+
+		    // Save quantity exactly as entered
+		    var totalQty = qty + " " + unit;
+
+		    // Quantity used only for calculation
+		    var calcQty = qty;
+
+		    if(unit.toLowerCase() == "gms" || unit.toLowerCase() == "gm"){
+		        calcQty = qty / 1000;
+		    }
+
+		    var amount = calcQty * price;
+
+		    $.ajax({
+
+		        type : "POST",
+
+		        url : "portal/UpdateQuotationPreparationItem",
+
+		        data : {
+
+		            qupre : qupre,
+
+		            totalquantity : totalQty,
+
+		            unitprice : price,
+
+		            totalamount : amount
+
+		        },
+
+		          success : function(data){
+
+		            $('.content-wrapper').html(data);
+
+		        },
+
+		        error : function(){
+
+		            alert("Unable to update.");
+
+		        }
+
+		    });
+
+		}
+	
 $(document).ready(function() {
 	$(document).off("click", "#villageortown").on("click", "#villageortown", function(e) {
 

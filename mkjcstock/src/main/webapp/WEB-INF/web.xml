@@ -969,8 +969,7 @@
     <servlet-name>AddQuotationPreparation</servlet-name>
     <url-pattern>/portal/AddQuotationPreparation</url-pattern>
   </servlet-mapping>
-   
-   
+      
    <servlet>
     <description></description>
     <display-name>UpdateQuotationPreparationItem</display-name>
@@ -980,6 +979,28 @@
   <servlet-mapping>
     <servlet-name>UpdateQuotationPreparationItem</servlet-name>
     <url-pattern>/portal/UpdateQuotationPreparationItem</url-pattern>
+  </servlet-mapping>
+      
+   <servlet>
+    <description></description>
+    <display-name>UpdateQuotationPreparationItemProp</display-name>
+    <servlet-name>UpdateQuotationPreparationItemProp</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.accounts.quoteprep.UpdateQuotationPreparationItemProp</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>UpdateQuotationPreparationItemProp</servlet-name>
+    <url-pattern>/portal/UpdateQuotationPreparationItemProp</url-pattern>
+  </servlet-mapping>
+      
+    <servlet>
+    <description></description>
+    <display-name>DeleteQuotationPreparationItem</display-name>
+    <servlet-name>DeleteQuotationPreparationItem</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.accounts.quoteprep.DeleteQuotationPreparationItem</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>DeleteQuotationPreparationItem</servlet-name>
+    <url-pattern>/portal/DeleteQuotationPreparationItem</url-pattern>
   </servlet-mapping>
    
 </web-app>

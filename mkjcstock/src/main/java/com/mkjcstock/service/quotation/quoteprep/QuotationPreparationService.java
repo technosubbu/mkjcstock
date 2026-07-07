@@ -33,86 +33,127 @@ public List<QuotationPreparationBean> getAllQuotePreparationNumberlist(Quotation
 	return bd.getAllQuotePreparationNumberlist(bbean);
 }
 
-public boolean updateQuotationDetails(QuotationRegisterBean bb) {
-    boolean updateResult = false;
-    try {
-    	
-    	updateResult = bd.updateQuotationDetails(bb);
-        if (updateResult) {
-        	
-            log.info("Service layer: Quotation Register details for updated successfully.");
-        } else {
-            log.warn("Service layer: Quotation Register with id '" + bb.getQureid()+ "' "
-            		+ "not found for update.");
-            log.error("Stock Quotation Register with ID " + bb.getQureid() + " not found for update.");
-        }
-    } catch (DatabaseConnectionException e) {
-        log.error("Service layer: DAO error occurred for Quotation Register " + bb.getQureid(), e);
 
-        Throwable cause = e.getCause();
-        if (cause instanceof SQLException) {
-            SQLException sqlEx = (SQLException) cause;
-            if (sqlEx.getSQLState() != null && sqlEx.getSQLState().startsWith("23")) {
-                // Integrity constraint violation (e.g. duplicate entry)
-                log.warn("Duplicate entry for Quotation Register : " + bb.getQureid(), sqlEx);
-                log.error("A Quotation Register member with this unique detail already exists. "
-                		+ "Please check your input.", sqlEx);
-            } else {
-                log.error("A SQL error occurred during Quotation Register update.", sqlEx);
-            }
-        } else {
-            log.error("An internal application error occurred during Quotation Register  update.", e);
-        }
-    } catch (Exception ex) {
-        log.error("Unexpected error in service while updating "
-        		+ "Quotation Register for class id: " + bb.getQureid(), ex);
-    }
-    return updateResult;
+public List<QuotationPreparationBean> getQuotationItemProperties(String qupreid) {
+    return bd.getQuotationItemProperties(qupreid);
 }
 
-//Delete Department Details
-public boolean deleteQuotationRegister(QuotationRegisterBean bbean)
-{
-	boolean allDeletionsSuccessful = true; // Assume success initially
-    String qureid = bbean.getQureid();
-       
-    QuotationRegisterBean beanValue=bd.getQuotationNumberDetails(qureid);
-    String filename=beanValue.getFilename();
-    String depcode=beanValue.getDepcode();
-    // Handle null or empty input string
-    if (qureid == null || qureid.trim().isEmpty()) {
-        log.warn("Service: Attempt to delete Quotation Register with null "
-        		+ "or empty ID string. Returning false.");
-        return false;
-    }
+public boolean updateQuotationPreparationItemProp(QuotationPreparationBean bb) {
 
-    // Split the comma-separated string into individual IDs
-    String[] idsToDelete = qureid.split(",");
+    boolean updateResult = false;
 
-    // Iterate through each ID and attempt to delete it
-    for (String id : idsToDelete) {
-        String trimmedId = id.trim(); // Trim whitespace from each ID
-        if (trimmedId.isEmpty()) {
-            log.warn("Service: Encountered an empty ID in the comma-separated string. Skipping.");
-            continue; // Skip empty strings that might result from extra commas
-        }
-        QuotationRegisterBean currentDeleteBean = new QuotationRegisterBean();
-        currentDeleteBean.setQureid(trimmedId); 
-        currentDeleteBean.setFilename(filename);
-        currentDeleteBean.setDepcode(depcode);
-        // Set the ID for the current deletion attempt
-        // Call the DAO method, which now returns a boolean
-        boolean currentDeletionStatus = bd.deleteQuotationRegister(currentDeleteBean);
-        if (currentDeletionStatus) {
-            log.info("Service: Successfully processed deletion for Quotation ID: " + trimmedId);
+    try {
+
+        updateResult = bd.updateQuotationPreparationItemProp(bb);
+
+        if (updateResult) {
+
+            log.info("Service layer: Quotation Preparation Item Properties updated successfully.");
+
         } else {
-            log.warn("Service: Failed to delete Quotation with "
-            		+ "ID: " + trimmedId + ". (DAO returned false)");
-            allDeletionsSuccessful = false; 
-            // If even one deletion fails, the overall operation is not fully successful
+
+            log.warn("Service layer: Failed to update Quotation Preparation Item Properties.");
+
         }
+
+    } catch (DatabaseConnectionException e) {
+
+        log.error("Service layer: DAO error occurred while updating Quotation Preparation Item Properties.", e);
+
+        Throwable cause = e.getCause();
+
+        if (cause instanceof SQLException) {
+
+            SQLException sqlEx = (SQLException) cause;
+
+            if (sqlEx.getSQLState() != null && sqlEx.getSQLState().startsWith("23")) {
+
+                log.warn("Duplicate or integrity constraint violation.", sqlEx);
+
+            } else {
+
+                log.error("SQL error occurred while updating Quotation Preparation Item Properties.", sqlEx);
+
+            }
+
+        } else {
+
+            log.error("Internal application error while updating Quotation Preparation Item Properties.", e);
+
+        }
+
+    } catch (Exception ex) {
+
+        log.error("Unexpected error while updating Quotation Preparation Item Properties.", ex);
+
     }
-    return allDeletionsSuccessful; // Return overall status
+
+    return updateResult;
+}
+//Delete Quotation Preparation
+public boolean deleteQuotationPreparation(QuotationPreparationBean bbean) {
+
+ boolean allDeletionsSuccessful = true;
+
+ String qupreid = bbean.getQupreid();
+
+ // Validate input
+ if (qupreid == null || qupreid.trim().isEmpty()) {
+
+     log.warn("Service: Attempt to delete Quotation Preparation with null or empty ID. Returning false.");
+
+     return false;
+ }
+
+ // Support single or multiple IDs
+ String[] idsToDelete = qupreid.split(",");
+
+ for (String id : idsToDelete) {
+
+     String trimmedId = id.trim();
+
+     if (trimmedId.isEmpty()) {
+
+         log.warn("Service: Encountered an empty ID. Skipping.");
+         continue;
+     }
+
+     QuotationPreparationBean currentDeleteBean = new QuotationPreparationBean();
+
+     currentDeleteBean.setQupreid(trimmedId);
+
+     boolean currentDeletionStatus = false;
+
+     try {
+
+         currentDeletionStatus = bd.deleteQuotationPreparation(currentDeleteBean);
+
+         if (currentDeletionStatus) {
+
+             log.info("Service: Successfully deleted Quotation Preparation. ID: {}", trimmedId);
+
+         } else {
+
+             log.warn("Service: Failed to delete Quotation Preparation. ID: {}", trimmedId);
+
+             allDeletionsSuccessful = false;
+         }
+
+     } catch (DatabaseConnectionException e) {
+
+         log.error("Service: Database error while deleting Quotation Preparation. ID: {}", trimmedId, e);
+
+         allDeletionsSuccessful = false;
+
+     } catch (Exception e) {
+
+         log.error("Service: Unexpected error while deleting Quotation Preparation. ID: {}", trimmedId, e);
+
+         allDeletionsSuccessful = false;
+     }
+ }
+
+ return allDeletionsSuccessful;
 }
 
 

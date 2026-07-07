@@ -63,7 +63,6 @@ table {
 	position: sticky;
 	top: 0;
 	z-index: 20;
-	color: #fff;
 	font-size: 12px;
 	font-weight: 600;
 	text-transform: uppercase;
@@ -518,7 +517,8 @@ table {
 						<div class="row">
 							<div class="col-12">
 								<div class="card">
-									<div class="card-header">Generic Item Properties (Specifications)</div>
+									<div class="card-header">Generic Item Properties
+										(Specifications)</div>
 
 									<div class="card-body" id="propertyContainer">
 										<!-- Properties will be loaded here -->
@@ -595,11 +595,14 @@ table {
 								<td rowspan="2" class="text-center align-middle"><%=x++%></td>
 
 								<!-- Checkbox -->
-								<td class="text-center px-1"><input class="checkbox"
-									type="checkbox" id="checkvalue" value="<%=gbean.getQupreid()%>">
+								<td class="text-center px-1"><input class="checkbox checkvalue"
+									type="checkbox" id="checkidvalue" value="<%=gbean.getQupreid()%>">
 								</td>
 
-								<td class="font-weight-bold text-primary"><%=gbean.getGenitemname()%>
+								<td class="font-weight-bold text-primary"
+									data-qupreid="<%=gbean.getQupreid()%>" data-toggle="modal"
+									data-target="#updatestaffphoto-modal" style="cursor: pointer;" onclick="viewgenitempropdetails(this)">
+									<%=gbean.getGenitemname()%>
 								</td>
 
 								<td class="text-center text-muted gqty"><%=gbean.getTotalquantity()%>
@@ -615,14 +618,12 @@ table {
 								<td class="text-center align-middle">
 
 									<button class="btn btn-info btn-xxs"
-										id="<%=gbean.getQupreid()%>"
-										onclick="shortupitemdeta(this)">
+										id="<%=gbean.getQupreid()%>" onclick="shortupitemdeta(this)">
 										<i class="fas fa-edit"></i>
 									</button>
 
 									<button class="btn btn-dark btn-xxs"
-										id="<%=gbean.getQupreid()%>"
-										onclick="deletedummygstbillitem(this.id)">
+										id="<%=gbean.getQupreid()%>" onclick="delquoitemprop(this.id)">
 										<i class="fas fa-trash"></i>
 									</button>
 
@@ -638,7 +639,9 @@ table {
 										<%=gbean.getGenitemproperty()%>)
 										<button class="btn btn-info btn-xxs"
 											id="<%=gbean.getQupreid()%>"
-											onclick="updatedummygstbill(this)">
+											onclick="updaquoteprepspeci(this.id)" data-toggle="modal"
+											data-target="#updateacademicyear-modal">
+
 											<i class="fas fa-edit"></i>
 										</button>
 									</div>
@@ -653,15 +656,11 @@ table {
 							%>
 
 							<tr>
-
 								<td colspan="7" class="text-center">No Records Found</td>
-
 							</tr>
-
 							<%
 }
 %>
-
 						</tbody>
 
 						<%
@@ -672,8 +671,6 @@ table {
 						%>
 
 					</table>
-
-
 				</div>
 				<div class="card-footer bg-light">
 
@@ -682,9 +679,9 @@ table {
 						<!-- Quotation Number -->
 						<div class="col-lg-9 col-md-8 col-sm-12">
 							<div class="form-group mb-0">
-								<label for="acayr" class="font-weight-bold"> Quotation
+								<label for="qureidvalue" class="font-weight-bold"> Quotation
 									Number <span class="text-danger">*</span>
-								</label> <select class="form-control" id="acayr" name="acayr">
+								</label> <select class="form-control" id="qureidvalue" name="qureidvalue">
 									<option value="">Select Quotation Number</option>
 									<option value="" disabled>(Room No) Quote No -->
 										Department --> (Total Amount)</option>
@@ -717,13 +714,64 @@ table {
 						<!-- Add Button -->
 						<div class="col-lg-3 col-md-4 col-sm-12 mt-3 mt-md-0">
 							<button type="button" class="btn btn-success btn-block"
-								onclick="addquoteprep();">
+								onclick="addquoteitemtoquoteregis()">
 								<i class="fa fa-plus mr-1"></i> Move
 							</button>
 						</div>
 
 					</div>
 
+				</div>
+			</div>
+
+			<div id="updateacademicyear-modal" class="modal fade"
+				data-backdrop="false" tabindex="-1" aria-hidden="true">
+
+				<div class="modal-dialog">
+					<div class="modal-content">
+						<form class="updatedepartment" name="updatedepartment"
+							method="post" action="">
+							<div class="modal-header">
+								<h4 class="modal-title">Update Generic Item Specifications</h4>
+								<button type="button" class="close" data-dismiss="modal"
+									aria-label="Close">
+									<span aria-hidden="true">&times;</span>
+								</button>
+							</div>
+
+							<div class="modal-body" id="updatedeptmodalbodycontent"></div>
+							<div class="modal-footer justify-content-between">
+								<button type="button" class="btn btn-default"
+									data-dismiss="modal">Close</button>
+								<input type="button" class="btn btn-primary" value="Update"
+									onclick="getgenitempropupdate()">
+							</div>
+						</form>
+					</div>
+				</div>
+			</div>
+
+			<div id="updatestaffphoto-modal" class="modal fade"
+				data-backdrop="false" tabindex="-1" aria-hidden="true">
+
+				<div class="modal-dialog">
+					<div class="modal-content">
+						<form class="updatedepartment" name="updatedepartment"
+							method="post" action="">
+							<div class="modal-header">
+								<h4 class="modal-title">Item Details</h4>
+								<%-- Changed from "Update Department" --%>
+								<button type="button" class="close" data-dismiss="modal"
+									aria-label="Close">
+									<span aria-hidden="true">&times;</span>
+								</button>
+							</div>
+
+							<div class="modal-body" id="updateusercontent"></div>
+
+							
+						</form>
+					</div>
 				</div>
 			</div>
 

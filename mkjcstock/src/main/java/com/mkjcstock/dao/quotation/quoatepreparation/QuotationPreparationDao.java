@@ -151,25 +151,47 @@ public class QuotationPreparationDao {
 	        return bbean; 
 	    }
 		
-		public QuotationPreparationBean getQuotationNumberDetails(String qureid)  { 
-			QuotationPreparationBean bbean = null; 
-              try (Connection c = new DBConnection().getconnection(); 
-	             PreparedStatement ps = c.prepareStatement("select q.filename,d.depcode from quotationregister as q "
-	             		+ "join departmenttype as d on d.depid=q.depid where q.qureid=? ")) {
-	            ps.setString(1, qureid);
-	                       
-	            try (ResultSet rs = ps.executeQuery()) {
-	                if (rs.next()) { 
-	                    bbean = new QuotationPreparationBean();
-	                    bbean.setFilename(rs.getString("q.filename"));
-	                    bbean.setDepcode(rs.getString("d.depcode"));
-	                    }
-	                }
-	        } catch (SQLException e) {
-	            log.error("Database error during getting quotation details retrieval for '" + qureid + "': "+e);
-	        }
-	        return bbean; 
-	    }
+		public List<QuotationPreparationBean> getQuotationItemProperties(String qupreid) {
+		    List<QuotationPreparationBean> propertyList = new ArrayList<>();
+		    String sql =
+		            "SELECT qpi.qupripid, qpi.prosid, qpi.propvalue, qpi.gitpid, " +
+		            "qpi.qupre, d.departmentname, d.depcode,gi.photo, " +
+		            "gi.genitem AS itemname, gp.propertyname " +
+		            "FROM quoteprepitemprop qpi " +
+		            "INNER JOIN assitemsettodept aid ON qpi.iadpid = aid.iadpid " +
+		            "INNER JOIN genericitem gi ON gi.genitemid = qpi.genitemid " +
+		            "INNER JOIN departmenttype d ON d.depid = aid.depid " +
+		            "INNER JOIN genericitemproperties gp ON gp.gitpid = qpi.gitpid " +
+		            "WHERE qpi.qupre = ? " +
+		            "ORDER BY qpi.qupripid";
+
+		    try (Connection con = new DBConnection().getconnection();
+		         PreparedStatement ps = con.prepareStatement(sql)) {
+
+		        ps.setString(1, qupreid);
+
+		        try (ResultSet rs = ps.executeQuery()) {
+
+		            while (rs.next()) {
+		                QuotationPreparationBean bean = new QuotationPreparationBean();
+		                bean.setQupripid(rs.getString("qupripid"));
+		                bean.setProsid(rs.getString("prosid"));
+		                bean.setGitpid(rs.getString("gitpid"));
+		                bean.setQupreid(rs.getString("qupre"));
+		                bean.setDepartmenttype(rs.getString("departmentname"));
+		                bean.setDepcode(rs.getString("depcode"));
+		                bean.setGenitemname(rs.getString("itemname"));
+		                bean.setGenitemphoto(rs.getString("gi.photo"));
+		                bean.setGenitemproperty(rs.getString("propertyname"));
+		                bean.setPropvalue(rs.getString("propvalue"));
+		                propertyList.add(bean);
+		            }
+		        }
+		    } catch (SQLException e) {
+		        log.error("Error retrieving quotation item properties for Quotation ID: {}", qupreid, e);
+		    }
+		    return propertyList;
+		}
 		
 		public List<QuotationPreparationBean> getAllQuotePreparationNumberlist(QuotationPreparationBean bb) {
 		    List<QuotationPreparationBean> baseClasses = new ArrayList<>();
@@ -320,232 +342,112 @@ public class QuotationPreparationDao {
 					    }
 					return updateSuccessfulm;
 					}
-						
-					/*
-					 * public boolean deleteQuotationRegister(QuotationPreparationBean sb) { boolean
-					 * deletionSuccessful = false; // Initialize status to false Connection
-					 * connection = new DBConnection().getconnection(); String qureid =
-					 * sb.getQureid(); int rowsAffected = 0;
-					 * 
-					 * // Basic validation for the ID if (qureid == null || qureid.trim().isEmpty())
-					 * { log.
-					 * warn("DAO: Attempt to delete Quotation Register with null or empty ID. Returning false."
-					 * ); // No exception thrown, just log and return false return false; }
-					 * 
-					 * // Use try-with-resources for automatic closing of Connection and
-					 * PreparedStatement try ( PreparedStatement ps =
-					 * connection.prepareStatement("delete from quotationregister where qureid=?"))
-					 * {
-					 * 
-					 * connection.setAutoCommit(false); // Start transaction
-					 * 
-					 * ps.setString(1, qureid); rowsAffected = ps.executeUpdate(); // Execute delete
-					 * 
-					 * if (rowsAffected > 0) { connection.commit(); // Commit transaction if
-					 * successful log.info("DAO: Successfully deleted Quotation Register with ID: "
-					 * + qureid); deletionSuccessful = true; // Set flag to true on success } else {
-					 * connection.rollback(); // Rollback if no rows were affected (ID not found)
-					 * log.warn("DAO: No Quotation Register with ID: " + qureid + " for deletion. "
-					 * + "Rolling back and returning false."); // deletionSuccessful remains false }
-					 * 
-					 * } catch (SQLException e) { // Log the SQL exception details log.
-					 * error("DAO: Database error during deletion of Quotation Register with ID: " +
-					 * qureid + ". Error: " + e.getMessage(), e); try { // Attempt rollback on error
-					 * if (e.getSQLState() != null && connection != null &&
-					 * !connection.getAutoCommit()) { connection.rollback(); } } catch (SQLException
-					 * rollbackEx) { log.
-					 * error("DAO: Error during rollback after failed deletion of Quotation Register with ID: "
-					 * + qureid + ". Error: " + rollbackEx.getMessage(), rollbackEx); } //
-					 * deletionSuccessful remains false } catch (Exception e) { // Catch any other
-					 * unexpected exceptions log.
-					 * error("DAO: An unexpected error occurred while deleting Quotation Register with ID: "
-					 * + qureid + ". Error: " + e.getMessage(), e); // deletionSuccessful remains
-					 * false } return deletionSuccessful; // Return the final status }
-					 */
-
-				public boolean deleteQuotationRegister(QuotationPreparationBean sb) {
-				    boolean deletionSuccessful = false;
-				    String qureid = sb.getQureid();
-				    String depcode=sb.getDepcode();		    
-				    String filename = sb.getFilename();
-				    
-				    // Base storage path matching your configuration
-				    final String UPLOAD_DIR = "/opt/stockerp/quotationrequirement/";
-
-				    if (qureid == null || qureid.trim().isEmpty()) {
-				        log.warn("DAO: Attempt to delete Quotation Register with null or empty ID. Returning false.");
-				        return false;
-				    }
-
-				    // Step 1: Handle physical file deletion first while data exists
-				    if (filename != null && !filename.trim().isEmpty() && depcode != null && !depcode.trim().isEmpty()) {
-				        try {
-				            File fileToDelete = new File(UPLOAD_DIR + depcode + File.separator + filename);
-				            if (fileToDelete.exists()) {
-				                if (fileToDelete.delete()) {
-				                    log.info("DAO: Associated file deleted successfully from storage: " + fileToDelete.getAbsolutePath());
-				                } else {
-				                    log.error("DAO: Failed to delete physical file: " + fileToDelete.getAbsolutePath());
-				                }
-				            } else {
-				                log.warn("DAO: Physical file not found on disk, continuing with database record deletion: " + fileToDelete.getAbsolutePath());
-				            }
-				        } catch (Exception e) {
-				            log.error("DAO: Error trying to delete physical file: " + e.getMessage(), e);
-				            // We continue anyway so database cleanup isn't blocked by OS filesystem anomalies
-				        }
-				    }
-
-				    // Step 2: Perform the database row deletion (Connection is inside try-with-resources to prevent memory leaks)
-				    try (Connection connection = new DBConnection().getconnection();
-				         PreparedStatement ps = connection.prepareStatement("delete from quotationregister where qureid=?")) {
-
-				        connection.setAutoCommit(false); // Start transaction
-
-				        ps.setString(1, qureid);
-				        int rowsAffected = ps.executeUpdate(); // Execute delete
-
-				        if (rowsAffected > 0) {
-				            connection.commit(); // Commit transaction if successful
-				            log.info("DAO: Successfully deleted Quotation Register with ID: " + qureid);
-				            deletionSuccessful = true;
-				        } else {
-				            connection.rollback(); // Rollback if no rows were affected (ID not found)
-				            log.warn("DAO: No Quotation Register row found with ID " + qureid + " for deletion. Rolling back.");
-				        }
-
-				    } catch (SQLException e) {
-				        log.error("DAO: Database error during deletion of Quotation Register with ID: " + qureid + ". Error: " + e.getMessage(), e);
-				    } catch (Exception e) {
-				        log.error("DAO: An unexpected error occurred while deleting Quotation Register with ID: " + qureid + ". Error: " + e.getMessage(), e);
-				    }
-				    
-				    return deletionSuccessful;
-				}
 				
-				public QuotationPreparationBean getQuoteIncre(QuotationPreparationBean inputBean) {
-				    
-				    QuotationPreparationBean resultBean = new QuotationPreparationBean();
-				    String query = "select depcode, departmentname " +
-				                   "from departmenttype " +
-				                   "where depid = ?";
-				    try (Connection cn = new DBConnection().getconnection();
-				         PreparedStatement ps = cn.prepareStatement(query)) {
+				public boolean updateQuotationPreparationItemProp(QuotationPreparationBean cb) {
 
-				        ps.setString(1, inputBean.getDepid());
+				    Connection c = null;
+				    PreparedStatement ps = null;
 
-				        try (ResultSet rs = ps.executeQuery()) {
-				            if (rs.next()) {
-				                String depCode = rs.getString("depcode");  
-				                String depName = rs.getString("departmentname");
+				    boolean updateSuccessful = false;
 
-				                resultBean.setDepcode(depCode);
-				                resultBean.setDepartment(depName);
+				    String[] qupripid = cb.getQupripidvalues();
+				    String[] propvalue = cb.getPropvaluevalues();
 
-				                // Added 'Q' to the prefix variable for easier reuse
-				                String prefix = depCode + "Q"; 
+				    QuotationPreparationBean sbean = null;
 
-				                String quoteNoQuery =
-				                        "select quotationno " +
-				                        "from quotationregister " +
-				                        "where quotationno like ? " +
-				                        "order by cast(substring(quotationno, length(?) + 1) as unsigned) desc " +
-				                        "limit 1";
-				                        
-				                try (PreparedStatement ps1 = cn.prepareStatement(quoteNoQuery)) {
-				                    ps1.setString(1, prefix + "%"); // Matches DEPCODEQ%
-				                    ps1.setString(2, prefix);      // Strips DEPCODEQ to sort properly
+				    try {
 
-				                    try (ResultSet rs1 = ps1.executeQuery()) {
-				                        if (rs1.next()) {
-				                            String lastCode = rs1.getString("quotationno");
-				                            // Substring starts after "DEPCODEQ"
-				                            String numberPart = lastCode.substring(prefix.length());
-				                            int number;
-				                            try {
-				                                number = Integer.parseInt(numberPart) + 1;
-				                            } catch (NumberFormatException e) {
-				                                number = 1; 
-				                            }
-				                            resultBean.setQuotationno(prefix + number);
-				                        } else {
-				                            resultBean.setQuotationno(prefix + "1");
-				                        }
-				                    }
-				                }
+				        sbean = new QuotationPreparationBean();
+
+				        c = new DBConnection().getconnection();
+
+				        ps = c.prepareStatement(
+				                "update quoteprepitemprop set propvalue=? where qupripid=?");
+
+				        c.setAutoCommit(false);
+
+				        for (int i = 0; i < qupripid.length; i++) {
+
+				            ps.setString(1, propvalue[i]);
+				            ps.setString(2, qupripid[i]);
+
+				            ps.addBatch();
+				        }
+
+				        int[] rowsAffected = ps.executeBatch();
+
+				        boolean batchSuccess = true;
+
+				        for (int row : rowsAffected) {
+
+				            if (row == PreparedStatement.EXECUTE_FAILED) {
+				                batchSuccess = false;
+				                break;
 				            }
 				        }
+
+				        if (batchSuccess) {
+
+				            c.commit();
+
+				            updateSuccessful = true;
+
+				            log.info("Quotation Preparation Item Properties updated successfully.");
+
+				        } else {
+
+				            c.rollback();
+
+				            updateSuccessful = false;
+
+				            log.warn("Batch update failed. Transaction rolled back.");
+
+				        }
+
 				    } catch (SQLException e) {
-				        e.printStackTrace();
+
+				        log.error("SQL Error during Quotation Preparation Item Property update.", e);
+
+				        try {
+
+				            if (c != null && !c.isClosed()) {
+
+				                log.info("Attempting rollback for Quotation Preparation Item Property update.");
+
+				                c.rollback();
+				            }
+
+				        } catch (SQLException rollbackEx) {
+
+				            log.error("Error during rollback.", rollbackEx);
+				        }
+
+				        throw new DatabaseConnectionException(
+				                "Database error occurred while updating Quotation Preparation Item Properties.", e);
+
+				    } finally {
+
+				        if (ps != null) {
+				            try {
+				                ps.close();
+				            } catch (SQLException e) {
+				                log.error(e);
+				            }
+				        }
+
+				        if (c != null) {
+				            try {
+				                c.setAutoCommit(true);
+				                new DBConnection().closeConnection(c);
+				            } catch (Exception e) {
+				                log.error("Failed to release database connection safely: " + e.getMessage());
+				            }
+				        }
 				    }
-				    return resultBean;
-				}	
 
-public QuotationPreparationBean updateQuotationAttachment(QuotationPreparationBean bb) 
-{
-Connection c = null;
-PreparedStatement ps = null;
-QuotationPreparationBean createdBean = new QuotationPreparationBean();
-try {
-		String qureid=bb.getQureid();
-	 	String depcode=bb.getDepcode();		    
-	    String filename = bb.getOldfilename();
-	    
-	    // Base storage path matching your configuration
-	    final String UPLOAD_DIR = "/opt/stockerp/quotationrequirement/";
-
-	    // Step 1: Handle physical file deletion first while data exists
-	    if (filename != null && !filename.trim().isEmpty() && depcode != null && !depcode.trim().isEmpty()) {
-	        try {
-	            File fileToDelete = new File(UPLOAD_DIR + depcode + File.separator + filename);
-	            if (fileToDelete.exists()) {
-	                if (fileToDelete.delete()) {
-	                    log.info("DAO: Associated file deleted successfully from storage: " + fileToDelete.getAbsolutePath());
-	                } else {
-	                    log.error("DAO: Failed to delete physical file: " + fileToDelete.getAbsolutePath());
-	                }
-	            } else {
-	                log.warn("DAO: Physical file not found on disk, continuing with database record deletion: " + fileToDelete.getAbsolutePath());
-	            }
-	        } catch (Exception e) {
-	            log.error("DAO: Error trying to delete physical file: " + e.getMessage(), e);
-	        }
-	    }
-	
-    c = new DBConnection().getconnection(); 
-    
-    ps = c.prepareStatement("update quotationregister set filename=? where qureid=?");
-    
-	c.setAutoCommit(false);
-	ps.setString(1, bb.getFilename());
-	ps.setString(2, bb.getQureid());
-       
-	int rowsAffected=ps.executeUpdate();
-	if (rowsAffected > 0) {
-		c.commit();
-		createdBean.setQureid(bb.getQureid());
-		}
-	else {
-        c.rollback(); 
-         }
-   } catch (SQLException e) {
-		log.error("SQL Exception is "+e);
-	} finally {
-    
-    try {
-        if (ps != null) {
-            ps.close();
-        }
-    } catch (SQLException e) {
-    	log.error(e.getMessage());
-    }
-    if (c != null) {
-	    
-	    new DBConnection().closeConnection(c);
-	  }
-		}
-return createdBean;
-	}
+				    return updateSuccessful;
+				}
+			
 
 public boolean updateQuotationPreparationItem(QuotationPreparationBean bean) {
 
@@ -625,5 +527,104 @@ public boolean updateQuotationPreparationItem(QuotationPreparationBean bean) {
 
     return status;
 }
+public boolean deleteQuotationPreparation(QuotationPreparationBean sb) {
 
+    boolean deletionSuccessful = false;
+
+    Connection connection = new DBConnection().getconnection();
+
+    String qupreid = sb.getQupreid();
+
+    int rowsAffected = 0;
+
+    // Validate input
+    if (qupreid == null || qupreid.trim().isEmpty()) {
+
+        log.warn("DAO: Attempt to delete Quotation Preparation with null or empty ID. Returning false.");
+
+        return false;
+    }
+
+    try (PreparedStatement psProp = connection.prepareStatement(
+                "delete from quoteprepitemprop where qupre=?");
+         PreparedStatement psPrep = connection.prepareStatement(
+                "delete from quotepreparation where qupre=?")) {
+
+        connection.setAutoCommit(false);
+
+        // Delete child records first
+        psProp.setString(1, qupreid);
+        psProp.executeUpdate();
+
+        // Delete parent record
+        psPrep.setString(1, qupreid);
+        rowsAffected = psPrep.executeUpdate();
+
+        if (rowsAffected > 0) {
+
+            connection.commit();
+
+            log.info("DAO: Successfully deleted Quotation Preparation with ID: " + qupreid);
+
+            deletionSuccessful = true;
+
+        } else {
+
+            connection.rollback();
+
+            log.warn("DAO: No Quotation Preparation found with ID: "
+                    + qupreid + ". Rolling back transaction.");
+
+        }
+
+    } catch (SQLException e) {
+
+        log.error("DAO: Database error during deletion of Quotation Preparation with ID: "
+                + qupreid + ". Error: " + e.getMessage(), e);
+
+        try {
+
+            if (connection != null && !connection.getAutoCommit()) {
+
+                connection.rollback();
+
+                log.info("DAO: Transaction rolled back successfully.");
+
+            }
+
+        } catch (SQLException rollbackEx) {
+
+            log.error("DAO: Error during rollback for Quotation Preparation ID: "
+                    + qupreid, rollbackEx);
+        }
+
+        throw new DatabaseConnectionException(
+                "Database error occurred while deleting Quotation Preparation for ID: "
+                        + qupreid,
+                e);
+
+    } catch (Exception e) {
+
+        log.error("DAO: Unexpected error while deleting Quotation Preparation with ID: "
+                + qupreid, e);
+
+    } finally {
+
+        try {
+
+            if (connection != null) {
+
+                connection.setAutoCommit(true);
+
+                new DBConnection().closeConnection(connection);
+            }
+
+        } catch (Exception e) {
+
+            log.error("Error while closing database connection.", e);
+        }
+    }
+
+    return deletionSuccessful;
+}
 }

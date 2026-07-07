@@ -3,6 +3,7 @@ package com.mkjcstock.bean.quotation.quoteprep;
 public class QuotationPreparationBean {
 
 	private String qupreid;
+	
 	private String acadid;
 	private String asusdeid;
 	private String stockusername;
@@ -32,7 +33,30 @@ public class QuotationPreparationBean {
 	private String stockqty;
 	private String datevalue;
 	private String qupripid;
+	private String depcode;
+	private String genitemphoto;
+	private String[] qupripidvalues;
+	private String[] propvaluevalues;
 	
+	
+	public String[] getQupripidvalues() {
+		return qupripidvalues;
+	}
+	public void setQupripidvalues(String[] qupripidvalues) {
+		this.qupripidvalues = qupripidvalues;
+	}
+	public String[] getPropvaluevalues() {
+		return propvaluevalues;
+	}
+	public void setPropvaluevalues(String[] propvaluevalues) {
+		this.propvaluevalues = propvaluevalues;
+	}
+	public String getGenitemphoto() {
+		return genitemphoto;
+	}
+	public void setGenitemphoto(String genitemphoto) {
+		this.genitemphoto = genitemphoto;
+	}
 	public String getQupreid() {
 		return qupreid;
 	}
@@ -212,6 +236,12 @@ public class QuotationPreparationBean {
 	}
 	public void setQupripid(String qupripid) {
 		this.qupripid = qupripid;
+	}
+	public String getDepcode() {
+		return depcode;
+	}
+	public void setDepcode(String depcode) {
+		this.depcode = depcode;
 	}
 	
 }

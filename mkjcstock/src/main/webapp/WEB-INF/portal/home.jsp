@@ -438,15 +438,10 @@ if(cokname==null)
                       <p>VENDOR PROFILES</p>
                     </a>
                   </li>
-                 
-                 
                 </ul>
                 </ul>
-                
-                
-                
                 </li>
-                
+               
                 <li class="nav-item">
             <a href="#" class="nav-link" style="background:#5b8c84;font-weight: bold; color:white;">
               <i class="fas fa-tachometer-alt nav-icon"></i>
@@ -475,15 +470,9 @@ if(cokname==null)
                 
                 </ul>
                 
-          		</li>
-              
-         
-          <!-- Dashboard Closed -->
-          
-                         
-            
+          		
           		               
-                </ul>
+                
       </nav>
       <!-- /.sidebar-menu -->
     </div>

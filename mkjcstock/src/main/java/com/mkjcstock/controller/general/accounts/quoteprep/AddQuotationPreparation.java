@@ -78,7 +78,7 @@ public class AddQuotationPreparation extends HttpServlet {
 		}
 
 		if (dataObject == null) {
-			request.setAttribute("errorMessage", "Invalid payload request received.");
+			request.getSession().setAttribute("errorMessage", "Invalid payload request received.");
 			dispatcher.forward(request, response);
 			return;
 		}
@@ -103,22 +103,22 @@ public class AddQuotationPreparation extends HttpServlet {
 		try {
 			// --- 5. FORM FIELD DATA VALIDATION & UNIT-BASED CALCULATION ---
 			if (acadid.isEmpty() || "null".equalsIgnoreCase(acadid)) {
-				request.setAttribute("errorMessage", "Select appropriate Academic Year.");
+				request.getSession().setAttribute("errorMessage", "Select appropriate Academic Year.");
 				dispatcher.forward(request, response);
 				return;
 			}
 			if (depid.isEmpty() || "null".equalsIgnoreCase(depid)) {
-				request.setAttribute("errorMessage", "Select the appropriate department.");
+				request.getSession().setAttribute("errorMessage", "Select the appropriate department.");
 				dispatcher.forward(request, response);
 				return;
 			}
 			if (iadpid.isEmpty() || "null".equalsIgnoreCase(iadpid)) {
-				request.setAttribute("errorMessage", "Select or Enter appropriate Item.");
+				request.getSession().setAttribute("errorMessage", "Select or Enter appropriate Item.");
 				dispatcher.forward(request, response);
 				return;
 			}
 			if (totalQuantity.isEmpty() || "null".equalsIgnoreCase(totalQuantity)) {
-				request.setAttribute("errorMessage", "Enter the total quantity.");
+				request.getSession().setAttribute("errorMessage", "Enter the total quantity.");
 				dispatcher.forward(request, response);
 				return;
 			}
@@ -157,12 +157,12 @@ public class AddQuotationPreparation extends HttpServlet {
 				validatedTotalAmount = validatedTotalAmount.setScale(2, RoundingMode.HALF_UP);
 				
 			} catch (NumberFormatException e) {
-				request.setAttribute("errorMessage", "Provide valid numerical pricing and total amounts.");
+				request.getSession().setAttribute("errorMessage", "Provide valid numerical pricing and total amounts.");
 				dispatcher.forward(request, response);
 				return;
 			} catch (ArithmeticException e) {
 				log.error("Math compilation exception on unit processor: " + e.getMessage());
-				request.setAttribute("errorMessage", "Calculation anomaly detected. Please review entry inputs.");
+				request.getSession().setAttribute("errorMessage", "Calculation anomaly detected. Please review entry inputs.");
 				dispatcher.forward(request, response);
 				return;
 			}
@@ -181,7 +181,7 @@ public class AddQuotationPreparation extends HttpServlet {
 				JsonArray itemsArray = dataObject.getAsJsonArray("appropriatetyList");
 
 				if (itemsArray.isEmpty()) {
-					request.setAttribute("errorMessage", "The property items table cannot be empty.");
+					request.getSession().setAttribute("errorMessage", "The property items table cannot be empty.");
 					dispatcher.forward(request, response);
 					return;
 				}
@@ -191,17 +191,15 @@ public class AddQuotationPreparation extends HttpServlet {
 				// Loop through data array safely using cached parameters
 				for (int i = 0; i < itemsArray.size(); i++) {
 					JsonObject itemObj = itemsArray.get(i).getAsJsonObject();
-
 					String prosid = itemObj.has("prosid") ? itemObj.get("prosid").getAsString().trim() : "";
 					String gitpid = itemObj.has("gitpid") ? itemObj.get("gitpid").getAsString().trim() : "";
 					String itemValue = itemObj.has("value") ? itemObj.get("value").getAsString().trim() : "";
 
 					if (itemValue.isEmpty() || "null".equalsIgnoreCase(itemValue)) {
-						request.setAttribute("errorMessage", "All property values must be completely filled.");
+						request.getSession().setAttribute("errorMessage", "All property values must be completely filled.");
 						dispatcher.forward(request, response);
 						return;
 					}
-
 					QuotationPreparationBean rowBean = new QuotationPreparationBean();
 					rowBean.setAcadid(acadid);
 					rowBean.setDepid(depid);
@@ -227,25 +225,25 @@ public class AddQuotationPreparation extends HttpServlet {
 
 				if (savedBeans != null && !savedBeans.isEmpty()) {
 					log.info("Successfully added " + savedBeans.size() + " rows to Quotation Preparation via single transactional execution.");
-					request.setAttribute("successMessage", "Quotation added successfully!");
+					request.getSession().setAttribute("successMessage", "Item Prepared successfully!");
 					dispatcher.forward(request, response);
 				} else {
-					request.setAttribute("errorMessage", "Failed to save the quotation details. Please try again.");
+					request.getSession().setAttribute("errorMessage", "Failed to save the quotation details. Please try again.");
 					dispatcher.forward(request, response);
 				}
 
 			} else {
-				request.setAttribute("errorMessage", "Missing property configuration parameters.");
+				request.getSession().setAttribute("errorMessage", "Missing property configuration parameters.");
 				dispatcher.forward(request, response);
 			}
 
 		} catch (SQLException e) {
 			log.error("Database error occurred while adding Quotation Register: " + e.getMessage(), e);
-			request.setAttribute("errorMessage", "A database error occurred. Your changes were safely rolled back.");
+			request.getSession().setAttribute("errorMessage", "A database error occurred. Your changes were safely rolled back.");
 			dispatcher.forward(request, response);
 		} catch (Exception e) {
 			log.error("An unexpected error occurred: " + e.getMessage(), e);
-			request.setAttribute("errorMessage", "An unexpected error occurred. Please contact support.");
+			request.getSession().setAttribute("errorMessage", "An unexpected error occurred. Please contact support.");
 			dispatcher.forward(request, response);
 		}
 	}

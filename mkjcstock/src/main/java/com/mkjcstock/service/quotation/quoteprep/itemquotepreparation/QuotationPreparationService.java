@@ -44,4 +44,99 @@ public class QuotationPreparationService {
             db.closeConnection(con);
         }
     }
+    
+    public boolean movePreparedItemsToQuotation(List<QuotationPreparationBean> quotationList) {
+
+        Connection con = null;
+
+        try {
+
+            con = db.getconnection();
+
+            TransactionManager.begin(con);
+
+            boolean status = dao.movePreparedItemsToQuotation(con, quotationList);
+
+            if (status) {
+                TransactionManager.commit(con);
+            } else {
+                TransactionManager.rollback(con);
+            }
+
+            return status;
+
+        } catch (Exception e) {
+
+            TransactionManager.rollback(con);
+            e.printStackTrace();
+            return false;
+
+        } finally {
+
+            TransactionManager.end(con);
+            db.closeConnection(con);
+        }
+    }
+    
+    public QuotationPreparationBean getQuotationPreparationHeader(
+            QuotationPreparationBean bean) {
+
+        Connection con = null;
+
+        try {
+
+            con = db.getconnection();
+
+            TransactionManager.begin(con);
+
+            QuotationPreparationBean result =
+                    dao.getQuotationPreparationHeader(con, bean);
+
+            TransactionManager.commit(con);
+
+            return result;
+
+        } catch (Exception e) {
+
+            TransactionManager.rollback(con);
+            e.printStackTrace();
+            return null;
+
+        } finally {
+
+            TransactionManager.end(con);
+            db.closeConnection(con);
+        }
+    }
+   
+    public List<QuotationPreparationBean> getQuotationPreparationItems(
+            QuotationPreparationBean bean) {
+
+        Connection con = null;
+
+        try {
+
+            con = db.getconnection();
+
+            TransactionManager.begin(con);
+
+            List<QuotationPreparationBean> list =
+                    dao.getQuotationPreparationItems(con, bean);
+
+            TransactionManager.commit(con);
+
+            return list;
+
+        } catch (Exception e) {
+
+            TransactionManager.rollback(con);
+            e.printStackTrace();
+            return null;
+
+        } finally {
+
+            TransactionManager.end(con);
+            db.closeConnection(con);
+        }
+    }
 }

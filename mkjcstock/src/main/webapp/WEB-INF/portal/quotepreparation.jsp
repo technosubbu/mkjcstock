@@ -271,9 +271,9 @@ table {
 </div>
 </div>  -->
 
-					<!--  <div class="card-tools">
+					<!-- <div class="card-tools">
 <div class="col" id="adddept">
-    <button type="button" class="btn btn-light" onclick="downgenitemreport()">
+    <button type="button" class="btn btn-light" onclick="downpdfquotprep()">
                     <i class="fas fa-file-pdf"></i> 
                   PDF
        </button>
@@ -289,13 +289,13 @@ table {
 </div>
 </div> -->
 
-					<!-- <div class="card-tools">
+					<div class="card-tools">
 <div class="col" id="adddept">
-    <button type="button" class="btn btn-default" onclick="depatassignt4oitem()">
-                    <i class="fa fa-id-badge" aria-hidden="true"></i> &nbsp; <b>pending</b>
+    <button type="button" class="btn btn-default" onclick="viewprepquotelist()">
+                    <i class="fa fa-id-badge" aria-hidden="true"></i> &nbsp; <b>View Prepared Quotations</b>
                   </button>
 </div>
-</div> -->
+</div>
 
 				</div>
 			</div>
@@ -542,16 +542,7 @@ table {
 		<div class="col-lg-7">
 			<div class="card card-secondary">
 				<div class="card-header">
-					<div class="card-tools">
-						<button type="button" class="btn btn-tool"
-							data-card-widget="collapse">
-							<i class="fas fa-minus"></i>
-						</button>
-						<button type="button" class="btn btn-tool"
-							data-card-widget="remove">
-							<i class="fas fa-times"></i>
-						</button>
-					</div>
+					
 					<h3 class="card-title">
 						<b>Added Item Details</b>
 					</h3>
@@ -638,7 +629,7 @@ table {
 										(<strong>Specifications:</strong>
 										<%=gbean.getGenitemproperty()%>)
 										<button class="btn btn-info btn-xxs"
-											id="<%=gbean.getQupreid()%>"
+											id="<%=gbean.getQureid()%>"
 											onclick="updaquoteprepspeci(this.id)" data-toggle="modal"
 											data-target="#updateacademicyear-modal">
 

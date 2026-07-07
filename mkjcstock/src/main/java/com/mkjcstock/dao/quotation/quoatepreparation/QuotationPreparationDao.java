@@ -198,7 +198,7 @@ public class QuotationPreparationDao {
 		    
 		    // Kept the base query clean of the WHERE clause for dynamic building
 		    StringBuilder sqlBuilder = new StringBuilder(
-		        "SELECT qp.qupre AS quote_prep_id, qp.datevalue AS prep_date, qp.acadid AS acadid, " // Added explicit aliases for safety
+		        "SELECT qp.qupre AS quote_prep_id, qp.datevalue AS prep_date, qp.acadid AS acadid,qr.qureid, " // Added explicit aliases for safety
 		      + "qp.totalquantity AS quantity, qp.unitprice AS unit_price, qp.totalamount AS line_total, "
 		      + "qp.username AS prepared_by, qp.description AS prep_description, qp.status AS prep_status, "
 		      + "qp.depid AS depid, qp.genitemid AS genitemid, ac.academicyear AS academic_year, d.departmentname AS department_name, "
@@ -282,7 +282,7 @@ public class QuotationPreparationDao {
 		                currentBb.setDescription(rs.getString("prep_description"));
 		                currentBb.setUsername(rs.getString("prepared_by"));
 		                currentBb.setStatus(rs.getString("prep_status"));
-		                
+		                currentBb.setQureid(rs.getString("qr.qureid"));
 		                currentBb.setTotalamount(NumberUtil.toRsString(rs.getBigDecimal("line_total")));
 		                currentBb.setUnitprice(NumberUtil.toRsString(rs.getBigDecimal("unit_price")));
 		                currentBb.setTotalquantity(rs.getString("quantity"));

@@ -1003,4 +1003,15 @@
     <url-pattern>/portal/DeleteQuotationPreparationItem</url-pattern>
   </servlet-mapping>
    
+   <servlet>
+    <description></description>
+    <display-name>AddPrepItemMovedtoQuote</display-name>
+    <servlet-name>AddPrepItemMovedtoQuote</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.accounts.quoteprep.AddPrepItemMovedtoQuote</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>AddPrepItemMovedtoQuote</servlet-name>
+    <url-pattern>/portal/AddPrepItemMovedtoQuote</url-pattern>
+  </servlet-mapping>
+   
 </web-app>

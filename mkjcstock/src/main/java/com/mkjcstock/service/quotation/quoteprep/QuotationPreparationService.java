@@ -157,35 +157,6 @@ public boolean deleteQuotationPreparation(QuotationPreparationBean bbean) {
 }
 
 
-public QuotationRegisterBean getQuoteIncre(QuotationRegisterBean bbean)
-{
-	return bd.getQuoteIncre(bbean);
-}
-
-public QuotationRegisterBean updateQuotationAttachment(QuotationRegisterBean bb)throws SQLException
-{
-	String qureid=bb.getQureid();
-	QuotationRegisterBean beanValue=bd.getQuotationNumberDetails(qureid);
-    
-    String depcode=beanValue.getDepcode();
-    
-	bb.setOldfilename(beanValue.getFilename());
-	bb.setDepcode(depcode);
-	try {
-        if (bb == null || bb.getQureid() == null || bb.getFilename().isEmpty()) {
-            log.error("Error: Quotation Register cannot be null or empty."); 
-            return null;
-        }
-        QuotationRegisterBean createdBean = bd.updateQuotationAttachment(bb);
-        log.info("Info: Successfully submitted quotation: " + createdBean.getQureid()); 
-        return createdBean;
-
-    }catch (Exception e) { 
-        log.error("Critical Error: An unexpected error occurred while "
-        		+ "creating user name: " + e.getMessage()); 
-        return null; 
-    }
-}
 
 public boolean updateQuotationPreparationItem(QuotationPreparationBean bb) {
 

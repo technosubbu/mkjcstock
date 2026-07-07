@@ -5035,61 +5035,35 @@ function itemcancelRow(btn) {
 }
 
 function itemsaveRow(btn) {
-
 	var tr = $(btn).closest("tr");
-
 	var qupre = tr.data("qupre");   // Primary Key
-
 	var unit = tr.data("unit");     // gms, nos, kg...
-
 	var qty = parseFloat(tr.find(".qtyBox").val()) || 0;
-
 	var price = parseFloat(tr.find(".priceBox").val()) || 0;
-
 	// Save quantity exactly as entered
 	var totalQty = qty + " " + unit;
-
 	// Quantity used only for calculation
 	var calcQty = qty;
-
 	if (unit.toLowerCase() == "gms" || unit.toLowerCase() == "gm") {
 		calcQty = qty / 1000;
 	}
-
 	var amount = calcQty * price;
-
 	$.ajax({
-
 		type: "POST",
-
 		url: "portal/UpdateQuotationPreparationItem",
-
 		data: {
-
 			qupre: qupre,
-
 			totalquantity: totalQty,
-
 			unitprice: price,
-
 			totalamount: amount
-
 		},
-
 		success: function(data) {
-
 			$('.content-wrapper').html(data);
-
 		},
-
 		error: function() {
-
-			alert("Unable to update.");
-
+		alert("Unable to update.");
 		}
-
 	});
-
 }
 
 function updaquoteprepspeci(value) {
@@ -5119,7 +5093,6 @@ function updaquoteprepspeci(value) {
 }
 
 function getgenitempropupdate() {
-
 
 	var qupripid = [];
 	var propvalue = [];
@@ -5234,11 +5207,7 @@ function addquoteitemtoquoteregis() {
 		alert("Select appropriate items to move on concern quotation");
 		return false;
 	}
-	
-
-
-
-	// --- All Checks Passed, Submit AJAX ---
+		// --- All Checks Passed, Submit AJAX ---
 	let requestData = {
 		qureidvalue:qureidvalue,
 		selectedItems: selectedItems
@@ -5246,7 +5215,7 @@ function addquoteitemtoquoteregis() {
 
 	$.ajax({
 		type: "POST",
-		url: "portal/AddQuotationPreparation123",
+		url: "portal/AddPrepItemMovedtoQuote",
 		contentType: "application/json; charset=utf-8",
 		dataType: "html",
 		data: JSON.stringify(requestData),
@@ -5255,6 +5224,84 @@ function addquoteitemtoquoteregis() {
 			$('html, body').animate({
 				scrollTop: $('.content-wrapper').offset().top - 100
 			}, 400);
+		},
+		error: function(xhr, status, error) {
+			if (xhr.status === 403) {
+				alert("Security Error: You are not authorized.");
+			} else {
+				alert("An unexpected error occurred. Please try again.");
+			}
+		}
+	});
+}
+
+function downpdfquotprep() {
+	$.ajax({
+		url: "GenerateGeneItemReport",
+		type: "GET",
+		data: {}, // No date parameters are needed
+		// CRITICAL FIX: Direct the browser to parse the server data as binary, not text
+		xhr: function() {
+			var xhr = new window.XMLHttpRequest();
+			xhr.responseType = 'blob';
+			return xhr;
+		},
+		success: function(blob) {
+			// Check if a valid file payload arrived
+			if (!blob || blob.size === 0) {
+				alert("No PDF generated.");
+				return;
+			}
+			// Create a virtual download link in memory
+			var link = document.createElement('a');
+			link.href = window.URL.createObjectURL(blob);
+			link.download = "Generic_Item_Report.pdf";
+			// Append, programmatically click, and clean up the DOM element
+			document.body.appendChild(link);
+			link.click();
+			document.body.removeChild(link);
+		},
+		error: function(xhr, status, error) {
+			console.error("Error details: ", error);
+			alert("Failed to generate report.");
+		}
+	});
+}
+
+function viewprepquotelist() {
+	$.ajax({
+		url: "portal/UpdateAcademicFileHandler",
+		type: "POST",
+		data: {
+			page: "prepquotedetails",
+		},
+		success: function(result) {
+			$(".content-wrapper").html(result);
+		},
+		error: function(xhr, status, error) {
+			if (xhr.status === 403) {
+				alert("Security Error: You are not authorized.");
+			} else {
+				alert("An unexpected error occurred. Please try again.");
+			}
+		}
+	});
+}
+
+function prevofquoteprep(value) {
+
+	var depid = value;
+	$.ajax({
+		url: "portal/UpdateAcademicFileHandler", // This targets your servlet
+		type: "POST",
+		data: {
+			page: "updatequoateattach", // This tells the servlet which content you need
+			upacaid: depid        // This passes the ID of the academic year to update
+		},
+		success: function(data) {
+			//console.log("AJAX Response:", data);
+			$("#updateusercontent").html(data);
+			$('#viewquotationprep-modal').modal('show');
 		},
 		error: function(xhr, status, error) {
 			if (xhr.status === 403) {
@@ -6575,9 +6622,7 @@ function updatestaffbankdetails(value) {
 			alert("Could not load form.");
 		}
 	});
-
 }
-
 
 function addbankdetails() {
 	let hiempidval = $(':hidden#hiddenid').val();
@@ -6684,7 +6729,6 @@ function addbaseclassfile() {
 
 	}
 }
-
 
 function openupdatebaseclassdetails(value) {
 

@@ -32,9 +32,8 @@ public class UpdateQuotationPreparationItemProp extends HttpServlet {
         RequestDispatcher dispatcher = request.getRequestDispatcher(jspPath);
 
         try {
-
-            String[] qupripid = request.getParameterValues("qupripid");
-            String[] propvalue = request.getParameterValues("propvalue");
+            //String[] qupripid = request.getParameterValues("qupripid");
+           // String[] propvalue = request.getParameterValues("propvalue");
 
             QuotationPreparationBean bean = new QuotationPreparationBean();
 

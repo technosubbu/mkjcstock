@@ -109,11 +109,11 @@ if (qureid != null && !qureid.trim().isEmpty()) {
 
 				<tr>
 
-					<th>Block</th>
+					<th>Block Name</th>
 
 					<td><%=headerBean.getBlockname()%></td>
 
-					<th>Floor</th>
+					<th>Floor Number</th>
 
 					<td><%=headerBean.getFloorname()%></td>
 
@@ -121,7 +121,7 @@ if (qureid != null && !qureid.trim().isEmpty()) {
 
 				<tr>
 
-					<th>Room</th>
+					<th>Room Number</th>
 
 					<td><%=headerBean.getRoomnumber()%></td>
 
@@ -137,7 +137,7 @@ if (qureid != null && !qureid.trim().isEmpty()) {
 
 			<table class="table table-bordered table-hover table-striped">
 
-				<thead class="bg-primary text-white">
+				<thead class="text-dark">
 
 					<tr>
 
@@ -184,8 +184,8 @@ if (qureid != null && !qureid.trim().isEmpty()) {
 
 						<td><strong><%=b.getGenitemname()%></strong></td>
 
-						<td class="specification"><%=b.getGenitemproperty() == null ? "-" : b.getGenitemproperty().replace(",", "<br>")%></td>
-
+						<%-- <td class="specification"><%=b.getGenitemproperty() == null ? "-" : b.getGenitemproperty().replace(",", "<br>")%></td> --%>
+<td class="specification"><%=b.getGenitemproperty() == null ? "-" : b.getGenitemproperty()%></td>
 						<td class="text-center"><%=b.getTotalquantity()%></td>
 
 						<td class="text-right"><%=b.getUnitprice()%></td>

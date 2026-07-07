@@ -421,7 +421,7 @@
 						<th>QUOTATION NO</th>
 						<th>ATTACHMENT</th>
 						<th>TOTAL AMOUNT</th>
-						<th>ACTION</th>
+						
 					</tr>
 				</thead>
 				<tbody id="tbodyid">
@@ -472,7 +472,7 @@
 </td>
 						<td><%=sbean.getTotalamount()%></td>
 
-						<td><button class="btn btn-info" id="<%=sbean.getQureid()%>"
+						<%-- <td><button class="btn btn-info" id="<%=sbean.getQureid()%>"
 								data-toggle="modal" data-target="#updateacademicyear-modal"
 								onclick="updatequotano(this.id)">
 								<i class="fas fa-edit"></i> update
@@ -481,11 +481,11 @@
 								onclick="delquoregstr(this.id)">
 								<i class="fas fa-times"></i> delete
 							</button>
-							<%-- <button class="btn btn-info" id="<%=sbean.getQureid()%>"
+							<button class="btn btn-info" id="<%=sbean.getQureid()%>"
 								data-toggle="modal" data-target="#updatestaffphoto-modal"
 								onclick="prevofquoteprep(this.id)">
 								<i class="fas fa-edit"></i> update attachment
-							</button> --%></td>
+							</button></td> --%>
 					</tr>
 					<%
 					}

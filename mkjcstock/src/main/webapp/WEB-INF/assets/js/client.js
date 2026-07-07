@@ -5290,30 +5290,19 @@ function viewprepquotelist() {
 
 function prevofquoteprep(value) {
 
-    console.log("Received ID : ", value);
-
     var depid = value;
-
     $.ajax({
         url: "portal/UpdateAcademicFileHandler",
         type: "POST",
         data: {
-            page: "itemview",
+            page: "quoteprepareditemview",
             upacaid: depid
         },
-        beforeSend: function () {
-            console.log("Sending AJAX...");
-            console.log("Page :", "itemview");
-            console.log("upacaid :", depid);
-        },
+      
 		success:function(data){
-
 		    $("#updateusercontent").empty();
-
 		    $("#updateusercontent").append(data);
-
 		    $("#viewquotationprep-modal").modal("show");
-
 		},
         error: function (xhr, status, error) {
             console.log("AJAX Error");

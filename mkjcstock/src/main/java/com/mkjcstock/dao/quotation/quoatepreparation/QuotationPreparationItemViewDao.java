@@ -186,7 +186,7 @@ public class QuotationPreparationItemViewDao extends BaseDAO {
 
         String sql =
                 "SELECT ac.academicyear, "
-              + "d.departmentname, "
+              + "d.departmentname,qr.datevalue,"
               + "b.blockname, "
               + "f.floorname, "
               + "r.roomnumber, "
@@ -214,7 +214,7 @@ public class QuotationPreparationItemViewDao extends BaseDAO {
             if (rs.next()) {
 
                 bean = new QuotationPreparationBean();
-
+                bean.setDatevalue(rs.getString("qr.datevalue"));
                 bean.setAcademicyear(rs.getString("academicyear"));
                 bean.setDepartmenttype(rs.getString("departmentname"));
                 bean.setBlockname(rs.getString("blockname"));

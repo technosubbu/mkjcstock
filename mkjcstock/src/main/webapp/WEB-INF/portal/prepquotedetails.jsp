@@ -481,11 +481,11 @@
 								onclick="delquoregstr(this.id)">
 								<i class="fas fa-times"></i> delete
 							</button>
-							<button class="btn btn-info" id="<%=sbean.getQureid()%>"
+							<%-- <button class="btn btn-info" id="<%=sbean.getQureid()%>"
 								data-toggle="modal" data-target="#updatestaffphoto-modal"
-								onclick="updatquoteattach(this.id)">
+								onclick="prevofquoteprep(this.id)">
 								<i class="fas fa-edit"></i> update attachment
-							</button></td>
+							</button> --%></td>
 					</tr>
 					<%
 					}
@@ -561,7 +561,7 @@
 		</div>
 	</div>
 
-	<div id="updatestaffphoto-modal" class="modal fade"
+	<%-- <div id="updatestaffphoto-modal" class="modal fade"
 		data-backdrop="false" tabindex="-1" aria-hidden="true">
 
 		<div class="modal-dialog">
@@ -570,7 +570,7 @@
 					action="">
 					<div class="modal-header">
 						<h4 class="modal-title">Change the Requirement (Attachment)</h4>
-						<%-- Changed from "Update Department" --%>
+						Changed from "Update Department"
 						<button type="button" class="close" data-dismiss="modal"
 							aria-label="Close">
 							<span aria-hidden="true">&times;</span>
@@ -587,34 +587,43 @@
 				</form>
 			</div>
 		</div>
-	</div>
+	</div> --%>
 	
-	<div id="viewquotationprep-modal" class="modal fade"
-		data-backdrop="false" tabindex="-1" aria-hidden="true">
-		<div class="modal-dialog">
-			<div class="modal-content">
-				<form class="updatedepartment" name="updatedepartment" method="post"
-					action="">
-					<div class="modal-header">
-						<h4 class="modal-title">Prepared Item Quotation Details</h4>
-						<%-- Changed from "Update Department" --%>
-						<button type="button" class="close" data-dismiss="modal"
-							aria-label="Close">
-							<span aria-hidden="true">&times;</span>
-						</button>
-					</div>
+	<div id="viewquotationprep-modal" class="modal fade" tabindex="-1">
 
-					<div class="modal-body" id="updateusercontent"></div>
+    <div class="modal-dialog modal-xl modal-dialog-scrollable">
 
-					<div class="modal-footer justify-content-between">
-						<button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
-						<input type="button" class="btn btn-primary" value="Update"
-							onclick="updatequoatefile()">
-					</div>
-				</form>
-			</div>
-		</div>
-	</div>
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h4 class="modal-title">Prepared Item Quotation Details</h4>
+
+                <button type="button" class="close" data-dismiss="modal">
+                    <span>&times;</span>
+                </button>
+            </div>
+
+            <div class="modal-body p-3"
+                 id="updateusercontent"
+                 style="max-height:75vh;overflow-y:auto;">
+
+            </div>
+
+            <div class="modal-footer">
+
+                <button class="btn btn-primary"
+                        type="button"
+                        onclick="window.print()">
+                    <i class="fas fa-print"></i> Print
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
 
 	<%
 	} else {

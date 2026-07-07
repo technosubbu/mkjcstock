@@ -175,6 +175,66 @@ public class QuotationPreparationItemViewDao extends BaseDAO {
         }
     }
     
+    public QuotationPreparationBean getQuotationPreparationHeader(
+            Connection con,
+            QuotationPreparationBean bb) {
+
+        QuotationPreparationBean bean = null;
+
+        PreparedStatement ps = null;
+        ResultSet rs = null;
+
+        String sql =
+                "SELECT ac.academicyear, "
+              + "d.departmentname, "
+              + "b.blockname, "
+              + "f.floorname, "
+              + "r.roomnumber, "
+              + "qp.username, "
+              + "qp.datevalue "
+              + "FROM quotepreparation qp "
+              + "INNER JOIN academicyear ac ON qp.acadid=ac.acadid "
+              + "INNER JOIN departmenttype d ON qp.depid=d.depid "
+              + "INNER JOIN quotationregister qr ON qp.qureid=qr.qureid "
+              + "INNER JOIN room r ON qr.romid=r.romid "
+              + "INNER JOIN floor f ON r.floid=f.floid "
+              + "INNER JOIN block b ON r.bloid=b.bloid "
+              + "WHERE qp.qureid=? "
+              + "LIMIT 1";
+
+        try {
+
+            ps = con.prepareStatement(sql);
+            System.out.println("Qureid = " + bb.getQureid());
+            System.out.println(sql);
+            ps.setInt(1, Integer.parseInt(bb.getQureid()));
+
+            rs = ps.executeQuery();
+
+            if (rs.next()) {
+
+                bean = new QuotationPreparationBean();
+
+                bean.setAcademicyear(rs.getString("academicyear"));
+                bean.setDepartmenttype(rs.getString("departmentname"));
+                bean.setBlockname(rs.getString("blockname"));
+                bean.setFloorname(rs.getString("floorname"));
+                bean.setRoomnumber(rs.getString("roomnumber"));
+                bean.setUsername(rs.getString("username"));
+                bean.setDatevalue(rs.getString("datevalue"));
+            }
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        } finally {
+
+            close(rs);
+            close(ps);
+        }
+
+        return bean;
+    }
+    
     public List<QuotationPreparationBean> getQuotationPreparationItems(
             Connection con,
             QuotationPreparationBean bb) {
@@ -184,73 +244,52 @@ public class QuotationPreparationItemViewDao extends BaseDAO {
         PreparedStatement ps = null;
         ResultSet rs = null;
 
+        String sql =
+                "SELECT "
+              + "qp.qupre, "
+              + "gi.genitem, "
+              + "GROUP_CONCAT(qpp.propvalue ORDER BY qpp.gitpid SEPARATOR ', ') AS item_properties, "
+              + "qp.totalquantity, "
+              + "qp.unitprice, "
+              + "qp.totalamount "
+              + "FROM quotepreparation qp "
+              + "INNER JOIN genericitem gi ON qp.genitemid=gi.genitemid "
+              + "LEFT JOIN quoteprepitemprop qpp ON qp.qupre=qpp.qupre "
+              + "WHERE qp.qureid=? "
+              + "GROUP BY "
+              + "qp.qupre, "
+              + "gi.genitem, "
+              + "qp.totalquantity, "
+              + "qp.unitprice, "
+              + "qp.totalamount "
+              + "ORDER BY qp.qupre";
+
         try {
 
-            String sql =
-                    "SELECT " +
-                    "qp.qupre, " +
-                    "gi.genitem, " +
-                    "qp.totalquantity, " +
-                    "qp.unitprice, " +
-                    "qp.totalamount, " +
-
-                    "GROUP_CONCAT(" +
-                    "CONCAT(gip.propertyname,' : ',qpp.propvalue) " +
-                    "ORDER BY gip.propertyname " +
-                    "SEPARATOR '<br>') AS specifications " +
-
-                    "FROM quotepreparation qp " +
-
-                    "INNER JOIN genericitem gi " +
-                    "ON qp.genitemid=gi.genitemid " +
-
-                    "LEFT JOIN quoteprepitemprop qpp " +
-                    "ON qp.qupre=qpp.qupre " +
-
-                    "LEFT JOIN genericitemproperties gip " +
-                    "ON qpp.gitpid=gip.gitpid " +
-
-                    "WHERE qp.qupre=? " +
-
-                    "GROUP BY " +
-                    "qp.qupre, " +
-                    "gi.genitem, " +
-                    "qp.totalquantity, " +
-                    "qp.unitprice, " +
-                    "qp.totalamount";
-
             ps = con.prepareStatement(sql);
-
-            ps.setInt(1, Integer.parseInt(bb.getQupreid()));
+            System.out.println("Qureid item = " + bb.getQureid());
+            System.out.println(sql);
+            ps.setInt(1, Integer.parseInt(bb.getQureid()));
 
             rs = ps.executeQuery();
 
             while (rs.next()) {
 
-                QuotationPreparationBean bean =
-                        new QuotationPreparationBean();
+                System.out.println("Item = "+rs.getString("genitem"));
+                QuotationPreparationBean bean = new QuotationPreparationBean();
 
                 bean.setQupreid(rs.getString("qupre"));
-
                 bean.setGenitemname(rs.getString("genitem"));
-
-                bean.setGenitemproperty(
-                        rs.getString("specifications"));
-
-                bean.setTotalquantity(
-                        rs.getString("totalquantity"));
-
-                bean.setUnitprice(
-                        NumberUtil.toRsString(
-                                rs.getBigDecimal("unitprice")));
-
-                bean.setTotalamount(
-                        NumberUtil.toRsString(
-                                rs.getBigDecimal("totalamount")));
+                bean.setGenitemproperty(rs.getString("item_properties"));
+                bean.setTotalquantity(rs.getString("totalquantity"));
+                bean.setUnitprice(NumberUtil.toRsString(rs.getBigDecimal("unitprice")));
+                bean.setTotalamount(NumberUtil.toRsString(rs.getBigDecimal("totalamount")));
 
                 list.add(bean);
             }
 
+        } catch (Exception e) {
+            e.printStackTrace();
         } finally {
 
             close(rs);
@@ -258,65 +297,6 @@ public class QuotationPreparationItemViewDao extends BaseDAO {
         }
 
         return list;
-    }
-    
-    public QuotationPreparationBean getQuotationPreparationHeader(Connection con,
-            QuotationPreparationBean bb) {
-
-        PreparedStatement ps = null;
-        ResultSet rs = null;
-
-        QuotationPreparationBean bean = null;
-
-        try {
-
-            String sql =
-                    "SELECT DISTINCT " +
-                    "qp.qupre, " +
-                    "qp.datevalue, " +
-                    "qp.username, " +
-                    "ac.academicyear, " +
-                    "d.departmentname, " +
-                    "b.blockname, " +
-                    "f.floorname, " +
-                    "r.roomnumber " +
-                    "FROM quotepreparation qp " +
-                    "INNER JOIN academicyear ac ON qp.acadid=ac.acadid " +
-                    "INNER JOIN departmenttype d ON qp.depid=d.depid " +
-                    "LEFT JOIN quotationregister qr ON qp.qureid=qr.qureid " +
-                    "LEFT JOIN room r ON qr.romid=r.romid " +
-                    "LEFT JOIN floor f ON r.floid=f.floid " +
-                    "LEFT JOIN block b ON r.bloid=b.bloid " +
-                    "WHERE qp.qupre=?";
-
-            ps = con.prepareStatement(sql);
-            ps.setInt(1, Integer.parseInt(bb.getQupreid()));
-
-            rs = ps.executeQuery();
-
-            if (rs.next()) {
-
-                bean = new QuotationPreparationBean();
-
-                bean.setQupreid(rs.getString("qupre"));
-                bean.setDatevalue(rs.getString("datevalue"));
-                bean.setUsername(rs.getString("username"));
-
-                bean.setAcademicyear(rs.getString("academicyear"));
-                bean.setDepartmenttype(rs.getString("departmentname"));
-
-                bean.setBlockname(rs.getString("blockname"));
-                bean.setFloorname(rs.getString("floorname"));
-                bean.setRoomnumber(rs.getString("roomnumber"));
-            }
-
-        } finally {
-
-            close(rs);
-            close(ps);
-        }
-
-        return bean;
     }
     
 }

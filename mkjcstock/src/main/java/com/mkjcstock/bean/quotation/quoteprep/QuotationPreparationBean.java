@@ -37,7 +37,9 @@ public class QuotationPreparationBean {
 	private String genitemphoto;
 	private String[] qupripidvalues;
 	private String[] propvaluevalues;
-	
+	private String blockname;
+	private String floorname;
+	private String roomnumber;
 	
 	public String[] getQupripidvalues() {
 		return qupripidvalues;
@@ -242,6 +244,24 @@ public class QuotationPreparationBean {
 	}
 	public void setDepcode(String depcode) {
 		this.depcode = depcode;
+	}
+	public String getBlockname() {
+		return blockname;
+	}
+	public void setBlockname(String blockname) {
+		this.blockname = blockname;
+	}
+	public String getFloorname() {
+		return floorname;
+	}
+	public void setFloorname(String floorname) {
+		this.floorname = floorname;
+	}
+	public String getRoomnumber() {
+		return roomnumber;
+	}
+	public void setRoomnumber(String roomnumber) {
+		this.roomnumber = roomnumber;
 	}
 	
 }

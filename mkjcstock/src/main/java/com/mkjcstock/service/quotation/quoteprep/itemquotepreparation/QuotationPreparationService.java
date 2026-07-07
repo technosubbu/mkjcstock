@@ -89,12 +89,12 @@ public class QuotationPreparationService {
 
             TransactionManager.begin(con);
 
-            QuotationPreparationBean result =
+            QuotationPreparationBean headerBean =
                     dao.getQuotationPreparationHeader(con, bean);
 
             TransactionManager.commit(con);
 
-            return result;
+            return headerBean;
 
         } catch (Exception e) {
 
@@ -108,6 +108,7 @@ public class QuotationPreparationService {
             db.closeConnection(con);
         }
     }
+
    
     public List<QuotationPreparationBean> getQuotationPreparationItems(
             QuotationPreparationBean bean) {
@@ -139,4 +140,5 @@ public class QuotationPreparationService {
             db.closeConnection(con);
         }
     }
+
 }

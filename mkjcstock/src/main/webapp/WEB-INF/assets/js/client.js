@@ -5290,27 +5290,38 @@ function viewprepquotelist() {
 
 function prevofquoteprep(value) {
 
-	var depid = value;
-	$.ajax({
-		url: "portal/UpdateAcademicFileHandler", // This targets your servlet
-		type: "POST",
-		data: {
-			page: "updatequoateattach", // This tells the servlet which content you need
-			upacaid: depid        // This passes the ID of the academic year to update
+    console.log("Received ID : ", value);
+
+    var depid = value;
+
+    $.ajax({
+        url: "portal/UpdateAcademicFileHandler",
+        type: "POST",
+        data: {
+            page: "itemview",
+            upacaid: depid
+        },
+        beforeSend: function () {
+            console.log("Sending AJAX...");
+            console.log("Page :", "itemview");
+            console.log("upacaid :", depid);
+        },
+		success:function(data){
+
+		    $("#updateusercontent").empty();
+
+		    $("#updateusercontent").append(data);
+
+		    $("#viewquotationprep-modal").modal("show");
+
 		},
-		success: function(data) {
-			//console.log("AJAX Response:", data);
-			$("#updateusercontent").html(data);
-			$('#viewquotationprep-modal').modal('show');
-		},
-		error: function(xhr, status, error) {
-			if (xhr.status === 403) {
-				alert("Security Error: You are not authorized.");
-			} else {
-				alert("An unexpected error occurred. Please try again.");
-			}
-		}
-	});
+        error: function (xhr, status, error) {
+            console.log("AJAX Error");
+            console.log("Status :", status);
+            console.log("Error :", error);
+            console.log("Response :", xhr.responseText);
+        }
+    });
 }
 
 $(document).ready(function() {

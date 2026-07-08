@@ -405,12 +405,12 @@
 				</div>
 
 				<div class="form-group">
-					<button class="btn btn-info" onclick="getacaddepdetails1()">GET
+					<button class="btn btn-info" onclick="getquoteindividetails()">GET
 						DETAILS</button>
 				</div>
 				<div class="form-group">
 					<button type="button" class="btn btn-secondary"
-						onclick="loadallacaddept1()">SHOW ALL</button>
+						onclick="loadallquotedetails()">SHOW ALL</button>
 				</div>
 			</div>
 		</div>

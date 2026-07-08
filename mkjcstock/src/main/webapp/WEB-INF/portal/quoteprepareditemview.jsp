@@ -132,9 +132,9 @@ if (qureid != null && !qureid.trim().isEmpty()) {
 
 					<td><%=headerBean.getRoomnumber()%></td>
 
-					<th></th>
+					<th>Quotation Number</th>
 
-					<td></td>
+					<td><%=headerBean.getQuotationno()%></td>
 
 				</tr>
 

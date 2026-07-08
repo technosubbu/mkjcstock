@@ -545,8 +545,8 @@ public class PreparedQuotationExportPDF {
 
 	            { "Room Number",
 	                    headerBean.getRoomnumber() == null ? "" : headerBean.getRoomnumber(),
-	                    "",
-	                    "" }
+	                    "Quote. No.",
+	                    headerBean.getQuotationno() == null ? "" : headerBean.getQuotationno() }
 
 	        };
 

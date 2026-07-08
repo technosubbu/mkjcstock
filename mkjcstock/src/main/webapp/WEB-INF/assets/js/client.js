@@ -5375,7 +5375,7 @@ function downindiquotereg(value) {
 	});
 }
 
-function getacaddepdetails1() {
+function getquoteindividetails() {
 
 	let acayearid = $('#tacayr').val();
 	let depid = $('#tgetdept').val();
@@ -5404,9 +5404,9 @@ function getacaddepdetails1() {
 	});
 }
 
-function loadallacaddept1() {
+function loadallquotedetails() {
 	$.ajax({
-		url: "GetRequirmentFileDetails",
+		url: "GetQuotationRegisterInfoDetails",
 		type: "GET",
 		success: function(html) {
 			$("#tbodyid").html(html);

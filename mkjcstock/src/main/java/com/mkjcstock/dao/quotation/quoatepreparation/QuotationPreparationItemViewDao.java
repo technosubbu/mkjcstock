@@ -212,7 +212,7 @@ public class QuotationPreparationItemViewDao extends BaseDAO {
         String sql =
                 "SELECT ac.academicyear, "
               + "d.departmentname,qr.datevalue,"
-              + "b.blockname, "
+              + "b.blockname,qr.quotationno, "
               + "f.floorname, "
               + "r.roomnumber, "
               + "qp.username, "
@@ -241,7 +241,7 @@ public class QuotationPreparationItemViewDao extends BaseDAO {
                 bean.setUsername(rs.getString("username"));
                 bean.setStaffname(staffname);
                 bean.setDatevalue(rs.getString("datevalue"));
-            }
+                bean.setQuotationno(rs.getString("qr.quotationno"));            }
         } catch (Exception e) {
             e.printStackTrace();
         } finally {

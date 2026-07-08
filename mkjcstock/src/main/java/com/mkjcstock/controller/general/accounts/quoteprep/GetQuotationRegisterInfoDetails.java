@@ -68,7 +68,7 @@ public class GetQuotationRegisterInfoDetails extends HttpServlet {
 			out.println("<td>" + sb.getTotalamount() + "</td>");
 
 			 out.println("<td><button class='btn btn-light' id="+ sb.getQureid()
-			 			+ "onclick='downindiquotereg(this.id)'>"+
+			 			+ " onclick='downindiquotereg(this.id)'>"+
 					 "<i class='fas fa-file-pdf'></i> PDF"+
 				"</button></td>");
 

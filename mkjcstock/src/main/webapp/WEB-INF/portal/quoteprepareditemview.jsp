@@ -1,3 +1,5 @@
+<%@page import="java.math.BigDecimal"%>
+<%@page import="com.mkjcstock.utility.amount.scitonormal.NumberUtil"%>
 <%@page import="java.util.*"%>
 <%@page
 	import="com.mkjcstock.bean.quotation.quoteprep.QuotationPreparationBean"%>
@@ -41,7 +43,7 @@
 
 <%
 String qureid = (String) request.getAttribute("upacaid");
-
+String finalTotal="";
 if (qureid == null)
 	qureid = request.getParameter("upacaid");
 
@@ -102,8 +104,13 @@ if (qureid != null && !qureid.trim().isEmpty()) {
 					<td><%=headerBean.getDepartmenttype()%></td>
 
 					<th>Prepared By</th>
-
-					<td><%=headerBean.getUsername()%></td>
+ <%QuotationPreparationBean StaffBean = new QuotationPreparationBean();
+ QuotationPreparationService serviceValue=new QuotationPreparationService();
+ 
+ QuotationPreparationBean staffBean=serviceValue.getStaffNameValue(headerBean);
+            String staffname= staffBean.getStaffname();
+            %>
+					<td><%=staffname%></td>
 
 				</tr>
 
@@ -142,17 +149,12 @@ if (qureid != null && !qureid.trim().isEmpty()) {
 					<tr>
 
 						<th width="5%">SI</th>
-
-						<th width="25%">Generic Item</th>
-
+						<th width="12%">Generic Item</th>
 						<th width="35%">Specifications</th>
-
-						<th width="10%">Qty</th>
-
+						<th width="10%">Qty.</th>
 						<th width="12%">Unit Price</th>
-
 						<th width="13%">Amount</th>
-
+						<th width="13%">Action</th>
 					</tr>
 
 				</thead>
@@ -176,6 +178,7 @@ if (qureid != null && !qureid.trim().isEmpty()) {
 						}
 
 						grand += amt;
+						finalTotal=NumberUtil.toRsString(new BigDecimal(grand));
 					%>
 
 					<tr>
@@ -185,13 +188,18 @@ if (qureid != null && !qureid.trim().isEmpty()) {
 						<td><strong><%=b.getGenitemname()%></strong></td>
 
 						<%-- <td class="specification"><%=b.getGenitemproperty() == null ? "-" : b.getGenitemproperty().replace(",", "<br>")%></td> --%>
-<td class="specification"><%=b.getGenitemproperty() == null ? "-" : b.getGenitemproperty()%></td>
+						<td class="specification"><%=b.getGenitemproperty() == null ? "-" : b.getGenitemproperty()%></td>
 						<td class="text-center"><%=b.getTotalquantity()%></td>
 
 						<td class="text-right"><%=b.getUnitprice()%></td>
 
 						<td class="text-right"><%=b.getTotalamount()%></td>
-
+					<td class="text-right">
+					<button class="btn btn-warning" id="<%=b.getQupreid()%>"
+								onclick="delalreadyprepitem(this.id)">
+								<i class="fas fa-times"></i> delete
+							</button>
+					</td>
 					</tr>
 
 					<%
@@ -206,7 +214,7 @@ if (qureid != null && !qureid.trim().isEmpty()) {
 
 						<th colspan="5" class="text-right">Grand Total</th>
 
-						<th class="text-right">Rs. <%=String.format("%,.2f", grand)%>
+						<th class="text-right"><%= finalTotal%>
 
 						</th>
 

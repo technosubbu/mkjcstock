@@ -5313,6 +5313,107 @@ function prevofquoteprep(value) {
     });
 }
 
+function delalreadyprepitem(id) {
+	
+	if (confirm("Are you sure?, Do you want to delete this?")) {
+		let qupreid=id;
+			$.ajax({
+				type: "POST",
+				url: "portal/DeleteAlrPrepQuoteItemDetails",
+				traditional: true, // Important for sending arrays
+				data: {
+					qupreid: qupreid,
+					},
+				success: function(data) {
+					$('.content-wrapper').html(data);
+				},
+				error: function(xhr) {
+					if (xhr.status == 403) {
+						alert("Security Error: You are not authorized.");
+					} else {
+						alert("An unexpected error occurred.");
+					}
+				}
+			});
+		}
+	
+	return false;
+}
+
+function downindiquotereg(value) {
+	let qureid=value;
+	
+	$.ajax({
+		url: "GeneratePreparedQuotationReport",
+		type: "GET",
+		data: {qureid:qureid}, // No date parameters are needed
+		// CRITICAL FIX: Direct the browser to parse the server data as binary, not text
+		xhr: function() {
+			var xhr = new window.XMLHttpRequest();
+			xhr.responseType = 'blob';
+			return xhr;
+		},
+		success: function(blob) {
+			// Check if a valid file payload arrived
+			if (!blob || blob.size === 0) {
+				alert("No PDF generated.");
+				return;
+			}
+			// Create a virtual download link in memory
+			var link = document.createElement('a');
+			link.href = window.URL.createObjectURL(blob);
+			link.download = "Prepared_Quotation_Report.pdf";
+			// Append, programmatically click, and clean up the DOM element
+			document.body.appendChild(link);
+			link.click();
+			document.body.removeChild(link);
+		},
+		error: function(xhr, status, error) {
+			console.error("Error details: ", error);
+			alert("Failed to generate report.");
+		}
+	});
+}
+
+function getacaddepdetails1() {
+
+	let acayearid = $('#tacayr').val();
+	let depid = $('#tgetdept').val();
+
+	// Runs if either acayearid OR depid has a value
+	if (acayearid || depid) {
+		console.log("Proceeding with available filters...");
+		// Put your AJAX or data loading function here
+	} else {
+		alert("Please select at least one filter to proceed.");
+	}
+	$.ajax({
+		url: "GetQuotationRegisterInfoDetails",
+		type: "GET",
+		data: {
+			gacadid: acayearid,
+			gdepid: depid
+		},
+		success: function(html) {
+			//  Replace ALL existing rows
+			$("#tbodyid").html(html);
+		},
+		error: function() {
+			alert("Error loading details");
+		}
+	});
+}
+
+function loadallacaddept1() {
+	$.ajax({
+		url: "GetRequirmentFileDetails",
+		type: "GET",
+		success: function(html) {
+			$("#tbodyid").html(html);
+		}
+	});
+}
+
 $(document).ready(function() {
 	$(document).off("click", "#villageortown").on("click", "#villageortown", function(e) {
 
@@ -5610,8 +5711,6 @@ function updatestaffcategory() {
 	let staffcategory = $("#ustcatname").val();
 	let sta1 = $("#statusField").val();
 	let description1 = $("#udescription").val();
-
-
 
 	if (staffcategory === 'null' || staffcategory === '' || staffcategory === null || staffcategory === 0) {
 		$('#ustcatname').addClass('green-border');

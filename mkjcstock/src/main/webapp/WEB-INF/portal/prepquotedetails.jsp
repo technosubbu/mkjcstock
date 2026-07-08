@@ -134,7 +134,7 @@
 		<div class="col-12">
 			<div class="card">
 				<div class="card-header">
-					<h3 class="card-title">Prepared Quotation Details</h3>
+					<h3 class="card-title">Detailed Quotation Register</h3>
 
 					<!-- <div class="card-tools">
 <div class="col" id="adddept">
@@ -154,21 +154,21 @@
        
 </div>
 </div>  -->
-
-					<div class="card-tools">
-<div class="col" id="adddept">
-    <button type="button" class="btn btn-light" onclick="downquotereport()">
-                    <i class="fas fa-file-pdf"></i> 
-                  PDF
-       </button>
-</div>
-</div>
+					
 
 					<div class="card-tools">
 						<div class="col" id="adddept">
-							<button type="button" class="btn btn-primary" data-toggle="modal"
-								data-target="#adddept-modal">
-								<i class="fas fa-plus"></i> Add
+							<button type="button" class="btn btn-light"
+								onclick="downquotere3port()">
+								<i class="fas fa-file-pdf"></i> excel
+							</button>
+						</div>
+					</div>
+
+					<div class="card-tools">
+						<div class="col">
+							<button type="reset" id="quoteprep" class="btn btn-dark ml-2">
+								<i class="fa fa-backward" aria-hidden="true"></i> &nbsp; BACK
 							</button>
 						</div>
 					</div>
@@ -201,14 +201,14 @@
 
 					<div class="modal-body">
 
-						
-							<div class="form-group">
-								<label for="datevalue">Date (Requirement Received)<span>**</span></label> 
-								<input type="date" class="form-control" id="datevalue"
-									name="datevalue" value="">
-									
-							</div>
-						
+
+						<div class="form-group">
+							<label for="datevalue">Date (Requirement Received)<span>**</span></label>
+							<input type="date" class="form-control" id="datevalue"
+								name="datevalue" value="">
+
+						</div>
+
 
 						<div class="form-group">
 							<label for="acayr">Academic Year<span>**</span></label> <select
@@ -313,7 +313,8 @@
 								<span class="input-group-text"> <b
 									style="font-weight: bold; color: red; font-size: 14px;">
 										&#8377;</b></span> <input type="text" class="form-control user-amount"
-									title="Enter total amount (Approximate)" id="totalamount" name="totalamount" value="" required
+									title="Enter total amount (Approximate)" id="totalamount"
+									name="totalamount" value="" required
 									style="font-weight: bold; color: #333333; font-size: 22px;">
 
 							</div>
@@ -354,60 +355,65 @@
 	</div>
 
 	<div class="card">
-	<div class="card-header">
-	
-	<div class="card-tools form-inline">
-				
-				<div class="form-group">
-						<label for="tacayr">Academic Year</label>
-						<select
-								class="form-control" id="tacayr" name="tacayr">
-								<option value="">Select Any One</option>
-								<%
-								AcademicYearService ayservice = new AcademicYearService();
-								AcademicYearBean aybean = new AcademicYearBean();
-								
+		<div class="card-header">
 
-								List<AcademicYearBean> rlBean = ayservice.getAcademicYearList();
-								Iterator<AcademicYearBean> iraay = rlBean.listIterator();
-								while (iraay.hasNext()) {
-									AcademicYearBean sbd = new AcademicYearBean();
-									sbd = (AcademicYearBean) iraay.next();
-								%>
-								<option value="<%=sbd.getAcadid()%>"><%=sbd.getAcademicyear()%></option>
-								<%
-								}
-								%>
-							</select>
-					</div>
-				
-				<div class="form-group">
-						<label for="tgetdept">Departments</label>
-						<select class="form-control" id="tgetdept" name="tgetdept"  required>
-                        <option value="">Select Any One</option>
-                        <%
-								DepartmentSettingsService depService = new DepartmentSettingsService();
-								DepartmentSettingsBean dBean = new DepartmentSettingsBean();
+			<div class="card-tools form-inline">
 
-								List<DepartmentSettingsBean> dListBean = depService.getFilterBasedDepartmentNameList(dBean);
-								Iterator<DepartmentSettingsBean> dItrBean = dListBean.listIterator();
-								while (dItrBean.hasNext()) {
-									DepartmentSettingsBean sbd = new DepartmentSettingsBean();
-									sbd = (DepartmentSettingsBean) dItrBean.next();
-								%>
-					<option value="<%= sbd.getDepid() %>">
-                <%= sbd.getDepcode() %> -- <%= sbd.getDepartmentname() %>
-            </option>
-					<% }
-					  %>
-                        </select>
-					</div>
-					
-					<div class="form-group"><button class="btn btn-info" onclick="getacaddepdetails()">GET DETAILS</button></div>
-					<div class="form-group"><button type="button" class="btn btn-secondary" onclick="loadallacaddept()">
-    SHOW ALL
-</button></div>
-				</div></div>
+				<div class="form-group">
+					<label for="tacayr">Academic Year</label> <select
+						class="form-control" id="tacayr" name="tacayr">
+						<option value="">Select Any One</option>
+						<%
+						AcademicYearService ayservice = new AcademicYearService();
+						AcademicYearBean aybean = new AcademicYearBean();
+
+						List<AcademicYearBean> rlBean = ayservice.getAcademicYearList();
+						Iterator<AcademicYearBean> iraay = rlBean.listIterator();
+						while (iraay.hasNext()) {
+							AcademicYearBean sbd = new AcademicYearBean();
+							sbd = (AcademicYearBean) iraay.next();
+						%>
+						<option value="<%=sbd.getAcadid()%>"><%=sbd.getAcademicyear()%></option>
+						<%
+						}
+						%>
+					</select>
+				</div>
+
+				<div class="form-group">
+					<label for="tgetdept">Departments</label> <select
+						class="form-control" id="tgetdept" name="tgetdept" required>
+						<option value="">Select Any One</option>
+						<%
+						DepartmentSettingsService depService = new DepartmentSettingsService();
+						DepartmentSettingsBean dBean = new DepartmentSettingsBean();
+
+						List<DepartmentSettingsBean> dListBean = depService.getFilterBasedDepartmentNameList(dBean);
+						Iterator<DepartmentSettingsBean> dItrBean = dListBean.listIterator();
+						while (dItrBean.hasNext()) {
+							DepartmentSettingsBean sbd = new DepartmentSettingsBean();
+							sbd = (DepartmentSettingsBean) dItrBean.next();
+						%>
+						<option value="<%=sbd.getDepid()%>">
+							<%=sbd.getDepcode()%> --
+							<%=sbd.getDepartmentname()%>
+						</option>
+						<%
+						}
+						%>
+					</select>
+				</div>
+
+				<div class="form-group">
+					<button class="btn btn-info" onclick="getacaddepdetails1()">GET
+						DETAILS</button>
+				</div>
+				<div class="form-group">
+					<button type="button" class="btn btn-secondary"
+						onclick="loadallacaddept1()">SHOW ALL</button>
+				</div>
+			</div>
+		</div>
 		<div class="card-body table-responsive p-0">
 			<table id="dataTable"
 				class="table table-head-fixed table-hover text-nowrap"
@@ -421,7 +427,7 @@
 						<th>QUOTATION NO</th>
 						<th>ATTACHMENT</th>
 						<th>TOTAL AMOUNT</th>
-						
+						<th>ACTION</th>
 					</tr>
 				</thead>
 				<tbody id="tbodyid">
@@ -446,46 +452,23 @@
 
 						<td><%=sbean.getDepartment()%></td>
 						<td><%=sbean.getRoomnumber()%> (<%=sbean.getRoompurpose()%>)</td>
-						<td><%=sbean.getQuotationno() %></td>
-						<td> 
-    <a href="javascript:void(0)" 
-       class="view-pdf-btn"
-       style="text-decoration:underline; color:#0d6efd; cursor:pointer;"
-       data-depcode="<%=sbean.getDepcode()%>"
-       data-file="<%=sbean.getFilename()%>">
-        Requirement
-    </a>
-    
-    and 
-    
-    <a href="javascript:void(0)" 
-       class="btn btn-default"
-       style="text-decoration:underline; color:#0d6efd; cursor:pointer;"
-       data-toggle="modal" 
-       data-target="#viewquotationprep-modal"
-       id="<%=sbean.getQureid()%>" 
-       onclick="prevofquoteprep(this.id)">
-        Preparations
-    </a>
-     
-    
-</td>
+						<td><%=sbean.getQuotationno()%></td>
+						<td><a href="javascript:void(0)" class="view-pdf-btn"
+							style="text-decoration: underline; color: #0d6efd; cursor: pointer;"
+							data-depcode="<%=sbean.getDepcode()%>"
+							data-file="<%=sbean.getFilename()%>"> Requirement </a> and <a
+							href="javascript:void(0)" class="btn btn-default"
+							style="text-decoration: underline; color: #0d6efd; cursor: pointer;"
+							data-toggle="modal" data-target="#viewquotationprep-modal"
+							id="<%=sbean.getQureid()%>" onclick="prevofquoteprep(this.id)">
+								Preparations </a></td>
 						<td><%=sbean.getTotalamount()%></td>
 
-						<%-- <td><button class="btn btn-info" id="<%=sbean.getQureid()%>"
-								data-toggle="modal" data-target="#updateacademicyear-modal"
-								onclick="updatequotano(this.id)">
-								<i class="fas fa-edit"></i> update
+						 <td><button type="button" class="btn btn-light" id="<%=sbean.getQureid()%>"
+								onclick="downindiquotereg(this.id)">
+								<i class="fas fa-file-pdf"></i> PDF
 							</button>
-							<button class="btn btn-warning" id="<%=sbean.getQureid()%>"
-								onclick="delquoregstr(this.id)">
-								<i class="fas fa-times"></i> delete
-							</button>
-							<button class="btn btn-info" id="<%=sbean.getQureid()%>"
-								data-toggle="modal" data-target="#updatestaffphoto-modal"
-								onclick="prevofquoteprep(this.id)">
-								<i class="fas fa-edit"></i> update attachment
-							</button></td> --%>
+							</td> 
 					</tr>
 					<%
 					}
@@ -506,34 +489,32 @@
 				x = 1;
 				%>
 			</table>
-			
+
 			<div class="modal fade" id="pdfModal" tabindex="-1" role="dialog">
-  <div class="modal-dialog modal-xl" role="document">
-    <div class="modal-content">
+				<div class="modal-dialog modal-xl" role="document">
+					<div class="modal-content">
 
-      <div class="modal-header">
-        <h5 class="modal-title">Requirement File</h5>
-        <button type="button" class="close" data-dismiss="modal">
-          <span>&times;</span>
-        </button>
-      </div>
+						<div class="modal-header">
+							<h5 class="modal-title">Requirement File</h5>
+							<button type="button" class="close" data-dismiss="modal">
+								<span>&times;</span>
+							</button>
+						</div>
 
-      <div class="modal-body">
-        <iframe id="pdfFrame"
-                style="width:100%; height:600px; border:none;">
-        </iframe>
-      </div>
+						<div class="modal-body">
+							<iframe id="pdfFrame"
+								style="width: 100%; height: 600px; border: none;"> </iframe>
+						</div>
 
-      <div class="modal-footer">
-        <button type="button" class="btn btn-secondary" data-dismiss="modal">
-          Close
-        </button>
-      </div>
+						<div class="modal-footer">
+							<button type="button" class="btn btn-secondary"
+								data-dismiss="modal">Close</button>
+						</div>
 
-    </div>
+					</div>
+				</div>
+			</div>
 		</div>
-	</div>
-	</div>
 	</div>
 	<div id="updateacademicyear-modal" class="modal fade"
 		data-backdrop="false" tabindex="-1" aria-hidden="true">
@@ -588,42 +569,35 @@
 			</div>
 		</div>
 	</div> --%>
-	
+
 	<div id="viewquotationprep-modal" class="modal fade" tabindex="-1">
 
-    <div class="modal-dialog modal-xl modal-dialog-scrollable">
+		<div class="modal-dialog modal-xl modal-dialog-scrollable">
 
-        <div class="modal-content">
+			<div class="modal-content">
 
-            <div class="modal-header">
-                <h4 class="modal-title">Prepared Item Quotation Details</h4>
+				<div class="modal-header">
+					<h4 class="modal-title">Prepared Item Quotation Details</h4>
 
-                <button type="button" class="close" data-dismiss="modal">
-                    <span>&times;</span>
-                </button>
-            </div>
+					<button type="button" class="close" data-dismiss="modal">
+						<span>&times;</span>
+					</button>
+				</div>
 
-            <div class="modal-body p-3"
-                 id="updateusercontent"
-                 style="max-height:75vh;overflow-y:auto;">
+				<div class="modal-body p-3" id="updateusercontent"
+					style="max-height: 75vh; overflow-y: auto;"></div>
 
-            </div>
+				<div class="modal-footer">
 
-            <div class="modal-footer">
+					<button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
 
-                <button class="btn btn-primary"
-                        type="button"
-                        onclick="window.print()">
-                    <i class="fas fa-print"></i> Print
-                </button>
+				</div>
 
-            </div>
+			</div>
 
-        </div>
+		</div>
 
-    </div>
-
-</div>
+	</div>
 
 	<%
 	} else {
@@ -655,11 +629,11 @@
 <script
 	src="<%=request.getContextPath()%>/assets/js/jquery-validation/additional-methods.js"
 	type="text/javascript"></script>
-	<script>
-    var contextPathValue = "${pageContext.request.contextPath}";
+<script>
+	var contextPathValue = "${pageContext.request.contextPath}";
 </script>
 <script src="<%=request.getContextPath()%>/assets/js/client.js"
 	type="text/javascript"></script>
 
-	
+
 </html>

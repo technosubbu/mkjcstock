@@ -175,15 +175,40 @@ public class QuotationPreparationItemViewDao extends BaseDAO {
         }
     }
     
+    public QuotationPreparationBean getStaffNameValue(
+            Connection con,
+            QuotationPreparationBean bb) {
+        QuotationPreparationBean bean = null;
+        PreparedStatement ps = null;
+        ResultSet rs = null;
+        String sql =
+                "SELECT staffname from stockuserprofiles "
+              + "WHERE username=?";
+        try {
+            ps = con.prepareStatement(sql);
+            ps.setString(1, (bb.getUsername()));
+            rs = ps.executeQuery();
+            if (rs.next()) {
+                bean = new QuotationPreparationBean();
+                bean.setStaffname(rs.getString("staffname"));
+               
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        } finally {
+            close(rs);
+            close(ps);
+        }
+        return bean;
+    }
+    
     public QuotationPreparationBean getQuotationPreparationHeader(
             Connection con,
             QuotationPreparationBean bb) {
-
+    	String staffname=bb.getStaffname();
         QuotationPreparationBean bean = null;
-
         PreparedStatement ps = null;
         ResultSet rs = null;
-
         String sql =
                 "SELECT ac.academicyear, "
               + "d.departmentname,qr.datevalue,"
@@ -201,18 +226,11 @@ public class QuotationPreparationItemViewDao extends BaseDAO {
               + "INNER JOIN block b ON r.bloid=b.bloid "
               + "WHERE qp.qureid=? "
               + "LIMIT 1";
-
         try {
-
             ps = con.prepareStatement(sql);
-            System.out.println("Qureid = " + bb.getQureid());
-            System.out.println(sql);
             ps.setInt(1, Integer.parseInt(bb.getQureid()));
-
             rs = ps.executeQuery();
-
             if (rs.next()) {
-
                 bean = new QuotationPreparationBean();
                 bean.setDatevalue(rs.getString("qr.datevalue"));
                 bean.setAcademicyear(rs.getString("academicyear"));
@@ -221,17 +239,15 @@ public class QuotationPreparationItemViewDao extends BaseDAO {
                 bean.setFloorname(rs.getString("floorname"));
                 bean.setRoomnumber(rs.getString("roomnumber"));
                 bean.setUsername(rs.getString("username"));
+                bean.setStaffname(staffname);
                 bean.setDatevalue(rs.getString("datevalue"));
             }
-
         } catch (Exception e) {
             e.printStackTrace();
         } finally {
-
             close(rs);
             close(ps);
         }
-
         return bean;
     }
     
@@ -297,6 +313,45 @@ public class QuotationPreparationItemViewDao extends BaseDAO {
         }
 
         return list;
+    }
+    
+    public boolean moveAlreadyPreparedItemsToPreparationList(Connection con,
+            QuotationPreparationBean beanValue) {
+
+        PreparedStatement psPrep = null;
+        PreparedStatement psProp = null;
+
+        try {
+
+            String updatePreparation =
+                    "UPDATE quotepreparation SET qureid = NULL WHERE qupre = ?";
+
+            String updateProperty =
+                    "UPDATE quoteprepitemprop SET qureid = NULL WHERE qupre = ?";
+
+            psPrep = con.prepareStatement(updatePreparation);
+            psProp = con.prepareStatement(updateProperty);
+
+            int qupreid = Integer.parseInt(beanValue.getQupreid());
+
+            // Update quotepreparation
+            psPrep.setInt(1, qupreid);
+            psPrep.executeUpdate();
+
+            // Update quoteprepitemprop
+            psProp.setInt(1, qupreid);
+            psProp.executeUpdate();
+
+            return true;
+
+        } catch (Exception e) {
+            e.printStackTrace();
+            return false;
+
+        } finally {
+            close(psPrep);
+            close(psProp);
+        }
     }
     
 }

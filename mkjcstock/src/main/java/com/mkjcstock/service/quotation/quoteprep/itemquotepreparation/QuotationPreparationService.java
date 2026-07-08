@@ -45,6 +45,8 @@ public class QuotationPreparationService {
         }
     }
     
+    
+    
     public boolean movePreparedItemsToQuotation(List<QuotationPreparationBean> quotationList) {
 
         Connection con = null;
@@ -70,6 +72,38 @@ public class QuotationPreparationService {
             TransactionManager.rollback(con);
             e.printStackTrace();
             return false;
+
+        } finally {
+
+            TransactionManager.end(con);
+            db.closeConnection(con);
+        }
+    }
+    
+    
+    public QuotationPreparationBean getStaffNameValue(
+            QuotationPreparationBean bean) {
+
+        Connection con = null;
+
+        try {
+
+            con = db.getconnection();
+
+            TransactionManager.begin(con);
+
+            QuotationPreparationBean headerBean =
+                    dao.getStaffNameValue(con, bean);
+
+            TransactionManager.commit(con);
+
+            return headerBean;
+
+        } catch (Exception e) {
+
+            TransactionManager.rollback(con);
+            e.printStackTrace();
+            return null;
 
         } finally {
 
@@ -109,7 +143,39 @@ public class QuotationPreparationService {
         }
     }
 
-   
+    public boolean moveAlreadyPreparedItemsToPreparationList(QuotationPreparationBean beanValue) {
+
+        Connection con = null;
+
+        try {
+
+            con = db.getconnection();
+
+            TransactionManager.begin(con);
+
+            boolean status = dao.moveAlreadyPreparedItemsToPreparationList(con, beanValue);
+
+            if (status) {
+                TransactionManager.commit(con);
+            } else {
+                TransactionManager.rollback(con);
+            }
+
+            return status;
+
+        } catch (Exception e) {
+
+            TransactionManager.rollback(con);
+            e.printStackTrace();
+            return false;
+
+        } finally {
+
+            TransactionManager.end(con);
+            db.closeConnection(con);
+        }
+    }
+    
     public List<QuotationPreparationBean> getQuotationPreparationItems(
             QuotationPreparationBean bean) {
 

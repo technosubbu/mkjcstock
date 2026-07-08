@@ -40,7 +40,16 @@ public class QuotationPreparationBean {
 	private String blockname;
 	private String floorname;
 	private String roomnumber;
+	private String staffname;
 	
+	
+	
+	public String getStaffname() {
+		return staffname;
+	}
+	public void setStaffname(String staffname) {
+		this.staffname = staffname;
+	}
 	public String[] getQupripidvalues() {
 		return qupripidvalues;
 	}

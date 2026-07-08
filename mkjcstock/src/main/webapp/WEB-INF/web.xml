@@ -1013,5 +1013,39 @@
     <servlet-name>AddPrepItemMovedtoQuote</servlet-name>
     <url-pattern>/portal/AddPrepItemMovedtoQuote</url-pattern>
   </servlet-mapping>
+      
+   <servlet>
+    <description></description>
+    <display-name>DeleteAlrPrepQuoteItemDetails</display-name>
+    <servlet-name>DeleteAlrPrepQuoteItemDetails</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.accounts.quoteprep.DeleteAlrPrepQuoteItemDetails</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>DeleteAlrPrepQuoteItemDetails</servlet-name>
+    <url-pattern>/portal/DeleteAlrPrepQuoteItemDetails</url-pattern>
+  </servlet-mapping>
+    
+  <servlet>
+    <description></description>
+    <display-name>GeneratePreparedQuotationReport</display-name>
+    <servlet-name>GeneratePreparedQuotationReport</servlet-name>
+    <servlet-class>com.mkjcstock.export.pdf.preparedquotation.GeneratePreparedQuotationReport</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>GeneratePreparedQuotationReport</servlet-name>
+    <url-pattern>/portal/GeneratePreparedQuotationReport</url-pattern>
+  </servlet-mapping>
+  
+  
+  <servlet>
+    <description></description>
+    <display-name>GetQuotationRegisterInfoDetails</display-name>
+    <servlet-name>GetQuotationRegisterInfoDetails</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.accounts.quoteprep.GetQuotationRegisterInfoDetails</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>GetQuotationRegisterInfoDetails</servlet-name>
+    <url-pattern>/portal/GetQuotationRegisterInfoDetails</url-pattern>
+  </servlet-mapping>
    
 </web-app>

@@ -466,7 +466,7 @@ if(cokname==null)
                 </a>
                 </li>
                 
-                <li class="nav-item" id="pricelistcompare">
+                <li class="nav-item" id="pricelistco1mpare">
                 <a href="#" class="nav-link">
                     <i class="far fa-circle nav-icon"></i>
                   <p>PRICE LIST COMPARISON</p>

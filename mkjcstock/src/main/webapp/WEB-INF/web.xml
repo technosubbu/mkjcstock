@@ -1035,8 +1035,7 @@
     <servlet-name>GeneratePreparedQuotationReport</servlet-name>
     <url-pattern>/portal/GeneratePreparedQuotationReport</url-pattern>
   </servlet-mapping>
-  
-  
+    
   <servlet>
     <description></description>
     <display-name>GetQuotationRegisterInfoDetails</display-name>
@@ -1046,6 +1045,17 @@
   <servlet-mapping>
     <servlet-name>GetQuotationRegisterInfoDetails</servlet-name>
     <url-pattern>/portal/GetQuotationRegisterInfoDetails</url-pattern>
+  </servlet-mapping>
+   
+   <servlet>
+    <description></description>
+    <display-name>PrepQuoteExcel</display-name>
+    <servlet-name>PrepQuoteExcel</servlet-name>
+    <servlet-class>com.mkjcstock.export.excel.general.prepquotation.PrepQuoteExcel</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>PrepQuoteExcel</servlet-name>
+    <url-pattern>/portal/PrepQuoteExcel</url-pattern>
   </servlet-mapping>
    
 </web-app>

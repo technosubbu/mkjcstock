@@ -41,9 +41,22 @@ public class QuotationPreparationBean {
 	private String floorname;
 	private String roomnumber;
 	private String staffname;
+	private String purposeofroom;
+	private String quantity;
 	
 	
-	
+	public String getQuantity() {
+		return quantity;
+	}
+	public void setQuantity(String quantity) {
+		this.quantity = quantity;
+	}
+	public String getPurposeofroom() {
+		return purposeofroom;
+	}
+	public void setPurposeofroom(String purposeofroom) {
+		this.purposeofroom = purposeofroom;
+	}
 	public String getStaffname() {
 		return staffname;
 	}

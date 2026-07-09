@@ -135,35 +135,16 @@
 			<div class="card">
 				<div class="card-header">
 					<h3 class="card-title">Detailed Quotation Register</h3>
-
-					<!-- <div class="card-tools">
-<div class="col" id="adddept">
-    <button type="button" class="btn btn-light" onclick="downacayearreport()">
-                    <i class="fas fa-file-pdf"></i> 
-                  PDF
-       </button>
-</div>
-</div>
-            <div class="card-tools">
-<div class="col" id="adddept">
-    <button type="button" class="btn btn-light" id="downloadacademicyearExcel">
-                    <i class="fas fa-file-excel"></i> 
-                    EXCEL
-                  
-       </button>
-       
-</div>
-</div>  -->
 					
-
 					<div class="card-tools">
-						<div class="col" id="adddept">
+						<div class="col">
 							<button type="button" class="btn btn-light"
-								onclick="downquotere3port()">
-								<i class="fas fa-file-pdf"></i> excel
+								id="downprepquoteexcel">
+								<i class="fas fa-file-excel"></i> Detailed Report
 							</button>
 						</div>
 					</div>
+									
 
 					<div class="card-tools">
 						<div class="col">
@@ -332,7 +313,6 @@
 								style="color: red; font-size: 14px; font-weight: bold; margin-top: 5px; display: none;">
 								Invalid file type! Please select a PDF file only.</div>
 						</div>
-
 
 						<div class="form-group">
 							<label for="description">DESCRIPTION <span>**</span></label>

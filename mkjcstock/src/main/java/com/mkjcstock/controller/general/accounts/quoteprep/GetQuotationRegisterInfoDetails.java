@@ -21,7 +21,6 @@ public class GetQuotationRegisterInfoDetails extends HttpServlet {
 	final static Logger log = LogManager.getLogger(GetQuotationRegisterInfoDetails.class);
 
 	private QuotationRegisterService service = new QuotationRegisterService();
-
 	public GetQuotationRegisterInfoDetails() {
 		super();
 	}

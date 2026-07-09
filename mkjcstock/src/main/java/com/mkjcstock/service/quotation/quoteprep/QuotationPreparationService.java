@@ -33,6 +33,10 @@ public List<QuotationPreparationBean> getAllQuotePreparationNumberlist(Quotation
 	return bd.getAllQuotePreparationNumberlist(bbean);
 }
 
+public List<QuotationPreparationBean> getAllQuotePreparationNumberReport()
+{
+	return bd.getAllQuotePreparationNumberReport();
+}
 
 public List<QuotationPreparationBean> getQuotationItemProperties(String qupreid) {
     return bd.getQuotationItemProperties(qupreid);

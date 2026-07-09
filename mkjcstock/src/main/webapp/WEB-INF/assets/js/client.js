@@ -4695,7 +4695,6 @@ function dchecktotalamount(amount) {
 	let gramvalue;
 	let calculations;
 	let finalstockvalue;
-
 	let itemid = $('#hidden-itemid').val();
 	let stockValue = $('#stockvalue').val();
 	let unit = $('#unitLabel').text();
@@ -4705,7 +4704,6 @@ function dchecktotalamount(amount) {
 	function isEmpty(v) {
 		return v === undefined || v === null || v === '' || v === 'null' || Number(v) === 0;
 	}
-
 	// clear previous highlights
 	$('.green-border').removeClass('green-border');
 
@@ -4716,7 +4714,6 @@ function dchecktotalamount(amount) {
 		{ val: stockValue, id: '#stockvalue', msg: 'Enter valid stock unit with quantity' },
 
 	];
-
 	// loop and validate
 	for (const check of checks) {
 		if (isEmpty(check.val)) {
@@ -4728,40 +4725,33 @@ function dchecktotalamount(amount) {
 			$('html, body').animate({
 				scrollTop: $el.offset().top - 100 // adjust offset for header
 			}, 400);
-
 			return false; // stop validation here
 		}
 	}
 
 	// === If validations pass ===
 	$('#radiobutton, #stockvalue, #ratevalue').removeClass('green-border');
-
 	let convertstockvalue = parseFloat(stockValue);
 	let amountval = parseFloat(amount);
 
 	if (unit === 'gms') {
 		gramvalue = (convertstockvalue / 1000).toFixed(3);
 		calculations = gramvalue * amountval;
-
 	}
 	else {
 		calculations = convertstockvalue * amountval;
 	}
-
 	finalstockvalue = calculations;
 	let ratevalue = parseFloat(rate);
 	// $('#totamt').val(calculations);
 
 	if (ratevalue === 0.0 || rate === null || rate === "") {
 		$('#totamt').val("0");
-
 	}
 	else {
 		$('#totamt').val(calculations.toFixed(2));
-
 	}
 }
-
 
 $(document).ready(function() {
 	// Targets the specific ID on mouse entering and leaving
@@ -4805,14 +4795,12 @@ $(document)
 					            </td>
 					        </tr>
 					    `;
-
 				});
 
 				html += '</tbody></table>';
 
 				$("#propertyContainer").html(html);
 			},
-
 			error: function(xhr, status, error) {
 				if (xhr.status === 403) {
 					alert("Security Error: You are not authorized.");
@@ -5289,7 +5277,6 @@ function viewprepquotelist() {
 }
 
 function prevofquoteprep(value) {
-
     var depid = value;
     $.ajax({
         url: "portal/UpdateAcademicFileHandler",
@@ -5298,8 +5285,7 @@ function prevofquoteprep(value) {
             page: "quoteprepareditemview",
             upacaid: depid
         },
-      
-		success:function(data){
+      success:function(data){
 		    $("#updateusercontent").empty();
 		    $("#updateusercontent").append(data);
 		    $("#viewquotationprep-modal").modal("show");
@@ -5314,7 +5300,6 @@ function prevofquoteprep(value) {
 }
 
 function delalreadyprepitem(id) {
-	
 	if (confirm("Are you sure?, Do you want to delete this?")) {
 		let qupreid=id;
 			$.ajax({
@@ -5325,7 +5310,10 @@ function delalreadyprepitem(id) {
 					qupreid: qupreid,
 					},
 				success: function(data) {
-					$('.content-wrapper').html(data);
+					/*$('.content-wrapper').html(data);*/
+					$('.modal.show').one('hidden.bs.modal', function () {
+					       $('.content-wrapper').html(data);
+					   }).modal('hide');
 				},
 				error: function(xhr) {
 					if (xhr.status == 403) {
@@ -5336,13 +5324,11 @@ function delalreadyprepitem(id) {
 				}
 			});
 		}
-	
 	return false;
 }
 
 function downindiquotereg(value) {
 	let qureid=value;
-	
 	$.ajax({
 		url: "GeneratePreparedQuotationReport",
 		type: "GET",
@@ -5376,10 +5362,8 @@ function downindiquotereg(value) {
 }
 
 function getquoteindividetails() {
-
 	let acayearid = $('#tacayr').val();
 	let depid = $('#tgetdept').val();
-
 	// Runs if either acayearid OR depid has a value
 	if (acayearid || depid) {
 		console.log("Proceeding with available filters...");
@@ -5413,6 +5397,38 @@ function loadallquotedetails() {
 		}
 	});
 }
+
+$(document).ready(function() {
+	$('#downprepquoteexcel').click(function() {
+		window.location.href = contextPath + '/portal/PrepQuoteExcel';
+	});
+});
+
+$(document).ready(function() {
+	// Standardized delegated event unbinding to prevent memory leaks or dual triggers
+	$(document).off("click", "#pricelistcompare").on("click", "#pricelistcompare", function(e) {
+		e.preventDefault();
+
+		$.ajax({
+			url: "portal/JSPFileHandler",
+			type: "GET",
+			data: { page: "quotepreparation" },
+			dataType: "html", // Best Practice: Explicitly tell jQuery to expect HTML text back
+			success: function(result) {
+				$(".content-wrapper").html(result);
+			},
+			error: function(xhr, status, error) {
+				if (xhr.status === 403) {
+					alert("Security Error: You are not authorized.");
+				} else if (xhr.status === 404) {
+					alert("Error: The requested page could not be found.");
+				} else {
+					alert("An unexpected error occurred. Please try again.");
+				}
+			}
+		});
+	});
+});
 
 $(document).ready(function() {
 	$(document).off("click", "#villageortown").on("click", "#villageortown", function(e) {
@@ -9059,12 +9075,10 @@ function setdateandtimeforstaffattendance() {
 }
 
 $(document).ready(function() {
-
 	// Real-time row coloring based on dropdown selection
 	$('#tbodyid').on('change', 'select.stafat', function() {
 		let row = $(this).closest('tr');
 		let value = $(this).val().toLowerCase();
-
 		if (value === 'absent') {
 			row.css('background-color', '#f8d7da'); // red
 		} else if (value === 'ot') {
@@ -9073,13 +9087,9 @@ $(document).ready(function() {
 			row.css('background-color', ''); // default
 		}
 	});
-
 });
 
-
 function openaddstaffattendance() {
-
-
 	$('#hiddendate').val();
 	$('#hiddensession').val();
 
@@ -9159,7 +9169,7 @@ window.addstaffattendancedetails = function() {
 	});
 
 	if (mappedData.length === 0) {
-		alert("⚠️ Please select at least one staff and choose attendance.");
+		alert("Please select at least one staff and choose attendance.");
 		return false;
 	}
 

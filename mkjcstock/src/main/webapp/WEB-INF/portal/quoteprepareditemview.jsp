@@ -46,22 +46,14 @@ String qureid = (String) request.getAttribute("upacaid");
 String finalTotal="";
 if (qureid == null)
 	qureid = request.getParameter("upacaid");
-
 QuotationPreparationBean headerBean = null;
 List<QuotationPreparationBean> itemList = new ArrayList<>();
-
 if (qureid != null && !qureid.trim().isEmpty()) {
-
 	QuotationPreparationService service = new QuotationPreparationService();
-
 	QuotationPreparationBean bean = new QuotationPreparationBean();
-
 	bean.setQureid(qureid);
-
 	headerBean = service.getQuotationPreparationHeader(bean);
-
 	itemList = service.getQuotationPreparationItems(bean);
-
 }
 %>
 
@@ -163,36 +155,24 @@ if (qureid != null && !qureid.trim().isEmpty()) {
 
 					<%
 					int sl = 1;
-
 					double grand = 0;
-
 					for (QuotationPreparationBean b : itemList) {
-
 						double amt = 0;
-
 						try {
-
 							amt = Double.parseDouble(b.getTotalamount().replace("Rs.", "").replace(",", "").trim());
-
 						} catch (Exception e) {
 						}
-
 						grand += amt;
 						finalTotal=NumberUtil.toRsString(new BigDecimal(grand));
 					%>
 
 					<tr>
-
 						<td class="text-center"><%=sl++%></td>
-
 						<td><strong><%=b.getGenitemname()%></strong></td>
-
 						<%-- <td class="specification"><%=b.getGenitemproperty() == null ? "-" : b.getGenitemproperty().replace(",", "<br>")%></td> --%>
 						<td class="specification"><%=b.getGenitemproperty() == null ? "-" : b.getGenitemproperty()%></td>
 						<td class="text-center"><%=b.getTotalquantity()%></td>
-
 						<td class="text-right"><%=b.getUnitprice()%></td>
-
 						<td class="text-right"><%=b.getTotalamount()%></td>
 					<td class="text-right">
 					<button class="btn btn-warning" id="<%=b.getQupreid()%>"
@@ -201,46 +181,25 @@ if (qureid != null && !qureid.trim().isEmpty()) {
 							</button>
 					</td>
 					</tr>
-
-					<%
-}
-%>
-
+					<%}%>
 				</tbody>
-
 				<tfoot>
-
 					<tr>
-
 						<th colspan="5" class="text-right">Grand Total</th>
-
 						<th class="text-right"><%= finalTotal%>
-
 						</th>
-
 					</tr>
-
 				</tfoot>
-
 			</table>
-
 		</div>
-
 	</div>
 
 	<%
 	} else {
 	%>
-
 	<div class="alert alert-warning">
-
 		<b>No quotation preparation found.</b> <br> Qureid :
 		<%=qureid%>
-
 	</div>
-
-	<%
-}
-%>
-
+	<%}%>
 </div>

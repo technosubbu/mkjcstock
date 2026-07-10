@@ -97,20 +97,18 @@ public class VendorProfileDao {
 	}
 
 	public List<VendorProfileBean> getAllBusinessNamelist(VendorProfileBean bb) {
-
 		List<VendorProfileBean> baseClasses = new ArrayList<>();
 		StringBuilder sqlBuilder = new StringBuilder("select vdrid,businessname,ownername,address,"
 										+ "gstno,pancard,contactno,contactperson,contperconta,"
 										+ "description,status,builogo,username,createdat,emailid from vendorprofile");
 		List<String> conditions = new ArrayList<>();
 		List<Object> parameters = new ArrayList<>();
-
 		if (bb != null) {
 			if (bb.getVdrid()!= null && !bb.getVdrid().isEmpty()) {
 				conditions.add("vdrid = ?");
 				parameters.add(bb.getVdrid());
 			}
-			
+
 			if (bb.getBusinessname() != null && !bb.getBusinessname().isEmpty()) {
 				conditions.add("businessname = ?");
 				parameters.add(bb.getBusinessname());
@@ -120,7 +118,6 @@ public class VendorProfileDao {
 				conditions.add("status = ?");
 				parameters.add(bb.getStatus());
 			}
-			
 			if (bb.getGstno() != null && !bb.getGstno().isEmpty()) {
 				conditions.add("gstno = ?");
 				parameters.add(bb.getGstno());

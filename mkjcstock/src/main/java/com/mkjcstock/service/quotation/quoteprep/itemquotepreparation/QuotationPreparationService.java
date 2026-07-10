@@ -46,6 +46,33 @@ public class QuotationPreparationService {
     }
     
     
+    public List<QuotationPreparationBean> getAllQuotePreparationNumberDetails(QuotationPreparationBean bb) {
+
+        Connection con = null;
+
+        try {
+            con = db.getconnection();
+
+            TransactionManager.begin(con);
+
+            List<QuotationPreparationBean> list =
+                    dao.getAllQuotePreparationNumberDetails(bb);
+
+            TransactionManager.commit(con);
+
+            return list;
+
+        } catch (Exception e) {
+
+            TransactionManager.rollback(con);
+            return null;
+
+        } finally {
+
+            TransactionManager.end(con);
+            db.closeConnection(con);
+        }
+    }
     
     public boolean movePreparedItemsToQuotation(List<QuotationPreparationBean> quotationList) {
 

@@ -199,7 +199,7 @@ public class QuotationPreparationDao {
 		        "SELECT qp.qupre AS quote_prep_id,qr.datevalue AS prep_date, qp.acadid AS acadid,qr.qureid, " // Added explicit aliases for safety
 		      + "qp.totalquantity AS quantity, qp.unitprice AS unit_price, qp.totalamount AS line_total,qr.quotationno , "
 		      + "qp.username AS prepared_by, qp.description AS prep_description, qp.status AS prep_status, "
-		      + "qp.depid AS depid, qp.genitemid AS genitemid, ac.academicyear AS academic_year,"
+		      + "qp.depid AS depid, qp.genitemid AS genitemid, ac.academicyear AS academic_year,gi.photo,"
 		      + "d.departmentname AS department_name, "
 		      + "gi.genitem AS item_name, gi.photo AS item_photo, "
 		      + "GROUP_CONCAT(qpp.propvalue SEPARATOR ', ') AS item_properties " 
@@ -286,7 +286,7 @@ public class QuotationPreparationDao {
 		                currentBb.setUnitprice(NumberUtil.toRsString(rs.getBigDecimal("unit_price")));
 		                currentBb.setTotalquantity(rs.getString("quantity"));
 		                currentBb.setQuotationno(rs.getString("qr.quotationno"));
-		                
+		                currentBb.setPhoto(rs.getString("gi.photo"));
 		                baseClasses.add(currentBb);
 		            }
 		        }

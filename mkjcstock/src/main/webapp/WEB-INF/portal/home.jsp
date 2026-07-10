@@ -451,7 +451,7 @@ if(cokname==null)
               </p>
             </a>
             
-            <ul class="nav nav-treeview">
+           <ul class="nav nav-treeview">
            <li class="nav-item" id="quoteregister">
                 <a href="#" class="nav-link">
                     <i class="far fa-circle nav-icon"></i>
@@ -466,10 +466,10 @@ if(cokname==null)
                 </a>
                 </li>
                 
-                <li class="nav-item" id="pricelistco1mpare">
+                <li class="nav-item" id="pricelistprep">
                 <a href="#" class="nav-link">
                     <i class="far fa-circle nav-icon"></i>
-                  <p>PRICE LIST COMPARISON</p>
+                  <p>PRICE LIST PREPARATION</p>
                 </a>
                 </li>
             </ul>
@@ -545,8 +545,6 @@ if(cokname==null)
   
 </script>
 <script src="<%= request.getContextPath() %>/assets/js/bootstrap.bundle.min.js"></script>
-
-
 <script src="<%= request.getContextPath() %>/assets/js/jquery.dataTables.min.js"></script>
 <script src="<%= request.getContextPath() %>/assets/js/dataTables.bootstrap4.min.js"></script>
 <script src="<%= request.getContextPath() %>/assets/js/dataTables.responsive.min.js"></script>
@@ -564,6 +562,7 @@ if(cokname==null)
 <script src="<%= request.getContextPath() %>/assets/js/jquery-validation/jquery.validate.min.js" type="text/javascript"></script>
 <script src="<%= request.getContextPath() %>/assets/js/jquery-validation/additional-methods.js" type="text/javascript"></script>
 <script src="<%= request.getContextPath() %>/assets/js/form-validation.js" type="text/javascript"></script>
+
 <script src="<%= request.getContextPath() %>/assets/js/client.js" type="text/javascript"></script>
 
 

@@ -2768,7 +2768,7 @@ $(function() {
 								        `);
 			},
 			error: function() {
-				alert("Failed to load floors");
+				alert("Failed to load user photos");
 			}
 		});
 	});
@@ -4180,8 +4180,6 @@ function delvndrprfyl(id) {
 $(function() {
 
 	$(document).on('change', '.getroombasflorblk', function() {
-
-
 		const blockid = $('#blockname').val();
 		const floid = $('#floorname').val();
 		// Reset dependent dropdown
@@ -4277,8 +4275,10 @@ function getquoteno() {
 	});
 }
 
-$(function() {
-	$(document).on('change', '.getquotenoincr', function() {
+$(document)
+	.off('change', '.getquotenoincr')
+	.on('change', '.getquotenoincr', function(e) {
+		e.preventDefault();
 		const deptid = $('#deptvalue').val();
 		// Reset dependent dropdown
 		$('#gquoteno').val('Loading');
@@ -4303,7 +4303,7 @@ $(function() {
 			}
 		});
 	});
-});
+
 
 
 function addquotationfile() {
@@ -4638,7 +4638,6 @@ function downquotereport() {
 		}
 	});
 }
-
 
 function vendorprofiledown() {
 	console.log("Button clicked!"); // Check if this logs
@@ -5049,7 +5048,7 @@ function itemsaveRow(btn) {
 			$('.content-wrapper').html(data);
 		},
 		error: function() {
-		alert("Unable to update.");
+			alert("Unable to update.");
 		}
 	});
 }
@@ -5139,7 +5138,7 @@ function delquoitemprop(qupre) {
 }
 
 function viewgenitempropdetails(value) {
-var qupreid = $(value).data("qupreid");
+	var qupreid = $(value).data("qupreid");
 	var depid = qupreid;
 	alert(depid);
 	$.ajax({
@@ -5167,18 +5166,18 @@ var qupreid = $(value).data("qupreid");
 }
 
 function addquoteitemtoquoteregis() {
-	
-	let qureidvalue=$('#qureidvalue').val();
+
+	let qureidvalue = $('#qureidvalue').val();
 	var selectedItems = [];
-	    $(".checkvalue:checked").each(function () {
-	        selectedItems.push($(this).val());
-	    });
-	    if (selectedItems.length == 0) {
-	        alert("Please select at least one item.");
-	        return;
-	    }
-	
-		alert("You have selected "+selectedItems.length+ " items");
+	$(".checkvalue:checked").each(function() {
+		selectedItems.push($(this).val());
+	});
+	if (selectedItems.length == 0) {
+		alert("Please select at least one item.");
+		return;
+	}
+
+	alert("You have selected " + selectedItems.length + " items");
 
 	// Remove error borders from everything before starting validation
 	$('#qureidvalue, #checkidvalue').removeClass('green-border');
@@ -5189,15 +5188,15 @@ function addquoteitemtoquoteregis() {
 		$('#qureidvalue').addClass('green-border');
 		return false;
 	}
-	else if (selectedItems .length === 0) {
+	else if (selectedItems.length === 0) {
 		$('#checkidvalue').addClass('green-border');
 		$('#qureidvalue').removeClass('green-border');
 		alert("Select appropriate items to move on concern quotation");
 		return false;
 	}
-		// --- All Checks Passed, Submit AJAX ---
+	// --- All Checks Passed, Submit AJAX ---
 	let requestData = {
-		qureidvalue:qureidvalue,
+		qureidvalue: qureidvalue,
 		selectedItems: selectedItems
 	};
 
@@ -5277,62 +5276,62 @@ function viewprepquotelist() {
 }
 
 function prevofquoteprep(value) {
-    var depid = value;
-    $.ajax({
-        url: "portal/UpdateAcademicFileHandler",
-        type: "POST",
-        data: {
-            page: "quoteprepareditemview",
-            upacaid: depid
-        },
-      success:function(data){
-		    $("#updateusercontent").empty();
-		    $("#updateusercontent").append(data);
-		    $("#viewquotationprep-modal").modal("show");
+	var depid = value;
+	$.ajax({
+		url: "portal/UpdateAcademicFileHandler",
+		type: "POST",
+		data: {
+			page: "quoteprepareditemview",
+			upacaid: depid
 		},
-        error: function (xhr, status, error) {
-            console.log("AJAX Error");
-            console.log("Status :", status);
-            console.log("Error :", error);
-            console.log("Response :", xhr.responseText);
-        }
-    });
+		success: function(data) {
+			$("#updateusercontent").empty();
+			$("#updateusercontent").append(data);
+			$("#viewquotationprep-modal").modal("show");
+		},
+		error: function(xhr, status, error) {
+			console.log("AJAX Error");
+			console.log("Status :", status);
+			console.log("Error :", error);
+			console.log("Response :", xhr.responseText);
+		}
+	});
 }
 
 function delalreadyprepitem(id) {
 	if (confirm("Are you sure?, Do you want to delete this?")) {
-		let qupreid=id;
-			$.ajax({
-				type: "POST",
-				url: "portal/DeleteAlrPrepQuoteItemDetails",
-				traditional: true, // Important for sending arrays
-				data: {
-					qupreid: qupreid,
-					},
-				success: function(data) {
-					/*$('.content-wrapper').html(data);*/
-					$('.modal.show').one('hidden.bs.modal', function () {
-					       $('.content-wrapper').html(data);
-					   }).modal('hide');
-				},
-				error: function(xhr) {
-					if (xhr.status == 403) {
-						alert("Security Error: You are not authorized.");
-					} else {
-						alert("An unexpected error occurred.");
-					}
+		let qupreid = id;
+		$.ajax({
+			type: "POST",
+			url: "portal/DeleteAlrPrepQuoteItemDetails",
+			traditional: true, // Important for sending arrays
+			data: {
+				qupreid: qupreid,
+			},
+			success: function(data) {
+				/*$('.content-wrapper').html(data);*/
+				$('.modal.show').one('hidden.bs.modal', function() {
+					$('.content-wrapper').html(data);
+				}).modal('hide');
+			},
+			error: function(xhr) {
+				if (xhr.status == 403) {
+					alert("Security Error: You are not authorized.");
+				} else {
+					alert("An unexpected error occurred.");
 				}
-			});
-		}
+			}
+		});
+	}
 	return false;
 }
 
 function downindiquotereg(value) {
-	let qureid=value;
+	let qureid = value;
 	$.ajax({
 		url: "GeneratePreparedQuotationReport",
 		type: "GET",
-		data: {qureid:qureid}, // No date parameters are needed
+		data: { qureid: qureid }, // No date parameters are needed
 		// CRITICAL FIX: Direct the browser to parse the server data as binary, not text
 		xhr: function() {
 			var xhr = new window.XMLHttpRequest();
@@ -5406,13 +5405,13 @@ $(document).ready(function() {
 
 $(document).ready(function() {
 	// Standardized delegated event unbinding to prevent memory leaks or dual triggers
-	$(document).off("click", "#pricelistcompare").on("click", "#pricelistcompare", function(e) {
+	$(document).off("click", "#pricelistprep").on("click", "#pricelistprep", function(e) {
 		e.preventDefault();
 
 		$.ajax({
 			url: "portal/JSPFileHandler",
 			type: "GET",
-			data: { page: "quotepreparation" },
+			data: { page: "quotepricelistprep" },
 			dataType: "html", // Best Practice: Explicitly tell jQuery to expect HTML text back
 			success: function(result) {
 				$(".content-wrapper").html(result);
@@ -5429,6 +5428,180 @@ $(document).ready(function() {
 		});
 	});
 });
+
+$(document)
+	.off('change', '.getvendorprofiledetails')
+	.on('change', '.getvendorprofiledetails', function(e) {
+		e.preventDefault();
+		const vendorid = $('#prlvendorlist option:selected').val();
+		if (!vendorid) {
+			alert("Please select which vendor details you need to enter");
+			$('#prlvendorlist').addClass('green-border');
+			return;
+		}
+		$.ajax({
+			url: 'portal/VendorIDBasedDetails',
+			type: 'GET',
+			dataType: 'json',
+			data: {
+				stockuserid: vendorid
+			},
+			success: function(data) {
+				const photo = data[0].builogo;
+				const businame = data[0].businessname;
+				const contactno = data[0].contactPersonContactno;
+				const gstno = data[0].gstno;
+
+				$('#photoget1').html(`<img src="VendorPrfylImgDelivery?file=${photo}"
+								                 class="business-logo"
+								                 alt="business-logo" style="width:80px;height:100px;">
+								        `);
+				$('#businame').html(`<span class="text-danger font-weight-bold">${businame}</span>`);
+				$('#conpern').html(`<span class="text-danger font-weight-bold">${contactno}</span>`);
+				$('#plgstno').html(`<span class="text-danger font-weight-bold">${gstno}</span>`);
+			},
+			error: function() {
+				alert("Failed to load Business logo");
+			}
+		});
+	});
+
+$(document)
+	.off('change', '.getquoteprepvalue')
+	.on('change', '.getquoteprepvalue', function(e) {
+
+		e.preventDefault();
+
+		const qupreid = $('#plqouteno').val();
+
+		if (!qupreid) {
+			alert("Please select quotation number");
+			$('#plqouteno').addClass('green-border');
+			return;
+		}
+		$('#plqouteno').removeClass('green-border');
+		$.ajax({
+			url: 'portal/GetQuoteNoBasGenItemDetails',
+			type: 'GET',
+			dataType: 'json',
+			data: {
+				getqureid: qupreid
+			},
+			success: function(data) {
+				$('#plgenitemva').empty();
+				$('#plgenitemva').append('<option value="">Select Item</option>');
+
+				$.each(data, function(index, item) {
+					$('#plgenitemva').append(
+						`<option value="${item.qupreid}">
+							${item.genitemname}
+							</option>`
+					);
+				});
+
+			},
+
+			error: function(xhr, status, error) {
+				console.log(xhr.responseText);
+				alert("Failed to load Prepared Generic Item List");
+			}
+		});
+
+	});
+
+$(document)
+	.off('change', '.getprepgeniteminfo')
+	.on('change', '.getprepgeniteminfo', function(e) {
+		e.preventDefault();
+		const qupreid = $('#plgenitemva option:selected').val();
+
+		if (!qupreid) {
+			alert("Please select which vendor details you need to enter");
+			$('#plgenitemva').addClass('green-border');
+			return;
+		}
+		$('#plgenitemva').removeClass('green-border');
+		$.ajax({
+			url: 'portal/GetQuotePrepNoBasGenItemDetails',
+			type: 'GET',
+			dataType: 'json',
+			data: {
+				getqupreid: qupreid
+			},
+			success: function(data) {
+				const photo = data[0].photo;
+				const specification = data[0].genitemproperty|| 'N/A';;
+				
+				//const totalquantity = data[0].totalquantity|| '0.0';;
+				const unitprice = data[0].unitprice|| '0.0';;
+				const totalamount = data[0].totalamount|| '0.0';
+				
+				const totalquantity = data[0].totalquantity || '0.0';
+
+				let qtyParts = totalquantity.trim().split(/\s+/);
+
+				let quantity = qtyParts[0];
+				let oldUnit = qtyParts[1] || '';
+
+				$('#oldquantity').html(`
+				    <span class="badge badge-light text-danger font-weight-bold">
+				        Old Value is = ${quantity} ${oldUnit}
+				    </span>
+				`);
+
+				$('#oldquantity').data('oldunit', oldUnit);
+
+				$('#itempva').html(`<img src="GenericItemImageDelivery?file=${photo}"
+												                 class="business-logo"
+												                 alt="business-logo" style="width:80px;height:100px;">
+												        `);
+
+				
+				$('#specification').html(`
+				    <span class="badge badge-light font-weight-bold w-100 text-left">
+				        ${specification}
+				    </span>
+				`);
+				        
+			
+				$('#oldtotalamt').html(`<span class="badge badge-light text-danger font-weight-bold">Old Value is =${totalamount}</span>`);
+				$('#oldquantity').html(`<span class="badge badge-light text-danger font-weight-bold">Old Value is =${totalquantity}</span>`);
+				$('#oldunitprice').html(`<span class="badge badge-light text-danger font-weight-bold">Old Value is =${unitprice}</span>`);
+			},
+			error: function() {
+				alert("Failed to load Prepared Generic Item List");
+			}
+		});
+	});
+
+	function clearunitamt() {
+
+	    let oldUnit = $('#oldquantity').data('oldunit');
+	    let currentUnit = $('#unitLabel').text().trim();
+
+	    console.log("Old Unit:", oldUnit);
+	    console.log("Current Unit:", currentUnit);
+
+	    if (oldUnit && oldUnit.toLowerCase() !== currentUnit.toLowerCase()) {
+
+	        alert("Unit should be " + oldUnit.toUpperCase());
+
+	        // change prepend back to old unit
+	        $('#unitLabel').text(oldUnit);
+
+	        // select old radio button
+	        $('input[name="qtyUnit"][value="' + oldUnit + '"]')
+	            .prop('checked', true);
+
+	        $('#stockvalue').val('');
+
+	        return false;
+	    }
+
+	    // Same unit
+	    $('#ntotamt').val("0");
+	    $('#nratevalue').val("0");
+	}
 
 $(document).ready(function() {
 	$(document).off("click", "#villageortown").on("click", "#villageortown", function(e) {

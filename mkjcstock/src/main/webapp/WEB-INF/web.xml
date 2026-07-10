@@ -1057,5 +1057,38 @@
     <servlet-name>PrepQuoteExcel</servlet-name>
     <url-pattern>/portal/PrepQuoteExcel</url-pattern>
   </servlet-mapping>
+    
+  <servlet>
+    <description></description>
+    <display-name>VendorIDBasedDetails</display-name>
+    <servlet-name>VendorIDBasedDetails</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.accounts.vendorprofile.VendorIDBasedDetails</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>VendorIDBasedDetails</servlet-name>
+    <url-pattern>/portal/VendorIDBasedDetails</url-pattern>
+  </servlet-mapping>
+      
+   <servlet>
+    <description></description>
+    <display-name>GetQuoteNoBasGenItemDetails</display-name>
+    <servlet-name>GetQuoteNoBasGenItemDetails</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.accounts.quoteprep.GetQuoteNoBasGenItemDetails</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>GetQuoteNoBasGenItemDetails</servlet-name>
+    <url-pattern>/portal/GetQuoteNoBasGenItemDetails</url-pattern>
+  </servlet-mapping>
+      
+   <servlet>
+    <description></description>
+    <display-name>GetQuotePrepNoBasGenItemDetails</display-name>
+    <servlet-name>GetQuotePrepNoBasGenItemDetails</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.accounts.quoteprep.GetQuotePrepNoBasGenItemDetails</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>GetQuotePrepNoBasGenItemDetails</servlet-name>
+    <url-pattern>/portal/GetQuotePrepNoBasGenItemDetails</url-pattern>
+  </servlet-mapping>
    
 </web-app>

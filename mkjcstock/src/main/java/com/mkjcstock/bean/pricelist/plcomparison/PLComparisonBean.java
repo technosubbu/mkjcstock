@@ -2,13 +2,24 @@ package com.mkjcstock.bean.pricelist.plcomparison;
 
 public class PLComparisonBean {
 
-	private String qupreid;
-	
+	private String qplid;
 	private String acadid;
+	private String qureid;
+	private String qupre;
+	private String datevalue;
+	private String depid;
+	private String mrpvalue;
+	private String discount;
+	private String finalamount;
+	private String techspecs;
+	private String pricetype;
+	private String warrentyterms;
+	private String description;
+	private String paymentterms;
+	private String status;
 	private String asusdeid;
 	private String stockusername;
 	private String academicyear;
-	private String depid;
 	private String departmenttype;
 	private String genitemname;
 	private String genitemid;
@@ -18,11 +29,8 @@ public class PLComparisonBean {
 	private String unitprice;
 	private String totalamount;
 	private String propvalue;
-	private String qureid;
 	private String quotationno;
 	private String iadpid;
-	private String status;
-	private String description;
 	private String createdat;
 	private String username;
 	private String prosidlist;
@@ -31,20 +39,16 @@ public class PLComparisonBean {
 	private String prosid;
 	private String stockunit;
 	private String stockqty;
-	private String datevalue;
 	private String qupripid;
 	private String depcode;
 	private String genitemphoto;
-	private String[] qupripidvalues;
-	private String[] propvaluevalues;
 	private String blockname;
 	private String floorname;
 	private String roomnumber;
 	private String staffname;
 	private String purposeofroom;
 	private String quantity;
-	
-	
+		
 	public String getQuantity() {
 		return quantity;
 	}
@@ -63,29 +67,11 @@ public class PLComparisonBean {
 	public void setStaffname(String staffname) {
 		this.staffname = staffname;
 	}
-	public String[] getQupripidvalues() {
-		return qupripidvalues;
-	}
-	public void setQupripidvalues(String[] qupripidvalues) {
-		this.qupripidvalues = qupripidvalues;
-	}
-	public String[] getPropvaluevalues() {
-		return propvaluevalues;
-	}
-	public void setPropvaluevalues(String[] propvaluevalues) {
-		this.propvaluevalues = propvaluevalues;
-	}
 	public String getGenitemphoto() {
 		return genitemphoto;
 	}
 	public void setGenitemphoto(String genitemphoto) {
 		this.genitemphoto = genitemphoto;
-	}
-	public String getQupreid() {
-		return qupreid;
-	}
-	public void setQupreid(String qupreid) {
-		this.qupreid = qupreid;
 	}
 	public String getAcadid() {
 		return acadid;
@@ -284,6 +270,60 @@ public class PLComparisonBean {
 	}
 	public void setRoomnumber(String roomnumber) {
 		this.roomnumber = roomnumber;
+	}
+	public String getQplid() {
+		return qplid;
+	}
+	public void setQplid(String qplid) {
+		this.qplid = qplid;
+	}
+	public String getQupre() {
+		return qupre;
+	}
+	public void setQupre(String qupre) {
+		this.qupre = qupre;
+	}
+	public String getMrpvalue() {
+		return mrpvalue;
+	}
+	public void setMrpvalue(String mrpvalue) {
+		this.mrpvalue = mrpvalue;
+	}
+	public String getDiscount() {
+		return discount;
+	}
+	public void setDiscount(String discount) {
+		this.discount = discount;
+	}
+	public String getFinalamount() {
+		return finalamount;
+	}
+	public void setFinalamount(String finalamount) {
+		this.finalamount = finalamount;
+	}
+	public String getTechspecs() {
+		return techspecs;
+	}
+	public void setTechspecs(String techspecs) {
+		this.techspecs = techspecs;
+	}
+	public String getPricetype() {
+		return pricetype;
+	}
+	public void setPricetype(String pricetype) {
+		this.pricetype = pricetype;
+	}
+	public String getWarrentyterms() {
+		return warrentyterms;
+	}
+	public void setWarrentyterms(String warrentyterms) {
+		this.warrentyterms = warrentyterms;
+	}
+	public String getPaymentterms() {
+		return paymentterms;
+	}
+	public void setPaymentterms(String paymentterms) {
+		this.paymentterms = paymentterms;
 	}
 	
 }

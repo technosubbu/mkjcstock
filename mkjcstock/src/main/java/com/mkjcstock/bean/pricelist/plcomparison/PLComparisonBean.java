@@ -28,6 +28,10 @@ public class PLComparisonBean {
 	private String totalquantity;
 	private String unitprice;
 	private String totalamount;
+	private String filename;
+	private String filepath;
+	private String comparedby;
+	private String checkstatus;
 	private String propvalue;
 	private String quotationno;
 	private String iadpid;
@@ -48,7 +52,40 @@ public class PLComparisonBean {
 	private String staffname;
 	private String purposeofroom;
 	private String quantity;
+	private String vdrid;
+	
+	
 		
+	public String getVdrid() {
+		return vdrid;
+	}
+	public void setVdrid(String vdrid) {
+		this.vdrid = vdrid;
+	}
+	public String getFilename() {
+		return filename;
+	}
+	public void setFilename(String filename) {
+		this.filename = filename;
+	}
+	public String getFilepath() {
+		return filepath;
+	}
+	public void setFilepath(String filepath) {
+		this.filepath = filepath;
+	}
+	public String getComparedby() {
+		return comparedby;
+	}
+	public void setComparedby(String comparedby) {
+		this.comparedby = comparedby;
+	}
+	public String getCheckstatus() {
+		return checkstatus;
+	}
+	public void setCheckstatus(String checkstatus) {
+		this.checkstatus = checkstatus;
+	}
 	public String getQuantity() {
 		return quantity;
 	}

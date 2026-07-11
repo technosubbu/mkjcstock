@@ -3,10 +3,6 @@
 <%@page
 	import="com.mkjcstock.service.general.accounts.vendorprofile.VendorProfileService"%>
 <%@page
-	import="com.mkjcstock.bean.quotation.register.QuotationRegisterBean"%>
-<%@page
-	import="com.mkjcstock.service.quotation.quotationregister.QuotationRegisterService"%>
-<%@page
 	import="com.mkjcstock.bean.quotation.quoteprep.QuotationPreparationBean"%>
 <%@page
 	import="com.mkjcstock.service.quotation.quoteprep.QuotationPreparationService"%>
@@ -105,7 +101,7 @@ table {
 	border-left: 4px solid #17a2b8;
 	border-radius: 4px;
 	padding: 6px 10px;
-	font-size: 11px;
+	font-size: 14px;
 }
 
 .spec-box strong {
@@ -128,10 +124,11 @@ table {
 	background: #fff;
 	color: #000 !important;
 }
+
 #specification .badge {
-    white-space: normal;
-    word-break: break-word;
-    line-height: 2;
+	white-space: normal;
+	word-break: break-word;
+	line-height: 2;
 }
 </style>
 </head>
@@ -155,7 +152,6 @@ table {
 		}
 	}
 	%>
-	<%-- 	<% GstBillingBean gst = (GstBillingBean) request.getAttribute("gstBean");%> --%>
 	<%
 	String datevalue = (String) (request.getAttribute("udatevalue") != null
 			? request.getAttribute("udatevalue")
@@ -265,39 +261,8 @@ table {
 			<div class="card">
 				<div class="card-header">
 					<h3 class="card-title">
-						<b>Quotation Preparation</b>
+						<b>Price List Preparation</b>
 					</h3>
-
-					<!-- 
-            <div class="card-tools">
-<div class="col" id="adddept">
-    <button type="button" class="btn btn-light" id="downloadacademicyearExcel">
-                    <i class="fas fa-file-excel"></i> 
-                    EXCEL
-                  
-       </button>
-       
-</div>
-</div>  -->
-
-					<!-- <div class="card-tools">
-<div class="col" id="adddept">
-    <button type="button" class="btn btn-light" onclick="downpdfquotprep()">
-                    <i class="fas fa-file-pdf"></i> 
-                  PDF
-       </button>
-</div>
-</div> -->
-
-					<!-- <div class="card-tools">
-<div class="col" id="adddept">
-    <button type="button" class="btn btn-primary" data-toggle="modal" 
-    data-target="#adddept-modal">
-                    <i class="fas fa-plus"></i> Add
-                  </button>
-</div>
-</div> -->
-
 					<div class="card-tools">
 						<div class="col" id="adddept">
 							<button type="button" class="btn btn-default"
@@ -315,7 +280,7 @@ table {
 	</div>
 	<div class="row">
 
-		<div class="col-lg-5">
+		<div class="col-12">
 			<!--    <div class="col-md-6 mx-auto"> -->
 			<div class="card card-info" id="billentrycard">
 				<div class="card-header">
@@ -325,11 +290,19 @@ table {
 				<!-- /.card-header -->
 				<div class="card-body table-responsive">
 					<form autocomplete="off">
-						<div class="row">
+						
 							<div class="card col-12">
 								<div class="card-body">
 									<div class="row">
-										<div class="col-6">
+										<div class="col-3">
+											<div class="form-group">
+												<label for="datevalue">Date</label> <input
+													class="form-control" type="date" id="datevalue"
+													name="datevalue" value="" />
+											</div>
+										</div>
+
+										<div class="col-4">
 											<div class="form-group">
 												<label for="pracayr">Academic Year<span>**</span></label> <select
 													class="form-control" id="pracayr" name="pracayr">
@@ -351,11 +324,12 @@ table {
 												</select>
 											</div>
 										</div>
-										<div class="col-6">
+
+										<div class="col-5">
 											<div class="form-group">
 												<label for="prltgetdept">Departments</label> <select
-													class="form-control" id="prltgetdept" name="prltgetdept"
-													required>
+													class="form-control getdepquoteno" id="prltgetdept"
+													name="prltgetdept" required>
 													<option value="">Select Any One</option>
 													<%
 													DepartmentSettingsService depService = new DepartmentSettingsService();
@@ -377,141 +351,240 @@ table {
 												</select>
 											</div>
 										</div>
+
+									</div>
+								</div>
+							</div>
+					</form>
+				
+
+
+				<div class="row">
+					<div class="col-6">
+						<div class="card card-info">
+						<div class="card-header">
+												<h6 class="card-title"><b>Vendor Details</b></h6>
+											</div>
+							<div class="card-body">
+								<div class="col-12">
+									<label for="prlvendorlist">Vendor List</label> <select
+										class="form-control getvendorprofiledetails"
+										id="prlvendorlist" name="prlvendorlist" required>
+										<option value="">Select Any One</option>
+										<%
+										VendorProfileService vdrService = new VendorProfileService();
+										VendorProfileBean vBean = new VendorProfileBean();
+										List<VendorProfileBean> vdrBean = vdrService.getFilterBasedBusinessNameList(vBean);
+										Iterator<VendorProfileBean> vdrItrBean = vdrBean.listIterator();
+										while (vdrItrBean.hasNext()) {
+											VendorProfileBean sbd = new VendorProfileBean();
+											sbd = (VendorProfileBean) vdrItrBean.next();
+										%>
+										<option value="<%=sbd.getVdrid()%>">
+											<%=sbd.getBusinessname()%>
+										</option>
+										<%
+										}
+										%>
+									</select>
+								</div>
+							</div>
+						</div>
+
+						<div class="card card-info">
+							<div class="card-header"><b>Vendor Personal Information</b></div>
+
+							<div class="card-body">
+								<div class="row">
+									<div class="col-4">
+										<div id="photoget1">
+											<img src="default-user.jpg" alt="Business Logo">
+										</div>
+									</div>
+
+									<div class="form-group col-8">
+										<label for="businame">Business Name</label>
+										<div id="businame"></div>
+									</div>
+								</div>
+								<div class="row">
+									<div class="col-6">
+										<div class="form-group">
+											<label for="plgstno">GST No.</label>
+											<div id="plgstno"></div>
+										</div>
+									</div>
+									<div class="6">
+										<div class="form-group">
+											<label for="conpern">Contact No. (Contact Person)</label>
+											<div id="conpern"></div>
+										</div>
 									</div>
 								</div>
 							</div>
 						</div>
 
-
-
 						<div class="row">
-							<div class="col-6">
-								<div class="card">
+							<div class="col-12">
+								<div class="card card-info">
+									<div class="card-header"><b>Vendor Discount & Payment Terms and conditions</b></div>
+
 									<div class="card-body">
+										<div class="row">
+											<div class="col-6">
+												<div class="form-group">
+													<label for="disper">Discount <small
+														class="text-muted"> (Inclu. GST)</small></label>
+													<div class="input-group ">
+														<input type="number" class="form-control" id="disper"
+															min="0" name="disper" placeholder="40" maxlength="3"
+															autocomplete="off" title="Enter Discount Percentage"
+															required value="">
+														<div class="input-group-prepend">
+															<span class="input-group-text">%</span>
+														</div>
+													</div>
+
+												</div>
+											</div>
+
+
+											<div class="col-6">
+												<div class="form-group">
+													<label for="finamt">Final Amount <small
+														class="text-muted"> (Inclu. GST)</small></label>
+													<div class="input-group ">
+														<input type="number" class="form-control" id="finamt"
+															min="0" name="finamt" maxlength="10" autocomplete="off"
+															title="Enter Final Amount" required value="">
+
+													</div>
+
+												</div>
+											</div>
+										</div>
+
 										<div class="col-12">
-											<label for="prlvendorlist">Vendor List</label> <select
-												class="form-control getvendorprofiledetails"
-												id="prlvendorlist" name="prlvendorlist" required>
-												<option value="">Select Any One</option>
-												<%
-												VendorProfileService vdrService = new VendorProfileService();
-												VendorProfileBean vBean = new VendorProfileBean();
-												List<VendorProfileBean> vdrBean = vdrService.getFilterBasedBusinessNameList(vBean);
-												Iterator<VendorProfileBean> vdrItrBean = vdrBean.listIterator();
-												while (vdrItrBean.hasNext()) {
-													VendorProfileBean sbd = new VendorProfileBean();
-													sbd = (VendorProfileBean) vdrItrBean.next();
-												%>
-												<option value="<%=sbd.getVdrid()%>">
-													<%=sbd.getBusinessname()%>
-												</option>
-												<%
-												}
-												%>
-											</select>
+											<div class="form-group">
+												<label for="warterm">Warranty terms</label> <input
+													type="text" class="form-control" id="warterm"
+													name="warterm" placeholder="One year" maxlength="200"
+													autocomplete="off" title="Warranty terms" required value="">
+											</div>
 										</div>
+
+										<div class="col-12">
+											<div class="form-group">
+												<label for="payterm">Payment terms</label> <input
+													type="text" class="form-control" id="payterm"
+													name="payterm" placeholder="one month" maxlength="200"
+													autocomplete="off" title="Payment terms" required value="">
+											</div>
+										</div>
+
+										<div class="col-12">
+											<div class="form-group">
+							<label for="qattachment">Attachment (PDF Only)<span>**</span></label>
+							<div class="input-group">
+								
+								<input type="file" class="form-control pdf-only-input"
+									id="qattachment" name="qattachment" accept=".pdf" required>
+							</div>
+							<!-- Error message container -->
+							<div class="pdf-error-msg"
+								style="color: red; font-size: 14px; font-weight: bold; margin-top: 5px; display: none;">
+								Invalid file type! Please select a PDF file only.</div>
+						</div>
+										</div>
+
+
 									</div>
-								</div>
 
-								<div class="card">
-									<div class="card-header">Business Logo</div>
-
-									<div class="card-body">
-										<div class="row">
-											<div id="photoget1">
-												<img src="default-user.jpg" alt="Business Logo">
-											</div>
-										</div>
-										<div class="row">
-											<div class="form-group col-12">
-												<label for="businame">Business Name</label>
-												<div id="businame"></div>
-											</div>
-
-											<div class="form-group col-12">
-												<label for="plgstno">GST No.</label>
-												<div id="plgstno"></div>
-											</div>
-
-											<div class="form-group col-12">
-												<label for="conpern">Contact No. (Contact Person)</label>
-												<div id="conpern"></div>
-											</div>
-										</div>
-									</div>
 								</div>
 							</div>
 
-							<div class="col-6">
-								<div class="card">
-									<div class="card-body">
-										<div class="row">
-											<div class="col-12">
-												<div class="form-group">
-													<label for="plqouteno">Quotation No.</label> <select
-														class="form-control getquoteprepvalue" id="plqouteno"
-														name="plqouteno" required>
-														<option value="">Select Any One</option>
-														<%
-														QuotationRegisterService qrservice = new QuotationRegisterService();
-														QuotationRegisterBean qrbean = new QuotationRegisterBean();
-														List<QuotationRegisterBean> lqrbean = qrservice.getAllQuotationNumberlist(qrbean);
-														Iterator<QuotationRegisterBean> qritebean = lqrbean.listIterator();
-														while (qritebean.hasNext()) {
-															QuotationRegisterBean sbd = new QuotationRegisterBean();
-															sbd = (QuotationRegisterBean) qritebean.next();
-														%>
-														<option value="<%=sbd.getQureid()%>">
-															<%=sbd.getQuotationno()%>
-														</option>
-														<%
-														}
-														%>
-													</select>
+						</div>
+					</div>
+
+					<div class="col-6">
+						<div class="card card-info">
+						
+						<div class="card-header"><b>Generic Item Details & Spec.</b></div>
+						
+							<div class="card-body">
+								<div class="row">
+									<div class="col-4">
+										<div class="form-group">
+											<label for="plqouteno">Quotation No.</label> <select
+												class="form-control getquoteprepvalue" id="plqouteno"
+												name="plqouteno" required>
+												<option value="">Select Any One</option>
+												
+											</select>
+										</div>
+									</div>
+
+									<div class="col-8">
+										<div class="form-group">
+											<label for="plgenitemva">Generic Item Name</label> <select
+												id="plgenitemva" class="form-control getprepgeniteminfo"
+												title="Select Item">
+												<option value="">Select any one</option>
+											</select>
+
+										</div>
+									</div>
+								</div>
+								<div class="row">
+									<div class="col-4">
+										<div class="card">
+											<div class="card-body text-center">
+												<div id="itempva">
+													<img src="default-user.jpg" class="img-fluid rounded"
+														alt="Generic Item Photo"
+														style="width: 120px; height: 120px; object-fit: contain;">
 												</div>
 											</div>
+										</div>
+									</div>
 
-											<div class="col-12">
-												<div class="form-group">
-													<label for="plgenitemva">Generic Item Name</label> <select
-														id="plgenitemva" class="form-control getprepgeniteminfo"
-														title="Select Item">
-														<option value="">Select any one</option>
-													</select>
+									<div class="col-8">
+										<div class="card card-outline card-primary rounded mb-2">
 
-												</div>
+											<div class="card-header py-2">
+												<h6 class="card-title mb-0">Specifications</h6>
 											</div>
 
-											<div class="row">
-											<div class="col-12">
-												<div class="card">
-													<div class="card-body text-center">
-														<div id="itempva">
-															<img src="default-user.jpg" class="img-fluid rounded"
-																alt="Generic Item Photo"
-																style="width: 120px; height: 120px; object-fit: contain;">
-														</div>
-													</div>
-												</div>
-												</div>
+											<div class="card-body p-2">
+												<div id="specification"></div>
 											</div>
-											<div class="row mx-0">
-    <div class="col-12">
-        <div class="card card-outline card-primary rounded mb-2">
 
-            <div class="card-header py-2">
-                <h6 class="card-title mb-0">
-                    Specifications
-                </h6>
-            </div>
+										</div>
+									</div>
+								</div>
 
-            <div class="card-body p-2">
-                <div id="specification"></div>
-            </div>
+							</div>
+						</div>
 
-        </div>
-    </div>
-</div>
+
+						<div class="col-12">
+							<div class="card card-info">
+							<div class="card-header"><b>Generic Item Amount Details</b></div>
+								<div class="card-body">
+									<div class="row">
+										<div class="col-6">
+											<div class="form-group">
+												<label for="rankvalue">Spec. Rank</label> <select
+													class="form-control" id="rankvalue" name="rankvalue">
+													<option value="">Select any value</option>
+													<option value="lower">Lower</option>
+													<option value="standard">Standard</option>
+													<option value="advanced">Advanced</option>
+												</select>
+											</div>
+										</div>
+
+										<div class="col-6">
 											<div class="form-group">
 
 												<label class="font-weight-bold">Unit</label>
@@ -538,8 +611,18 @@ table {
 
 											</div>
 										</div>
-										<div class="row">
-											<div id="stockField" class="form-group"
+									</div>
+
+									<div class="row">
+										<div class="col-6">
+											<div class="card">
+												<div class="card-header">
+
+													<h3 class="card-title">Price List data <small>(Vendor)</small> </h3>
+												</div>
+												<div class="card-body">
+												<div class="col-12">
+												<div id="stockField" class="form-group"
 												style="display: none;">
 												<label for="stockvalue">Total Quantity</label>
 												<div class="input-group">
@@ -553,27 +636,29 @@ table {
 														<span class="input-group-text" id="unitLabel">Nos</span>
 													</div>
 												</div>
-												<div id="oldquantity"></div>
+
 											</div>
-										</div>
-										<div class="row">
+											
+											</div>
+											<div class="col-12">
 											<div class="form-group">
-												<label for="nratevalue">Approx. Unit Price <small
+												<label for="nratevalue">MRP <small
 													class="text-muted"> (Inclu. GST)</small></label>
 												<div class="input-group ">
 													<input type="number" class="form-control" id="nratevalue"
 														min="0" name="nratevalue" placeholder="10000"
 														maxlength="13" autocomplete="off" title="Enter Rate"
-														onkeyup="dchecktotalamount(this.value)" required value=""
+														onkeyup="chkventotal(this.value)" required value=""
 														style="color: green; font-size: 15px; font-weight: bold;">
 													<div class="input-group-prepend">
 														<span class="input-group-text">Rs.</span>
 													</div>
 												</div>
-												<div id="oldunitprice"></div>
+												
 											</div>
-										</div>
-										<div class="row">
+											</div>
+											
+											<div class="col-12">
 											<div class="form-group">
 												<label for="ntotamt">Total Amount <small
 													class="text-muted">(Rs.)</small></label>
@@ -587,395 +672,342 @@ table {
 														<span class="input-group-text">Rs.</span>
 													</div>
 												</div>
-												<div id="oldtotalamt"></div>
+												
+											</div>
+										</div>
+											
+												</div>
+												
+											</div>
+										</div>
+										<div class="col-6">
+											<div class="card">
+												<div class="card-header">
+
+													<h3 class="card-title">Quote. Data<small>(Incharge)</small></h3>
+												</div>
+												
+												<div class="card-body">
+												<div class="col-12">
+											<div class="form-group">
+												<label for="qouteqtyval">Quote. Quantity</label> <input
+													type="text" id="qouteqtyval" name="qouteqtyval"
+													class="form-control text-danger font-weight-bold w-100"
+													style="font-size: 16px;" readonly="readonly" value="">
+												<!-- <div id="oldquantity"></div> -->
+											</div>
+										</div>
+										
+										<div class="col-12">
+											<div class="form-group">
+												<label for="qapupri">Approx. Unit Price</label> <input
+													type="text" id="qapupri" name="qapupri"
+													class="form-control text-danger font-weight-bold w-100"
+													style="font-size: 16px;" readonly="readonly" value="">
+												<!-- <div id="oldquantity"></div> -->
+											</div>
+										</div>
+										
+										<div class="col-12">
+											<div class="form-group">
+												<label for="qatotamt">Total Amount</label> <input
+													type="text" id="qatotamt" name="qatotamt"
+													class="form-control text-danger font-weight-bold w-100"
+													style="font-size: 16px;" readonly="readonly" value="">
+												
+											</div>
+										</div>
+										
+												</div>
 											</div>
 										</div>
 									</div>
-								</div>
-							</div>
-						</div>
-						<div class="row">
-							<div class="col-12">
-								<div class="card">
-									<div class="card-header">Generic Item Properties
-										(Specifications)</div>
 
-									<div class="card-body" id="propertyContainer">
-										<!-- Properties will be loaded here -->
+
+									<div class="row">
+										<div class="col-6">
+											
+										</div>
+										
+										<div class="row">
+											
+										</div>
+										
 									</div>
-
 								</div>
 							</div>
 						</div>
 
-					</form>
+
+					
+					</div>
+					</div>
+					</div>
+					<div class="card-footer justify-content-between">
+						<!-- <button type="button" class="btn btn-default">Close</button> -->
+						<input type="submit" class="btn btn-success ml-8" value="Add"
+							onclick="addpricelist()">
+					</div>
 				</div>
-				<div class="card-footer justify-content-between">
-					<!-- <button type="button" class="btn btn-default">Close</button> -->
-					<input type="submit" class="btn btn-success ml-8" value="Add"
-						onclick="addquoteprep()">
-				</div>
+				<!-- </div> -->
+			
 			</div>
-			<!-- </div> -->
-		</div>
+			
 
-		<div class="col-lg-7">
-			<div class="card card-info">
-				<div class="card-header">
+			<%-- <div class="col-7">
+			<div class="row">
+				<div class="col-12">
+					<div class="card card-info">
+						<div class="card-header">
 
-					<h3 class="card-title">
-						<b>Added Item Details</b>
-					</h3>
-				</div>
-				<div class="table-responsive"
-					style="max-height: 600px; overflow-y: auto;">
-					<table class="table table-hover table-sm table-head-fixed">
-						<thead
-							style="position: sticky; top: 0; z-index: 1020; background: #6c757d">
-							<tr>
-								<th>SI. NO.</th>
-								<th class="text-center px-1"><input class="checkbox"
-									type="checkbox" id="checkall" value=""
-									title="If you want to tick all the Checkboxes, You must click here..."></th>
-								<th>ITEM NAME</th>
-								<th>QUANTITY</th>
-								<th>UNIT PRICE</th>
-								<th>AMOUNT</th>
-								<th>ACTION</th>
-							</tr>
-						</thead>
+							<h3 class="card-title">
+								<b>Added Item Details</b>
+							</h3>
+						</div>
+						<div class="table-responsive"
+							style="max-height: 600px; overflow-y: auto;">
+							<table class="table table-hover table-sm table-head-fixed">
+								<thead
+									style="position: sticky; top: 0; z-index: 1020; background: #6c757d">
+									<tr>
+										<th>SI. NO.</th>
+										<th class="text-center px-1"><input class="checkbox"
+											type="checkbox" id="checkall" value=""
+											title="If you want to tick all the Checkboxes, You must click here..."></th>
+										<th>ITEM NAME</th>
+										<th>QUANTITY</th>
+										<th>UNIT PRICE</th>
+										<th>AMOUNT</th>
+										<th>ACTION</th>
+									</tr>
+								</thead>
 
-						<tbody id="tbodyid">
+								<tbody id="tbodyid">
 
-							<%!int x = 1;
+									<%!int x = 1;
 	int row = 0;%>
 
-							<%
-							QuotationPreparationService ss1 = new QuotationPreparationService();
-							QuotationPreparationBean bbean1 = new QuotationPreparationBean();
-							List<QuotationPreparationBean> l = ss1.getAllQuotePreparationNumberlist(bbean1);
-
-							if (l != null && !l.isEmpty()) {
-								for (QuotationPreparationBean gbean : l) {
-									String rowClass = (row++ % 2 == 0) ? "" : "table-secondary";
-							%>
-							<!-- Item Row -->
-							<tr class="<%=rowClass%>">
-
-								<!-- SI NO -->
-								<td rowspan="2" class="text-center align-middle"><%=x++%></td>
-
-								<!-- Checkbox -->
-								<td class="text-center px-1"><input
-									class="checkbox checkvalue" type="checkbox" id="checkidvalue"
-									value="<%=gbean.getQupreid()%>"></td>
-
-								<td class="font-weight-bold text-primary"
-									data-qupreid="<%=gbean.getQupreid()%>" data-toggle="modal"
-									data-target="#updatestaffphoto-modal" style="cursor: pointer;"
-									onclick="viewgenitempropdetails(this)"><%=gbean.getGenitemname()%>
-								</td>
-
-								<td class="text-center text-muted gqty"><%=gbean.getTotalquantity()%>
-								</td>
-
-								<td class="text-center text-dark gprice"><%=gbean.getUnitprice()%>
-								</td>
-
-								<td class="text-center font-weight-bold text-success gamount"><%=gbean.getTotalamount()%>
-								</td>
-
-								<!-- Action -->
-								<td class="text-center align-middle">
-
-									<button class="btn btn-info btn-xxs"
-										id="<%=gbean.getQupreid()%>" onclick="shortupitemdeta(this)">
-										<i class="fas fa-edit"></i>
-									</button>
-
-									<button class="btn btn-dark btn-xxs"
-										id="<%=gbean.getQupreid()%>" onclick="delquoitemprop(this.id)">
-										<i class="fas fa-trash"></i>
-									</button>
-
-								</td>
-
-							</tr>
-
-							<!-- Specification Row -->
-							<tr>
-								<td colspan="6" class="py-1">
-									<div class="spec-box">
-										(<strong>Specifications:</strong>
-										<%=gbean.getGenitemproperty()%>)
-										<button class="btn btn-info btn-xxs"
-											id="<%=gbean.getQureid()%>"
-											onclick="updaquoteprepspeci(this.id)" data-toggle="modal"
-											data-target="#updateacademicyear-modal">
-
-											<i class="fas fa-edit"></i>
-										</button>
-									</div>
-
-								</td>
-
-							</tr>
-
-							<%
-							}
-							} else {
-							%>
-
-							<tr>
-								<td colspan="7" class="text-center">No Records Found</td>
-							</tr>
-							<%
-}
-%>
-						</tbody>
-
-						<%
-						x = 1;
-						%>
-						<%
-						x = 1;
-						%>
-
-					</table>
-				</div>
-				<div class="card-footer bg-light">
-
-					<div class="form-row align-items-end">
-
-						<!-- Quotation Number -->
-						<div class="col-lg-9 col-md-8 col-sm-12">
-							<div class="form-group mb-0">
-								<label for="qureidvalue" class="font-weight-bold">
-									Quotation Number <span class="text-danger">*</span>
-								</label> <select class="form-control" id="qureidvalue"
-									name="qureidvalue">
-									<option value="">Select Quotation Number</option>
-									<option value="" disabled>(Room No) Quote No -->
-										Department --> (Total Amount)</option>
-
 									<%
-									QuotationRegisterService quoteService = new QuotationRegisterService();
-									QuotationRegisterBean qBean = new QuotationRegisterBean();
+									QuotationPreparationService ss1 = new QuotationPreparationService();
+									QuotationPreparationBean bbean1 = new QuotationPreparationBean();
+									List<QuotationPreparationBean> l = ss1.getAllQuotePreparationNumberlist(bbean1);
 
-									List<QuotationRegisterBean> qRBean = quoteService.getAllQuotationNumberlist(qBean);
-									Iterator<QuotationRegisterBean> itrqrb = qRBean.listIterator();
-
-									while (itrqrb.hasNext()) {
-										QuotationRegisterBean sbd = itrqrb.next();
+									if (l != null && !l.isEmpty()) {
+										for (QuotationPreparationBean gbean : l) {
+											String rowClass = (row++ % 2 == 0) ? "" : "table-secondary";
 									%>
+									<!-- Item Row -->
+									<tr class="<%=rowClass%>">
 
-									<option value="<%=sbd.getQureid()%>">(<%=sbd.getRoomnumber()%>)
-										<%=sbd.getQuotationno()%> -->
-										<%=sbd.getDepartment()%> -->
-										<%=sbd.getTotalamount()%>
-									</option>
+										<!-- SI NO -->
+										<td rowspan="2" class="text-center align-middle"><%=x++%></td>
+
+										<!-- Checkbox -->
+										<td class="text-center px-1"><input
+											class="checkbox checkvalue" type="checkbox" id="checkidvalue"
+											value="<%=gbean.getQupreid()%>"></td>
+
+										<td class="font-weight-bold text-primary"
+											data-qupreid="<%=gbean.getQupreid()%>" data-toggle="modal"
+											data-target="#updatestaffphoto-modal"
+											style="cursor: pointer;"
+											onclick="viewgenitempropdetails(this)"><%=gbean.getGenitemname()%>
+										</td>
+
+										<td class="text-center text-muted gqty"><%=gbean.getTotalquantity()%>
+										</td>
+
+										<td class="text-center text-dark gprice"><%=gbean.getUnitprice()%>
+										</td>
+
+										<td class="text-center font-weight-bold text-success gamount"><%=gbean.getTotalamount()%>
+										</td>
+
+										<!-- Action -->
+										<td class="text-center align-middle">
+
+											<button class="btn btn-info btn-xxs"
+												id="<%=gbean.getQupreid()%>" onclick="shortupitemdeta(this)">
+												<i class="fas fa-edit"></i>
+											</button>
+
+											<button class="btn btn-dark btn-xxs"
+												id="<%=gbean.getQupreid()%>"
+												onclick="delquoitemprop(this.id)">
+												<i class="fas fa-trash"></i>
+											</button>
+
+										</td>
+
+									</tr>
+
+									<!-- Specification Row -->
+									<tr>
+										<td colspan="6" class="py-1">
+											<div class="spec-box">
+												(<strong>Specifications:</strong>
+												<%=gbean.getGenitemproperty()%>)
+												<button class="btn btn-info btn-xxs"
+													id="<%=gbean.getQureid()%>"
+													onclick="updaquoteprepspeci(this.id)" data-toggle="modal"
+													data-target="#updateacademicyear-modal">
+
+													<i class="fas fa-edit"></i>
+												</button>
+											</div>
+
+										</td>
+
+									</tr>
 
 									<%
 									}
+									} else {
 									%>
 
-								</select>
+									<tr>
+										<td colspan="7" class="text-center">No Records Found</td>
+									</tr>
+									<%
+}
+%>
+								</tbody>
+
+								<%
+								x = 1;
+								%>
+								<%
+								x = 1;
+								%>
+
+							</table>
+						</div>
+						<div class="card-footer bg-light">
+
+							<div class="form-row align-items-end">
+
+								<!-- Quotation Number -->
+								<div class="col-lg-9 col-md-8 col-sm-12">
+									<div class="form-group mb-0">
+										<label for="qureidvalue" class="font-weight-bold">
+											Quotation Number <span class="text-danger">*</span>
+										</label> <select class="form-control" id="qureidvalue"
+											name="qureidvalue">
+											<option value="">Select Quotation Number</option>
+											<option value="" disabled>(Room No) Quote No -->
+												Department --> (Total Amount)</option>
+
+											<%
+											QuotationRegisterService quoteService = new QuotationRegisterService();
+											QuotationRegisterBean qBean = new QuotationRegisterBean();
+
+											List<QuotationRegisterBean> qRBean = quoteService.getAllQuotationNumberlist(qBean);
+											Iterator<QuotationRegisterBean> itrqrb = qRBean.listIterator();
+
+											while (itrqrb.hasNext()) {
+												QuotationRegisterBean sbd = itrqrb.next();
+											%>
+
+											<option value="<%=sbd.getQureid()%>">(<%=sbd.getRoomnumber()%>)
+												<%=sbd.getQuotationno()%> -->
+												<%=sbd.getDepartment()%> -->
+												<%=sbd.getTotalamount()%>
+											</option>
+
+											<%
+											}
+											%>
+
+										</select>
+									</div>
+								</div>
+
+								<!-- Add Button -->
+								<div class="col-lg-3 col-md-4 col-sm-12 mt-3 mt-md-0">
+									<button type="button" class="btn btn-success btn-block"
+										onclick="addquoteitemtoquoteregis()">
+										<i class="fa fa-plus mr-1"></i> Move
+									</button>
+								</div>
+
+							</div>
+
+						</div>
+					</div>
+
+					<div id="updateacademicyear-modal" class="modal fade"
+						data-backdrop="false" tabindex="-1" aria-hidden="true">
+
+						<div class="modal-dialog">
+							<div class="modal-content">
+								<form class="updatedepartment" name="updatedepartment"
+									method="post" action="">
+									<div class="modal-header">
+										<h4 class="modal-title">Update Generic Item
+											Specifications</h4>
+										<button type="button" class="close" data-dismiss="modal"
+											aria-label="Close">
+											<span aria-hidden="true">&times;</span>
+										</button>
+									</div>
+
+									<div class="modal-body" id="updatedeptmodalbodycontent"></div>
+									<div class="modal-footer justify-content-between">
+										<button type="button" class="btn btn-default"
+											data-dismiss="modal">Close</button>
+										<input type="button" class="btn btn-primary" value="Update"
+											onclick="getgenitempropupdate()">
+									</div>
+								</form>
 							</div>
 						</div>
+					</div>
 
-						<!-- Add Button -->
-						<div class="col-lg-3 col-md-4 col-sm-12 mt-3 mt-md-0">
-							<button type="button" class="btn btn-success btn-block"
-								onclick="addquoteitemtoquoteregis()">
-								<i class="fa fa-plus mr-1"></i> Move
-							</button>
+					<div id="updatestaffphoto-modal" class="modal fade"
+						data-backdrop="false" tabindex="-1" aria-hidden="true">
+
+						<div class="modal-dialog">
+							<div class="modal-content">
+								<form class="updatedepartment" name="updatedepartment"
+									method="post" action="">
+									<div class="modal-header">
+										<h4 class="modal-title">Item Details</h4>
+										Changed from "Update Department"
+										<button type="button" class="close" data-dismiss="modal"
+											aria-label="Close">
+											<span aria-hidden="true">&times;</span>
+										</button>
+									</div>
+
+									<div class="modal-body" id="updateusercontent"></div>
+
+
+								</form>
+							</div>
 						</div>
-
-					</div>
-
-				</div>
-			</div>
-
-			<div id="updateacademicyear-modal" class="modal fade"
-				data-backdrop="false" tabindex="-1" aria-hidden="true">
-
-				<div class="modal-dialog">
-					<div class="modal-content">
-						<form class="updatedepartment" name="updatedepartment"
-							method="post" action="">
-							<div class="modal-header">
-								<h4 class="modal-title">Update Generic Item Specifications</h4>
-								<button type="button" class="close" data-dismiss="modal"
-									aria-label="Close">
-									<span aria-hidden="true">&times;</span>
-								</button>
-							</div>
-
-							<div class="modal-body" id="updatedeptmodalbodycontent"></div>
-							<div class="modal-footer justify-content-between">
-								<button type="button" class="btn btn-default"
-									data-dismiss="modal">Close</button>
-								<input type="button" class="btn btn-primary" value="Update"
-									onclick="getgenitempropupdate()">
-							</div>
-						</form>
 					</div>
 				</div>
 			</div>
 
-			<div id="updatestaffphoto-modal" class="modal fade"
-				data-backdrop="false" tabindex="-1" aria-hidden="true">
-
-				<div class="modal-dialog">
-					<div class="modal-content">
-						<form class="updatedepartment" name="updatedepartment"
-							method="post" action="">
-							<div class="modal-header">
-								<h4 class="modal-title">Item Details</h4>
-								<%-- Changed from "Update Department" --%>
-								<button type="button" class="close" data-dismiss="modal"
-									aria-label="Close">
-									<span aria-hidden="true">&times;</span>
-								</button>
-							</div>
-
-							<div class="modal-body" id="updateusercontent"></div>
 
 
-						</form>
-					</div>
-				</div>
-			</div>
-
-			<!-- new table -->
 
 
-			<!-- <div class="card card-secondary">
-			<div class="card-header">
-				<div class="card-tools">
-					<button type="button" class="btn btn-tool"
-						data-card-widget="collapse">
-						<i class="fas fa-minus"></i>
-					</button>
-					<button type="button" class="btn btn-tool"
-						data-card-widget="remove">
-						<i class="fas fa-times"></i>
-					</button>
-				</div>
-				<h3 class="card-title">
-					<b>Final Total</b>
-				</h3>
-			</div>
-			<div class="card-body">
-				<div class="row">
-
-					
-						<div class="card">
-						<div class="card-body table-responsive p-0 empbasic">
-				<table id="dataTable"
-					class="table table-head-fixed table-hover text-nowrap"
-					class="display">
-					<thead>
-						<tr>
-							<td>TOTALAMOUNT</td>
-							<td>CGSTRATE</td>
-							<td>SGSTRATE</td>
-							<td>RATE OF GST</td>
-							<td>GRAND TOTAL</td>
-						</tr>
-					</thead>
-					<tbody id="gstSummaryTbody">
-
-						single summary row with stable ids so JS can update them
-						<tr id="gstSummaryRow">
-							<td id="totalAmount"></td>
-							<td id="cgstAmountPercent"></td>
-							percentage value (if you stored percent here)
-							<td id="sgstAmountPercent"></td>
-							<td id="rateOfGst"></td>
-							<td id="grandTotal"></td>
-						</tr>
-
-					</tbody>
-
-
-				</table>
-
-
-			</div>
-
-		</div> -->
-
-
-			<!-- deleted -->
-			<!-- <div class="card card-secondary">
-			<div class="card-header">
-				<h3 class="card-title">CUSTOMER DETAILS</h3>
-				/.modal-content
-			</div>
-			<div class="card-body table-responsive">
-				<form autocomplete="off">
-					
-							<div class="row">
-			<div class="form-group col-sm-4"> 
-					<label for="billnamevalue">BILL NAME</label>
-					<textarea name="billnamevalue" id="billnamevalue" class="form-control" style="color:blue; font-size:18px; font-weight:bold;" 
-					value="" maxlength="200"></textarea>
-					</div>
-					
-					<div class="form-group col-sm-4"> 
-					<label for="address">ADDRESS</label>
-					<textarea name="address" id="address" class="form-control" style="color:blue; font-size:18px; font-weight:bold;"
-					value="" maxlength="200"></textarea>
-					</div>
-					
-					<div class="form-group col-sm-4"> 
-					<label for="gstnovalue">GST NO</label>
-					<input type="text" name="gstnovalue" id="gstnovalue" class="form-control" 
-					value="" maxlength="200" style="color:red; font-size:20px; font-weight:bold;">
-					</div>
-  	</div>
-  	<div class="row">
-					<div class="form-group col-sm-4"> 
-					<label for="mobno">MOBILE NO</label>
-					<input type="text" name="mobno" id="mobno" class="form-control" 
-					value="" maxlength="11" style="color:green; font-size:20px; font-weight:bold;">
-					</div>
-				<div class="form-group col-sm-4">
-				<label for="firstdatevalue">DATE</label>
-      <input type="date" id="firstdatevalue" class="form-control" name="firstdatevalue" value="" style="color:red;font-size:20px;font-weight:bold;">
-      </div>
-  		<div class="form-group col-sm-2">
-							<label for="cgst">CGST</label> <input type="number"
-								class="form-control" id="cgst" name="cgst" required
-								value="">
-					</div>
-					<div class="form-group col-sm-2">
-							<label for="sgst">SGST</label> <input type="number"
-								class="form-control" id="sgst" name="sgst" required
-								value="">
-					</div>
-					</div>
-				</form>
-				
-			</div>
-			<div class="card-footer"> <button class="btn btn-success" id="dummymoveAllBtn">Move GST Bill</button>
-<div id="resultMessage" style="margin-top:10px; font-weight:bold;"></div></div>
-		</div> -->
 		</div>
+ --%>
+		</div>
+		<%
+		} else {
 
-	</div>
-	<%
-	} else {
+		HttpSession session1 = request.getSession();
+		session1.removeAttribute("username");
 
-	HttpSession session1 = request.getSession();
-	session1.removeAttribute("username");
+		session1.invalidate();
+		response.sendRedirect(request.getContextPath() + "/index.html");
 
-	session1.invalidate();
-	response.sendRedirect(request.getContextPath() + "/index.html");
-
-	}
-	%>
+		}
+		%>
+	
 </body>
 <script
 	src="<%=request.getContextPath()%>/assets/js/jquery.dataTables.min.js"></script>

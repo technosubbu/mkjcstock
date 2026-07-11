@@ -5543,14 +5543,21 @@ $(document)
 				let quantity = qtyParts[0];
 				let oldUnit = qtyParts[1] || '';
 
-				$('#oldquantity').html(`
+			/*	$('#oldquantity').html(`
 				    <span class="badge badge-light text-danger font-weight-bold">
 				        Old Value is = ${quantity} ${oldUnit}
 				    </span>
 				`);
 
 				$('#oldquantity').data('oldunit', oldUnit);
+				*/
+				
+				$('#qouteqtyval').val(`${quantity} ${oldUnit}`);
 
+				$('#oldquantity').data('oldunit', oldUnit);
+				$('#qapupri').val(`${unitprice}`);	
+				$('#qatotamt').val(`${totalamount}`)
+								
 				$('#itempva').html(`<img src="GenericItemImageDelivery?file=${photo}"
 												                 class="business-logo"
 												                 alt="business-logo" style="width:80px;height:100px;">
@@ -5558,15 +5565,11 @@ $(document)
 
 				
 				$('#specification').html(`
-				    <span class="badge badge-light font-weight-bold w-100 text-left">
+				    <span class="badge badge-light font-weight-bold w-100 text-left" style="font-size: 16px;">
 				        ${specification}
 				    </span>
 				`);
 				        
-			
-				$('#oldtotalamt').html(`<span class="badge badge-light text-danger font-weight-bold">Old Value is =${totalamount}</span>`);
-				$('#oldquantity').html(`<span class="badge badge-light text-danger font-weight-bold">Old Value is =${totalquantity}</span>`);
-				$('#oldunitprice').html(`<span class="badge badge-light text-danger font-weight-bold">Old Value is =${unitprice}</span>`);
 			},
 			error: function() {
 				alert("Failed to load Prepared Generic Item List");
@@ -5576,8 +5579,14 @@ $(document)
 
 	function clearunitamt() {
 
-	    let oldUnit = $('#oldquantity').data('oldunit');
+	   // let oldUnit = $('#oldquantity').data('oldunit');
 	    let currentUnit = $('#unitLabel').text().trim();
+		
+		let getoldunit=$('#qouteqtyval').val();
+		let parts = getoldunit.split(/\s+/); 
+
+		
+		let oldUnit = parts[1]; 
 
 	    console.log("Old Unit:", oldUnit);
 	    console.log("Current Unit:", currentUnit);
@@ -5603,6 +5612,249 @@ $(document)
 	    $('#nratevalue').val("0");
 	}
 
+	$(document)
+		.off('change', '.getdepquoteno')
+		.on('change', '.getdepquoteno', function(e) {
+			e.preventDefault();
+			
+			const acadid=$('#pracayr option:selected').val();
+			const depid = $('#prltgetdept option:selected').val();
+						
+			if(!acadid){
+				alert("select which academic year do you need to get the value of the quotation number.");
+				$('#pracayr').addClass('green-border');
+				return;
+			}
+			
+			if (!depid) {
+							alert("Please select which department do you need for get quotation number");
+							$('#prltgetdept').addClass('green-border');
+							return;
+						}
+						
+			$('#pracayr').removeClass('green-border');
+			$('#prltgetdept').removeClass('green-border');
+			
+			$.ajax({
+				url: 'portal/DepIDBasedQuoteNoDetails',
+				type: 'GET',
+				dataType: 'json',
+				data: {
+					getdeid: depid,
+					getacadeid:acadid
+				},
+				success: function(data) {
+					
+					$('#plqouteno').empty();
+								$('#plqouteno').append('<option value="">Select Quotation Number</option>');
+
+								$.each(data, function(index, item) {
+									$('#plqouteno').append(
+										`<option value="${item.qureid}">
+											${item.quotationno}
+											</option>`
+									);
+								});
+				},
+				error: function() {
+					alert("Failed to load Quotation Number");
+				}
+			});
+		});
+	
+		function getquoteattachfile() {
+			$(document).ready(function() {
+				var fd = new FormData();
+				let filesize = ($("#venpriclist")[0].files[0].size / 1024);
+				if (filesize < 2048) {
+					fd.append('file', $('#venpriclist')[0].files[0]);
+				}
+				else {
+					alert("PDF File maximum size must be 2 MB");
+					$("#venpriclist").val("");
+					return false;
+				}
+			});
+		}
+		
+		function chkventotal(amount) {
+			let gramvalue;
+			let calculations;
+			let finalstockvalue;
+			
+			let stockValue = $('#stockvalue').val();
+			let unit = $('#unitLabel').text();
+			let finalunitvalue = stockValue + ' ' + unit;
+			let rate = $('#ratevalue').val();
+
+			function isEmpty(v) {
+				return v === undefined || v === null || v === '' || v === 'null' || Number(v) === 0;
+			}
+			// clear previous highlights
+			$('.green-border').removeClass('green-border');
+
+			// validation rules (easy to maintain)
+			const checks = [
+				{ val: stockValue, id: '#stockvalue', msg: 'Enter valid stock unit with quantity' },
+			];
+			// loop and validate
+			for (const check of checks) {
+				if (isEmpty(check.val)) {
+					alert(check.msg);
+					const $el = $(check.id);
+					$el.addClass('green-border').focus();
+
+					// smooth scroll to invalid element
+					$('html, body').animate({
+						scrollTop: $el.offset().top - 100 // adjust offset for header
+					}, 400);
+					return false; // stop validation here
+				}
+			}
+			// === If validations pass ===
+			$('#radiobutton, #stockvalue, #ratevalue').removeClass('green-border');
+			let convertstockvalue = parseFloat(stockValue);
+			let amountval = parseFloat(amount);
+
+			if (unit === 'gms') {
+				gramvalue = (convertstockvalue / 1000).toFixed(3);
+				calculations = gramvalue * amountval;
+			}
+			else {
+				calculations = convertstockvalue * amountval;
+			}
+			finalstockvalue = calculations;
+			let ratevalue = parseFloat(rate);
+			// $('#totamt').val(calculations);
+
+			if (ratevalue === 0.0 || rate === null || rate === "") {
+				$('#ntotamt').val("0");
+			}
+			else {
+				$('#ntotamt').val(calculations.toFixed(2));
+			}
+		}
+		
+		function addpricelist() {
+
+		    var fd = new FormData();
+
+		    let fileInput = $('#qattachment')[0];
+		    if (fileInput.files.length > 0) {
+		        fd.append('file', fileInput.files[0]);
+		    }
+
+		    let acadid = $('#pracayr').val();
+		    let depid = $('#prltgetdept').val();
+		    let datevalue = $('#datevalue').val();
+		    let vdrid = $('#prlvendorlist').val();
+		    let discount = $('#disper').val();
+		    let finalamt = $('#finamt').val();
+		    let warrterms = $('#warterm').val();
+		    let paymentterms = $('#payterm').val();
+		    let qureid = $('#plqouteno').val();
+		    let qupreid = $('#plgenitemva').val();
+		    let techspec = $('#rankvalue').val();
+		    let stockValue = $('#stockvalue').val();
+		    let unit = $('#unitLabel').text();
+		    let finalunitvalue = stockValue + ' ' + unit;
+		    let mrpvalue = $('#nratevalue').val();
+		    let totalamount = $('#ntotamt').val();
+			let quotano="";
+			let romid="";
+			let description="";
+		    $('.green-border').removeClass('green-border');
+
+		    // Quotation validation
+		    if (qureid === 'null' || qureid === '' || qureid === null) {
+		        $('#plqouteno').addClass('green-border').focus();
+		        alert("Refresh the page and try again...!");
+		        return false;
+		    }
+
+		    // File validation
+		    if ($('#qattachment').get(0).files.length === 0) {
+		        alert("Attach concern file");
+		        $('#qattachment').addClass('green-border').focus();
+		        return false;
+		    }
+
+		    function isEmpty(v) {
+		        return v === undefined || v === null || v === '' || v === 'null' || Number(v) === 0;
+		    }
+
+		    const checks = [
+		        { val: datevalue, id: '#datevalue', msg: 'Select the appropriate date value' },
+		        { val: acadid, id: '#pracayr', msg: 'Select appropriate academic year' },
+		        { val: depid, id: '#prltgetdept', msg: 'Select appropriate Department' },
+		        { val: vdrid, id: '#prlvendorlist', msg: 'Select appropriate Vendor' },
+		        { val: discount, id: '#disper', msg: 'Enter discount percentage' },
+		        { val: finalamt, id: '#finamt', msg: 'Enter final amount' },
+		        { val: warrterms, id: '#warterm', msg: 'Enter warranty terms' },
+		        { val: paymentterms, id: '#payterm', msg: 'Enter payment terms' },
+		        { val: qupreid, id: '#plgenitemva', msg: 'Select quotation item' },
+		        { val: techspec, id: '#rankvalue', msg: 'Select technical specification' },
+		        { val: stockValue, id: '#stockvalue', msg: 'Enter stock quantity' },
+		        { val: mrpvalue, id: '#nratevalue', msg: 'Enter rate/MRP' },
+		        { val: totalamount, id: '#ntotamt', msg: 'Enter appropriate amount' },
+				{val:finalunitvalue,id:'#stockvalue',msg:'Enter stock quantity'}
+		    ];
+
+		    for (const check of checks) {
+		        if (isEmpty(check.val)) {
+
+		            alert(check.msg);
+
+		            const $el = $(check.id);
+
+		            $el.addClass('green-border').focus();
+
+		            $('html, body').animate({
+		                scrollTop: $el.offset().top - 100
+		            }, 400);
+
+		            return false;
+		        }
+		    }
+
+		    // Append values to FormData
+		    fd.append('acadid', acadid);
+		    fd.append('depid', depid);
+		    fd.append('datevalue', datevalue);
+		    fd.append('vdrid', vdrid);
+		    fd.append('discount', discount);
+		    fd.append('finalamt', finalamt);
+		    fd.append('warrterms', warrterms);
+		    fd.append('paymentterms', paymentterms);
+		    fd.append('qureid', qureid);
+		    fd.append('qupreid', qupreid);
+		    fd.append('techspec', techspec);
+		    fd.append('stockvalue', finalunitvalue);
+		    fd.append('mrpvalue', mrpvalue);
+		    fd.append('totalamount', totalamount);
+
+		
+			// === If validations pass ===
+			$('#datevalue,#pracayr,#prltgetdept,#prlvendorlist,#disper,#finamt,#warterm,#payterm,#plqouteno,#plgenitemva,#rankvalue,#stockvalue,#nratevalue,#ntotamt,#qattachment')
+			    .removeClass('green-border');
+			$.ajax({
+				url: "AddQuotationPriceList?acadid=" + acadid + "&quotano=" + quotano + "&depid=" + depid + "&datevalue=" + datevalue + "&romid=" + romid + "&totalamount=" + totalamount + "&description=" + description,
+				data: fd,
+				type: "post",
+				processData: false,
+				contentType: false,
+				success: function(data) {
+					$(".content-wrapper").html(data);
+					$(window).scrollTop(0);
+				},
+				error: function(xhr, status, error) {
+					console.error("AJAX Error loading file:", error);
+					alert("Error loading file.");
+				}
+			});
+		}
+		
+		
 $(document).ready(function() {
 	$(document).off("click", "#villageortown").on("click", "#villageortown", function(e) {
 

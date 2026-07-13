@@ -1112,5 +1112,49 @@
     <servlet-name>AddQuotationPriceList</servlet-name>
     <url-pattern>/portal/AddQuotationPriceList</url-pattern>
   </servlet-mapping>
+      
+   <servlet>
+    <description></description>
+    <display-name>GetQuoteNoBasVendorDetails</display-name>
+    <servlet-name>GetQuoteNoBasVendorDetails</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.accounts.quoteprep.GetQuoteNoBasVendorDetails</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>GetQuoteNoBasVendorDetails</servlet-name>
+    <url-pattern>/portal/GetQuoteNoBasVendorDetails</url-pattern>
+  </servlet-mapping>
+      
+   <servlet>
+    <description></description>
+    <display-name>GetVendorBasPrepItemDetails</display-name>
+    <servlet-name>GetVendorBasPrepItemDetails</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.accounts.quoteprep.GetVendorBasPrepItemDetails</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>GetVendorBasPrepItemDetails</servlet-name>
+    <url-pattern>/portal/GetVendorBasPrepItemDetails</url-pattern>
+  </servlet-mapping>
+      
+   <servlet>
+    <description></description>
+    <display-name>GetQuoteItemNoBasPriceDetails</display-name>
+    <servlet-name>GetQuoteItemNoBasPriceDetails</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.accounts.quoteprep.GetQuoteItemNoBasPriceDetails</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>GetQuoteItemNoBasPriceDetails</servlet-name>
+    <url-pattern>/portal/GetQuoteItemNoBasPriceDetails</url-pattern>
+  </servlet-mapping>
+    
+  <servlet>
+    <description></description>
+    <display-name>UpdateQuoteVendorPriceList</display-name>
+    <servlet-name>UpdateQuoteVendorPriceList</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.accounts.quoteprep.UpdateQuoteVendorPriceList</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>UpdateQuoteVendorPriceList</servlet-name>
+    <url-pattern>/portal/UpdateQuoteVendorPriceList</url-pattern>
+  </servlet-mapping>
    
 </web-app>

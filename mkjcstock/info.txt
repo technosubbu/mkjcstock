@@ -85,11 +85,11 @@ foreign key(gitpid) references genericitemproperties(gitpid),
 foreign key(qupre) references quotepreparation(qupre),foreign key(qureid) references quotationregister(qureid),
 foreign key(genitemid) references genericitem(genitemid),foreign key(iadpid) references assitemsettodept(iadpid));
 
-create table quotepricelist(qplid int(8)primary key auto_increment not null,qupre int(8),qureid int(3),
+create table quotepricelist(qplid int(8)primary key auto_increment not null,qupre int(8),qureid int(3),vdrid int(8), 
 datevalue date,acadid int(3),depid int(3),mrpvalue double(19,2),totalquantity varchar(100),totalamount double(19,2),
 discount double(19,2),finalamount double(19,2),techspecs varchar(100),warrentyterms varchar(200),paymentterms varchar(100),
 attachment varchar(200),checkstatus varchar(200),description varchar(200),createdat datetime,
 comparedby varchar(200),status varchar(100), foreign key(qupre) references quotepreparation(qupre),
 foreign key(qureid) references quotationregister(qureid),foreign key(depid) references departmenttype(depid),
-foreign key(acadid) references academicyear(acadid));
+foreign key(acadid) references academicyear(acadid),foreign key(vdrid) references vendorprofile(vdrid));
 

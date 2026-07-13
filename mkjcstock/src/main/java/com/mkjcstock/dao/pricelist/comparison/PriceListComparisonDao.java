@@ -25,8 +25,8 @@ public class PriceListComparisonDao extends BaseDAO {
 		String sql = "insert into quotepricelist("
 				+ "qupre,qureid,datevalue,acadid,depid,mrpvalue,totalquantity,totalamount,"
 				+ "discount,finalamount,techspecs,warrentyterms,paymentterms,attachment,"
-				+ "checkstatus,description,createdat,comparedby,status)"
-				+ " values(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?, ?,now(),?,?)";
+				+ "checkstatus,description,createdat,comparedby,status,vdrid)"
+				+ " values(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?, ?,now(),?,?,?)";
 
 		Connection con = null;
 
@@ -64,7 +64,7 @@ public class PriceListComparisonDao extends BaseDAO {
 			ps.setString(16, bb.getDescription());
 			ps.setString(17, bb.getComparedby());
 			ps.setString(18, bb.getStatus());
-
+			ps.setString(19, bb.getVdrid());
 			int affectedRows = ps.executeUpdate();
 
 			log.info("Inserted Rows : " + affectedRows);
@@ -76,36 +76,20 @@ public class PriceListComparisonDao extends BaseDAO {
 				rs = ps.getGeneratedKeys();
 
 				if (rs.next()) {
-
 					createdBean.setQplid(rs.getString(1));
-
 					log.info("Generated QPLID : " + createdBean.getQplid());
-
 				}
-
 			} else {
-
 				log.error("Insert failed - No rows affected");
-
 			}
-
 		} catch (Exception e) {
-
 			log.error("Exception in PLComparisonDao.create()", e);
-
 		} finally {
-
 			close(rs);
-
 			close(ps);
-
 			close(con);
-
 			log.info("PLComparisonDao : Insert completed");
-
 		}
-
 		return createdBean;
-
 	}
 }

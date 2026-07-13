@@ -3,6 +3,9 @@ package com.mkjcstock.service.quotation.quoteprep.itemquotepreparation;
 import java.sql.Connection;
 import java.util.List;
 
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 import com.mkjcstock.bean.quotation.quoteprep.QuotationPreparationBean;
 import com.mkjcstock.dao.connection.DBConnection;
 import com.mkjcstock.dao.connection.Manager.transaction.TransactionManager;
@@ -12,7 +15,7 @@ import com.mkjcstock.dao.quotation.quoatepreparation.QuotationPreparationItemVie
 
 
 public class QuotationPreparationService {
-
+	final static Logger log = LogManager.getLogger(QuotationPreparationService.class);
     private DBConnection db = new DBConnection();
     private QuotationPreparationItemViewDao dao = new QuotationPreparationItemViewDao();
 
@@ -46,6 +49,34 @@ public class QuotationPreparationService {
     }
     
     
+    public List<QuotationPreparationBean> getAllQuotePreparationDetaildlist(QuotationPreparationBean bb) {
+
+        Connection con = null;
+
+        try {
+            con = db.getconnection();
+
+            TransactionManager.begin(con);
+
+            List<QuotationPreparationBean> list =
+                    dao.getAllQuotePreparationDetaildlist(bb);
+
+            TransactionManager.commit(con);
+
+            return list;
+
+        } catch (Exception e) {
+
+            TransactionManager.rollback(con);
+            return null;
+
+        } finally {
+
+            TransactionManager.end(con);
+            db.closeConnection(con);
+        }
+    }
+    
     public List<QuotationPreparationBean> getAllQuotePreparationNumberDetails(QuotationPreparationBean bb) {
 
         Connection con = null;
@@ -57,6 +88,35 @@ public class QuotationPreparationService {
 
             List<QuotationPreparationBean> list =
                     dao.getAllQuotePreparationNumberDetails(bb);
+
+            TransactionManager.commit(con);
+
+            return list;
+
+        } catch (Exception e) {
+
+            TransactionManager.rollback(con);
+            return null;
+
+        } finally {
+
+            TransactionManager.end(con);
+            db.closeConnection(con);
+        }
+    }
+    
+    
+    public List<QuotationPreparationBean> getItemBasedQuotePrepPriceDetails(QuotationPreparationBean bb) {
+
+        Connection con = null;
+
+        try {
+            con = db.getconnection();
+
+            TransactionManager.begin(con);
+
+            List<QuotationPreparationBean> list =
+                    dao.getItemBasedQuotePrepPriceDetails(bb);
 
             TransactionManager.commit(con);
 
@@ -233,5 +293,36 @@ public class QuotationPreparationService {
             db.closeConnection(con);
         }
     }
+    public boolean updateQuotePricelistDetails(QuotationPreparationBean bean) {
 
+        Connection con = null;
+
+        try {
+
+            con = db.getconnection();
+
+            TransactionManager.begin(con);
+
+            boolean status = dao.updateQuotePricelistDetails(con, bean);
+
+            TransactionManager.commit(con);
+
+            log.info("Quote Pricelist updated successfully. QPLID: {}", bean.getQplid());
+
+            return status;
+
+        } catch (Exception e) {
+
+            TransactionManager.rollback(con);
+
+            log.error("Error while updating Quote Pricelist. QPLID: {}", bean.getQplid(), e);
+
+            return false;
+
+        } finally {
+
+            TransactionManager.end(con);
+            db.closeConnection(con);
+        }
+    }
 }

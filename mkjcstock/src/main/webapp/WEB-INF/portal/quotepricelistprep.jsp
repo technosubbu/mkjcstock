@@ -266,9 +266,18 @@ table {
 					<div class="card-tools">
 						<div class="col" id="adddept">
 							<button type="button" class="btn btn-default"
-								onclick="viewprepquotelist()">
-								<i class="fa fa-id-badge" aria-hidden="true"></i> &nbsp; <b>Price
-									List Preparations</b>
+								onclick="editquotepricelist()">
+								<i class="fa fa-id-badge" aria-hidden="true"></i> &nbsp; <b>Edit Price
+									List</b>
+							</button>
+						</div>
+					</div>
+					
+					<div class="card-tools">
+						<div class="col" id="adddept">
+							<button type="button" class="btn btn-default"
+								onclick="celist()">
+								<i class="fa fa-id-badge" aria-hidden="true"></i> &nbsp; <b>File(Price List) Attachment</b>
 							</button>
 						</div>
 					</div>

@@ -44,6 +44,42 @@ public class QuotationPreparationBean {
 	private String purposeofroom;
 	private String quantity;
 	private String photo;
+	private String vdrid;
+	private String businessname;
+	private String ownername;
+	private String address;
+	private String gstno;
+	private String emailid;
+	private String pancard;
+	private String contactno;
+	private String contactperson;
+	private String contactPersonContactno;
+	
+	private String builogo;
+
+	private String filename;
+	private String filepath;
+	private String qplid;
+	private String qupre;
+	private String mrpvalue;
+	private String discount;
+	private String finalamount;
+	private String techspecs;
+	private String pricetype;
+	private String warrentyterms;
+	private String paymentterms;
+	private String comparedby;
+	private String checkstatus;
+	private String oldrank;
+	private String oldtotquan;
+	private String oldmrp;
+	private String oldtotamt;
+	private String olddisc;
+	private String oldfinamt;
+	private String oldwarranty;
+	private String oldpayterms;
+	
+	
 	
 	public String getPhoto() {
 		return photo;
@@ -291,5 +327,199 @@ public class QuotationPreparationBean {
 	public void setRoomnumber(String roomnumber) {
 		this.roomnumber = roomnumber;
 	}
+	public String getVdrid() {
+		return vdrid;
+	}
+	public void setVdrid(String vdrid) {
+		this.vdrid = vdrid;
+	}
+	public String getBusinessname() {
+		return businessname;
+	}
+	public void setBusinessname(String businessname) {
+		this.businessname = businessname;
+	}
+	public String getOwnername() {
+		return ownername;
+	}
+	public void setOwnername(String ownername) {
+		this.ownername = ownername;
+	}
+	public String getAddress() {
+		return address;
+	}
+	public void setAddress(String address) {
+		this.address = address;
+	}
+	public String getGstno() {
+		return gstno;
+	}
+	public void setGstno(String gstno) {
+		this.gstno = gstno;
+	}
+	public String getEmailid() {
+		return emailid;
+	}
+	public void setEmailid(String emailid) {
+		this.emailid = emailid;
+	}
+	public String getPancard() {
+		return pancard;
+	}
+	public void setPancard(String pancard) {
+		this.pancard = pancard;
+	}
+	public String getContactno() {
+		return contactno;
+	}
+	public void setContactno(String contactno) {
+		this.contactno = contactno;
+	}
+	public String getContactperson() {
+		return contactperson;
+	}
+	public void setContactperson(String contactperson) {
+		this.contactperson = contactperson;
+	}
+	public String getContactPersonContactno() {
+		return contactPersonContactno;
+	}
+	public void setContactPersonContactno(String contactPersonContactno) {
+		this.contactPersonContactno = contactPersonContactno;
+	}
+	public String getBuilogo() {
+		return builogo;
+	}
+	public void setBuilogo(String builogo) {
+		this.builogo = builogo;
+	}
+	public String getFilename() {
+		return filename;
+	}
+	public void setFilename(String filename) {
+		this.filename = filename;
+	}
+	public String getFilepath() {
+		return filepath;
+	}
+	public void setFilepath(String filepath) {
+		this.filepath = filepath;
+	}
+	public String getQplid() {
+		return qplid;
+	}
+	public void setQplid(String qplid) {
+		this.qplid = qplid;
+	}
+	public String getQupre() {
+		return qupre;
+	}
+	public void setQupre(String qupre) {
+		this.qupre = qupre;
+	}
+	public String getMrpvalue() {
+		return mrpvalue;
+	}
+	public void setMrpvalue(String mrpvalue) {
+		this.mrpvalue = mrpvalue;
+	}
+	public String getDiscount() {
+		return discount;
+	}
+	public void setDiscount(String discount) {
+		this.discount = discount;
+	}
+	public String getFinalamount() {
+		return finalamount;
+	}
+	public void setFinalamount(String finalamount) {
+		this.finalamount = finalamount;
+	}
+	public String getTechspecs() {
+		return techspecs;
+	}
+	public void setTechspecs(String techspecs) {
+		this.techspecs = techspecs;
+	}
+	public String getPricetype() {
+		return pricetype;
+	}
+	public void setPricetype(String pricetype) {
+		this.pricetype = pricetype;
+	}
+	public String getWarrentyterms() {
+		return warrentyterms;
+	}
+	public void setWarrentyterms(String warrentyterms) {
+		this.warrentyterms = warrentyterms;
+	}
+	public String getPaymentterms() {
+		return paymentterms;
+	}
+	public void setPaymentterms(String paymentterms) {
+		this.paymentterms = paymentterms;
+	}
+	public String getComparedby() {
+		return comparedby;
+	}
+	public void setComparedby(String comparedby) {
+		this.comparedby = comparedby;
+	}
+	public String getCheckstatus() {
+		return checkstatus;
+	}
+	public void setCheckstatus(String checkstatus) {
+		this.checkstatus = checkstatus;
+	}
+	public String getOldrank() {
+		return oldrank;
+	}
+	public void setOldrank(String oldrank) {
+		this.oldrank = oldrank;
+	}
+	public String getOldtotquan() {
+		return oldtotquan;
+	}
+	public void setOldtotquan(String oldtotquan) {
+		this.oldtotquan = oldtotquan;
+	}
+	public String getOldmrp() {
+		return oldmrp;
+	}
+	public void setOldmrp(String oldmrp) {
+		this.oldmrp = oldmrp;
+	}
+	public String getOldtotamt() {
+		return oldtotamt;
+	}
+	public void setOldtotamt(String oldtotamt) {
+		this.oldtotamt = oldtotamt;
+	}
+	public String getOlddisc() {
+		return olddisc;
+	}
+	public void setOlddisc(String olddisc) {
+		this.olddisc = olddisc;
+	}
+	public String getOldfinamt() {
+		return oldfinamt;
+	}
+	public void setOldfinamt(String oldfinamt) {
+		this.oldfinamt = oldfinamt;
+	}
+	public String getOldwarranty() {
+		return oldwarranty;
+	}
+	public void setOldwarranty(String oldwarranty) {
+		this.oldwarranty = oldwarranty;
+	}
+	public String getOldpayterms() {
+		return oldpayterms;
+	}
+	public void setOldpayterms(String oldpayterms) {
+		this.oldpayterms = oldpayterms;
+	}
+	
+	
 	
 }

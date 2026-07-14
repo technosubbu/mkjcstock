@@ -53,9 +53,50 @@ public class PLComparisonBean {
 	private String purposeofroom;
 	private String quantity;
 	private String vdrid;
+	private String businessname;
+	private String vplid;
+	private String contperconta;
+	private String gstno;
+	private String builogo;
+	private String qplfid;
 	
 	
-		
+	public String getQplfid() {
+		return qplfid;
+	}
+	public void setQplfid(String qplfid) {
+		this.qplfid = qplfid;
+	}
+	public String getContperconta() {
+		return contperconta;
+	}
+	public void setContperconta(String contperconta) {
+		this.contperconta = contperconta;
+	}
+	public String getGstno() {
+		return gstno;
+	}
+	public void setGstno(String gstno) {
+		this.gstno = gstno;
+	}
+	public String getBuilogo() {
+		return builogo;
+	}
+	public void setBuilogo(String builogo) {
+		this.builogo = builogo;
+	}
+	public String getBusinessname() {
+		return businessname;
+	}
+	public void setBusinessname(String businessname) {
+		this.businessname = businessname;
+	}
+	public String getVplid() {
+		return vplid;
+	}
+	public void setVplid(String vplid) {
+		this.vplid = vplid;
+	}
 	public String getVdrid() {
 		return vdrid;
 	}

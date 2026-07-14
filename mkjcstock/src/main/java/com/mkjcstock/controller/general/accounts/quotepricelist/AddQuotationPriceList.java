@@ -1,9 +1,6 @@
 package com.mkjcstock.controller.general.accounts.quotepricelist;
 
-import java.io.File;
 import java.io.IOException;
-import java.nio.file.Paths;
-
 import jakarta.servlet.RequestDispatcher;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.MultipartConfig;
@@ -12,7 +9,7 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
-import jakarta.servlet.http.Part;
+
 
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -49,24 +46,16 @@ public class AddQuotationPriceList extends HttpServlet {
 			String acadid = request.getParameter("acadid");
 			String depid = request.getParameter("depid");
 			String datevalue = request.getParameter("datevalue");
-
 			String vdrid = request.getParameter("vdrid");
 			String discount = request.getParameter("discount");
-
 			String finalamt = request.getParameter("finalamt");
-
 			String warrterms = request.getParameter("warrterms");
 			String paymentterms = request.getParameter("paymentterms");
-
 			String qureid = request.getParameter("qureid");
 			String qupreid = request.getParameter("qupreid");
-
 			String techspec = request.getParameter("techspec");
-
 			String stockvalue = request.getParameter("stockvalue");
-
 			String mrpvalue = request.getParameter("mrpvalue");
-
 			String totalamount = request.getParameter("totalamount");
 
 			if (qureid == null || qureid.trim().isEmpty()) {
@@ -84,7 +73,7 @@ public class AddQuotationPriceList extends HttpServlet {
 				dispatcher.forward(request, response);
 				return;
 			}
-
+/*
 			Part filePart = request.getPart("file");
 
 			if (filePart == null || filePart.getSize() == 0) {
@@ -115,7 +104,7 @@ public class AddQuotationPriceList extends HttpServlet {
 
 			filePart.write(saveFile.getAbsolutePath());
 
-			log.info("File uploaded : " + saveFile.getAbsolutePath());
+			log.info("File uploaded : " + saveFile.getAbsolutePath());*/
 
 			PLComparisonBean bean = new PLComparisonBean();
 
@@ -146,9 +135,9 @@ public class AddQuotationPriceList extends HttpServlet {
 
 			bean.setTotalamount(totalamount);
 
-			bean.setFilename(fileName);
+			//bean.setFilename(fileName);
 
-			bean.setFilepath(saveFile.getAbsolutePath());
+			//bean.setFilepath(saveFile.getAbsolutePath());
 
 			bean.setUsername(username);
 
@@ -158,25 +147,35 @@ public class AddQuotationPriceList extends HttpServlet {
 
 			PLComparisonBean result = service.createPLComparison(bean);
 
-			if (result != null) {
-				request.getSession().setAttribute("successMessage", "Price list submitted successfully.");
+			if (result == null) {
 
-			} else {
+			    request.getSession().setAttribute(
+			            "errorMessage",
+			            "Quotation price list already exists or could not be saved.");
 
-				request.getSession().setAttribute("errorMessage", "Failed to save price list.");
-
+			    dispatcher.forward(request, response);
+			    return;
 			}
 
-			dispatcher.forward(request, response);
+			
 
-		} catch (Exception e) {
-
-			log.error("Error while saving quotation price list", e);
-
-			request.getSession().setAttribute("errorMessage", "Internal server error.");
+			request.getSession().setAttribute(
+			        "successMessage",
+			        "Price list submitted successfully.");
 
 			dispatcher.forward(request, response);
 
+		} catch (IllegalArgumentException e) {
+			
+			log.warn("Argument Missing on price list data entered: " + e.getMessage(), e);
+			request.getSession().setAttribute("errorMessage", e.getMessage());
+			dispatcher.forward(request, response);
+		} catch (Exception e) { // Catch any other unexpected runtime exceptions
+			log.error(
+					"An unexpected error occurred while adding vendor price list " + e.getMessage(),
+					e);
+			request.getSession().setAttribute("errorMessage", "An unexpected error occurred. Please contact support.");
+			dispatcher.forward(request, response);
 		}
 
 	}

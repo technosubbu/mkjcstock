@@ -93,3 +93,6 @@ comparedby varchar(200),status varchar(100), foreign key(qupre) references quote
 foreign key(qureid) references quotationregister(qureid),foreign key(depid) references departmenttype(depid),
 foreign key(acadid) references academicyear(acadid),foreign key(vdrid) references vendorprofile(vdrid));
 
+create table quotepricelistfile(qplfid int(8)primary key auto_increment not null, qplid int(8),attachment varchar(200),
+createdat datetime, username varchar(200),status varchar(30),foreign key(qplid) references quotepricelist(qplid));
+

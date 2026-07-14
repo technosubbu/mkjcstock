@@ -276,7 +276,7 @@ table {
 					<div class="card-tools">
 						<div class="col" id="adddept">
 							<button type="button" class="btn btn-default"
-								onclick="celist()">
+								onclick="vendrprilistupload()">
 								<i class="fa fa-id-badge" aria-hidden="true"></i> &nbsp; <b>File(Price List) Attachment</b>
 							</button>
 						</div>
@@ -491,7 +491,7 @@ table {
 											</div>
 										</div>
 
-										<div class="col-12">
+										<!-- <div class="col-12">
 											<div class="form-group">
 							<label for="qattachment">Attachment (PDF Only)<span>**</span></label>
 							<div class="input-group">
@@ -499,12 +499,12 @@ table {
 								<input type="file" class="form-control pdf-only-input"
 									id="qattachment" name="qattachment" accept=".pdf" required>
 							</div>
-							<!-- Error message container -->
+							Error message container
 							<div class="pdf-error-msg"
 								style="color: red; font-size: 14px; font-weight: bold; margin-top: 5px; display: none;">
 								Invalid file type! Please select a PDF file only.</div>
 						</div>
-										</div>
+										</div> -->
 
 
 									</div>

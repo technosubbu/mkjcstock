@@ -5447,7 +5447,7 @@ $(document)
 				stockuserid: vendorid
 			},
 			success: function(data) {
-				const photo = data[0].builogo||'';
+				const photo = data[0].builogo || '';
 				const businame = data[0].businessname;
 				const contactno = data[0].contactPersonContactno;
 				const gstno = data[0].gstno;
@@ -5529,7 +5529,7 @@ $(document)
 				getqupreid: qupreid
 			},
 			success: function(data) {
-				const photo = data[0].photo||'';
+				const photo = data[0].photo || '';
 				const specification = data[0].genitemproperty || 'N/A';
 
 				//const totalquantity = data[0].totalquantity|| '0.0';;
@@ -5739,10 +5739,11 @@ function addpricelist() {
 
 	var fd = new FormData();
 
+	/*
 	let fileInput = $('#qattachment')[0];
 	if (fileInput.files.length > 0) {
 		fd.append('file', fileInput.files[0]);
-	}
+	}*/
 
 	let acadid = $('#pracayr').val();
 	let depid = $('#prltgetdept').val();
@@ -5772,12 +5773,12 @@ function addpricelist() {
 		return false;
 	}
 
-	// File validation
+	/*// File validation
 	if ($('#qattachment').get(0).files.length === 0) {
 		alert("Attach concern file");
 		$('#qattachment').addClass('green-border').focus();
 		return false;
-	}
+	}*/
 
 	function isEmpty(v) {
 		return v === undefined || v === null || v === '' || v === 'null' || Number(v) === 0;
@@ -5914,6 +5915,15 @@ $(document)
 	.off('change', '.getvdrbasprepitemdetls')
 	.on('change', '.getvdrbasprepitemdetls', function(e) {
 		e.preventDefault();
+
+		$('#photoget1').html(`<img src=""
+														                 class="business-logo"
+														                 alt="business-logo" style="width:80px;height:100px;">
+														        `);
+		$('#gbusiname').html(`<span class="text-danger font-weight-bold"></span>`);
+		$('#gconpern').html(`<span class="text-danger font-weight-bold"></span>`);
+		$('#gplgstno').html(`<span class="text-danger font-weight-bold"></span>`);
+
 		const qureid = $('#plqouteno').val();
 		const acadid = $('#pracayr').val();
 		const depid = $('#prltgetdept').val();
@@ -5957,7 +5967,7 @@ $(document)
 				$('#plgenitemva').append('<option value="">Select Item</option>');
 
 
-				const photo = data[0].builogo||'';
+				const photo = data[0].builogo || '';
 				const businame = data[0].businessname;
 				const contactno = data[0].contactPersonContactno;
 				const gstno = data[0].gstno;
@@ -5982,6 +5992,13 @@ $(document)
 			error: function(xhr, status, error) {
 				console.log(xhr.responseText);
 				alert("Failed to load Prepared Generic Item List");
+				$('#photoget1').html(`<img src=""
+																		                 class="business-logo"
+																		                 alt="business-logo" style="width:80px;height:100px;">
+																		        `);
+				$('#gbusiname').html(`<span class="text-danger font-weight-bold"></span>`);
+				$('#gconpern').html(`<span class="text-danger font-weight-bold"></span>`);
+				$('#gplgstno').html(`<span class="text-danger font-weight-bold"></span>`);
 			}
 		});
 	});
@@ -6050,7 +6067,11 @@ $(document)
 				vdrid: vdrid
 			},
 			success: function(data) {
-				const photo = data[0].photo||'';
+				if (!Array.isArray(data) || data.length === 0) {
+					alert("No data found");
+					return;
+				}
+				const photo = data[0].photo || '';
 				const specification = data[0].genitemproperty || 'N/A';
 
 				//const totalquantity = data[0].totalquantity|| '0.0';;
@@ -6060,26 +6081,26 @@ $(document)
 				let qtyParts = totalquantity.trim().split(/\s+/);
 				let quantity = qtyParts[0];
 				let oldUnit = qtyParts[1] || '';
-				let oldrank = data[0].techspecs||'';
+				let oldrank = data[0].techspecs || '';
 				//let oldqty = data[0].oldtotquan||'';
-				
+
 				let oldqty = data[0].oldtotquan || '';
 
 				let quantity1 = oldqty.trim().split(/\s+/);
-				let qtyvalue=quantity1[0];
+				let qtyvalue = quantity1[0];
 
 				$('#stockvalue').val(qtyvalue);
-				console.log(qtyvalue+" final quantity");
-				
-				let oldmrp = data[0].oldmrp||'';
-				let oldtotamt = data[0].oldtotamt||'';
-				
-				let olddisc = data[0].olddisc||'';
-				let oldfinamt = data[0].oldfinamt||'';
-				let oldwarr = data[0].oldwarranty||'';
-				let payterm = data[0].oldpayterms||'';
-				let datevalue=data[0].datevalue||'';
-				let qplid=data[0].qplid||'';
+				console.log(qtyvalue + " final quantity");
+
+				let oldmrp = data[0].oldmrp || '';
+				let oldtotamt = data[0].oldtotamt || '';
+
+				let olddisc = data[0].olddisc || '';
+				let oldfinamt = data[0].oldfinamt || '';
+				let oldwarr = data[0].oldwarranty || '';
+				let payterm = data[0].oldpayterms || '';
+				let datevalue = data[0].datevalue || '';
+				let qplid = data[0].qplid || '';
 				$('#qouteqtyval').val(`${quantity} ${oldUnit}`);
 
 				$('#oldquantity').data('oldunit', oldUnit);
@@ -6131,123 +6152,510 @@ $(document)
 		});
 	});
 
-	function updateprepvendrpriclist() {
+function updateprepvendrpriclist() {
 
-		let qplid = $('#hiddenqplid').val();
-		let datevalue = $('#datevalue').val();
+	let qplid = $('#hiddenqplid').val();
+	let datevalue = $('#datevalue').val();
 
-		let quantity = $("#stockvalue").val();
-		let unit = $("#unitLabel").text();
-		let totalquantity = quantity + " " + unit;
+	let quantity = $("#stockvalue").val();
+	let unit = $("#unitLabel").text();
+	let totalquantity = quantity + " " + unit;
 
-		let mrpvalue = $('#nratevalue').val();
-		//let totalamount = $('#totamt').val();       // Change ID if different
-		let discount = $('#disper').val();
-		let finalamount = $('#finamt').val();
+	let mrpvalue = $('#nratevalue').val();
+	//let totalamount = $('#totamt').val();       // Change ID if different
+	let discount = $('#disper').val();
+	let finalamount = $('#finamt').val();
 
-		let techspecs = $('#rankvalue').val();
-		let warrentyterms = $('#warterm').val();
-		let paymentterms = $('#payterm').val();
-
-
-		// Remove previous validation styles
-		$('#hiddenqplid, #datevalue, #nratevalue, #stockvalue, #totamt, #disper, #finamt, #rankvalue, #warterm, #payterm')
-			.removeClass('green-border');
+	let techspecs = $('#rankvalue').val();
+	let warrentyterms = $('#warterm').val();
+	let paymentterms = $('#payterm').val();
 
 
-		// Validation
-		if (!qplid || qplid === "0") {
-			alert("Invalid Price List selected.");
-			$('#hiddenqplid').addClass('green-border');
-			return false;
+	// Remove previous validation styles
+	$('#hiddenqplid, #datevalue, #nratevalue, #stockvalue, #totamt, #disper, #finamt, #rankvalue, #warterm, #payterm')
+		.removeClass('green-border');
+
+
+	// Validation
+	if (!qplid || qplid === "0") {
+		alert("Invalid Price List selected.");
+		$('#hiddenqplid').addClass('green-border');
+		return false;
+	}
+
+	if (!datevalue) {
+		alert("Date is required.");
+		$('#datevalue').addClass('green-border');
+		return false;
+	}
+
+	if (!mrpvalue) {
+		alert("MRP Value is required.");
+		$('#nratevalue').addClass('green-border');
+		return false;
+	}
+
+	if (!totalquantity) {
+		alert("Total Quantity is required.");
+		$('#stockvalue').addClass('green-border');
+		return false;
+	}
+
+
+
+	if (!discount) {
+		alert("Discount is required.");
+		$('#disper').addClass('green-border');
+		return false;
+	}
+
+	if (!finalamount) {
+		alert("Final Amount is required.");
+		$('#finamt').addClass('green-border');
+		return false;
+	}
+
+	if (!techspecs) {
+		alert("Technical Specifications are required.");
+		$('#techspecs').addClass('green-border');
+		return false;
+	}
+
+	if (!warrentyterms) {
+		alert("Warranty Terms are required.");
+		$('#warterm').addClass('green-border');
+		return false;
+	}
+
+	if (!paymentterms) {
+		alert("Payment Terms are required.");
+		$('#payterm').addClass('green-border');
+		return false;
+	}
+
+
+	// JSON data matching servlet
+	let requestData = {
+		stockQty: quantity,
+		stockUnit: unit,
+		qplid: qplid,
+		datevalue: datevalue,
+		mrpvalue: mrpvalue,
+		totalquantity: totalquantity,
+		discount: discount,
+		finalamount: finalamount,
+		techspecs: techspecs,
+		warrentyterms: warrentyterms,
+		paymentterms: paymentterms
+	};
+	$.ajax({
+		type: "POST",
+		url: "portal/UpdateQuoteVendorPriceList",
+		contentType: "application/json; charset=utf-8",
+		dataType: "html",
+		data: JSON.stringify(requestData),
+		success: function(data) {
+			$('.content-wrapper').html(data);
+			$('html, body').animate({
+				scrollTop: $('.content-wrapper').offset().top - 100
+			}, 400);
+		},
+		error: function(xhr, status, error) {
+			if (xhr.status === 403) {
+				alert("Security Error: You are not authorized.");
+			} else {
+				alert("An unexpected error occurred. Please try again.");
+			}
+		}
+	});
+}
+
+function vendrprilistupload() {
+	$.ajax({
+		url: "portal/UpdateAcademicFileHandler",
+		type: "POST",
+		data: {
+			page: "quotepricelistupload",
+		},
+		success: function(result) {
+			$(".content-wrapper").html(result);
+		},
+		error: function(xhr, status, error) {
+			if (xhr.status === 403) {
+				alert("Security Error: You are not authorized.");
+			} else {
+				alert("An unexpected error occurred. Please try again.");
+			}
+		}
+	});
+}
+
+$(document)
+	.off('change', '.getdepquotpricltupld')
+	.on('change', '.getdepquotpricltupld', function(e) {
+		e.preventDefault();
+
+		const acadid = $('#pracayr option:selected').val();
+		const depid = $('#prltgetdept option:selected').val();
+
+		if (!acadid) {
+			alert("select which academic year do you need to get the value of the quotation number.");
+			$('#pracayr').addClass('green-border');
+			return;
 		}
 
-		if (!datevalue) {
-			alert("Date is required.");
-			$('#datevalue').addClass('green-border');
-			return false;
+		if (!depid) {
+			alert("Please select which department do you need for get quotation number");
+			$('#prltgetdept').addClass('green-border');
+			return;
 		}
 
-		if (!mrpvalue) {
-			alert("MRP Value is required.");
-			$('#nratevalue').addClass('green-border');
-			return false;
-		}
+		$('#pracayr').removeClass('green-border');
+		$('#prltgetdept').removeClass('green-border');
 
-		if (!totalquantity) {
-			alert("Total Quantity is required.");
-			$('#stockvalue').addClass('green-border');
-			return false;
-		}
-
-		
-
-		if (!discount) {
-			alert("Discount is required.");
-			$('#disper').addClass('green-border');
-			return false;
-		}
-
-		if (!finalamount) {
-			alert("Final Amount is required.");
-			$('#finamt').addClass('green-border');
-			return false;
-		}
-
-		if (!techspecs) {
-			alert("Technical Specifications are required.");
-			$('#techspecs').addClass('green-border');
-			return false;
-		}
-
-		if (!warrentyterms) {
-			alert("Warranty Terms are required.");
-			$('#warterm').addClass('green-border');
-			return false;
-		}
-
-		if (!paymentterms) {
-			alert("Payment Terms are required.");
-			$('#payterm').addClass('green-border');
-			return false;
-		}
-
-
-		// JSON data matching servlet
-		let requestData = {
-			stockQty:quantity,
-			stockUnit:unit,
-			qplid: qplid,
-			datevalue: datevalue,
-			mrpvalue: mrpvalue,
-			totalquantity: totalquantity,
-			discount: discount,
-			finalamount: finalamount,
-			techspecs: techspecs,
-			warrentyterms: warrentyterms,
-			paymentterms: paymentterms
-		};
 		$.ajax({
-			type: "POST",
-			url: "portal/UpdateQuoteVendorPriceList",
-			contentType: "application/json; charset=utf-8",
-			dataType: "html",
-			data: JSON.stringify(requestData),
+			url: 'portal/DepIDBasedPriceListDetails',
+			type: 'GET',
+			dataType: 'json',
+			data: {
+				getdeid: depid,
+				getacadeid: acadid
+			},
 			success: function(data) {
-				$('.content-wrapper').html(data);
-				$('html, body').animate({
-					scrollTop: $('.content-wrapper').offset().top - 100
-				}, 400);
+
+				$('#pllqouteno').empty();
+				$('#pllqouteno').append('<option value="">Select Quotation Number</option>');
+
+				$.each(data, function(index, item) {
+					$('#pllqouteno').append(
+						`<option value="${item.qureid}">
+											${item.quotationno}
+											</option>`
+					);
+				});
+			},
+			error: function() {
+				alert("Failed to load Quotation Number");
+			}
+		});
+	});
+
+
+$(document)
+	.off('change', '.getvendorlist')
+	.on('change', '.getvendorlist', function(e) {
+		e.preventDefault();
+
+		const acadid = $('#pracayr option:selected').val();
+		const depid = $('#prltgetdept option:selected').val();
+		const qureid = $('#pllqouteno option:selected').val();
+
+		if (!acadid) {
+			alert("select which academic year do you need to get the value of the quotation number.");
+			$('#pracayr').addClass('green-border');
+			return;
+		}
+
+		if (!depid) {
+			alert("Please select which department do you need for get quotation number");
+			$('#prltgetdept').addClass('green-border');
+			return;
+		}
+		if (!qureid) {
+			alert("Please select which quotation do you need?");
+			$('#pllqouteno').addClass('green-border');
+			return;
+		}
+
+		$('#pracayr').removeClass('green-border');
+		$('#prltgetdept').removeClass('green-border');
+		$('#pllqouteno').removeClass('green-border');
+		$.ajax({
+			url: 'portal/QuoteIDBasedVendorDetails',
+			type: 'GET',
+			dataType: 'json',
+			data: {
+				getdeid: depid,
+				getacadeid: acadid,
+				qureid: qureid
+			},
+			success: function(data) {
+
+				$('#prllvendorlist').empty();
+				$('#prllvendorlist').append('<option value="">Select Vendor Name</option>');
+
+				$.each(data, function(index, item) {
+					$('#prllvendorlist').append(
+						`<option value="${item.qplid}">
+												${item.businessname}
+												</option>`
+					);
+				});
+			},
+			error: function() {
+				alert("Failed to load Quotation Number");
+			}
+		});
+	});
+
+
+$(document)
+	.off('change', '.getvdrdetails')
+	.on('change', '.getvdrdetails', function(e) {
+		e.preventDefault();
+
+		$('#photoget1').html(`<img src=""class="business-logo"
+		alt="business-logo" style="width:80px;height:100px;">`);
+		$('#gbusiname').html(`<span class="text-danger font-weight-bold"></span>`);
+		$('#gconpern').html(`<span class="text-danger font-weight-bold"></span>`);
+		$('#gplgstno').html(`<span class="text-danger font-weight-bold"></span>`);
+
+		const acadid = $('#pracayr option:selected').val();
+		const depid = $('#prltgetdept option:selected').val();
+		const qureid = $('#pllqouteno option:selected').val();
+		const qplid=$('#prllvendorlist option:selected').val();
+		
+		if (!qureid) {
+			alert("Please select quotation number");
+			$('#pllqouteno').addClass('green-border');
+			return;
+		}
+		if (!acadid) {
+			alert("Please select academic year");
+			$('#pracayr').addClass('green-border');
+			return;
+		}
+		if (!depid) {
+			alert("Please select Department");
+			$('#prltgetdept').addClass('green-border');
+			return;
+		}
+		if (!qplid) {
+			alert("Please select Vendor profile");
+			$('#prllvendorlist').addClass('green-border');
+			return;
+		}
+		$('#pllqouteno').removeClass('green-border');
+		$('#pracayr').removeClass('green-border');
+		$('#prltgetdept').removeClass('green-border');
+		$('#prllvendorlist').removeClass('green-border');
+		$.ajax({
+			url: 'portal/QuoteIDBasedIndiVendorDetails',
+			type: 'GET',
+			dataType: 'json',
+			data: {
+				getqureid: qureid,
+				acadid: acadid,
+				depid: depid,
+				qplid: qplid
+			},
+			success: function(data) { //TODO HERE GET THE VALUE AND APPEND THE TABLE
+				
+				const photo = data[0].builogo || '';
+				const businame = data[0].businessname;
+				const contactno = data[0].contperconta;
+				const gstno = data[0].gstno;
+
+				$('#photoget1').html(`<img src="VendorPrfylImgDelivery?file=${photo}"
+														                 class="business-logo"
+														                 alt="business-logo" style="width:80px;height:100px;">
+														        `);
+				$('#gbusiname').html(`<span class="text-danger font-weight-bold">${businame}</span>`);
+				$('#gconpern').html(`<span class="text-danger font-weight-bold">${contactno}</span>`);
+				$('#gplgstno').html(`<span class="text-danger font-weight-bold">${gstno}</span>`);
+				// Second AJAX
+				        loadVendorAttachments(qureid, acadid, depid, qplid);
 			},
 			error: function(xhr, status, error) {
-				if (xhr.status === 403) {
-					alert("Security Error: You are not authorized.");
-				} else {
-					alert("An unexpected error occurred. Please try again.");
-				}
+				console.log(xhr.responseText);
+				alert("Failed to load Prepared Generic Item List");
+				$('#photoget1').html(`<img src=""
+																				                 class="business-logo"
+																				                 alt="business-logo" style="width:80px;height:100px;">
+																				        `);
+				$('#gbusiname').html(`<span class="text-danger font-weight-bold"></span>`);
+				$('#gconpern').html(`<span class="text-danger font-weight-bold"></span>`);
+				$('#gplgstno').html(`<span class="text-danger font-weight-bold"></span>`);
+			}
+		});
+	});
+	function loadVendorAttachments(qureid, acadid, depid, qplid) {
+
+	    $.ajax({
+	        url: 'portal/QplistBasedFileDetails',
+	        type: 'GET',
+	        dataType: 'json',
+	        data: {
+	            getqureid: qureid,
+	            acadid: acadid,
+	            depid: depid,
+	            qplid: qplid
+	        },
+	        success: function(data) {
+
+	            let rows = "";
+
+	            $.each(data, function(i, obj) {
+
+	                rows += `
+	                    <tr>
+	                        <td>${i + 1}</td>
+	                        <td>${obj.businessname}</td>
+							<td>
+							<a href="javascript:void(0)"
+							           class="viewpricelist-pdf-btn"
+							           style="text-decoration:underline; color:#0d6efd; cursor:pointer;"
+							          
+							           data-file="${obj.filename}">
+							            Attachment
+							        </a></td>
+	                        <td>${obj.username}</td>
+	                        <td>
+	                            <button class="btn btn-info"
+	                                    id="${obj.qplfid}"
+	                                    onclick="updatquoteattach(this.id)">
+	                                <i class="fas fa-edit"></i> Update Attachment
+	                            </button>
+	                        </td>
+	                    </tr>`;
+	            });
+
+	            if (rows === "") {
+	                rows = `<tr><td colspan="5" class="text-center">No Records Found</td></tr>`;
+	            }
+
+	            $("#tbodyid").html(rows);
+	        }
+	    });
+	}
+	function addquopricelistattachment() {
+
+		var fd = new FormData();
+
+		
+		let fileInput = $('#qattachment')[0];
+		if (fileInput.files.length > 0) {
+			fd.append('file', fileInput.files[0]);
+		}
+
+		let acadid = $('#pracayr').val();
+		let depid = $('#prltgetdept').val();
+		let qureid = $('#pllqouteno').val();
+		let qplid = $('#prllvendorlist').val();
+		
+		$('.green-border').removeClass('green-border');
+
+		// Quotation validation
+		if (qureid === 'null' || qureid === '' || qureid === null) {
+			$('#plqouteno').addClass('green-border').focus();
+			alert("Refresh the page and try again...!");
+			return false;
+		}
+
+		// File validation
+		if ($('#qattachment').get(0).files.length === 0) {
+			alert("Attach concern file");
+			$('#qattachment').addClass('green-border').focus();
+			return false;
+		}
+
+		function isEmpty(v) {
+			return v === undefined || v === null || v === '' || v === 'null' || Number(v) === 0;
+		}
+
+		const checks = [
+			{ val: qplid, id: '#prllvendorlist', msg: 'Select the appropriate value' },
+			{ val: acadid, id: '#pracayr', msg: 'Select appropriate academic year' },
+			{ val: depid, id: '#prltgetdept', msg: 'Select appropriate Department' },
+			{ val: qureid, id: '#plqouteno', msg: 'Select appropriate value' },
+			
+		];
+
+		for (const check of checks) {
+			if (isEmpty(check.val)) {
+
+				alert(check.msg);
+
+				const $el = $(check.id);
+
+				$el.addClass('green-border').focus();
+
+				$('html, body').animate({
+					scrollTop: $el.offset().top - 100
+				}, 400);
+
+				return false;
+			}
+		}
+
+		// Append values to FormData
+		fd.append('acadid', acadid);
+		fd.append('depid', depid);
+		fd.append('qplid', qplid);
+		fd.append('qureid', qureid);
+		// === If validations pass ===
+		$('#prllvendorlist,#pracayr,#prltgetdept,#plqouteno')
+			.removeClass('green-border');
+		$.ajax({
+			url: "portal/AddQuotationPriceListAttachment",
+			data: fd,
+			type: "post",
+			processData: false,
+			contentType: false,
+			success: function(data) {
+				$(".content-wrapper").html(data);
+				$(window).scrollTop(0);
+			},
+			error: function(xhr, status, error) {
+				console.error("AJAX Error loading file:", error);
+				alert("Error loading file.");
 			}
 		});
 	}
+	
+	function getacaddepdetails() { //USE THIS
+
+		let acayearid = $('#tacayr').val();
+		let depid = $('#tgetdept').val();
+
+		// Runs if either acayearid OR depid has a value
+		if (acayearid || depid) {
+			console.log("Proceeding with available filters...");
+			// Put your AJAX or data loading function here
+		} else {
+			alert("Please select at least one filter to proceed.");
+		}
+		$.ajax({
+			url: "GetRequirmentFileDetails",
+			type: "GET",
+			data: {
+				gacadid: acayearid,
+				gdepid: depid
+			},
+			success: function(html) {
+				//  Replace ALL existing rows
+				$("#tbodyid").html(html);
+			},
+			error: function() {
+				alert("Error loading details");
+			}
+		});
+	}
+
+	$(document).on("click", ".viewpricelist-pdf-btn", function(e) {
+	    e.preventDefault();
+
+	    var fileName = $(this).data("file");
+
+	    var pdfUrl = contextPathValue
+	        + "/VendorPriceListFileDelivery"
+	        + "?file=" + encodeURIComponent(fileName);
+
+	    console.log(pdfUrl);
+
+	    $("#pdfFrame").attr("src", pdfUrl);
+	    $("#pdfModal").modal("show");
+	});
 	
 $(document).ready(function() {
 	$(document).off("click", "#villageortown").on("click", "#villageortown", function(e) {
@@ -6273,43 +6681,43 @@ $(document).ready(function() {
 	});
 });
 
-$(document).ready(function () {
+$(document).ready(function() {
 
-    // Store the current value before editing
-    $(document).on("focusin mousedown", ".date-field", function () {
-        if ($(this).data("old-val") === undefined) {
-            $(this).data("old-val", this.value);
-            console.log("Stored:", this.value);
-        }
-    });
+	// Store the current value before editing
+	$(document).on("focusin mousedown", ".date-field", function() {
+		if ($(this).data("old-val") === undefined) {
+			$(this).data("old-val", this.value);
+			console.log("Stored:", this.value);
+		}
+	});
 
-    // Restore old value on ESC
-    $(document).on("keydown", ".date-field", function (e) {
-        if (e.key === "Escape" || e.keyCode === 27) {
+	// Restore old value on ESC
+	$(document).on("keydown", ".date-field", function(e) {
+		if (e.key === "Escape" || e.keyCode === 27) {
 
-            e.preventDefault();
+			e.preventDefault();
 
-            var oldVal = $(this).data("old-val");
+			var oldVal = $(this).data("old-val");
 
-            if (oldVal !== undefined) {
-                $(this).val(oldVal);
-                $(this).trigger("change");
-                console.log("Restored:", oldVal);
-            }
+			if (oldVal !== undefined) {
+				$(this).val(oldVal);
+				$(this).trigger("change");
+				console.log("Restored:", oldVal);
+			}
 
-            $(this).blur();
-        }
-    });
+			$(this).blur();
+		}
+	});
 
-    // After a normal change, make the new value the old value
-    $(document).on("change", ".date-field", function () {
-        $(this).data("old-val", this.value);
-    });
+	// After a normal change, make the new value the old value
+	$(document).on("change", ".date-field", function() {
+		$(this).data("old-val", this.value);
+	});
 
-    // Remove stored value when leaving the field
-    $(document).on("blur", ".date-field", function () {
-        $(this).removeData("old-val");
-    });
+	// Remove stored value when leaving the field
+	$(document).on("blur", ".date-field", function() {
+		$(this).removeData("old-val");
+	});
 
 });
 

@@ -474,11 +474,8 @@ if(cokname==null)
                 </li>
             </ul>
               </li> 
-                
-                </ul>
-                               
-                
-      </nav>
+          </ul>
+        </nav>
       <!-- /.sidebar-menu -->
     </div>
     <!-- /.sidebar -->

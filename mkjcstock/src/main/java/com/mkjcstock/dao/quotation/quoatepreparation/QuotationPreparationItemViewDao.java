@@ -154,13 +154,14 @@ public class QuotationPreparationItemViewDao extends BaseDAO {
         	    "qp.status AS prep_status, " +
         	    "qp.depid, " +
         	    "qp.genitemid, " +
+
         	    "ac.academicyear AS academic_year, " +
         	    "d.departmentname AS department_name, " +
         	    "gi.genitem AS item_name, " +
         	    "gi.photo AS item_photo, " +
+
         	    "GROUP_CONCAT(DISTINCT qpp.propvalue SEPARATOR ', ') AS item_properties, " +
 
-        	    // Vendor Details
         	    "qpl.qplid, " +
         	    "qpl.vdrid, " +
         	    "qpl.mrpvalue, " +
@@ -171,80 +172,101 @@ public class QuotationPreparationItemViewDao extends BaseDAO {
         	    "qpl.paymentterms, " +
         	    "qpl.status AS quote_status, " +
 
-        	    "vp.businessname, vp.builogo," +
-        	    "vp.ownername, vp.contperconta," +
-        	    "vp.contactperson,vp.gstno, " +
+        	    "vp.businessname, " +
+        	    "vp.builogo, " +
+        	    "vp.ownername, " +
+        	    "vp.contperconta, " +
+        	    "vp.contactperson, " +
+        	    "vp.gstno, " +
         	    "vp.contactno, " +
         	    "vp.emailid " +
 
         	    "FROM quotepreparation qp " +
-        	    "INNER JOIN academicyear ac ON qp.acadid = ac.acadid " +
-        	    "INNER JOIN departmenttype d ON qp.depid = d.depid " +
-        	    "INNER JOIN genericitem gi ON qp.genitemid = gi.genitemid " +
-        	    "LEFT JOIN quotationregister qr ON qp.qureid = qr.qureid " +
-        	    "LEFT JOIN quoteprepitemprop qpp ON qp.qupre = qpp.qupre " +
 
-        	    // Join with quote price list using qureid
-        	    "LEFT JOIN quotepricelist qpl ON qp.qureid = qpl.qureid " +
+        	    "INNER JOIN academicyear ac " +
+        	    "ON qp.acadid = ac.acadid " +
 
-        	    // Vendor details
-        	    "LEFT JOIN vendorprofile vp ON qpl.vdrid = vp.vdrid "
+        	    "INNER JOIN departmenttype d " +
+        	    "ON qp.depid = d.depid " +
+
+        	    "INNER JOIN genericitem gi " +
+        	    "ON qp.genitemid = gi.genitemid " +
+
+        	    "LEFT JOIN quotationregister qr " +
+        	    "ON qp.qureid = qr.qureid " +
+
+        	    "LEFT JOIN quoteprepitemprop qpp " +
+        	    "ON qp.qupre = qpp.qupre " +
+
+        	    // Fetch only latest qplid for selected vendor
+        	    "LEFT JOIN quotepricelist qpl " +
+        	    "ON qpl.qplid = ( " +
+        	        "SELECT MAX(qpl2.qplid) " +
+        	        "FROM quotepricelist qpl2 " +
+        	        "WHERE qpl2.qureid = qp.qureid " +
+        	        "AND qpl2.vdrid = ? " +
+        	    ") " +
+
+        	    "LEFT JOIN vendorprofile vp " +
+        	    "ON qpl.vdrid = vp.vdrid "
         	);
 
         List<String> conditions = new ArrayList<>();
         List<Object> params = new ArrayList<>();
 
-        
+     // for qpl subquery
+     params.add(bb.getVdrid());
 
-        if (bb != null) {
-        	if (bb.getAcadid() != null && !bb.getAcadid().isEmpty()) {
-                conditions.add("qp.acadid = ?");
-                params.add(bb.getAcadid());
-            }
-        	if (bb.getVdrid() != null && !bb.getVdrid().isEmpty()) {
-                conditions.add("qpl.vdrid = ?");
-                params.add(bb.getVdrid());
-            }
-            if (bb.getQupreid() != null && !bb.getQupreid().isEmpty()) {
-                conditions.add("qp.qupre = ?");
-                params.add(bb.getQupreid());
-            }
+     if (bb != null) {
 
-            if (bb.getDatevalue() != null && !bb.getDatevalue().isEmpty()) {
-                conditions.add("qp.datevalue = ?");
-                params.add(bb.getDatevalue());
-            }
+         if (bb.getAcadid() != null && !bb.getAcadid().isEmpty()) {
+             conditions.add("qp.acadid = ?");
+             params.add(bb.getAcadid());
+         }
 
-            if (bb.getDepid() != null && !bb.getDepid().isEmpty()) {
-                conditions.add("qp.depid = ?");
-                params.add(bb.getDepid());
-            }
+         if (bb.getQupreid() != null && !bb.getQupreid().isEmpty()) {
+             conditions.add("qp.qupre = ?");
+             params.add(bb.getQupreid());
+         }
 
-            if (bb.getQuotationno() != null && !bb.getQuotationno().isEmpty()) {
-                conditions.add("qr.quotationno = ?");
-                params.add(bb.getQuotationno());
-            }
+         if (bb.getDatevalue() != null && !bb.getDatevalue().isEmpty()) {
+             conditions.add("qp.datevalue = ?");
+             params.add(bb.getDatevalue());
+         }
 
-            if (bb.getQureid() != null && !bb.getQureid().isEmpty()) {
-                conditions.add("qr.qureid = ?");
-                params.add(bb.getQureid());
-            }
-            
-        }
+         if (bb.getDepid() != null && !bb.getDepid().isEmpty()) {
+             conditions.add("qp.depid = ?");
+             params.add(bb.getDepid());
+         }
 
-        if (!conditions.isEmpty()) {
-            sql.append(" WHERE ").append(String.join(" AND ", conditions));
-        }
+         if (bb.getQuotationno() != null && !bb.getQuotationno().isEmpty()) {
+             conditions.add("qr.quotationno = ?");
+             params.add(bb.getQuotationno());
+         }
 
-        sql.append(
-        	    " GROUP BY " +
-        	    "qp.qupre, qp.datevalue, qp.acadid, qp.totalquantity, qp.unitprice, " +
-        	    "qp.totalamount, qp.username, qp.description, qp.status, qp.depid, " +
-        	    "qp.genitemid, ac.academicyear, d.departmentname, gi.genitem, gi.photo, " +
-        	    "qpl.qplid, qpl.vdrid, qpl.mrpvalue, qpl.discount, qpl.finalamount, " +
-        	    "qpl.techspecs, qpl.warrentyterms, qpl.paymentterms, qpl.status, " +
-        	    "vp.businessname, vp.ownername, vp.contactperson, vp.contactno, vp.emailid"
-        	);
+         if (bb.getQureid() != null && !bb.getQureid().isEmpty()) {
+             conditions.add("qr.qureid = ?");
+             params.add(bb.getQureid());
+         }
+     }
+
+     if (!conditions.isEmpty()) {
+         sql.append(" WHERE ")
+            .append(String.join(" AND ", conditions));
+     }
+
+     sql.append(
+         " GROUP BY " +
+         "qp.qupre, " +
+         "qp.datevalue, " +
+         "qp.acadid, " +
+         "qp.depid, " +
+         "qp.genitemid, " +
+         "ac.academicyear, " +
+         "gi.genitem, " +
+         "qpl.qplid, " +
+         "qpl.vdrid"
+     );
 
         Connection con = null;
         PreparedStatement ps = null;
@@ -816,15 +838,14 @@ public class QuotationPreparationItemViewDao extends BaseDAO {
         try {
 
             ps = con.prepareStatement(sql);
-            System.out.println("Qureid item = " + bb.getQureid());
-            System.out.println(sql);
+           
             ps.setInt(1, Integer.parseInt(bb.getQureid()));
 
             rs = ps.executeQuery();
 
             while (rs.next()) {
 
-                System.out.println("Item = "+rs.getString("genitem"));
+                
                 QuotationPreparationBean bean = new QuotationPreparationBean();
 
                 bean.setQupreid(rs.getString("qupre"));

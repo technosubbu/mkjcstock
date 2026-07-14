@@ -39,8 +39,6 @@ public class GetVendorBasPrepItemDetails extends HttpServlet {
 		String acadid=request.getParameter("acadid");
 		String depid=request.getParameter("depid");
 		String vdrid=request.getParameter("vdrid");
-	
-		
 		
 		QuotationPreparationBean bbean=new QuotationPreparationBean();
 		bbean.setQureid(qureid);

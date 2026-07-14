@@ -1,6 +1,8 @@
 package com.mkjcstock.service.pricelistcomparison;
 
 import java.sql.Connection;
+import java.util.List;
+
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
@@ -8,6 +10,7 @@ import com.mkjcstock.dao.connection.DBConnection;
 import com.mkjcstock.dao.connection.Manager.transaction.TransactionManager;
 
 import com.mkjcstock.dao.pricelist.comparison.PriceListComparisonDao;
+
 import com.mkjcstock.bean.pricelist.plcomparison.PLComparisonBean;
 
 public class QuotePriceListComparisonService {
@@ -15,63 +18,197 @@ public class QuotePriceListComparisonService {
 	private DBConnection db = new DBConnection();
 	private PriceListComparisonDao dao = new PriceListComparisonDao();
 
-	public PLComparisonBean createPLComparison(PLComparisonBean bb) {
+	public PLComparisonBean createPLComparison(PLComparisonBean bb) throws Exception {
 
-		Connection con = null;
+	    Connection con = null;
 
-		try {
+	    try {
 
-			log.info("PLComparisonService : createPLComparison started");
+	        log.info("PLComparisonService : createPLComparison started");
 
-			if (bb == null) {
+	        if (bb == null) {
+	            throw new IllegalArgumentException("PLComparisonBean is null.");
+	        }
 
-				log.error("PLComparisonBean is null");
+	        con = db.getconnection();
 
-				return null;
-			}
+	        TransactionManager.begin(con);
 
-			log.info("Saving Price List for QUREID : " + bb.getQureid());
+	        PLComparisonBean existingBean = dao.get(con, bb);
 
-			con = db.getconnection();
+	        if (existingBean != null) {
 
-			TransactionManager.begin(con);
+	            log.error("Quote price list already exists. QPLID : {}",
+	                    existingBean.getQplid());
 
-			PLComparisonBean result = dao.create(bb);
+	            TransactionManager.rollback(con);
 
-			if (result != null) {
+	            throw new IllegalArgumentException(
+	                    "Quote price list already exists for this vendor. QPLID : "
+	                            + existingBean.getQplid());
+	        }
 
-				TransactionManager.commit(con);
+	        PLComparisonBean result = dao.create(con, bb);
 
-				log.info("Price List created successfully. QPLID : " + result.getQplid());
+	        if (result == null) {
 
-			} else {
+	            TransactionManager.rollback(con);
 
-				TransactionManager.rollback(con);
+	            throw new RuntimeException("Failed to create quotation price list.");
+	        }
 
-				log.error("Price List creation failed");
+	        TransactionManager.commit(con);
 
-			}
+	        log.info("Price List created successfully. QPLID : {}",
+	                result.getQplid());
 
-			return result;
+	        return result;
 
-		} catch (Exception e) {
+	    } catch (Exception e) {
 
-			log.error("Exception in PLComparisonService.createPLComparison()", e);
+	        log.error("Exception in createPLComparison()", e);
 
-			TransactionManager.rollback(con);
+	        TransactionManager.rollback(con);
 
-			return null;
+	        throw e;
 
-		} finally {
+	    } finally {
 
-			TransactionManager.end(con);
+	        TransactionManager.end(con);
 
-			db.closeConnection(con);
+	        db.closeConnection(con);
 
-			log.info("PLComparisonService : createPLComparison completed");
-
-		}
-
+	        log.info("PLComparisonService : createPLComparison completed");
+	    }
 	}
+	
+	
+	public boolean isQuotePriceAvailable(Connection con, PLComparisonBean bean) {
 
+	    PLComparisonBean existingBean = dao.get(con, bean);
+	    
+	    return existingBean != null;
+	}
+	
+	public PLComparisonBean createPLComFileAttach(PLComparisonBean bb) throws Exception {
+
+	    Connection con = null;
+
+	    try {
+
+	        log.info("PLComparisonService : createPLComparison started");
+
+	        if (bb == null) {
+	            throw new IllegalArgumentException("PLComparisonBean is null.");
+	        }
+
+	        con = db.getconnection();
+
+	        TransactionManager.begin(con);
+
+	        PLComparisonBean existingBean = dao.getAttachDetails(con, bb);
+
+	        if (existingBean != null) {
+
+	            log.error("Already attached. QPLFID : {}",
+	                    existingBean.getQplfid());
+
+	            TransactionManager.rollback(con);
+
+	            throw new IllegalArgumentException(
+	                    "Already attached file for this vendor. QPLFID : "
+	                            + existingBean.getQplfid());
+	        }
+
+	        PLComparisonBean result = dao.createFileAttach(con, bb);
+
+	        if (result == null) {
+
+	            TransactionManager.rollback(con);
+
+	            throw new RuntimeException("Failed to upload the file.");
+	        }
+
+	        TransactionManager.commit(con);
+
+	        log.info("Price List created successfully. QPLFID : {}",
+	                result.getQplfid());
+
+	        return result;
+
+	    } catch (Exception e) {
+
+	        log.error("Exception in createPLComparison()", e);
+
+	        TransactionManager.rollback(con);
+
+	        throw e;
+
+	    } finally {
+
+	        TransactionManager.end(con);
+
+	        db.closeConnection(con);
+
+	        log.info("PLComparisonService : createPLComparison completed");
+	    }
+	}
+	
+	
+	public List<PLComparisonBean> getPriceListbasedQuoteNumber(PLComparisonBean bb) {
+
+        Connection con = null;
+        System.out.println("The values are "+bb.getDepid()+" acadid value is "+bb.getAcadid());
+        try {
+            con = db.getconnection();
+
+            TransactionManager.begin(con);
+
+            List<PLComparisonBean> list =
+                    dao.getPriceListbasedQuoteNumber(con,bb);
+
+            TransactionManager.commit(con);
+
+            return list;
+
+        } catch (Exception e) {
+
+            TransactionManager.rollback(con);
+            return null;
+
+        } finally {
+
+            TransactionManager.end(con);
+            db.closeConnection(con);
+        }
+    }
+	
+	public List<PLComparisonBean> getPriceListbasedFileAttachment(PLComparisonBean bb) {
+
+        Connection con = null;
+        
+        try {
+            con = db.getconnection();
+
+            TransactionManager.begin(con);
+
+            List<PLComparisonBean> list =
+                    dao.getPriceListbasedFileAttachment(con,bb);
+
+            TransactionManager.commit(con);
+
+            return list;
+
+        } catch (Exception e) {
+
+            TransactionManager.rollback(con);
+            return null;
+
+        } finally {
+
+            TransactionManager.end(con);
+            db.closeConnection(con);
+        }
+    }
+	
 }

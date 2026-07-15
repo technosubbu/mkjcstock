@@ -122,20 +122,15 @@ public class AddQuotationPriceListAttachment extends HttpServlet {
 			PLComparisonBean result = service.createPLComFileAttach(bean);
 
 			if (result == null) {
-
 			    request.getSession().setAttribute(
 			            "errorMessage",
 			            "Quotation price list already exists or could not be saved.");
-
 			    dispatcher.forward(request, response);
 			    return;
 			}
-		
-
-			request.getSession().setAttribute(
+				request.getSession().setAttribute(
 			        "successMessage",
 			        "Price list submitted successfully.");
-
 			dispatcher.forward(request, response);
 
 		} catch (IllegalArgumentException e) {

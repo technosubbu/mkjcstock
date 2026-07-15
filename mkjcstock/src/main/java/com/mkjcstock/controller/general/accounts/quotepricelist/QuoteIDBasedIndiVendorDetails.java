@@ -39,13 +39,13 @@ public class QuoteIDBasedIndiVendorDetails extends HttpServlet {
         String getacadeid=request.getParameter("getacadeid");
 		String getdepid=request.getParameter("getdeid");
 		String qureid=request.getParameter("qureid");
-		String qplid=request.getParameter("qplid");
+		String vdrid=request.getParameter("vdrid");
 		
 		PLComparisonBean bbean=new PLComparisonBean();
 		bbean.setDepid(getdepid);
 		bbean.setAcadid(getacadeid);
 		bbean.setQureid(qureid);
-		bbean.setQplid(qplid);
+		bbean.setVdrid(vdrid);
 		 List<PLComparisonBean> listvalue = service.getPriceListbasedQuoteNumber(bbean);
          String jsonOutput = gson.toJson(listvalue); // Convert list to JSON
          response.getWriter().write(jsonOutput);

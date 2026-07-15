@@ -4,6 +4,7 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
 import com.mkjcstock.bean.pricelist.plcomparison.PLComparisonBean;
+import com.mkjcstock.bean.quotation.quoteprep.QuotationPreparationBean;
 import com.mkjcstock.dao.connection.DBConnection;
 import com.mkjcstock.dao.connection.basedao.BaseDAO;
 import com.mkjcstock.utility.amount.scitonormal.NumberUtil;
@@ -134,7 +135,7 @@ public class PriceListComparisonDao extends BaseDAO {
 		    
 		    // 1. Rewrite using an internal aggregated subquery to enforce 1 row per qureid
 		    StringBuilder sqlBuilder = new StringBuilder(
-		        "select qpl.qureid, qr.quotationno as quoteno, v.businessname,v.gstno,"
+		        "select qpl.qureid, qr.quotationno as quoteno,v.vdrid,v.businessname,v.gstno,"
 		        + "v.builogo,v.contperconta, qpl.qplid "
 		        + "from quotepricelist as qpl "
 		        + "inner join ( "
@@ -165,13 +166,17 @@ public class PriceListComparisonDao extends BaseDAO {
 		            conditions.add("qpl.qureid = ?"); 
 		            parameters.add(bb.getQureid()); 
 		        }
+		        if (bb.getVdrid() != null && !bb.getVdrid().isEmpty()) {
+		            conditions.add("v.vdrid = ?"); 
+		            parameters.add(bb.getVdrid()); 
+		        }
 		    }
 
 		    if (!conditions.isEmpty()) {
 		        sqlBuilder.append(" where ").append(String.join(" and ", conditions));
 		    }
 		    
-		    // Note: REMOVED "sqlBuilder.append(" GROUP BY ...")" because the subquery already handles deduplication safely.
+		    
 
 		    try {
 		        ps = con.prepareStatement(sqlBuilder.toString());
@@ -186,6 +191,7 @@ public class PriceListComparisonDao extends BaseDAO {
 		            
 		            // 2. Fixed column mappings: Use alias or plain column name, NOT table prefixes
 		            currentBb.setQureid(rs.getString("qureid"));
+		            currentBb.setVdrid(rs.getString("v.vdrid"));
 		            currentBb.setQuotationno(rs.getString("quoteno"));
 		            currentBb.setQplid(rs.getString("qplid"));
 		            currentBb.setBusinessname(rs.getString("businessname"));
@@ -268,30 +274,21 @@ public class PriceListComparisonDao extends BaseDAO {
 		            createdBean = bb;
 
 		            rs = ps.getGeneratedKeys();
-
 		            if (rs.next()) {
-
 		                createdBean.setQplid(rs.getString(1));
-
 		                log.info("Generated QPLID : {}",
 		                        createdBean.getQplfid());
 		            }
 		        }
-
 		    } catch (SQLException e) {
-
 		        log.error("Exception in PLComfile attachment.create()", e);
-
 		        throw e;
-
 		    } finally {
-
 		        close(rs);
 		        close(ps);
 
 		        log.info("PLComparisonDao : Insert completed");
 		    }
-
 		    return createdBean;
 		}
 	 
@@ -300,11 +297,10 @@ public class PriceListComparisonDao extends BaseDAO {
 		    PreparedStatement ps = null;
 		    ResultSet rs = null;
 		    List<PLComparisonBean> baseClasses = new ArrayList<>();
-
 		    StringBuilder sqlBuilder = new StringBuilder(
 		            "SELECT " +
 		            "qpl.qplid, " +
-		            "v.businessname, " +
+		            "v.businessname,qr.quotationno,qpl.qureid,qpl.datevalue, " +
 		            "v.gstno, " +
 		            "v.builogo, " +
 		            "v.contperconta, " +
@@ -314,32 +310,32 @@ public class PriceListComparisonDao extends BaseDAO {
 		            "qpf.username, " +
 		            "qpf.status " +
 		            "FROM quotepricelistfile qpf " +
-		           
-		            
 		            "LEFT JOIN quotepricelist qpl ON qpf.qplid = qpl.qplid "+
 		            "INNER JOIN vendorprofile v ON v.vdrid = qpl.vdrid " +
 		            "INNER JOIN quotationregister qr ON qr.qureid = qpl.qureid " 
 		    );
-
 		    List<String> conditions = new ArrayList<>();
 		    List<Object> parameters = new ArrayList<>();
-
 		    if (bb != null) {
 
 		        if (bb.getAcadid() != null && !bb.getAcadid().trim().isEmpty()) {
-		            conditions.add("qpl.acadid = ?");
+		            conditions.add(" qpl.acadid = ? ");
 		            parameters.add(bb.getAcadid());
 		        }
 
 		        if (bb.getDepid() != null && !bb.getDepid().trim().isEmpty()) {
-		            conditions.add("qpl.depid = ?");
+		            conditions.add(" qpl.depid = ? ");
 		            parameters.add(bb.getDepid());
 		        }
 
 		        if (bb.getQureid() != null && !bb.getQureid().trim().isEmpty()) {
-		            conditions.add("qpl.qureid = ?");
+		            conditions.add(" qpl.qureid = ? ");
 		            parameters.add(bb.getQureid());
 		        }
+		       if(bb.getQplfid()!=null && !bb.getQplfid().trim().isEmpty()) {
+		    	   conditions.add(" qpf.qplfid=? ");
+		    	   parameters.add(bb.getQplfid());
+		       }
 		    }
 
 		    if (!conditions.isEmpty()) {
@@ -362,36 +358,238 @@ public class PriceListComparisonDao extends BaseDAO {
 		        while (rs.next()) {
 
 		            PLComparisonBean currentBb = new PLComparisonBean();
-
 		            // Quotation Details
-		            currentBb.setQureid(rs.getString("qureid"));
-		            currentBb.setQuotationno(rs.getString("quoteno"));
-		            currentBb.setQplid(rs.getString("qplid"));
-
+		            currentBb.setQplid(rs.getString("qpl.qplid"));
+		            currentBb.setQureid(rs.getString("qpl.qureid"));
+		            currentBb.setQuotationno(rs.getString("qr.quotationno"));
 		            // Vendor Details
-		            currentBb.setBusinessname(rs.getString("businessname"));
-		            currentBb.setGstno(rs.getString("gstno"));
-		            currentBb.setBuilogo(rs.getString("builogo"));
-		            currentBb.setContperconta(rs.getString("contperconta"));
-
+		            currentBb.setBusinessname(rs.getString("v.businessname"));
+		            currentBb.setGstno(rs.getString("v.gstno"));
+		            currentBb.setBuilogo(rs.getString("v.builogo"));
+		            currentBb.setContperconta(rs.getString("v.contperconta"));
 		            // Attachment Details
-		            currentBb.setQplfid(rs.getString("qplfid"));
-		            currentBb.setFilename(rs.getString("attachment"));
-		            currentBb.setCreatedat(rs.getString("createdat"));
-		            currentBb.setUsername(rs.getString("username"));
-		            currentBb.setStatus(rs.getString("status"));
-
+		            currentBb.setQplfid(rs.getString("qpf.qplfid"));
+		            currentBb.setFilename(rs.getString("qpf.attachment"));
+		            currentBb.setCreatedat(rs.getString("qpf.createdat"));
+		            currentBb.setUsername(rs.getString("qpf.username"));
+		            currentBb.setStatus(rs.getString("qpf.status"));
+		            currentBb.setDatevalue(rs.getString("qpl.datevalue"));
 		            baseClasses.add(currentBb);
 		        }
-
 		    } catch (SQLException e) {
 		        log.error("Error retrieving price list attachment details", e);
 		    } finally {
 		        close(rs);
 		        close(ps);
 		    }
-
 		    return baseClasses;
+		}
+	 public boolean updateQuotePricelistDetails(Connection con,
+			 PLComparisonBean beanValue) {
+	        PreparedStatement ps = null;
+	        try {
+	            String updateQuery = "UPDATE quotepricelistfile SET "
+	                    + "attachment = ?, "
+	                    + "createdat = now() "
+	                    + "WHERE qplfid = ?";
+	            ps = con.prepareStatement(updateQuery);
+	            ps.setString(1, beanValue.getFilename());
+	            ps.setString(2, beanValue.getQplfid());
+	            int count = ps.executeUpdate();
+	            if (count > 0) {
+	                log.info("Vendor Pricelist updated successfully. QPLFID: {}", beanValue.getQplfid());
+	                return true;
+	            } else {
+	                log.warn("No Vendor Pricelist found for QPLFID: {}", beanValue.getQplfid());
+	                return false;
+	            }
+	        } catch (Exception e) {
+	            log.error("Error updating Vendor Pricelist. QPLFID: {}", beanValue.getQplfid(), e);
+	            return false;
+	        } finally {
+	            close(ps);
+	        }
+	    }
+	 
+	 public List<PLComparisonBean> getVdrBasPricLstQuoteInfoDetls(Connection con, PLComparisonBean bb) {
+
+		    PreparedStatement ps = null;
+		    ResultSet rs = null;
+		    List<PLComparisonBean> list = new ArrayList<>();
+
+		    StringBuilder sqlBuilder = new StringBuilder(
+		            "SELECT " +
+		            "qp.qupre, " +
+		            "gi.genitem, " +
+		            "qpl.totalquantity, " +
+		            "qpl.mrpvalue, " +
+		            "qpl.discount, " +
+		            "qpl.finalamount, " +
+		            "qpl.totalamount, " +
+		            "qplf.qplfid, " +
+		            "qplf.qplid, " +
+		            "qplf.attachment, " +
+		            "props.item_properties " +
+		            "FROM quotepricelist qpl " +
+		            "left JOIN quotepricelistfile qplf ON qpl.qplid = qplf.qplid " +
+		            "INNER JOIN quotepreparation qp ON qpl.qupre = qp.qupre " +
+		            "inner join vendorprofile v on v.vdrid = qpl.vdrid "+
+		            "INNER JOIN genericitem gi ON qp.genitemid = gi.genitemid " +
+		            "LEFT JOIN ( " +
+		            "    SELECT qupre, " +
+		            "           GROUP_CONCAT(propvalue ORDER BY gitpid SEPARATOR ', ') AS item_properties " +
+		            "    FROM quoteprepitemprop " +
+		            "    GROUP BY qupre " +
+		            ") props ON qp.qupre = props.qupre "
+		    );
+
+		    List<String> conditions = new ArrayList<>();
+		    List<Object> parameters = new ArrayList<>();
+
+		    if (bb != null) {
+
+		        if (bb.getAcadid() != null && !bb.getAcadid().trim().isEmpty()) {
+		            conditions.add("qpl.acadid = ?");
+		            parameters.add(bb.getAcadid());
+		        }
+
+		        if (bb.getDepid() != null && !bb.getDepid().trim().isEmpty()) {
+		            conditions.add("qpl.depid = ?");
+		            parameters.add(bb.getDepid());
+		        }
+
+		        if (bb.getQureid() != null && !bb.getQureid().trim().isEmpty()) {
+		            conditions.add("qpl.qureid = ?");
+		            parameters.add(bb.getQureid());
+		        }
+
+		        if (bb.getQplid() != null && !bb.getQplid().trim().isEmpty()) {
+		            conditions.add("qpl.qplid = ?");
+		            parameters.add(bb.getQplid());
+		        }
+
+		        if (bb.getQplfid() != null && !bb.getQplfid().trim().isEmpty()) {
+		            conditions.add("qplf.qplfid = ?");
+		            parameters.add(bb.getQplfid());
+		        }
+
+		        if (bb.getQupre() != null && !bb.getQupre().trim().isEmpty()) {
+		            conditions.add("qp.qupre = ?");
+		            parameters.add(bb.getQupre());
+		        }
+		        if (bb.getVdrid() != null && !bb.getVdrid().trim().isEmpty()) {
+		            conditions.add("qpl.vdrid = ?");
+		            parameters.add(bb.getVdrid());
+		        }
+		    }
+
+		    if (!conditions.isEmpty()) {
+		        sqlBuilder.append(" WHERE ");
+		        sqlBuilder.append(String.join(" AND ", conditions));
+		    }
+
+		    sqlBuilder.append(" ORDER BY qp.qupre");
+
+		    try {
+
+		        ps = con.prepareStatement(sqlBuilder.toString());
+
+		        for (int i = 0; i < parameters.size(); i++) {
+		            ps.setObject(i + 1, parameters.get(i));
+		        }
+
+		        rs = ps.executeQuery();
+
+		        while (rs.next()) {
+
+		            PLComparisonBean bean = new PLComparisonBean();
+
+		            bean.setQupre(rs.getString("qupre"));
+		            bean.setGenitemname(rs.getString("genitem"));
+		            bean.setGenitemproperty(rs.getString("item_properties"));
+
+		            bean.setVdrtotqty(rs.getString("totalquantity"));
+		            bean.setVdrmrp(rs.getString("mrpvalue"));
+		            bean.setVdrdiscount(rs.getString("discount"));
+		            bean.setVdrfinamt(rs.getString("finalamount"));
+		            bean.setVdrtotamt(rs.getString("totalamount"));
+
+		            bean.setFilename(rs.getString("attachment"));
+		            bean.setQplfid(rs.getString("qplfid"));
+		            bean.setQplid(rs.getString("qplid"));
+
+		            list.add(bean);
+		        }
+
+		    } catch (SQLException e) {
+		        log.error("Error retrieving vendor price list quote details", e);
+		    } finally {
+		        close(rs);
+		        close(ps);
+		    }
+
+		    return list;
+		}
+	 
+	 public boolean deleteQuotePriceList(Connection con, String qplid) {
+
+		    PreparedStatement psFile = null;
+		    PreparedStatement psMain = null;
+
+		    boolean deletionSuccessful = false;
+
+		    try {
+
+		        if (qplid == null || qplid.trim().isEmpty()) {
+		            log.warn("DAO: qplid is null or empty.");
+		            return false;
+		        }
+
+
+		        // Delete attachment records (if available)
+		        String fileSql = "DELETE FROM quotepricelistfile WHERE qplid = ?";
+
+		        psFile = con.prepareStatement(fileSql);
+		        psFile.setString(1, qplid);
+		        int fileRows = psFile.executeUpdate();
+
+		        log.info("Deleted " + fileRows + " file record(s) for qplid: " + qplid);
+
+
+
+		        // Delete quote price list record
+		        String mainSql = "DELETE FROM quotepricelist WHERE qplid = ?";
+
+		        psMain = con.prepareStatement(mainSql);
+		        psMain.setString(1, qplid);
+
+		        int mainRows = psMain.executeUpdate();
+
+
+		        if (mainRows > 0) {
+
+		            deletionSuccessful = true;
+		            log.info("Successfully deleted Quote Price List qplid: " + qplid);
+
+		        } else {
+
+		            log.warn("No Quote Price List found for qplid: " + qplid);
+
+		        }
+
+
+		    } catch (SQLException e) {
+
+		        log.error("Error deleting Quote Price List qplid: " + qplid, e);
+
+		    } finally {
+
+		        close(psFile);
+		        close(psMain);
+		    }
+
+
+		    return deletionSuccessful;
 		}
 	 
 }

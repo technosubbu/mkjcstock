@@ -12,6 +12,7 @@ import com.mkjcstock.dao.connection.Manager.transaction.TransactionManager;
 import com.mkjcstock.dao.pricelist.comparison.PriceListComparisonDao;
 
 import com.mkjcstock.bean.pricelist.plcomparison.PLComparisonBean;
+import com.mkjcstock.bean.quotation.quoteprep.QuotationPreparationBean;
 
 public class QuotePriceListComparisonService {
 	private static final Logger log = LogManager.getLogger(QuotePriceListComparisonService.class);
@@ -158,7 +159,7 @@ public class QuotePriceListComparisonService {
 	public List<PLComparisonBean> getPriceListbasedQuoteNumber(PLComparisonBean bb) {
 
         Connection con = null;
-        System.out.println("The values are "+bb.getDepid()+" acadid value is "+bb.getAcadid());
+       
         try {
             con = db.getconnection();
 
@@ -210,5 +211,97 @@ public class QuotePriceListComparisonService {
             db.closeConnection(con);
         }
     }
+	public boolean updateQuotePricelistFileAttachmentDetails(PLComparisonBean bean) {
+
+        Connection con = null;
+
+        try {
+
+            con = db.getconnection();
+
+            TransactionManager.begin(con);
+
+            boolean status = dao.updateQuotePricelistDetails(con, bean);
+
+            TransactionManager.commit(con);
+
+            log.info("Quote Pricelist updated successfully. QPLID: {}", bean.getQplfid());
+
+            return status;
+
+        } catch (Exception e) {
+
+            TransactionManager.rollback(con);
+
+            log.error("Error while updating Quote Pricelist. QPLID: {}", bean.getQplfid(), e);
+
+            return false;
+
+        } finally {
+
+            TransactionManager.end(con);
+            db.closeConnection(con);
+        }
+    }
+	
+	public List<PLComparisonBean> getVdrBasPricLstQuoteInfoDetls(
+			PLComparisonBean bean) {
+
+        Connection con = null;
+
+        try {
+
+            con = db.getconnection();
+
+            TransactionManager.begin(con);
+
+            List<PLComparisonBean> list =
+                    dao.getVdrBasPricLstQuoteInfoDetls(con, bean);
+
+            TransactionManager.commit(con);
+
+            return list;
+
+        } catch (Exception e) {
+
+            TransactionManager.rollback(con);
+            e.printStackTrace();
+            return null;
+
+        } finally {
+
+            TransactionManager.end(con);
+            db.closeConnection(con);
+        }
+    }
+	
+	public boolean deleteQuotePriceList(String qplid) {
+
+	    Connection con = null;
+
+	    try {
+
+	        con = db.getconnection();
+
+	        TransactionManager.begin(con);
+
+	        boolean status = dao.deleteQuotePriceList(con, qplid);
+
+	        TransactionManager.commit(con);
+
+	        return status;
+
+	    } catch (Exception e) {
+
+	        TransactionManager.rollback(con);
+	        e.printStackTrace();
+	        return false;
+
+	    } finally {
+
+	        TransactionManager.end(con);
+	        db.closeConnection(con);
+	    }
+	}
 	
 }

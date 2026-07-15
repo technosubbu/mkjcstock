@@ -35,7 +35,7 @@ public class QuoteIDBasedVendorDetails extends HttpServlet {
         Gson gson = new Gson(); 
         
         try {
-        	
+        String vdrid=request.getParameter("vdrid");	
         String getacadeid=request.getParameter("getacadeid");
 		String getdepid=request.getParameter("getdeid");
 		String qureid=request.getParameter("qureid");
@@ -43,6 +43,7 @@ public class QuoteIDBasedVendorDetails extends HttpServlet {
 		bbean.setDepid(getdepid);
 		bbean.setAcadid(getacadeid);
 		bbean.setQureid(qureid);
+		bbean.setVdrid(vdrid);
 		 List<PLComparisonBean> listvalue = service.getPriceListbasedQuoteNumber(bbean);
          String jsonOutput = gson.toJson(listvalue); // Convert list to JSON
          response.getWriter().write(jsonOutput);

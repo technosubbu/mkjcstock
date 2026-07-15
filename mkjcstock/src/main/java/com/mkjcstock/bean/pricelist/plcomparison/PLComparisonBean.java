@@ -59,7 +59,11 @@ public class PLComparisonBean {
 	private String gstno;
 	private String builogo;
 	private String qplfid;
-	
+	private String vdrtotamt;
+	private String vdrtotqty;
+	private String vdrdiscount;
+	private String vdrfinamt;
+	private String vdrmrp;
 	
 	public String getQplfid() {
 		return qplfid;
@@ -402,6 +406,36 @@ public class PLComparisonBean {
 	}
 	public void setPaymentterms(String paymentterms) {
 		this.paymentterms = paymentterms;
+	}
+	public String getVdrtotamt() {
+		return vdrtotamt;
+	}
+	public void setVdrtotamt(String vdrtotamt) {
+		this.vdrtotamt = vdrtotamt;
+	}
+	public String getVdrtotqty() {
+		return vdrtotqty;
+	}
+	public void setVdrtotqty(String vdrtotqty) {
+		this.vdrtotqty = vdrtotqty;
+	}
+	public String getVdrdiscount() {
+		return vdrdiscount;
+	}
+	public void setVdrdiscount(String vdrdiscount) {
+		this.vdrdiscount = vdrdiscount;
+	}
+	public String getVdrfinamt() {
+		return vdrfinamt;
+	}
+	public void setVdrfinamt(String vdrfinamt) {
+		this.vdrfinamt = vdrfinamt;
+	}
+	public String getVdrmrp() {
+		return vdrmrp;
+	}
+	public void setVdrmrp(String vdrmrp) {
+		this.vdrmrp = vdrmrp;
 	}
 	
 }

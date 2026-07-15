@@ -43,7 +43,7 @@
 
 <%
 String qureid = (String) request.getAttribute("upacaid");
-String finalTotal="";
+String finalTotal = "";
 if (qureid == null)
 	qureid = request.getParameter("upacaid");
 QuotationPreparationBean headerBean = null;
@@ -96,12 +96,13 @@ if (qureid != null && !qureid.trim().isEmpty()) {
 					<td><%=headerBean.getDepartmenttype()%></td>
 
 					<th>Prepared By</th>
- <%QuotationPreparationBean StaffBean = new QuotationPreparationBean();
- QuotationPreparationService serviceValue=new QuotationPreparationService();
- 
- QuotationPreparationBean staffBean=serviceValue.getStaffNameValue(headerBean);
-            String staffname= staffBean.getStaffname();
-            %>
+					<%
+					QuotationPreparationBean StaffBean = new QuotationPreparationBean();
+					QuotationPreparationService serviceValue = new QuotationPreparationService();
+
+					QuotationPreparationBean staffBean = serviceValue.getStaffNameValue(headerBean);
+					String staffname = staffBean.getStaffname();
+					%>
 					<td><%=staffname%></td>
 
 				</tr>
@@ -163,7 +164,7 @@ if (qureid != null && !qureid.trim().isEmpty()) {
 						} catch (Exception e) {
 						}
 						grand += amt;
-						finalTotal=NumberUtil.toRsString(new BigDecimal(grand));
+						finalTotal = NumberUtil.toRsString(new BigDecimal(grand));
 					%>
 
 					<tr>
@@ -174,20 +175,19 @@ if (qureid != null && !qureid.trim().isEmpty()) {
 						<td class="text-center"><%=b.getTotalquantity()%></td>
 						<td class="text-right"><%=b.getUnitprice()%></td>
 						<td class="text-right"><%=b.getTotalamount()%></td>
-					<td class="text-right">
-					<button class="btn btn-warning" id="<%=b.getQupreid()%>"
+						<td class="text-right">
+							<button class="btn btn-warning" id="<%=b.getQupreid()%>"
 								onclick="delalreadyprepitem(this.id)">
 								<i class="fas fa-times"></i> delete
 							</button>
-					</td>
+						</td>
 					</tr>
 					<%}%>
 				</tbody>
 				<tfoot>
 					<tr>
 						<th colspan="5" class="text-right">Grand Total</th>
-						<th class="text-right"><%= finalTotal%>
-						</th>
+						<th class="text-right"><%=finalTotal%></th>
 					</tr>
 				</tfoot>
 			</table>

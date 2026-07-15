@@ -474,16 +474,7 @@ table {
 				</thead>
 				<tbody id="tbodyid">
 					
-					<TR>	
-  
-						<!-- <td>
-							<button class="btn btn-info" id=""
-								data-toggle="modal" data-target="#updatestaffphoto-modal"
-								onclick="updatquoteattach(this.id)">
-								<i class="fas fa-edit"></i> update attachment
-							</button></td> -->
-					</tr>
-				
+							
 					<tr class="empty">
 						<td>No Records Found</td>
 					</tr>
@@ -540,6 +531,34 @@ table {
 			
 </div>
 		
+	</div>
+	
+	<div id="updatestaffphoto-modal" class="modal fade"
+		data-backdrop="false" tabindex="-1" aria-hidden="true">
+
+		<div class="modal-dialog">
+			<div class="modal-content">
+				<form class="updatedepartment" name="updatedepartment" method="post"
+					action="">
+					<div class="modal-header">
+						<h4 class="modal-title">Change the Vendor's Price list (Attachment)</h4>
+						<%-- Changed from "Update Department" --%>
+						<button type="button" class="close" data-dismiss="modal"
+							aria-label="Close">
+							<span aria-hidden="true">&times;</span>
+						</button>
+					</div>
+
+					<div class="modal-body" id="updateusercontent"></div>
+
+					<div class="modal-footer justify-content-between">
+						<button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+						<input type="button" class="btn btn-primary" value="Update"
+							onclick="updavdrprcattac()">
+					</div>
+				</form>
+			</div>
+		</div>
 	</div>
 	<%
 	} else {

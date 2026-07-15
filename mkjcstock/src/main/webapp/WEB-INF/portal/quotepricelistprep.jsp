@@ -281,6 +281,15 @@ table {
 							</button>
 						</div>
 					</div>
+					
+					<div class="card-tools">
+						<div class="col" id="adddept">
+							<button type="button" class="btn btn-default"
+								onclick="vdrprilitviewddelete()">
+								<i class="fa fa-id-badge" aria-hidden="true"></i> &nbsp; <b>View and Delete</b>
+							</button>
+						</div>
+					</div>
 
 				</div>
 			</div>

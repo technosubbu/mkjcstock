@@ -472,8 +472,19 @@ if(cokname==null)
                   <p>PRICE LIST PREPARATION</p>
                 </a>
                 </li>
+                
+                <li class="nav-item" id="pricelistcompare">
+                <a href="#" class="nav-link">
+                    <i class="far fa-circle nav-icon"></i>
+                  <p>COMPARISION</p>
+                </a>
+                </li>
             </ul>
               </li> 
+              
+              
+              
+              
           </ul>
         </nav>
       <!-- /.sidebar-menu -->

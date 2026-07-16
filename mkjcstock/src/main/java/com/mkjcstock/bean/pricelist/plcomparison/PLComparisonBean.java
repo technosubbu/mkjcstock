@@ -64,7 +64,50 @@ public class PLComparisonBean {
 	private String vdrdiscount;
 	private String vdrfinamt;
 	private String vdrmrp;
+	private String quotefileattachment;
+	private String qplidcount;
+	private String qpquantity;
+	private String qptotalamount;
+	private String vendorRating;
+	private String recommendation;
 	
+	
+	public String getVendorRating() {
+		return vendorRating;
+	}
+	public void setVendorRating(String vendorRating) {
+		this.vendorRating = vendorRating;
+	}
+	public String getRecommendation() {
+		return recommendation;
+	}
+	public void setRecommendation(String recommendation) {
+		this.recommendation = recommendation;
+	}
+	public String getQpquantity() {
+		return qpquantity;
+	}
+	public void setQpquantity(String qpquantity) {
+		this.qpquantity = qpquantity;
+	}
+	public String getQptotalamount() {
+		return qptotalamount;
+	}
+	public void setQptotalamount(String qptotalamount) {
+		this.qptotalamount = qptotalamount;
+	}
+	public String getQplidcount() {
+		return qplidcount;
+	}
+	public void setQplidcount(String qplidcount) {
+		this.qplidcount = qplidcount;
+	}
+	public String getQuotefileattachment() {
+		return quotefileattachment;
+	}
+	public void setQuotefileattachment(String quotefileattachment) {
+		this.quotefileattachment = quotefileattachment;
+	}
 	public String getQplfid() {
 		return qplfid;
 	}

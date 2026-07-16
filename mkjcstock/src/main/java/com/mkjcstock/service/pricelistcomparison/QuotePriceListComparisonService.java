@@ -275,7 +275,7 @@ public class QuotePriceListComparisonService {
         }
     }
 	
-	public boolean deleteQuotePriceList(String qplid) {
+	public boolean deleteQuotePriceRecord(String qplid) {
 
 	    Connection con = null;
 
@@ -285,7 +285,7 @@ public class QuotePriceListComparisonService {
 
 	        TransactionManager.begin(con);
 
-	        boolean status = dao.deleteQuotePriceList(con, qplid);
+	        boolean status = dao.deleteQuotePriceRecord(con, qplid);
 
 	        TransactionManager.commit(con);
 
@@ -303,5 +303,96 @@ public class QuotePriceListComparisonService {
 	        db.closeConnection(con);
 	    }
 	}
+	
+	public boolean deleteQuotePriceListDetails(String qplid) {
+
+	    Connection con = null;
+
+	    try {
+
+	        con = db.getconnection();
+
+	        TransactionManager.begin(con);
+
+	        boolean status = dao.deleteQuotePriceListDetails(con, qplid);
+
+	        TransactionManager.commit(con);
+
+	        return status;
+
+	    } catch (Exception e) {
+
+	        TransactionManager.rollback(con);
+	        e.printStackTrace();
+	        return false;
+
+	    } finally {
+
+	        TransactionManager.end(con);
+	        db.closeConnection(con);
+	    }
+	}
+	
+	public PLComparisonBean getCountofQplidDetails(
+			PLComparisonBean bean) {
+
+        Connection con = null;
+
+        try {
+
+            con = db.getconnection();
+
+            TransactionManager.begin(con);
+
+            PLComparisonBean list =
+                    dao.getCountofQplidDetails(con, bean);
+
+            TransactionManager.commit(con);
+
+            return list;
+
+        } catch (Exception e) {
+
+            TransactionManager.rollback(con);
+            e.printStackTrace();
+            return null;
+
+        } finally {
+
+            TransactionManager.end(con);
+            db.closeConnection(con);
+        }
+    }
+	
+	public List<PLComparisonBean> getVdrBasPricLstComparisonDetails(
+			PLComparisonBean bean) {
+
+        Connection con = null;
+
+        try {
+
+            con = db.getconnection();
+
+            TransactionManager.begin(con);
+
+            List<PLComparisonBean> list =
+                    dao.getVdrBasPricLstComparisonDetails(con, bean);
+
+            TransactionManager.commit(con);
+
+            return list;
+
+        } catch (Exception e) {
+
+            TransactionManager.rollback(con);
+            e.printStackTrace();
+            return null;
+
+        } finally {
+
+            TransactionManager.end(con);
+            db.closeConnection(con);
+        }
+    }
 	
 }

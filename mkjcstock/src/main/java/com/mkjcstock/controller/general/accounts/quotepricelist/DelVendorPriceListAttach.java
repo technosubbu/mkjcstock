@@ -11,7 +11,9 @@ import jakarta.servlet.http.HttpServletResponse;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
+import com.mkjcstock.bean.pricelist.plcomparison.PLComparisonBean;
 import com.mkjcstock.service.pricelistcomparison.QuotePriceListComparisonService;
+
 @WebServlet("/DelVendorPriceListAttach")
 public class DelVendorPriceListAttach extends HttpServlet {
 
@@ -35,7 +37,8 @@ public class DelVendorPriceListAttach extends HttpServlet {
 	@Override
 	protected void doPost(HttpServletRequest request, HttpServletResponse response)
 			throws ServletException, IOException {
-
+		
+		
 		log.info("Handling AJAX POST request for /DelVendorPriceListAttach");
 
 		response.setContentType("text/plain");
@@ -56,16 +59,30 @@ public class DelVendorPriceListAttach extends HttpServlet {
 			boolean overallDeletionSuccess = true;
 
 			for (String qplid : selectedIds) {
+				PLComparisonBean bean = new PLComparisonBean();
+				bean.setQplid(qplid);
+				System.out.println("qplid value is "+qplid);
+				PLComparisonBean result = service.getCountofQplidDetails(bean);
 
-				log.info("Deleting Quote Price List ID : " + qplid);
+				int countvalue = Integer.parseInt(result.getQplidcount());
 
-				boolean status = service.deleteQuotePriceList(qplid);
+				boolean status = false;
+
+				if (countvalue > 1) {
+				    status = service.deleteQuotePriceListDetails(qplid);
+				    System.out.println("multi qplid");
+				} else if (countvalue == 1) {
+				    status = service.deleteQuotePriceRecord(qplid);
+				    System.out.println("single qplid");
+				} else {
+				    log.warn("No record found for qplid : " + qplid);
+					response.getWriter().write("failed");
+				}
 
 				if (!status) {
-
-					overallDeletionSuccess = false;
-
-					log.warn("Failed to delete Quote Price List ID : " + qplid);
+				    overallDeletionSuccess = false;
+				    log.warn("Failed to delete Quote Price List ID : " + qplid);
+				    
 				}
 			}
 
@@ -76,11 +93,8 @@ public class DelVendorPriceListAttach extends HttpServlet {
 				response.getWriter().write("success");
 
 			} else {
-
 				log.warn("Some Quote Price List deletion failed.");
-
 				response.getWriter().write("failed");
-
 			}
 
 		} catch (Exception e) {

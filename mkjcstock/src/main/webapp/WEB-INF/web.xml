@@ -1233,8 +1233,7 @@
     <servlet-name>UpdateVdrPriceListFile</servlet-name>
     <url-pattern>/portal/UpdateVdrPriceListFile</url-pattern>
   </servlet-mapping>
-  
-  
+    
    <servlet>
     <description></description>
     <display-name>VdrBasedPricedPricListDetails</display-name>
@@ -1245,5 +1244,27 @@
     <servlet-name>VdrBasedPricedPricListDetails</servlet-name>
     <url-pattern>/portal/VdrBasedPricedPricListDetails</url-pattern>
   </servlet-mapping>
-   
+    
+  <servlet>
+    <description></description>
+    <display-name>DelVendorPriceListAttach</display-name>
+    <servlet-name>DelVendorPriceListAttach</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.accounts.quotepricelist.DelVendorPriceListAttach</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>DelVendorPriceListAttach</servlet-name>
+    <url-pattern>/portal/DelVendorPriceListAttach</url-pattern>
+  </servlet-mapping>
+    
+  <servlet>
+    <description></description>
+    <display-name>GetQuoteCompareDetails</display-name>
+    <servlet-name>GetQuoteCompareDetails</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.accounts.quotecompare.GetQuoteCompareDetails</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>GetQuoteCompareDetails</servlet-name>
+    <url-pattern>/portal/GetQuoteCompareDetails</url-pattern>
+  </servlet-mapping>
+  
 </web-app>

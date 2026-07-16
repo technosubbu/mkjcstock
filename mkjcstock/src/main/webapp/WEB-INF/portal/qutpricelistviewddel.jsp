@@ -401,7 +401,22 @@ table {
 													<a href="javascript:void(0)" id="priceListLink"
 														class="viewpricelist-pdf-btn"
 														style="text-decoration: underline; color: #0d6efd; cursor: pointer;">
-														Price List </a>
+														Vendor's Price List </a>
+														&nbsp;&nbsp;&nbsp;&nbsp;
+																											
+														<a href="javascript:void(0)" id="quotePrepLink" 
+														class="viewQuotePrep-pdf" 
+														style="text-decoration: underline; color: #0d6efd; cursor: pointer;"
+														>
+														<!-- <i class="fas fa-file-pdf"></i> PDF -->Incharge Prepared
+														</a>
+														
+														&nbsp;&nbsp;&nbsp;&nbsp;
+														<a href="javascript:void(0)" id="quotationLink"
+														class="viewquote-pdf-btn"
+														style="text-decoration: underline; color: #0d6efd; cursor: pointer;">
+														Quotation(Requirement)</a>
+															 
 												</div>
 											</div>
 										</div>
@@ -446,7 +461,6 @@ table {
 									</div>
 								</div>
 							</div>
-
 						</div>
 					</div>
 					<div class="row">
@@ -455,7 +469,6 @@ table {
 								<div class="card-header">
 									<b>Vendor Based Price List</b>
 								</div>
-
 								<div class="card-body table-responsive p-0">
 									<table id="dataTable"
 										class="table table-head-fixed table-hover text-wrap"
@@ -473,12 +486,9 @@ table {
 											</tr>
 										</thead>
 										<tbody id="tbodyid">
-
-
 											<tr class="empty">
 												<td>No Records Found</td>
 											</tr>
-
 										</tbody>
 
 									</table>
@@ -505,7 +515,6 @@ table {
 													<button type="button" class="btn btn-secondary"
 														data-dismiss="modal">Close</button>
 												</div>
-
 											</div>
 										</div>
 									</div>

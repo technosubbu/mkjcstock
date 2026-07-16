@@ -55,9 +55,11 @@ public class QuotationRequirementFileDelivery extends HttpServlet {
 		File pdfFile = new File(PDF_BASE_DIRECTORY + File.separator +depcode+File.separator+ requestedFileName);
 
 		if (!pdfFile.exists() || !pdfFile.isFile()) {
-			System.out.println("PDF Path: " + pdfFile.getAbsolutePath());
-			System.out.println("Exists: " + pdfFile.exists());
-			System.out.println("Is File: " + pdfFile.isFile());
+			/*
+			 * System.out.println("PDF Path: " + pdfFile.getAbsolutePath());
+			 * System.out.println("Exists: " + pdfFile.exists());
+			 * System.out.println("Is File: " + pdfFile.isFile());
+			 */
 			response.sendError(HttpServletResponse.SC_NOT_FOUND);
 			return;
 		}

@@ -38,8 +38,8 @@ public class GetQuoteCompareDetails extends HttpServlet {
         try {
 
             String acadid = request.getParameter("getacadid");
-            String depid = request.getParameter("depid");
-            String qureid = request.getParameter("qureid");
+            String depid = request.getParameter("getdepid");
+            String qureid = request.getParameter("getqureid");
            
             PLComparisonBean bean = new PLComparisonBean();
             

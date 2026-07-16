@@ -365,8 +365,7 @@ table {
     <table class="table table-bordered table-striped" id="comparisonTable">
         <div id="comparisonTableContainer"></div>
     </table>
-</div>
-								
+</div>							
 								</div>
 							</div>
 

@@ -650,140 +650,79 @@ public class PriceListComparisonDao extends BaseDAO {
 
 		PreparedStatement ps = null;
 		ResultSet rs = null;
-
 		List<PLComparisonBean> list = new ArrayList<>();
-
 		StringBuilder sqlBuilder = new StringBuilder(
-
 				"SELECT " +
-
 						"qp.qupre, " + "qp.qureid, " +
-
 						// quotation preparation values
 						"qp.totalquantity AS qptotalquantity, " + "qp.unitprice AS qpuntprice, "
 						+ "qp.totalamount AS qptotalamount, " +
-
 						// item
 						"gi.genitem, " +
-
 						// quotation file
 						"qr.filename AS quotationfile, " +
-
 						// vendor
 						"v.businessname, " + "qpl.totalquantity, " + "qpl.mrpvalue, " + "qpl.discount, "
 						+ "qpl.finalamount, " + "qpl.totalamount, " + "qpl.techspecs, " + "qpl.warrentyterms, "
 						+ "qpl.paymentterms, " +
-
 						// ids
 						"qpl.qplid, " + "qplf.qplfid, " + "qplf.attachment, " +
-
 						// properties
 						"props.item_properties " +
-
 						"FROM quotepreparation qp " +
-
 						"INNER JOIN genericitem gi " + "ON gi.genitemid = qp.genitemid " +
-
 						"LEFT JOIN quotepricelist qpl " + "ON qpl.qupre = qp.qupre " +
-
 						"LEFT JOIN vendorprofile v " + "ON v.vdrid = qpl.vdrid " +
-
 						"LEFT JOIN quotationregister qr " + "ON qr.qureid = qp.qureid " +
-
 						"LEFT JOIN quotepricelistfile qplf " + "ON qpl.qplid = qplf.qplid " +
-
 						"LEFT JOIN ( " +
-
 						"SELECT " + "qupre, "
 						+ "GROUP_CONCAT(propvalue ORDER BY gitpid SEPARATOR ', ') AS item_properties " +
-
 						"FROM quoteprepitemprop " +
-
 						"GROUP BY qupre " +
-
 						") props " +
-
 						"ON props.qupre = qp.qupre "
-
 		);
 
 		List<String> conditions = new ArrayList<>();
 		List<Object> parameters = new ArrayList<>();
 
 		if (bb != null) {
-
 			if (bb.getAcadid() != null && !bb.getAcadid().trim().isEmpty()) {
-
 				conditions.add("qp.acadid = ?");
 				parameters.add(bb.getAcadid());
-
 			}
-
 			if (bb.getDepid() != null && !bb.getDepid().trim().isEmpty()) {
-
 				conditions.add("qp.depid = ?");
 				parameters.add(bb.getDepid());
-
 			}
-
 			if (bb.getQureid() != null && !bb.getQureid().trim().isEmpty()) {
-
 				conditions.add("qp.qureid = ?");
 				parameters.add(bb.getQureid());
-
 			}
-
-			if (bb.getQplid() != null && !bb.getQplid().trim().isEmpty()) {
-
-				conditions.add("qpl.qplid = ?");
-				parameters.add(bb.getQplid());
-
-			}
-
-			if (bb.getQplfid() != null && !bb.getQplfid().trim().isEmpty()) {
-
-				conditions.add("qplf.qplfid = ?");
-				parameters.add(bb.getQplfid());
-
-			}
-
-			if (bb.getQupre() != null && !bb.getQupre().trim().isEmpty()) {
-
-				conditions.add("qp.qupre = ?");
-				parameters.add(bb.getQupre());
-
-			}
-
-			if (bb.getVdrid() != null && !bb.getVdrid().trim().isEmpty()) {
-
-				conditions.add("qpl.vdrid = ?");
-				parameters.add(bb.getVdrid());
-
-			}
-
+			
 		}
-
 		if (!conditions.isEmpty()) {
-
 			sqlBuilder.append(" WHERE ");
 			sqlBuilder.append(String.join(" AND ", conditions));
-
 		}
 
 		sqlBuilder.append(" ORDER BY qp.qupre, qpl.vdrid ");
 
 		try {
 
-			System.out.println("QUERY : ");
-			System.out.println(sqlBuilder);
-
-			System.out.println("PARAMETERS : ");
-
-			for (Object obj : parameters) {
-
-				System.out.println(obj);
-
-			}
+			
+			/*
+			 * System.out.println("QUERY : "); System.out.println(sqlBuilder);
+			 * System.out.println("PARAMETERS : ");
+			 * 
+			 * for (Object obj : parameters) {
+			 * 
+			 * System.out.println(obj);
+			 * 
+			 * }
+			 */
+			 
 
 			ps = con.prepareStatement(sqlBuilder.toString());
 
@@ -797,81 +736,84 @@ public class PriceListComparisonDao extends BaseDAO {
 
 			while (rs.next()) {
 
-				PLComparisonBean bean = new PLComparisonBean();
+			    PLComparisonBean bean = new PLComparisonBean();
 
-				// quotation preparation
+			    // quotation preparation
+			    bean.setQupre(rs.getString("qupre"));
+			    bean.setQureid(rs.getString("qureid"));
+			    bean.setQpquantity(rs.getString("qptotalquantity"));
+			    bean.setUnitprice(rs.getString("qpuntprice"));
+			    bean.setQptotalamount(rs.getString("qptotalamount"));
 
-				bean.setQupre(rs.getString("qupre"));
+			    // item
+			    bean.setGenitemname(rs.getString("genitem"));
+			    bean.setGenitemproperty(rs.getString("item_properties"));
 
-				bean.setQureid(rs.getString("qureid"));
+			    // vendor
+			    bean.setBusinessname(rs.getString("businessname"));
+			    bean.setVdrtotqty(rs.getString("totalquantity"));
+			    bean.setVdrmrp(rs.getString("mrpvalue"));
+			    bean.setVdrdiscount(rs.getString("discount"));
+			    bean.setVdrfinamt(rs.getString("finalamount"));
+			    bean.setVdrtotamt(rs.getString("totalamount"));
+			    bean.setTechspecs(rs.getString("techspecs"));
+			    bean.setWarrentyterms(rs.getString("warrentyterms"));
+			    bean.setPaymentterms(rs.getString("paymentterms"));
 
-				bean.setQpquantity(rs.getString("qptotalquantity"));
+			    // quotation file
+			    bean.setQuotefileattachment(rs.getString("quotationfile"));
 
-				bean.setUnitprice(rs.getString("qpuntprice"));
+			    // attachments
+			    bean.setQplid(rs.getString("qplid"));
+			    bean.setQplfid(rs.getString("qplfid"));
+			    bean.setFilename(rs.getString("attachment"));
 
-				bean.setQptotalamount(rs.getString("qptotalamount"));
+			    list.add(bean);
+			}
+			// Find the lowest vendor amount
+			double lowestAmount = Double.MAX_VALUE;
 
-				// item
+			for (PLComparisonBean bean : list) {
 
-				bean.setGenitemname(rs.getString("genitem"));
+			    try {
 
-				bean.setGenitemproperty(rs.getString("item_properties"));
+			        double amount = Double.parseDouble(bean.getVdrfinamt());
 
-				// vendor
+			        if (amount < lowestAmount) {
+			            lowestAmount = amount;
+			        }
 
-				bean.setBusinessname(rs.getString("businessname"));
+			    } catch (Exception e) {
+			        // Ignore invalid amount
+			    }
+			}
 
-				bean.setVdrtotqty(rs.getString("totalquantity"));
+			// Calculate rating for every vendor
+			for (PLComparisonBean bean : list) {
 
-				bean.setVdrmrp(rs.getString("mrpvalue"));
+			    double rating = calculateVendorRating(
+			            bean.getVdrfinamt(),
+			            bean.getTechspecs(),
+			            bean.getWarrentyterms(),
+			            lowestAmount);
 
-				bean.setVdrdiscount(rs.getString("discount"));
+			   // System.out.println(bean.getBusinessname() + " Rating = " + rating);
 
-				bean.setVdrfinamt(rs.getString("finalamount"));
+			    bean.setVendorRating(String.valueOf((int) Math.round(rating)));
 
-				bean.setVdrtotamt(rs.getString("totalamount"));
+			    if (rating >= 80) {
 
-				bean.setTechspecs(rs.getString("techspecs"));
+			        bean.setRecommendation("Recommended");
 
-				bean.setWarrentyterms(rs.getString("warrentyterms"));
+			    } else if (rating >= 60) {
 
-				bean.setPaymentterms(rs.getString("paymentterms"));
-				/*
-				 * Vendor Evaluation
-				 */
+			        bean.setRecommendation("Good");
 
-				double rating = calculateVendorRating(rs.getString("finalamount"), rs.getString("techspecs"),
-						rs.getString("warrentyterms"));
+			    } else {
 
-				bean.setVendorRating(String.valueOf((int) rating));
+			        bean.setRecommendation("Average");
 
-				if (rating >= 80) {
-
-					bean.setRecommendation("Recommended");
-
-				} else if (rating >= 60) {
-
-					bean.setRecommendation("Good");
-
-				} else {
-
-					bean.setRecommendation("Average");
-
-				}
-				// quotation file
-
-				bean.setQuotefileattachment(rs.getString("quotationfile"));
-
-				// attachments
-
-				bean.setQplid(rs.getString("qplid"));
-
-				bean.setQplfid(rs.getString("qplfid"));
-
-				bean.setFilename(rs.getString("attachment"));
-
-				list.add(bean);
-
+			    }
 			}
 
 		} catch (SQLException e) {
@@ -889,7 +831,10 @@ public class PriceListComparisonDao extends BaseDAO {
 
 	}
 
-	private double calculateVendorRating(String amount, String techspecs, String warranty) {
+	private double calculateVendorRating(String amount,
+            String techspecs,
+            String warranty,
+            double lowestAmount) {
 
 		double score = 0;
 
@@ -899,25 +844,15 @@ public class PriceListComparisonDao extends BaseDAO {
 
 		try {
 
-			double price = Double.parseDouble(amount);
+			double vendorAmount = Double.parseDouble(amount);
 
-			if (price <= 20000) {
+			double priceScore = (lowestAmount / vendorAmount) * 50;
 
-				score += 50;
-
-			} else if (price <= 30000) {
-
-				score += 40;
-
-			} else if (price <= 40000) {
-
-				score += 30;
-
-			} else {
-
-				score += 20;
-
+			if (priceScore > 50) {
+			    priceScore = 50;
 			}
+
+			score += priceScore;
 
 		} catch (Exception e) {
 
@@ -953,19 +888,59 @@ public class PriceListComparisonDao extends BaseDAO {
 		 * Warranty : 20%
 		 */
 
-		if (warranty != null) {
+		/*
+		 * Warranty : 20%
+		 */
+		if (warranty != null && !warranty.trim().isEmpty()) {
 
-			warranty = warranty.toLowerCase();
+		    warranty = warranty.toLowerCase();
 
-			if (warranty.contains("year")) {
+		    double warrantyYears = 0;
 
-				score += 20;
+		    try {
 
-			} else {
+		        // Extract numeric value
+		        java.util.regex.Matcher matcher = 
+		                java.util.regex.Pattern.compile("\\d+(\\.\\d+)?")
+		                .matcher(warranty);
 
-				score += 10;
+		        if (matcher.find()) {
 
-			}
+		            double value = Double.parseDouble(matcher.group());
+
+		            if (warranty.contains("year")) {
+
+		                warrantyYears = value;
+
+		            } else if (warranty.contains("month")) {
+
+		                warrantyYears = value / 12;
+
+		            }
+
+		        }
+
+		        /*
+		         * Maximum warranty score = 20
+		         * Assuming 5 years or more gets full score
+		         */
+		        double warrantyScore = (warrantyYears / 5) * 20;
+
+		        if (warrantyScore > 20) {
+		            warrantyScore = 20;
+		        }
+
+		        if (warrantyScore > 0) {
+		            score += warrantyScore;
+		        } else {
+		            score += 5;
+		        }
+
+		    } catch (Exception e) {
+
+		        score += 5;
+
+		    }
 
 		}
 

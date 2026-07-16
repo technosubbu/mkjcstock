@@ -7046,14 +7046,15 @@ $(document)
 				$("#comparisonTableContainer").empty();
 
 
-				if (data.length == 0) {
+				// No records validation
+				    if (!data || !Array.isArray(data) || data.length === 0) {
 
-					$("#comparisonTableContainer").html(
-						'<div class="text-center">No Records Found</div>'
-					);
+				        $("#comparisonTableContainer").html(
+				            '<div class="text-center text-danger mt-3"><b>No Records Found</b></div>'
+				        );
 
-					return;
-				}
+				        return;
+				    }
 
 
 
@@ -7331,7 +7332,6 @@ $(document)
 
 
 					$("#comparisonTableContainer").append(html);
-
 
 
 				});

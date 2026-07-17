@@ -1873,13 +1873,11 @@ function createcabinname() {
 		$('#blockname').addClass('green-border');
 		alert("Select Block Name");
 	}
-
 	else if (floorname === 'null' || floorname === '' || floorname === null || floorname === 0) {
 		$('#floorname').addClass('green-border');
 		$('#blockname').removeClass('green-border');
 		alert("Select Floor Name");
 	}
-
 	else if (roomnumber === 'null' || roomnumber === '' || roomnumber === null || roomnumber === 0) {
 		$('#roomnumber').addClass('green-border');
 		$('#floorname').removeClass('green-border');
@@ -1899,7 +1897,6 @@ function createcabinname() {
 		$('#blockname').removeClass('green-border');
 		alert("Enter Cabin number or Faculty name ");
 	}
-
 	else if (description === 'null' || description === '' || description === null || description === 0) {
 		$('#cabinnumber').removeClass('green-border');
 		$('#roompurpose').removeClass('green-border');
@@ -3131,7 +3128,6 @@ function genitemimgadd() {
 
 function updategenericitem(value) {
 	var depid = value;
-
 	$.ajax({
 		url: "portal/UpdateAcademicFileHandler", // This targets your servlet
 		type: "POST",
@@ -3392,7 +3388,7 @@ function creategenericproperty() {
 	}
 }
 
-function updategenericappropriatety(value) {
+function updategenericproperty(value) {
 	var depid = value;
 
 	$.ajax({
@@ -3741,9 +3737,9 @@ $(document).ready(function() {
 	});
 });
 
-function downappropriateeport() {
+function downpropereport() {
 	$.ajax({
-		url: "GenerateGeneItemappropriatetyReport",
+		url: "GenerateGeneItemPropertyReport",
 		type: "GET",
 		data: {}, // No date parameters are needed
 		// CRITICAL FIX: Direct the browser to parse the server data as binary, not text
@@ -5407,7 +5403,6 @@ $(document).ready(function() {
 	// Standardized delegated event unbinding to prevent memory leaks or dual triggers
 	$(document).off("click", "#pricelistprep").on("click", "#pricelistprep", function(e) {
 		e.preventDefault();
-
 		$.ajax({
 			url: "portal/JSPFileHandler",
 			type: "GET",

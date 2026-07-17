@@ -19,6 +19,7 @@ GenericItemSettingsBean academicYear = null;
             String genitemid = acadIdParam;
             GenItemSettingsService academicYearService = new GenItemSettingsService();
             GenericItemSettingsBean getBean=new GenericItemSettingsBean();
+            getBean.setGenitemid(genitemid);
             List<GenericItemSettingsBean> ll = academicYearService.getAllGenericNamelist(getBean);
             Iterator<GenericItemSettingsBean> itr1 = ll.listIterator();
 			while (itr1.hasNext()) {

@@ -835,89 +835,53 @@ public class PriceListComparisonDao extends BaseDAO {
             String techspecs,
             String warranty,
             double lowestAmount) {
-
 		double score = 0;
-
 		/*
 		 * Price Score : 50%
 		 */
-
 		try {
-
 			double vendorAmount = Double.parseDouble(amount);
-
 			double priceScore = (lowestAmount / vendorAmount) * 50;
-
 			if (priceScore > 50) {
 			    priceScore = 50;
 			}
-
 			score += priceScore;
-
 		} catch (Exception e) {
-
 			score += 10;
-
 		}
-
 		/*
 		 * Technical Specification : 30%
 		 */
 
 		if (techspecs != null) {
-
 			techspecs = techspecs.toLowerCase();
-
 			if (techspecs.contains("advanced")) {
-
 				score += 30;
-
 			} else if (techspecs.contains("standard")) {
-
 				score += 25;
-
 			} else {
-
 				score += 15;
-
 			}
-
 		}
 
 		/*
 		 * Warranty : 20%
 		 */
-
-		/*
-		 * Warranty : 20%
-		 */
 		if (warranty != null && !warranty.trim().isEmpty()) {
-
 		    warranty = warranty.toLowerCase();
-
 		    double warrantyYears = 0;
-
 		    try {
-
 		        // Extract numeric value
 		        java.util.regex.Matcher matcher = 
 		                java.util.regex.Pattern.compile("\\d+(\\.\\d+)?")
 		                .matcher(warranty);
-
 		        if (matcher.find()) {
-
 		            double value = Double.parseDouble(matcher.group());
-
 		            if (warranty.contains("year")) {
-
 		                warrantyYears = value;
-
 		            } else if (warranty.contains("month")) {
-
 		                warrantyYears = value / 12;
-
 		            }
-
 		        }
 
 		        /*

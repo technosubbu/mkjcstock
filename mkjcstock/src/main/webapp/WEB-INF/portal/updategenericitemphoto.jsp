@@ -16,9 +16,9 @@ String hiddenAcadId =  "";
   
     if (acadIdParam != null && !acadIdParam.isEmpty()) {
         try {
-            String userid = acadIdParam;
             GenItemSettingsService academicYearService = new GenItemSettingsService();
             GenericItemSettingsBean bbean=new GenericItemSettingsBean();
+            bbean.setGenitemid(acadIdParam);
             List<GenericItemSettingsBean> ll = academicYearService.getAllGenericNamelist(bbean);
             Iterator<GenericItemSettingsBean> itr1 = ll.listIterator();
 			while (itr1.hasNext()) {

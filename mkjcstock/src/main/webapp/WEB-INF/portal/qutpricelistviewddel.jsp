@@ -136,7 +136,6 @@ table {
 }
 </style>
 </head>
-
 <body>
 	<%
 	if ((session.getAttribute("username")) != null) {
@@ -211,8 +210,7 @@ table {
 		session.removeAttribute("delmessage");
 	}
 	%>
-
-
+	
 	<%
 	if (message != "") {
 	%>
@@ -360,10 +358,7 @@ table {
 						</div>
 					</form>
 
-
-
 					<div class="row">
-
 						<div class="col-6">
 							<div class="card card-info">
 								<div class="card-header">
@@ -401,22 +396,19 @@ table {
 													<a href="javascript:void(0)" id="priceListLink"
 														class="viewpricelist-pdf-btn"
 														style="text-decoration: underline; color: #0d6efd; cursor: pointer;">
-														Vendor's Price List </a>
-														&nbsp;&nbsp;&nbsp;&nbsp;
-																											
-														<a href="javascript:void(0)" id="quotePrepLink" 
-														class="viewQuotePrep-pdf" 
-														style="text-decoration: underline; color: #0d6efd; cursor: pointer;"
-														>
-														<!-- <i class="fas fa-file-pdf"></i> PDF -->Incharge Prepared
-														</a>
+														Vendor's Price List </a> &nbsp;&nbsp;&nbsp;&nbsp; 
 														
-														&nbsp;&nbsp;&nbsp;&nbsp;
-														<a href="javascript:void(0)" id="quotationLink"
-														class="viewquote-pdf-btn"
+														<a href="javascript:void(0)" id="quotePrepLink"
+														class="viewQuotePrep-pdf"
+														style="text-decoration: underline; color: #0d6efd; cursor: pointer;">
+														<!-- <i class="fas fa-file-pdf"></i> PDF -->Incharge Prepared
+													</a>
+													
+													 &nbsp;&nbsp;&nbsp;&nbsp; <a href="javascript:void(0)"
+														id="quotationLink" class="viewquote-pdf-btn"
 														style="text-decoration: underline; color: #0d6efd; cursor: pointer;">
 														Quotation(Requirement)</a>
-															 
+
 												</div>
 											</div>
 										</div>
@@ -463,6 +455,7 @@ table {
 							</div>
 						</div>
 					</div>
+
 					<div class="row">
 						<div class="col-12">
 							<div class="card card-info">
@@ -499,7 +492,7 @@ table {
 											<div class="modal-content">
 
 												<div class="modal-header">
-													<h5 class="modal-title">Requirement File</h5>
+													<h5 class="modal-title">File Attachment</h5>
 													<button type="button" class="close" data-dismiss="modal">
 														<span>&times;</span>
 													</button>
@@ -524,12 +517,6 @@ table {
 					</div>
 				</div>
 
-
-				<!-- <div class="card-footer justify-content-between">
-					<button type="button" class="btn btn-default">Close</button>
-					<input type="submit" class="btn btn-success ml-8" value="Attach File"
-						onclick="addquopricelistattachment()">
-				</div> -->
 			</div>
 
 		</div>

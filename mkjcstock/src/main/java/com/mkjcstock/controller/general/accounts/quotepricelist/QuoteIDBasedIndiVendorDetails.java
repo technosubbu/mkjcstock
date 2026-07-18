@@ -39,6 +39,7 @@ public class QuoteIDBasedIndiVendorDetails extends HttpServlet {
         String getacadeid=request.getParameter("getacadeid");
 		String getdepid=request.getParameter("getdeid");
 		String qureid=request.getParameter("qureid");
+		
 		String vdrid=request.getParameter("vdrid");
 		
 		PLComparisonBean bbean=new PLComparisonBean();
@@ -46,7 +47,7 @@ public class QuoteIDBasedIndiVendorDetails extends HttpServlet {
 		bbean.setAcadid(getacadeid);
 		bbean.setQureid(qureid);
 		bbean.setVdrid(vdrid);
-		 List<PLComparisonBean> listvalue = service.getPriceListbasedQuoteNumber(bbean);
+		 List<PLComparisonBean> listvalue = service.getPriceListbasQuoteNumAlltheVendor(bbean);
          String jsonOutput = gson.toJson(listvalue); // Convert list to JSON
          response.getWriter().write(jsonOutput);
          log.info("Successfully returned " + listvalue.size() + " stock user as JSON."); // Uncomment if using Log4j

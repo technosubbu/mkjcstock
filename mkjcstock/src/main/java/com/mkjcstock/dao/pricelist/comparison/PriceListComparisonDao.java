@@ -22,12 +22,9 @@ public class PriceListComparisonDao extends BaseDAO {
 	private static final Logger log = LogManager.getLogger(PriceListComparisonDao.class);
 
 	public PLComparisonBean create(Connection con, PLComparisonBean bb) throws SQLException {
-
 		PLComparisonBean createdBean = null;
-
 		PreparedStatement ps = null;
 		ResultSet rs = null;
-
 		String sql = "insert into quotepricelist("
 				+ "qupre,qureid,datevalue,acadid,depid,mrpvalue,totalquantity,totalamount,"
 				+ "discount,finalamount,techspecs,warrentyterms,paymentterms,"
@@ -128,9 +125,10 @@ public class PriceListComparisonDao extends BaseDAO {
 		// 1. Rewrite using an internal aggregated subquery to enforce 1 row per qureid
 		StringBuilder sqlBuilder = new StringBuilder(
 				"select qpl.qureid, qr.quotationno as quoteno,v.vdrid,v.businessname,v.gstno,"
-						+ "v.builogo,v.contperconta, qpl.qplid " + "from quotepricelist as qpl " + "inner join ( "
-						+ "    select qureid, max(qplid) as max_qplid " + "    from quotepricelist "
-						+ "    group by qureid " + ") as unique_qpl on qpl.qplid = unique_qpl.max_qplid "
+						+ "v.builogo,v.contperconta, qpl.qplid " 
+						+ "from quotepricelist as qpl " 
+						+ "inner join (select qureid, max(qplid) as max_qplid from quotepricelist "
+						+ "    group by qureid ) as unique_qpl on qpl.qplid = unique_qpl.max_qplid "
 						+ "inner join vendorprofile as v on v.vdrid = qpl.vdrid "
 						+ "inner join quotationregister as qr on qr.qureid = qpl.qureid "
 						+ "inner join departmenttype as d on d.depid = qpl.depid "
@@ -195,14 +193,77 @@ public class PriceListComparisonDao extends BaseDAO {
 		return baseClasses;
 	}
 
-	public PLComparisonBean getAttachDetails(Connection con, PLComparisonBean bb) {
+	public List<PLComparisonBean> getPriceListbasQuoteNumAlltheVendor(Connection con, PLComparisonBean bb) {
+		PreparedStatement ps = null;
+		ResultSet rs = null;
+		List<PLComparisonBean> baseClasses = new ArrayList<>();
 
+		// 1. Rewrite using an internal aggregated subquery to enforce 1 row per qureid
+		StringBuilder sqlBuilder = new StringBuilder(
+				"SELECT qpl.qureid, qr.quotationno AS quoteno,v.vdrid,v.businessname,"
+				+ " v.gstno,v.builogo,v.contperconta, qpl.qplid FROM quotepricelist AS qpl "
+				+ "INNER JOIN vendorprofile AS v ON v.vdrid = qpl.vdrid "
+				+ "INNER JOIN (SELECT qureid, vdrid, MAX(qplid) AS max_qplid FROM quotepricelist "
+				+ " GROUP BY qureid, vdrid) AS unique_qpl ON qpl.qplid = unique_qpl.max_qplid "
+				+ "INNER JOIN quotationregister AS qr ON qr.qureid = qpl.qureid "
+				+ "INNER JOIN departmenttype AS d ON d.depid = qpl.depid "
+				+ "INNER JOIN academicyear AS a ON a.acadid = qpl.acadid ");
+		List<String> conditions = new ArrayList<>();
+		List<Object> parameters = new ArrayList<>();
+
+		if (bb != null) {
+			if (bb.getAcadid() != null && !bb.getAcadid().isEmpty()) {
+				conditions.add("qpl.acadid = ?");
+				parameters.add(bb.getAcadid());
+			}
+			if (bb.getDepid() != null && !bb.getDepid().isEmpty()) {
+				conditions.add("qpl.depid = ?");
+				parameters.add(bb.getDepid());
+			}
+			if (bb.getQureid() != null && !bb.getQureid().isEmpty()) {
+				conditions.add("qpl.qureid = ?");
+				parameters.add(bb.getQureid());
+			}
+			if (bb.getVdrid() != null && !bb.getVdrid().isEmpty()) {
+				conditions.add("v.vdrid = ?");
+				parameters.add(bb.getVdrid());
+			}
+			}
+			if (!conditions.isEmpty()) {
+			sqlBuilder.append(" where ").append(String.join(" and ", conditions));
+			}
+			try {
+				ps = con.prepareStatement(sqlBuilder.toString());
+				for (int i = 0; i < parameters.size(); i++) {
+				ps.setObject(i + 1, parameters.get(i));
+			}
+			rs = ps.executeQuery();
+			while (rs.next()) {
+				PLComparisonBean currentBb = new PLComparisonBean();
+				currentBb.setQureid(rs.getString("qureid"));
+				currentBb.setVdrid(rs.getString("v.vdrid"));
+				currentBb.setQuotationno(rs.getString("quoteno"));
+				currentBb.setQplid(rs.getString("qplid"));
+				currentBb.setBusinessname(rs.getString("businessname"));
+				currentBb.setBuilogo(rs.getString("v.builogo"));
+				currentBb.setGstno(rs.getString("v.gstno"));
+				currentBb.setContperconta(rs.getString("v.contperconta"));
+				baseClasses.add(currentBb);
+			}
+		} catch (SQLException e) {
+			log.error("Error retrieving vendor's Price list details: " + e.getMessage());
+		} finally {
+			close(rs);
+			close(ps);
+		}
+		return baseClasses;
+	}
+		
+	public PLComparisonBean getAttachDetails(Connection con, PLComparisonBean bb) {
 		PLComparisonBean bean = null;
 		PreparedStatement ps = null;
 		ResultSet rs = null;
-
 		String sql = "SELECT qplid from quotepricelistfile " + "WHERE qplid=? ";
-
 		try {
 			ps = con.prepareStatement(sql);
 
@@ -300,6 +361,10 @@ public class PriceListComparisonDao extends BaseDAO {
 			if (bb.getQplfid() != null && !bb.getQplfid().trim().isEmpty()) {
 				conditions.add(" qpf.qplfid=? ");
 				parameters.add(bb.getQplfid());
+			}
+			if (bb.getQplid() != null && !bb.getQplid().trim().isEmpty()) {
+				conditions.add(" qpf.qplid=? ");
+				parameters.add(bb.getQplid());
 			}
 		}
 

@@ -345,16 +345,11 @@ table {
 												</select>
 											</div>
 										</div>
-
 								</div>
 							</div>
 						</div>
 					</form>
-
-
-
 					<div class="row">
-
 						<div class="col-12">
 							<div class="card card-info">
 								<div class="card-header">
@@ -362,269 +357,49 @@ table {
 								</div>
 								<div class="card-body">
 								<div class="table-responsive mt-3">
-    <table class="table table-bordered table-striped" id="comparisonTable">
-        <div id="comparisonTableContainer"></div>
-    </table>
-</div>							
+    							<table class="table table-bordered table-striped" id="comparisonTable">
+        						<div id="comparisonTableContainer"></div>
+    							</table>
+								</div>							
 								</div>
 							</div>
-
-
-							
+	
 						</div>
-
-
-						
+	
 					</div>
 				</div>
-				
+				<div class="card-footer bg-light">
+
+					<div class="form-row align-items-end">
+
+						<!-- Quotation Number -->
+						<div class="col-lg-9 col-md-8 col-sm-12">
+							<div class="form-group mb-0">
+								<label for="prllvendorlist" class="font-weight-bold"> Vendor List
+								<span class="text-danger">*</span>
+								</label> 
+								<select class="form-control" id="prllvendorlist" name="prllvendorlist">
+								<option value="">Select Vendor Name</option>
+								</select>
+							</div>
+						</div>
+						<!-- Add Button -->
+						<div class="col-lg-3 col-md-4 col-sm-12 mt-3 mt-md-0">
+							<button type="button" class="btn btn-success btn-block" onclick="addquoteitemtoquoteregis()">
+								<i class="fa fa-plus mr-1"></i> Move
+							</button>
+						</div>
+
+					</div>
+
+				</div>
 			</div>
 			<!-- </div> -->
 
 		</div>
 
 
-		<%-- <div class="col-7">
-			<div class="row">
-				<div class="col-12">
-					<div class="card card-info">
-						<div class="card-header">
-
-							<h3 class="card-title">
-								<b>Added Item Details</b>
-							</h3>
-						</div>
-						<div class="table-responsive"
-							style="max-height: 600px; overflow-y: auto;">
-							<table class="table table-hover table-sm table-head-fixed">
-								<thead
-									style="position: sticky; top: 0; z-index: 1020; background: #6c757d">
-									<tr>
-										<th>SI. NO.</th>
-										<th class="text-center px-1"><input class="checkbox"
-											type="checkbox" id="checkall" value=""
-											title="If you want to tick all the Checkboxes, You must click here..."></th>
-										<th>ITEM NAME</th>
-										<th>QUANTITY</th>
-										<th>UNIT PRICE</th>
-										<th>AMOUNT</th>
-										<th>ACTION</th>
-									</tr>
-								</thead>
-
-								<tbody id="tbodyid">
-
-									<%!int x = 1;
-	int row = 0;%>
-
-									<%
-									QuotationPreparationService ss1 = new QuotationPreparationService();
-									QuotationPreparationBean bbean1 = new QuotationPreparationBean();
-									List<QuotationPreparationBean> l = ss1.getAllQuotePreparationNumberlist(bbean1);
-
-									if (l != null && !l.isEmpty()) {
-										for (QuotationPreparationBean gbean : l) {
-											String rowClass = (row++ % 2 == 0) ? "" : "table-secondary";
-									%>
-									<!-- Item Row -->
-									<tr class="<%=rowClass%>">
-
-										<!-- SI NO -->
-										<td rowspan="2" class="text-center align-middle"><%=x++%></td>
-
-										<!-- Checkbox -->
-										<td class="text-center px-1"><input
-											class="checkbox checkvalue" type="checkbox" id="checkidvalue"
-											value="<%=gbean.getQupreid()%>"></td>
-
-										<td class="font-weight-bold text-primary"
-											data-qupreid="<%=gbean.getQupreid()%>" data-toggle="modal"
-											data-target="#updatestaffphoto-modal"
-											style="cursor: pointer;"
-											onclick="viewgenitempropdetails(this)"><%=gbean.getGenitemname()%>
-										</td>
-
-										<td class="text-center text-muted gqty"><%=gbean.getTotalquantity()%>
-										</td>
-
-										<td class="text-center text-dark gprice"><%=gbean.getUnitprice()%>
-										</td>
-
-										<td class="text-center font-weight-bold text-success gamount"><%=gbean.getTotalamount()%>
-										</td>
-
-										<!-- Action -->
-										<td class="text-center align-middle">
-
-											<button class="btn btn-info btn-xxs"
-												id="<%=gbean.getQupreid()%>" onclick="shortupitemdeta(this)">
-												<i class="fas fa-edit"></i>
-											</button>
-
-											<button class="btn btn-dark btn-xxs"
-												id="<%=gbean.getQupreid()%>"
-												onclick="delquoitemprop(this.id)">
-												<i class="fas fa-trash"></i>
-											</button>
-
-										</td>
-
-									</tr>
-
-									<!-- Specification Row -->
-									<tr>
-										<td colspan="6" class="py-1">
-											<div class="spec-box">
-												(<strong>Specifications:</strong>
-												<%=gbean.getGenitemproperty()%>)
-												<button class="btn btn-info btn-xxs"
-													id="<%=gbean.getQureid()%>"
-													onclick="updaquoteprepspeci(this.id)" data-toggle="modal"
-													data-target="#updateacademicyear-modal">
-
-													<i class="fas fa-edit"></i>
-												</button>
-											</div>
-
-										</td>
-
-									</tr>
-
-									<%
-									}
-									} else {
-									%>
-
-									<tr>
-										<td colspan="7" class="text-center">No Records Found</td>
-									</tr>
-									<%
-}
-%>
-								</tbody>
-
-								<%
-								x = 1;
-								%>
-								<%
-								x = 1;
-								%>
-
-							</table>
-						</div>
-						<div class="card-footer bg-light">
-
-							<div class="form-row align-items-end">
-
-								<!-- Quotation Number -->
-								<div class="col-lg-9 col-md-8 col-sm-12">
-									<div class="form-group mb-0">
-										<label for="qureidvalue" class="font-weight-bold">
-											Quotation Number <span class="text-danger">*</span>
-										</label> <select class="form-control" id="qureidvalue"
-											name="qureidvalue">
-											<option value="">Select Quotation Number</option>
-											<option value="" disabled>(Room No) Quote No -->
-												Department --> (Total Amount)</option>
-
-											<%
-											QuotationRegisterService quoteService = new QuotationRegisterService();
-											QuotationRegisterBean qBean = new QuotationRegisterBean();
-
-											List<QuotationRegisterBean> qRBean = quoteService.getAllQuotationNumberlist(qBean);
-											Iterator<QuotationRegisterBean> itrqrb = qRBean.listIterator();
-
-											while (itrqrb.hasNext()) {
-												QuotationRegisterBean sbd = itrqrb.next();
-											%>
-
-											<option value="<%=sbd.getQureid()%>">(<%=sbd.getRoomnumber()%>)
-												<%=sbd.getQuotationno()%> -->
-												<%=sbd.getDepartment()%> -->
-												<%=sbd.getTotalamount()%>
-											</option>
-
-											<%
-											}
-											%>
-
-										</select>
-									</div>
-								</div>
-
-								<!-- Add Button -->
-								<div class="col-lg-3 col-md-4 col-sm-12 mt-3 mt-md-0">
-									<button type="button" class="btn btn-success btn-block"
-										onclick="addquoteitemtoquoteregis()">
-										<i class="fa fa-plus mr-1"></i> Move
-									</button>
-								</div>
-
-							</div>
-
-						</div>
-					</div>
-
-					<div id="updateacademicyear-modal" class="modal fade"
-						data-backdrop="false" tabindex="-1" aria-hidden="true">
-
-						<div class="modal-dialog">
-							<div class="modal-content">
-								<form class="updatedepartment" name="updatedepartment"
-									method="post" action="">
-									<div class="modal-header">
-										<h4 class="modal-title">Update Generic Item
-											Specifications</h4>
-										<button type="button" class="close" data-dismiss="modal"
-											aria-label="Close">
-											<span aria-hidden="true">&times;</span>
-										</button>
-									</div>
-
-									<div class="modal-body" id="updatedeptmodalbodycontent"></div>
-									<div class="modal-footer justify-content-between">
-										<button type="button" class="btn btn-default"
-											data-dismiss="modal">Close</button>
-										<input type="button" class="btn btn-primary" value="Update"
-											onclick="getgenitempropupdate()">
-									</div>
-								</form>
-							</div>
-						</div>
-					</div>
-
-					<div id="updatestaffphoto-modal" class="modal fade"
-						data-backdrop="false" tabindex="-1" aria-hidden="true">
-
-						<div class="modal-dialog">
-							<div class="modal-content">
-								<form class="updatedepartment" name="updatedepartment"
-									method="post" action="">
-									<div class="modal-header">
-										<h4 class="modal-title">Item Details</h4>
-										Changed from "Update Department"
-										<button type="button" class="close" data-dismiss="modal"
-											aria-label="Close">
-											<span aria-hidden="true">&times;</span>
-										</button>
-									</div>
-
-									<div class="modal-body" id="updateusercontent"></div>
-
-
-								</form>
-							</div>
-						</div>
-					</div>
-				</div>
-			</div>
-
-
-
-
-
-		</div>
- --%>
+		
 	</div>
 	<%
 	} else {

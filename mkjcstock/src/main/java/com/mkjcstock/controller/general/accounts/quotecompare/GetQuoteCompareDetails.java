@@ -42,18 +42,13 @@ public class GetQuoteCompareDetails extends HttpServlet {
             String qureid = request.getParameter("getqureid");
            
             PLComparisonBean bean = new PLComparisonBean();
-            
             bean.setAcadid(acadid);
             bean.setDepid(depid);
             bean.setQureid(qureid);
-            
             List<PLComparisonBean> list =
                     service.getVdrBasPricLstComparisonDetails(bean);
-
             String jsonOutput = gson.toJson(list);
-
             response.getWriter().write(jsonOutput);
-
             log.info("Vendor Price Comparison Details Returned : {}", list.size());
 
         } catch (Exception e) {

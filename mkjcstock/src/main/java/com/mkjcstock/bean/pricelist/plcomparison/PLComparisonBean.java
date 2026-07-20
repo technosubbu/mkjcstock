@@ -70,7 +70,7 @@ public class PLComparisonBean {
 	private String qptotalamount;
 	private String vendorRating;
 	private String recommendation;
-	
+	private String grandtotalamount;
 	
 	public String getVendorRating() {
 		return vendorRating;
@@ -479,6 +479,12 @@ public class PLComparisonBean {
 	}
 	public void setVdrmrp(String vdrmrp) {
 		this.vdrmrp = vdrmrp;
+	}
+	public String getGrandtotalamount() {
+		return grandtotalamount;
+	}
+	public void setGrandtotalamount(String grandtotalamount) {
+		this.grandtotalamount = grandtotalamount;
 	}
 	
 }

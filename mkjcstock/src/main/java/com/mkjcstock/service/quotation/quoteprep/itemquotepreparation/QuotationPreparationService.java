@@ -325,4 +325,71 @@ public class QuotationPreparationService {
             db.closeConnection(con);
         }
     }
+    
+    public boolean updateQuotePriceGrandTotal(QuotationPreparationBean bean) {
+
+        Connection con = null;
+
+        try {
+
+            con = db.getconnection();
+
+            TransactionManager.begin(con);
+
+            boolean status = dao.updateQuotePriceGrandTotal(con, bean);
+
+            TransactionManager.commit(con);
+
+            log.info("Quote Pricelist updated successfully. QPLID: {}", bean.getQplid());
+
+            return status;
+
+        } catch (Exception e) {
+
+            TransactionManager.rollback(con);
+
+            log.error("Error while updating Quote Pricelist. QPLID: {}", bean.getQplid(), e);
+
+            return false;
+
+        } finally {
+
+            TransactionManager.end(con);
+            db.closeConnection(con);
+        }
+    }
+    
+    public boolean updateFinaliseVendorPriceList(QuotationPreparationBean bean) {
+
+        Connection con = null;
+
+        try {
+
+            con = db.getconnection();
+
+            TransactionManager.begin(con);
+
+            boolean status = dao.updateFinaliseVendorPriceList(con, bean);
+
+            TransactionManager.commit(con);
+
+            log.info("Quote Pricelist updated successfully. QPLID: {}", bean.getQplid());
+
+            return status;
+
+        } catch (Exception e) {
+
+            TransactionManager.rollback(con);
+
+            log.error("Error while updating Quote Pricelist. QPLID: {}", bean.getQplid(), e);
+
+            return false;
+
+        } finally {
+
+            TransactionManager.end(con);
+            db.closeConnection(con);
+        }
+    }
+    
 }

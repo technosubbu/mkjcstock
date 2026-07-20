@@ -54,9 +54,7 @@ public class QuotationPreparationBean {
 	private String contactno;
 	private String contactperson;
 	private String contactPersonContactno;
-	
 	private String builogo;
-
 	private String filename;
 	private String filepath;
 	private String qplid;
@@ -78,9 +76,8 @@ public class QuotationPreparationBean {
 	private String oldfinamt;
 	private String oldwarranty;
 	private String oldpayterms;
-	
-	
-	
+	private String grandtotalamount;
+		
 	public String getPhoto() {
 		return photo;
 	}
@@ -519,7 +516,11 @@ public class QuotationPreparationBean {
 	public void setOldpayterms(String oldpayterms) {
 		this.oldpayterms = oldpayterms;
 	}
-	
-	
-	
+	public String getGrandtotalamount() {
+		return grandtotalamount;
+	}
+	public void setGrandtotalamount(String grandtotalamount) {
+		this.grandtotalamount = grandtotalamount;
+	}
+
 }

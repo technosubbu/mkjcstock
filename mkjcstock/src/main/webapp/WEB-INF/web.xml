@@ -1266,5 +1266,71 @@
     <servlet-name>GetQuoteCompareDetails</servlet-name>
     <url-pattern>/portal/GetQuoteCompareDetails</url-pattern>
   </servlet-mapping>
+    
+  <servlet>
+    <description></description>
+    <display-name>QuotIDBasVendrDetilfinCompare</display-name>
+    <servlet-name>QuotIDBasVendrDetilfinCompare</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.accounts.quotecompare.QuotIDBasVendrDetilfinCompare</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>QuotIDBasVendrDetilfinCompare</servlet-name>
+    <url-pattern>/portal/QuotIDBasVendrDetilfinCompare</url-pattern>
+  </servlet-mapping>
+  
+  <servlet>
+    <description></description>
+    <display-name>UpdatQuteGrdTotAmt</display-name>
+    <servlet-name>UpdatQuteGrdTotAmt</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.accounts.quotecompare.UpdatQuteGrdTotAmt</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>UpdatQuteGrdTotAmt</servlet-name>
+    <url-pattern>/portal/UpdatQuteGrdTotAmt</url-pattern>
+  </servlet-mapping>
+    
+  <servlet>
+    <description></description>
+    <display-name>UpdatVendorPriceListStatus</display-name>
+    <servlet-name>UpdatVendorPriceListStatus</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.accounts.quotecompare.UpdatVendorPriceListStatus</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>UpdatVendorPriceListStatus</servlet-name>
+    <url-pattern>/portal/UpdatVendorPriceListStatus</url-pattern>
+  </servlet-mapping>
+  
+  <servlet>
+    <description></description>
+    <display-name>GetQuoteVendorStatusDetails</display-name>
+    <servlet-name>GetQuoteVendorStatusDetails</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.accounts.quotecompare.GetQuoteVendorStatusDetails</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>GetQuoteVendorStatusDetails</servlet-name>
+    <url-pattern>/portal/GetQuoteVendorStatusDetails</url-pattern>
+  </servlet-mapping>
+    
+  <servlet>
+    <description></description>
+    <display-name>VendorPriceListCompareExcel</display-name>
+    <servlet-name>VendorPriceListCompareExcel</servlet-name>
+    <servlet-class>com.mkjcstock.export.excel.vendrprccompare.VendorPriceListCompareExcel</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>VendorPriceListCompareExcel</servlet-name>
+    <url-pattern>/portal/VendorPriceListCompareExcel</url-pattern>
+  </servlet-mapping>
+  
+  <servlet>
+    <description></description>
+    <display-name>VendorPriceListCompareUsrDefinedExcel</display-name>
+    <servlet-name>VendorPriceListCompareUsrDefinedExcel</servlet-name>
+    <servlet-class>com.mkjcstock.export.excel.vendrprccompare.VendorPriceListCompareUsrDefinedExcel</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>VendorPriceListCompareUsrDefinedExcel</servlet-name>
+    <url-pattern>/portal/VendorPriceListCompareUsrDefinedExcel</url-pattern>
+  </servlet-mapping>
   
 </web-app>

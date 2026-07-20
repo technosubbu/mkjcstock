@@ -212,6 +212,62 @@ public class QuotePriceListComparisonService {
         }
     }
 	
+	public List<PLComparisonBean> getQuoteNoBaseVendrDetVerify(PLComparisonBean bb) {
+
+        Connection con = null;
+       
+        try {
+            con = db.getconnection();
+
+            TransactionManager.begin(con);
+
+            List<PLComparisonBean> list =
+                    dao.getQuoteNoBaseVendrDetVerify(con,bb);
+
+            TransactionManager.commit(con);
+
+            return list;
+
+        } catch (Exception e) {
+
+            TransactionManager.rollback(con);
+            return null;
+
+        } finally {
+
+            TransactionManager.end(con);
+            db.closeConnection(con);
+        }
+    }
+	
+	public List<PLComparisonBean> getVendrDetailsVerify(PLComparisonBean bb) {
+
+        Connection con = null;
+       
+        try {
+            con = db.getconnection();
+
+            TransactionManager.begin(con);
+
+            List<PLComparisonBean> list =
+                    dao.getVendrDetailsVerify(con,bb);
+
+            TransactionManager.commit(con);
+
+            return list;
+
+        } catch (Exception e) {
+
+            TransactionManager.rollback(con);
+            return null;
+
+        } finally {
+
+            TransactionManager.end(con);
+            db.closeConnection(con);
+        }
+    }
+	
 	public List<PLComparisonBean> getPriceListbasedFileAttachment(PLComparisonBean bb) {
 
         Connection con = null;

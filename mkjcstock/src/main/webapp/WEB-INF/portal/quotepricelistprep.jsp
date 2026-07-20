@@ -290,6 +290,15 @@ table {
 							</button>
 						</div>
 					</div>
+					
+					<div class="card-tools">
+						<div class="col" id="adddept">
+							<button type="button" class="btn btn-default"
+								onclick="quotefintotamt()">
+								<i class="fa fa-id-badge" aria-hidden="true"></i> &nbsp; <b>Quote Grand Total Amount</b>
+							</button>
+						</div>
+					</div>
 
 				</div>
 			</div>

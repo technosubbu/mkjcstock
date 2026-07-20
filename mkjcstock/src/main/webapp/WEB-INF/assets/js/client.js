@@ -4928,13 +4928,10 @@ function addquoteprep() {
 function shortupitemdeta(btn) {
 
 	var tr = $(btn).closest("tr");
-
 	if (tr.hasClass("editing")) {
 		return;
 	}
-
 	tr.addClass("editing");
-
 	var qtyTd = tr.find(".gqty");
 	var priceTd = tr.find(".gprice");
 	var amountTd = tr.find(".gamount");
@@ -6190,13 +6187,11 @@ function updateprepvendrpriclist() {
 
 	let qplid = $('#hiddenqplid').val();
 	let datevalue = $('#datevalue').val();
-
 	let quantity = $("#stockvalue").val();
 	let unit = $("#unitLabel").text();
 	let totalquantity = quantity + " " + unit;
-
 	let mrpvalue = $('#nratevalue').val();
-	//let totalamount = $('#totamt').val();       // Change ID if different
+	// Change ID if different
 	let discount = $('#disper').val();
 	let finalamount = $('#finamt').val();
 
@@ -6709,7 +6704,6 @@ function updavdrprcattac() {
 
 	let qplfid = $('#udepid').val();
 	var fd = new FormData();
-
 	let fileInput = $('#qattach1')[0];
 	if (fileInput.files.length > 0) {
 		fd.append('file', fileInput.files[0]);
@@ -6725,7 +6719,6 @@ function updavdrprcattac() {
 			alert('Refresh the page and try again.');
 		}
 	}
-
 	$.ajax({
 		url: "UpdateVdrPriceListFile?uqplfid=" + qplfid,
 		data: fd,
@@ -6765,7 +6758,6 @@ function vdrprilitviewddelete() {
 		}
 	});
 }
-
 $(document)
 	.off('change', '.getvendorlistpricelist')
 	.on('change', '.getvendorlistpricelist', function(e) {
@@ -6932,11 +6924,8 @@ function loadVendorpricelistdetails(qureid, acadid, depid, vdrid) {
 			vdrid: vdrid
 		},
 		success: function(data) {
-
 			let rows = "";
-
 			$.each(data, function(i, obj) {
-
 				rows += `
 		                    <tr>
 		                        <td>${i + 1}</td>
@@ -6990,9 +6979,7 @@ function delvendorpricelist(qplid) {
 		data: {
 			values: qplid
 		},
-
 		success: function(response) {
-
 			// Reload only table body
 			loadVendorpricelistdetails(
 				$("#qureid").val(),
@@ -7068,6 +7055,7 @@ $(document)
 			},
 			success: function(data) {
 				$("#comparisonTableContainer").empty();
+				$("#checkQuoteBasedVendorDetails").empty();
 				// No records validation
 				if (!data || !Array.isArray(data) || data.length === 0) {
 					$("#comparisonTableContainer").html(
@@ -7217,8 +7205,9 @@ $(document)
 					$("#comparisonTableContainer").append(html);
 				});
 				fnliseprcelstvdr(qureid, acadid, depid);
-				
-				
+				getvendpricelistdtls(qureid, acadid, depid); //not prepared yet
+				//GetQuoteVendorStatusDetails //not prepared yet
+
 			},
 			error: function(xhr, status, error) {
 
@@ -7226,33 +7215,413 @@ $(document)
 			}
 		});
 	});
-	
-	function fnliseprcelstvdr(qureid, acadid, depid) {
-		console.log("qureid= "+qureid+" acadid= "+acadid+" depid= "+depid);
-		$.ajax({
-			//url: 'portal/VdrBasedPricedPricListDetails',
-			url: 'portal/QuoteIdBasedVendorDetails',
-			type: 'GET',
-			dataType: 'json',
-			data: {
-				qureid: qureid,
-				getacadeid: acadid,
-				getdeid: depid,
-			},
-			success: function(data) {
-				$('#prllvendorlist').empty();
-				$('#prllvendorlist').append('<option value="">Select Vendor Name</option>');
-				$.each(data, function(index, item) {
-					$('#prllvendorlist').append(
-						`<option value="${item.vdrid}">${item.businessname}</option>`
-					);
-				});
-			},
-			error: function() {
-				alert("Failed to load Quotation Number");
+
+function fnliseprcelstvdr(qureid, acadid, depid) {
+	let statusvalue = "submitted";
+	$.ajax({
+		//url: 'portal/VdrBasedPricedPricListDetails',
+		url: 'portal/QuotIDBasVendrDetilfinCompare',
+		type: 'GET',
+		dataType: 'json',
+		data: {
+			qureid: qureid,
+			getacadid: acadid,
+			getdepid: depid,
+			getstatus: statusvalue
+		},
+		success: function(data) {
+			$('#prllvendorlist').empty();
+			$('#prllvendorlist').append('<option value="">Select Vendor Name</option>' +
+				'<option value="" disabled="disabled">Vendor name (Grand Total Amount)</option>');
+			$.each(data, function(index, item) {
+				$('#prllvendorlist').append(
+					`<option value="${item.vdrid}">${item.businessname}--(Rs. ${item.grandtotalamount})</option>`
+				);
+			});
+		},
+		error: function() {
+			alert("Failed to load Vendor Details");
+		}
+	});
+}
+
+function getvendpricelistdtls(qureid, acadid, depid) {
+
+	$.ajax({
+		//url: 'portal/VdrBasedPricedPricListDetails',
+		url: 'portal/QuotIDBasVendrDetilfinCompare',
+		type: 'GET',
+		dataType: 'json',
+		data: {
+			getqureid: qureid,
+			getacadid: acadid,
+			getdepid: depid
+		},
+		success: function(data) {
+			$("#checkQuoteBasedVendorDetails").empty();
+			// No records validation
+			if (!data || !Array.isArray(data) || data.length === 0) {
+				$("#checkQuoteBasedVendorDetails").html(
+					'<div class="text-center text-danger mt-3"><b>No Records Found</b></div>'
+				);
+				return;
 			}
-		});
+			var html = '<table class="table table-bordered">';
+			html += '<thead><tr><th width="60%">Vendor Name</th>' +
+				'<th>Grand Total Amount</th>' +
+				'<th>Status</th>' +
+				'</tr></thead><tbody>';
+
+			$.each(data, function(index, item) {
+
+				html += `
+											        <tr>
+											            <td>${item.businessname}</td>
+											            <td>
+											               Rs.${item.grandtotalamount}
+											            </td>
+														<td>${item.status}
+														</td>
+											        </tr>
+											    `;
+			});
+
+			html += '</tbody></table>';
+
+			$("#propertyContainer").html(html);
+			$("#checkQuoteBasedVendorDetails").append(html);
+		},
+		error: function(xhr, status, error) {
+
+			alert("Failed to load price list comparison details");
+		}
+	});
+
+}
+
+function quotefintotamt() {
+	$.ajax({
+		url: "portal/UpdateAcademicFileHandler",
+		type: "POST",
+		data: {
+			page: "qutegrandtotamtenter",
+		},
+		success: function(result) {
+			$(".content-wrapper").html(result);
+		},
+		error: function(xhr, status, error) {
+			if (xhr.status === 403) {
+				alert("Security Error: You are not authorized.");
+			} else {
+				alert("An unexpected error occurred. Please try again.");
+			}
+		}
+	});
+}
+
+function quotegrandtotamt() {
+	let acadid = $('#pracayr').val();
+	let depid = $('#prltgetdept').val();
+	const qureid = $('#pllqouteno option:selected').val();
+	const vdrid = $('#prllvendorlist option:selected').val();
+	let grandtotamt = $('#grandtotalamount').val();
+	const amt = parseFloat(grandtotamt);
+	if (acadid === 'null' || acadid === '' || acadid === null || acadid === 0) {
+		$('#pracayr').addClass('green-border');
+		alert("Select appropriate Academic Year");
+		return false;
 	}
+	else if (depid === 'null' || depid === '' || depid === null || depid === 0) {
+		$('#pracayr').removeClass('green-border');
+		$('#prltgetdept').addClass('green-border');
+		alert("Select appropriate Department");
+		return false;
+	}
+	else if (qureid === 'null' || qureid === '' || qureid === null || qureid === 0) {
+		$('#pracayr').removeClass('green-border');
+		$('#prltgetdept').removeClass('green-border');
+		$('#pllqouteno').addClass('green-border');
+		alert("Select appropriate Quotation Register");
+		return false;
+	}
+	else if (vdrid === 'null' || vdrid === '' || vdrid === null || vdrid === 0) {
+		$('#pracayr').removeClass('green-border');
+		$('#prltgetdept').removeClass('green-border');
+		$('#pllqouteno').removeClass('green-border');
+		$('#prllvendorlist').addClass('green-border');
+		alert("Select appropriate Vendor Register");
+		return false;
+	}
+	else if (!grandtotamt || grandtotamt === 'null' || amt === 0) {
+		$('#grandtotalamount').addClass('green-border').focus();
+		alert("Enter the appropriate total amount...!");
+		return false;
+	}
+
+	let requestData = {
+		getacadid: acadid,
+		getdepid: depid,
+		getqureid: qureid,
+		getvdrid: vdrid,
+		getgrandtotamt: grandtotamt
+	};
+	$.ajax({
+		type: "POST",
+		url: "portal/UpdatQuteGrdTotAmt",
+		contentType: "application/json; charset=utf-8",
+		dataType: "html",
+		data: JSON.stringify(requestData),
+		success: function(data) {
+			$('.content-wrapper').html(data);
+			$('html, body').animate({
+				scrollTop: $('.content-wrapper').offset().top - 100
+			}, 400);
+		},
+		error: function(xhr, status, error) {
+			if (xhr.status === 403) {
+				alert("Security Error: You are not authorized.");
+			} else {
+				alert("An unexpected error occurred. Please try again.");
+			}
+		}
+	});
+}
+
+function updtfinavdrstatus() {
+
+	let acadid = $('#pracayr').val();
+	let depid = $('#prltgetdept').val();
+	let qureid = $('#plqouteno').val();
+	let vdrid = $('#prllvendorlist').val();
+
+	// Remove error borders from everything before starting validation
+	$('#pracayr, #prltgetdept,#plqouteno,#prllvendorlist').removeClass('green-border');
+
+	if (acadid === 'null' || acadid === '' || acadid === null || acadid === 0) {
+		alert("Select appropriate Academic Year");
+		$('#pracayr').addClass('green-border');
+		return false;
+	}
+
+	else if (depid === 'null' || depid === '' || depid === null || depid === 0) {
+		alert("Select appropriate Academic Year");
+		$('#pracayr').removeClass('green-border');
+		$('#prltgetdept').addClass('green-border');
+		return false;
+	}
+
+	else if (qureid === 'null' || qureid === '' || qureid === null || qureid === 0) {
+		alert("Select appropriate quotation number");
+		$('#pracayr').removeClass('green-border');
+		$('#prltgetdept').removeClass('green-border');
+		$('#qureidvalue').addClass('green-border');
+		return false;
+	}
+	else if (vdrid === 'null' || vdrid === '' || vdrid === null || vdrid === 0) {
+		alert("Select appropriate Vendor Details");
+		$('#pracayr').removeClass('green-border');
+		$('#prltgetdept').removeClass('green-border');
+		$('#qureidvalue').removeClass('green-border');
+		$('#prllvendorlist').addClass('green-border');
+		return false;
+	}
+
+	// --- All Checks Passed, Submit AJAX ---
+	let requestData = {
+		guacadid: acadid,
+		gudepid: depid,
+		guqureid: qureid,
+		guvdrid: vdrid
+	};
+	$.ajax({
+		type: "POST",
+		url: "portal/UpdatVendorPriceListStatus",
+		contentType: "application/json; charset=utf-8",
+		dataType: "html",
+		data: JSON.stringify(requestData),
+		success: function(data) {
+			$('.content-wrapper').html(data);
+			$('html, body').animate({
+				scrollTop: $('.content-wrapper').offset().top - 100
+			}, 400);
+		},
+		error: function(xhr, status, error) {
+			if (xhr.status === 403) {
+				alert("Security Error: You are not authorized.");
+			} else {
+				alert("An unexpected error occurred. Please try again.");
+			}
+		}
+	});
+}
+
+/*$(document)
+	.off('change', '#downVendorPriListExcel')
+	.on('change', '#downVendorPriListExcel', function(e) {
+
+		e.preventDefault();
+
+		let acadid = $('#pracayr').val();
+		let depid = $('#prltgetdept').val();
+		let qureid = $('#plqouteno').val();
+
+
+		let url = contextPath 
+				+ '/portal/VendorPriceListCompareExcel'
+				+ '?acadid=' + encodeURIComponent(acadid)
+				+ '&depid=' + encodeURIComponent(depid)
+				+ '&qureid=' + encodeURIComponent(qureid);
+
+
+		window.location.href = url;
+
+	});*/
+$(document)
+	.off('click', '#downVendorPriListExcel')
+	.on('click', '#downVendorPriListExcel', function(e) {
+
+		e.preventDefault();
+
+		let acadid = $('#pracayr').val();
+		let depid = $('#prltgetdept').val();
+		let qureid = $('#plqouteno').val();
+
+
+		// Null / Empty validation
+		if (acadid == null || acadid.trim() === "") {
+			alert("Please select Academic Year");
+			return false;
+		}
+
+		if (depid == null || depid.trim() === "") {
+			alert("Please select Department");
+			return false;
+		}
+
+		if (qureid == null || qureid.trim() === "") {
+			alert("Please select Quotation Number");
+			return false;
+		}
+
+
+		let form = $('<form>', {
+			method: 'GET',
+			action: contextPath + '/portal/VendorPriceListCompareExcel'
+		});
+
+
+		form.append($('<input>', {
+			type: 'hidden',
+			name: 'acadid',
+			value: acadid
+		}));
+
+
+		form.append($('<input>', {
+			type: 'hidden',
+			name: 'depid',
+			value: depid
+		}));
+
+
+		form.append($('<input>', {
+			type: 'hidden',
+			name: 'qureid',
+			value: qureid
+		}));
+
+
+		$('body').append(form);
+
+		form.submit();
+
+	});
+
+$(document)
+	.off('click', '#vendorStatusExcel')
+	.on('click', '#vendorStatusExcel', function(e) {
+		e.preventDefault();
+		let acadid = $('#pracayr').val();
+		let depid = $('#prltgetdept').val();
+		let qureid = $('#plqouteno').val();
+		let status = $('#vendorStatusExcel').val();
+		if (acadid == null || acadid.trim() === "") {
+			alert("Please select Academic Year");
+			return false;
+		}
+		if (depid == null || depid.trim() === "") {
+			alert("Please select Department");
+			return false;
+		}
+		if (qureid == null || qureid.trim() === "") {
+			alert("Please select Quotation Number");
+			return false;
+		}
+		if (status == null || status.trim() === "") {
+			alert("Please select Vendor Status");
+			return false;
+		}
+		let form = $('<form>', {
+			method: 'GET',
+			action: contextPath + '/portal/VendorPriceListCompareUsrDefinedExcel'
+		});
+		form.append(
+			$('<input>', {
+				type: 'hidden',
+				name: 'acadid',
+				value: acadid
+			})
+		);
+		form.append(
+			$('<input>', {
+
+				type: 'hidden',
+
+				name: 'depid',
+
+				value: depid
+
+			})
+		);
+
+
+		form.append(
+			$('<input>', {
+
+				type: 'hidden',
+
+				name: 'qureid',
+
+				value: qureid
+
+			})
+		);
+
+
+		form.append(
+			$('<input>', {
+
+				type: 'hidden',
+
+				name: 'status',
+
+				value: status
+
+			})
+		);
+
+
+
+		$('body').append(form);
+
+
+		form.submit();
+
+
+	});
+
+
+
 
 $(document).ready(function() {
 	$(document).off("click", "#villageortown").on("click", "#villageortown", function(e) {
@@ -10142,7 +10511,6 @@ function removedstudentstatus(value) {
 	}
 }
 
-
 $(document).ready(function() {
 	$("#studentparentphoto").unbind("click").click(function(e) {
 		e.preventDefault();
@@ -10203,17 +10571,11 @@ function studentparentimage() {
 
 // Remove button
 
-
-
-
 function getsinglestudentdetails(idvalue) {
 	$('#pcontactno').val('');
 	$('#scontactno').val('');
 	$('#areaname').val('');
 	$('#photogetvalue').html('');
-
-
-
 	let studid = String(idvalue).trim();
 	console.log("1. Student ID received:", studid);
 

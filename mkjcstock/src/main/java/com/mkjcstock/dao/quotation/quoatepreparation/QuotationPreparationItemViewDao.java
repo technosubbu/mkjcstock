@@ -995,5 +995,84 @@ public class QuotationPreparationItemViewDao extends BaseDAO {
             close(ps);
         }
     }
+        
+    public boolean updateQuotePriceGrandTotal(Connection con,
+            QuotationPreparationBean beanValue) {
+    	
+        PreparedStatement ps = null;
+        try {
+            String updateQuery = "UPDATE quotepricelist SET "
+                    + "quotetotamt = ? "
+                    + "WHERE acadid = ? and depid = ? and qureid = ? and vdrid = ?";
+            ps = con.prepareStatement(updateQuery);
+            ps.setString(1, beanValue.getGrandtotalamount());
+            ps.setString(2, beanValue.getAcadid());
+            ps.setString(3, beanValue.getDepid());
+            ps.setString(4, beanValue.getQureid());
+            ps.setString(5, beanValue.getVdrid());
+            int count = ps.executeUpdate();
+            if (count > 0) {
+                log.info("Quote Pricelist grand total amount updated successfully", beanValue.getGrandtotalamount());
+                return true;
+            } else {
+                log.warn("No Quote Pricelist grand total amount not updated", beanValue.getGrandtotalamount());
+                return false;
+            }
+        } catch (Exception e) {
+            log.error("Error updating Quote Pricelist", beanValue.getGrandtotalamount(), e);
+            return false;
+        } finally {
+            close(ps);
+        }
+    }  
+    
+    
+    public boolean updateFinaliseVendorPriceList(Connection con,
+            QuotationPreparationBean beanValue) {
+
+        PreparedStatement psPrep = null;
+        PreparedStatement psProp = null;
+
+        try {
+
+        	 String updateRemaningPriceListStatus =
+                     "UPDATE quotepricelist SET status = 'not_recommended' WHERE "
+                     + "acadid = ? and depid=? and qureid=? ";
+        	
+            String updateRecommendedPriceListStatus =
+                    "UPDATE quotepricelist SET status = 'recommended' WHERE "
+                    + "acadid = ? and depid=? and qureid=? and vdrid=?";
+        
+
+            psPrep = con.prepareStatement(updateRemaningPriceListStatus);
+            psProp = con.prepareStatement(updateRecommendedPriceListStatus);
+
+            
+
+            // Update remaining price list based on the vendor
+            
+            psPrep.setString(1, beanValue.getAcadid());
+            psPrep.setString(2, beanValue.getDepid());
+            psPrep.setString(3, beanValue.getQureid());
+            psPrep.executeUpdate();
+
+            // Update recommended price list 
+            psProp.setString(1, beanValue.getAcadid());
+            psProp.setString(2, beanValue.getDepid());
+            psProp.setString(3, beanValue.getQureid());
+            psProp.setString(4, beanValue.getVdrid());
+            psProp.executeUpdate();
+
+            return true;
+
+        } catch (Exception e) {
+            e.printStackTrace();
+            return false;
+
+        } finally {
+            close(psPrep);
+            close(psProp);
+        }
+    }
     
 }

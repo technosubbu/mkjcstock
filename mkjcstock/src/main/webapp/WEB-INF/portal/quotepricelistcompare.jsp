@@ -264,7 +264,7 @@ table {
 						<b>Price List Comparison</b>
 					</h3>
 				</div>
-				
+
 			</div>
 		</div>
 
@@ -276,7 +276,15 @@ table {
 			<div class="card card-info" id="billentrycard">
 				<div class="card-header">
 					<h3 class="card-title">Vendor's Price List Comparison</h3>
-					<!-- /.modal-content -->
+			<div class="card-tools">
+	<div class="col" id="adddept">
+    <button type="button" class="btn btn-light" id="downVendorPriListExcel">
+                    <i class="fas fa-file-excel"></i> 
+                    EXCEL
+                 
+       </button>
+				</div>
+				</div>
 				</div>
 				<!-- /.card-header -->
 				<div class="card-body table-responsive">
@@ -285,7 +293,7 @@ table {
 						<div class="card col-12">
 							<div class="card-body">
 								<div class="row">
-									
+
 									<div class="col-3">
 										<div class="form-group">
 											<label for="pracayr">Academic Year<span>**</span></label> <select
@@ -336,15 +344,15 @@ table {
 										</div>
 									</div>
 									<div class="col-3">
-											<div class="form-group">
-												<label for="plqouteno">Quotation No.</label> <select
-													class="form-control getcomparedetails" id="plqouteno"
-													name="plqouteno" required>
-													<option value="">Select Any One</option>
+										<div class="form-group">
+											<label for="plqouteno">Quotation No.</label> <select
+												class="form-control getcomparedetails" id="plqouteno"
+												name="plqouteno" required>
+												<option value="">Select Any One</option>
 
-												</select>
-											</div>
+											</select>
 										</div>
+									</div>
 								</div>
 							</div>
 						</div>
@@ -356,51 +364,95 @@ table {
 									<b>Comparison Result</b>
 								</div>
 								<div class="card-body">
-								<div class="table-responsive mt-3">
-    							<table class="table table-bordered table-striped" id="comparisonTable">
-        						<div id="comparisonTableContainer"></div>
-    							</table>
-								</div>							
+									<div class="table-responsive mt-3">
+										<table class="table table-bordered table-striped"
+											id="comparisonTable">
+											<div id="comparisonTableContainer"></div>
+										</table>
+									</div>
 								</div>
 							</div>
-	
+
 						</div>
-	
+
 					</div>
 				</div>
 				<div class="card-footer bg-light">
-
 					<div class="form-row align-items-end">
-
 						<!-- Quotation Number -->
 						<div class="col-lg-9 col-md-8 col-sm-12">
 							<div class="form-group mb-0">
-								<label for="prllvendorlist" class="font-weight-bold"> Vendor List
-								<span class="text-danger">*</span>
-								</label> 
-								<select class="form-control" id="prllvendorlist" name="prllvendorlist">
-								<option value="">Select Vendor Name</option>
+								<label for="prllvendorlist" class="font-weight-bold">
+									Vendor List <span class="text-danger">*</span>
+								</label> <select class="form-control" id="prllvendorlist"
+									name="prllvendorlist">
+									<option value="">Select Vendor Name</option>
+
 								</select>
 							</div>
 						</div>
 						<!-- Add Button -->
 						<div class="col-lg-3 col-md-4 col-sm-12 mt-3 mt-md-0">
-							<button type="button" class="btn btn-success btn-block" onclick="addquoteitemtoquoteregis()">
-								<i class="fa fa-plus mr-1"></i> Move
+							<button type="button" class="btn btn-success btn-block"
+								onclick="updtfinavdrstatus()">
+								<i class="fa fa-check mr-1"></i> Finalize
 							</button>
 						</div>
+					</div>
+				</div>
 
+			</div>
+		</div>
+	</div>
+	
+	<div class="row">
+		<div class="col-12">
+			<div class="card card-info">
+				<div class="card-header">
+					<b>Vendor Status Details</b>
+					
+					<div class="card-tools">
+
+  <div class="form-row align-items-end">
+						<!-- Quotation Number -->
+						<div class="col-lg-9 col-md-8 col-sm-12">
+							<div class="form-group mb-0">
+								<select class="form-control" id="vendorStatusExcel"
+									>
+									  <option value="">-- Select Vendor Status --</option>
+            <option value="recommended">Recommended</option>
+            <option value="not_recommended">Not Recommended</option>
+
+								</select>
+							</div>
+						</div>
+						<!-- Add Button -->
+						<div class="col-lg-3 col-md-4 col-sm-12 mt-3 mt-md-0">
+							  <button type="button"
+                class="btn btn-light"
+                id="downVendorPriListExcel">
+
+            <i class="fas fa-file-excel"></i>
+            EXCEL
+
+        </button>
+						</div>
 					</div>
 
+</div>
+					
+				</div>
+				<div class="card-body">
+					<div class="table-responsive mt-3">
+						<table class="table table-bordered table-striped" id="recomTable">
+						<div id="checkQuoteBasedVendorDetails"></div>
+						</table>
+					</div>
 				</div>
 			</div>
-			<!-- </div> -->
-
 		</div>
-
-
-		
 	</div>
+	
 	<%
 	} else {
 

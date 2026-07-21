@@ -1,20 +1,28 @@
 package com.mkjcstock.service.general.accounts.vendorprofile;
 
+import java.sql.Connection;
 import java.sql.SQLException;
 import java.util.List;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import com.mkjcstock.bean.general.accounts.vendorprofile.VendorProfileBean;
+import com.mkjcstock.bean.pricelist.plcomparison.PLComparisonBean;
+import com.mkjcstock.dao.connection.DBConnection;
+import com.mkjcstock.dao.connection.Manager.transaction.TransactionManager;
 import com.mkjcstock.dao.general.accounts.VendorProfileDao;
+import com.mkjcstock.dao.general.accounts.VendrProfylDetailsDao;
 import com.mkjcstock.exception.DatabaseConnectionException;
 
 public class VendorProfileService {
 	
 	final static Logger log = LogManager.getLogger(VendorProfileService.class);
 	VendorProfileDao dao;
-
+	VendrProfylDetailsDao nDao;
+	
+	private DBConnection db = new DBConnection();
 public VendorProfileService(){
 	dao=new VendorProfileDao();
+	nDao=new VendrProfylDetailsDao();
 }
 
 public VendorProfileBean createVedorProfile(VendorProfileBean bb)throws SQLException
@@ -177,6 +185,34 @@ public boolean deleteBusinessName(VendorProfileBean bbean)
         }
     }
     return allDeletionsSuccessful; // Return overall status
+}
+
+public List<VendorProfileBean> getIdBasedVendorDetails(VendorProfileBean bb) {
+
+    Connection con = null;
+   
+    try {
+        con = db.getconnection();
+
+        TransactionManager.begin(con);
+
+        List<VendorProfileBean> list =
+        		nDao.getIdBasedVendorDetails(con,bb);
+
+        TransactionManager.commit(con);
+
+        return list;
+
+    } catch (Exception e) {
+
+        TransactionManager.rollback(con);
+        return null;
+
+    } finally {
+
+        TransactionManager.end(con);
+        db.closeConnection(con);
+    }
 }
 
 }

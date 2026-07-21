@@ -278,7 +278,7 @@ table {
 					<h3 class="card-title">Vendor's Price List Comparison</h3>
 			<div class="card-tools">
 	<div class="col" id="adddept">
-    <button type="button" class="btn btn-light" id="downVendorPriListExcel">
+    <button type="button" class="btn btn-light" id="downVendorPriAllListExcel">
                     <i class="fas fa-file-excel"></i> 
                     EXCEL
                  
@@ -413,12 +413,11 @@ table {
 					
 					<div class="card-tools">
 
-  <div class="form-row align-items-end">
+  					<div class="form-row align-items-end">
 						<!-- Quotation Number -->
 						<div class="col-lg-9 col-md-8 col-sm-12">
 							<div class="form-group mb-0">
-								<select class="form-control" id="vendorStatusExcel"
-									>
+								<select class="form-control" id="vendorStatusExcel">
 									  <option value="">-- Select Vendor Status --</option>
             <option value="recommended">Recommended</option>
             <option value="not_recommended">Not Recommended</option>
@@ -430,16 +429,14 @@ table {
 						<div class="col-lg-3 col-md-4 col-sm-12 mt-3 mt-md-0">
 							  <button type="button"
                 class="btn btn-light"
-                id="downVendorPriListExcel">
-
+                id="downRecomVendorPriListExcel">
             <i class="fas fa-file-excel"></i>
             EXCEL
-
         </button>
 						</div>
 					</div>
 
-</div>
+				</div>
 					
 				</div>
 				<div class="card-body">
@@ -449,6 +446,15 @@ table {
 						</table>
 					</div>
 				</div>
+				<div class="card-footer">
+				<div class="col-lg-2 col-md-2 col-sm-12 mt-3 mt-md-0">
+							<button type="button" class="btn btn-danger btn-block"
+								onclick="delqotationstatusstatus()">
+								<i class="fa fa-times mr-1"></i> Revoke Recommendation
+							</button>
+						</div>
+				</div>
+				
 			</div>
 		</div>
 	</div>

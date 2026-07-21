@@ -1075,4 +1075,30 @@ public class QuotationPreparationItemViewDao extends BaseDAO {
         }
     }
     
+    public boolean updateRevokeVendorPriceList(Connection con,
+            QuotationPreparationBean beanValue) {
+
+        PreparedStatement psPrep = null;
+        try {
+        	 String updateRemaningPriceListStatus =
+                     "UPDATE quotepricelist SET status = ? WHERE "
+                     + "acadid = ? and depid=? and qureid=? ";
+        	psPrep = con.prepareStatement(updateRemaningPriceListStatus);
+            
+            // Update remaining price list based on the vendor
+            psPrep.setString(1, beanValue.getStatus());
+            psPrep.setString(2, beanValue.getAcadid());
+            psPrep.setString(3, beanValue.getDepid());
+            psPrep.setString(4, beanValue.getQureid());
+            psPrep.executeUpdate();
+            return true;
+        } catch (Exception e) {
+            e.printStackTrace();
+            return false;
+        } finally {
+            close(psPrep);
+
+        }
+    }
+    
 }

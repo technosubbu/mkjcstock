@@ -4300,8 +4300,6 @@ $(document)
 		});
 	});
 
-
-
 function addquotationfile() {
 	var fd = new FormData();
 
@@ -6229,9 +6227,6 @@ function updateprepvendrpriclist() {
 		$('#stockvalue').addClass('green-border');
 		return false;
 	}
-
-
-
 	if (!discount) {
 		alert("Discount is required.");
 		$('#disper').addClass('green-border');
@@ -7274,16 +7269,12 @@ function getvendpricelistdtls(qureid, acadid, depid) {
 
 			$.each(data, function(index, item) {
 
-				html += `
-											        <tr>
-											            <td>${item.businessname}</td>
-											            <td>
-											               Rs.${item.grandtotalamount}
-											            </td>
-														<td>${item.status}
-														</td>
-											        </tr>
-											    `;
+				html += `<tr>
+					<td>${item.businessname}</td>
+					<td>
+					Rs.${item.grandtotalamount}
+					</td>
+					<td>${item.status}</td></tr>`;
 			});
 
 			html += '</tbody></table>';
@@ -7388,28 +7379,23 @@ function quotegrandtotamt() {
 }
 
 function updtfinavdrstatus() {
-
 	let acadid = $('#pracayr').val();
 	let depid = $('#prltgetdept').val();
 	let qureid = $('#plqouteno').val();
 	let vdrid = $('#prllvendorlist').val();
-
 	// Remove error borders from everything before starting validation
 	$('#pracayr, #prltgetdept,#plqouteno,#prllvendorlist').removeClass('green-border');
-
 	if (acadid === 'null' || acadid === '' || acadid === null || acadid === 0) {
 		alert("Select appropriate Academic Year");
 		$('#pracayr').addClass('green-border');
 		return false;
 	}
-
 	else if (depid === 'null' || depid === '' || depid === null || depid === 0) {
 		alert("Select appropriate Academic Year");
 		$('#pracayr').removeClass('green-border');
 		$('#prltgetdept').addClass('green-border');
 		return false;
 	}
-
 	else if (qureid === 'null' || qureid === '' || qureid === null || qureid === 0) {
 		alert("Select appropriate quotation number");
 		$('#pracayr').removeClass('green-border');
@@ -7425,7 +7411,6 @@ function updtfinavdrstatus() {
 		$('#prllvendorlist').addClass('green-border');
 		return false;
 	}
-
 	// --- All Checks Passed, Submit AJAX ---
 	let requestData = {
 		guacadid: acadid,
@@ -7456,90 +7441,68 @@ function updtfinavdrstatus() {
 }
 
 /*$(document)
-	.off('change', '#downVendorPriListExcel')
-	.on('change', '#downVendorPriListExcel', function(e) {
+	.off('change', '#downVendorPriAllListExcel')
+	.on('change', '#downVendorPriAllListExcel', function(e) {
 
 		e.preventDefault();
 
 		let acadid = $('#pracayr').val();
 		let depid = $('#prltgetdept').val();
 		let qureid = $('#plqouteno').val();
-
-
 		let url = contextPath 
 				+ '/portal/VendorPriceListCompareExcel'
 				+ '?acadid=' + encodeURIComponent(acadid)
 				+ '&depid=' + encodeURIComponent(depid)
 				+ '&qureid=' + encodeURIComponent(qureid);
-
-
 		window.location.href = url;
-
 	});*/
+	
 $(document)
-	.off('click', '#downVendorPriListExcel')
-	.on('click', '#downVendorPriListExcel', function(e) {
-
+	.off('click', '#downVendorPriAllListExcel')
+	.on('click', '#downVendorPriAllListExcel', function(e) {
 		e.preventDefault();
-
 		let acadid = $('#pracayr').val();
 		let depid = $('#prltgetdept').val();
 		let qureid = $('#plqouteno').val();
-
-
 		// Null / Empty validation
 		if (acadid == null || acadid.trim() === "") {
 			alert("Please select Academic Year");
 			return false;
 		}
-
 		if (depid == null || depid.trim() === "") {
 			alert("Please select Department");
 			return false;
 		}
-
 		if (qureid == null || qureid.trim() === "") {
 			alert("Please select Quotation Number");
 			return false;
 		}
-
-
 		let form = $('<form>', {
 			method: 'GET',
 			action: contextPath + '/portal/VendorPriceListCompareExcel'
 		});
-
-
 		form.append($('<input>', {
 			type: 'hidden',
 			name: 'acadid',
 			value: acadid
 		}));
-
-
 		form.append($('<input>', {
 			type: 'hidden',
 			name: 'depid',
 			value: depid
 		}));
-
-
 		form.append($('<input>', {
 			type: 'hidden',
 			name: 'qureid',
 			value: qureid
 		}));
-
-
 		$('body').append(form);
-
 		form.submit();
-
 	});
 
 $(document)
-	.off('click', '#vendorStatusExcel')
-	.on('click', '#vendorStatusExcel', function(e) {
+	.off('click', '#downRecomVendorPriListExcel')
+	.on('click', '#downRecomVendorPriListExcel', function(e) {
 		e.preventDefault();
 		let acadid = $('#pracayr').val();
 		let depid = $('#prltgetdept').val();
@@ -7574,59 +7537,392 @@ $(document)
 		);
 		form.append(
 			$('<input>', {
-
 				type: 'hidden',
-
 				name: 'depid',
-
 				value: depid
-
 			})
 		);
-
-
 		form.append(
 			$('<input>', {
-
 				type: 'hidden',
-
 				name: 'qureid',
-
 				value: qureid
-
 			})
 		);
-
-
 		form.append(
 			$('<input>', {
-
 				type: 'hidden',
-
 				name: 'status',
-
 				value: status
-
 			})
 		);
-
-
-
 		$('body').append(form);
-
-
 		form.submit();
-
-
 	});
 
+	function delqotationstatusstatus() {
+		let acadid = $('#pracayr').val();
+		let depid = $('#prltgetdept').val();
+		let qureid = $('#plqouteno').val();
+		let prstatus = "submitted";
+		// Remove error borders from everything before starting validation
+		$('#pracayr, #prltgetdept,#plqouteno').removeClass('green-border');
+		if (acadid === 'null' || acadid === '' || acadid === null || acadid === 0) {
+			alert("Select appropriate Academic Year");
+			$('#pracayr').addClass('green-border');
+			return false;
+		}
+		else if (depid === 'null' || depid === '' || depid === null || depid === 0) {
+			alert("Select appropriate Academic Year");
+			$('#pracayr').removeClass('green-border');
+			$('#prltgetdept').addClass('green-border');
+			return false;
+		}
+		else if (qureid === 'null' || qureid === '' || qureid === null || qureid === 0) {
+			alert("Select appropriate quotation number");
+			$('#pracayr').removeClass('green-border');
+			$('#prltgetdept').removeClass('green-border');
+			$('#qureidvalue').addClass('green-border');
+			return false;
+		}
+			
+		// --- All Checks Passed, Submit AJAX ---
+		let requestData = {
+			guacadid: acadid,
+			gudepid: depid,
+			guqureid: qureid,
+			prstatus:prstatus
+		};
+		$.ajax({
+			type: "POST",
+			url: "portal/RevokeVendorPriceListStatus",
+			contentType: "application/json; charset=utf-8",
+			dataType: "html",
+			data: JSON.stringify(requestData),
+			success: function(data) {
+				$('.content-wrapper').html(data);
+				$('html, body').animate({
+					scrollTop: $('.content-wrapper').offset().top - 100
+				}, 400);
+			},
+			error: function(xhr, status, error) {
+				if (xhr.status === 403) {
+					alert("Security Error: You are not authorized.");
+				} else {
+					alert("An unexpected error occurred. Please try again.");
+				}
+			}
+		});
+	}
+		
+	$(document).ready(function() {
+		// Standardized delegated event unbinding to prevent memory leaks or dual triggers
+		$(document).off("click", "#invoicuplod").on("click", "#invoicuplod", function(e) {
+			e.preventDefault();
+			$.ajax({
+				url: "portal/JSPFileHandler",
+				type: "GET",
+				data: { page: "vdrinvoiceupload" },
+				dataType: "html", // Best Practice: Explicitly tell jQuery to expect HTML text back
+				success: function(result) {
+					$(".content-wrapper").html(result);
+				},
+				error: function(xhr, status, error) {
+					if (xhr.status === 403) {
+						alert("Security Error: You are not authorized.");
+					} else if (xhr.status === 404) {
+						alert("Error: The requested page could not be found.");
+					} else {
+						alert("An unexpected error occurred. Please try again.");
+					}
+				}
+			});
+		});
+	});
+	
+	$(document)
+		.off('change', '.getvdrphotodetails')
+		.on('change', '.getvdrphotodetails', function(e) {
+			e.preventDefault();
+
+			$('#photoget1').html(`<img src=""class="business-logo"
+			alt="business-logo" style="width:80px;height:100px;">`);
+			$('#gbusiname').html(`<span class="text-danger font-weight-bold"></span>`);
+			$('#gconpern').html(`<span class="text-danger font-weight-bold"></span>`);
+			$('#gplgstno').html(`<span class="text-danger font-weight-bold"></span>`);
+
+			const acadid = $('#pracayr option:selected').val();
+			const depid = $('#prltgetdept option:selected').val();
+			const qureid = $('#pllqouteno option:selected').val();
+			const vdrid = $('#prllvendorlist option:selected').val();
+			/*if (!qureid) {
+				alert("Please select quotation number");
+				$('#pllqouteno').addClass('green-border');
+				return;
+			}*/
+			if (!acadid) {
+				alert("Please select academic year");
+				$('#pracayr').addClass('green-border');
+				return;
+			}
+			if (!depid) {
+				alert("Please select Department");
+				$('#prltgetdept').addClass('green-border');
+				return;
+			}
+			
+			if (!vdrid) {
+				alert("Please select Vendor profile or Refresh and try again");
+				$('#prllvendorlist').addClass('green-border');
+				return;
+			}
+			if(!qureid){
+				alert("Please select proper quotation number");
+				$('#pllqouteno').addClass('green-border');
+				return;
+			}
+
+			
+			$('#pracayr').removeClass('green-border');
+			$('#prltgetdept').removeClass('green-border');
+			$('#prllvendorlist').removeClass('green-border');
+			$.ajax({
+				url: 'portal/GetIDBasedVendorPersonalDetails',
+				type: 'GET',
+				dataType: 'json',
+				data: {
+					//getqureid: qureid,
+					acadid: acadid,
+					depid: depid,
+					qureid:qureid,
+					vdrid: vdrid
+				},
+				success: function(data) {
+
+					const photo = data[0].builogo || '';
+					const businame = data[0].businessname;
+					const contactno = data[0].contactPersonContactno;
+					const gstno = data[0].gstno;
+
+					$('#photoget1').html(`<img src="VendorPrfylImgDelivery?file=${photo}"
+															                 class="business-logo"
+															                 alt="business-logo" style="width:80px;height:100px;">
+															        `);
+					$('#gbusiname').html(`<span class="text-danger font-weight-bold">${businame}</span>`);
+					$('#gconpern').html(`<span class="text-danger font-weight-bold">${contactno}</span>`);
+					$('#gplgstno').html(`<span class="text-danger font-weight-bold">${gstno}</span>`);
+					// Second AJAX
+					loadInvoiceAttachments(acadid,depid,qureid,vdrid);
+					},
+				error: function(xhr, status, error) {
+					//console.log(xhr.responseText);
+					alert("Failed to load Prepared Generic Item List");
+					$('#photoget1').html(`<img src=""class="business-logo"
+							alt="business-logo" style="width:80px;height:100px;">`);
+					$('#gbusiname').html(`<span class="text-danger font-weight-bold"></span>`);
+					$('#gconpern').html(`<span class="text-danger font-weight-bold"></span>`);
+					$('#gplgstno').html(`<span class="text-danger font-weight-bold"></span>`);
+				}
+			});
+		});
+		
+		$(document)
+			.off('change', '.getinvnoincr')
+			.on('change', '.getinvnoincr', function(e) {
+				e.preventDefault();
+				const deptid = $('#prltgetdept').val();
+				// Reset dependent dropdown
+				$('#ginvno').val('Loading');
+				if (!deptid) return;
+				// fetch dependent data
+				$.ajax({
+					url: 'portal/GetInstiInvoiceNo',
+					type: 'GET',
+					dataType: 'json',
+					data: {
+						deptid: deptid
+					},
+					success: function(data) {
+						$('#ginvno').val(data.invoiceno);
+					},
+					error: function(xhr, status, error) {
+						if (xhr.status === 403) {
+							alert("Security Error: You are not authorized.");
+						} else {
+							alert("An unexpected error occurred. Please try again.");
+						}
+					}
+				});
+			});
+	
+			function addinvfileattach() {
+				var fd = new FormData();
+				let fileInput = $('#qattachment')[0];
+				if (fileInput.files.length > 0) {
+					fd.append('file', fileInput.files[0]);
+				}
+				let acadid = $('#pracayr').val();
+				let depid = $('#prltgetdept').val();
+				let qureid = $('#pllqouteno').val();
+				let vdrid=$('#prllvendorlist').val();
+				let invno = $('#ginvno').val();
+								
+				$('.green-border').removeClass('green-border');
+				// Quotation validation
+				if (invno === 'null' || invno === '' || invno === null) {
+					$('#ginvno').addClass('green-border').focus();
+					alert("Refresh the page and try again...!");
+					return false;
+				}
+				// File validation
+				if ($('#qattachment').get(0).files.length === 0) {
+					alert("Attach concern (invoice) file");
+					$('#qattachment').addClass('green-border').focus();
+					return false;
+				}
+				function isEmpty(v) {
+					return v === undefined || v === null || v === '' || v === 'null' || Number(v) === 0;
+				}
+				const checks = [
+					{ val: acadid, id: '#pracayr', msg: 'Select the appropriate academic year' },
+					{ val: depid, id: '#prltgetdept', msg: 'Select appropriate department' },
+					{ val: qureid, id: '#pllqouteno', msg: 'Select appropriate quotation number' },
+					{ val: vdrid, id: '#prllvendorlist', msg: 'Select appropriate vendor name' },
+					{ val: invno, id: '#ginvno', msg: 'Refresh and try again.' },
+				];
+				for (const check of checks) {
+					if (isEmpty(check.val)) {
+						alert(check.msg);
+						const $el = $(check.id);
+						$el.addClass('green-border').focus();
+						$('html, body').animate({
+							scrollTop: $el.offset().top - 100
+						}, 400);
+						return false;
+					}
+				}
+				// Append values to FormData
+				fd.append('acadid', acadid);
+				fd.append('depid', depid);
+				fd.append('qureid', qureid);
+				fd.append('vdrid', vdrid);
+				fd.append('invno', invno);
+				// === If validations pass ===
+				$('#pracayr,#prltgetdept,#pllqouteno,#prllvendorlist,#ginvno')
+					.removeClass('green-border');
+				$.ajax({
+					url: "portal/AddInvoiceFileAttachment",
+					data: fd,
+					type: "post",
+					processData: false,
+					contentType: false,
+					success: function(data) {
+						$(".content-wrapper").html(data);
+						$(window).scrollTop(0);
+					},
+					error: function(xhr, status, error) {
+						console.error("AJAX Error loading file:", error);
+						alert("Error loading file.");
+					}
+				});
+			}
+				
+			$(document).on("click", ".viewinvoice-pdf-btn", function(e) {
+				e.preventDefault();
+
+				var fileName = $(this).data("file");
+
+				var pdfUrl = contextPathValue
+					+ "/InvoiceFileDelivery"
+					+ "?file=" + encodeURIComponent(fileName);
 
 
 
+				$("#pdfFrame").attr("src", pdfUrl);
+				$("#pdfModal").modal("show");
+			});
+			
+				function loadInvoiceAttachments(acadid, depid, qureid,vdrid) {
+				$.ajax({
+					url: 'portal/InvoiceFileAttachDetails',
+					type: 'GET',
+					dataType: 'json',
+					data: {
+						getqureid: qureid,
+						getacadid: acadid,
+						getdepid: depid,
+						getvdrid: vdrid
+					},
+					success: function(data) {
+
+						let rows = "";
+
+						$.each(data, function(i, obj) {
+
+							rows += `
+				                    <tr>
+				                        <td>${i + 1}</td>
+				                        <td>${obj.businessname}</td>
+										<td>
+										<a href="javascript:void(0)"
+										           class="viewinvoice-pdf-btn"
+										           style="text-decoration:underline; color:#0d6efd; cursor:pointer;"
+										          
+										           data-file="${obj.filename}">
+										            Attachment
+										        </a></td>
+				                        <td>${obj.username}</td>
+				                        <td>
+				                            <button class="btn btn-info"
+				                                    id="${obj.invfaid}"
+				                                    onclick="updainvoicefileattach(this.id)"> 
+				                                <i class="fas fa-edit"></i> Update Attachment
+				                            </button>
+				                        </td>
+				                    </tr>`;
+						});
+
+						if (rows === "") {
+							rows = `<tr><td colspan="5" class="text-center">No Records Found</td></tr>`;
+						}
+
+						$("#tbodyid").html(rows);
+					}
+				});
+			}
+			
+			function updainvoicefileattach(value) {
+
+				var depid = value;
+				alert(depid);
+				$.ajax({
+					url: "portal/UpdateAcademicFileHandler", // This targets your servlet
+					type: "POST",
+					data: {
+						page: "updatevdrfilattach", // This tells the servlet which content you need
+						upacaid: depid        // This passes the ID of the academic year to update
+					},
+					success: function(data) {
+						//console.log("AJAX Response:", data);
+						$("#updateusercontent").html(data);
+						//initializeStatusFieldBehavior();
+						//initializeVillageFieldBehavior();
+						$('#updatestaffphoto-modal').modal('show');
+					},
+					error: function(xhr, status, error) {
+						if (xhr.status === 403) {
+							alert("Security Error: You are not authorized.");
+						} else {
+							alert("An unexpected error occurred. Please try again.");
+						}
+					}
+				});
+			}
+			
 $(document).ready(function() {
 	$(document).off("click", "#villageortown").on("click", "#villageortown", function(e) {
 
-		//$("#villageortown").click(function(e){
+				//$("#villageortown").click(function(e){
 		e.preventDefault(); // Prevent default link behavior
 		//e.stopPropagation();
 

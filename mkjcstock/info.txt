@@ -96,3 +96,19 @@ foreign key(acadid) references academicyear(acadid),foreign key(vdrid) reference
 create table quotepricelistfile(qplfid int(8)primary key auto_increment not null, qplid int(8),attachment varchar(200),
 createdat datetime, username varchar(200),status varchar(30),foreign key(qplid) references quotepricelist(qplid));
 
+create table invfileattach(invfaid int(8)primary key auto_increment not null,acadid int(3),
+depid int(3),qureid int(3),vdrid int(8),invoiceno varchar(100),filename varchar(300),createdat datetime,username varchar(200),
+status varchar(30),foreign key(acadid) references academicyear(acadid),
+foreign key(depid) references departmenttype(depid),foreign key(qureid) references quotationregister(qureid),
+foreign key(vdrid) references vendorprofile(vdrid));
+
+
+
+
+
+
+
+
+
+
+

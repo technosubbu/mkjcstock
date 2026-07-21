@@ -482,7 +482,26 @@ if(cokname==null)
             </ul>
               </li> 
               
-              
+               <li class="nav-item">
+            <a href="#" class="nav-link" style="background:#1e3934;font-weight: bold; color:white;">
+              <i class="fas fa-tachometer-alt nav-icon"></i>
+              <p>
+                INVOICE
+                <i class="right fas fa-angle-left"></i>
+              </p>
+            </a>
+            
+           <ul class="nav nav-treeview">
+           <li class="nav-item" id="invoicuplod">
+                <a href="#" class="nav-link">
+                    <i class="far fa-circle nav-icon"></i>
+                  <p>UPLOAD INVOICE</p>
+                </a>
+                </li>
+                
+                
+            </ul>
+              </li> 
               
               
           </ul>

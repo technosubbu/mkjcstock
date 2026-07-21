@@ -1,0 +1,100 @@
+package com.mkjcstock.service.invoice;
+
+import java.sql.Connection;
+import java.util.List;
+
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
+import com.mkjcstock.bean.general.accounts.vendorprofile.VendorProfileBean;
+import com.mkjcstock.bean.invoice.InvoiceBean;
+import com.mkjcstock.dao.connection.DBConnection;
+
+import com.mkjcstock.dao.connection.Manager.transaction.TransactionManager;
+import com.mkjcstock.dao.invoice.InvoiceDao;
+
+public class InvoiceService {
+	
+	final static Logger log = LogManager.getLogger(InvoiceService.class);
+	InvoiceDao nDao;
+	
+	private DBConnection db = new DBConnection();
+	
+public InvoiceService(){
+	nDao=new InvoiceDao();
+}
+
+public InvoiceBean getInvoiceIncreNo(InvoiceBean bb) {
+    Connection con = null;
+    InvoiceBean resultBean = new InvoiceBean();
+    try {
+        con = db.getconnection();
+        TransactionManager.begin(con);
+        resultBean = nDao.getInvoiceIncreNo(con, bb);
+        TransactionManager.commit(con);
+    } catch (Exception e) {
+        TransactionManager.rollback(con);
+        log.error("Error while generating invoice increment number", e);
+    } finally {
+        TransactionManager.end(con);
+        db.closeConnection(con);
+    }
+    return resultBean;
+}
+
+public InvoiceBean createInvoiceDetails(InvoiceBean bb) throws Exception {
+    Connection con = null;
+    try {
+        log.info("InvoiceService : Invoice file started");
+        if (bb == null) {
+            throw new IllegalArgumentException("Invoice details is empty.");
+        }
+        con = db.getconnection();
+        TransactionManager.begin(con);
+        InvoiceBean existingBean = nDao.getAttachDetails(con, bb);
+        if (existingBean != null) {
+            log.error("Already attached. invfaid : {}",
+                    existingBean.getInvfaid());
+            TransactionManager.rollback(con);
+            throw new IllegalArgumentException(
+                    "Already attached file for this invoice. invfaid : "
+                            + existingBean.getInvfaid());
+        }
+        InvoiceBean result = nDao.createFileAttach(con, bb);
+        if (result == null) {
+           TransactionManager.rollback(con);
+            throw new RuntimeException("Failed to upload the file.");
+        }
+        TransactionManager.commit(con);
+        log.info("Price List created successfully. invfaid : {}",
+                result.getInvfaid());
+        return result;
+    } catch (Exception e) {
+        log.error("Exception in create invoice file attach()", e);
+        TransactionManager.rollback(con);
+        throw e;
+    } finally {
+        TransactionManager.end(con);
+        db.closeConnection(con);
+        log.info("InvoiceService : create invoice file attach completed");
+    }
+}
+
+public List<InvoiceBean> getInvoiceFileDetails(InvoiceBean bb) {
+    Connection con = null;
+   try {
+        con = db.getconnection();
+        TransactionManager.begin(con);
+        List<InvoiceBean> list =
+        		nDao.getInvoiceFileDetails(con,bb);
+        TransactionManager.commit(con);
+        return list;
+    } catch (Exception e) {
+        TransactionManager.rollback(con);
+        return null;
+    } finally {
+        TransactionManager.end(con);
+        db.closeConnection(con);
+    }
+}
+}

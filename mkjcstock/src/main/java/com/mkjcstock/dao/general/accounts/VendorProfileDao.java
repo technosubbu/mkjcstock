@@ -12,6 +12,7 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
 import com.mkjcstock.bean.general.accounts.vendorprofile.VendorProfileBean;
+import com.mkjcstock.bean.pricelist.plcomparison.PLComparisonBean;
 import com.mkjcstock.dao.connection.DBConnection;
 import com.mkjcstock.exception.DatabaseConnectionException;
 
@@ -317,4 +318,6 @@ public class VendorProfileDao {
 		}
 		return updateSuccessfulm;
 		}
+	
+	
 }

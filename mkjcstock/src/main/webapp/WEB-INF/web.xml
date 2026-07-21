@@ -1332,5 +1332,71 @@
     <servlet-name>VendorPriceListCompareUsrDefinedExcel</servlet-name>
     <url-pattern>/portal/VendorPriceListCompareUsrDefinedExcel</url-pattern>
   </servlet-mapping>
+    
+  <servlet>
+    <description></description>
+    <display-name>RevokeVendorPriceListStatus</display-name>
+    <servlet-name>RevokeVendorPriceListStatus</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.accounts.quotecompare.RevokeVendorPriceListStatus</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>RevokeVendorPriceListStatus</servlet-name>
+    <url-pattern>/portal/RevokeVendorPriceListStatus</url-pattern>
+  </servlet-mapping>
+  
+  <servlet>
+    <description></description>
+    <display-name>GetIDBasedVendorPersonalDetails</display-name>
+    <servlet-name>GetIDBasedVendorPersonalDetails</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.accounts.vendorprofile.GetIDBasedVendorPersonalDetails</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>GetIDBasedVendorPersonalDetails</servlet-name>
+    <url-pattern>/portal/GetIDBasedVendorPersonalDetails</url-pattern>
+  </servlet-mapping>
+  
+  <servlet>
+    <description></description>
+    <display-name>GetInstiInvoiceNo</display-name>
+    <servlet-name>GetInstiInvoiceNo</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.invoice.invnogen.GetInstiInvoiceNo</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>GetInstiInvoiceNo</servlet-name>
+    <url-pattern>/portal/GetInstiInvoiceNo</url-pattern>
+  </servlet-mapping>
+  
+  <servlet>
+    <description></description>
+    <display-name>AddInvoiceFileAttachment</display-name>
+    <servlet-name>AddInvoiceFileAttachment</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.invoice.invfileattach.AddInvoiceFileAttachment</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>AddInvoiceFileAttachment</servlet-name>
+    <url-pattern>/portal/AddInvoiceFileAttachment</url-pattern>
+  </servlet-mapping>
+    
+  <servlet>
+    <description></description>
+    <display-name>InvoiceFileAttachDetails</display-name>
+    <servlet-name>InvoiceFileAttachDetails</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.invoice.invfileget.InvoiceFileAttachDetails</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>InvoiceFileAttachDetails</servlet-name>
+    <url-pattern>/portal/InvoiceFileAttachDetails</url-pattern>
+  </servlet-mapping>
+    
+  <servlet>
+    <description></description>
+    <display-name>InvoiceFileDelivery</display-name>
+    <servlet-name>InvoiceFileDelivery</servlet-name>
+    <servlet-class>com.mkjcstock.export.download.invoice.InvoiceFileDelivery</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>InvoiceFileDelivery</servlet-name>
+    <url-pattern>/portal/InvoiceFileDelivery</url-pattern>
+  </servlet-mapping>
   
 </web-app>

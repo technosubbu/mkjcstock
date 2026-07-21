@@ -4,12 +4,8 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
 import com.mkjcstock.bean.pricelist.plcomparison.PLComparisonBean;
-import com.mkjcstock.bean.quotation.quoteprep.QuotationPreparationBean;
-import com.mkjcstock.dao.connection.DBConnection;
-import com.mkjcstock.dao.connection.basedao.BaseDAO;
-import com.mkjcstock.utility.amount.scitonormal.NumberUtil;
 
-import java.math.BigDecimal;
+import com.mkjcstock.dao.connection.basedao.BaseDAO;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;

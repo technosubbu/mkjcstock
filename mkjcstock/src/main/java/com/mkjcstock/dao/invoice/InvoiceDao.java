@@ -13,6 +13,7 @@ import org.apache.logging.log4j.Logger;
 
 import com.mkjcstock.bean.general.accounts.vendorprofile.VendorProfileBean;
 import com.mkjcstock.bean.invoice.InvoiceBean;
+import com.mkjcstock.bean.pricelist.plcomparison.PLComparisonBean;
 import com.mkjcstock.dao.connection.basedao.BaseDAO;
 
 public class InvoiceDao extends BaseDAO  {
@@ -278,5 +279,124 @@ public class InvoiceDao extends BaseDAO  {
 			close(ps);
 		}
 		return baseClasses;
+	}
+	
+	public List<InvoiceBean> getInvoiceFileDetilwithDescription(Connection con, InvoiceBean bb) {
+		PreparedStatement ps = null;
+		ResultSet rs = null;
+		List<InvoiceBean> baseClasses = new ArrayList<>();
+		StringBuilder sqlBuilder = new StringBuilder(
+				"SELECT vp.businessname,ifa.invfaid,ifa.invoiceno,qr.quotationno,"
+				+ "qr.totalamount,dt.depid,dt.depcode,dt.departmentname,vp.builogo,"
+				+ "ifa.filename,ifa.username,ifa.createdat,"
+				+ "a.acadid,a.academicyear from invfileattach as ifa "
+				+ "inner join vendorprofile as vp on vp.vdrid=ifa.vdrid "
+				+ "inner join quotationregister as qr on qr.qureid=ifa.qureid "
+				+ "inner join academicyear as a on a.acadid=ifa.acadid "
+				+ "inner join departmenttype as dt on dt.depid=ifa.depid ");
+		List<String> conditions = new ArrayList<>();
+		List<Object> parameters = new ArrayList<>();
+		if (bb != null) {
+			if (bb.getAcadid() != null && !bb.getAcadid().isEmpty()) {
+				conditions.add("ifa.acadid = ?");
+				parameters.add(bb.getAcadid());
+			}
+			if (bb.getDepid() != null && !bb.getDepid().isEmpty()) {
+				conditions.add("ifa.depid = ?");
+				parameters.add(bb.getDepid());
+			}
+			if (bb.getQureid() != null && !bb.getQureid().isEmpty()) {
+				conditions.add("ifa.qureid = ?");
+				parameters.add(bb.getQureid());
+			}
+			if (bb.getVdrid() != null && !bb.getVdrid().isEmpty()) {
+				conditions.add("ifa.vdrid = ?");
+				parameters.add(bb.getVdrid());
+			}
+			if (bb.getInvfaid() != null && !bb.getInvfaid().isEmpty()) {
+				conditions.add("ifa.invfaid = ?");
+				parameters.add(bb.getInvfaid());
+			}
+			}
+			if (!conditions.isEmpty()) {
+			sqlBuilder.append(" where ").append(String.join(" and ", conditions));
+			}
+			try {
+				ps = con.prepareStatement(sqlBuilder.toString());
+				for (int i = 0; i < parameters.size(); i++) {
+				ps.setObject(i + 1, parameters.get(i));
+			}
+			rs = ps.executeQuery();
+			while (rs.next()) {
+				InvoiceBean currentBb = new InvoiceBean();
+				currentBb.setFilename(rs.getString("ifa.filename"));
+				currentBb.setInvoiceno(rs.getString("ifa.invoiceno"));
+				currentBb.setInvfaid(rs.getString("ifa.invfaid"));
+				currentBb.setUsername(rs.getString("ifa.username"));
+				currentBb.setBuilogo(rs.getString("vp.builogo"));
+				currentBb.setBusinessname(rs.getString("vp.businessname"));
+				currentBb.setQuotationno(rs.getString("qr.quotationno"));
+				currentBb.setAcadid(rs.getString("a.acadid"));
+				currentBb.setAcademicyear(rs.getString("a.academicyear"));
+				currentBb.setDepid(rs.getString("dt.depid"));
+				currentBb.setDepcode(rs.getString("dt.depcode"));
+				currentBb.setDepartmenttype(rs.getString("dt.departmentname"));
+				currentBb.setCreatedat(rs.getString("ifa.createdat"));
+				currentBb.setUsername(rs.getString("ifa.username"));
+				baseClasses.add(currentBb);
+			}
+		} catch (SQLException e) {
+			log.error("Error retrieving invoice attachment Details: " + e.getMessage());
+		} finally {
+			close(rs);
+			close(ps);
+		}
+		return baseClasses;
+	}
+	
+	public boolean updateInvoiceDetails(Connection con, InvoiceBean beanValue) {
+		PreparedStatement ps = null;
+		try {
+			String updateQuery = "UPDATE invfileattach SET filename = ?,createdat = now() "
+					+ "WHERE invfaid = ?";
+			ps = con.prepareStatement(updateQuery);
+			ps.setString(1, beanValue.getFilename());
+			ps.setString(2, beanValue.getInvfaid());
+			int count = ps.executeUpdate();
+			if (count > 0) {
+				log.info("Vendor Invoice updated successfully. invfaid: {}", beanValue.getInvfaid());
+				return true;
+			} else {
+				log.warn("No Vendor Invoice found for invfaid: {}", beanValue.getInvfaid());
+				return false;
+			}
+		} catch (Exception e) {
+			log.error("Error updating Vendor Invoice. invfaid: {}", beanValue.getInvfaid(), e);
+			return false;
+		} finally {
+			close(ps);
+		}
+	}
+	
+	public boolean updateNullInvoiceDetails(Connection con, InvoiceBean beanValue) {
+		PreparedStatement ps = null;
+		try {
+			String updateQuery = "UPDATE invfileattach SET filename = null WHERE invfaid = ?";
+			ps = con.prepareStatement(updateQuery);
+			ps.setString(1, beanValue.getInvfaid());
+			int count = ps.executeUpdate();
+			if (count > 0) {
+				log.info("Vendor Invoice updated successfully. invfaid: {}", beanValue.getInvfaid());
+				return true;
+			} else {
+				log.warn("No Vendor Invoice found for invfaid: {}", beanValue.getInvfaid());
+				return false;
+			}
+		} catch (Exception e) {
+			log.error("Error updating Vendor Invoice. invfaid: {}", beanValue.getInvfaid(), e);
+			return false;
+		} finally {
+			close(ps);
+		}
 	}
 }

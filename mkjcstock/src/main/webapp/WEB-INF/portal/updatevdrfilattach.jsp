@@ -82,9 +82,7 @@ PLComparisonBean academicYear = null;
 								style="color: red; font-size: 14px; font-weight: bold; margin-top: 5px; display: none;">
 								Invalid file type! Please select a PDF file only.</div>
 						</div>
-			    
-			    
-			</div>
+			    </div>
 			<%
 			
 			}

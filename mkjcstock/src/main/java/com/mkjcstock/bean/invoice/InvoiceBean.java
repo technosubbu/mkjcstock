@@ -19,8 +19,22 @@ private String acadid;
 private String academicyear;
 private String description;
 private String filepath;
+private String quotationno;
+private String totalamount;
+private String builogo;
 
-
+public String getTotalamount() {
+	return totalamount;
+}
+public void setTotalamount(String totalamount) {
+	this.totalamount = totalamount;
+}
+public String getQuotationno() {
+	return quotationno;
+}
+public void setQuotationno(String quotationno) {
+	this.quotationno = quotationno;
+}
 public String getInvfaid() {
 	return invfaid;
 }
@@ -63,7 +77,6 @@ public String getDepartmenttype() {
 public void setDepartmenttype(String departmenttype) {
 	this.departmenttype = departmenttype;
 }
-
 public String getDepcode() {
 	return depcode;
 }
@@ -124,6 +137,10 @@ public String getFilepath() {
 public void setFilepath(String filepath) {
 	this.filepath = filepath;
 }
-
-
+public String getBuilogo() {
+	return builogo;
+}
+public void setBuilogo(String builogo) {
+	this.builogo = builogo;
+}
 }

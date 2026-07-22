@@ -8,6 +8,7 @@ import org.apache.logging.log4j.Logger;
 
 import com.mkjcstock.bean.general.accounts.vendorprofile.VendorProfileBean;
 import com.mkjcstock.bean.invoice.InvoiceBean;
+import com.mkjcstock.bean.pricelist.plcomparison.PLComparisonBean;
 import com.mkjcstock.dao.connection.DBConnection;
 
 import com.mkjcstock.dao.connection.Manager.transaction.TransactionManager;
@@ -97,4 +98,61 @@ public List<InvoiceBean> getInvoiceFileDetails(InvoiceBean bb) {
         db.closeConnection(con);
     }
 }
+
+public List<InvoiceBean> getInvoiceFileDetilwithDescription(InvoiceBean bb) {
+    Connection con = null;
+   try {
+        con = db.getconnection();
+        TransactionManager.begin(con);
+        List<InvoiceBean> list =
+        		nDao.getInvoiceFileDetilwithDescription(con,bb);
+        TransactionManager.commit(con);
+        return list;
+    } catch (Exception e) {
+        TransactionManager.rollback(con);
+        return null;
+    } finally {
+        TransactionManager.end(con);
+        db.closeConnection(con);
+    }
+}
+
+public boolean updateInvoiceDetails(InvoiceBean bean) {
+    Connection con = null;
+    try {
+        con = db.getconnection();
+        TransactionManager.begin(con);
+        boolean status = nDao.updateInvoiceDetails(con, bean);
+        TransactionManager.commit(con);
+        log.info("Invoice updated successfully. INVFAID {}", bean.getInvfaid());
+        return status;
+    } catch (Exception e) {
+        TransactionManager.rollback(con);
+        log.error("Error while updating Vendor Invoice. INVFAID: {}", bean.getInvfaid(), e);
+        return false;
+    } finally {
+        TransactionManager.end(con);
+        db.closeConnection(con);
+    }
+}
+
+public boolean updateNullInvoiceDetails(InvoiceBean bean) {
+    Connection con = null;
+    try {
+        con = db.getconnection();
+        TransactionManager.begin(con);
+        boolean status = nDao.updateNullInvoiceDetails(con, bean);
+        TransactionManager.commit(con);
+        log.info("Invoice updated successfully. INVFAID {}", bean.getInvfaid());
+        return status;
+    } catch (Exception e) {
+        TransactionManager.rollback(con);
+        log.error("Error while updating Vendor Invoice. INVFAID: {}", bean.getInvfaid(), e);
+        return false;
+    } finally {
+        TransactionManager.end(con);
+        db.closeConnection(con);
+    }
+}
+
 }

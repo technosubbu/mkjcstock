@@ -1244,6 +1244,8 @@
     <servlet-name>VdrBasedPricedPricListDetails</servlet-name>
     <url-pattern>/portal/VdrBasedPricedPricListDetails</url-pattern>
   </servlet-mapping>
+  
+  
     
   <servlet>
     <description></description>
@@ -1397,6 +1399,51 @@
   <servlet-mapping>
     <servlet-name>InvoiceFileDelivery</servlet-name>
     <url-pattern>/portal/InvoiceFileDelivery</url-pattern>
+  </servlet-mapping>
+  
+  <servlet>
+    <description></description>
+    <display-name>UpdateVdrInvoiceFile</display-name>
+    <servlet-name>UpdateVdrInvoiceFile</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.invoice.invfileattach.UpdateVdrInvoiceFile</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>UpdateVdrInvoiceFile</servlet-name>
+    <url-pattern>/portal/UpdateVdrInvoiceFile</url-pattern>
+  </servlet-mapping>
+    
+   <servlet>
+    <description></description>
+    <display-name>DeleteVdrInvoiceFile</display-name>
+    <servlet-name>DeleteVdrInvoiceFile</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.invoice.invfileattach.DeleteVdrInvoiceFile</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>DeleteVdrInvoiceFile</servlet-name>
+    <url-pattern>/portal/DeleteVdrInvoiceFile</url-pattern>
+  </servlet-mapping>
+  
+  <servlet>
+    <description></description>
+    <display-name>UpdateIndiVdrInvoiceFile</display-name>
+    <servlet-name>UpdateIndiVdrInvoiceFile</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.invoice.invfileattach.UpdateIndiVdrInvoiceFile</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>UpdateIndiVdrInvoiceFile</servlet-name>
+    <url-pattern>/portal/UpdateIndiVdrInvoiceFile</url-pattern>
+  </servlet-mapping>
+  
+  
+  <servlet>
+    <description></description>
+    <display-name>DeleteIndiVdrInvoiceFile</display-name>
+    <servlet-name>DeleteIndiVdrInvoiceFile</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.invoice.invfileattach.DeleteIndiVdrInvoiceFile</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>DeleteIndiVdrInvoiceFile</servlet-name>
+    <url-pattern>/portal/DeleteIndiVdrInvoiceFile</url-pattern>
   </servlet-mapping>
   
 </web-app>

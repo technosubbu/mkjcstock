@@ -275,6 +275,26 @@ table {
 							</button>
 						</div>
 					</div> -->
+					<div class="card-tools">
+						<div class="col" id="adddept">
+							<button type="button" class="btn btn-default"
+								onclick="viewinvoicedetalfile()">
+								<i class="fa fa-id-badge" aria-hidden="true"></i> &nbsp; <b>View Invoice
+									List</b>
+							</button>
+						</div>
+					</div>
+					
+					<div class="card-tools">
+						<div class="col" id="adddept">
+							<button type="button" class="btn btn-default"
+								onclick="vdrinvcfilereader()">
+								<i class="fa fa-id-badge" aria-hidden="true"></i> &nbsp; <b>Invoice
+									Reader</b>
+							</button>
+						</div>
+					</div>
+					
 				</div>
 
 			</div>
@@ -425,7 +445,6 @@ table {
 								<div class="card-header">
 									<b>Vendor Personal Information</b>
 								</div>
-
 								<div class="card-body">
 									<div class="row">
 										<div class="col-4">
@@ -455,7 +474,6 @@ table {
 									</div>
 								</div>
 							</div>
-
 						</div>
 					</div>
 					<div class="row">
@@ -464,54 +482,46 @@ table {
 								<div class="card-header">
 									<b>Invoice View</b>
 								</div>
-
 								<div class="card-body table-responsive p-0">
 									<table id="dataTable"
 										class="table table-head-fixed table-hover text-nowrap"
 										class="display" style="width: 100%">
 										<thead>
 											<tr>
-												<th>SI. NO.</th>
-												<th>VENDOR NAME</th>
-												<th>ATTACHMENT</th>
-												<th>USER NAME</th>
-												<th>ACTION</th>
+												<th width="5%">SI. NO.</th>
+												<th width="10%">MKJC INVOICE NO.</th>
+												<th width="40%">VENDOR NAME</th>
+												<th width="10%">ATTACHMENT</th>
+												<th width="10%">USER NAME</th>
+												<th width="25%">ACTION (attachments)</th>
 											</tr>
 										</thead>
 										<tbody id="tbodyid">
-
-
-											<tr class="empty">
-												<td>No Records Found</td>
+											<tr  class="empty">
+												<td colspan="6">No Records Found</td>
 											</tr>
 
 										</tbody>
-
 									</table>
-
 									<div class="modal fade" id="pdfModal" tabindex="-1"
 										role="dialog">
 										<div class="modal-dialog modal-xl" role="document">
 											<div class="modal-content">
-
 												<div class="modal-header">
-													<h5 class="modal-title">Requirement File</h5>
+													<h5 class="modal-title">Attachment</h5>
 													<button type="button" class="close" data-dismiss="modal">
 														<span>&times;</span>
 													</button>
 												</div>
-
 												<div class="modal-body">
 													<iframe id="pdfFrame"
 														style="width: 100%; height: 600px; border: none;">
 													</iframe>
 												</div>
-
 												<div class="modal-footer">
 													<button type="button" class="btn btn-secondary"
 														data-dismiss="modal">Close</button>
 												</div>
-
 											</div>
 										</div>
 									</div>
@@ -540,21 +550,18 @@ table {
 				<form class="updatedepartment" name="updatedepartment" method="post"
 					action="">
 					<div class="modal-header">
-						<h4 class="modal-title">Change the Vendor's Invoice list
-							(Attachment)</h4>
+						<h4 class="modal-title">Change the Vendor's Invoice</h4>
 						<%-- Changed from "Update Department" --%>
 						<button type="button" class="close" data-dismiss="modal"
 							aria-label="Close">
 							<span aria-hidden="true">&times;</span>
 						</button>
 					</div>
-
 					<div class="modal-body" id="updateusercontent"></div>
-
 					<div class="modal-footer justify-content-between">
 						<button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
 						<input type="button" class="btn btn-primary" value="Update"
-							onclick="updavdrprcattac()">
+							onclick="changvdrinvfile()">
 					</div>
 				</form>
 			</div>

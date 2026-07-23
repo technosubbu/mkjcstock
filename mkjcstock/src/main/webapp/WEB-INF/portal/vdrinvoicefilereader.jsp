@@ -1,16 +1,4 @@
 <%@page
-	import="com.mkjcstock.bean.pricelist.plcomparison.PLComparisonBean"%>
-<%@page
-	import="com.mkjcstock.service.pricelistcomparison.QuotePriceListComparisonService"%>
-<%@page
-	import="com.mkjcstock.bean.general.accounts.vendorprofile.VendorProfileBean"%>
-<%@page
-	import="com.mkjcstock.service.general.accounts.vendorprofile.VendorProfileService"%>
-<%@page
-	import="com.mkjcstock.bean.quotation.quoteprep.QuotationPreparationBean"%>
-<%@page
-	import="com.mkjcstock.service.quotation.quoteprep.QuotationPreparationService"%>
-<%@page
 	import="com.mkjcstock.bean.general.stocksettings.departments.DepartmentSettingsBean"%>
 <%@page
 	import="com.mkjcstock.service.general.stocksettings.departments.DepartmentSettingsService"%>
@@ -352,13 +340,12 @@ table {
 
 									<div class="col-4">
 										<label for="plgenitemva">Generic Item Name</label> <select
-											class="form-control getvdrphotodetails" id="plgenitemva"
+											class="form-control getgenitembasedprop" id="plgenitemva"
 											name="plgenitemva" required>
 											<option value="">Select Any One</option>
 											
 										</select>
 									</div>
-
 								</div>
 							</div>
 						</div>
@@ -376,6 +363,9 @@ table {
 
 										<div class="col-4">
 											<div class="form-group p-0">
+											
+											<input type="hidden" id="hfilename" name="hfilename" value="">
+											
 												<label for="getinvoiceno">Invoice Number (MKJC)</label> <input
 													type="text" class="form-control" id="getinvoiceno" name="getinvoiceno"
 													style="font-weight: bold; color: red; font-size: 18px;"
@@ -407,31 +397,32 @@ table {
 								</div>
 								<div class="card-body">
 									<div class="row">
-										<div class="col-4">
-											<div id="photoget1">
-												<img src="default-user.jpg" alt="Business Logo">
-											</div>
-										</div>
+									
+							<div class="col-12">
+								<div class="card">
+									<div class="card-header">Invoice Specification</div>
 
-										<div class="form-group col-8">
-											<label for="gbusiname">Business Name</label>
-											<div id="gbusiname"></div>
-										</div>
+									<div class="card-body" id="propertyContainer">
+										<!-- Properties will be loaded here -->
 									</div>
-									<div class="row">
-										<div class="col-6">
-											<div class="form-group">
-												<label for="gplgstno">GST No.</label>
-												<div id="gplgstno"></div>
-											</div>
-										</div>
-										<div class="6">
-											<div class="form-group">
-												<label for="gconpern">Contact No. (Contact Person)</label>
-												<div id="gconpern"></div>
-											</div>
-										</div>
+
+								</div>
+							</div>
+							
+							</div>
+							<div class="row">
+							<div class="col-12">
+								<div class="card">
+									<div class="card-header">Invoice</div>
+
+									<div class="card-body" id="invoiceContainer">
+										<!-- Properties will be loaded here -->
 									</div>
+
+								</div>
+							</div>
+							</div>
+									
 								</div>
 							</div>
 						</div>

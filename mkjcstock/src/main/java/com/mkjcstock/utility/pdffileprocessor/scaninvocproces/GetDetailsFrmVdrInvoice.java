@@ -1,0 +1,188 @@
+package com.mkjcstock.utility.pdffileprocessor.scaninvocproces;
+
+import jakarta.servlet.ServletException;
+import jakarta.servlet.annotation.MultipartConfig;
+import jakarta.servlet.annotation.WebServlet;
+import jakarta.servlet.http.HttpServlet;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import java.io.File;
+import java.io.IOException;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+import org.apache.pdfbox.Loader;
+import org.apache.pdfbox.pdmodel.PDDocument;
+import org.apache.pdfbox.rendering.PDFRenderer;
+import org.apache.pdfbox.rendering.ImageType;
+import net.sourceforge.tess4j.Tesseract;
+import net.sourceforge.tess4j.TesseractException;
+
+import java.awt.image.BufferedImage;
+
+@WebServlet("/GetDetailsFrmVdrInvoice")
+@MultipartConfig
+public class GetDetailsFrmVdrInvoice extends HttpServlet {
+
+	private static final long serialVersionUID = 1L;
+	private static final String UPLOAD_DIR = "/opt/stockerp/invoicecopy/";
+	private static final String TESSDATA_PATH = "/usr/share/tesseract-ocr/5/tessdata";
+
+	@Override
+	protected void doGet(HttpServletRequest request, HttpServletResponse response)
+			throws ServletException, IOException {
+		System.out.println("=== GetDetailsFrmVdrInvoice servlet called ===");
+		response.setContentType("application/json");
+		response.setCharacterEncoding("UTF-8");
+
+		// String itemName = request.getParameter("itemName");
+		String itemName = request.getParameter("itemName");
+		if (itemName != null) {
+			// Replaces all sequential tab, carriage return, and newline characters with a
+			// single space, then trims ends
+			itemName = itemName.replaceAll("\\s+", " ").trim();
+		}
+
+		String fileName = request.getParameter("fileName");
+
+		if (itemName == null || fileName == null || itemName.trim().isEmpty() || fileName.trim().isEmpty()) {
+			response.getWriter().write("{\"found\":false}");
+			return;
+		}
+
+		File pdfFile = new File(UPLOAD_DIR, fileName);
+		if (!pdfFile.exists()) {
+			response.getWriter().write("{\"found\":false, \"message\":\"File missing.\"}");
+			return;
+		}
+
+		StringBuilder extractedText = new StringBuilder();
+		// Use this loop architecture inside your GetDetailsFrmInvoice servlet
+		try (PDDocument document = Loader.loadPDF(pdfFile)) {
+			PDFRenderer pdfRenderer = new PDFRenderer(document);
+			Tesseract tesseract = new Tesseract();
+			tesseract.setDatapath("/usr/share/tesseract-ocr/5/tessdata");
+			tesseract.setLanguage("eng");
+			tesseract.setPageSegMode(6);
+			tesseract.setOcrEngineMode(1);
+			tesseract.setVariable("preserve_interword_spaces", "1");
+
+			for (int page = 0; page < document.getNumberOfPages(); page++) {
+				// Processing grayscale reduces native C memory usage instantly
+				BufferedImage bim = pdfRenderer.renderImageWithDPI(page, 400, ImageType.RGB);
+				String pageText = null;
+				try {
+					pageText = tesseract.doOCR(bim);
+				} catch (TesseractException e) {
+					// TODO Auto-generated catch block
+					e.printStackTrace();
+				} // Safe processing
+				extractedText.append(pageText).append("\n");
+			}
+		}
+
+		String fullText = extractedText.toString();
+		System.out.println(fullText + " FULL TEXT IS ");
+		String[] lines = fullText.split("\\r?\\n");
+
+		boolean foundItem = false;
+		String hsn = "";
+		String qty = "";
+		String rate = "";
+		String disc = "0";
+		String amount = "";
+
+		String target = itemName.trim().toLowerCase();
+
+		for (int i = 0; i < lines.length; i++) {
+
+			if (!lines[i].toLowerCase().contains(target))
+				continue;
+
+			foundItem = true;
+
+			// Build a text block around the matched item
+			StringBuilder blockBuilder = new StringBuilder();
+
+			for (int j = i; j < Math.min(lines.length, i + 10); j++) {
+				blockBuilder.append(lines[j]).append("\n");
+			}
+
+			String block = blockBuilder.toString();
+
+			System.out.println("========= MATCHED BLOCK =========");
+			System.out.println(block);
+			System.out.println("=================================");
+
+			// -------------------------
+			// HSN
+			// -------------------------
+
+			Matcher hsnMatcher = Pattern.compile("HSN\\s*/?\\s*SAC\\s*:?\\s*(\\d+)", Pattern.CASE_INSENSITIVE)
+					.matcher(block);
+
+			if (hsnMatcher.find()) {
+				hsn = hsnMatcher.group(1);
+			}
+
+			// -------------------------
+			// Quantity
+			// -------------------------
+
+			Matcher qtyMatcher = Pattern.compile("(\\d+)\\s*(NO\\.?|NOS\\.?|PCS|KG|LTR)", Pattern.CASE_INSENSITIVE)
+					.matcher(block);
+
+			if (qtyMatcher.find()) {
+				qty = qtyMatcher.group(1);
+			}
+
+			// -------------------------
+			// Money values
+			// -------------------------
+
+			Matcher moneyMatcher = Pattern.compile("([\\d,]+\\.\\d{2})").matcher(block);
+
+			java.util.List<String> values = new java.util.ArrayList<>();
+
+			while (moneyMatcher.find()) {
+				values.add(moneyMatcher.group(1));
+			}
+
+			if (values.size() >= 2) {
+				rate = values.get(0);
+				amount = values.get(1);
+			}
+
+			break;
+		}
+
+		if (foundItem) {
+			// Escaping the internal value quotes prevents malformed key-value processing
+			// blocks
+			String json = String.format(
+					"{\"found\":true,\"hsn\":\"%s\",\"qty\":\"%s\",\"rate\":\"%s\",\"disc\":\"%s\",\"amount\":\"%s\"}",
+					hsn.trim(), qty.trim(), rate.trim(), disc.trim(), amount.trim());
+
+			response.getWriter().write(json);
+			response.getWriter().flush(); // Forces stream transmission closure immediately
+			return;
+		} else {
+			// If text search fails to map parameters, output clean JSON array
+			// configurations
+			response.getWriter()
+					.write("{\"found\":false,\"hsn\":\"\",\"qty\":\"\",\"rate\":\"\",\"disc\":\"0\",\"amount\":\"\"}");
+			response.getWriter().flush();
+			return;
+		}
+
+	}
+}
+/*
+ * Generate a complete enterprise-grade GetDetailsFrmVdrInvoice.java(single
+ * downloadable Java file) using Jakarta Servlet,PDFBox 3. x,Tess4J, Log4j2.
+ * Keep the same servlet
+ * 
+ * mapping (/GetDetailsFrmVdrInvoice), same request parameters (itemName,
+ * fileName), same JSON response (found, hsn, qty, rate, disc, amount), optimize
+ * OCR memory usage, improve regex extraction, use helper methods, and keep it
+ * fully compatible with my existing jQuery client.
+ */

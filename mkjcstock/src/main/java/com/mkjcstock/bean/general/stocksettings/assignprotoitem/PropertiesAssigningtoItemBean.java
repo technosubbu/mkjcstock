@@ -18,7 +18,28 @@ private String itemstatus;
 private String itemdescription;
 private String description;
 private String status;
+private String propertyvalue;
+private String qupripid;
+private String qureid;
 
+public String getQureid() {
+	return qureid;
+}
+public void setQureid(String qureid) {
+	this.qureid = qureid;
+}
+public String getQupripid() {
+	return qupripid;
+}
+public void setQupripid(String qupripid) {
+	this.qupripid = qupripid;
+}
+public String getPropertyvalue() {
+	return propertyvalue;
+}
+public void setPropertyvalue(String propertyvalue) {
+	this.propertyvalue = propertyvalue;
+}
 public String getProsid() {
 	return prosid;
 }

@@ -4755,7 +4755,6 @@ $(document).ready(function() {
 	});
 });
 
-
 $(document)
 	.off('click', '.autocomplete-item')
 	.on('click', '.autocomplete-item', function() {
@@ -5459,11 +5458,8 @@ $(document)
 $(document)
 	.off('change', '.getquoteprepvalue')
 	.on('change', '.getquoteprepvalue', function(e) {
-
 		e.preventDefault();
-
 		const qupreid = $('#plqouteno').val();
-
 		if (!qupreid) {
 			alert("Please select quotation number");
 			$('#plqouteno').addClass('green-border');
@@ -5488,15 +5484,12 @@ $(document)
 							</option>`
 					);
 				});
-
 			},
-
 			error: function(xhr, status, error) {
 				//console.log(xhr.responseText);
 				alert("Failed to load Prepared Generic Item List");
 			}
 		});
-
 	});
 
 $(document)
@@ -5543,17 +5536,12 @@ $(document)
 					*/
 
 				$('#qouteqtyval').val(`${quantity} ${oldUnit}`);
-
 				$('#oldquantity').data('oldunit', oldUnit);
 				$('#qapupri').val(`${unitprice}`);
 				$('#qatotamt').val(`${totalamount}`)
-
 				$('#itempva').html(`<img src="GenericItemImageDelivery?file=${photo}"
-												                 class="business-logo"
-												                 alt="business-logo" style="width:80px;height:100px;">
-												        `);
-
-
+					class="business-logo"
+					alt="business-logo" style="width:80px;height:100px;">`);
 				$('#specification').html(`
 				    <span class="badge badge-light font-weight-bold w-100 text-left" style="font-size: 16px;">
 				        ${specification}
@@ -7861,7 +7849,6 @@ function loadInvoiceAttachments(acadid, depid, qureid, vdrid) {
 				                                    onclick="updainvoicefileattach(this.id)"> 
 				                                <i class="fas fa-edit"></i> Update
 				                            </button>
-											
 											<button class="btn btn-danger"
 											id="${obj.invfaid}"
 											onclick="delvdrinvfile(this.id)"> 
@@ -8163,6 +8150,7 @@ $(document)
 		.on('change', '.getquotbasitemname', function(e) {
 			e.preventDefault();
 			const qupreid = $('#pllqouteno').val();
+			
 			if (!qupreid) {
 				alert("Please select quotation number");
 				$('#pllqouteno').addClass('green-border');
@@ -8174,7 +8162,8 @@ $(document)
 				type: 'GET',
 				dataType: 'json',
 				data: {
-					getqureid: qupreid
+					getqureid: qupreid,
+					
 				},
 				success: function(data) {
 					$('#plgenitemva').empty();
@@ -8182,13 +8171,13 @@ $(document)
 
 					$.each(data, function(index, item) {
 						$('#plgenitemva').append(
-							`<option value="${item.qupreid}">
+							`<option data-genitemid="${item.genitemid}" value="${item.qupreid}">
 								${item.genitemname}
 								</option>`
 						);
 					});
 				loadinvoicefile(qupreid);
-				loadvdrinvdetals(qupreid);
+				
 				},
 
 				error: function(xhr, status, error) {
@@ -8199,8 +8188,9 @@ $(document)
 		});
 
 		function loadinvoicefile(qupreid){
-			
+			$("#hfilename").val("");
 			let quoteno=qupreid;
+			let fileName;
 			$.ajax({
 							url: 'portal/InvoiceFileAttachDetails',
 							type: 'GET',
@@ -8210,56 +8200,169 @@ $(document)
 								},
 								success: function(data) {
 								$.each(data, function(i, obj) {
-								var fileName = `${obj.filename}`;
+								fileName = `${obj.filename}`;
 								var pdfUrl = contextPathValue
 								+ "/InvoiceFileDelivery"
 								+ "?file=" + encodeURIComponent(fileName);
 								$("#pdfFrame").attr("src", pdfUrl);
 								//$("#pdfModal").modal("show");
 								});
+								
+								$.each(data, function(i, obj) {invoicno = `${obj.invoiceno}`;
+																			vendorname=`${obj.businessname}`;
+																			$('#getinvoiceno').val(invoicno);
+																			$('#vendname').val(vendorname);
+																			});
+								$("#hfilename").val(fileName);											
 								},
 				error: function(xhr, status, error) {
 							//console.log(xhr.responseText);
 							alert("Failed to load Prepared Generic Item List");
+							$("#hfilename").val("");
 						}
 					});
-				
-}
-	
-		function loadvdrinvdetals(qupreid)
-		{
-			let quoteno=qupreid;
-			let invoicno;
-			let vendorname;
-			$('#getinvoiceno').val("");
-			$('#vendname').val("");
-						$.ajax({
-										url: 'portal/InvoiceFileAttachDetails',
-										type: 'GET',
-										dataType: 'json',
-										data: {
-											getqureid: quoteno,
-											},
-											success: function(data) {
-											$.each(data, function(i, obj) {
-											invoicno = `${obj.invoiceno}`;
-											vendorname=`${obj.businessname}`;
-											$('#getinvoiceno').val(invoicno);
-											$('#vendname').val(vendorname);
-											});
-											
-											
-											
-											},
-							error: function(xhr, status, error) {
-										//console.log(xhr.responseText);
-										alert("Failed to load Invoice details");
-										$('#getinvoiceno').val("");
-													$('#vendname').val("");
-									}
-								});
-		}
+			}
 			
+		//now to be use
+		$(document)
+				.off('change', '.getgenitembasedprop')
+				.on('change', '.getgenitembasedprop', function(e) {
+					e.preventDefault();
+					let depid=$('#prltgetdept').val();
+					let acadid=$('#pracayr').val();
+					let genitemid = $('#plgenitemva').find(':selected').data('genitemid');
+					//let genitemname = $("#plgenitemva>option:selected").text();
+					// Change this line in your jQuery change handler:
+					let genitemname = $("#plgenitemva>option:selected").text().trim(); // Add .trim() here!
+					let qureid=$('#pllqouteno').val();
+					let filename=$('#hfilename').val();
+				$.ajax({
+					url: 'portal/GetInvGenPrptDetals',
+					type: 'GET',
+					dataType: 'json',
+					data: {
+						depid: depid,
+						acadid:acadid,
+						genitemidvalue:genitemid,
+						qureid: qureid
+					},
+					 success: function(data) {
+					           // 1. Handle Empty Array []
+					        if (!data || data.length === 0) {
+					            $("#propertyContainer").html('<div class="text-muted text-center p-3">No price list values found.</div>');
+					            return; 
+					        }
+					        // 2. Initialize Table Structure
+					        var html = '<table class="table table-bordered mb-0">';
+					        html += '<thead><tr><th width="35%">Property</th><th width="25%">Current Value</th><th>Invoice Details</th></tr></thead>';
+					        html += '<tbody>';
+					        
+					        // 3. Loop and Generate Rows
+					        $.each(data, function(index, item) {
+					            // Safe fallback defaults using || '' to prevent 'undefined' text in HTML
+					            var name = item.propertyname || '';
+					            var val = item.propertyvalue || '';
+					            var qupripid = item.qupripid || '';
+					            var gitpid = item.gitpid || '';
+					            html += `
+					                <tr>
+					                    <td>${name}</td>
+					                    <td>${val}</td>
+					                    <td>
+					                        <input type="text"
+					                               class="form-control propertyValue"
+					                               data-qupripid="${qupripid}"
+					                               data-gitpid="${gitpid}" 
+					                               value="">
+					                    </td>
+					                </tr>`;
+					        });
+					        html += '</tbody></table>';
+					        // 4. Inject into the card-body container
+					        $("#propertyContainer").html(html);
+							loadinvoicepdf(genitemname,filename);
+								
+					    },
+					    error: function(xhr, status, error) {
+					        if (xhr.status === 403) {
+					            $("#propertyContainer").html('<div class="alert alert-danger m-0">Security Error: You are not authorized.</div>');
+					        } else {
+					            $("#propertyContainer").html('<div class="alert alert-danger m-0">An unexpected error occurred. Please try again.</div>');
+					        }
+					    }
+					});
+					});
+					
+					function loadinvoicepdf(genitemname, filename) {
+						
+					    let genname = genitemname;
+					    let filenamevalue = filename;
+					    if (!genname || genname === "Select Any One" || !filenamevalue) {
+					        return;
+					    }
+					    $("#invoiceContainer").html('<div class="text-center p-3"><i class="fa fa-spinner fa-spin"></i> Extracting specifications from scanned PDF...</div>');
+					    $.ajax({
+					        url: 'portal/GetDetailsFrmVdrInvoice',
+					        type: 'GET',
+					        dataType: 'json',
+					        data: {
+					            itemName: genname,
+					            fileName: filenamevalue
+					        },
+					        success: function(data) {
+					            if (data && data.found) {
+					                var html = '<div class="row g-3">';
+					              	var fields = [
+					                    { label: "HSN / SAC Code", id: "invHsn", val: data.hsn },
+					                    { label: "Quantity", id: "invQty", val: data.qty },
+					                    { label: "Rate", id: "invRate", val: data.rate },
+					                    { label: "Discount %", id: "invDisc", val: data.disc },
+					                    { label: "Total Amount", id: "invAmount", val: data.amount }
+					                ];
+					                $.each(fields, function(i, field) {
+					                    html += `
+					                        <div class="col-md-6 mb-3">
+					                            <label class="form-label fw-bold text-secondary" for="${field.id}">${field.label}</label>
+					                            <input type="text" 
+					                                   id="${field.id}" 
+					                                   name="${field.id}" 
+					                                   class="form-control bg-light border-primary" 
+					                                   value="${field.val || ''}" 
+					                                   placeholder="Not detected">
+					                        </div>`;
+					                });
+					                html += '</div>';
+					                // Inject the generated input fields into the card-body
+					                $("#invoiceContainer").html(html);
+					                
+					            } else {
+					                $("#invoiceContainer").html(
+					                    '<div class="alert alert-warning m-0"><i class="fa fa-exclamation-triangle"></i> Chosen item name could not be mapped to an entry inside the uploaded invoice file.</div>'
+					                );
+					            }
+					        },
+							error: function(xhr, status, error) {
+							    // Read the exact technical text returned from your servlet container
+							    let errorMessage = "An unexpected error occurred.";
+							    try {
+							        if (xhr.responseText) {
+							            errorMessage = xhr.responseText;
+							        }
+							    } catch(e) {}
+
+							    $("#invoiceContainer").html(`
+							        <div class="alert alert-danger m-0">
+							            <h5><i class="fa fa-times-circle"></i> OCR Script Execution Failure</h5>
+							            <p class="mb-1"><strong>Status Code:</strong> ${xhr.status} (${status})</p>
+							            <p class="mb-0 small text-dark bg-white p-2 border"><strong>Server Error Details:</strong> ${errorMessage}</p>
+							        </div>
+							    `);
+							}
+
+					    });
+					}
+
+					
 $(document).ready(function() {
 	$(document).off("click", "#villageortown").on("click", "#villageortown", function(e) {
 
@@ -12334,10 +12437,6 @@ function getdatebasedstaffattendance(idvalue) {
 					$('#staffvalues').html('<p><h3 style="color:red">No details available or No attendance</h3></p>');
 					return;
 				}
-
-
-
-
 				// Build dropdown
 				let dropdownHtml = '<label for="atstaffname">Staff Name  <span style="color:red">(Absentee only)</span></label>&nbsp;';
 				dropdownHtml += '<select class="form-control" id="atstaffname" name="atstaffname">';
@@ -15241,7 +15340,7 @@ function deletetuifeesetup(btn) {
 	let $btn = $(btn);
 	let $row = $btn.closest("tr");
 
-	// 🔑 Read stored values (same pattern as update)
+	//  Read stored values (same pattern as update)
 	let tfscid = $row.data("tfscid") || $btn.data("id");
 	let feesType = $row.data("feesType") || $btn.data("type");
 
@@ -15421,7 +15520,7 @@ window.addstudenttransfeesetupdetails = function() {
 			$('#loader').hide();
 			$("#saveAttendanceBtn").prop("disabled", false);
 			console.error("AJAX Error:", xhr.responseText || error);
-			alert("❌ Error: " + (xhr.responseText || error));
+			alert(" Error: " + (xhr.responseText || error));
 		}
 	});
 };

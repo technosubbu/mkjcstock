@@ -25,9 +25,7 @@ import com.mkjcstock.service.invoice.InvoiceService;
 public class AddInvoiceFileAttachment extends HttpServlet {
 
 	private static final long serialVersionUID = 1L;
-
 	private static final Logger log = LogManager.getLogger(AddInvoiceFileAttachment.class);
-
 	private static final String UPLOAD_DIR = "/opt/stockerp/invoicecopy/";
 	private static final String JSP_PATH = "/WEB-INF/portal/vdrinvoiceupload.jsp";
 
@@ -116,9 +114,7 @@ public class AddInvoiceFileAttachment extends HttpServlet {
 			        "successMessage",
 			        "Price list submitted successfully.");
 			dispatcher.forward(request, response);
-
 		} catch (IllegalArgumentException e) {
-			
 			log.warn("Argument Missing on price list data entered: " + e.getMessage(), e);
 			request.getSession().setAttribute("errorMessage", e.getMessage());
 			dispatcher.forward(request, response);

@@ -286,8 +286,8 @@ public class PropertiesSetupItemDao {
 				if (bb.getIadpid() != null && !bb.getIadpid().isEmpty()) {
 				conditions.add("a.iadpid = ?");
 				parameters.add(bb.getIadpid());
+				}
 			}
-		}
 		if (!conditions.isEmpty()) {
 			sqlBuilder.append(" and ").append(String.join(" and ", conditions));
 			// System.out.println("Final SQL: " + sqlBuilder.toString());
@@ -317,4 +317,63 @@ public class PropertiesSetupItemDao {
 		}
 		return baseClasses;
 	}
+	
+	public List<PropertiesAssigningtoItemBean> getIndiGenItemProperties(PropertiesAssigningtoItemBean bb) {
+		
+		String genitemid= bb.getGenitemid();
+		System.out.println("thsi is dao Generic item id is "+genitemid);
+		List<PropertiesAssigningtoItemBean> baseClasses = new ArrayList<>();
+		
+		/*StringBuilder sqlBuilder = new StringBuilder("select ps.prosid,gp.gitpid,gp.propertyname,"
+				+"gp.status,gp.username from propertysetup as ps "
+				//+ "inner join assitemsettodept as a on a.genitemid=ps.genitemid "
+				+ "inner join genericitemproperties as gp on gp.gitpid=ps.gitpid "
+				+ "where propertyname!='photo'");*/
+		
+		StringBuilder sqlBuilder = new StringBuilder("select qpp.gitpid,gp.propertyname,qpp.propvalue,qpp.qupripid,qpp.qureid "
+				+ "from quoteprepitemprop as qpp" + 
+		" inner join genericitem as gi on gi.genitemid=qpp.genitemid "+
+		" inner join genericitemproperties as gp on gp.gitpid=qpp.gitpid where gp.propertyname!='photo'");
+		
+		
+		List<String> conditions = new ArrayList<>();
+		List<Object> parameters = new ArrayList<>();
+		if (bb != null) {
+								
+				if (bb.getGenitemid() != null && !bb.getGenitemid().isEmpty()) {
+					conditions.add("qpp.genitemid = ?");
+					parameters.add(bb.getGenitemid());
+				}
+		}
+		if (!conditions.isEmpty()) {
+			sqlBuilder.append(" and ").append(String.join(" and ", conditions));
+			// System.out.println("Final SQL: " + sqlBuilder.toString());
+			// System.out.println("Parameters: " + parameters);
+		}
+		try (Connection cn = new DBConnection().getconnection();
+			PreparedStatement s = cn.prepareStatement(sqlBuilder.toString())) {
+			
+			for (int i = 0; i < parameters.size(); i++) {
+				s.setObject(i + 1, parameters.get(i));
+			}
+			
+			try (ResultSet rs = s.executeQuery()) {
+				while (rs.next()) {
+					PropertiesAssigningtoItemBean currentBb = new PropertiesAssigningtoItemBean();
+					//currentBb.setProsid(rs.getString("ps.prosid"));
+					currentBb.setGitpid(rs.getString("qpp.gitpid"));
+					currentBb.setPropertyname(rs.getString("gp.propertyname"));
+					currentBb.setPropertyvalue(rs.getString("qpp.propvalue"));
+					currentBb.setQupripid(rs.getString("qpp.qupripid"));
+					currentBb.setQureid(rs.getString("qpp.qureid"));
+					baseClasses.add(currentBb);
+				}
+			}
+		} catch (SQLException e) {
+			log.error("Error retrieving complete list(filter applied): "
+					+ e.getMessage());
+		}
+		return baseClasses;
+	}
+	
 }

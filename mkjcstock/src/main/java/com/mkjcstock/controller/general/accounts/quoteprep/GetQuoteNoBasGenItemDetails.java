@@ -37,8 +37,6 @@ public class GetQuoteNoBasGenItemDetails extends HttpServlet {
         try {
 		String qureid=request.getParameter("getqureid");
 
-		System.out.println("the qureid is "+qureid);
-		
 		QuotationPreparationBean bbean=new QuotationPreparationBean();
 		bbean.setQureid(qureid);
 		

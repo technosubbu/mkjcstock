@@ -8315,6 +8315,7 @@ $(document)
 					              	var fields = [
 					                    { label: "HSN / SAC Code", id: "invHsn", val: data.hsn },
 					                    { label: "Quantity", id: "invQty", val: data.qty },
+										{ label: "Unit", id: "invUnit", val: data.unit },
 					                    { label: "Rate", id: "invRate", val: data.rate },
 					                    { label: "Discount %", id: "invDisc", val: data.disc },
 					                    { label: "Total Amount", id: "invAmount", val: data.amount }
@@ -8362,6 +8363,85 @@ $(document)
 					    });
 					}
 
+					function addinvoicdetails() {
+						
+						let acadid= $('#pracayr').val();
+						let depid=$('#prltgetdept').val();
+						let qureid=$('#pllqouteno').val();
+						let genitemid=$('#plgenitemva').val(); 
+						let invoiceno=$('#getinvoiceno').val(); 
+						let invhsn = $('#invHsn').val();
+						let invqty = $('#invQty').val();
+						let invunit = $('#invUnit').val();
+						let invrate = $('#invRate').val();
+						let invdiscount = $('#invDisc').val();
+						let invtotal = $('#invAmount').val();
+						
+						$('.green-border').removeClass('green-border');
+						// Quotation validation
+						if (invtotal === 'null' || invtotal === '' || invtotal === null) {
+							$('#invAmount').addClass('green-border').focus();
+							alert("Refresh the page and try again...!");
+							return false;
+						}
+						var fd = new FormData();
+						function isEmpty(v) {
+							return v === undefined || v === null || v === '' || v === 'null' || Number(v) === 0;
+						}
+						const checks = [
+							{ val: acadid, id: '#pracayr', msg: 'Select the proper academic year'},
+							{ val: depid, id: '#prltgetdept', msg: 'Select the proper department'},
+							{ val: qureid, id:'#qureid', msg: 'Select the proper quotaion number' },
+							{ val: genitemid, id: '#plgenitemva', msg:'Select the proper generic item name'},
+							{ val: invoiceno, id:'#getinvoiceno', msg: 'invoice refresh and try again'},
+							{ val: invhsn, id: '#invHsn', msg: 'hsn Refresh and try again' },
+							{ val: invqty, id: '#invQty', msg: 'quantiy Refresh and try again' },
+							{ val: invunit, id: '#invUnit', msg: 'unit Refresh and try again' },
+							{ val: invrate, id: '#invRate', msg: 'rate Refresh and try again' },
+							//{ val: invdiscount, id: '#invDisc', msg: 'Refresh and try again.' },
+							{ val: invtotal, id: '#invAmount', msg:'total Refresh and try again' }
+						];
+						for (const check of checks) {
+							if (isEmpty(check.val)) {
+								alert(check.msg);
+								const $el = $(check.id);
+								$el.addClass('green-border').focus();
+								
+								return false;
+							}
+						}
+						// Append values to FormData
+						fd.append('gacadid',acadid);
+						fd.append('gdepid',depid);
+						fd.append('gqureid',qureid);
+						fd.append('ggenitemid',genitemid);
+						fd.append('ginvoiceno',invoiceno)
+						fd.append('ginvhsn', invhsn);
+						fd.append('ginvqty', invqty);
+						fd.append('ginvunit', invunit);
+						fd.append('ginvrate', invrate);
+						fd.append('ginvdiscount', invdiscount);
+						fd.append('ginvtotal', invtotal);
+						// === If validations pass ===
+						
+						$('#invHsn,#invQty,#invUnit,#invrate,#invdiscount,#invtotal')
+							.removeClass('green-border');
+						$.ajax({
+							url: "portal/AddInvoiceDetails",
+							data: fd,
+							type: "post",
+							processData: false,
+							contentType: false,
+							success: function(data) {
+								$(".content-wrapper").html(data);
+								$(window).scrollTop(0);
+							},
+							error: function(xhr, status, error) {
+								console.error("AJAX Error loading file:", error);
+								alert("Error loading file.");
+							}
+						});
+					}
 					
 $(document).ready(function() {
 	$(document).off("click", "#villageortown").on("click", "#villageortown", function(e) {
@@ -9891,7 +9971,6 @@ function baseclassnamedelete(id) {
 			success: function(data) {
 				$(".content-wrapper").html(data);
 			}
-
 		});
 	}
 	return false;
@@ -9997,7 +10076,6 @@ function assignstaffintoclass() {
 				$('.content-wrapper').html(data);
 			}
 		});
-
 	}
 }
 

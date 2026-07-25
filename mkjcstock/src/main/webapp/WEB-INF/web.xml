@@ -1464,5 +1464,16 @@
     <servlet-name>GetDetailsFrmVdrInvoice</servlet-name>
     <url-pattern>/portal/GetDetailsFrmVdrInvoice</url-pattern>
   </servlet-mapping>
+    
+  <servlet>
+    <description></description>
+    <display-name>AddInvoiceDetails</display-name>
+    <servlet-name>AddInvoiceDetails</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.invoice.addinvdetails.AddInvoiceDetails</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>AddInvoiceDetails</servlet-name>
+    <url-pattern>/portal/AddInvoiceDetails</url-pattern>
+  </servlet-mapping>
   
 </web-app>

@@ -22,6 +22,19 @@ private String filepath;
 private String quotationno;
 private String totalamount;
 private String builogo;
+private String invhsn;
+private String invqty;
+private String invunit;
+private String invrate;
+private String invdiscount;
+private String invamount;
+private String gstrate;
+private String hsnid;
+private String hsncode;
+private String gstpercentage;
+private String gstid;
+private String genitemid;
+private String invid;
 
 public String getTotalamount() {
 	return totalamount;
@@ -142,5 +155,83 @@ public String getBuilogo() {
 }
 public void setBuilogo(String builogo) {
 	this.builogo = builogo;
+}
+public String getInvhsn() {
+	return invhsn;
+}
+public void setInvhsn(String invhsn) {
+	this.invhsn = invhsn;
+}
+public String getInvqty() {
+	return invqty;
+}
+public void setInvqty(String invqty) {
+	this.invqty = invqty;
+}
+public String getInvunit() {
+	return invunit;
+}
+public void setInvunit(String invunit) {
+	this.invunit = invunit;
+}
+public String getInvrate() {
+	return invrate;
+}
+public void setInvrate(String invrate) {
+	this.invrate = invrate;
+}
+public String getInvdiscount() {
+	return invdiscount;
+}
+public void setInvdiscount(String invdiscount) {
+	this.invdiscount = invdiscount;
+}
+public String getInvamount() {
+	return invamount;
+}
+public void setInvamount(String invamount) {
+	this.invamount = invamount;
+}
+public String getGstrate() {
+	return gstrate;
+}
+public void setGstrate(String gstrate) {
+	this.gstrate = gstrate;
+}
+public String getHsnid() {
+	return hsnid;
+}
+public void setHsnid(String hsnid) {
+	this.hsnid = hsnid;
+}
+public String getHsncode() {
+	return hsncode;
+}
+public void setHsncode(String hsncode) {
+	this.hsncode = hsncode;
+}
+public String getGstpercentage() {
+	return gstpercentage;
+}
+public void setGstpercentage(String gstpercentage) {
+	this.gstpercentage = gstpercentage;
+}
+public String getGstid() {
+	return gstid;
+}
+public void setGstid(String gstid) {
+	this.gstid = gstid;
+}
+public String getGenitemid() {
+	return genitemid;
+}
+public void setGenitemid(String genitemid) {
+	this.genitemid = genitemid;
+}
+public String getInvid() {
+	return invid;
+}
+public void setInvid(String invid) {
+	this.invid = invid;
 }
 }

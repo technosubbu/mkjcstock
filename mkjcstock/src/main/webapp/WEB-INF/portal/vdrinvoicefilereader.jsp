@@ -405,7 +405,10 @@ table {
 									<div class="card-body" id="propertyContainer">
 										<!-- Properties will be loaded here -->
 									</div>
-
+							<div class="card-footer">
+										<input type="submit" class="btn btn-success ml-8"
+										value="Add Specification" onclick="addinvoicddetails()">
+									</div>
 								</div>
 							</div>
 							
@@ -417,6 +420,11 @@ table {
 
 									<div class="card-body" id="invoiceContainer">
 										<!-- Properties will be loaded here -->
+									</div>
+									
+									<div class="card-footer">
+										<input type="submit" class="btn btn-success ml-8"
+										value="Add Rate Details" onclick="addinvoicdetails()">
 									</div>
 
 								</div>
@@ -430,11 +438,11 @@ table {
 					
 				</div>
 
-				<div class="card-footer justify-content-between">
-					<!-- <button type="button" class="btn btn-default">Close</button> -->
+				<!-- <div class="card-footer justify-content-between">
+					<button type="button" class="btn btn-default">Close</button>
 					<input type="submit" class="btn btn-success ml-8"
 						value="Attach File" onclick="addinvfileattach()">
-				</div>
+				</div> -->
 			</div>
 
 		</div>

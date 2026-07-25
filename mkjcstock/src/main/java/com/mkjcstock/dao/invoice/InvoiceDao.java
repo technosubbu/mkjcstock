@@ -354,6 +354,63 @@ public class InvoiceDao extends BaseDAO  {
 		return baseClasses;
 	}
 	
+	public List<InvoiceBean> getInvoiceFileDetilQureidBased(Connection con, InvoiceBean bb) {
+		PreparedStatement ps = null;
+		ResultSet rs = null;
+		List<InvoiceBean> baseClasses = new ArrayList<>();
+		StringBuilder sqlBuilder = new StringBuilder(
+				"SELECT vp.businessname,vp.vdrid,ifa.invfaid,ifa.invoiceno,qr.quotationno,"
+				+ "qr.totalamount,dt.depid,dt.depcode,dt.departmentname,vp.builogo,"
+				+ "ifa.filename,ifa.username,ifa.createdat,"
+				+ "a.acadid,a.academicyear from invfileattach as ifa "
+				+ "inner join vendorprofile as vp on vp.vdrid=ifa.vdrid "
+				+ "inner join quotationregister as qr on qr.qureid=ifa.qureid "
+				+ "inner join academicyear as a on a.acadid=ifa.acadid "
+				+ "inner join departmenttype as dt on dt.depid=ifa.depid ");
+		List<String> conditions = new ArrayList<>();
+		List<Object> parameters = new ArrayList<>();
+		if (bb != null) {
+			if (bb.getQureid() != null && !bb.getQureid().isEmpty()) {
+				conditions.add("ifa.qureid = ?");
+				parameters.add(bb.getQureid());
+			}
+			}
+			if (!conditions.isEmpty()) {
+			sqlBuilder.append(" where ").append(String.join(" and ", conditions));
+			}
+			try {
+				ps = con.prepareStatement(sqlBuilder.toString());
+				for (int i = 0; i < parameters.size(); i++) {
+				ps.setObject(i + 1, parameters.get(i));
+			}
+			rs = ps.executeQuery();
+			while (rs.next()) {
+				InvoiceBean currentBb = new InvoiceBean();
+				currentBb.setFilename(rs.getString("ifa.filename"));
+				currentBb.setInvoiceno(rs.getString("ifa.invoiceno"));
+				currentBb.setInvfaid(rs.getString("ifa.invfaid"));
+				currentBb.setUsername(rs.getString("ifa.username"));
+				currentBb.setBuilogo(rs.getString("vp.builogo"));
+				currentBb.setBusinessname(rs.getString("vp.businessname"));
+				currentBb.setQuotationno(rs.getString("qr.quotationno"));
+				currentBb.setAcadid(rs.getString("a.acadid"));
+				currentBb.setAcademicyear(rs.getString("a.academicyear"));
+				currentBb.setDepid(rs.getString("dt.depid"));
+				currentBb.setDepcode(rs.getString("dt.depcode"));
+				currentBb.setDepartmenttype(rs.getString("dt.departmentname"));
+				currentBb.setCreatedat(rs.getString("ifa.createdat"));
+				currentBb.setUsername(rs.getString("ifa.username"));
+				currentBb.setVdrid(rs.getString("vp.vdrid"));
+				baseClasses.add(currentBb);
+			}
+		} catch (SQLException e) {
+			log.error("Error retrieving invoice attachment Details: " + e.getMessage());
+		} finally {
+			close(rs);
+			close(ps);
+		}
+		return baseClasses;
+	}
 	public boolean updateInvoiceDetails(Connection con, InvoiceBean beanValue) {
 		PreparedStatement ps = null;
 		try {
@@ -399,4 +456,52 @@ public class InvoiceDao extends BaseDAO  {
 			close(ps);
 		}
 	}
+	
+	public InvoiceBean addDetailedInvoiceDetails(Connection con, InvoiceBean bb) throws SQLException {
+		InvoiceBean createdBean = null;
+		PreparedStatement ps = null;
+		ResultSet rs = null;
+		String sql = "insert into invoicedetails(acadid,depid,qureid,genitemid,"
+				+ "vdrid,invfaid,gstid,rate,hsnid,quantity,unit,discount,totalamount,gstrate,username,description,status,createdat)"
+				+ " values(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,now())";
+		try {
+			log.info("InvoiceDao : Insert started");
+			ps = con.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS);
+			ps.setString(1, bb.getAcadid());
+			ps.setString(2, bb.getDepid());
+			ps.setString(3, bb.getQureid());
+			ps.setString(4, bb.getGenitemid());
+			ps.setString(5, bb.getVdrid());
+			ps.setString(6, bb.getInvfaid());
+			ps.setString(7, bb.getGstid());
+			ps.setString(8, bb.getInvrate());
+			ps.setString(9, bb.getHsnid());
+			ps.setString(10, bb.getInvqty());
+			ps.setString(11, bb.getInvunit());
+			ps.setString(12, bb.getInvdiscount());
+			ps.setString(13, bb.getInvamount());
+			ps.setString(14, bb.getGstrate());
+			ps.setString(15, bb.getUsername());
+			ps.setString(16, bb.getDescription());
+			ps.setString(17, bb.getStatus());
+			int rows = ps.executeUpdate();
+			if (rows > 0) {
+				createdBean = bb;
+				rs = ps.getGeneratedKeys();
+				if (rs.next()) {
+					createdBean.setInvid(rs.getString(1));
+					log.info("Generated Invfaid : {}", createdBean.getInvfaid());
+				}
+			}
+		} catch (SQLException e) {
+			log.error("Exception in Invfaid attachment. create()", e);
+			throw e;
+		} finally {
+			close(rs);
+			close(ps);
+			log.info("InvoiceDao : Insert completed");
+		}
+		return createdBean;
+	}
+	
 }

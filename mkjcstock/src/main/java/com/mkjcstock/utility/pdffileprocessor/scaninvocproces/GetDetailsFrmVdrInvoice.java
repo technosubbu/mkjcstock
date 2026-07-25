@@ -18,7 +18,6 @@ import net.sourceforge.tess4j.Tesseract;
 import net.sourceforge.tess4j.TesseractException;
 
 import java.awt.image.BufferedImage;
-
 @WebServlet("/GetDetailsFrmVdrInvoice")
 @MultipartConfig
 public class GetDetailsFrmVdrInvoice extends HttpServlet {
@@ -76,6 +75,9 @@ public class GetDetailsFrmVdrInvoice extends HttpServlet {
 					// TODO Auto-generated catch block
 					e.printStackTrace();
 				} // Safe processing
+				finally {
+					bim.flush();
+				}
 				extractedText.append(pageText).append("\n");
 			}
 		}
@@ -87,6 +89,7 @@ public class GetDetailsFrmVdrInvoice extends HttpServlet {
 		boolean foundItem = false;
 		String hsn = "";
 		String qty = "";
+		String unit= "";
 		String rate = "";
 		String disc = "0";
 		String amount = "";
@@ -97,16 +100,13 @@ public class GetDetailsFrmVdrInvoice extends HttpServlet {
 
 			if (!lines[i].toLowerCase().contains(target))
 				continue;
-
 			foundItem = true;
-
+			
 			// Build a text block around the matched item
 			StringBuilder blockBuilder = new StringBuilder();
-
 			for (int j = i; j < Math.min(lines.length, i + 10); j++) {
 				blockBuilder.append(lines[j]).append("\n");
 			}
-
 			String block = blockBuilder.toString();
 
 			System.out.println("========= MATCHED BLOCK =========");
@@ -117,7 +117,7 @@ public class GetDetailsFrmVdrInvoice extends HttpServlet {
 			// HSN
 			// -------------------------
 
-			Matcher hsnMatcher = Pattern.compile("HSN\\s*/?\\s*SAC\\s*:?\\s*(\\d+)", Pattern.CASE_INSENSITIVE)
+			Matcher hsnMatcher = Pattern.compile("(?:HSN|SAC|HSN/SAC|HSN CODE|HSNCODE)\\s*:?\\s*(\\d{4,10})", Pattern.CASE_INSENSITIVE)
 					.matcher(block);
 
 			if (hsnMatcher.find()) {
@@ -128,30 +128,40 @@ public class GetDetailsFrmVdrInvoice extends HttpServlet {
 			// Quantity
 			// -------------------------
 
-			Matcher qtyMatcher = Pattern.compile("(\\d+)\\s*(NO\\.?|NOS\\.?|PCS|KG|LTR)", Pattern.CASE_INSENSITIVE)
+			Matcher qtyMatcher = Pattern.compile("(\\d+(?:\\.\\d+)?)\\s*(NO\\.?|NOS\\.?|PCS|KG|LTR|KGS|L|FT|M|G|BOX|MTR|MTRS)", Pattern.CASE_INSENSITIVE)
 					.matcher(block);
-
 			if (qtyMatcher.find()) {
 				qty = qtyMatcher.group(1);
 			}
+			
+			// -------------------------
+			// Unit
+			// -------------------------
+
+			Matcher unitMatcher = Pattern.compile(
+				    "\\b(\\d+)\\s*(?:per|\\/)?\\s*(NOS\\.?|NO\\.?|PCS|KGS|KG|LTR|BOX|MTRS|MTR|L|FT|M|G)\\b", 
+				    Pattern.CASE_INSENSITIVE
+				).matcher(block);
+
+				if (unitMatcher.find()) {
+				    unit = unitMatcher.group(2); // Group 2 still safely extracts just the unit alphabets
+				}
 
 			// -------------------------
 			// Money values
 			// -------------------------
 
-			Matcher moneyMatcher = Pattern.compile("([\\d,]+\\.\\d{2})").matcher(block);
+			Matcher moneyMatcher = Pattern.compile("(?:Rs\\.?\\s*)?([\\d,]+(?:\\.\\d{2})?)").matcher(block);
 
 			java.util.List<String> values = new java.util.ArrayList<>();
 
 			while (moneyMatcher.find()) {
 				values.add(moneyMatcher.group(1));
 			}
-
 			if (values.size() >= 2) {
 				rate = values.get(0);
 				amount = values.get(1);
 			}
-
 			break;
 		}
 
@@ -159,8 +169,8 @@ public class GetDetailsFrmVdrInvoice extends HttpServlet {
 			// Escaping the internal value quotes prevents malformed key-value processing
 			// blocks
 			String json = String.format(
-					"{\"found\":true,\"hsn\":\"%s\",\"qty\":\"%s\",\"rate\":\"%s\",\"disc\":\"%s\",\"amount\":\"%s\"}",
-					hsn.trim(), qty.trim(), rate.trim(), disc.trim(), amount.trim());
+					"{\"found\":true,\"hsn\":\"%s\",\"qty\":\"%s\",\"unit\":\"%s\",\"rate\":\"%s\",\"disc\":\"%s\",\"amount\":\"%s\"}",
+					hsn.trim(), qty.trim(),unit.trim(), "Rs."+rate.trim(), disc.trim(), "Rs."+amount.trim());
 
 			response.getWriter().write(json);
 			response.getWriter().flush(); // Forces stream transmission closure immediately
@@ -169,7 +179,7 @@ public class GetDetailsFrmVdrInvoice extends HttpServlet {
 			// If text search fails to map parameters, output clean JSON array
 			// configurations
 			response.getWriter()
-					.write("{\"found\":false,\"hsn\":\"\",\"qty\":\"\",\"rate\":\"\",\"disc\":\"0\",\"amount\":\"\"}");
+					.write("{\"found\":false,\"hsn\":\"\",\"qty\":\"\",\"unit\":\"\",\"rate\":\"\",\"disc\":\"0\",\"amount\":\"\"}");
 			response.getWriter().flush();
 			return;
 		}

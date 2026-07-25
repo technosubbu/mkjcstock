@@ -155,4 +155,60 @@ public boolean updateNullInvoiceDetails(InvoiceBean bean) {
     }
 }
 
+public InvoiceBean addDetailedInvoiceDetails(InvoiceBean bb) throws Exception {
+    Connection con = null;
+    try {
+        log.info("InvoiceService : Invoice file started");
+        if (bb == null) {
+            throw new IllegalArgumentException("Invoice details is empty.");
+        }
+        con = db.getconnection();
+        TransactionManager.begin(con);
+        InvoiceBean existingBean = nDao.getAttachDetails(con, bb);
+        if (existingBean != null) {
+            log.error("Already attached. invfaid : {}",
+                    existingBean.getInvfaid());
+            TransactionManager.rollback(con);
+            throw new IllegalArgumentException(
+                    "Already attached file for this invoice. invfaid : "
+                            + existingBean.getInvfaid());
+        }
+        InvoiceBean result = nDao.addDetailedInvoiceDetails(con, bb);
+        if (result == null) {
+           TransactionManager.rollback(con);
+            throw new RuntimeException("Failed to upload the file.");
+        }
+        TransactionManager.commit(con);
+        log.info("Price List created successfully. invfaid : {}",
+                result.getInvfaid());
+        return result;
+    } catch (Exception e) {
+        log.error("Exception in create invoice file attach()", e);
+        TransactionManager.rollback(con);
+        throw e;
+    } finally {
+        TransactionManager.end(con);
+        db.closeConnection(con);
+        log.info("InvoiceService : create invoice file attach completed");
+    }
+}
+
+public List<InvoiceBean> getInvoiceFileDetilQureidBased(InvoiceBean bb) {
+    Connection con = null;
+   try {
+        con = db.getconnection();
+        TransactionManager.begin(con);
+        List<InvoiceBean> list =
+        		nDao.getInvoiceFileDetilQureidBased(con,bb);
+        TransactionManager.commit(con);
+        return list;
+    } catch (Exception e) {
+        TransactionManager.rollback(con);
+        return null;
+    } finally {
+        TransactionManager.end(con);
+        db.closeConnection(con);
+    }
+}
+
 }

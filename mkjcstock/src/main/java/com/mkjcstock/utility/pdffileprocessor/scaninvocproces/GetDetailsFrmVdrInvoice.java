@@ -25,11 +25,15 @@ public class GetDetailsFrmVdrInvoice extends HttpServlet {
 	private static final long serialVersionUID = 1L;
 	private static final String UPLOAD_DIR = "/opt/stockerp/invoicecopy/";
 	private static final String TESSDATA_PATH = "/usr/share/tesseract-ocr/5/tessdata";
-
+	
 	@Override
 	protected void doGet(HttpServletRequest request, HttpServletResponse response)
 			throws ServletException, IOException {
-		System.out.println("=== GetDetailsFrmVdrInvoice servlet called ===");
+		String gstPercentage = "";
+		String cgstPercentage = "0";
+		String sgstPercentage = "0";
+		String igstPercentage = "0";
+		//System.out.println("=== GetDetailsFrmVdrInvoice servlet called ===");
 		response.setContentType("application/json");
 		response.setCharacterEncoding("UTF-8");
 
@@ -83,7 +87,7 @@ public class GetDetailsFrmVdrInvoice extends HttpServlet {
 		}
 
 		String fullText = extractedText.toString();
-		System.out.println(fullText + " FULL TEXT IS ");
+//		System.out.println(fullText + " FULL TEXT IS ");
 		String[] lines = fullText.split("\\r?\\n");
 
 		boolean foundItem = false;
@@ -91,7 +95,7 @@ public class GetDetailsFrmVdrInvoice extends HttpServlet {
 		String qty = "";
 		String unit= "";
 		String rate = "";
-		String disc = "0";
+		String disc = "";
 		String amount = "";
 
 		String target = itemName.trim().toLowerCase();
@@ -109,17 +113,64 @@ public class GetDetailsFrmVdrInvoice extends HttpServlet {
 			}
 			String block = blockBuilder.toString();
 
-			System.out.println("========= MATCHED BLOCK =========");
-			System.out.println(block);
-			System.out.println("=================================");
+//			System.out.println("========= MATCHED BLOCK =========");
+//			System.out.println(block);
+//			System.out.println("=================================");
 
+			gstPercentage=extractGST(block);
+//			System.out.println("The extracted GST is "+gstPercentage);
+			cgstPercentage = extractCGST(block);
+			sgstPercentage = extractSGST(block);
+//			igstPercentage = extractIGST(block);
+
+			if ("0".equals(cgstPercentage))
+			    cgstPercentage = extractCGST(fullText);
+
+			if ("0".equals(sgstPercentage))
+			    sgstPercentage = extractSGST(fullText);
+
+//			if ("0".equals(igstPercentage))
+//			    igstPercentage = extractIGST(fullText);
+			
+			
+			//---------------------------
+			//search GST on inside the block
+			//----------------------------
+			
+			// Calculate Total GST
+			if (!"0".equals(igstPercentage)) {
+			    gstPercentage = igstPercentage;
+			}
+			else if (!"0".equals(cgstPercentage)
+			      && !"0".equals(sgstPercentage)) {
+			    gstPercentage = String.valueOf(
+			            Double.parseDouble(cgstPercentage)
+			          + Double.parseDouble(sgstPercentage));
+			}
+						
+			Matcher igstMatcher = Pattern.compile(
+			        "IGST\\s*[:@=-]?\\s*(\\d{1,2}(?:\\.\\d+)?)\\s*%",
+			        Pattern.CASE_INSENSITIVE).matcher(block);
+
+			if (igstMatcher.find()) {
+			    igstPercentage = igstMatcher.group(1);
+			}
+		
+			//--------------------------
+			// DISCOUNT
+			//--------------------------
+			disc = extractDiscount(block);
+
+			if ("0".equals(disc)) {
+			    disc = extractDiscount(fullText);
+			}
+			
 			// -------------------------
 			// HSN
 			// -------------------------
 
 			Matcher hsnMatcher = Pattern.compile("(?:HSN|SAC|HSN/SAC|HSN CODE|HSNCODE)\\s*:?\\s*(\\d{4,10})", Pattern.CASE_INSENSITIVE)
 					.matcher(block);
-
 			if (hsnMatcher.find()) {
 				hsn = hsnMatcher.group(1);
 			}
@@ -142,7 +193,6 @@ public class GetDetailsFrmVdrInvoice extends HttpServlet {
 				    "\\b(\\d+)\\s*(?:per|\\/)?\\s*(NOS\\.?|NO\\.?|PCS|KGS|KG|LTR|BOX|MTRS|MTR|L|FT|M|G)\\b", 
 				    Pattern.CASE_INSENSITIVE
 				).matcher(block);
-
 				if (unitMatcher.find()) {
 				    unit = unitMatcher.group(2); // Group 2 still safely extracts just the unit alphabets
 				}
@@ -150,41 +200,192 @@ public class GetDetailsFrmVdrInvoice extends HttpServlet {
 			// -------------------------
 			// Money values
 			// -------------------------
-
-			Matcher moneyMatcher = Pattern.compile("(?:Rs\\.?\\s*)?([\\d,]+(?:\\.\\d{2})?)").matcher(block);
-
-			java.util.List<String> values = new java.util.ArrayList<>();
-
-			while (moneyMatcher.find()) {
-				values.add(moneyMatcher.group(1));
+				Matcher moneyMatcher = Pattern.compile("([\\d,]+\\.\\d{2})").matcher(block);
+				java.util.List<String> values = new java.util.ArrayList<>();
+				while (moneyMatcher.find()) {
+					values.add(moneyMatcher.group(1));
+				}
+				if (values.size() >= 2) {
+					rate = values.get(0);
+					amount = values.get(1);
+				}
+				break;
 			}
-			if (values.size() >= 2) {
-				rate = values.get(0);
-				amount = values.get(1);
-			}
-			break;
-		}
-
+		
 		if (foundItem) {
-			// Escaping the internal value quotes prevents malformed key-value processing
-			// blocks
+
 			String json = String.format(
-					"{\"found\":true,\"hsn\":\"%s\",\"qty\":\"%s\",\"unit\":\"%s\",\"rate\":\"%s\",\"disc\":\"%s\",\"amount\":\"%s\"}",
-					hsn.trim(), qty.trim(),unit.trim(), "Rs."+rate.trim(), disc.trim(), "Rs."+amount.trim());
+				    "{\"found\":true,"
+				    + "\"hsn\":\"%s\","
+				    + "\"qty\":\"%s\","
+				    + "\"unit\":\"%s\","
+				    + "\"rate\":\"%s\","
+				    + "\"disc\":\"%s\","
+				    + "\"gst\":\"%s\","
+				    + "\"cgst\":\"%s\","
+				    + "\"sgst\":\"%s\","
+				    + "\"igst\":\"%s\","
+				    + "\"amount\":\"%s\"}",
+				    hsn.trim(),
+				    qty.trim(),
+				    unit.trim(),
+				    "Rs." + rate.trim(),
+				    disc.trim(),
+				    gstPercentage.trim(),
+				    cgstPercentage,
+				    sgstPercentage,
+				    igstPercentage.trim(),
+				    "Rs." + amount.trim()
+				);
 
-			response.getWriter().write(json);
-			response.getWriter().flush(); // Forces stream transmission closure immediately
-			return;
+		    response.getWriter().write(json);
+		    response.getWriter().flush();
+		    return;
+
 		} else {
-			// If text search fails to map parameters, output clean JSON array
-			// configurations
-			response.getWriter()
-					.write("{\"found\":false,\"hsn\":\"\",\"qty\":\"\",\"unit\":\"\",\"rate\":\"\",\"disc\":\"0\",\"amount\":\"\"}");
-			response.getWriter().flush();
-			return;
-		}
 
+			response.getWriter().write(
+				    "{\"found\":false,"
+				    + "\"hsn\":\"\","
+				    + "\"qty\":\"\","
+				    + "\"unit\":\"\","
+				    + "\"rate\":\"\","
+				    + "\"disc\":\"0\","
+				    + "\"gst\":\"\","
+				    + "\"igst\":\"\","
+				    + "\"cgst\":\"0\","
+				    + "\"sgst\":\"0\","
+				    + "\"igst\":\"0\","
+				    + "\"amount\":\"\"}"
+			
+				);
+		    response.getWriter().flush();
+		    return;
+		}
+	
 	}
+	
+	private String extractGST(String text) {
+
+	    if (text == null)
+	        return "0";
+
+	    String cgst = "";
+	    String sgst = "";
+	    
+	    // IGST
+	    Matcher igstMatcher = Pattern.compile(
+	            "\\bIGST\\b\\s*(?:@|:|=|-)?\\s*(\\d{1,2}(?:\\.\\d+)?)\\s*%",
+	            Pattern.CASE_INSENSITIVE | Pattern.DOTALL).matcher(text);
+
+	    if (igstMatcher.find()) {
+	        return igstMatcher.group(1);
+	    }
+
+	    // CGST
+	    Matcher cgstMatcher = Pattern.compile(
+	            "\\bCGST\\b.*?(@\\s*)?(\\d{1,2}(?:\\.\\d+)?)\\s*%",
+	            Pattern.CASE_INSENSITIVE | Pattern.DOTALL).matcher(text);
+
+	    if (cgstMatcher.find()) {
+	        cgst = cgstMatcher.group(2);
+	    }
+
+	    // SGST
+	    Matcher sgstMatcher = Pattern.compile(
+	            "\\bSGST\\b.*?(@\\s*)?(\\d{1,2}(?:\\.\\d+)?)\\s*%",
+	            Pattern.CASE_INSENSITIVE | Pattern.DOTALL).matcher(text);
+
+	    if (sgstMatcher.find()) {
+	        sgst = sgstMatcher.group(2);
+	    }
+
+	    // Total GST = CGST + SGST
+	    if (!cgst.isEmpty() && !sgst.isEmpty()) {
+	        double total = Double.parseDouble(cgst) + Double.parseDouble(sgst);
+	      
+	        return String.valueOf(total);
+	    }
+
+	    // GST
+	    Matcher gstMatcher = Pattern.compile(
+	            "\\bGST\\b.*?(@\\s*)?(\\d{1,2}(?:\\.\\d+)?)\\s*%",
+	            Pattern.CASE_INSENSITIVE | Pattern.DOTALL).matcher(text);
+
+	    if (gstMatcher.find()) {
+	        return gstMatcher.group(2);
+	    }
+
+	    // OCR fallback
+	    Matcher percentMatcher = Pattern.compile(
+	            "\\b(3|5|12|18|28)\\s*%",
+	            Pattern.CASE_INSENSITIVE).matcher(text);
+
+	    if (percentMatcher.find()) {
+	        return percentMatcher.group(1);
+	    }
+
+	    return "0";
+	}
+	
+	private String extractDiscount(String text) {
+
+	    if (text == null)
+	        return "0";
+
+	    // Discount percentage
+	    Matcher percentMatcher = Pattern.compile(
+	            "(?:DISCOUNT|DISC\\.?|TRADE\\s+DISCOUNT)\\s*[:@=-]?\\s*(\\d+(?:\\.\\d+)?)\\s*%",
+	            Pattern.CASE_INSENSITIVE)
+	            .matcher(text);
+
+	    if (percentMatcher.find()) {
+	        return percentMatcher.group(1) + "%";
+	    }
+
+	    // Discount amount
+	    Matcher amountMatcher = Pattern.compile(
+	            "(?:DISCOUNT|DISC\\.?|LESS|TRADE\\s+DISCOUNT)\\s*[:@=-]?\\s*([\\d,]+\\.\\d{2})",
+	            Pattern.CASE_INSENSITIVE)
+	            .matcher(text);
+	    if (amountMatcher.find()) {
+	        return "Rs." + amountMatcher.group(1);
+	    }
+	    return "0";
+	}
+	
+	private String extractCGST(String text) {
+
+	    if (text == null)
+	        return "0";
+
+	    Matcher m = Pattern.compile(
+	            "CGST\\s*[:@=-]?\\s*(\\d{1,2}(?:\\.\\d+)?)\\s*%",
+	            Pattern.CASE_INSENSITIVE)
+	            .matcher(text);
+	    return m.find() ? m.group(1) : "0";
+	}
+	private String extractSGST(String text) {
+
+	    if (text == null)
+	        return "0";
+	    Matcher m = Pattern.compile(
+	            "SGST\\s*[:@=-]?\\s*(\\d{1,2}(?:\\.\\d+)?)\\s*%",
+	            Pattern.CASE_INSENSITIVE)
+	            .matcher(text);
+	    return m.find() ? m.group(1) : "0";
+	}
+	/*
+	 * private String extractIGST(String text) {
+	 * 
+	 * if (text == null) return "0";
+	 * 
+	 * Matcher m = Pattern.compile(
+	 * "IGST\\s*[:@=-]?\\s*(\\d{1,2}(?:\\.\\d+)?)\\s*%", Pattern.CASE_INSENSITIVE)
+	 * .matcher(text);
+	 * 
+	 * return m.find() ? m.group(1) : "0"; }
+	 */
 }
 /*
  * Generate a complete enterprise-grade GetDetailsFrmVdrInvoice.java(single

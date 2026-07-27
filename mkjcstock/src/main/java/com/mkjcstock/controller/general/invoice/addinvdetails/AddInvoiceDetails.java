@@ -17,6 +17,8 @@ import org.apache.logging.log4j.Logger;
 
 import com.mkjcstock.bean.invoice.InvoiceBean;
 import com.mkjcstock.service.invoice.InvoiceService;
+import com.mkjcstock.utility.amount.getamtnumbers.GetNumbersFrmtParser;
+
 
 @WebServlet("/AddInvoiceDetails")
 @MultipartConfig
@@ -37,11 +39,13 @@ public class AddInvoiceDetails extends HttpServlet {
 			username = (String) session.getAttribute("username");
 		}
 		try {
-						
+			String hsnID;	
+			String GSTid;
 			String acadid=request.getParameter("gacadid");
 			String depid=request.getParameter("gdepid");
 			String qureid=request.getParameter("gqureid");
 			String genitemid=request.getParameter("ggenitemid");
+			String qupreid=request.getParameter("gqupreid");
 			String invoiceno=request.getParameter("ginvoiceno");
 			String invhsn = request.getParameter("ginvhsn");
 			String invqty = request.getParameter("ginvqty");
@@ -49,6 +53,8 @@ public class AddInvoiceDetails extends HttpServlet {
 			String ginvrate = request.getParameter("ginvrate");
 			String ginvdiscount=request.getParameter("ginvdiscount");
 			String ginvtotal=request.getParameter("ginvtotal");
+			String gstpercentage=request.getParameter("ginvgst");
+			String igstpercentage=request.getParameter("ginvigst");
 			
 			if (acadid == null || acadid.trim().isEmpty()) {
 				request.getSession().setAttribute("errorMessage", "Select proper academic year.");
@@ -111,21 +117,37 @@ public class AddInvoiceDetails extends HttpServlet {
 				return;
 			}
 			
+			if (gstpercentage == null || gstpercentage.trim().isEmpty()) {
+				request.getSession().setAttribute("errorMessage", "GST is missing and try again");
+				dispatcher.forward(request, response);
+				return;
+			}
+			
+			if (igstpercentage == null || igstpercentage.trim().isEmpty()) {
+				request.getSession().setAttribute("errorMessage", "I-GST is missing and try again");
+				dispatcher.forward(request, response);
+				return;
+			}
+			
 			InvoiceBean bean = new InvoiceBean();
-							
 			bean.setAcadid(acadid);
 			bean.setDepid(depid);
 			bean.setQureid(qureid);
 			bean.setGenitemid(genitemid);
+			bean.setQupreid(qupreid);
 			bean.setInvoiceno(invoiceno);
 			bean.setInvhsn(invhsn);
 			bean.setInvqty(invqty);
 			bean.setInvunit(invunit);
-			bean.setInvrate(ginvrate);
-			bean.setInvdiscount(ginvdiscount);
-			bean.setInvamount(ginvtotal);
-					bean.setUsername(username);
+			bean.setGstpercentage(gstpercentage);
+			bean.setIgstpercentage(igstpercentage);
+			bean.setInvrate(GetNumbersFrmtParser.extractAndParseAmount(ginvrate));
+			bean.setInvdiscount(GetNumbersFrmtParser.extractAndParseAmount(ginvdiscount));
+			bean.setInvamount(GetNumbersFrmtParser.extractAndParseAmount(ginvtotal));
+			bean.setUsername(username);
 			bean.setStatus("active");
+			
+			System.out.println("The generic item id is "+genitemid);
 			
 			InvoiceService is=new InvoiceService();
 			List<InvoiceBean> invoiceBean = is.getInvoiceFileDetilQureidBased(bean);
@@ -145,8 +167,31 @@ public class AddInvoiceDetails extends HttpServlet {
 			//do set here on db to save the records
 			System.out.println("the invfaid "+bean.getInvfaid());
 			System.out.println("the vdrid "+bean.getVdrid());
+					
+			//add Item based HSN details and gst details
 			
+			InvoiceService serviceHSN = new InvoiceService();
+			InvoiceBean hsnResult=serviceHSN.addHSNDetailedInvoiceDetails(bean);
+			if(hsnResult.getHsnid() ==null) {
+				request.getSession().setAttribute("errorMessage","HSN Details not saved.");
+				dispatcher.forward(request, response);
+				return;
+			}
 			
+			hsnID=hsnResult.getHsnid();
+			bean.setHsnid(hsnID);
+			
+			InvoiceService serviceGSTRate = new InvoiceService();
+			InvoiceBean GSTRateResult=serviceGSTRate.addGSTRateDetailedInvoiceDetails(bean);
+			if(GSTRateResult.getGstid() ==null) {
+				request.getSession().setAttribute("errorMessage","GST Rate Details not saved.");
+				dispatcher.forward(request, response);
+				return;
+			}
+			
+			GSTid=hsnResult.getGstid();
+			bean.setGstid(GSTid);
+					
 			InvoiceService service = new InvoiceService();
 			InvoiceBean result = service.addDetailedInvoiceDetails(bean);
 			if (result == null) {

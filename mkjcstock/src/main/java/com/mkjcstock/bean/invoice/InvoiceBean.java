@@ -9,6 +9,7 @@ private String depcode;
 private String invoiceno;
 private String quoteregno;
 private String qureid;
+private String qupreid;
 private String vdrid;
 private String businessname;
 private String filename;
@@ -32,10 +33,17 @@ private String gstrate;
 private String hsnid;
 private String hsncode;
 private String gstpercentage;
+private String igstpercentage;
 private String gstid;
 private String genitemid;
 private String invid;
 
+public String getQupreid() {
+	return qupreid;
+}
+public void setQupreid(String qupreid) {
+	this.qupreid = qupreid;
+}
 public String getTotalamount() {
 	return totalamount;
 }
@@ -215,6 +223,12 @@ public String getGstpercentage() {
 }
 public void setGstpercentage(String gstpercentage) {
 	this.gstpercentage = gstpercentage;
+}
+public String getIgstpercentage() {
+	return igstpercentage;
+}
+public void setIgstpercentage(String igstpercentage) {
+	this.igstpercentage = igstpercentage;
 }
 public String getGstid() {
 	return gstid;

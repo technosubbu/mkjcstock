@@ -11,9 +11,7 @@ import java.util.List;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
-import com.mkjcstock.bean.general.accounts.vendorprofile.VendorProfileBean;
 import com.mkjcstock.bean.invoice.InvoiceBean;
-import com.mkjcstock.bean.pricelist.plcomparison.PLComparisonBean;
 import com.mkjcstock.dao.connection.basedao.BaseDAO;
 
 public class InvoiceDao extends BaseDAO  {
@@ -462,8 +460,8 @@ public class InvoiceDao extends BaseDAO  {
 		PreparedStatement ps = null;
 		ResultSet rs = null;
 		String sql = "insert into invoicedetails(acadid,depid,qureid,genitemid,"
-				+ "vdrid,invfaid,gstid,rate,hsnid,quantity,unit,discount,totalamount,gstrate,username,description,status,createdat)"
-				+ " values(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,now())";
+				+ "vdrid,invfaid,gstid,rate,hsnid,quantity,unit,discount,totalamount,gstrate,username,description,status,createdat,igst)"
+				+ " values(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,now(),?)";
 		try {
 			log.info("InvoiceDao : Insert started");
 			ps = con.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS);
@@ -484,13 +482,14 @@ public class InvoiceDao extends BaseDAO  {
 			ps.setString(15, bb.getUsername());
 			ps.setString(16, bb.getDescription());
 			ps.setString(17, bb.getStatus());
+			ps.setString(18, bb.getIgstpercentage());
 			int rows = ps.executeUpdate();
 			if (rows > 0) {
 				createdBean = bb;
 				rs = ps.getGeneratedKeys();
 				if (rs.next()) {
 					createdBean.setInvid(rs.getString(1));
-					log.info("Generated Invfaid : {}", createdBean.getInvfaid());
+					log.info("Generated Invid : {}", createdBean.getInvid());
 				}
 			}
 		} catch (SQLException e) {
@@ -504,4 +503,145 @@ public class InvoiceDao extends BaseDAO  {
 		return createdBean;
 	}
 	
-}
+	public InvoiceBean getVendorInvoiceFileDetails(Connection con, InvoiceBean bb) {
+		InvoiceBean bean = null;
+		PreparedStatement ps = null;
+		ResultSet rs = null;
+		String sql = "SELECT invid from invoicedetails WHERE acadid=? and depid=? and "
+				+ "qureid=? and vdrid=? and genitemid=?";
+		try {
+			ps = con.prepareStatement(sql);
+			ps.setString(1, bb.getAcadid());
+			ps.setString(2, bb.getDepid());
+			ps.setString(3, bb.getQureid());
+			ps.setString(4, bb.getVdrid());
+			ps.setString(5, bb.getGenitemid());
+			rs = ps.executeQuery();
+			if (rs.next()) {
+				bean = new InvoiceBean();
+				bean.setInvid(rs.getString("invid"));
+			}
+		} catch (Exception e) {
+			e.printStackTrace();
+		} finally {
+			close(rs);
+			close(ps);
+		}
+		return bean;
+	}
+	
+	public InvoiceBean getItemHSNDetails(Connection con, InvoiceBean bb) {
+		InvoiceBean bean = null;
+		PreparedStatement ps = null;
+		ResultSet rs = null;
+		String sql = "SELECT hsnid from hsndetails WHERE genitemid=? and hsncode=?";
+		try {
+			ps = con.prepareStatement(sql);
+			ps.setString(1, bb.getGenitemid());
+			ps.setString(2, bb.getHsncode());
+			rs = ps.executeQuery();
+			if (rs.next()) {
+				bean = new InvoiceBean();
+				bean.setHsnid(rs.getString("hsnid"));
+			}
+		} catch (Exception e) {
+			e.printStackTrace();
+		} finally {
+			close(rs);
+			close(ps);
+		}
+		return bean;
+	}
+		
+	public InvoiceBean addGenItemHSNDetails(Connection con, InvoiceBean bb) throws SQLException {
+		InvoiceBean createdBean = null;
+		PreparedStatement ps = null;
+		ResultSet rs = null;
+		String sql = "insert into hsndetails(genitemid,hsncode,username,description,status,createdat)"
+				+ " values(?,?,?,?,?,now())";
+		try {
+			log.info("InvoiceDao : HSN Insert started");
+			ps = con.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS);
+			ps.setString(1, bb.getGenitemid());
+			ps.setString(2, bb.getInvhsn());
+			ps.setString(3, bb.getUsername());
+			ps.setString(4, bb.getDescription());
+			ps.setString(5, bb.getStatus());
+			int rows = ps.executeUpdate();
+			if (rows > 0) {
+				createdBean = bb;
+				rs = ps.getGeneratedKeys();
+				if (rs.next()) {
+					createdBean.setHsnid(rs.getString(1));
+					log.info("Generated hsnid : {}", createdBean.getHsnid());
+					}
+			}
+		} catch (SQLException e) {
+			log.error("Exception in Invfaid attachment. create()", e);
+			throw e;
+		} finally {
+			close(rs);
+			close(ps);
+			log.info("InvoiceDao : Insert completed");
+		}
+		return createdBean;
+	}
+	
+	public InvoiceBean getItemGSTRateDetails(Connection con, InvoiceBean bb) {
+		InvoiceBean bean = null;
+		PreparedStatement ps = null;
+		ResultSet rs = null;
+		String sql = "SELECT gstid from gstdetails WHERE genitemid=? and gstpercentage=?";
+		try {
+			ps = con.prepareStatement(sql);
+			ps.setString(1, bb.getGenitemid());
+			ps.setString(2, bb.getGstpercentage());
+			rs = ps.executeQuery();
+			if (rs.next()) {
+				bean = new InvoiceBean();
+				bean.setGstid(rs.getString("gstid"));
+			}
+		} catch (Exception e) {
+			e.printStackTrace();
+		} finally {
+			close(rs);
+			close(ps);
+		}
+		return bean;
+	}
+	
+	public InvoiceBean addGenGSTRateDetails(Connection con, InvoiceBean bb) throws SQLException {
+		InvoiceBean createdBean = null;
+		PreparedStatement ps = null;
+		ResultSet rs = null;
+		String sql = "insert into gstdetails(genitemid,gstpercentage,username,description,status,createdat)"
+				+ " values(?,?,?,?,?,now())";
+		try {
+			log.info("InvoiceDao : GST Percentage Insertion started");
+			ps = con.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS);
+			ps.setString(1, bb.getGenitemid());
+			ps.setString(2, bb.getGstpercentage());
+			ps.setString(3, bb.getUsername());
+			ps.setString(4, bb.getDescription());
+			ps.setString(5, bb.getStatus());
+			int rows = ps.executeUpdate();
+			if (rows > 0) {
+				createdBean = bb;
+				rs = ps.getGeneratedKeys();
+				if (rs.next()) {
+					createdBean.setGstid(rs.getString(1));
+					log.info("Generated gstid : {}", createdBean.getHsnid());
+					}
+			}
+		} catch (SQLException e) {
+			log.error("Exception in gstid attachment. create()", e);
+			throw e;
+		} finally {
+			close(rs);
+			close(ps);
+			log.info("InvoiceDao : GST Percentage Insertion completed");
+		}
+		return createdBean;
+	}
+	
+	}

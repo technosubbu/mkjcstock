@@ -6,9 +6,7 @@ import java.util.List;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
-import com.mkjcstock.bean.general.accounts.vendorprofile.VendorProfileBean;
 import com.mkjcstock.bean.invoice.InvoiceBean;
-import com.mkjcstock.bean.pricelist.plcomparison.PLComparisonBean;
 import com.mkjcstock.dao.connection.DBConnection;
 
 import com.mkjcstock.dao.connection.Manager.transaction.TransactionManager;
@@ -164,6 +162,62 @@ public InvoiceBean addDetailedInvoiceDetails(InvoiceBean bb) throws Exception {
         }
         con = db.getconnection();
         TransactionManager.begin(con);
+        InvoiceBean existingBean = nDao.getVendorInvoiceFileDetails(con, bb);
+        if (existingBean != null) {
+            log.error("Already attached. invid : {}",
+                    existingBean.getInvfaid());
+            TransactionManager.rollback(con);
+            throw new IllegalArgumentException(
+                    "Already attached file for this invoice. invid : "
+                            + existingBean.getInvfaid());
+        }
+        InvoiceBean result = nDao.addDetailedInvoiceDetails(con, bb);
+        if (result == null) {
+           TransactionManager.rollback(con);
+            throw new RuntimeException("Failed to create the record.");
+        }
+        TransactionManager.commit(con);
+        log.info("Price List created successfully. invid : {}",
+                result.getInvfaid());
+        return result;
+    } catch (Exception e) {
+        log.error("Exception in create invoice file detils", e);
+        TransactionManager.rollback(con);
+        throw e;
+    } finally {
+        TransactionManager.end(con);
+        db.closeConnection(con);
+        log.info("InvoiceService : create invoice file attach completed");
+    }
+}
+
+public List<InvoiceBean> getInvoiceFileDetilQureidBased(InvoiceBean bb) {
+    Connection con = null;
+   try {
+        con = db.getconnection();
+        TransactionManager.begin(con);
+        List<InvoiceBean> list =
+        		nDao.getInvoiceFileDetilQureidBased(con,bb);
+        TransactionManager.commit(con);
+        return list;
+    } catch (Exception e) {
+        TransactionManager.rollback(con);
+        return null;
+    } finally {
+        TransactionManager.end(con);
+        db.closeConnection(con);
+    }
+}
+
+public InvoiceBean getVendorInvoiceFileDetails(InvoiceBean bb) throws Exception {
+    Connection con = null;
+    try {
+        log.info("InvoiceService : Invoice file started");
+        if (bb == null) {
+            throw new IllegalArgumentException("Invoice details is empty.");
+        }
+        con = db.getconnection();
+        TransactionManager.begin(con);
         InvoiceBean existingBean = nDao.getAttachDetails(con, bb);
         if (existingBean != null) {
             log.error("Already attached. invfaid : {}",
@@ -193,21 +247,79 @@ public InvoiceBean addDetailedInvoiceDetails(InvoiceBean bb) throws Exception {
     }
 }
 
-public List<InvoiceBean> getInvoiceFileDetilQureidBased(InvoiceBean bb) {
+public InvoiceBean addHSNDetailedInvoiceDetails(InvoiceBean bb) throws Exception {
     Connection con = null;
-   try {
+    try {
+        log.info("InvoiceService : HSN Details Maintained has been started");
+        if (bb == null) {
+            throw new IllegalArgumentException("HSN details is empty.");
+        }
         con = db.getconnection();
         TransactionManager.begin(con);
-        List<InvoiceBean> list =
-        		nDao.getInvoiceFileDetilQureidBased(con,bb);
+        InvoiceBean existingBean = nDao.getItemHSNDetails(con, bb);
+        if (existingBean != null) {
+            log.error("Already attached. hsnid : {}",
+                    existingBean.getHsnid());
+            TransactionManager.rollback(con);
+            throw new IllegalArgumentException(
+                    "Already attached file for this invoice. hsnid : "
+                            + existingBean.getHsnid());
+        }
+        InvoiceBean result = nDao.addGenItemHSNDetails(con, bb);
+        if (result == null) {
+           TransactionManager.rollback(con);
+            throw new RuntimeException("Failed to create the record.");
+        }
         TransactionManager.commit(con);
-        return list;
+        log.info("Price List created successfully. Hsnid : {}",
+                result.getHsnid());
+        return result;
     } catch (Exception e) {
+        log.error("Exception in create invoice file detils", e);
         TransactionManager.rollback(con);
-        return null;
+        throw e;
     } finally {
         TransactionManager.end(con);
         db.closeConnection(con);
+        log.info("InvoiceService : create invoice file attach completed");
+    }
+}
+
+public InvoiceBean addGSTRateDetailedInvoiceDetails(InvoiceBean bb) throws Exception {
+    Connection con = null;
+    try {
+        log.info("InvoiceService : GST Rate Details Maintained has been started");
+        if (bb == null) {
+            throw new IllegalArgumentException("GST Rate details is empty.");
+        }
+        con = db.getconnection();
+        TransactionManager.begin(con);
+        InvoiceBean existingBean = nDao.getItemGSTRateDetails(con, bb);
+        if (existingBean != null) {
+            log.error("Already attached. gstid : {}",
+                    existingBean.getGstid());
+            TransactionManager.rollback(con);
+            throw new IllegalArgumentException(
+                    "Already attached file for this invoice. hsnid : "
+                            + existingBean.getGstid());
+        }
+        InvoiceBean result = nDao.addGenGSTRateDetails(con, bb);
+        if (result == null) {
+           TransactionManager.rollback(con);
+            throw new RuntimeException("Failed to create the record.");
+        }
+        TransactionManager.commit(con);
+        log.info("Price List created successfully. gstid : {}",
+                result.getGstid());
+        return result;
+    } catch (Exception e) {
+        log.error("Exception in create invoice file detils", e);
+        TransactionManager.rollback(con);
+        throw e;
+    } finally {
+        TransactionManager.end(con);
+        db.closeConnection(con);
+        log.info("InvoiceService : create invoice file attach completed");
     }
 }
 

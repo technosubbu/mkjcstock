@@ -103,14 +103,16 @@ status varchar(30),foreign key(acadid) references academicyear(acadid),
 foreign key(depid) references departmenttype(depid),foreign key(qureid) references quotationregister(qureid),
 foreign key(vdrid) references vendorprofile(vdrid));
 
-create table hsndetails(hsnid int(8)primary key auto_increment not null,genitemid int(8),hsncode varchar(300),description varchar(300),
-status varchar(100), foreign key(genitemid) references genericitem(genitemid));
+create table hsndetails(hsnid int(8)primary key auto_increment not null,genitemid int(8),hsncode varchar(300),
+description varchar(300),username varchar(100),createdat datetime,status varchar(100), 
+foreign key(genitemid) references genericitem(genitemid));
 
-create table gstdetails(gstid int(8)primary key auto_increment not null,genitemid int(8),gstpercentage int(8),description varchar(300),
+create table gstdetails(gstid int(8)primary key auto_increment not null,genitemid int(8),gstpercentage int(8),
+description varchar(300),username varchar(100),createdat datetime,
 status varchar(100),foreign key(genitemid) references genericitem(genitemid));
 
 create table invoicedetails(invid bigint(10)primary key auto_increment not null, acadid int(3),
-depid int(3), qureid int(3),genitemid int(8),vdrid int(8),invfaid int(8),gstid int(8),rate double(19,2),
+depid int(3), qureid int(3),genitemid int(8),vdrid int(8),invfaid int(8),gstid int(8),igst double(19,2),rate double(19,2),
 hsnid int(8),quantity double(19,2),unit varchar(30),discount double(19,2),totalamount double(19,2),
 gstrate double(19,2),username varchar(100),description varchar(300),status varchar(30),createdat datetime,foreign key(acadid) references academicyear(acadid),
 foreign key(genitemid) references genericitem(genitemid),foreign key(depid) references departmenttype(depid),

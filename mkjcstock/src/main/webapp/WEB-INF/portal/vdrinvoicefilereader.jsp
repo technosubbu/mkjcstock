@@ -255,7 +255,7 @@ table {
 					<h3 class="card-title">
 						<b>Vendor's Invoice reader</b>
 					</h3>
-					
+
 				</div>
 
 			</div>
@@ -343,7 +343,7 @@ table {
 											class="form-control getgenitembasedprop" id="plgenitemva"
 											name="plgenitemva" required>
 											<option value="">Select Any One</option>
-											
+
 										</select>
 									</div>
 								</div>
@@ -363,29 +363,30 @@ table {
 
 										<div class="col-4">
 											<div class="form-group p-0">
-											
-											<input type="hidden" id="hfilename" name="hfilename" value="">
-											
-												<label for="getinvoiceno">Invoice Number (MKJC)</label> <input
-													type="text" class="form-control" id="getinvoiceno" name="getinvoiceno"
+
+												<input type="hidden" id="hfilename" name="hfilename"
+													value=""> <label for="getinvoiceno">Invoice
+													Number (MKJC)</label> <input type="text" class="form-control"
+													id="getinvoiceno" name="getinvoiceno"
 													style="font-weight: bold; color: red; font-size: 18px;"
 													readonly value="">
 											</div>
 										</div>
 										<div class="col-8">
 											<div class="form-group">
-												<label for="vendname">Vendor Name</label> <input
-													type="text" class="form-control" id="vendname" name="vendname"
-													readonly value="">
+												<label for="vendname">Vendor Name</label> <input type="text"
+													class="form-control" id="vendname" name="vendname" readonly
+													value="">
 											</div>
 										</div>
 									</div>
-									
+
 									<div class="row">
-								<iframe id="pdfFrame" style="width: 100%; height: 600px; border: none;"></iframe>
-												
+										<iframe id="pdfFrame"
+											style="width: 100%; height: 600px; border: none;"></iframe>
+
 									</div>
-									
+
 								</div>
 							</div>
 						</div>
@@ -397,45 +398,118 @@ table {
 								</div>
 								<div class="card-body">
 									<div class="row">
-									
-							<div class="col-12">
-								<div class="card">
-									<div class="card-header">Invoice Specification</div>
 
-									<div class="card-body" id="propertyContainer">
-										<!-- Properties will be loaded here -->
-									</div>
-							<div class="card-footer">
-										<input type="submit" class="btn btn-success ml-8"
-										value="Add Specification" onclick="addinvoicddetails()">
-									</div>
-								</div>
-							</div>
-							
-							</div>
-							<div class="row">
-							<div class="col-12">
-								<div class="card">
-									<div class="card-header">Invoice</div>
+										<div class="col-12">
+											<div class="card collapsed-card">
+												<div class="card-header">
+													<div class="card-title">Gen. Item Specification</div>
+													<div class="card-tools">
 
-									<div class="card-body" id="invoiceContainer">
-										<!-- Properties will be loaded here -->
+														<button type="button" class="btn btn-tool"
+															data-card-widget="maximize">
+															<i class="fas fa-expand"></i>
+														</button>
+
+
+														<button type="button" class="btn btn-tool"
+															data-card-widget="collapse">
+															<i class="fas fa-plus"></i>
+														</button>
+
+
+														<button type="button" class="btn btn-tool"
+															data-card-widget="remove">
+															<i class="fas fa-times"></i>
+														</button>
+													</div>
+												</div>
+
+												<div class="card-body" id="propertyContainer">
+													<!-- Properties will be loaded here -->
+												</div>
+												<div class="card-footer">
+													<input type="submit" class="btn btn-success ml-8"
+														value="Add Specification" onclick="addinvoicddetails()">
+												</div>
+											</div>
+										</div>
+
 									</div>
-									
-									<div class="card-footer">
-										<input type="submit" class="btn btn-success ml-8"
-										value="Add Rate Details" onclick="addinvoicdetails()">
+									<div class="row">
+										<div class="col-12">
+											<div class="card collapsed-card">
+												<div class="card-header">
+													<div class="card-title">Amount Details</div>
+
+													<div class="card-tools">
+														<button type="button" class="btn btn-tool"
+															data-card-widget="maximize">
+															<i class="fas fa-expand"></i>
+														</button>
+														<button type="button" class="btn btn-tool"
+															data-card-widget="collapse">
+															<i class="fas fa-plus"></i>
+														</button>
+														<button type="button" class="btn btn-tool"
+															data-card-widget="remove">
+															<i class="fas fa-times"></i>
+														</button>
+													</div>
+												</div>
+
+												<div class="card-body" id="invoiceContainer">
+													<!-- Properties will be loaded here -->
+												</div>
+												<div class="card-footer">
+													<input type="submit" class="btn btn-success ml-8"
+														value="Add Rate Details" onclick="addinvoicdetails()">
+												</div>
+
+											</div>
+										</div>
 									</div>
 
-								</div>
-							</div>
-							</div>
-									
+									<div class="row">
+										<div class="col-12">
+											<div class="card collapsed-card">
+												<div class="card-header">
+													<div class="card-title">Serial Nos.</div>
+
+													<div class="card-tools">
+
+														<button type="button" class="btn btn-tool"
+															data-card-widget="maximize">
+															<i class="fas fa-expand"></i>
+														</button>
+														<button type="button" class="btn btn-tool"
+															data-card-widget="collapse">
+															<i class="fas fa-plus"></i>
+														</button>
+														<button type="button" class="btn btn-tool"
+															data-card-widget="remove">
+															<i class="fas fa-times"></i>
+														</button>
+													</div>
+												</div>
+												<div class="card-body" id="serialnoContainer">
+													<div class="card-body">
+														<label for="serialNos">Serial Nos.</label>
+														<textarea id="serialNos" class="form-control" rows="5"
+															placeholder="Serial Numbers (comma separated)"></textarea>
+													</div>
+												</div>
+												<div class="card-footer">
+													<input type="submit" class="btn btn-success ml-8"
+														value="Add Serial Nos." onclick="addserialnos()">
+												</div>
+											</div>
+										</div>
+									</div>
 								</div>
 							</div>
 						</div>
 					</div>
-					
+
 				</div>
 
 				<!-- <div class="card-footer justify-content-between">

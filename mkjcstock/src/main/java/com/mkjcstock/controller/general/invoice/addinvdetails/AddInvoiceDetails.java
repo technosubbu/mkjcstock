@@ -39,8 +39,6 @@ public class AddInvoiceDetails extends HttpServlet {
 			username = (String) session.getAttribute("username");
 		}
 		try {
-			String hsnID;	
-			String GSTid;
 			String acadid=request.getParameter("gacadid");
 			String depid=request.getParameter("gdepid");
 			String qureid=request.getParameter("gqureid");
@@ -147,8 +145,6 @@ public class AddInvoiceDetails extends HttpServlet {
 			bean.setUsername(username);
 			bean.setStatus("active");
 			
-			System.out.println("The generic item id is "+genitemid);
-			
 			InvoiceService is=new InvoiceService();
 			List<InvoiceBean> invoiceBean = is.getInvoiceFileDetilQureidBased(bean);
 
@@ -164,48 +160,59 @@ public class AddInvoiceDetails extends HttpServlet {
 
 			bean.setInvfaid(invoice.getInvfaid());
 			bean.setVdrid(invoice.getVdrid());
-			//do set here on db to save the records
-			System.out.println("the invfaid "+bean.getInvfaid());
-			System.out.println("the vdrid "+bean.getVdrid());
-					
-			//add Item based HSN details and gst details
-			
+						
+			// Add HSN Details
 			InvoiceService serviceHSN = new InvoiceService();
-			InvoiceBean hsnResult=serviceHSN.addHSNDetailedInvoiceDetails(bean);
-			if(hsnResult.getHsnid() ==null) {
-				request.getSession().setAttribute("errorMessage","HSN Details not saved.");
-				dispatcher.forward(request, response);
-				return;
-			}
+			InvoiceBean hsnResult = serviceHSN.addHSNDetailedInvoiceDetails(bean);
+			String control=hsnResult.getHsnid();
+			System.out.println("got hsn id is "+control);
 			
-			hsnID=hsnResult.getHsnid();
-			bean.setHsnid(hsnID);
-			
-			InvoiceService serviceGSTRate = new InvoiceService();
-			InvoiceBean GSTRateResult=serviceGSTRate.addGSTRateDetailedInvoiceDetails(bean);
-			if(GSTRateResult.getGstid() ==null) {
-				request.getSession().setAttribute("errorMessage","GST Rate Details not saved.");
-				dispatcher.forward(request, response);
-				return;
-			}
-			
-			GSTid=hsnResult.getGstid();
-			bean.setGstid(GSTid);
-					
-			InvoiceService service = new InvoiceService();
-			InvoiceBean result = service.addDetailedInvoiceDetails(bean);
-			if (result == null) {
-			    request.getSession().setAttribute(
-			            "errorMessage",
-			            "Quotation price list already exists or could not be saved.");
+			if (hsnResult == null || hsnResult.getHsnid() == null || hsnResult.getHsnid().trim().isEmpty()) {
+			    request.getSession().setAttribute("errorMessage", "HSN Details not saved.");
 			    dispatcher.forward(request, response);
 			    return;
 			}
-				request.getSession().setAttribute(
-			        "successMessage",
-			        "Price list submitted successfully.");
+
+			bean.setHsnid(hsnResult.getHsnid());
+
+			// Add GST Details
+			InvoiceService serviceGSTRate = new InvoiceService();
+			InvoiceBean gstResult = serviceGSTRate.addGSTRateDetailedInvoiceDetails(bean);
+
+			if (gstResult == null || gstResult.getGstid() == null || gstResult.getGstid().trim().isEmpty()) {
+			    request.getSession().setAttribute("errorMessage", "GST Rate Details not saved.");
+			    dispatcher.forward(request, response);
+			    return;
+			}
+
+			bean.setGstid(gstResult.getGstid());
+
+			// Proceed only if both IDs are available
+			if (bean.getHsnid() != null && !bean.getHsnid().trim().isEmpty()
+			        && bean.getGstid() != null && !bean.getGstid().trim().isEmpty()) {
+
+			    InvoiceService service = new InvoiceService();
+			    InvoiceBean result = service.addDetailedInvoiceDetails(bean);
+
+			    if (result == null) {
+			        request.getSession().setAttribute(
+			                "errorMessage",
+			                "Price list already exists or could not be saved.");
+			        dispatcher.forward(request, response);
+			        return;
+			    }
+			    request.getSession().setAttribute(
+			            "successMessage",
+			            "Price list submitted successfully.");
+			    dispatcher.forward(request, response);
+			    return;
+			}
+			// Safety check
+			request.getSession().setAttribute(
+			        "errorMessage",
+			        "Unable to save invoice. HSN ID or GST ID was not generated.");
 			dispatcher.forward(request, response);
-		} catch (IllegalArgumentException e) {
+		}catch (IllegalArgumentException e) {
 			log.warn("Argument Missing on price list data entered: " + e.getMessage(), e);
 			request.getSession().setAttribute("errorMessage", e.getMessage());
 			dispatcher.forward(request, response);
@@ -216,7 +223,5 @@ public class AddInvoiceDetails extends HttpServlet {
 			request.getSession().setAttribute("errorMessage", "An unexpected error occurred. Please contact support.");
 			dispatcher.forward(request, response);
 		}
-
 	}
-
 }

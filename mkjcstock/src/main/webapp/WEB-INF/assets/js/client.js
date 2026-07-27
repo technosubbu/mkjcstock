@@ -8347,10 +8347,17 @@ function loadinvoicepdf(genitemname, filename) {
 				html += '</div>';
 				// Inject the generated input fields into the card-body
 				$("#invoiceContainer").html(html);
+				// Populate Serial Numbers textarea
+				    if (data.serialNos && $.trim(data.serialNos) !== "") {
+				        $("#serialNos").val(data.serialNos.replace(/,/g, "\n"));
+				    } else {
+				        $("#serialNos").val("");
+				    }
 			} else {
 				$("#invoiceContainer").html(
 					'<div class="alert alert-warning m-0"><i class="fa fa-exclamation-triangle"></i> Chosen item name could not be mapped to an entry inside the uploaded invoice file.</div>'
 				);
+				$("#serialNos").val("");
 			}
 		},
 		error: function(xhr, status, error) {
@@ -8371,7 +8378,6 @@ function loadinvoicepdf(genitemname, filename) {
 }
 
 function addinvoicdetails() {
-
 	let acadid = $('#pracayr').val();
 	let depid = $('#prltgetdept').val();
 	let qureid = $('#pllqouteno').val();

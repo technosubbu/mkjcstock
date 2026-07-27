@@ -531,29 +531,38 @@ public class InvoiceDao extends BaseDAO  {
 	}
 	
 	public InvoiceBean getItemHSNDetails(Connection con, InvoiceBean bb) {
-		InvoiceBean bean = null;
-		PreparedStatement ps = null;
-		ResultSet rs = null;
-		String sql = "SELECT hsnid from hsndetails WHERE genitemid=? and hsncode=?";
-		try {
-			ps = con.prepareStatement(sql);
-			ps.setString(1, bb.getGenitemid());
-			ps.setString(2, bb.getHsncode());
-			rs = ps.executeQuery();
-			if (rs.next()) {
-				bean = new InvoiceBean();
-				bean.setHsnid(rs.getString("hsnid"));
-			}
-		} catch (Exception e) {
-			e.printStackTrace();
-		} finally {
-			close(rs);
-			close(ps);
-		}
-		return bean;
+
+	    InvoiceBean bean = null;
+	    PreparedStatement ps = null;
+	    ResultSet rs = null;
+
+	    String sql = "SELECT hsnid FROM hsndetails WHERE genitemid=? AND hsncode=?";
+
+	    try {
+
+	        ps = con.prepareStatement(sql);
+	        ps.setString(1, bb.getGenitemid());
+	        ps.setString(2, bb.getInvhsn());   
+
+	        rs = ps.executeQuery();
+
+	        if (rs.next()) {
+	            bean = new InvoiceBean();
+	            bean.setHsnid(rs.getString("hsnid"));
+	        }
+
+	    } catch (Exception e) {
+	        e.printStackTrace();
+	    } finally {
+	        close(rs);
+	        close(ps);
+	    }
+
+	    return bean;
 	}
 		
 	public InvoiceBean addGenItemHSNDetails(Connection con, InvoiceBean bb) throws SQLException {
+		System.out.println("Enter on hsn details add ");
 		InvoiceBean createdBean = null;
 		PreparedStatement ps = null;
 		ResultSet rs = null;
@@ -574,6 +583,7 @@ public class InvoiceDao extends BaseDAO  {
 				if (rs.next()) {
 					createdBean.setHsnid(rs.getString(1));
 					log.info("Generated hsnid : {}", createdBean.getHsnid());
+					System.out.println("already attached HSN id is: "+createdBean.getHsnid());
 					}
 			}
 		} catch (SQLException e) {

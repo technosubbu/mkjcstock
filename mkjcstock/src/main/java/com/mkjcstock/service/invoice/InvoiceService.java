@@ -251,37 +251,49 @@ public InvoiceBean addHSNDetailedInvoiceDetails(InvoiceBean bb) throws Exception
     Connection con = null;
     try {
         log.info("InvoiceService : HSN Details Maintained has been started");
+
         if (bb == null) {
             throw new IllegalArgumentException("HSN details is empty.");
         }
+
         con = db.getconnection();
         TransactionManager.begin(con);
+
+        // Check whether HSN already exists
         InvoiceBean existingBean = nDao.getItemHSNDetails(con, bb);
+
         if (existingBean != null) {
-            log.error("Already attached. hsnid : {}",
-                    existingBean.getHsnid());
-            TransactionManager.rollback(con);
-            throw new IllegalArgumentException(
-                    "Already attached file for this invoice. hsnid : "
-                            + existingBean.getHsnid());
+            log.info("HSN already exists. HSN ID : {}", existingBean.getHsnid());
+
+            // Return existing HSN ID
+            bb.setHsnid(existingBean.getHsnid());
+
+            TransactionManager.commit(con);
+            return bb;
         }
+
+        // Insert new HSN
         InvoiceBean result = nDao.addGenItemHSNDetails(con, bb);
-        if (result == null) {
-           TransactionManager.rollback(con);
-            throw new RuntimeException("Failed to create the record.");
+
+        if (result == null || result.getHsnid() == null) {
+            TransactionManager.rollback(con);
+            throw new RuntimeException("Failed to create HSN record.");
         }
+
         TransactionManager.commit(con);
-        log.info("Price List created successfully. Hsnid : {}",
-                result.getHsnid());
+
+        log.info("HSN created successfully. HSN ID : {}", result.getHsnid());
+
         return result;
+
     } catch (Exception e) {
-        log.error("Exception in create invoice file detils", e);
+        log.error("Exception in create HSN details", e);
         TransactionManager.rollback(con);
         throw e;
     } finally {
         TransactionManager.end(con);
         db.closeConnection(con);
-        log.info("InvoiceService : create invoice file attach completed");
+        log.info("InvoiceService : HSN Details completed");
     }
 }
 
@@ -299,8 +311,7 @@ public InvoiceBean addGSTRateDetailedInvoiceDetails(InvoiceBean bb) throws Excep
             log.error("Already attached. gstid : {}",
                     existingBean.getGstid());
             TransactionManager.rollback(con);
-            throw new IllegalArgumentException(
-                    "Already attached file for this invoice. hsnid : "
+            throw new IllegalArgumentException("Already attached file for this invoice. hsnid : "
                             + existingBean.getGstid());
         }
         InvoiceBean result = nDao.addGenGSTRateDetails(con, bb);
@@ -322,5 +333,4 @@ public InvoiceBean addGSTRateDetailedInvoiceDetails(InvoiceBean bb) throws Excep
         log.info("InvoiceService : create invoice file attach completed");
     }
 }
-
 }

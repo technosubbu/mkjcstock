@@ -8,6 +8,8 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import java.io.File;
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import org.apache.pdfbox.Loader;
@@ -97,7 +99,7 @@ public class GetDetailsFrmVdrInvoice extends HttpServlet {
 		String rate = "";
 		String disc = "";
 		String amount = "";
-
+		String serialNos="";
 		String target = itemName.trim().toLowerCase();
 
 		for (int i = 0; i < lines.length; i++) {
@@ -106,13 +108,22 @@ public class GetDetailsFrmVdrInvoice extends HttpServlet {
 				continue;
 			foundItem = true;
 			
+			// -------------------------
+			// SERIAL NUMBERS
+			// -------------------------
+			List<String> serialList = extractSerialNumbers(lines, i);
+			serialNos = String.join(",", serialList);
+			
 			// Build a text block around the matched item
 			StringBuilder blockBuilder = new StringBuilder();
-			for (int j = i; j < Math.min(lines.length, i + 10); j++) {
+			for (int j = i; j < Math.min(lines.length, i + 50); j++) {
 				blockBuilder.append(lines[j]).append("\n");
 			}
 			String block = blockBuilder.toString();
 
+		
+			
+			
 //			System.out.println("========= MATCHED BLOCK =========");
 //			System.out.println(block);
 //			System.out.println("=================================");
@@ -213,7 +224,6 @@ public class GetDetailsFrmVdrInvoice extends HttpServlet {
 			}
 		
 		if (foundItem) {
-
 			String json = String.format(
 				    "{\"found\":true,"
 				    + "\"hsn\":\"%s\","
@@ -225,7 +235,8 @@ public class GetDetailsFrmVdrInvoice extends HttpServlet {
 				    + "\"cgst\":\"%s\","
 				    + "\"sgst\":\"%s\","
 				    + "\"igst\":\"%s\","
-				    + "\"amount\":\"%s\"}",
+				    + "\"amount\":\"%s\","
+				    + "\"serialNos\":\"%s\"}",
 				    hsn.trim(),
 				    qty.trim(),
 				    unit.trim(),
@@ -235,15 +246,13 @@ public class GetDetailsFrmVdrInvoice extends HttpServlet {
 				    cgstPercentage,
 				    sgstPercentage,
 				    igstPercentage.trim(),
-				    "Rs." + amount.trim()
+				    "Rs." + amount.trim(),
+				    serialNos
 				);
-
 		    response.getWriter().write(json);
 		    response.getWriter().flush();
 		    return;
-
 		} else {
-
 			response.getWriter().write(
 				    "{\"found\":false,"
 				    + "\"hsn\":\"\","
@@ -256,13 +265,15 @@ public class GetDetailsFrmVdrInvoice extends HttpServlet {
 				    + "\"cgst\":\"0\","
 				    + "\"sgst\":\"0\","
 				    + "\"igst\":\"0\","
+				    + "\"serialNos\":\"\","
 				    + "\"amount\":\"\"}"
-			
-				);
+			);
 		    response.getWriter().flush();
 		    return;
 		}
-	
+		
+		
+		
 	}
 	
 	private String extractGST(String text) {
@@ -373,8 +384,70 @@ public class GetDetailsFrmVdrInvoice extends HttpServlet {
 	            "SGST\\s*[:@=-]?\\s*(\\d{1,2}(?:\\.\\d+)?)\\s*%",
 	            Pattern.CASE_INSENSITIVE)
 	            .matcher(text);
+
 	    return m.find() ? m.group(1) : "0";
 	}
+	
+	private List<String> extractSerialNumbers(String[] lines, int itemIndex) {
+
+	    List<String> serials = new ArrayList<>();
+	    boolean collecting = false;
+
+	    Pattern serialPattern =
+	            Pattern.compile("^[A-Z0-9][A-Z0-9\\-/]{5,40}$");
+
+	    for (int i = itemIndex + 1; i < lines.length; i++) {
+
+	        String line = lines[i].trim();
+
+	        if (line.isEmpty()) {
+
+	            if (collecting)
+	                break;
+
+	            continue;
+	        }
+
+	        String upper = line.toUpperCase();
+
+	        // Ignore headings
+	        if (upper.contains("HSN")
+	                || upper.contains("SAC")
+	                || upper.contains("SERIAL")
+	                || upper.contains("S.NO")
+	                || upper.contains("SL.NO")
+	                || upper.contains("SL NO")) {
+	            continue;
+	        }
+
+	        // Next product reached
+	        if (upper.matches(".*NO\\..*")
+	                || upper.matches(".*PCS.*")
+	                || upper.matches(".*NOS.*")) {
+
+	            if (collecting)
+	                break;
+	        }
+
+//	        if (collecting &&
+//	        	    line.matches("^[A-Za-z].{5,}$") &&
+//	        	    !serialPattern.matcher(line).matches()) {
+//	        	    break;
+//	        	}
+	        
+	        if (serialPattern.matcher(line).matches()) {
+	            serials.add(line);
+	            collecting = true;
+
+	        } else if (collecting) {
+
+	            break;
+	        }
+	    }
+
+	    return serials;
+	}
+	
 	/*
 	 * private String extractIGST(String text) {
 	 * 

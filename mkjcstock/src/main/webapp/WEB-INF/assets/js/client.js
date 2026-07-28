@@ -8348,11 +8348,32 @@ function loadinvoicepdf(genitemname, filename) {
 				// Inject the generated input fields into the card-body
 				$("#invoiceContainer").html(html);
 				// Populate Serial Numbers textarea
-				    if (data.serialNos && $.trim(data.serialNos) !== "") {
-				        $("#serialNos").val(data.serialNos.replace(/,/g, "\n"));
-				    } else {
-				        $("#serialNos").val("");
-				    }
+				if (data.serialNos && $.trim(data.serialNos) !== "") {
+
+				    var serials = data.serialNos.split(",");
+				    var formatted = "";
+
+				    $.each(serials, function (index, serial) {
+				        formatted += $.trim(serial);
+
+				        // Add comma if not the last serial
+				        if (index < serials.length - 1) {
+				            formatted += ",";
+				        }
+
+				        // New line after every 2 serials
+				        if ((index + 1) % 2 === 0 && index < serials.length - 1) {
+				            formatted += "\n";
+				        } else if (index < serials.length - 1 && (index + 1) % 2 !== 0) {
+				            formatted += " ";
+				        }
+				    });
+
+				    $("#serialNos").val(formatted);
+
+				} else {
+				    $("#serialNos").val("");
+				}
 			} else {
 				$("#invoiceContainer").html(
 					'<div class="alert alert-warning m-0"><i class="fa fa-exclamation-triangle"></i> Chosen item name could not be mapped to an entry inside the uploaded invoice file.</div>'

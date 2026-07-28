@@ -120,7 +120,11 @@ foreign key(qureid) references quotationregister(qureid),foreign key(vdrid) refe
 foreign key(invfaid) references invfileattach(invfaid),foreign key(hsnid) references hsndetails(hsnid),
 foreign key(gstid) references gstdetails(gstid));
 
-
+create table vdrinvitemproperties(invitpropid bigint(10)primary key auto_increment not null,invid bigint(10),
+qureid int(3),genitemid int(8),qupripid int(8),gitpid int(4),propvalue varchar(300),username varchar(100),
+desciption varchar(300),status varchar(30),createdat datetime,foreign key(invid) references invoicedetails(invid), 
+foreign key(qureid) references quotationregister(qureid),foreign key(genitemid) references genericitem(genitemid),
+ foreign key(qupripid) references quoteprepitemprop(qupripid),foreign key(gitpid) references genericitemproperties(gitpid));
 
 
 

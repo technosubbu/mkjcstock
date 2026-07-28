@@ -409,14 +409,10 @@ table {
 															data-card-widget="maximize">
 															<i class="fas fa-expand"></i>
 														</button>
-
-
 														<button type="button" class="btn btn-tool"
 															data-card-widget="collapse">
 															<i class="fas fa-plus"></i>
 														</button>
-
-
 														<button type="button" class="btn btn-tool"
 															data-card-widget="remove">
 															<i class="fas fa-times"></i>
@@ -429,7 +425,7 @@ table {
 												</div>
 												<div class="card-footer">
 													<input type="submit" class="btn btn-success ml-8"
-														value="Add Specification" onclick="addinvoicddetails()">
+														value="Add Specification" onclick="addvdrinvpropdetails()">
 												</div>
 											</div>
 										</div>

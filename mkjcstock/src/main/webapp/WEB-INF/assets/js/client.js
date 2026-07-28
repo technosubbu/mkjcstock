@@ -8269,7 +8269,7 @@ $(document)
 					                    <td>${val}</td>
 					                    <td>
 					                        <input type="text"
-					                               class="form-control propertyValue"
+					                               class="form-control vdrinvpropval"
 					                               data-qupripid="${qupripid}"
 					                               data-gitpid="${gitpid}" 
 					                               value="">
@@ -8322,17 +8322,17 @@ function loadinvoicepdf(genitemname, filename) {
 					{ label: "Total Amount", id: "invAmount", val: data.amount }
 				];
 				const fourColumnFields = [
-				    "gst",
-				    "cgst",
-				    "sgst",
-				    "igst"
+					"gst",
+					"cgst",
+					"sgst",
+					"igst"
 				];
 				$.each(fields, function(i, field) {
-				    let colClass = "col-md-4"; // Default: 3 columns per row
-				    if (fourColumnFields.includes(field.id)) {
-				        colClass = "col-md-3"; // 4 columns per row
-				    }
-				    html += `<div class="${colClass} mb-3">
+					let colClass = "col-md-4"; // Default: 3 columns per row
+					if (fourColumnFields.includes(field.id)) {
+						colClass = "col-md-3"; // 4 columns per row
+					}
+					html += `<div class="${colClass} mb-3">
 				            <label class="form-label fw-bold text-secondary" for="${field.id}">
 				                ${field.label}
 				            </label>
@@ -8350,29 +8350,29 @@ function loadinvoicepdf(genitemname, filename) {
 				// Populate Serial Numbers textarea
 				if (data.serialNos && $.trim(data.serialNos) !== "") {
 
-				    var serials = data.serialNos.split(",");
-				    var formatted = "";
+					var serials = data.serialNos.split(",");
+					var formatted = "";
 
-				    $.each(serials, function (index, serial) {
-				        formatted += $.trim(serial);
+					$.each(serials, function(index, serial) {
+						formatted += $.trim(serial);
 
-				        // Add comma if not the last serial
-				        if (index < serials.length - 1) {
-				            formatted += ",";
-				        }
+						// Add comma if not the last serial
+						if (index < serials.length - 1) {
+							formatted += ",";
+						}
 
-				        // New line after every 2 serials
-				        if ((index + 1) % 2 === 0 && index < serials.length - 1) {
-				            formatted += "\n";
-				        } else if (index < serials.length - 1 && (index + 1) % 2 !== 0) {
-				            formatted += " ";
-				        }
-				    });
+						// New line after every 2 serials
+						if ((index + 1) % 2 === 0 && index < serials.length - 1) {
+							formatted += "\n";
+						} else if (index < serials.length - 1 && (index + 1) % 2 !== 0) {
+							formatted += " ";
+						}
+					});
 
-				    $("#serialNos").val(formatted);
+					$("#serialNos").val(formatted);
 
 				} else {
-				    $("#serialNos").val("");
+					$("#serialNos").val("");
 				}
 			} else {
 				$("#invoiceContainer").html(
@@ -8471,8 +8471,8 @@ function addinvoicdetails() {
 	fd.append('ginvrate', invrate);
 	fd.append('ginvdiscount', invdiscount);
 	fd.append('ginvtotal', invtotal);
-	fd.append('ginvgst',invgst);
-	fd.append('ginvigst',invigst)
+	fd.append('ginvgst', invgst);
+	fd.append('ginvigst', invigst)
 	// === If validations pass ===
 
 	$('#invHsn,#invQty,#invUnit,#invrate,#invdiscount,#invtotal,#invGst,#invIgst')
@@ -8493,6 +8493,110 @@ function addinvoicdetails() {
 		}
 	});
 }
+
+function addvdrinvpropdetails() {
+	let acadid = $('#pracayr').val();
+	let depid = $('#prltgetdept').val();
+	let qureid = $('#pllqouteno').val();
+	let genitemid = $('#plgenitemva').find(':selected').data('genitemid');
+	let qupreid = $('#plgenitemva').val();
+
+	$('#pllqouteno, #plgenitemva,#pracayr,#prltgetdept, .vdrinvpropval').removeClass('green-border');
+
+	// --- Primary Form Fields Validation ---
+	if (acadid === 'null' || acadid === '' || acadid === null || acadid === 0) {
+		alert("Select appropriate Academic Year");
+		$('#pracayr').addClass('green-border');
+		return false;
+	}
+	else if (depid === 'null' || depid === '' || depid === null || depid === 0) {
+		$('#prltgetdept').addClass('green-border');
+		alert("Select appropriate Department");
+		return false;
+	}
+	else if (qureid === 'null' || qureid === '' || qureid === null || qureid === 0) {
+		$('#pllqouteno').addClass('green-border');
+		alert("Select appropriate quotation");
+		return false;
+	}
+	else if (genitemid === 'null' || genitemid === '' || genitemid === null || genitemid === 0) {
+		$('#plgenitemva').addClass('green-border');
+		alert("Select appropriate Generic Item");
+		return false;
+	}
+	else if (qupreid === 'null' || qupreid === '' || qupreid === null || qupreid === 0) {
+		$('#plgenitemva').addClass('green-border');
+		alert("Refresh and try again");
+		return false;
+	}
+
+	// --- Dynamic DB Table Properties Validation ---
+	var appropriatetyList = [];
+	var isPropertyValid = true;
+
+	$(".vdrinvpropval").each(function() {
+		let $input = $(this);
+		let val = $input.val() ? $input.val().trim() : '';
+		let propertyName = $input.closest('tr').find('td:first').text().trim();
+
+		if (val === '' || val === 'null' || val === null) {
+			alert("Please enter a value for " + propertyName);
+			$input.addClass('green-border').focus();
+			isPropertyValid = false;
+			return false; // Breaks jQuery loop
+		}
+
+		appropriatetyList.push({
+			qupripid: $input.data("qupripid"),
+			gitpid: $input.data("gitpid"),
+			value: val
+		});
+	});
+
+	// If table properties validation failed, halt processing
+	if (!isPropertyValid) {
+		return false;
+	}
+	if (appropriatetyList.length === 0) {
+		alert("The property list table contains no data.");
+		return false;
+	}
+	
+	let requestData = {
+					
+			giacadid: acadid,
+			gidepid: depid,
+			giqureid: qureid,
+			gigenitemid: genitemid,
+			giqupreid: qupreid,
+			
+			appropriatetyList: appropriatetyList
+		};
+
+		$.ajax({
+			type: "POST",
+			url: "portal/AddVdrInvProperties",  //AddQuotationPreparation
+			contentType: "application/json; charset=utf-8",
+			dataType: "html",
+			data: JSON.stringify(requestData),
+			success: function(data) {
+				$('.content-wrapper').html(data);
+				$('html, body').animate({
+					scrollTop: $('.content-wrapper').offset().top - 100
+				}, 400);
+			},
+			error: function(xhr, status, error) {
+				if (xhr.status === 403) {
+					alert("Security Error: You are not authorized.");
+				} else {
+					alert("An unexpected error occurred. Please try again.");
+				}
+			}
+		});
+	}
+
+
+
 
 $(document).ready(function() {
 	$(document).off("click", "#villageortown").on("click", "#villageortown", function(e) {

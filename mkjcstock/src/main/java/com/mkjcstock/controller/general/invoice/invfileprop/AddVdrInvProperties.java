@@ -152,11 +152,18 @@ public class AddVdrInvProperties extends HttpServlet {
 				// --- 8. EXECUTE TRANSACTION AS A SINGLE BATCH ---
 				List<InvoiceSerialNoBean> savedBeans = invVdrItemService.createVdrInvoicePreparationBatch(itemPropList);
 
-				if (savedBeans != null && !savedBeans.isEmpty()) {
-					log.info("Successfully added " + savedBeans.size() + " rows to Invoice Preparation via single transactional execution.");
-					request.getSession().setAttribute("successMessage", "Item Specification saved successfully!");
-					dispatcher.forward(request, response);
-				} else {
+				if(savedBeans!=null && !savedBeans.isEmpty()) {
+
+				    InvoiceSerialNoBean summary = savedBeans.get(0);
+
+				    String message = summary.getDescription();
+
+				    request.getSession().setAttribute(
+				            "successMessage",
+				            "Invoice Properties Saved Successfully.<br>" + message);
+
+				    dispatcher.forward(request,response);
+				}else {
 					request.getSession().setAttribute("errorMessage", "Failed to save the Item Specification details. Please try again.");
 					dispatcher.forward(request, response);
 				}

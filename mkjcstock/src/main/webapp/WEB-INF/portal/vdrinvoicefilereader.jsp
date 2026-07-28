@@ -397,45 +397,12 @@ table {
 									<b>Vendor Personal Information</b>
 								</div>
 								<div class="card-body">
-									<div class="row">
 
-										<div class="col-12">
-											<div class="card collapsed-card">
-												<div class="card-header">
-													<div class="card-title">Gen. Item Specification</div>
-													<div class="card-tools">
-
-														<button type="button" class="btn btn-tool"
-															data-card-widget="maximize">
-															<i class="fas fa-expand"></i>
-														</button>
-														<button type="button" class="btn btn-tool"
-															data-card-widget="collapse">
-															<i class="fas fa-plus"></i>
-														</button>
-														<button type="button" class="btn btn-tool"
-															data-card-widget="remove">
-															<i class="fas fa-times"></i>
-														</button>
-													</div>
-												</div>
-
-												<div class="card-body" id="propertyContainer">
-													<!-- Properties will be loaded here -->
-												</div>
-												<div class="card-footer">
-													<input type="submit" class="btn btn-success ml-8"
-														value="Add Specification" onclick="addvdrinvpropdetails()">
-												</div>
-											</div>
-										</div>
-
-									</div>
 									<div class="row">
 										<div class="col-12">
 											<div class="card collapsed-card">
 												<div class="card-header">
-													<div class="card-title">Amount Details</div>
+													<div class="card-title">Pricing Details - (Step - 1)</div>
 
 													<div class="card-tools">
 														<button type="button" class="btn btn-tool"
@@ -465,11 +432,50 @@ table {
 										</div>
 									</div>
 
+
+									<div class="row">
+
+										<div class="col-12">
+											<div class="card collapsed-card">
+												<div class="card-header">
+													<div class="card-title">Item Specification - (Step -
+														2)</div>
+													<div class="card-tools">
+
+														<button type="button" class="btn btn-tool"
+															data-card-widget="maximize">
+															<i class="fas fa-expand"></i>
+														</button>
+														<button type="button" class="btn btn-tool"
+															data-card-widget="collapse">
+															<i class="fas fa-plus"></i>
+														</button>
+														<button type="button" class="btn btn-tool"
+															data-card-widget="remove">
+															<i class="fas fa-times"></i>
+														</button>
+													</div>
+												</div>
+
+												<div class="card-body" id="propertyContainer">
+													<!-- Properties will be loaded here -->
+												</div>
+												<div class="card-footer">
+													<input type="submit" class="btn btn-success ml-8"
+														value="Add Specification" onclick="addvdrinvpropdetails()">
+												</div>
+											</div>
+										</div>
+
+									</div>
+
+
+
 									<div class="row">
 										<div class="col-12">
 											<div class="card collapsed-card">
 												<div class="card-header">
-													<div class="card-title">Serial Nos.</div>
+													<div class="card-title">Serial Nos. - (Step - 3)</div>
 
 													<div class="card-tools">
 
@@ -501,6 +507,86 @@ table {
 											</div>
 										</div>
 									</div>
+
+									<div class="row">
+										<div class="col-12">
+											<div class="card collapsed-card">
+												<div class="card-header">
+													<div class="card-title">Invoice Informations - (Step
+														- 4)</div>
+
+													<div class="card-tools">
+
+														<button type="button" class="btn btn-tool"
+															data-card-widget="maximize">
+															<i class="fas fa-expand"></i>
+														</button>
+														<button type="button" class="btn btn-tool"
+															data-card-widget="collapse">
+															<i class="fas fa-plus"></i>
+														</button>
+														<button type="button" class="btn btn-tool"
+															data-card-widget="remove">
+															<i class="fas fa-times"></i>
+														</button>
+													</div>
+												</div>
+												<div class="card-body" id="serialnoContainer">
+													<div class="card-body">
+														<div class="row">
+															<div class="col-6">
+																<div class="form-group">
+																	<label for="vdrinvoiceno">VENDOR's INVOICE NO.<span>**</span></label>
+																	<input type="text" class="form-control"
+																		id="vdrinvoiceno" name="vdrinvoiceno"
+																		placeholder="Invoice's Number as it is"
+																		maxlength="299" title="INVOICE NUMBER OF THE INVOICE"
+																		required value="">
+																</div>
+															</div>
+															<div class="col-6">
+																<div class="form-group">
+																	<label for="vdrinvoicedate">INVOICE's DATE<span>**</span></label>
+																	<input type="date" class="form-control"
+																		id="vdrinvoicedate" name="vdrinvoicedate"
+																		title="INVOICE DATE" required value="">
+																</div>
+															</div>
+														</div>
+
+														<div class="row">
+															<div class="col-6">
+																<div class="form-group">
+																	<label for="invtotalquantity">GRAND TOT. QTY.<span>**</span></label>
+																	<input type="text" class="form-control"
+																		id="invtotalquantity" name="invtotalquantity"
+																		placeholder="Invoice's Total Quantity as it is"
+																		maxlength="299" title="Total Quantity" required
+																		value="">
+																</div>
+															</div>
+															<div class="col-6">
+																<div class="form-group">
+																	<label for="grtotamount">GRAND TOT. AMT/<span>**</span></label>
+																	<input type="text" class="form-control user-amount"
+																		id="grtotamount" name="grtotamount"
+																		placeholder="Invoice's Grand Total Amount as it is"
+																		maxlength="299" title="Grand Total Amount" required
+																		value="">
+																</div>
+															</div>
+														</div>
+													</div>
+												</div>
+												<div class="card-footer">
+													<input type="submit" class="btn btn-success ml-8"
+														value="Add Serial Nos." onclick="addserialnos()">
+												</div>
+											</div>
+										</div>
+									</div>
+
+
 								</div>
 							</div>
 						</div>

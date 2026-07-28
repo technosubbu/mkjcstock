@@ -41,7 +41,14 @@ private String invitpropid;
 private String gitpid;
 private String propvalue;
 private String qupripid;
+private String serialno;
 
+public String getSerialno() {
+	return serialno;
+}
+public void setSerialno(String serialno) {
+	this.serialno = serialno;
+}
 public String getQupripid() {
 	return qupripid;
 }

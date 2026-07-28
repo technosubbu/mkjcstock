@@ -51,19 +51,12 @@ public class PriceListComparisonDao extends BaseDAO {
 			ps.setString(16, bb.getComparedby());
 			ps.setString(17, bb.getStatus());
 			ps.setString(18, bb.getVdrid());
-
 			int rows = ps.executeUpdate();
-
 			if (rows > 0) {
-
 				createdBean = bb;
-
 				rs = ps.getGeneratedKeys();
-
 				if (rs.next()) {
-
 					createdBean.setQplid(rs.getString(1));
-
 					log.info("Generated QPLID : {}", createdBean.getQplid());
 				}
 			}
@@ -71,17 +64,13 @@ public class PriceListComparisonDao extends BaseDAO {
 		} catch (SQLException e) {
 
 			log.error("Exception in PLComparisonDao.create()", e);
-
 			throw e;
-
 		} finally {
-
 			close(rs);
 			close(ps);
 
 			log.info("PLComparisonDao : Insert completed");
 		}
-
 		return createdBean;
 	}
 

@@ -1,6 +1,7 @@
 package com.mkjcstock.service.invvdritemspeci;
 
 import java.sql.Connection;
+import java.sql.SQLException;
 import java.util.List;
 
 import org.apache.logging.log4j.LogManager;
@@ -26,29 +27,47 @@ public InvVdrItemSpeciService(){
 }
 
 public List<InvoiceSerialNoBean> createVdrInvoicePreparationBatch(List<InvoiceSerialNoBean> beanList) throws Exception {
-	InvoiceSerialNoBean beanValue=new InvoiceSerialNoBean();
-	Connection con = null;
+    Connection con = null;
     try {
         log.info("InvoiceService : Invoice file started");
-        if (beanList == null|| beanList.isEmpty()) {
+        if (beanList == null || beanList.isEmpty()) {
             throw new IllegalArgumentException("Generic Item Specification details is empty.");
         }
+        
         con = db.getconnection();
+        
+        // FORCE AUTOCOMMIT TO FALSE HERE
+        if (con != null) {
+            con.setAutoCommit(false); 
+        }
+        
         TransactionManager.begin(con);
        
         List<InvoiceSerialNoBean> result = nDao.createVdrInvoicePreparationBatch(con, beanList);
-        if (result == null) {
-           TransactionManager.rollback(con);
-            throw new RuntimeException("Failed to upload the file.");
+
+        // Correctly catches empty list from database
+        if (result == null || result.isEmpty()) {
+            throw new RuntimeException("Failed to save Invoice Properties: No records created.");
         }
+        
         TransactionManager.commit(con);
-        log.info("Price List created successfully. invfaid : {}",
-                result.get(0).getInvitpropid());
-        beanValue.setInvitpropid(result.get(0).getInvitpropid());
-        return beanValue;
+        InvoiceSerialNoBean summary = result.get(0);
+        log.info(summary.getDescription());
+        return result;
+           
     } catch (Exception e) {
-        log.error("Exception in create invoice file attach()", e);
-        TransactionManager.rollback(con);
+        log.error("Exception in create invoice details", e);
+        
+        // Safe explicit rollback if framework manager fails
+        if (con != null) {
+            try {
+                if (!con.getAutoCommit()) { // Only rollback if autocommit is false
+                    con.rollback();
+                }
+            } catch (Exception rollbackEx) {
+                log.error("Manual rollback fallback failed", rollbackEx);
+            }
+        }
         throw e;
     } finally {
         TransactionManager.end(con);
@@ -56,5 +75,65 @@ public List<InvoiceSerialNoBean> createVdrInvoicePreparationBatch(List<InvoiceSe
         log.info("InvoiceService : create invoice file attach completed");
     }
 }
+
+public List<InvoiceSerialNoBean> createVdrInvItemSerialnoBatch(List<InvoiceSerialNoBean> beanList) throws Exception {
+    Connection con = null;
+    try {
+        log.info("InvoiceService : Invoice file started");
+        if (beanList == null || beanList.isEmpty()) {
+            throw new IllegalArgumentException("Generic Item Specification details is empty.");
+        }
+        
+        con = db.getconnection();
+        if (con == null) {
+            throw new SQLException("Failed to establish a valid database connection.");
+        }
+        
+        // 1. Establish absolute transaction isolation mode
+        con.setAutoCommit(false); 
+        
+        // 2. Register across system framework manager tracking layer
+        TransactionManager.begin(con);
+       
+        // 3. Process records down stream
+        List<InvoiceSerialNoBean> result = nDao.createVdrInvItemSerialnoBatch(con, beanList);
+
+        if (result == null || result.isEmpty()) {
+            throw new RuntimeException("Failed to save Invoice Properties: No records created.");
+        }
+        
+        // CHIEF SERVICE OPERATION FIX: Commit straight to JDBC socket FIRST 
+        con.commit(); 
+        log.info("JDBC level commit completed successfully.");
+        
+        // 4. Notify container framework management layer
+        TransactionManager.commit(con);
+        
+        InvoiceSerialNoBean summary = result.get(0);
+        log.info("Service completed summary metrics log statement: {}", summary.getDescription());
+        return result;
+           
+    } catch (Exception e) {
+        log.error("Exception in create invoice details", e);
+        if (con != null) {
+            try {
+                if (!con.getAutoCommit()) { 
+                    log.warn("Rolling back open database transactional pipeline sandboxes.");
+                    con.rollback();
+                }
+            } catch (Exception rollbackEx) {
+                log.error("Manual rollback fallback failed", rollbackEx);
+            }
+        }
+        throw e;
+    } finally {
+        // Guarantee resource disposal across multi-user environments
+        TransactionManager.end(con);
+        db.closeConnection(con);
+        log.info("InvoiceService : create invoice file attach completed");
+    }
+}
+
+
 
 }

@@ -8561,41 +8561,188 @@ function addvdrinvpropdetails() {
 		alert("The property list table contains no data.");
 		return false;
 	}
-	
+
 	let requestData = {
-					
-			giacadid: acadid,
-			gidepid: depid,
-			giqureid: qureid,
-			gigenitemid: genitemid,
-			giqupreid: qupreid,
-			
-			appropriatetyList: appropriatetyList
-		};
 
-		$.ajax({
-			type: "POST",
-			url: "portal/AddVdrInvProperties",  //AddQuotationPreparation
-			contentType: "application/json; charset=utf-8",
-			dataType: "html",
-			data: JSON.stringify(requestData),
-			success: function(data) {
-				$('.content-wrapper').html(data);
-				$('html, body').animate({
-					scrollTop: $('.content-wrapper').offset().top - 100
-				}, 400);
-			},
-			error: function(xhr, status, error) {
-				if (xhr.status === 403) {
-					alert("Security Error: You are not authorized.");
-				} else {
-					alert("An unexpected error occurred. Please try again.");
-				}
+		giacadid: acadid,
+		gidepid: depid,
+		giqureid: qureid,
+		gigenitemid: genitemid,
+		giqupreid: qupreid,
+
+		appropriatetyList: appropriatetyList
+	};
+
+	$.ajax({
+		type: "POST",
+		url: "portal/AddVdrInvProperties",  //AddQuotationPreparation
+		contentType: "application/json; charset=utf-8",
+		dataType: "html",
+		data: JSON.stringify(requestData),
+		success: function(data) {
+			$('.content-wrapper').html(data);
+			$('html, body').animate({
+				scrollTop: $('.content-wrapper').offset().top - 100
+			}, 400);
+		},
+		error: function(xhr, status, error) {
+			if (xhr.status === 403) {
+				alert("Security Error: You are not authorized.");
+			} else {
+				alert("An unexpected error occurred. Please try again.");
 			}
-		});
-	}
+		}
+	});
+}
 
+/*function addserialnos() {
+    let acadid = $('#pracayr').val();
+    let depid = $('#prltgetdept').val();
+    let qureid = $('#pllqouteno').val();
+    let genitemid = $('#plgenitemva').find(':selected').data('genitemid');
+    let qupreid = $('#plgenitemva').val();
+    let serialnos = $('#serialNos').val();
 
+    $('#pllqouteno, #plgenitemva, #pracayr, #prltgetdept, #serialNos').removeClass('green-border');
+
+    // --- Primary Form Fields Validation ---
+    if (acadid === 'null' || acadid === '' || acadid === null || acadid === 0) {
+        alert("Select appropriate Academic Year");
+        $('#pracayr').addClass('green-border');
+        return false;
+    }
+    else if (depid === 'null' || depid === '' || depid === null || depid === 0) {
+        $('#prltgetdept').addClass('green-border');
+        alert("Select appropriate Department");
+        return false;
+    }
+    else if (qureid === 'null' || qureid === '' || qureid === null || qureid === 0) {
+        $('#pllqouteno').addClass('green-border');
+        alert("Select appropriate quotation");
+        return false;
+    }
+    else if (genitemid === 'null' || genitemid === '' || genitemid === null || genitemid === 0) {
+        $('#plgenitemva').addClass('green-border');
+        alert("Select appropriate Generic Item");
+        return false;
+    }
+    else if (qupreid === 'null' || qupreid === '' || qupreid === null || qupreid === 0) {
+        $('#plgenitemva').addClass('green-border');
+        alert("Refresh and try again");
+        return false;
+    }
+    else if (serialnos === 'null' || serialnos === '' || serialnos === null || serialnos === 0) {
+        $('#serialNos').addClass('green-border');
+        alert("Please enter the Serial Numbers");
+        return false;
+    }
+
+    // --- CONSTRUCT THE JSON PAYLOAD REQUEST OBJECT ---
+    let requestData = {
+        "giacadid": acadid,
+        "gidepid": depid,
+        "giqureid": qureid,
+        "gigenitemid": genitemid,
+        "giqupreid": qupreid,
+        "rawSerialNos": serialnos  // Sent as a raw string to parse in the servlet
+    };
+
+    $.ajax({
+        type: "POST",
+        url: "portal/AddVdrInvSerialNos",
+        contentType: "application/json; charset=utf-8",
+        dataType: "html",
+        data: JSON.stringify(requestData),
+        success: function(data) {
+            $('.content-wrapper').html(data);
+            $('html, body').animate({
+                scrollTop: $('.content-wrapper').offset().top - 100
+            }, 400);
+        },
+        error: function(xhr, status, error) {
+            if (xhr.status === 403) {
+                alert("Security Error: You are not authorized.");
+            } else {
+                alert("An unexpected error occurred. Please try again.");
+            }
+        }
+    });
+}*/
+
+function addserialnos() {
+    let acadid = $('#pracayr').val();
+    let depid = $('#prltgetdept').val();
+    let qureid = $('#pllqouteno').val();
+    let genitemid = $('#plgenitemva').find(':selected').data('genitemid');
+    let qupreid = $('#plgenitemva').val();
+    let serialnos = $('#serialNos').val();
+
+    $('#pllqouteno, #plgenitemva, #pracayr, #prltgetdept, #serialNos').removeClass('green-border');
+
+    // --- Primary Form Fields Validation ---
+    if (acadid === 'null' || acadid === '' || acadid === null || acadid === '0') {
+        alert("Select appropriate Academic Year");
+        $('#pracayr').addClass('green-border');
+        return false;
+    }
+    else if (depid === 'null' || depid === '' || depid === null || depid === '0') {
+        $('#prltgetdept').addClass('green-border');
+        alert("Select appropriate Department");
+        return false;
+    }
+    else if (qureid === 'null' || qureid === '' || qureid === null || qureid === '0') {
+        $('#pllqouteno').addClass('green-border');
+        alert("Select appropriate quotation");
+        return false;
+    }
+    else if (genitemid === 'null' || genitemid === '' || genitemid === null || genitemid === '0') {
+        $('#plgenitemva').addClass('green-border');
+        alert("Select appropriate Generic Item");
+        return false;
+    }
+    else if (qupreid === 'null' || qupreid === '' || qupreid === null || qupreid === '0') {
+        $('#plgenitemva').addClass('green-border');
+        alert("Refresh and try again");
+        return false;
+    }
+    // Added .trim() check here to catch whitespace-only inputs safely
+    else if (serialnos === 'null' || serialnos === null || serialnos.trim() === '') {
+        $('#serialNos').addClass('green-border');
+        alert("Please enter the Serial Numbers");
+        return false;
+    }
+
+    // --- CONSTRUCT THE JSON PAYLOAD REQUEST OBJECT ---
+    let requestData = {
+        "giacadid": acadid,
+        "gidepid": depid,
+        "giqureid": qureid,
+        "gigenitemid": genitemid,
+        "giqupreid": qupreid,
+        "rawSerialNos": serialnos.trim()  // Pass clean trimmed text string down stream
+    };
+
+    $.ajax({
+        type: "POST",
+        url: "portal/AddVdrInvSerialNos",
+        contentType: "application/json; charset=utf-8",
+        dataType: "html",
+        data: JSON.stringify(requestData),
+        success: function(data) {
+            $('.content-wrapper').html(data);
+            $('html, body').animate({
+                scrollTop: $('.content-wrapper').offset().top - 100
+            }, 400);
+        },
+        error: function(xhr, status, error) {
+            if (xhr.status === 403) {
+                alert("Security Error: You are not authorized.");
+            } else {
+                alert("An unexpected error occurred. Please try again.");
+            }
+        }
+    });
+}
 
 
 $(document).ready(function() {

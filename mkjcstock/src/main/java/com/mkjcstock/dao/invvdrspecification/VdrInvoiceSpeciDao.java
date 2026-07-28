@@ -269,7 +269,6 @@ public class VdrInvoiceSpeciDao extends BaseDAO {
             // --- 3. FILTER DUPLICATES & BUILD MEMORY BATCH ---
          // --- Inside VdrInvoiceSpeciDao.java ---
 
-         // Replace your loop and insert code with this block:
          for (InvoiceSerialNoBean bb : beanList) {
 
              // ---------------- Duplicate Check ----------------
@@ -327,7 +326,6 @@ public class VdrInvoiceSpeciDao extends BaseDAO {
                       + ",SKIPPED=" + skippedCount);
                 processedBeans.add(0, resultBean);
             }
-     
         } catch (SQLException e) {
             log.error("Enterprise Batch Transaction execution rolled back or failed: {}", e.getMessage(), e);
             throw e;

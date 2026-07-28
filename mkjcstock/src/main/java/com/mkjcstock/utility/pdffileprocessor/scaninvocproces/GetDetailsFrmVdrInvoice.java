@@ -376,22 +376,16 @@ public class GetDetailsFrmVdrInvoice extends HttpServlet {
 	            !line.matches("^[A-Z0-9 ,]+$")) {
 	            break;
 	        }
-
 	        Matcher matcher = serialPattern.matcher(line);
-
 	        while (matcher.find()) {
 	            String candidate = matcher.group();
-
 	            if (candidate.matches("\\d+"))
 	                continue;
-
 	            if (candidate.startsWith("HSN"))
 	                continue;
-
 	            serials.add(candidate);
 	        }
 	    }
-
 	    return serials;
 	}
 

@@ -158,7 +158,7 @@ public class AddVdrInvSerialNos extends HttpServlet {
                 String formattedMessage = "Serial numbers processed successfully! (" + summaryMetrics + ")";
                 
                 // Set this explicitly to the request context
-                request.setAttribute("successMessage", formattedMessage);
+                request.getSession().setAttribute("successMessage", formattedMessage);
             } else {
                 request.getSession().setAttribute("errorMessage", "Failed to save data records to backend database.");
             }

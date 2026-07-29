@@ -6306,7 +6306,20 @@ $(document)
 	.off('change', '.getdepquotpricltupld')
 	.on('change', '.getdepquotpricltupld', function(e) {
 		e.preventDefault();
+		$('#prllvendorlist').empty();
+		$('#prllvendorlist').append('<option value="">Select Vendor Name</option>');
+		let rows = "";
 
+		if (rows === "") {
+			rows = `<tr><td colspan="5" class="text-center">No Records Found</td></tr>`;
+		}
+
+		$("#tbodyid").html(rows);
+		$('#photoget1').html(`<img src=""class="business-logo"
+											alt="business-logo" style="width:80px;height:100px;">`);
+		$('#gbusiname').html(`<span class="text-danger font-weight-bold"></span>`);
+		$('#gconpern').html(`<span class="text-danger font-weight-bold"></span>`);
+		$('#gplgstno').html(`<span class="text-danger font-weight-bold"></span>`);
 		const acadid = $('#pracayr option:selected').val();
 		const depid = $('#prltgetdept option:selected').val();
 
@@ -6813,7 +6826,7 @@ $(document)
 	.off('change', '.getvdrdetlspricelist')
 	.on('change', '.getvdrdetlspricelist', function(e) {
 		e.preventDefault();
-
+		$('#quotePrepLink').html('');
 		$('#photoget1').html(`<img src=""class="business-logo"
 			alt="business-logo" style="width:80px;height:100px;">`);
 		$('#gbusiname').html(`<span class="text-danger font-weight-bold"></span>`);
@@ -6934,6 +6947,13 @@ function loadVendorpricelistdetails(qureid, acadid, depid, vdrid) {
 					.attr("data-file", fileObj.filename)
 					.text("Vendor's Price List");
 			}
+			else {
+			   
+			    $("#priceListLink")
+			        .attr("data-file", null)
+			        .text(""); 
+			}
+			
 			const fileObjQuo = data.find(item1 => item1.quotefileattachment);
 			if (fileObjQuo) {
 				$("#quotationLink")
@@ -6941,6 +6961,13 @@ function loadVendorpricelistdetails(qureid, acadid, depid, vdrid) {
 					.attr("data-depcode", fileObjQuo.depcode)
 					.text("Requirement");
 
+			}
+			else {
+			    
+			    $("#quotationLink")
+			        .attr("data-file", null)
+			        .attr("data-depcode", null)
+			        .text("");
 			}
 		}
 	});
@@ -8798,10 +8825,10 @@ function addinvoiceinfos() {
 		return false;
 	}
 	else if (grdtotal === 'null' || grdtotal === null || grdtotal.trim() === '') {
-			$('#grtotamount').addClass('green-border');
-			alert("Enter Vendor's Grand Total Amount");
-			return false;
-		}
+		$('#grtotamount').addClass('green-border');
+		alert("Enter Vendor's Grand Total Amount");
+		return false;
+	}
 	// --- CONSTRUCT THE JSON PAYLOAD REQUEST OBJECT ---
 	let requestData = {
 		"giacadid": acadid,
@@ -8810,9 +8837,9 @@ function addinvoiceinfos() {
 		"gigenitemid": genitemid,
 		"giqupreid": qupreid,
 		"giinvoiceno": invoiceno,
-		"giinvoicedate":invoicedate,
-		"giinvqty":invqty,
-		"gigrdtotal":grdtotal
+		"giinvoicedate": invoicedate,
+		"giinvqty": invqty,
+		"gigrdtotal": grdtotal
 	};
 	$.ajax({
 		type: "POST",
@@ -8822,10 +8849,30 @@ function addinvoiceinfos() {
 		data: JSON.stringify(requestData),
 		success: function(data) {
 			$('.content-wrapper').html(data);
-									
+
 			$('html, body').animate({
 				scrollTop: $('.content-wrapper').offset().top - 100
 			}, 400);
+		},
+		error: function(xhr, status, error) {
+			if (xhr.status === 403) {
+				alert("Security Error: You are not authorized.");
+			} else {
+				alert("An unexpected error occurred. Please try again.");
+			}
+		}
+	});
+}
+
+function editvdrinvdetails() {
+	$.ajax({
+		url: "portal/UpdateAcademicFileHandler",
+		type: "POST",
+		data: {
+			page: "editvdrinvoiceinfos",
+		},
+		success: function(result) {
+			$(".content-wrapper").html(result);
 		},
 		error: function(xhr, status, error) {
 			if (xhr.status === 403) {

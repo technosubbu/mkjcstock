@@ -255,7 +255,13 @@ table {
 					<h3 class="card-title">
 						<b>Vendor's Invoice reader</b>
 					</h3>
-
+					<div class="card-tools">
+						<div class="col">
+							<button type="reset" id="invoicuplod" class="btn btn-dark ml-2">
+								<i class="fa fa-backward" aria-hidden="true"></i> &nbsp; BACK
+							</button>
+						</div>
+					</div>
 				</div>
 
 			</div>
@@ -395,6 +401,7 @@ table {
 							<div class="card card-info">
 								<div class="card-header">
 									<b>Vendor Personal Information</b>
+									
 								</div>
 								<div class="card-body">
 
@@ -509,11 +516,8 @@ table {
 										<div class="col-12">
 											<div class="card collapsed-card" id="invinfodetails">
 												<div class="card-header">
-													<div class="card-title">Invoice Informations - (Step
-														- 4)</div>
-
+													<div class="card-title">Invoice Informations - (Step - 4)</div>
 													<div class="card-tools">
-
 														<button type="button" class="btn btn-tool"
 															data-card-widget="maximize">
 															<i class="fas fa-expand"></i>
@@ -583,13 +587,10 @@ table {
 											</div>
 										</div>
 									</div>
-
-
 								</div>
 							</div>
 						</div>
 					</div>
-
 				</div>
 
 				<!-- <div class="card-footer justify-content-between">

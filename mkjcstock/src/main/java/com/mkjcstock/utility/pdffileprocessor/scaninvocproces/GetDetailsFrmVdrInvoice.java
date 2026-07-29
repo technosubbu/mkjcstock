@@ -18,7 +18,6 @@ import org.apache.pdfbox.rendering.PDFRenderer;
 import org.apache.pdfbox.rendering.ImageType;
 import net.sourceforge.tess4j.Tesseract;
 import net.sourceforge.tess4j.TesseractException;
-
 import java.awt.image.BufferedImage;
 
 @WebServlet("/GetDetailsFrmVdrInvoice")
@@ -36,13 +35,16 @@ public class GetDetailsFrmVdrInvoice extends HttpServlet {
 		String cgstPercentage = "0";
 		String sgstPercentage = "0";
 		String igstPercentage = "0";
+		
 		//String serialsvalues="";
 		// System.out.println("=== GetDetailsFrmVdrInvoice servlet called ===");
+		
 		response.setContentType("application/json");
 		response.setCharacterEncoding("UTF-8");
 
 		// String itemName = request.getParameter("itemName");
 		String itemName = request.getParameter("itemName");
+		
 		if (itemName != null) {
 			// Replaces all sequential tab, carriage return, and newline characters with a
 			// single space, then trims ends
@@ -80,7 +82,6 @@ public class GetDetailsFrmVdrInvoice extends HttpServlet {
 				try {
 					pageText = tesseract.doOCR(bim);
 				} catch (TesseractException e) {
-					// TODO Auto-generated catch block
 					e.printStackTrace();
 				} // Safe processing
 				finally {

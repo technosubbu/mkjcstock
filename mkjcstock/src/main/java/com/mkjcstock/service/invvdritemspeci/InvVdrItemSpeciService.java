@@ -28,14 +28,11 @@ public List<InvoiceSerialNoBean> createVdrInvoicePreparationBatch(List<InvoiceSe
         if (beanList == null || beanList.isEmpty()) {
             throw new IllegalArgumentException("Generic Item Specification details is empty.");
         }
-        
         con = db.getconnection();
-        
         // FORCE AUTOCOMMIT TO FALSE HERE
         if (con != null) {
             con.setAutoCommit(false); 
         }
-        
         TransactionManager.begin(con);
        
         List<InvoiceSerialNoBean> result = nDao.createVdrInvoicePreparationBatch(con, beanList);
@@ -144,8 +141,8 @@ public InvoiceSerialNoBean addVendorInvoiceInformationDetails(InvoiceSerialNoBea
                     existingBean.getInvid());
             TransactionManager.rollback(con);
             throw new IllegalArgumentException("Already Added this info on that invoice. invid : "
-                            + existingBean.getInvid());
-        }
+                            + existingBean.getInvid());   
+            }
         InvoiceSerialNoBean result = nDao.addInvoiceInformationDetails(con, bb);
         if (result == null) {
            TransactionManager.rollback(con);

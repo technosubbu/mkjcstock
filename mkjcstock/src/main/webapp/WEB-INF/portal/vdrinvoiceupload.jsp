@@ -295,6 +295,24 @@ table {
 						</div>
 					</div>
 					
+					<div class="card-tools">
+						<div class="col" id="adddept">
+							<button type="button" class="btn btn-default"
+								onclick="editvdrinvdetails()">
+								<i class="fa fa-id-badge" aria-hidden="true"></i> &nbsp; <b> Edit Vendor Invoice Info.</b>
+							</button>
+						</div>
+					</div>
+					
+					<div class="card-tools">
+						<div class="col" id="adddept">
+							<button type="button" class="btn btn-default"
+								onclick="editvdrinvdetails()">
+								<i class="fa fa-id-badge" aria-hidden="true"></i> &nbsp; <b> WARRANTY TERMS</b>
+							</button>
+						</div>
+					</div>
+					
 				</div>
 
 			</div>

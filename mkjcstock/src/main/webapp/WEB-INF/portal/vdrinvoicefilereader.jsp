@@ -400,7 +400,7 @@ table {
 
 									<div class="row">
 										<div class="col-12">
-											<div class="card collapsed-card">
+											<div class="card collapsed-card" id="pricingdetails">
 												<div class="card-header">
 													<div class="card-title">Pricing Details - (Step - 1)</div>
 
@@ -432,11 +432,10 @@ table {
 										</div>
 									</div>
 
-
 									<div class="row">
 
 										<div class="col-12">
-											<div class="card collapsed-card">
+											<div class="card collapsed-card" id="specdetails">
 												<div class="card-header">
 													<div class="card-title">Item Specification - (Step -
 														2)</div>
@@ -469,11 +468,9 @@ table {
 
 									</div>
 
-
-
 									<div class="row">
 										<div class="col-12">
-											<div class="card collapsed-card">
+											<div class="card collapsed-card" id="serialnodetails">
 												<div class="card-header">
 													<div class="card-title">Serial Nos. - (Step - 3)</div>
 
@@ -510,7 +507,7 @@ table {
 
 									<div class="row">
 										<div class="col-12">
-											<div class="card collapsed-card">
+											<div class="card collapsed-card" id="invinfodetails">
 												<div class="card-header">
 													<div class="card-title">Invoice Informations - (Step
 														- 4)</div>
@@ -560,18 +557,19 @@ table {
 																	<label for="invtotalquantity">GRAND TOT. QTY.<span>**</span></label>
 																	<input type="text" class="form-control"
 																		id="invtotalquantity" name="invtotalquantity"
-																		placeholder="Invoice's Total Quantity as it is"
+																		placeholder="180 kg or 20 nos or 200 l"
 																		maxlength="299" title="Total Quantity" required
 																		value="">
 																</div>
 															</div>
 															<div class="col-6">
 																<div class="form-group">
-																	<label for="grtotamount">GRAND TOT. AMT/<span>**</span></label>
+																	<label for="grtotamount">GRAND TOT. AMT<span>**</span></label>
 																	<input type="text" class="form-control user-amount"
 																		id="grtotamount" name="grtotamount"
 																		placeholder="Invoice's Grand Total Amount as it is"
 																		maxlength="299" title="Grand Total Amount" required
+																		style="color:red;font-weight: bold;"
 																		value="">
 																</div>
 															</div>
@@ -580,7 +578,7 @@ table {
 												</div>
 												<div class="card-footer">
 													<input type="submit" class="btn btn-success ml-8"
-														value="Add Serial Nos." onclick="addserialnos()">
+														value="Add Invoice Info." onclick="addinvoiceinfos()">
 												</div>
 											</div>
 										</div>

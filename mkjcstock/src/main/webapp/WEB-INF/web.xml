@@ -1498,4 +1498,17 @@
     <url-pattern>/portal/AddVdrInvSerialNos</url-pattern>
   </servlet-mapping>
   
+  <servlet>
+    <description></description>
+    <display-name>AddVdrInvoiceInformation</display-name>
+    <servlet-name>AddVdrInvoiceInformation</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.invoice.invfileprop.AddVdrInvoiceInformation</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>AddVdrInvoiceInformation</servlet-name>
+    <url-pattern>/portal/AddVdrInvoiceInformation</url-pattern>
+  </servlet-mapping>
+  
+  
+  
 </web-app>

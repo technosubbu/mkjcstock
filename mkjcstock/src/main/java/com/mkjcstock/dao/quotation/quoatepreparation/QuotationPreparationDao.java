@@ -417,7 +417,7 @@ public class QuotationPreparationDao {
 						
 						int rowsAffected=ps.executeUpdate();
 						if (rowsAffected > 0) {
-							System.out.println("updation complete ");
+							//System.out.println("updation complete ");
 							updateSuccessfulm=true;
 							c.commit();
 							sbean.setQureid(cb.getQureid());

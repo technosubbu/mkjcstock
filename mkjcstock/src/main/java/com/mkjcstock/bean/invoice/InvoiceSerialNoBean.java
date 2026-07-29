@@ -2,6 +2,7 @@ package com.mkjcstock.bean.invoice;
 
 public class InvoiceSerialNoBean {
 	
+private String vdrinvid;
 private String invfaid;
 private String depid;
 private String departmenttype;
@@ -29,6 +30,7 @@ private String invunit;
 private String invrate;
 private String invdiscount;
 private String invamount;
+private String invdate;
 private String gstrate;
 private String hsnid;
 private String hsncode;
@@ -42,7 +44,21 @@ private String gitpid;
 private String propvalue;
 private String qupripid;
 private String serialno;
+private String invgrdtotal;
 
+
+public String getVdrinvid() {
+	return vdrinvid;
+}
+public void setVdrinvid(String vdrinvid) {
+	this.vdrinvid = vdrinvid;
+}
+public String getInvdate() {
+	return invdate;
+}
+public void setInvdate(String invdate) {
+	this.invdate = invdate;
+}
 public String getSerialno() {
 	return serialno;
 }
@@ -282,5 +298,11 @@ public String getPropvalue() {
 }
 public void setPropvalue(String propvalue) {
 	this.propvalue = propvalue;
+}
+public String getInvgrdtotal() {
+	return invgrdtotal;
+}
+public void setInvgrdtotal(String invgrdtotal) {
+	this.invgrdtotal = invgrdtotal;
 }
 }

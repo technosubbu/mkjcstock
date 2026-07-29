@@ -3,17 +3,12 @@ package com.mkjcstock.service.invvdritemspeci;
 import java.sql.Connection;
 import java.sql.SQLException;
 import java.util.List;
-
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-
 import com.mkjcstock.bean.invoice.InvoiceSerialNoBean;
-
 import com.mkjcstock.dao.connection.DBConnection;
-
 import com.mkjcstock.dao.connection.Manager.transaction.TransactionManager;
 import com.mkjcstock.dao.invvdrspecification.VdrInvoiceSpeciDao;
-
 
 public class InvVdrItemSpeciService {
 	
@@ -83,7 +78,6 @@ public List<InvoiceSerialNoBean> createVdrInvItemSerialnoBatch(List<InvoiceSeria
         if (beanList == null || beanList.isEmpty()) {
             throw new IllegalArgumentException("Generic Item Specification details is empty.");
         }
-        
         con = db.getconnection();
         if (con == null) {
             throw new SQLException("Failed to establish a valid database connection.");
@@ -130,10 +124,46 @@ public List<InvoiceSerialNoBean> createVdrInvItemSerialnoBatch(List<InvoiceSeria
         // Guarantee resource disposal across multi-user environments
         TransactionManager.end(con);
         db.closeConnection(con);
-        log.info("InvoiceService : create invoice file attach completed");
+        log.info("InvVdrItemSpeciService : create invoice file attach completed");
     }
 }
 
-
+public InvoiceSerialNoBean addVendorInvoiceInformationDetails(InvoiceSerialNoBean bb) throws Exception {
+    Connection con = null;
+    try {
+        log.info("InvVdrItemSpeciService : Vendor Information Details addition has been started");
+        if (bb == null) {
+            throw new IllegalArgumentException("Vendor Information Details addition is empty.");
+        }
+        con = db.getconnection();
+        TransactionManager.begin(con);
+        InvoiceSerialNoBean existingBean = nDao.getInvoiceInformationDetails(con, bb);
+        
+        if (existingBean != null) {
+            log.error("Already attached. invid : {}",
+                    existingBean.getInvid());
+            TransactionManager.rollback(con);
+            throw new IllegalArgumentException("Already Added this info on that invoice. invid : "
+                            + existingBean.getInvid());
+        }
+        InvoiceSerialNoBean result = nDao.addInvoiceInformationDetails(con, bb);
+        if (result == null) {
+           TransactionManager.rollback(con);
+            throw new RuntimeException("Failed to create the record.");
+        }
+        TransactionManager.commit(con);
+        log.info("Vendor Information details addition successfully. Invid : {}",
+                result.getInvid());
+        return result;
+    } catch (Exception e) {
+        log.error("Exception in Vendor Information details addition", e);
+        TransactionManager.rollback(con);
+        throw e;
+    } finally {
+        TransactionManager.end(con);
+        db.closeConnection(con);
+        log.info("InvVdrItemSpeciService: Vendor Information details addition completed");
+    }
+}
 
 }

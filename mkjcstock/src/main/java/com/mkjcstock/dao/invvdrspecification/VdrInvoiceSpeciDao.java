@@ -4,12 +4,14 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.List;
 
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
+import com.mkjcstock.bean.invoice.InvoiceBean;
 import com.mkjcstock.bean.invoice.InvoiceSerialNoBean;
 import com.mkjcstock.dao.connection.basedao.BaseDAO;
 
@@ -308,8 +310,6 @@ public class VdrInvoiceSpeciDao extends BaseDAO {
              int[] batchResults = psInsert.executeBatch();
              log.info("JDBC Batch finalized. Staged rows in database memory: {}", batchResults.length);
          }
-
-
             // --- 5. LOG SUMMARY METRICS ---
             log.info("====================================================");
             log.info("Multi-User Shared Environment Batch Finalized");
@@ -340,4 +340,88 @@ public class VdrInvoiceSpeciDao extends BaseDAO {
         
         return processedBeans;
     }
+    
+    public InvoiceSerialNoBean getInvoiceInformationDetails(Connection con, InvoiceSerialNoBean bb) {
+    	InvoiceSerialNoBean bean = null;
+		PreparedStatement ps = null;
+		ResultSet rs = null;
+		String sql = "SELECT invid from vdrinvinfos WHERE qureid=?";
+		try {
+			ps = con.prepareStatement(sql);
+			ps.setString(1, bb.getQureid());
+			rs = ps.executeQuery();
+			if (rs.next()) {
+				bean = new InvoiceSerialNoBean();
+				bean.setInvid(rs.getString("invid"));
+			}
+		} catch (Exception e) {
+			e.printStackTrace();
+		} finally {
+			close(rs);
+			close(ps);
+		}
+		return bean;
+	}
+    
+    public InvoiceSerialNoBean addInvoiceInformationDetails(Connection con, InvoiceSerialNoBean bb) throws SQLException {
+    	InvoiceSerialNoBean createdBean = null;
+		PreparedStatement ps = null;
+		PreparedStatement psGetInv=null;
+		ResultSet rs = null;
+		ResultSet rsInv=null;
+		
+		// --- 1. GET PARENT INVOICE ID ---
+        String getInvSql =
+                "SELECT invid FROM invoicedetails "
+              + "WHERE qureid=? LIMIT 1";
+
+        psGetInv = con.prepareStatement(getInvSql);
+        psGetInv.setString(1, bb.getQureid());
+        
+        rsInv = psGetInv.executeQuery();
+        String invid = null;
+        if (rsInv.next()) {
+            invid = rsInv.getString("invid");
+        }
+        close(rsInv);
+
+        if (invid == null || invid.trim().isEmpty()) {
+            throw new SQLException("Invoice Details not found for this "
+            		+ "Vendor Invoice Try add Pricing Details - (Step - 1): " + bb.getQureid());
+        }
+		
+		String sql = "insert into vdrinvinfos(invid,qureid,invno,invdate,invqty,"
+				+ "grandtotamt,username,description,status,createdat)"
+				+ " values(?,?,?,?,?,?,?,?,?,now())";
+		try {
+			log.info("VdrInvoiceSpeciDao : Vendor invoice Information insertion started");
+			ps = con.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS);
+			ps.setString(1, invid);
+			ps.setString(2, bb.getQureid());
+			ps.setString(3, bb.getInvoiceno());
+			ps.setString(4, bb.getInvdate());
+			ps.setString(5, bb.getInvqty());
+			ps.setString(6, bb.getInvgrdtotal());
+			ps.setString(7, bb.getUsername());
+			ps.setString(8, bb.getDescription());
+			ps.setString(9, bb.getStatus());
+			int rows = ps.executeUpdate();
+			if (rows > 0) {
+				createdBean = bb;
+				rs = ps.getGeneratedKeys();
+				if (rs.next()) {
+					createdBean.setVdrinvid(rs.getString(1));
+					log.info("Generated vdrinvid : {}", createdBean.getVdrinvid());
+					}
+			}
+		} catch (SQLException e) {
+			log.error("Exception in Vendor Invoice Information. create()", e);
+			throw e;
+		} finally {
+			close(rs);
+			close(ps);
+			log.info("VdrInvoiceSpeciDao : Vendor Invoice Information Insertion completed");
+		}
+		return createdBean;
+	}
 }

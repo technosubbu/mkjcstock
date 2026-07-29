@@ -476,7 +476,7 @@ public class PriceListComparisonDao extends BaseDAO {
 	public boolean updateQuotePricelistDetails(Connection con, PLComparisonBean beanValue) {
 		PreparedStatement ps = null;
 		try {
-			String updateQuery = "UPDATE quotepricelistfile SET " + "attachment = ?, " + "createdat = now() "
+			String updateQuery = "UPDATE quotepricelistfile SET attachment = ?, createdat = now() "
 					+ "WHERE qplfid = ?";
 			ps = con.prepareStatement(updateQuery);
 			ps.setString(1, beanValue.getFilename());

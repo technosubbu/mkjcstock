@@ -131,8 +131,7 @@ public class AddQuotationRegisterSettings extends HttpServlet {
                 dispatcher.forward(request, response);
                 return;
             }
-                    
-            
+                       
             quoteNoBean.setAcadid(acadid);
             quoteNoBean.setDepid(depid);
             quoteNoBean.setRomid(romid);

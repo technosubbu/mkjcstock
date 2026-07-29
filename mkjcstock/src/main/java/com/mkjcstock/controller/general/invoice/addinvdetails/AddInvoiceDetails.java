@@ -19,7 +19,6 @@ import com.mkjcstock.bean.invoice.InvoiceBean;
 import com.mkjcstock.service.invoice.InvoiceService;
 import com.mkjcstock.utility.amount.getamtnumbers.GetNumbersFrmtParser;
 
-
 @WebServlet("/AddInvoiceDetails")
 @MultipartConfig
 public class AddInvoiceDetails extends HttpServlet {
@@ -164,9 +163,8 @@ public class AddInvoiceDetails extends HttpServlet {
 			// Add HSN Details
 			InvoiceService serviceHSN = new InvoiceService();
 			InvoiceBean hsnResult = serviceHSN.addHSNDetailedInvoiceDetails(bean);
-			String control=hsnResult.getHsnid();
-			System.out.println("got hsn id is "+control);
-			
+			//String control=hsnResult.getHsnid();
+						
 			if (hsnResult == null || hsnResult.getHsnid() == null || hsnResult.getHsnid().trim().isEmpty()) {
 			    request.getSession().setAttribute("errorMessage", "HSN Details not saved.");
 			    dispatcher.forward(request, response);

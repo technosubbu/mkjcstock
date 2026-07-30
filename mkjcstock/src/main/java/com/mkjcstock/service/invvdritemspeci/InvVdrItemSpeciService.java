@@ -5,20 +5,24 @@ import java.sql.SQLException;
 import java.util.List;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+
+import com.mkjcstock.bean.invoice.InvoiceBean;
 import com.mkjcstock.bean.invoice.InvoiceSerialNoBean;
 import com.mkjcstock.dao.connection.DBConnection;
 import com.mkjcstock.dao.connection.Manager.transaction.TransactionManager;
 import com.mkjcstock.dao.invvdrspecification.VdrInvoiceSpeciDao;
+import com.mkjcstock.dao.vdrinvoiceinfo.VendorInvoiceInfoDao;
 
 public class InvVdrItemSpeciService {
 	
 	final static Logger log = LogManager.getLogger(InvVdrItemSpeciService.class);
 	VdrInvoiceSpeciDao nDao;
-	
+	VendorInvoiceInfoDao oDao;
 	private DBConnection db = new DBConnection();
 	
 public InvVdrItemSpeciService(){
 	nDao=new VdrInvoiceSpeciDao();
+	oDao=new VendorInvoiceInfoDao();
 }
 
 public List<InvoiceSerialNoBean> createVdrInvoicePreparationBatch(List<InvoiceSerialNoBean> beanList) throws Exception {
@@ -162,5 +166,53 @@ public InvoiceSerialNoBean addVendorInvoiceInformationDetails(InvoiceSerialNoBea
         log.info("InvVdrItemSpeciService: Vendor Information details addition completed");
     }
 }
+
+public List<InvoiceSerialNoBean> getVendorInvoiceFileDetails(InvoiceSerialNoBean bb) {
+    Connection con = null;
+   try {
+	   log.info("InvVdrItemSpeciService : "
+	   		+ "Got Vendor Invoice's Details");
+	   if(bb==null) {
+		   throw new IllegalArgumentException("Vendor Invoice's details is empty");
+	   }
+        con = db.getconnection();
+        TransactionManager.begin(con);
+        List<InvoiceSerialNoBean> list =
+        		oDao.getVendorInvoiceFileDetails(con,bb);
+        TransactionManager.commit(con);
+        return list;
+    } catch (Exception e) {
+        TransactionManager.rollback(con);
+        return null;
+    } finally {
+        TransactionManager.end(con);
+        db.closeConnection(con);
+    }
+}
+
+public List<InvoiceSerialNoBean> getVendorInvoiceItemwiseSerialNoDetails(InvoiceSerialNoBean bb) {
+    Connection con = null;
+   try {
+	   log.info("InvVdrItemSpeciService : "
+	   		+ "Got Vendor Invoice's Details");
+	   if(bb==null) {
+		   throw new IllegalArgumentException("Vendor Invoice's details is empty");
+	   }
+        con = db.getconnection();
+        TransactionManager.begin(con);
+        List<InvoiceSerialNoBean> list =
+        		oDao.getVendorInvoiceItemwiseSerialNoDetails(con,bb);
+        TransactionManager.commit(con);
+        return list;
+    } catch (Exception e) {
+        TransactionManager.rollback(con);
+        return null;
+    } finally {
+        TransactionManager.end(con);
+        db.closeConnection(con);
+    }
+}
+
+getVendorInvoiceGeneralInformation
 
 }

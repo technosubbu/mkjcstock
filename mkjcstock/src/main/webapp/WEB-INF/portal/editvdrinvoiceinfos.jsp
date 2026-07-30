@@ -253,7 +253,7 @@ table {
 			<div class="card">
 				<div class="card-header">
 					<h3 class="card-title">
-						<b>Vendor's Invoice reader</b>
+						<b>Vendor Invoice's Update & Delete</b>
 					</h3>
 					<div class="card-tools">
 						<div class="col">
@@ -270,7 +270,7 @@ table {
 	</div>
 	<div class="row">
 
-		<div class="col-12">
+		<div class="col-8">
 			<!--    <div class="col-md-6 mx-auto"> -->
 			<div class="card card-primary" id="billentrycard">
 				<div class="card-header">
@@ -285,7 +285,7 @@ table {
 							<div class="card-body">
 								<div class="row">
 
-									<div class="col-2">
+									<div class="col-3">
 										<div class="form-group">
 											<label for="pracayr">Academic Year<span>**</span></label> <select
 												class="form-control" id="pracayr" name="pracayr">
@@ -308,7 +308,7 @@ table {
 										</div>
 									</div>
 
-									<div class="col-4">
+									<div class="col-6">
 										<div class="form-group">
 											<label for="prltgetdept">Departments</label> <select
 												class="form-control getdepquotpricltupld" id="prltgetdept"
@@ -334,41 +334,379 @@ table {
 										</div>
 									</div>
 
-									<div class="col-2">
+									<div class="col-3">
+										<!-- getquotbasitemname -->
 										<div class="form-group">
 											<label for="pllqouteno">Quotation No.</label> <select
-												class="form-control getquotbasitemname" id="pllqouteno"
+												class="form-control getquotbasinvdeta" id="pllqouteno"
 												name="pllqouteno" required>
 												<option value="">Select Any One</option>
 											</select>
 										</div>
 									</div>
-
-									<div class="col-4">
-										<label for="plgenitemva">Generic Item Name</label> <select
-											class="form-control getgenitembasedprop" id="plgenitemva"
-											name="plgenitemva" required>
-											<option value="">Select Any One</option>
-
-										</select>
-									</div>
 								</div>
 							</div>
 						</div>
 					</form>
-					<div class="row">
-
-						
-
-						
-					</div>
 				</div>
-
-				
 			</div>
-
 		</div>
 
+		<div class="col-4">
+			<div class="card card-primary" id="billentrycard">
+				<div class="card-header">
+					<h3 class="card-title">Edit Properties(Specification)</h3>
+				</div>
+
+				<div class="card-body table-responsive">
+
+					<div class="col-12">
+						<label for="plgenitemva">Generic Item Name</label> <select
+							class="form-control getgenitembasedprop" id="plgenitemva"
+							name="plgenitemva" required>
+							<option value="">Select Any One</option>
+
+						</select>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div class="row" id="invoicealltheitem">
+		<div class="col-12">
+			<div class="card card-danger">
+				<div class="card-header">
+					<div class="card-title">
+						<b>Vendor Invoice's Informations (All the Items)</b>
+					</div>
+				</div>
+				<div class="card-body">
+
+					<div class="row">
+						<div class="col-12">
+							<div class="form-group">
+								<label class="font-weight-bold"><i>Pricing
+										Information</i></label>
+
+								<div class="card card-outline card-danger mb-0">
+									<div class="card-body p-2">
+
+										<div class="row">
+
+											<div class="table-responsive">
+												<table
+													class="table table-bordered table-hover table-striped mb-0">
+													<thead>
+														<tr>
+															<th width="5%">#</th>
+															<th width="30%">Item Description</th>
+															<th width="10%">HSN/SAC</th>
+															<th width="8%">Qty</th>
+
+															<th width="10%" class="text-right">Rate</th>
+															<th width="8%" class="text-center">IGST (%)</th>
+															<th width="8%" class="text-center">GST (%)</th>
+															<th width="12%" class="text-right">Total Amount</th>
+															<th width="15%" class="text-center">Action</th>
+														</tr>
+													</thead>
+													<tbody id="tbodyid"></tbody>
+												</table>
+											</div>
+
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<div class="row">
+						<div class="form-group">
+							<label class="font-weight-bold"><i>Serial Number
+									Informations</i></label>
+
+							<div class="card card-outline card-danger mb-0">
+								<div class="card-body p-2">
+
+									<div class="row">
+
+										<div class="table-responsive">
+											<table class="table table-bordered table-hover table-striped">
+												<thead>
+													<tr>
+														<th scope="col" width="5%">#</th>
+														<th scope="col" width="35%">Item Description</th>
+														<th scope="col" width="45%">Serial Nos</th>
+														<th scope="col" width="15%" class="text-center">Action</th>
+													</tr>
+												</thead>
+												<tbody id="tbodyserialid"></tbody>
+											</table>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<div class="row">
+
+						<div class="col-12">
+							<div class="form-group">
+								<label class="font-weight-bold"><i>Invoice General
+										Details</i></label>
+
+								<div class="card card-outline card-danger mb-0">
+									<div class="card-body p-2">
+
+										<div class="row">
+											<div class="col-3">
+												<div class="form-group">
+													<label for="viinvnoo">Vendor Invoice No.</label> <input
+														class="form-control" type="text" name="viinvnoo" readonly
+														id="viinvnoo" value="">
+												</div>
+											</div>
+
+											<div class="col-3">
+												<div class="form-group">
+													<label for="viinvdateo">Vendor Invoice Date</label> <input
+														class="form-control" type="text" name="viinvdateo"
+														readonly id="viinvdateo" value="">
+												</div>
+											</div>
+
+											<div class="col-3">
+												<div class="form-group">
+													<label for="vigrdtotqtyo">Grand Total Quantity</label> <input
+														class="form-control" type="text" name="vigrdtotqtyo"
+														readonly id="vigrdtotqtyo" value="">
+												</div>
+											</div>
+
+											<div class="col-3">
+												<div class="form-group">
+													<label for="vigrdtotamto">Grand Total Amount</label> <input
+														class="form-control" type="text" name="vigrdtotamto"
+														readonly id="vigrdtotamto" value="">
+												</div>
+											</div>
+
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div class="row" id="invoiceindividualitem">
+		<div class="col-12">
+			<div class="card card-info">
+				<div class="card-header">
+					<div class="card-title">
+						<b>Vendor Invoice's Informations (Individual Item)</b>
+					</div>
+				</div>
+				<div class="card-body">
+
+					<div class="row">
+						<div class="col-6">
+							<div class="form-group">
+
+								<label class="font-weight-bold"><i>Pricing
+										Information</i></label>
+
+								<div class="card card-outline card-info mb-0">
+									<div class="card-body p-2">
+
+										<div class="row">
+
+											<div class="col-4">
+												<div class="form-group">
+													<label for="vihsnsac" class="mr-3 mb-2">HSN / SAC</label> <input
+														class="form-control" type="text" name="vihsnsac"
+														id="vihsnsac" value="">
+												</div>
+											</div>
+
+											<div class="col-4">
+												<div class="form-group">
+													<label for="viqty" class="mr-3 mb-2">Quantity</label> <input
+														class="form-control" type="text" name="viqty" id="viqty"
+														value="">
+												</div>
+											</div>
+
+											<div class="col-4">
+												<div class="form-group">
+													<label for="vidisc" class="mr-3 mb-2">Discount</label> <input
+														class="form-control" type="text" name="vidisc" id="vidisc"
+														value="">
+												</div>
+											</div>
+										</div>
+
+										<div class="row">
+
+											<div class="col-4">
+												<div class="form-group">
+													<label for="viunit">Unit</label> <input
+														class="form-control" type="text" name="viunit" id="viunit"
+														value="">
+												</div>
+											</div>
+
+											<div class="col-4">
+												<div class="form-group">
+													<label for="virate">Rate (Unit Price)</label> <input
+														class="form-control" type="text" name="virate" id="virate"
+														value="">
+												</div>
+											</div>
+
+											<div class="col-4">
+												<div class="form-group">
+													<label for="vitotamt">Total Amount</label> <input
+														class="form-control" type="text" name="vitotamt"
+														id="vitotamt" value="">
+												</div>
+											</div>
+
+										</div>
+
+										<div class="row">
+
+
+											<div class="col-3">
+												<div class="form-group">
+													<label for="viigst">IGST</label> <input
+														class="form-control" type="text" name="viigst" id="viigst"
+														value="">
+												</div>
+											</div>
+
+											<div class="col-3">
+												<div class="form-group">
+													<label for="vigst">GST</label> <input class="form-control"
+														type="text" name="vigst" id="vigst" value="">
+												</div>
+											</div>
+
+											<div class="col-3">
+												<div class="form-group">
+													<label for="vicgst">CGST</label> <input
+														class="form-control" type="text" name="vicgst" id="vicgst"
+														value="">
+												</div>
+											</div>
+
+											<div class="col-3">
+												<div class="form-group">
+													<label for="visgst">SGST</label> <input
+														class="form-control" type="text" name="visgst" id="visgst"
+														value="">
+												</div>
+											</div>
+
+
+										</div>
+									</div>
+
+									<div class="card-footer"></div>
+
+								</div>
+
+							</div>
+
+						</div>
+						<div class="col-6">
+
+							<div class="form-group">
+
+								<label class="font-weight-bold"><i>Serial No
+										Information</i></label>
+
+								<div class="card card-outline card-info mb-0">
+									<div class="card-body p-2">
+										<div class="row">
+											<div class="col-12">
+												<div class="form-group">
+													<label for="viserialno">Serial Nos.</label>
+													<textarea class="form-control" name="viserialno"
+														id="viserialno" rows="8">
+														</textarea>
+												</div>
+											</div>
+										</div>
+									</div>
+									<div class="card-footer"></div>
+								</div>
+							</div>
+
+
+						</div>
+					</div>
+					<div class="row">
+
+						<div class="col-12">
+							<div class="form-group">
+								<label class="font-weight-bold"><i>Invoice General
+										Details</i></label>
+
+								<div class="card card-outline card-info mb-0">
+									<div class="card-body p-2">
+
+										<div class="row">
+											<div class="col-3">
+												<div class="form-group">
+													<label for="viinvno">Vendor Invoice No.</label> <input
+														class="form-control" type="text" name="viinvno"
+														id="viinvno" value="">
+												</div>
+											</div>
+
+											<div class="col-3">
+												<div class="form-group">
+													<label for="viinvdate">Vendor Invoice Date</label> <input
+														class="form-control" type="text" name="viinvdate"
+														id="viinvdate" value="">
+												</div>
+											</div>
+
+											<div class="col-3">
+												<div class="form-group">
+													<label for="vigrdtotqty">Grand Total Quantity</label> <input
+														class="form-control" type="text" name="vigrdtotqty"
+														id="vigrdtotqty" value="">
+												</div>
+											</div>
+
+											<div class="col-3">
+												<div class="form-group">
+													<label for="vigrdtotamt">Grand Total Amount</label> <input
+														class="form-control" type="text" name="vigrdtotamt"
+														id="vigrdtotamt" value="">
+												</div>
+											</div>
+
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+
+				</div>
+
+			</div>
+		</div>
 	</div>
 
 	<div id="updatestaffphoto-modal" class="modal fade"

@@ -498,14 +498,10 @@ if(cokname==null)
                     <i class="far fa-circle nav-icon"></i>
                   <p>UPLOAD INVOICE</p>
                 </a>
-                </li>
-                
-                
+               </li>
             </ul>
-              </li> 
-              
-              
-          </ul>
+            </li> 
+          	</ul>
         </nav>
       <!-- /.sidebar-menu -->
     </div>

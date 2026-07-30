@@ -253,7 +253,7 @@ table {
 			<div class="card">
 				<div class="card-header">
 					<h3 class="card-title">
-						<b>Vendor's Invoice reader</b>
+						<b>Vendor Invoice's reader</b>
 					</h3>
 					<div class="card-tools">
 						<div class="col">

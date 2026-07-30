@@ -45,8 +45,30 @@ private String propvalue;
 private String qupripid;
 private String serialno;
 private String invgrdtotal;
+private String invgrdqty;
+private String itemname;
+private String itemphoto;
+private String itempropertyname;
 
 
+public String getInvgrdqty() {
+	return invgrdqty;
+}
+public void setInvgrdqty(String invgrdqty) {
+	this.invgrdqty = invgrdqty;
+}
+public String getItemphoto() {
+	return itemphoto;
+}
+public void setItemphoto(String itemphoto) {
+	this.itemphoto = itemphoto;
+}
+public String getItempropertyname() {
+	return itempropertyname;
+}
+public void setItempropertyname(String itempropertyname) {
+	this.itempropertyname = itempropertyname;
+}
 public String getVdrinvid() {
 	return vdrinvid;
 }
@@ -305,4 +327,11 @@ public String getInvgrdtotal() {
 public void setInvgrdtotal(String invgrdtotal) {
 	this.invgrdtotal = invgrdtotal;
 }
+public String getItemname() {
+	return itemname;
+}
+public void setItemname(String itemname) {
+	this.itemname = itemname;
+}
+
 }

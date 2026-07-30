@@ -1508,7 +1508,27 @@
     <servlet-name>AddVdrInvoiceInformation</servlet-name>
     <url-pattern>/portal/AddVdrInvoiceInformation</url-pattern>
   </servlet-mapping>
+    
+  <servlet>
+    <description></description>
+    <display-name>VendorInvoiceDetails</display-name>
+    <servlet-name>VendorInvoiceDetails</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.invoice.getinvoicedetails.VendorInvoiceDetails</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>VendorInvoiceDetails</servlet-name>
+    <url-pattern>/portal/VendorInvoiceDetails</url-pattern>
+  </servlet-mapping>
   
-  
+  <servlet>
+    <description></description>
+    <display-name>VendorInvoiceItemSerialNoDetails</display-name>
+    <servlet-name>VendorInvoiceItemSerialNoDetails</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.invoice.getinvoicedetails.VendorInvoiceItemSerialNoDetails</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>VendorInvoiceItemSerialNoDetails</servlet-name>
+    <url-pattern>/portal/VendorInvoiceItemSerialNoDetails</url-pattern>
+  </servlet-mapping>
   
 </web-app>

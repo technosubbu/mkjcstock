@@ -6948,12 +6948,12 @@ function loadVendorpricelistdetails(qureid, acadid, depid, vdrid) {
 					.text("Vendor's Price List");
 			}
 			else {
-			   
-			    $("#priceListLink")
-			        .attr("data-file", null)
-			        .text(""); 
+
+				$("#priceListLink")
+					.attr("data-file", null)
+					.text("");
 			}
-			
+
 			const fileObjQuo = data.find(item1 => item1.quotefileattachment);
 			if (fileObjQuo) {
 				$("#quotationLink")
@@ -6963,11 +6963,11 @@ function loadVendorpricelistdetails(qureid, acadid, depid, vdrid) {
 
 			}
 			else {
-			    
-			    $("#quotationLink")
-			        .attr("data-file", null)
-			        .attr("data-depcode", null)
-			        .text("");
+
+				$("#quotationLink")
+					.attr("data-file", null)
+					.attr("data-depcode", null)
+					.text("");
 			}
 		}
 	});
@@ -7216,7 +7216,6 @@ $(document)
 
 			},
 			error: function(xhr, status, error) {
-
 				alert("Failed to load price list comparison details");
 			}
 		});
@@ -7712,9 +7711,8 @@ $(document)
 				const contactno = data[0].contactPersonContactno;
 				const gstno = data[0].gstno;
 				$('#photoget1').html(`<img src="VendorPrfylImgDelivery?file=${photo}"
-															                 class="business-logo"
-															                 alt="business-logo" style="width:80px;height:100px;">
-															        `);
+				class="business-logo"
+				alt="business-logo" style="width:80px;height:100px;">`);
 				$('#gbusiname').html(`<span class="text-danger font-weight-bold">${businame}</span>`);
 				$('#gconpern').html(`<span class="text-danger font-weight-bold">${contactno}</span>`);
 				$('#gplgstno').html(`<span class="text-danger font-weight-bold">${gstno}</span>`);
@@ -8203,7 +8201,6 @@ $(document)
 					);
 				});
 				loadinvoicefile(qupreid);
-
 			},
 
 			error: function(xhr, status, error) {
@@ -8882,6 +8879,208 @@ function editvdrinvdetails() {
 			}
 		}
 	});
+}
+
+$(document)
+	.off('change', '.getquotbasinvdeta')
+	.on('change', '.getquotbasinvdeta', function(e) {
+		e.preventDefault();
+		$('#invoiceindividualitem').hide();
+		const qupreid = $('#pllqouteno').val();
+		if (!qupreid) {
+			alert("Please select quotation number");
+			$('#pllqouteno').addClass('green-border');
+			return;
+		}
+		$('#pllqouteno').removeClass('green-border');
+		$.ajax({
+			url: 'portal/GetQuoteNoBasGenItemDetails',
+			type: 'GET',
+			dataType: 'json',
+			data: {
+				getqureid: qupreid,
+			},
+			success: function(data) {
+				$('#plgenitemva').empty();
+				$('#plgenitemva').append('<option value="">Select Item</option>');
+				$.each(data, function(index, item) {
+					$('#plgenitemva').append(
+						`<option data-genitemid="${item.genitemid}" value="${item.qupreid}">
+								${item.genitemname}
+								</option>`
+					);
+				});
+				loadthevdrinvoiceinformation(qupreid);
+				loadvdrinvoiceitemserialno(qupreid);
+			},
+			error: function(xhr, status, error) {
+				//console.log(xhr.responseText);
+				alert("Failed to load Quote Based Invoice Details");
+			}
+		});
+	});
+
+function loadthevdrinvoiceinformation(qupreid) {
+	
+	let qureid = qupreid;
+	if (!qureid) {
+		alert("Refresh and try again");
+		$('#pllqouteno').addClass('green-border');
+		return;
+	}
+
+	$('#pracayr').removeClass('green-border');
+	$('#prltgetdept').removeClass('green-border');
+	$('#pllqouteno').removeClass('green-border');
+
+	$.ajax({
+		url: 'portal/VendorInvoiceDetails',
+		type: 'GET',
+		dataType: 'json',
+		data: {
+			getqureid: qupreid
+		},
+		success: function(data) {
+
+			let rows = "";
+
+			$.each(data, function(i, obj) {
+
+				rows += `<tr>
+				                <td>${i + 1}</td>
+
+				                <td>
+				                    <strong>${obj.itemname}</strong>
+				                    <br>
+				                    <small class="text-dark text-bold">${obj.propvalue || ""}</small>
+				                </td>
+
+				                <td>${obj.hsncode}</td>
+
+				                <td class="text-center">${obj.invqty} ${obj.invunit}.</td>
+
+				                
+
+				                <td class="text-right">Rs. ${obj.invrate}</td>
+								<td class="text-center">${obj.igstpercentage}%</td>
+
+								<td class="text-center">${obj.gstpercentage}%</td>
+				                <td class="text-right font-weight-bold text-danger">
+				                     Rs. ${obj.totalamount}
+				                </td>
+								/*&#8377;*/
+				               
+
+				                <td class="text-center">
+				                  
+
+				                    <button
+				                        class="btn btn-sm btn-danger"
+				                        id="${obj.invid}"
+				                        onclick="delindivdrinvfile(this.id)">
+				                        <i class="fas fa-trash"></i>
+				                    </button>
+				                </td>
+				            </tr>
+				        `;
+			});
+
+			if (rows === "") {
+				rows = `
+				            <tr>
+				                <td colspan="10" class="text-center text-muted">
+				                    No Records Found
+				                </td>
+				            </tr>
+				        `;
+			}
+
+			$("#tbodyid").html(rows);
+		},
+
+
+		error: function(xhr, status, error) {
+			//console.log(xhr.responseText);
+			alert("Failed to load Prepared Generic Item List");
+		}
+	});
+}
+function loadvdrinvoiceitemserialno(qupreid)
+{
+	let qureid = qupreid;
+		if (!qureid) {
+			alert("Refresh and try again");
+			$('#pllqouteno').addClass('green-border');
+			return;
+		}
+
+		$('#pracayr').removeClass('green-border');
+		$('#prltgetdept').removeClass('green-border');
+		$('#pllqouteno').removeClass('green-border');
+
+		$.ajax({
+			url: 'portal/VendorInvoiceItemSerialNoDetails',
+			type: 'GET',
+			dataType: 'json',
+			data: {
+				getqureid: qupreid
+			},
+success: function(data) {
+
+    let rows = "";
+
+    $.each(data, function(i, obj) {
+
+        rows += `
+        <tr>
+
+            <td class="align-middle text-center">
+                ${i + 1}
+            </td>
+
+            <td class="align-middle">
+                <div class="font-weight-bold">
+                    ${obj.itemname}
+                </div>
+
+				<br>
+				<small class="text-dark text-bold">${obj.propvalue || ""}</small>
+            </td>
+
+            <td>
+                <div style="max-height:140px;overflow-y:auto;font-size:13px;">
+                    ${obj.serialno || ""}
+                </div>
+            </td>
+
+            <td class="text-center align-middle">
+
+                <button
+                    class="btn btn-sm btn-danger"
+                    id="${obj.invid}"
+                    onclick="delindivdrinvfile(this.id)">
+                    <i class="fa fa-trash"></i>
+                </button>
+
+            </td>
+
+        </tr>`;
+    });
+    if (rows === "") {
+        rows = `
+            <tr>
+                <td colspan="4" class="text-center">
+                    No Records Found
+                </td>
+            </tr>`;
+    }
+    $("#tbodyserialid").html(rows);
+},
+error: function(xhr, status, error) {
+			//console.log(xhr.responseText);
+			alert("Failed to load Prepared Generic Item List");
+		}
+		});
 }
 
 $(document).ready(function() {
@@ -13675,7 +13874,7 @@ window.addstudentattendancedetails = function() {
 			$('#loader').hide();
 			$("#saveAttendanceBtn").prop("disabled", false);
 			console.error("AJAX Error:", xhr.responseText || error);
-			alert("❌ Error: " + (xhr.responseText || error));
+			alert("Error: " + (xhr.responseText || error));
 		}
 	});
 };

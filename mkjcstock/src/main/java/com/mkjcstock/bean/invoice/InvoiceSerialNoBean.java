@@ -49,6 +49,7 @@ private String invgrdqty;
 private String itemname;
 private String itemphoto;
 private String itempropertyname;
+private String invsnid;
 
 
 public String getInvgrdqty() {
@@ -332,6 +333,12 @@ public String getItemname() {
 }
 public void setItemname(String itemname) {
 	this.itemname = itemname;
+}
+public String getInvsnid() {
+	return invsnid;
+}
+public void setInvsnid(String invsnid) {
+	this.invsnid = invsnid;
 }
 
 }

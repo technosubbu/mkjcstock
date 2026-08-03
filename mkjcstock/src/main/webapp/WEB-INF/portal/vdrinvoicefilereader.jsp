@@ -554,7 +554,6 @@ table {
 																</div>
 															</div>
 														</div>
-
 														<div class="row">
 															<div class="col-6">
 																<div class="form-group">
@@ -606,7 +605,6 @@ table {
 
 	<div id="updatestaffphoto-modal" class="modal fade"
 		data-backdrop="false" tabindex="-1" aria-hidden="true">
-
 		<div class="modal-dialog">
 			<div class="modal-content">
 				<form class="updatedepartment" name="updatedepartment" method="post"

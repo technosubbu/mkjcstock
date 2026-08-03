@@ -1530,5 +1530,105 @@
     <servlet-name>VendorInvoiceItemSerialNoDetails</servlet-name>
     <url-pattern>/portal/VendorInvoiceItemSerialNoDetails</url-pattern>
   </servlet-mapping>
+    
+  <servlet>
+    <description></description>
+    <display-name>VendorInvoiceGeneralDetails</display-name>
+    <servlet-name>VendorInvoiceGeneralDetails</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.invoice.getinvoicedetails.VendorInvoiceGeneralDetails</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>VendorInvoiceGeneralDetails</servlet-name>
+    <url-pattern>/portal/VendorInvoiceGeneralDetails</url-pattern>
+  </servlet-mapping>
+  
+  <servlet>
+    <description></description>
+    <display-name>VendorInvoiceIndiviItemDetails</display-name>
+    <servlet-name>VendorInvoiceIndiviItemDetails</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.invoice.getinvoicedetails.VendorInvoiceIndiviItemDetails</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>VendorInvoiceIndiviItemDetails</servlet-name>
+    <url-pattern>/portal/VendorInvoiceIndiviItemDetails</url-pattern>
+  </servlet-mapping>
+  
+  <servlet>
+    <description></description>
+    <display-name>VendorInvoiceItemPropertyDetails</display-name>
+    <servlet-name>VendorInvoiceItemPropertyDetails</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.invoice.getinvoicedetails.VendorInvoiceItemPropertyDetails</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>VendorInvoiceItemPropertyDetails</servlet-name>
+    <url-pattern>/portal/VendorInvoiceItemPropertyDetails</url-pattern>
+  </servlet-mapping>
+    
+  <servlet>
+    <description></description>
+    <display-name>VdrInvcItemSralNofrUpdat</display-name>
+    <servlet-name>VdrInvcItemSralNofrUpdat</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.invoice.getinvoicedetails.VdrInvcItemSralNofrUpdat</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>VdrInvcItemSralNofrUpdat</servlet-name>
+    <url-pattern>/portal/VdrInvcItemSralNofrUpdat</url-pattern>
+  </servlet-mapping>
+    
+  <servlet>
+    <description></description>
+    <display-name>UpdatGenItemInvDetl</display-name>
+    <servlet-name>UpdatGenItemInvDetl</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.invoice.getinvoicedetails.UpdatGenItemInvDetl</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>UpdatGenItemInvDetl</servlet-name>
+    <url-pattern>/portal/UpdatGenItemInvDetl</url-pattern>
+  </servlet-mapping>
+    
+  <servlet>
+    <description></description>
+    <display-name>UpdatGenItemInvPropValue</display-name>
+    <servlet-name>UpdatGenItemInvPropValue</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.invoice.getinvoicedetails.UpdatGenItemInvPropValue</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>UpdatGenItemInvPropValue</servlet-name>
+    <url-pattern>/portal/UpdatGenItemInvPropValue</url-pattern>
+  </servlet-mapping>
+    
+  <servlet>
+    <description></description>
+    <display-name>UpdatInvGenDetails</display-name>
+    <servlet-name>UpdatInvGenDetails</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.invoice.getinvoicedetails.UpdatInvGenDetails</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>UpdatInvGenDetails</servlet-name>
+    <url-pattern>/portal/UpdatInvGenDetails</url-pattern>
+  </servlet-mapping>
+    
+  <servlet>
+    <description></description>
+    <display-name>UpdateSingleSerialNumber</display-name>
+    <servlet-name>UpdateSingleSerialNumber</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.invoice.getinvoicedetails.UpdateSingleSerialNumber</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>UpdateSingleSerialNumber</servlet-name>
+    <url-pattern>/portal/UpdateSingleSerialNumber</url-pattern>
+  </servlet-mapping>
+  
+  
+  <servlet>
+    <description></description>
+    <display-name>DeleteInvDetlInformations</display-name>
+    <servlet-name>DeleteInvDetlInformations</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.invoice.getinvoicedetails.DeleteInvDetlInformations</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>DeleteInvDetlInformations</servlet-name>
+    <url-pattern>/portal/DeleteInvDetlInformations</url-pattern>
+  </servlet-mapping>
   
 </web-app>

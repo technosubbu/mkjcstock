@@ -438,6 +438,14 @@ if(cokname==null)
                       <p>VENDOR PROFILES</p>
                     </a>
                   </li>
+                  
+                  <li class="nav-item" id="expensecate">
+                    <a href="#" class="nav-link">
+                      <i class="far fa-circle nav-icon"></i>
+                      <p>INCOME / EXPENDITURE CATEGORY</p>
+                    </a>
+                  </li>
+                  
                 </ul>
                 
                 </ul>

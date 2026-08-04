@@ -267,7 +267,6 @@ table {
 					<h3 class="card-title">
 						<b>Upload the Vendor's invoice</b>
 					</h3>
-
 					<!-- <div class="card-tools">
 						<div class="col">
 							<button type="reset" id="pricelistprep" class="btn btn-dark ml-2">
@@ -276,7 +275,7 @@ table {
 						</div>
 					</div> -->
 					<div class="card-tools">
-						<div class="col" id="adddept">
+						<div class="col">
 							<button type="button" class="btn btn-default"
 								onclick="viewinvoicedetalfile()">
 								<i class="fa fa-id-badge" aria-hidden="true"></i> &nbsp; <b>View Invoice
@@ -286,7 +285,7 @@ table {
 					</div>
 					
 					<div class="card-tools">
-						<div class="col" id="adddept">
+						<div class="col">
 							<button type="button" class="btn btn-default"
 								onclick="vdrinvcfilereader()">
 								<i class="fa fa-id-badge" aria-hidden="true"></i> &nbsp; <b>Invoice
@@ -296,7 +295,7 @@ table {
 					</div>
 					
 					<div class="card-tools">
-						<div class="col" id="adddept">
+						<div class="col">
 							<button type="button" class="btn btn-default"
 								onclick="editvdrinvdetails()">
 								<i class="fa fa-id-badge" aria-hidden="true"></i> &nbsp; <b> Edit Vendor Invoice Info.</b>
@@ -305,16 +304,15 @@ table {
 					</div>
 					
 					<div class="card-tools">
-						<div class="col" id="adddept">
+						<div class="col">
 							<button type="button" class="btn btn-default"
-								onclick="editvdrinvdetails()">
-								<i class="fa fa-id-badge" aria-hidden="true"></i> &nbsp; <b> WARRANTY TERMS</b>
+								onclick="invoicewarrantdtl()">
+								<i class="fa fa-id-badge" aria-hidden="true"></i> &nbsp; <b> Warranty Terms</b>
 							</button>
 						</div>
 					</div>
 					
-				</div>
-
+			 	</div>
 			</div>
 		</div>
 

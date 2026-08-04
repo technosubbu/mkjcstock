@@ -656,7 +656,7 @@ table {
 											<div class="col-6">
 												<div class="form-group">
 													<label for="viinvdate">Vendor Invoice Date</label> <input
-														class="form-control" type="text" name="viinvdate"
+														class="form-control" type="date" name="viinvdate"
 														id="viinvdate" value="">
 												</div>
 											</div>

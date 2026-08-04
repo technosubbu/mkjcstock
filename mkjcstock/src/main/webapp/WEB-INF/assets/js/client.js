@@ -6306,8 +6306,6 @@ $(document)
 	.off('change', '.getdepquotpricltupld')
 	.on('change', '.getdepquotpricltupld', function(e) {
 		e.preventDefault();
-		$('#prllvendorlist').empty();
-		$('#prllvendorlist').append('<option value="">Select Vendor Name</option>');
 		let rows = "";
 
 		if (rows === "") {
@@ -6551,7 +6549,6 @@ function loadVendorAttachments(qureid, acadid, depid, qplid) {
 			if (rows === "") {
 				rows = `<tr><td colspan="5" class="text-center">No Records Found</td></tr>`;
 			}
-
 			$("#tbodyid").html(rows);
 		}
 	});
@@ -9151,6 +9148,14 @@ $(document)
 			success: function(data) {
 				if (data && data.length > 0) {
 					$.each(data, function(i, obj) {
+						
+						let formattedDate = 'N/A';
+
+						// 2. Check if the date is valid, then format to YYYY-MM-DD
+						if (obj.invdate && obj.invdate !== 'N/A') {
+						    let parts = obj.invdate.split('-'); 
+						    formattedDate = `${parts[2]}-${parts[1]}-${parts[0]}`; 
+						}
 						// Pricing Information
 						$('#hiddeninvid').val(obj.invid||'');
 						$('#vihsnsac').val(obj.hsncode || '');
@@ -9174,7 +9179,7 @@ $(document)
 
 						// Invoice General Header Details
 						$('#viinvno').val(obj.invoiceno || 'N/A');
-						$('#viinvdate').val(obj.invdate || 'N/A');
+						$('#viinvdate').val(formattedDate || 'N/A');
 						$('#vigrdtotqty').val(obj.invgrdqty || 'N/A');
 						$('#vigrdtotamt').val(obj.invgrdtotal || 'N/A');
 					});
@@ -9434,7 +9439,6 @@ function updateinvpricinfo() {
 	}
 }
 
-
 function updateindivdrinvoi(buttonElement, propId) {
     if (!propId || propId.trim() === "") {
         alert("Invalid Property Selection. Please refresh and try again.");
@@ -9479,8 +9483,6 @@ function updateindivdrinvoi(buttonElement, propId) {
     });
 }
 
-
-
 function updateinvcgeninfo() {
   	let invid=$('#hiddeninvid').val();
     let invNo = $('#viinvno').val();
@@ -9500,15 +9502,12 @@ function updateinvcgeninfo() {
         return false;
     }
    
-
     $('#viinvno, #viinvdate, #vigrdtotqty, #vigrdtotamt').removeClass('green-border');
-
     let dataString = "invid=" + encodeURIComponent(invid) +
                      "&invno=" + encodeURIComponent(invNo) +
                      "&invdate=" + encodeURIComponent(invDate) +
                      "&invqty=" + encodeURIComponent(grandQty) +
                      "&grandtotamt=" + encodeURIComponent(grandAmt);
-
     $.ajax({
         type: "POST",
         url: "portal/UpdatInvGenDetails", 
@@ -9534,15 +9533,12 @@ function updatesingleserialno(buttonElement, snId) {
     let $button = $(buttonElement);
     let $currentRow = $button.closest("tr");
     let updatedSerialVal = $currentRow.find(".serial-input-value").val();
-
     if (!updatedSerialVal || updatedSerialVal.trim() === "") {
         alert("Serial number cannot be blank.");
         return false;
     }
-
     let dataString = "invsnid=" + encodeURIComponent(snId) + 
                      "&serialno=" + encodeURIComponent(updatedSerialVal.trim());
-
     $.ajax({
         type: "POST",
         url: "portal/UpdateSingleSerialNumber",
@@ -9561,7 +9557,6 @@ function updatesingleserialno(buttonElement, snId) {
         }
     });
 }
-
 function delinvdetlinfo(qupre) {
 	if (!confirm("Are you sure you want to delete this?")) {
 		return;
@@ -9586,6 +9581,84 @@ function delinvdetlinfo(qupre) {
 	});
 }
 
+function invoicewarrantdtl() {
+	$.ajax({
+		url: "portal/UpdateAcademicFileHandler",
+		type: "POST",
+		data: {
+			page: "enterwarrantyterms",
+		},
+		success: function(result) {
+			$(".content-wrapper").html(result);
+		},
+		error: function(xhr, status, error) {
+			if (xhr.status === 403) {
+				alert("Security Error: You are not authorized.");
+			} else {
+				alert("An unexpected error occurred. Please try again.");
+			}
+		}
+	});
+}
+
+$(document)
+	.off('change', '.getwarindiitemdetails')
+	.on('change', '.getwarindiitemdetails', function(e) {
+		e.preventDefault();
+		
+		const qupreid = $('#pllqouteno').val();
+		if (!qupreid) {
+			alert("Please select quotation number");
+			$('#pllqouteno').addClass('green-border');
+			return;
+		}
+		$('#pllqouteno').removeClass('green-border');
+		$.ajax({
+			url: 'portal/GetQuoteNoBasGenItemDetails',
+			type: 'GET',
+			dataType: 'json',
+			data: {
+				getqureid: qupreid,
+			},
+			success: function(data) {
+				$('#plgenitemva').empty();
+				$('#plgenitemva').append('<option value="">Select Item</option>');
+				$.each(data, function(index, item) {
+					$('#plgenitemva').append(
+						`<option data-genitemid="${item.genitemid}" value="${item.qupreid}">
+								${item.genitemname}
+								</option>`
+					);
+				});
+			},
+			error: function(xhr, status, error) {
+				//console.log(xhr.responseText);
+				alert("Failed to load Quote Based Invoice Details");
+			}
+		});
+	});
+
+	$(document).ready(function() {
+		$(document).off("click", "#expensecate").on("click", "#expensecate", function(e) {
+			e.preventDefault();
+			$.ajax({
+				url: "portal/JSPFileHandler",
+				type: "GET",
+				data: { page: "incomexpendisetngs" },
+				success: function(result) {
+					$(".content-wrapper").html(result);
+				},
+				error: function(xhr, status, error) {
+					if (xhr.status === 403) {
+						alert("Security Error: You are not authorized.");
+					} else {
+						alert("An unexpected error occurred. Please try again.");
+					}
+				}
+			});
+		});
+	});
+	
 $(document).ready(function() {
 	$(document).off("click", "#villageortown").on("click", "#villageortown", function(e) {
 
@@ -11017,10 +11090,8 @@ function addbaseclassfile() {
 		$("#baseclasnameget").fadeIn("slow");
 		return false;
 	}
-
 	else {
 		$('#baseclasnameget').removeClass('green-border');
-
 		var dataString = "baseclassname=" + classnamefile;
 		$.ajax({
 			type: "POST",
@@ -11031,7 +11102,6 @@ function addbaseclassfile() {
 				$('.content-wrapper').html(data);
 			}
 		});
-
 	}
 }
 
@@ -11070,25 +11140,18 @@ function updatebaseclasses() {
 		$('#utbaseclassname').addClass('green-border');
 		alert("Enter appropriate base class name");
 	}
-
-
 	else if (baclaid === 'null' || baclaid === '' || baclaid === null) {
-
 		$('#utbaseclassname').removeClass('green-border');
-
 		alert("Refresh the page and try again");
 	}
 	else {
-
 		dataString1 = "baclaid=" + baclaid + "&baseclassname=" + baseclassname;
 		$.ajax({
 			type: "POST",
 			url: "UpdateBaseClasses",
 			async: false,
 			data: dataString1,
-
 			success: function(data) {
-
 				isFormValid1 = data;
 				$("#updateyearbtn").attr("disabled", true);
 				$('.content-wrapper').html(data);
@@ -11241,7 +11304,6 @@ function updateassignstaffdetails(value) {
 			alert("Could not load form.");
 		}
 	});
-
 }
 
 function initializestockuserFieldBehavior(initialVillageId) {

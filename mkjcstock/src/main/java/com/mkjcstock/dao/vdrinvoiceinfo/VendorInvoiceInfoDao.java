@@ -523,9 +523,9 @@ public class VendorInvoiceInfoDao extends BaseDAO  {
 	            currentBb.setInvdate(rs.getString("invdate"));
 	            String datevalue = currentBb.getInvdate();
 	            if (datevalue != null) {
-	            		String formattedDate = DateConverter.convertDateFormat(datevalue);
-	            		currentBb.setInvdate(formattedDate);
-	            			}
+	            	String formattedDate = DateConverter.convertDateFormat(datevalue);
+	            	currentBb.setInvdate(formattedDate);
+	            	}
 	            currentBb.setInvoiceno(rs.getString("invno"));
 	            currentBb.setInvgrdqty(rs.getString("invqty"));
 	            currentBb.setInvgrdtotal(rs.getString("grandtotamt"));

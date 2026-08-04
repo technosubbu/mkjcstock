@@ -137,3 +137,6 @@ qureid int(3),invno varchar(300),invdate date,invqty varchar(100),
 grandtotamt double(19,2),username varchar(100),description varchar(300),status varchar(100),createdat datetime,
 foreign key(invid) references invoicedetails(invid), foreign key(qureid) references quotationregister(qureid));
 
+create table incexpensetngs(inexid int(8) primary key auto_increment not null, type varchar(100),
+category varchar(300), description varchar(300), status varchar(100),username varchar(100),
+createdat datetime);

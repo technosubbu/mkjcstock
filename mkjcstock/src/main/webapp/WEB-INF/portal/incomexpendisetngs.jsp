@@ -1,6 +1,6 @@
-<%@page import="com.mkjcstock.bean.general.accounts.vendorprofile.VendorProfileBean"%>
-<%@page import="com.mkjcstock.service.general.accounts.vendorprofile.VendorProfileService"%>
-<%@page import="com.mkjcstock.utility.imagehandler.genericitemimages.VendorPrfylImgDelivery"%>
+<%@page import="com.mkjcstock.bean.general.accounts.settings.IncomExpendSettingsBean"%>
+<%@page import="com.mkjcstock.service.general.accounts.settings.IncExpenSettngsService"%>
+
 
 <%@page import="java.util.List"%>
 <%@page import="java.util.HashMap"%>
@@ -98,7 +98,7 @@ if (getdelmessage !=null) {
           <div class="col-12">
             <div class="card">
               <div class="card-header">
-                <h3 class="card-title"></h3>
+                <h3 class="card-title">Accounts Settings</h3>
           
           <!-- <div class="card-tools">
 <div class="col" id="adddept">
@@ -121,7 +121,7 @@ if (getdelmessage !=null) {
 </div> -->
   <div class="card-tools">
 <div class="col" id="adddept">
-    <button type="button" class="btn btn-light" onclick="vendorprofiledown()">
+    <button type="button" class="btn btn-light" onclick="incomexpendown()">
                     <i class="fas fa-file-excel"></i> 
                     EXCEL
                   
@@ -153,7 +153,7 @@ if (getdelmessage !=null) {
 <div id="adddept-modal" class="modal fade" id="modal-default" data-backdrop="false" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog">
           <div class="modal-content">
-            <form class="adddepartment" name="adddepartment" method="post" action="">
+            <form method="post">
                 <div class="modal-header">
               <h4 class="modal-title">Add New Category (Accounts)</h4>
               <button type="button" class="close" data-dismiss="modal" aria-label="Close">
@@ -187,7 +187,7 @@ if (getdelmessage !=null) {
               
             <div class="modal-footer justify-content-between">
               <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
-              <input type="button" class="btn btn-primary" value="Add" onclick="addbususrprofl()">
+              <input type="button" class="btn btn-primary" value="Add" onclick="addaccsettings()">
             </div> 
               </form>
               </div>
@@ -195,9 +195,9 @@ if (getdelmessage !=null) {
             </div>
           </div>
            
-      <div class="card">
+       <div class="card">
             
-              <div class="card-body table-responsive p-0 empbasic">
+              <div class="card-body table-responsive p-0">
                 <table id="dataTable" class="table table-head-fixed table-hover text-nowrap" class="display" style="width:100%">
                   <thead>
                     <tr>
@@ -208,50 +208,47 @@ if (getdelmessage !=null) {
                       <th>ACTION</th>
                       </tr>
                   </thead>
-                  <tbody id="tbodyid">
+                   <tbody id="tbodyid">
                     <%! int x = 1; %>
                       <%int count=0; %>
-                  <% VendorProfileService ss=new VendorProfileService();
-                  VendorProfileBean bbean=new VendorProfileBean();
-     				List<VendorProfileBean> l=ss.getFilterBasedBusinessNameList(bbean);
-					Iterator<VendorProfileBean> itr=l.listIterator();
+                  <% IncExpenSettngsService ss=new IncExpenSettngsService();
+                  IncomExpendSettingsBean bbean=new IncomExpendSettingsBean();
+     				List<IncomExpendSettingsBean> l=ss.getAllAccountTypeList(bbean);
+					Iterator<IncomExpendSettingsBean> itr=l.listIterator();
 					while(itr.hasNext())
 					{
     				if(count%2==0){
-    					VendorProfileBean sb=(VendorProfileBean)itr.next();
+    					IncomExpendSettingsBean sb=(IncomExpendSettingsBean)itr.next();
 						%>
                     <tr>
-                    <td><%=x %>.<%x++;%></td>
-                      
-                      <td title="<%=sb.getContactno()%>"><%=sb.getBusinessname() %></td>
-                      <td class="pop">
-				
-                <img src=${pageContext.request.contextPath}/VendorPrfylImgDelivery?file=<%=sb.getBuilogo() %> 
-                id="<%=sb.getVdrid()%>" alt="Photo Not Available" title="Business Logo" 
-                     width="100px" height="100px"> 
-                   	</td>
-                      <td title="<%=sb.getContactPersonContactno()%>"><%=sb.getContactperson()%></td>
-                      <td><span><%=sb.getContactno()%></span></td>
-                      <td><button class="btn btn-info" id="<%=sb.getVdrid() %>" data-toggle="modal" 
-                      data-target="#updateacademicyear-modal" onclick="upvendorprofil(this.id)">
-                    <i class="fas fa-edit"></i> update
-                  </button>
-                  <button class="btn btn-warning" id="<%=sb.getVdrid() %>" onclick="delvndrprfyl(this.id)">
-                    <i class="fas fa-times"></i> delete
-                  </button>
+                    <td width="10%"><%=x %>.<%x++;%></td>
+                      <td width="20%"><%=sb.getType() %>
+                      <td width="35%"><%=sb.getCategory()%></td>
+                      <td title="<%=sb.getDescription()%>" width="15%"><span><%=sb.getStatus()%></span></td>
+                      <td width="20%">
+                      <button class="btn btn-info" id="<%=sb.getInexid() %>" data-toggle="modal" 
+                      data-target="#updateacademicyear-modal" onclick="updaincdexpen(this.id)">
+                    		<i class="fas fa-edit"></i> update
+                  		</button>
+                      <button class="btn btn-warning" id="<%=sb.getInexid() %>" 
+                      onclick="delincexpensdetl(this.id)">
+                    		<i class="fas fa-times"></i> delete
+                  	  </button>
                     </td>
                     </tr>
                     <%}count++; %>
    <% }%>
    <% if(count==0){ %>
    <tr class="empty"><td>No Records Found</td></tr><%}%>
+                
                   </tbody>
                   <%x=1;%>
+                 
                 </table>
               </div>
               </div>
               
-            <div id="updateacademicyear-modal" class="modal fade" data-backdrop="false" tabindex="-1" aria-hidden="true">
+             <div id="updateacademicyear-modal" class="modal fade" data-backdrop="false" tabindex="-1" aria-hidden="true">
             <div class="modal-dialog">
             <div class="modal-content">
             <form class="updatedepartment" name="updatedepartment" method="post" action="">
@@ -267,7 +264,7 @@ if (getdelmessage !=null) {
             
             <div class="modal-footer justify-content-between">
               <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
-              <input type="button"  class="btn btn-primary" value="Update" onclick="getupdatevenprofyl()">
+              <input type="button"  class="btn btn-primary" value="Update" onclick="updataccsetngs()">
             </div> 
             </form>
               </div>

@@ -1618,8 +1618,7 @@
     <servlet-name>UpdateSingleSerialNumber</servlet-name>
     <url-pattern>/portal/UpdateSingleSerialNumber</url-pattern>
   </servlet-mapping>
-  
-  
+    
   <servlet>
     <description></description>
     <display-name>DeleteInvDetlInformations</display-name>
@@ -1629,6 +1628,48 @@
   <servlet-mapping>
     <servlet-name>DeleteInvDetlInformations</servlet-name>
     <url-pattern>/portal/DeleteInvDetlInformations</url-pattern>
+  </servlet-mapping>
+  
+  <servlet>
+    <description></description>
+    <display-name>AddIncomExpensDetals</display-name>
+    <servlet-name>AddIncomExpensDetals</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.accounts.settings.AddIncomExpensDetals</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>AddIncomExpensDetals</servlet-name>
+    <url-pattern>/portal/AddIncomExpensDetals</url-pattern>
+  </servlet-mapping>
+    
+  <servlet>
+    <display-name>UpdateIncomExpensDetals</display-name>
+    <servlet-name>UpdateIncomExpensDetals</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.accounts.settings.UpdateIncomExpensDetals</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>UpdateIncomExpensDetals</servlet-name>
+    <url-pattern>/portal/UpdateIncomExpensDetals</url-pattern>
+  </servlet-mapping>
+    
+  <servlet>
+    <display-name>DeleteIncomandExpenseDetls</display-name>
+    <servlet-name>DeleteIncomandExpenseDetls</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.accounts.settings.DeleteIncomandExpenseDetls</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>DeleteIncomandExpenseDetls</servlet-name>
+    <url-pattern>/portal/DeleteIncomandExpenseDetls</url-pattern>
+  </servlet-mapping>
+  
+  
+  <servlet>
+    <display-name>IncomExpensSetngsExcel</display-name>
+    <servlet-name>IncomExpensSetngsExcel</servlet-name>
+    <servlet-class>com.mkjcstock.export.excel.accounts.settings.IncomExpensSetngsExcel</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>IncomExpensSetngsExcel</servlet-name>
+    <url-pattern>/portal/IncomExpensSetngsExcel</url-pattern>
   </servlet-mapping>
   
 </web-app>

@@ -4999,15 +4999,11 @@ function shortupitemdeta(btn) {
 
 }
 function itemcancelRow(btn) {
-
 	var tr = $(btn).closest("tr");
-
 	tr.find(".gqty").html(tr.data("qty"));
 	tr.find(".gprice").html(tr.data("price"));
 	tr.find(".gamount").html(tr.data("amount"));
-
 	$(btn).parent().html(tr.data("action"));
-
 	tr.removeClass("editing");
 }
 
@@ -5070,18 +5066,14 @@ function updaquoteprepspeci(value) {
 }
 
 function getgenitempropupdate() {
-
 	var qupripid = [];
 	var propvalue = [];
-
 	$("input[name='qupripid']").each(function() {
 		qupripid.push($(this).val());
 	});
-
 	$("input[name='propvalue']").each(function() {
 		propvalue.push($(this).val());
 	});
-
 	$.ajax({
 		type: "POST",
 		url: "portal/UpdateQuotationPreparationItemProp",
@@ -8920,40 +8912,39 @@ $(document)
 	});
 
 function loadthevdrinvoiceinformation(qupreid) {
-	    let qureid = qupreid;
-	    if (!qureid) {
-	        alert("Refresh and try again");
-	        $('#pllqouteno').addClass('green-border');
-	        return;
-	    }
-	    
-	    $('#pracayr').removeClass('green-border');
-	    $('#prltgetdept').removeClass('green-border');
-	    $('#pllqouteno').removeClass('green-border');
-	    
-	    $.ajax({
-	        url: 'portal/VendorInvoiceDetails',
-	        type: 'GET',
-	        dataType: 'json',
-	        data: {
-	            getqureid: qupreid
-	        },
-	        success: function(data) {
-	            let rows = "";
-	            $.each(data, function(i, obj) {
-	                
-	                let itemName = obj.itemname || 'Unknown Item';
-	                let propValue = obj.propvalue ? `<br><small class="text-dark text-bold">${obj.propvalue}</small>` : '';
-	                let hsnCode = obj.hsncode || '-';
-	                let invQty = obj.invqty || '0';
-	                let invUnit = obj.invunit || '';
-	                let invRate = obj.invrate || '0.00';
-	                let igst = obj.igstpercentage || '0';
-	                let gst = obj.gstpercentage || '0';
-	                let totalAmount = obj.totalamount || '0.00';
-	                let invId = obj.invid || '';
+	let qureid = qupreid;
+	if (!qureid) {
+		alert("Refresh and try again");
+		$('#pllqouteno').addClass('green-border');
+		return;
+	}
+	$('#pracayr').removeClass('green-border');
+	$('#prltgetdept').removeClass('green-border');
+	$('#pllqouteno').removeClass('green-border');
 
-	                rows += `<tr>
+	$.ajax({
+		url: 'portal/VendorInvoiceDetails',
+		type: 'GET',
+		dataType: 'json',
+		data: {
+			getqureid: qupreid
+		},
+		success: function(data) {
+			let rows = "";
+			$.each(data, function(i, obj) {
+
+				let itemName = obj.itemname || 'Unknown Item';
+				let propValue = obj.propvalue ? `<br><small class="text-dark text-bold">${obj.propvalue}</small>` : '';
+				let hsnCode = obj.hsncode || '-';
+				let invQty = obj.invqty || '0';
+				let invUnit = obj.invunit || '';
+				let invRate = obj.invrate || '0.00';
+				let igst = obj.igstpercentage || '0';
+				let gst = obj.gstpercentage || '0';
+				let totalAmount = obj.totalamount || '0.00';
+				let invId = obj.invid || '';
+
+				rows += `<tr>
 	                            <td>${i + 1}</td>
 	                            <td>
 	                                <strong>${itemName}</strong>
@@ -8976,22 +8967,22 @@ function loadthevdrinvoiceinformation(qupreid) {
 	                                </button>
 	                            </td>
 	                        </tr>`;
-	            });
-	            
-	            if (rows === "") {
-	                rows = `<tr>
+			});
+
+			if (rows === "") {
+				rows = `<tr>
 	                            <td colspan="9" class="text-center text-muted p-3">
 	                                No Records Found
 	                            </td>
 	                        </tr>`;
-	            }
-	            $("#tbodyid").html(rows);
-	        },
-	        error: function(xhr, status, error) {
-	            alert("Failed to load Prepared Generic Item List");
-	        }
-	    });
-	}
+			}
+			$("#tbodyid").html(rows);
+		},
+		error: function(xhr, status, error) {
+			alert("Failed to load Prepared Generic Item List");
+		}
+	});
+}
 
 
 function loadvdrinvoiceitemserialno(qupreid) {
@@ -9148,16 +9139,16 @@ $(document)
 			success: function(data) {
 				if (data && data.length > 0) {
 					$.each(data, function(i, obj) {
-						
+
 						let formattedDate = 'N/A';
 
 						// 2. Check if the date is valid, then format to YYYY-MM-DD
 						if (obj.invdate && obj.invdate !== 'N/A') {
-						    let parts = obj.invdate.split('-'); 
-						    formattedDate = `${parts[2]}-${parts[1]}-${parts[0]}`; 
+							let parts = obj.invdate.split('-');
+							formattedDate = `${parts[2]}-${parts[1]}-${parts[0]}`;
 						}
 						// Pricing Information
-						$('#hiddeninvid').val(obj.invid||'');
+						$('#hiddeninvid').val(obj.invid || '');
 						$('#vihsnsac').val(obj.hsncode || '');
 						$('#viqty').val(obj.invqty || '0');
 						$('#vidisc').val(obj.invdiscount || '0.00');
@@ -9230,18 +9221,18 @@ function loadItemSpecifications(qureid, acadid, depid, qupreid, genitemid) {
 					var propVal = item.propvalue || '';
 
 					var rowHtml =
-					    '<tr class="property-row" data-id="' + propId + '">' +
-					    '    <td class="align-middle font-weight-bold text-muted text-sm">' + propName + '</td>' +
-					    '    <td>' +
-					    '        <input type="text" class="form-control form-control-sm prop-input-value" value="' + propVal + '" />' +
-					    '    </td>' +
-					    '    <td class="text-center">' +
-					    
-					    '        <button class="btn btn-info btn-sm" onclick="updateindivdrinvoi(this, \'' + propId + '\')">' +
-					    '            <i class="fas fa-edit"></i>' +
-					    '        </button>' +
-					    '    </td>' +
-					    '</tr>';
+						'<tr class="property-row" data-id="' + propId + '">' +
+						'    <td class="align-middle font-weight-bold text-muted text-sm">' + propName + '</td>' +
+						'    <td>' +
+						'        <input type="text" class="form-control form-control-sm prop-input-value" value="' + propVal + '" />' +
+						'    </td>' +
+						'    <td class="text-center">' +
+
+						'        <button class="btn btn-info btn-sm" onclick="updateindivdrinvoi(this, \'' + propId + '\')">' +
+						'            <i class="fas fa-edit"></i>' +
+						'        </button>' +
+						'    </td>' +
+						'</tr>';
 
 					$tbody.append(rowHtml);
 				});
@@ -9286,18 +9277,18 @@ function loaditemserialnos(qureid, acadid, depid, qupreid, genitemid) {
 					var rowLabel = 'Serial No ' + (index + 1);
 
 					var rowHtml =
-					    '<tr class="serial-row" data-snid="' + snId + '">' +
-					    '    <td class="align-middle font-weight-bold text-muted text-sm">' + rowLabel + '</td>' +
-					    '    <td>' +
-					    '        <input type="text" class="form-control form-control-sm serial-input-value" value="' + serialVal + '" />' +
-					    '    </td>' +
-					    '    <td>' +
-					  
-					    '        <button class="btn btn-info btn-sm btn-update-serial" onclick="updatesingleserialno(this, \'' + snId + '\')">' +
-					    '            <i class="fas fa-edit"></i>' +
-					    '        </button>' +
-					    '    </td>' +
-					    '</tr>';
+						'<tr class="serial-row" data-snid="' + snId + '">' +
+						'    <td class="align-middle font-weight-bold text-muted text-sm">' + rowLabel + '</td>' +
+						'    <td>' +
+						'        <input type="text" class="form-control form-control-sm serial-input-value" value="' + serialVal + '" />' +
+						'    </td>' +
+						'    <td>' +
+
+						'        <button class="btn btn-info btn-sm btn-update-serial" onclick="updatesingleserialno(this, \'' + snId + '\')">' +
+						'            <i class="fas fa-edit"></i>' +
+						'        </button>' +
+						'    </td>' +
+						'</tr>';
 
 					$tbody.append(rowHtml);
 				});
@@ -9313,7 +9304,7 @@ function loaditemserialnos(qureid, acadid, depid, qupreid, genitemid) {
 }
 
 function updateinvpricinfo() {
-	let invid=$('#hiddeninvid').val();
+	let invid = $('#hiddeninvid').val();
 	let acadid = $('#pracayr').val();
 	let depid = $('#prltgetdept').val();
 	let gtqureid = $('#pllqouteno').val();
@@ -9393,41 +9384,41 @@ function updateinvpricinfo() {
 		alert("Enter the Proper Value");
 		return false;
 	}
-	
+
 	else if (invid === 'null' || invid === '' || invid === null || invid === '0') {
-			$('#hiddeninvid').addClass('green-border');
-			alert("Refresh and try again");
-			return false;
-		}
-		else {
-			$('#pracayr, #prltgetdept, #pllqouteno, #plgenitemva, #vihsnsac, #viqty, #viunit, #virate, #vidisc, #vitotamt, #viigst, #vigst, #hiddeninvid').removeClass('green-border');
-			
-			let dataString1 = "invid=" + encodeURIComponent(invid) +
-			                  "&acadid=" + encodeURIComponent(acadid) +
-			                  "&depid=" + encodeURIComponent(depid) +
-			                  "&qureid=" + encodeURIComponent(gtqureid) +
-			                  "&genitemid=" + encodeURIComponent(genitemid) +
-			                  "&hsnid=" + encodeURIComponent(hsnno) + 
-			                  "&quantity=" + encodeURIComponent(qty) +
-			                  "&unit=" + encodeURIComponent(unit) +
-			                  "&rate=" + encodeURIComponent(rate) +
-			                  "&discount=" + encodeURIComponent(discount) +
-			                  "&totalamount=" + encodeURIComponent(totamt) +
-			                  "&igst=" + encodeURIComponent(igst) +
-			                  "&gstrate=" + encodeURIComponent(gst); 
-			$.ajax({
-				type: "POST",
-				url: "portal/UpdatGenItemInvDetl",
-				async: true,
-				data: dataString1,
-				success: function(data) {
-					//$('#invoicePriceCardWrapper').load(window.location.href + ' #invoicePriceCardWrapper > *');
-					$("#updateyearbtn").attr("disabled", true);
-					$('.content-wrapper').html(data);
-					$('html, body').animate({
-						scrollTop: 0 // Smooth scroll back to top to read messages
-					}, 400);
-				},
+		$('#hiddeninvid').addClass('green-border');
+		alert("Refresh and try again");
+		return false;
+	}
+	else {
+		$('#pracayr, #prltgetdept, #pllqouteno, #plgenitemva, #vihsnsac, #viqty, #viunit, #virate, #vidisc, #vitotamt, #viigst, #vigst, #hiddeninvid').removeClass('green-border');
+
+		let dataString1 = "invid=" + encodeURIComponent(invid) +
+			"&acadid=" + encodeURIComponent(acadid) +
+			"&depid=" + encodeURIComponent(depid) +
+			"&qureid=" + encodeURIComponent(gtqureid) +
+			"&genitemid=" + encodeURIComponent(genitemid) +
+			"&hsnid=" + encodeURIComponent(hsnno) +
+			"&quantity=" + encodeURIComponent(qty) +
+			"&unit=" + encodeURIComponent(unit) +
+			"&rate=" + encodeURIComponent(rate) +
+			"&discount=" + encodeURIComponent(discount) +
+			"&totalamount=" + encodeURIComponent(totamt) +
+			"&igst=" + encodeURIComponent(igst) +
+			"&gstrate=" + encodeURIComponent(gst);
+		$.ajax({
+			type: "POST",
+			url: "portal/UpdatGenItemInvDetl",
+			async: true,
+			data: dataString1,
+			success: function(data) {
+				//$('#invoicePriceCardWrapper').load(window.location.href + ' #invoicePriceCardWrapper > *');
+				$("#updateyearbtn").attr("disabled", true);
+				$('.content-wrapper').html(data);
+				$('html, body').animate({
+					scrollTop: 0 // Smooth scroll back to top to read messages
+				}, 400);
+			},
 			error: function(xhr, status, error) {
 				if (xhr.status === 403) {
 					alert("Security Error: You are not authorized.");
@@ -9440,123 +9431,124 @@ function updateinvpricinfo() {
 }
 
 function updateindivdrinvoi(buttonElement, propId) {
-    if (!propId || propId.trim() === "") {
-        alert("Invalid Property Selection. Please refresh and try again.");
-        return false;
-    }
+	if (!propId || propId.trim() === "") {
+		alert("Invalid Property Selection. Please refresh and try again.");
+		return false;
+	}
 
-    // Wrap the clicked button in a jQuery object
-    let $button = $(buttonElement);
-    
-    // Move up to the containing table row, then search downward for the class
-    let $currentRow = $button.closest("tr");
-    let updatedValue = $currentRow.find(".prop-input-value").val();
+	// Wrap the clicked button in a jQuery object
+	let $button = $(buttonElement);
 
-    // Secondary fallback validation
-    if (updatedValue === undefined || updatedValue === null) {
-        alert("Unable to read specification value.");
-        return false;
-    }
+	// Move up to the containing table row, then search downward for the class
+	let $currentRow = $button.closest("tr");
+	let updatedValue = $currentRow.find(".prop-input-value").val();
 
-    let dataString = "invitpropid=" + encodeURIComponent(propId) + 
-                     "&propvalue=" + encodeURIComponent(updatedValue);
+	// Secondary fallback validation
+	if (updatedValue === undefined || updatedValue === null) {
+		alert("Unable to read specification value.");
+		return false;
+	}
 
-    $.ajax({
-        type: "POST",
-        url: "portal/UpdatGenItemInvPropValue", 
-        async: true,
-        data: dataString,
-        success: function(response) {
-            if (response.trim() === "SUCCESS") {
-                // Flash the updated row green as feedback
-                $currentRow.css("background-color", "#d4edda");
-                setTimeout(function() {
-                    $currentRow.css("background-color", "");
-                }, 1000);
-            } else {
-                alert("Failed to update specification property: " + response);
-            }
-        },
-        error: function(xhr, status, error) {
-            alert("A network connection error occurred while modifying item property.");
-        }
-    });
+	let dataString = "invitpropid=" + encodeURIComponent(propId) +
+		"&propvalue=" + encodeURIComponent(updatedValue);
+
+	$.ajax({
+		type: "POST",
+		url: "portal/UpdatGenItemInvPropValue",
+		async: true,
+		data: dataString,
+		success: function(response) {
+			if (response.trim() === "SUCCESS") {
+				// Flash the updated row green as feedback
+				$currentRow.css("background-color", "#d4edda");
+				setTimeout(function() {
+					$currentRow.css("background-color", "");
+				}, 1000);
+			} else {
+				alert("Failed to update specification property: " + response);
+			}
+		},
+		error: function(xhr, status, error) {
+			alert("A network connection error occurred while modifying item property.");
+		}
+	});
 }
 
 function updateinvcgeninfo() {
-  	let invid=$('#hiddeninvid').val();
-    let invNo = $('#viinvno').val();
-    let invDate = $('#viinvdate').val();
-    let grandQty = $('#vigrdtotqty').val();
-    let grandAmt = $('#vigrdtotamt').val();
+	let invid = $('#hiddeninvid').val();
+	let invNo = $('#viinvno').val();
+	let invDate = $('#viinvdate').val();
+	let grandQty = $('#vigrdtotqty').val();
+	let grandAmt = $('#vigrdtotamt').val();
 
-    // Validation checks
-    if (!invNo || invNo.trim() === "" || invNo === 'null') {
-        alert("Enter a valid Vendor Invoice Number.");
-        $('#viinvno').addClass('green-border');
-        return false;
-    }
-    if (!invDate || invDate.trim() === "" || invDate === 'null') {
-        alert("Enter a valid Vendor Invoice Date.");
-        $('#viinvdate').addClass('green-border');
-        return false;
-    }
-   
-    $('#viinvno, #viinvdate, #vigrdtotqty, #vigrdtotamt').removeClass('green-border');
-    let dataString = "invid=" + encodeURIComponent(invid) +
-                     "&invno=" + encodeURIComponent(invNo) +
-                     "&invdate=" + encodeURIComponent(invDate) +
-                     "&invqty=" + encodeURIComponent(grandQty) +
-                     "&grandtotamt=" + encodeURIComponent(grandAmt);
-    $.ajax({
-        type: "POST",
-        url: "portal/UpdatInvGenDetails", 
-        async: true,
-        data: dataString,
-        success: function(response) {
-            if (response.trim() === "SUCCESS") {
-                // Reload only the localized form component contents layout wrapper
-                $('#vendorInvoiceMasterWrapper').load(window.location.href + ' #vendorInvoiceMasterWrapper > *', function() {
-                    alert("Vendor invoice master records saved successfully!");
-                });
-            } else {
-                alert("Master update failed: " + response);
-            }
-        },
-        error: function(xhr, status, error) {
-            alert("A communication exception occurred while syncing master records.");
-        }
-    });
+	// Validation checks
+	if (!invNo || invNo.trim() === "" || invNo === 'null') {
+		alert("Enter a valid Vendor Invoice Number.");
+		$('#viinvno').addClass('green-border');
+		return false;
+	}
+	if (!invDate || invDate.trim() === "" || invDate === 'null') {
+		alert("Enter a valid Vendor Invoice Date.");
+		$('#viinvdate').addClass('green-border');
+		return false;
+	}
+
+	$('#viinvno, #viinvdate, #vigrdtotqty, #vigrdtotamt').removeClass('green-border');
+	let dataString = "invid=" + encodeURIComponent(invid) +
+		"&invno=" + encodeURIComponent(invNo) +
+		"&invdate=" + encodeURIComponent(invDate) +
+		"&invqty=" + encodeURIComponent(grandQty) +
+		"&grandtotamt=" + encodeURIComponent(grandAmt);
+	$.ajax({
+		type: "POST",
+		url: "portal/UpdatInvGenDetails",
+		async: true,
+		data: dataString,
+		success: function(response) {
+			if (response.trim() === "SUCCESS") {
+				// Reload only the localized form component contents layout wrapper
+				$('#vendorInvoiceMasterWrapper').load(window.location.href + ' #vendorInvoiceMasterWrapper > *', function() {
+					alert("Vendor invoice master records saved successfully!");
+				});
+			} else {
+				alert("Master update failed: " + response);
+			}
+		},
+		error: function(xhr, status, error) {
+			alert("A communication exception occurred while syncing master records.");
+		}
+	});
 }
 
 function updatesingleserialno(buttonElement, snId) {
-    let $button = $(buttonElement);
-    let $currentRow = $button.closest("tr");
-    let updatedSerialVal = $currentRow.find(".serial-input-value").val();
-    if (!updatedSerialVal || updatedSerialVal.trim() === "") {
-        alert("Serial number cannot be blank.");
-        return false;
-    }
-    let dataString = "invsnid=" + encodeURIComponent(snId) + 
-                     "&serialno=" + encodeURIComponent(updatedSerialVal.trim());
-    $.ajax({
-        type: "POST",
-        url: "portal/UpdateSingleSerialNumber",
-        async: true,
-        data: dataString,
-        success: function(response) {
-            if (response.trim() === "SUCCESS") {
-                $currentRow.css("background-color", "#d4edda");
-                setTimeout(function() { $currentRow.css("background-color", ""); }, 1000);
-            } else {
-                alert("Failed to update serial: " + response);
-            }
-        },
-        error: function() {
-            alert("Network connection error.");
-        }
-    });
+	let $button = $(buttonElement);
+	let $currentRow = $button.closest("tr");
+	let updatedSerialVal = $currentRow.find(".serial-input-value").val();
+	if (!updatedSerialVal || updatedSerialVal.trim() === "") {
+		alert("Serial number cannot be blank.");
+		return false;
+	}
+	let dataString = "invsnid=" + encodeURIComponent(snId) +
+		"&serialno=" + encodeURIComponent(updatedSerialVal.trim());
+	$.ajax({
+		type: "POST",
+		url: "portal/UpdateSingleSerialNumber",
+		async: true,
+		data: dataString,
+		success: function(response) {
+			if (response.trim() === "SUCCESS") {
+				$currentRow.css("background-color", "#d4edda");
+				setTimeout(function() { $currentRow.css("background-color", ""); }, 1000);
+			} else {
+				alert("Failed to update serial: " + response);
+			}
+		},
+		error: function() {
+			alert("Network connection error.");
+		}
+	});
 }
+
 function delinvdetlinfo(qupre) {
 	if (!confirm("Are you sure you want to delete this?")) {
 		return;
@@ -9582,6 +9574,7 @@ function delinvdetlinfo(qupre) {
 }
 
 function invoicewarrantdtl() {
+
 	$.ajax({
 		url: "portal/UpdateAcademicFileHandler",
 		type: "POST",
@@ -9605,7 +9598,7 @@ $(document)
 	.off('change', '.getwarindiitemdetails')
 	.on('change', '.getwarindiitemdetails', function(e) {
 		e.preventDefault();
-		
+
 		const qupreid = $('#pllqouteno').val();
 		if (!qupreid) {
 			alert("Please select quotation number");
@@ -9638,27 +9631,225 @@ $(document)
 		});
 	});
 
-	$(document).ready(function() {
-		$(document).off("click", "#expensecate").on("click", "#expensecate", function(e) {
-			e.preventDefault();
-			$.ajax({
-				url: "portal/JSPFileHandler",
-				type: "GET",
-				data: { page: "incomexpendisetngs" },
-				success: function(result) {
-					$(".content-wrapper").html(result);
-				},
-				error: function(xhr, status, error) {
-					if (xhr.status === 403) {
-						alert("Security Error: You are not authorized.");
-					} else {
-						alert("An unexpected error occurred. Please try again.");
-					}
-				}
-			});
-		});
+$(document).off("click", "#expensecate").on("click", "#expensecate", function(e) {
+	e.preventDefault();
+
+	// Optional: Add a loading state for better UX
+	var $wrapper = $(".content-wrapper");
+	$.ajax({
+		url: "portal/JSPFileHandler",
+		type: "GET",
+		data: { page: "incomexpendisetngs" },
+		dataType: "html", // Explicitly expect HTML response
+		success: function(result) {
+			$wrapper.html(result);
+		},
+		error: function(xhr, status, error) {
+			// Clear the loading spinner on error
+			$wrapper.empty();
+
+			// Enhanced error handling
+			if (xhr.status === 403) {
+				alert("Security Error: You are not authorized to view this page.");
+			} else if (xhr.status === 404) {
+				alert("Error: The requested page could not be found.");
+			} else {
+				alert("An unexpected error occurred. Please try again later.");
+			}
+		}
 	});
-	
+});
+
+function addaccsettings() {
+	let actype = $('#actype').val();
+	let category = $('#category').val();
+	let description = $('#description').val();
+	let accsetstatus = "active";
+
+	$('#actype, #category, #description').removeClass('green-border');
+
+	// --- Primary Form Fields Validation ---
+	if (actype === 'null' || actype === '' || actype === null || actype === '0') {
+		alert("Select appropriate account type");
+		$('#actype').addClass('green-border');
+		return false;
+	}
+	else if (category === 'null' || category === '' || category === null || category === '0') {
+		$('#category').addClass('green-border');
+		alert(" Enter proper category");
+		return false;
+	}
+	else if (description === 'null' || description === '' || description === null || description === '0') {
+		$('#description').addClass('green-border');
+		alert("Enter proper description");
+		return false;
+	}
+
+	$.ajax({
+		url: "portal/AddIncomExpensDetals",
+		type: "POST",
+		contentType: "application/json",
+		data: JSON.stringify({
+			actype: actype,
+			category: category,
+			description: description,
+			accsetstatus: accsetstatus
+		}),
+		success: function(data) {
+			$('.content-wrapper').html(data);
+
+			$('html, body').animate({
+				scrollTop: $('.content-wrapper').offset().top - 100
+			}, 400);
+		},
+		error: function(xhr, status, error) {
+			if (xhr.status === 403) {
+				alert("Security Error: You are not authorized.");
+			} else {
+				alert("An unexpected error occurred. Please try again.");
+			}
+		}
+	});
+}
+
+function updaincdexpen(value) {
+	var depid = value;
+
+	$.ajax({
+		url: "portal/UpdateAcademicFileHandler", // This targets your servlet
+		type: "POST",
+		data: {
+			page: "updateincmexpenscontent", // This tells the servlet which content you need
+			upacaid: depid        // This passes the ID of the academic year to update
+		},
+		success: function(data) {
+			//console.log("AJAX Response:", data);
+			$("#updatedeptmodalbodycontent").html(data);
+			initializeStatusFieldBehavior();
+			//initializeVillageFieldBehavior();
+			$('#updateacademicyear-modal').modal('show');
+		},
+		error: function(xhr, status, error) {
+			if (xhr.status === 403) {
+				alert("Security Error: You are not authorized.");
+			} else {
+				alert("An unexpected error occurred. Please try again.");
+			}
+		}
+	});
+}
+
+function updataccsetngs() {
+	let inexid = $("#udepid").val();
+	let utype = $("#utype").val();
+	let ucategory = $("#ucategory").val();
+	let udescription = $("#udescription").val();
+
+	let sta1 = $("#statusField").val();
+
+	if (utype === 'null' || utype === '' || utype === null || utype === 0) {
+		$('#utype').addClass('green-border');
+		alert("Select Appropriate type");
+	}
+	else if (ucategory === 'null' || ucategory === '' || ucategory === null || ucategory === 0) {
+		$('#ucategory').addClass('green-border');
+		alert("Enter appropriate Category");
+	}
+	else if (udescription === 'null' || udescription === '' || udescription === null || udescription === 0) {
+		$('#udescription').addClass('green-border');
+		alert("Enter valid description");
+	}
+
+	else if (sta1 === 'null' || sta1 === '' || sta1 === null || sta1 === 0) {
+
+		$('#statusField').addClass();
+		alert("Select appropriate Status");
+	}
+	else if (inexid === 'null' || inexid === '' || inexid === null) {
+		alert("Refresh the page and try again");
+	}
+	else {
+		$('#utype, #ucategory, #udescription').removeClass('green-border');
+		dataString1 = "inexid=" + inexid + "&utype=" + utype + "&ucategory=" + ucategory + "&udescription=" + udescription + "&ustatus=" + sta1;
+		$.ajax({
+			type: "POST",
+			url: "portal/UpdateIncomExpensDetals",
+			async: true,
+			data: dataString1,
+			success: function(data) {
+				isFormValid1 = data;
+				$("#updateyearbtn").attr("disabled", true);
+				$('.content-wrapper').html(data);
+				$('html, body').animate({
+					scrollTop: $el.offset().top - 100 // adjust offset for header
+				}, 400);
+			},
+			error: function(xhr, status, error) {
+				if (xhr.status === 403) {
+					alert("Security Error: You are not authorized.");
+				} else {
+					alert("An unexpected error occurred. Please try again.");
+				}
+			}
+		});
+	}
+}
+
+function delincexpensdetl(qupre) {
+	if (!confirm("Are you sure you want to delete this?")) {
+		return;
+	}
+	$.ajax({
+		type: "POST",
+		url: "portal/DeleteIncomandExpenseDetls",
+		data: {
+			diinexid: qupre
+		},
+		async: true,
+		success: function(data) {
+			$('.content-wrapper').html(data);
+		},
+		error: function(xhr) {
+			if (xhr.status == 403) {
+				alert("Security Error: You are not authorized.");
+			} else {
+				alert("Unable to delete the record.");
+			}
+		}
+	});
+}
+
+function incomexpendown() {
+	// Debug contextPath
+	if (typeof contextPath !== 'undefined') {
+
+		window.location.href = contextPath + '/IncomExpensSetngsExcel';
+	} else {
+		console.error("contextPath is not defined!");
+	}
+}
+
+function invoiceexpenditure() {
+
+	$.ajax({
+		url: "portal/UpdateAcademicFileHandler",
+		type: "POST",
+		data: {
+			page: "enterexpenditureterms",
+		},
+		success: function(result) {
+			$(".content-wrapper").html(result);
+		},
+		error: function(xhr, status, error) {
+			if (xhr.status === 403) {
+				alert("Security Error: You are not authorized.");
+			} else {
+				alert("An unexpected error occurred. Please try again.");
+			}
+		}
+	});
+}
+
 $(document).ready(function() {
 	$(document).off("click", "#villageortown").on("click", "#villageortown", function(e) {
 
@@ -11282,9 +11473,7 @@ function assignstaffintoclass() {
 }
 
 function updateassignstaffdetails(value) {
-
 	var depid = value;
-
 	$.ajax({
 		url: "UpdateAcademicFileHandler", // This targets your servlet
 		type: "POST",
@@ -15304,8 +15493,6 @@ $(document).ready(function() {
 		});
 	});
 });
-
-
 
 function addtransportareaname() {
 	if (!confirm("Are you sure? Do you want to submit transport area?")) return;

@@ -1,4 +1,8 @@
 <%@page
+	import="com.mkjcstock.service.general.accounts.settings.IncExpenSettngsService"%>
+<%@page
+	import="com.mkjcstock.bean.general.accounts.settings.IncomExpendSettingsBean"%>
+<%@page
 	import="com.mkjcstock.bean.general.stocksettings.departments.DepartmentSettingsBean"%>
 <%@page
 	import="com.mkjcstock.service.general.stocksettings.departments.DepartmentSettingsService"%>
@@ -336,7 +340,7 @@ table {
 									<div class="col-3">
 										<div class="form-group">
 											<label for="pllqouteno">Quotation No.</label> <select
-												class="form-control getwarindiitemdetails" id="pllqouteno"
+												class="form-control getinvexpnslst" id="pllqouteno"
 												name="pllqouteno" required>
 												<option value="">Select Any One</option>
 											</select>
@@ -380,159 +384,117 @@ table {
 					<div class="row">
 						<div class="col-12">
 							<div class="form-group">
-								<label class="font-weight-bold"><i>Warranty Information</i></label>
-										<div id="invoicePriceCardWrapper">
-										
+								<label class="font-weight-bold"><i>Expenditure
+										Information</i></label>
+
 								<div class="card card-outline card-info mb-0">
 									<div class="card-body p-2">
-									<input type="hidden" id="hiddeninvid" name="hiddeninvid" val="">
+										<input type="hidden" id="hiddeninvid" name="hiddeninvid"
+											val="">
 										<div class="row">
-											<div class="col-3">
+											<div class="col-6">
 												<div class="form-group">
-													<label for="vipurcdate" class="mr-3 mb-2">Purchase Date</label> <input
-														class="form-control" type="text" name="vipurcdate"
-														id="vipurcdate" readonly value="">
-												</div>
-											</div>
-											<div class="col-3">
-												<div class="form-group">
-													<label for="viinstaldate" class="mr-3 mb-2">Installation Date</label> <input
-														class="form-control" type="date" name="viinstaldate" id="viinstaldate"
-														value="">
+													<label for="excate">Expense Category<span>**</span></label>
+													<select class="form-control" id="excate" name="excate">
+														<option value="">Select Any One</option>
+														<%
+														IncExpenSettngsService incExpenService = new IncExpenSettngsService();
+														IncomExpendSettingsBean iebean = new IncomExpendSettingsBean();
+														String typebean = "expenditure";
+														iebean.setType(typebean);
+														List<IncomExpendSettingsBean> rIncBean = incExpenService.getAllAccountTypeList(iebean);
+														Iterator<IncomExpendSettingsBean> itrBean = rIncBean.listIterator();
+														while (itrBean.hasNext()) {
+															IncomExpendSettingsBean sbd = new IncomExpendSettingsBean();
+															sbd = (IncomExpendSettingsBean) itrBean.next();
+														%>
+														<option value="<%=sbd.getInexid()%>"><%=sbd.getCategory()%></option>
+														<%
+														}
+														%>
+													</select>
 												</div>
 											</div>
 
-											<div class="col-3">
+											<div class="col-6">
 												<div class="form-group">
-													<label for="viwarper">Warranty Period</label><small > (days / months / years)</small> <input
-														class="form-control" type="text" name="viwarper" id="viwarper"
-														value="">
-												</div>
-											</div>
-
-											<div class="col-3">
-												<div class="form-group">
-													<label for="viexpirdate" class="mr-3 mb-2">Warranty Expiry Date</label> <input
-														class="form-control" type="text" name="viexpirdate"
-														id="viexpirdate" value="" readonly>
+													<label for="examount">Amount <small
+														class="text-muted"> (Inclu. GST)</small></label>
+													<div class="input-group ">
+														<input type="number" class="form-control" id="examount"
+															min="1" max="100000" name="examount" placeholder="10000"
+															autocomplete="off" title="Enter Expense amount"
+															required="" value=""
+															oninput="if(this.value.length > 7) this.value = this.value.slice(0, 7);"
+															style="color: green; font-size: 15px; font-weight: bold;">
+														<div class="input-group-prepend">
+															<span class="input-group-text">Rs.</span>
+														</div>
+													</div>
 												</div>
 											</div>
 										</div>
-										
-									<div class="row">
-									<div class="col-12">
-									<div class="form-group">
-									<label for="description">Description</label>
-									<textarea id="description" name="description" class="form-control" rows="5">
-									</textarea>
-									</div>
-									</div>
-									</div>
-										
-									</div>
 
+										<div class="row">
+											<div class="col-12">
+												<div class="form-group">
+													<label for="description">Description</label>
+													<textarea id="description" name="description"
+														class="form-control" rows="5">Description</textarea>
+												</div>
+											</div>
+										</div>
+									</div>
 									<div class="card-footer">
-										<button class="btn btn-info" onclick="updateinvpricinfo()">
-											<i class="fas fa-edit"></i> update
+										<button class="btn btn-success" onclick="addexpensedetls()">
+											<i class="fas fa-edit"></i> Add Expense
 										</button>
 									</div>
-								</div>
+
 								</div>
 							</div>
 						</div>
-
-						
-
 					</div>
-
-					
 				</div>
 			</div>
 		</div>
-		
+
 		<div class="col-6">
 			<div class="card card-info">
 				<div class="card-header">
 					<div class="card-title">
-						<b>View the Expenditures</b>
+						<b>View the Expense Details</b>
 					</div>
 				</div>
 				<div class="card-body">
-					<div class="row">
-						<div class="col-12">
-							<div class="form-group">
-								<label class="font-weight-bold"><i>Warranty Information</i></label>
-										<div id="invoicePriceCardWrapper">
-										
-								<div class="card card-outline card-info mb-0">
-									<div class="card-body p-2">
-									<input type="hidden" id="hiddeninvid" name="hiddeninvid" val="">
-										<div class="row">
-											<div class="col-3">
-												<div class="form-group">
-													<label for="vipurcdate" class="mr-3 mb-2">Purchase Date</label> <input
-														class="form-control" type="text" name="vipurcdate"
-														id="vipurcdate" readonly value="">
-												</div>
-											</div>
-											<div class="col-3">
-												<div class="form-group">
-													<label for="viinstaldate" class="mr-3 mb-2">Installation Date</label> <input
-														class="form-control" type="date" name="viinstaldate" id="viinstaldate"
-														value="">
-												</div>
-											</div>
+					<table id="dataTable"
+						class="table table-head-fixed table-hover text-wrap"
+						class="display" style="width: 100%">
+						<thead class="text-wrap">
+							<tr>
+								<th width="10%">SI. NO.</th>
+								<th width="40%">CATEGORY NAME</th>
+								<th width="30%">AMOUNT.</th>
+								<th width="20%">ACTION</th>
+							</tr>
+						</thead>
+						<tbody id="dynamicInvCateBody">
+							<!-- jQuery will inject rows here dynamically -->
+							<tr>
+								<td colspan="4" class="text-center text-muted p-3">Select
+									Quotation Number to view the Invoice Expense.</td>
+							</tr>
+						</tbody>
 
-											<div class="col-3">
-												<div class="form-group">
-													<label for="viwarper">Warranty Period</label><small > (days / months / years)</small> <input
-														class="form-control" type="text" name="viwarper" id="viwarper"
-														value="">
-												</div>
-											</div>
+					</table>
 
-											<div class="col-3">
-												<div class="form-group">
-													<label for="viexpirdate" class="mr-3 mb-2">Warranty Expiry Date</label> <input
-														class="form-control" type="text" name="viexpirdate"
-														id="viexpirdate" value="" readonly>
-												</div>
-											</div>
-										</div>
-										
-									<div class="row">
-									<div class="col-12">
-									<div class="form-group">
-									<label for="description">Description</label>
-									<textarea id="description" name="description" class="form-control" rows="5">
-									</textarea>
-									</div>
-									</div>
-									</div>
-										
-									</div>
 
-									<div class="card-footer">
-										<button class="btn btn-info" onclick="updateinvpricinfo()">
-											<i class="fas fa-edit"></i> update
-										</button>
-									</div>
-								</div>
-								</div>
-							</div>
-						</div>
-
-						
-
-					</div>
-
-					
 				</div>
 			</div>
 		</div>
 	</div>
 
-	
+
 	<%
 	} else {
 

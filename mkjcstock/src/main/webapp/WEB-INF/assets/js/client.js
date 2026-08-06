@@ -9435,10 +9435,8 @@ function updateindivdrinvoi(buttonElement, propId) {
 		alert("Invalid Property Selection. Please refresh and try again.");
 		return false;
 	}
-
 	// Wrap the clicked button in a jQuery object
 	let $button = $(buttonElement);
-
 	// Move up to the containing table row, then search downward for the class
 	let $currentRow = $button.closest("tr");
 	let updatedValue = $currentRow.find(".prop-input-value").val();
@@ -9574,7 +9572,6 @@ function delinvdetlinfo(qupre) {
 }
 
 function invoicewarrantdtl() {
-
 	$.ajax({
 		url: "portal/UpdateAcademicFileHandler",
 		type: "POST",
@@ -9598,7 +9595,6 @@ $(document)
 	.off('change', '.getwarindiitemdetails')
 	.on('change', '.getwarindiitemdetails', function(e) {
 		e.preventDefault();
-
 		const qupreid = $('#pllqouteno').val();
 		if (!qupreid) {
 			alert("Please select quotation number");
@@ -9759,9 +9755,7 @@ function updataccsetngs() {
 		$('#udescription').addClass('green-border');
 		alert("Enter valid description");
 	}
-
 	else if (sta1 === 'null' || sta1 === '' || sta1 === null || sta1 === 0) {
-
 		$('#statusField').addClass();
 		alert("Select appropriate Status");
 	}
@@ -9830,7 +9824,6 @@ function incomexpendown() {
 }
 
 function invoiceexpenditure() {
-
 	$.ajax({
 		url: "portal/UpdateAcademicFileHandler",
 		type: "POST",
@@ -9845,6 +9838,225 @@ function invoiceexpenditure() {
 				alert("Security Error: You are not authorized.");
 			} else {
 				alert("An unexpected error occurred. Please try again.");
+			}
+		}
+	});
+}
+
+function addexpensedetls() {
+	let acadid = $('#pracayr').val();
+	let depid = $('#prltgetdept').val();
+	let qureid = $('#pllqouteno').val();
+	let inexid = $('#excate').val();
+	let selcategory = $('#excate').find("option:selected").text();
+	let expnamt = $('#examount').val();
+
+	let description = $('#description').val();
+	let status = "active";
+	$('#pracayr, #prltgetdept, #pllqouteno,#excate,#examount,#description').removeClass('green-border');
+
+	if (acadid === 'null' || acadid === '' || acadid === null || acadid === '0') {
+		alert("Select appropriate Academic Year");
+		$('#pracayr').addClass('green-border');
+		return false;
+	}
+	else if (depid === 'null' || depid === '' || depid === null || depid === '0') {
+		$('#prltgetdept').addClass('green-border');
+		alert("Select Proper Department");
+		return false;
+	}
+	else if (qureid === 'null' || qureid === '' || qureid === null || qureid === '0') {
+		$('#pllqouteno').addClass('green-border');
+		alert("Select proper Quotation Number");
+		return false;
+	}
+	else if (inexid === 'null' || inexid === '' || inexid === null || inexid === '0') {
+		$('#excate').addClass('green-border');
+		alert("Select proper Expense Category");
+		return false;
+	}
+	else if (selcategory === 'null' || selcategory === '' || selcategory === null || selcategory === '0') {
+		$('#excate').addClass('green-border');
+		alert(" Refresh and try again ");
+		return false;
+	}
+	else if (expnamt === 'null' || expnamt === '' || expnamt === null || expnamt === '0') {
+		$('#examount').addClass('green-border');
+		alert("Enter Proper Expense Amount");
+		return false;
+	}
+	else if (description === 'null' || description === '' || description === null || description === '0') {
+		$('#description').addClass('green-border');
+		alert("Enter proper description");
+		return false;
+	}
+	$.ajax({
+		url: "portal/AddInvoiceExpenseDetals",
+		type: "POST",
+		contentType: "application/json",
+		data: JSON.stringify({
+			acadid: acadid,
+			depid: depid,
+			qureid: qureid,
+			inexid: inexid,
+			selexcategory: selcategory,
+			expnamt: expnamt,
+			description: description,
+			accsetstatus: status
+		}),
+		success: function(data) {
+			$('.content-wrapper').html(data);
+
+			$('html, body').animate({
+				scrollTop: $('.content-wrapper').offset().top - 100
+			}, 400);
+
+		},
+		error: function(xhr, status, error) {
+			if (xhr.status === 403) {
+				alert("Security Error: You are not authorized.");
+			} else {
+				alert("An unexpected error occurred. Please try again.");
+			}
+		}
+	});
+}
+
+$(document)
+.off('change', '.getinvexpnslst')
+.on('change', '.getinvexpnslst', function (e) {
+    e.preventDefault();
+    let qureid = $("#pllqouteno").val();
+    if (!qureid) {
+        alert("Please select a quotation.");
+        return;
+    }
+    var $tbody = $("#dynamicInvCateBody");
+    $tbody.html(
+        '<tr>' +
+            '<td colspan="4" class="text-center p-3">' +
+                '<i class="fas fa-spinner fa-spin"></i> Loading expenditure...' +
+            '</td>' +
+        '</tr>'
+    );
+    $.ajax({
+        url: "QuoteBasedInvoiceExpenseDetails", 
+        type: "GET",
+        dataType: "json",
+        data: {
+            getqureid: qureid
+        },
+        success: function (data) {
+            $tbody.empty();
+            if (Array.isArray(data) && data.length > 0) {
+                $.each(data, function (index, item) {
+                    var invedidvalue = item.invexid || "";
+                    var expenseCate = item.category || "";
+                    var expenseamount = item.expenseamt || "";
+                    var rowHtml =
+                        '<tr class="serial-row" data-invexid="' + invedidvalue + '">' +
+                            '<td>' + (index + 1) + '</td>' +
+                            '<td>' + expenseCate + '</td>' +
+                            '<td>' +
+                                '<input type="text" class="form-control form-control-sm prop-input-value" value="' + expenseamount + '">' +
+                            '</td>' +
+                            '<td class="text-center">' +
+                                '<button type="button" class="btn btn-info btn-sm me-1" onclick="updatvdrinexpense(this,\'' + invedidvalue + '\')">' +
+                                    '<i class="fas fa-edit"></i>' +
+                                '</button>' +
+                                '<button type="button" class="btn btn-danger btn-sm" onclick="delinvexpninfo('+ invedidvalue+')">' +
+                                    '<i class="fas fa-trash"></i>' +
+                                '</button>' +
+                            '</td>' +
+                        '</tr>';
+                    $tbody.append(rowHtml);
+                });
+            } else {
+                $tbody.html(
+                    '<tr>' +
+                        '<td colspan="4" class="text-center text-warning p-3">' +
+                            'No invoice expense details found.' +
+                        '</td>' +
+                    '</tr>'
+                );
+            }
+        },
+        error: function (xhr, status, error) {
+            console.log(xhr.responseText);
+            $tbody.html(
+                '<tr>' +
+                    '<td colspan="4" class="text-center text-danger p-3">' +
+                        'Failed to load invoice expense details.' +
+                    '</td>' +
+                '</tr>'
+            );
+        }
+    });
+});
+
+/*<button
+	                                    class="btn btn-sm btn-danger"
+	                                    onclick="delinvdetlinfo('${invId}')">
+	                                    <i class="fas fa-trash"></i>
+	                                </button>*/
+
+function updatvdrinexpense(buttonElement, invexid) {
+
+    if (!invexid || $.trim(invexid) === "") {
+        alert("Invalid expense record.");
+        return;
+    }
+    var $currentRow = $(buttonElement).closest("tr");
+    // Get the edited amount
+    var expenseamt = $.trim($currentRow.find(".prop-input-value").val());
+    if (expenseamt === "") {
+        alert("Please enter the expense amount.");
+        $currentRow.find(".prop-input-value").focus();
+        return;
+    }
+    $.ajax({
+        type: "POST",
+        url: "portal/UpdateInvoiceExpenseDetls", 
+        data: {
+            invexid: invexid,
+            expenseamt: expenseamt
+        },
+        success: function (response) {
+            if ($.trim(response) === "SUCCESS") {
+                $currentRow.css("background-color", "#d4edda");
+                setTimeout(function () {
+                    $currentRow.css("background-color", "");
+                }, 1000);
+            } else {
+                alert("Failed to update invoice expense.\n" + response);
+            }
+        },
+        error: function (xhr, status, error) {
+            console.error(xhr.responseText);
+            alert("Unable to update invoice expense.");
+        }
+    });
+}
+
+function delinvexpninfo(qupre) {
+	if (!confirm("Are you sure you want to delete this?")) {
+		return;
+	}
+	$.ajax({
+		type: "POST",
+		url: "portal/DeleteInvDetlInformations",
+		data: {
+			dinvfaid: qupre
+		},
+		async: true,
+		success: function(data) {
+			$('.content-wrapper').html(data);
+		},
+		error: function(xhr) {
+			if (xhr.status == 403) {
+				alert("Security Error: You are not authorized.");
+			} else {
+				alert("Unable to delete the record.");
 			}
 		}
 	});
@@ -10125,8 +10337,6 @@ function addstaffcategory() {
 	}
 }
 
-
-
 /*//VILLAGE UPDATE
 $(document).ready(function(){
 	
@@ -10174,7 +10384,6 @@ function openupdatestaffcategory(value) {
 	});
 	// });
 }
-
 
 function updatestaffcategory() {
 	let stcatid = $("#hiddenid").val();
@@ -11208,7 +11417,6 @@ function addbankdetails() {
 		$('#bankname').addClass('green-border');
 		alert("Enter Full bank name");
 	}
-
 	else if (accno === 'null' || accno === '' || accno === null) {
 		$('#accholdname').removeClass('green-border');
 		$('#bankname').removeClass('green-border');
@@ -11297,10 +11505,8 @@ function addbaseclassfile() {
 }
 
 function openupdatebaseclassdetails(value) {
-
 	var depid = value;
 	console.log("Clicked add / update staff bank details button. ID:", depid);
-
 	$.ajax({
 		url: "UpdateAcademicFileHandler", // This targets your servlet
 		type: "POST",

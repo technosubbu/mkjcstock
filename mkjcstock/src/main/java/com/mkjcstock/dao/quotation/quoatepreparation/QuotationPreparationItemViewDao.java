@@ -1050,25 +1050,21 @@ public class QuotationPreparationItemViewDao extends BaseDAO {
             
 
             // Update remaining price list based on the vendor
-            
+   
             psPrep.setString(1, beanValue.getAcadid());
             psPrep.setString(2, beanValue.getDepid());
             psPrep.setString(3, beanValue.getQureid());
             psPrep.executeUpdate();
-
             // Update recommended price list 
             psProp.setString(1, beanValue.getAcadid());
             psProp.setString(2, beanValue.getDepid());
             psProp.setString(3, beanValue.getQureid());
             psProp.setString(4, beanValue.getVdrid());
             psProp.executeUpdate();
-
             return true;
-
         } catch (Exception e) {
             e.printStackTrace();
             return false;
-
         } finally {
             close(psPrep);
             close(psProp);

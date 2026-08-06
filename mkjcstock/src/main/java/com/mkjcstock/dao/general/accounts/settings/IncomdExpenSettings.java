@@ -196,4 +196,229 @@ public class IncomdExpenSettings extends BaseDAO {
 		}
 		return deletionSuccessful;
 	}
+	
+	public IncomExpendSettingsBean getInvoiceExpenseDetails(Connection con, IncomExpendSettingsBean bb) {
+		IncomExpendSettingsBean bean = null;
+		PreparedStatement ps = null;
+		ResultSet rs = null;
+		String sql = "select invexid from invoiceexpenses where qureid=? and inexid=?";
+		try {
+			ps = con.prepareStatement(sql);
+			ps.setString(1, bb.getQureid());
+			ps.setString(2, bb.getInexid());
+			rs = ps.executeQuery();
+			if (rs.next()) {
+				bean = new IncomExpendSettingsBean();
+				bean.setInvexid(rs.getString("invexid"));
+			}
+		} catch (Exception e) {
+			e.printStackTrace();
+		} finally {
+			close(rs);
+			close(ps);
+		}
+		return bean;
+	}
+	
+	public IncomExpendSettingsBean addInvoiceExpenseDetails(Connection con, IncomExpendSettingsBean bb)
+			throws SQLException {
+			
+		IncomExpendSettingsBean createdBean = new IncomExpendSettingsBean();
+		PreparedStatement ps = null;
+		PreparedStatement ps1 = null;
+		ResultSet rs = null;
+		ResultSet rs1=null;
+		String sqlquery="select invfaid from invfileattach where qureid=?";
+		ps1 = con.prepareStatement(sqlquery);
+		ps1.setString(1, bb.getQureid());
+		rs1 = ps1.executeQuery();
+		if (rs1.next()) {
+			createdBean.setInvfaid(rs1.getString("invfaid"));
+		}
+		String sql = "insert into invoiceexpenses(acadid,depid,qureid,invfaid,inexid,"
+				+ "expensecategory,expensamt,username,description,status,createdat)"
+				+ " values(?,?,?,?,?,?,?,?,?,?,now())";
+		try {
+			log.info("Invoice Expense Settings : expense Insert started");
+			ps = con.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS);
+			ps.setString(1, bb.getAcadid());
+			ps.setString(2, bb.getDepid());
+			ps.setString(3, bb.getQureid());
+			ps.setString(4, createdBean.getInvfaid());
+			ps.setString(5, bb.getInexid());
+			ps.setString(6, bb.getExpensecategory());
+			ps.setString(7, bb.getExpenseamt());
+			ps.setString(8, bb.getUsername());
+			ps.setString(9, bb.getDescription());
+			ps.setString(10, bb.getStatus());
+			int rows = ps.executeUpdate();
+			if (rows > 0) {
+				createdBean = bb;
+				rs = ps.getGeneratedKeys();
+				if (rs.next()) {
+					createdBean.setInvexid(rs.getString(1));
+					log.info("Generated invexid : {}", createdBean.getInvexid());
+					System.out.println("already attached Invexid id is: " + createdBean.getInvexid());
+						 }
+					}
+			} catch (SQLException e) {
+			log.error("Exception in invexid attachment. create()", e);
+			throw e;
+		} finally {
+			close(rs);
+			close(ps);
+			log.info("Income Expense Settings : Insert completed");
+		}
+		return createdBean;
+	}
+
+	public List<IncomExpendSettingsBean> getAllInvoiceExpenseDetailsList(Connection con, IncomExpendSettingsBean bb) {
+	    PreparedStatement ps = null;
+	    ResultSet rs = null;
+	    List<IncomExpendSettingsBean> baseClasses = new ArrayList<>();
+	    
+	    // Constructing the query with explicit columns from all three joined tables.
+	    // Aliases are applied to overlapping columns (like status and description) to prevent ambiguity errors.
+	    StringBuilder sqlBuilder = new StringBuilder(
+	            "SELECT ie.invexid, ie.acadid, ie.depid, ie.qureid, ie.invfaid, ie.inexid, "
+	            + "ie.expensecategory AS category, ie.expensamt as expenseamt, ie.description AS ie_description, "
+	            + "ie.status AS ie_status, ie.username, ie.createdat, "
+	            + "ay.academicyear, ay.description AS ay_description, ay.status AS ay_status, "
+	            + "dt.departmentname AS department_type "
+	            + "FROM invoiceexpenses ie "
+	            + "LEFT JOIN academicyear ay ON ie.acadid = ay.acadid "
+	            + "LEFT JOIN departmenttype dt ON ie.depid = dt.depid "
+	            + "left join incexpensetngs as ixs on ixs.inexid=ie.inexid ");
+	            
+	    List<String> conditions = new ArrayList<>();
+	    List<Object> parameters = new ArrayList<>();
+
+	    if (bb != null) {
+	        if (bb.getInexid() != null && !bb.getInexid().isEmpty()) {
+	            conditions.add("ie.inexid = ?");
+	            parameters.add(bb.getInexid());
+	        }
+	        if (bb.getType() != null && !bb.getType().isEmpty()) {
+	            // Updated to filter directly against the joined department type column
+	            conditions.add("dt.type = ?");
+	            parameters.add(bb.getType());
+	        }
+	        if (bb.getCategory() != null && !bb.getCategory().isEmpty()) {
+	            conditions.add("ie.expensecategory = ?");
+	            parameters.add(bb.getCategory());
+	        }
+	        if (bb.getStatus() != null && !bb.getStatus().isEmpty()) {
+	            // Filters based specifically on the invoice expense record status
+	            conditions.add("ie.status = ?");
+	            parameters.add(bb.getStatus());
+	        }
+	        if (bb.getQureid() != null && !bb.getQureid().isEmpty()) {
+	            // Filters based specifically on the invoice expense record status
+	            conditions.add("ie.qureid = ?");
+	            parameters.add(bb.getQureid());
+	        }
+	    }
+	      if (!conditions.isEmpty()) {
+	        sqlBuilder.append(" WHERE ").append(String.join(" AND ", conditions));
+	    }
+	    sqlBuilder.append(" ORDER BY ie.createdat DESC");
+	    try {
+	        ps = con.prepareStatement(sqlBuilder.toString());
+	        for (int i = 0; i < parameters.size(); i++) {
+	            ps.setObject(i + 1, parameters.get(i));
+	        }
+	        rs = ps.executeQuery();
+	        while (rs.next()) {
+	            IncomExpendSettingsBean currentBb = new IncomExpendSettingsBean();
+	            currentBb.setInvexid(rs.getString("ie.invexid"));
+	            currentBb.setInexid(rs.getString("inexid"));
+	            currentBb.setCategory(rs.getString("category"));
+	            currentBb.setDescription(rs.getString("ie_description"));
+	            currentBb.setStatus(rs.getString("ie_status"));
+	            currentBb.setUsername(rs.getString("username"));
+	            currentBb.setCreatedat(rs.getString("createdat"));
+	            currentBb.setDepartment(rs.getString("department_type"));
+	            currentBb.setAcademicyear(rs.getString("academicyear"));
+	            currentBb.setExpenseamt(rs.getString("expenseamt"));
+	            baseClasses.add(currentBb);
+	        }
+	    } catch (SQLException e) {
+	        log.error("Error retrieving Accounts settings with joins: " + e.getMessage());
+	    } finally {
+	        close(rs);
+	        close(ps);
+	    }
+	    return baseClasses;
+	}
+	
+	public boolean updateInvoiceExpense(Connection con, IncomExpendSettingsBean beanValue) {
+	    PreparedStatement ps = null;
+	    String propId = null;
+	    
+	    try {
+	        if (beanValue != null) {
+	            propId = beanValue.getInvexid();
+	        }
+	        log.debug("DAO starting update sequence for single invoice expense: {}", propId);
+	        
+	        // Target query updating only the target text specification column matching the primary key
+	        String updateQuery = "UPDATE invoiceexpenses SET expensamt = ? "
+	                           + "WHERE invexid = ?";
+	                           
+	        ps = con.prepareStatement(updateQuery);
+	        
+	        ps.setString(1, beanValue.getExpenseamt());
+	        ps.setString(2, propId);
+	       
+	        log.trace("Executing single row specification prepared statement update for invoice expense {}", propId);
+	        int count = ps.executeUpdate();
+	        
+	        if (count > 0) {
+	            log.info("Invoice expense updated successfully. Rows modified: {}", count, propId);
+	            return true;
+	        } else {
+	            log.warn("No item specification row was targeted or found matching criteria for invoice expense {}", propId);
+	            return false;
+	        }
+	    } catch (Exception e) {
+	        log.error("Fatal transaction execution exception encountered while updating item specification.", propId, e);
+	        return false;
+	    } finally {
+	        // Keeps consistency with your custom resource release pattern wrapper
+	        close(ps);
+	    }
+	}
+	
+	public boolean deleteInvExpenseDetl(Connection con, IncomExpendSettingsBean sb) {
+		boolean deletionSuccessful = false;
+		String inexid = sb.getInexid();
+		if (inexid == null || inexid.trim().isEmpty()) {
+			log.warn(
+					"DAO: Attempt to delete Account Income and expense Details with null or empty ID. Returning false.");
+			return false;
+		}
+		try (PreparedStatement ps = con.prepareStatement("DELETE FROM incexpensetngs WHERE inexid = ?")) {
+			long parsedId = Long.parseLong(inexid.trim());
+			ps.setLong(1, parsedId);
+			log.debug("DAO: Executing delete for Account Income and expense Details. ID: {}", inexid);
+			int rowsAffected = ps.executeUpdate();
+			if (rowsAffected > 0) {
+				deletionSuccessful = true;
+				log.info("DAO: Successfully deleted Account Income and expense Details. ID: {}, Rows Affected: {}",
+						inexid, rowsAffected);
+			} else {
+				log.warn("DAO: No Account Income and expense Details found for deletion. ID: {}", inexid);
+			}
+		} catch (NumberFormatException e) {
+			log.error("DAO: Invalid Account Income and expense Details ID format. ID: {}", inexid, e);
+		} catch (SQLException e) {
+			log.error("DAO: Database error while deleting Account Income and expense Details. ID: {}", inexid, e);
+			throw new DatabaseConnectionException(
+					"Database error occurred while deleting Account Income and expense Details for ID: " + inexid, e);
+		} catch (Exception e) {
+			log.error("DAO: Unexpected error while deleting Account Income and expense Details. ID: {}", inexid, e);
+		}
+		return deletionSuccessful;
+	}
+	
 }

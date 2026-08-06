@@ -1660,8 +1660,7 @@
     <servlet-name>DeleteIncomandExpenseDetls</servlet-name>
     <url-pattern>/portal/DeleteIncomandExpenseDetls</url-pattern>
   </servlet-mapping>
-  
-  
+    
   <servlet>
     <display-name>IncomExpensSetngsExcel</display-name>
     <servlet-name>IncomExpensSetngsExcel</servlet-name>
@@ -1672,4 +1671,34 @@
     <url-pattern>/portal/IncomExpensSetngsExcel</url-pattern>
   </servlet-mapping>
   
+  <servlet>
+    <display-name>AddInvoiceExpenseDetals</display-name>
+    <servlet-name>AddInvoiceExpenseDetals</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.invoice.invexpense.AddInvoiceExpenseDetals</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>AddInvoiceExpenseDetals</servlet-name>
+    <url-pattern>/portal/AddInvoiceExpenseDetals</url-pattern>
+  </servlet-mapping>
+  
+  <servlet>
+    <display-name>QuoteBasedInvoiceExpenseDetails</display-name>
+    <servlet-name>QuoteBasedInvoiceExpenseDetails</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.invoice.invexpense.QuoteBasedInvoiceExpenseDetails</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>QuoteBasedInvoiceExpenseDetails</servlet-name>
+    <url-pattern>/portal/QuoteBasedInvoiceExpenseDetails</url-pattern>
+  </servlet-mapping>
+    
+  <servlet>
+    <display-name>UpdateInvoiceExpenseDetls</display-name>
+    <servlet-name>UpdateInvoiceExpenseDetls</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.invoice.invexpense.UpdateInvoiceExpenseDetls</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>UpdateInvoiceExpenseDetls</servlet-name>
+    <url-pattern>/portal/UpdateInvoiceExpenseDetls</url-pattern>
+  </servlet-mapping>
+    
 </web-app>

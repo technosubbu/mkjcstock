@@ -27,33 +27,47 @@ public IncomExpendSettingsBean addInvandExpenseDetails(IncomExpendSettingsBean b
         if (bb == null) {
             throw new IllegalArgumentException("Income and Expense details is empty.");
         }
+        
         con = db.getconnection();
         TransactionManager.begin(con);
-        // Check whether inexid already exists
+        
+        // --- 1. DUPLICATE CHECK LOGIC ---
         IncomExpendSettingsBean existingBean = oDao.getIncomeExpenseDetl(con, bb);
         if (existingBean != null) {
-            log.info("Income and Expense already exists. Income and Expense  ID : {}", existingBean.getInexid());
-            // Return existing inexid ID
-            bb.setInexid(existingBean.getInexid());
-            TransactionManager.commit(con);
-            return bb;
+            log.info("Income and Expense already exists. Income and Expense ID : {}", existingBean.getInexid());
+            
+            // Rollback transaction since we are intentionally aborting the database write process
+            TransactionManager.rollback(con);
+            
+            // Throwing an explicit exception prevents a silent success state in the calling controller
+            throw new IllegalArgumentException("Income and Expense records already exist for this category (ID: " + existingBean.getInexid() + ").");
         }
-        // Insert new inexid
+        
+        // --- 2. INSERT NEW RECORD ---
         IncomExpendSettingsBean result = oDao.addIncomeExpenseDetails(con, bb);
         if (result == null || result.getInexid() == null) {
             TransactionManager.rollback(con);
             throw new RuntimeException("Failed to create inexid record.");
         }
+        
         TransactionManager.commit(con);
         log.info("Inexid created successfully. inexid : {}", result.getInexid());
         return result;
+        
+    } catch (IllegalArgumentException e) {
+        // Propagate validation/duplicate exception directly up to the servlet controller layer
+        throw e;
     } catch (Exception e) {
         log.error("Exception in create inexid details", e);
-        TransactionManager.rollback(con);
+        if (con != null) {
+            TransactionManager.rollback(con);
+        }
         throw e;
     } finally {
-        TransactionManager.end(con);
-        db.closeConnection(con);
+        if (con != null) {
+            TransactionManager.end(con);
+            db.closeConnection(con);
+        }
         log.info("IncExpenSettngsService : inexid Details completed");
     }
 }
@@ -86,20 +100,14 @@ public boolean updateIncomandExpenseDetails(IncomExpendSettingsBean bean) {
     
     // Safety check to prevent NullPointerExceptions during initial state logging
     String inexid = (bean != null) ? bean.getInexid() : null;
-    
-
     log.debug("Service starting income and expense details update process. Target INEXID: {}", inexid);
-
     try {
         con = db.getconnection();
         log.trace("Database connection successfully established for INEXID: {}", inexid);
-        
         TransactionManager.begin(con);
         log.trace("Transaction context initiated for INEXID: {}", inexid);
-        
         // Pass connection context to the DAO layer
         boolean status = oDao.updateIncomandExpenseDetails(con, bean);
-        
         if (status) {
             TransactionManager.commit(con);
             log.info("income and expense details updated and committed successfully. INEXID: {}", inexid);
@@ -107,14 +115,12 @@ public boolean updateIncomandExpenseDetails(IncomExpendSettingsBean bean) {
             TransactionManager.rollback(con);
             log.warn("DAO reported zero rows affected. Transaction rolled back. INEXID: {}", inexid);
         }
-        
         return status;
-        
-    } catch (Exception e) {
+     } catch (Exception e) {
         TransactionManager.rollback(con);
         log.error("Critical error encountered during income and expense details update. Transaction rolled back. INEXID: {}", inexid,  e);
         return false;
-        
+     
     } finally {
         try {
             TransactionManager.end(con);
@@ -133,7 +139,6 @@ public boolean updateIncomandExpenseDetails(IncomExpendSettingsBean bean) {
 }
 
 public boolean deleteIncomExpenseDetl(IncomExpendSettingsBean bbean) {
-
     boolean allDeletionsSuccessful = true;
     String inexid = bbean.getInexid();
     // Validate input parameters
@@ -195,4 +200,208 @@ public boolean deleteIncomExpenseDetl(IncomExpendSettingsBean bbean) {
     }
     return allDeletionsSuccessful;
 }
+
+public IncomExpendSettingsBean addInvoiceExpenseDetails(IncomExpendSettingsBean bb) throws Exception {
+    Connection con = null;
+    try {
+        log.info("Invoice Expense Settings Service : Invoice Expense Details Maintained has been started");
+        if (bb == null) {
+            throw new IllegalArgumentException("Invoice Expense details is empty.");
+        }
+        
+        con = db.getconnection();
+        TransactionManager.begin(con);
+        
+        // --- 1. DUPLICATE CHECK LOGIC ---
+        IncomExpendSettingsBean existingBean = oDao.getInvoiceExpenseDetails(con, bb);
+        if (existingBean != null) {
+            log.info("Invoice Expense already exists. ID : {}", existingBean.getInvexid());
+            
+            // Rollback transaction since we are intentionally aborting the write process
+            TransactionManager.rollback(con);
+            
+            // Throwing a dedicated Exception prevents the controller from interpreting this as a success route
+            throw new IllegalArgumentException("Invoice Expense records already exist for this category (ID: " + existingBean.getInvexid() + ").");
+        }
+        
+        // --- 2. INSERT NEW RECORD ---
+        IncomExpendSettingsBean result = oDao.addInvoiceExpenseDetails(con, bb);
+        if (result == null || result.getInvexid() == null) {
+            TransactionManager.rollback(con);
+            throw new RuntimeException("Failed to create invexid record.");
+        }
+        
+        TransactionManager.commit(con);
+        log.info("Invexid created successfully. inexid : {}", result.getInvexid());
+        return result;
+        
+    } catch (IllegalArgumentException e) {
+        // Propagate up to ensure controller reads explicit warning string message
+        throw e;
+    } catch (Exception e) {
+        log.error("Exception in create invexid details", e);
+        if (con != null) {
+            TransactionManager.rollback(con);
+        }
+        throw e;
+    } finally {
+        if (con != null) {
+            TransactionManager.end(con);
+            db.closeConnection(con);
+        }
+        log.info("Invoice Expense Settngs Service : invexid Details completed");
+    }
+}
+
+public List<IncomExpendSettingsBean> getAllInvoiceExpenseDetailsList(IncomExpendSettingsBean bb) {
+    Connection con = null;
+   try {
+	   log.info("IncExpenSettngsService : "
+	   		+ "Got Account settings details");
+	   if(bb==null) {
+		   throw new IllegalArgumentException("Details are empty");
+	   }
+        con = db.getconnection();
+        TransactionManager.begin(con);
+        List<IncomExpendSettingsBean> list =
+        		oDao.getAllInvoiceExpenseDetailsList(con,bb);
+        TransactionManager.commit(con);
+        return list;
+    } catch (Exception e) {
+        TransactionManager.rollback(con);
+        return null;
+    } finally {
+        TransactionManager.end(con);
+        db.closeConnection(con);
+    }
+}
+
+public boolean updateInvoiceExpense(IncomExpendSettingsBean bean) {
+    Connection con = null;
+    String propId = (bean != null) ? bean.getInvexid() : null;
+
+    log.debug("Service starting invoice expense update process. Target ID: {}", propId);
+
+    try {
+        // 1. Fetch the managed transaction connection
+        con = db.getconnection();
+        log.trace("Database connection established for specification update invoice expense.  ID: {}", propId);
+        
+        // 2. Open explicit transaction block boundary
+        TransactionManager.begin(con);
+        log.trace("Transaction context initiated for ID: {}", propId);
+        
+        // 3. Execute the DAO operation passing the connection context down
+        // Ensure this exact signature is implemented inside your Specification DAO class
+        boolean status = oDao.updateInvoiceExpense(con, bean);
+        
+        if (status) {
+            // Commit structural textual adjustments securely to the storage engine
+            TransactionManager.commit(con);
+            log.info("Invoice expense details updated and committed successfully ID: {}", propId);
+        } else {
+            // Discard execution loop changes if database rules modified zero rows
+            TransactionManager.rollback(con);
+            log.warn("DAO reported zero rows modified for invoice expense updates. Transaction rolled back ID: {}", propId);
+        }
+        
+        return status;
+        
+    } catch (Exception e) {
+        // Rollback on runtime data conversion failures or general database errors
+        TransactionManager.rollback(con);
+        log.error("Critical error encountered during invoice expense update. Transaction rolled back ID: {}", propId, e);
+        return false;
+        
+    } finally {
+        // 4. Safely close transactional connections and release resource locks
+        try {
+            TransactionManager.end(con);
+            log.trace("Transaction context finalized cleanly for ID: {}", propId);
+        } catch (Exception ex) {
+            log.error("Failed to cleanly finalize transaction context for ID: {}", propId, ex);
+        }
+        
+        try {
+            db.closeConnection(con);
+            log.trace("Database connection returned to pool for ID: {}", propId);
+        } catch (Exception ex) {
+            log.error("Failed to close database connection for ID: {}", propId, ex);
+        }
+    }
+}
+
+public boolean deleteInvExpenseDetl(IncomExpendSettingsBean bbean) {
+
+    boolean allDeletionsSuccessful = true;
+
+    String invid = bbean.getInvid();
+
+    // Validate input parameters
+    if (invid == null || invid.trim().isEmpty()) {
+
+        log.warn("Service: Attempt to delete Invoice Details with null or empty ID. Returning false.");
+
+        return false;
+    }
+
+    // Support single or multiple comma-separated IDs mapping loops
+    String[] idsToDelete = invid.split(",");
+
+    for (String id : idsToDelete) {
+
+        String trimmedId = id.trim();
+
+        if (trimmedId.isEmpty()) {
+
+            log.warn("Service: Encountered an empty ID. Skipping execution block.");
+            continue;
+        }
+
+        IncomExpendSettingsBean currentDeleteBean = new IncomExpendSettingsBean();
+
+        currentDeleteBean.setInvid(trimmedId);
+        
+        // Pass parent bean metadata (like audit usernames) down into individual loop elements
+        currentDeleteBean.setUsername(bbean.getUsername());
+
+        boolean currentDeletionStatus = false;
+        Connection con = null;
+
+        try {
+            // Establish localized connection context for transaction isolation boundaries
+            con = db.getconnection();
+            TransactionManager.begin(con);
+
+            // Execute cascading deletion loop down inside the DAO layer block
+            currentDeletionStatus = oDao.deleteInvExpenseDetl(con, currentDeleteBean);
+
+            if (currentDeletionStatus) {
+                 TransactionManager.commit(con);
+                log.info("Service: Successfully deleted Invoice Details record and committed transaction. ID: {}", trimmedId);
+            } else {
+                TransactionManager.rollback(con);
+                log.warn("Service: Failed to delete Invoice Details record or zero rows affected. Transaction rolled back. ID: {}", trimmedId);
+                allDeletionsSuccessful = false;
+            }
+        } catch (DatabaseConnectionException e) {
+            TransactionManager.rollback(con);
+            log.error("Service: Database error while deleting Invoice Details. Transaction rolled back. ID: {}", trimmedId, e);
+            allDeletionsSuccessful = false;
+        } catch (Exception e) {
+            TransactionManager.rollback(con);
+            log.error("Service: Unexpected error while deleting Invoice Details. Transaction rolled back. ID: {}", trimmedId, e);
+
+            allDeletionsSuccessful = false;
+            
+        } finally {
+            
+            // Clean up and release database session connections back to pool arrays
+            try { TransactionManager.end(con); } catch (Exception ex) { log.error("Error ending context for ID: {}", trimmedId, ex); }
+            try { db.closeConnection(con); } catch (Exception ex) { log.error("Error releasing connection for ID: {}", trimmedId, ex); }
+        }
+    }
+    return allDeletionsSuccessful;
+}
+
 }

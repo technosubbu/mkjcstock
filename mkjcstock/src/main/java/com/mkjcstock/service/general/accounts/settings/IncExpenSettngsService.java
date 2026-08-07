@@ -7,6 +7,7 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
 import com.mkjcstock.bean.general.accounts.settings.IncomExpendSettingsBean;
+import com.mkjcstock.bean.invoice.InvoiceBean;
 import com.mkjcstock.bean.invoice.InvoiceSerialNoBean;
 import com.mkjcstock.dao.connection.DBConnection;
 import com.mkjcstock.dao.connection.Manager.transaction.TransactionManager;
@@ -332,76 +333,69 @@ public boolean updateInvoiceExpense(IncomExpendSettingsBean bean) {
 }
 
 public boolean deleteInvExpenseDetl(IncomExpendSettingsBean bbean) {
-
     boolean allDeletionsSuccessful = true;
-
-    String invid = bbean.getInvid();
-
+    String invexid = bbean.getInvexid();
     // Validate input parameters
-    if (invid == null || invid.trim().isEmpty()) {
-
-        log.warn("Service: Attempt to delete Invoice Details with null or empty ID. Returning false.");
-
+    if (invexid == null || invexid.trim().isEmpty()) {
+        log.warn("Service: Attempt to delete Invoice expense Details with null or empty ID. Returning false.");
         return false;
     }
-
-    // Support single or multiple comma-separated IDs mapping loops
-    String[] idsToDelete = invid.split(",");
-
+   String[] idsToDelete = invexid.split(",");
     for (String id : idsToDelete) {
-
         String trimmedId = id.trim();
-
         if (trimmedId.isEmpty()) {
-
             log.warn("Service: Encountered an empty ID. Skipping execution block.");
             continue;
         }
-
         IncomExpendSettingsBean currentDeleteBean = new IncomExpendSettingsBean();
-
-        currentDeleteBean.setInvid(trimmedId);
-        
-        // Pass parent bean metadata (like audit usernames) down into individual loop elements
+        currentDeleteBean.setInvexid(trimmedId);
         currentDeleteBean.setUsername(bbean.getUsername());
-
         boolean currentDeletionStatus = false;
         Connection con = null;
-
         try {
-            // Establish localized connection context for transaction isolation boundaries
             con = db.getconnection();
             TransactionManager.begin(con);
-
-            // Execute cascading deletion loop down inside the DAO layer block
             currentDeletionStatus = oDao.deleteInvExpenseDetl(con, currentDeleteBean);
-
             if (currentDeletionStatus) {
                  TransactionManager.commit(con);
-                log.info("Service: Successfully deleted Invoice Details record and committed transaction. ID: {}", trimmedId);
+                log.info("Service: Successfully deleted Invoice expense Details record and committed transaction. ID: {}", trimmedId);
             } else {
                 TransactionManager.rollback(con);
-                log.warn("Service: Failed to delete Invoice Details record or zero rows affected. Transaction rolled back. ID: {}", trimmedId);
+                log.warn("Service: Failed to delete Invoice expense Details record or zero rows affected. Transaction rolled back. ID: {}", trimmedId);
                 allDeletionsSuccessful = false;
             }
         } catch (DatabaseConnectionException e) {
             TransactionManager.rollback(con);
-            log.error("Service: Database error while deleting Invoice Details. Transaction rolled back. ID: {}", trimmedId, e);
+            log.error("Service: Database error while deleting Invoice expense Details. Transaction rolled back. ID: {}", trimmedId, e);
             allDeletionsSuccessful = false;
         } catch (Exception e) {
             TransactionManager.rollback(con);
-            log.error("Service: Unexpected error while deleting Invoice Details. Transaction rolled back. ID: {}", trimmedId, e);
-
+            log.error("Service: Unexpected error while deleting Invoice expense Details. Transaction rolled back. ID: {}", trimmedId, e);
             allDeletionsSuccessful = false;
-            
         } finally {
-            
-            // Clean up and release database session connections back to pool arrays
             try { TransactionManager.end(con); } catch (Exception ex) { log.error("Error ending context for ID: {}", trimmedId, ex); }
             try { db.closeConnection(con); } catch (Exception ex) { log.error("Error releasing connection for ID: {}", trimmedId, ex); }
         }
     }
     return allDeletionsSuccessful;
+}
+
+public List<IncomExpendSettingsBean> getVdrInvoiceDetails(IncomExpendSettingsBean bb) {
+    Connection con = null;
+   try {
+        con = db.getconnection();
+        TransactionManager.begin(con);
+        List<IncomExpendSettingsBean> list =
+        		oDao.getVdrInvoiceDetails(con,bb);
+        TransactionManager.commit(con);
+        return list;
+    } catch (Exception e) {
+        TransactionManager.rollback(con);
+        return null;
+    } finally {
+        TransactionManager.end(con);
+        db.closeConnection(con);
+    }
 }
 
 }

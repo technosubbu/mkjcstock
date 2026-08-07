@@ -1701,4 +1701,25 @@
     <url-pattern>/portal/UpdateInvoiceExpenseDetls</url-pattern>
   </servlet-mapping>
     
+  <servlet>
+    <display-name>DelInvExpenseDetails</display-name>
+    <servlet-name>DelInvExpenseDetails</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.invoice.invexpense.DelInvExpenseDetails</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>DelInvExpenseDetails</servlet-name>
+    <url-pattern>/portal/DelInvExpenseDetails</url-pattern>
+  </servlet-mapping>
+  
+  <servlet>
+    <display-name>GetVdrInvoiceDetails</display-name>
+    <servlet-name>GetVdrInvoiceDetails</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.invoice.invexpense.GetVdrInvoiceDetails</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>GetVdrInvoiceDetails</servlet-name>
+    <url-pattern>/portal/GetVdrInvoiceDetails</url-pattern>
+  </servlet-mapping>
+  
+    
 </web-app>

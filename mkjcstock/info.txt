@@ -151,6 +151,3 @@ foreign key(invfaid) references invfileattach(invfaid),foreign key(inexid) refer
 
 
 
-
-
-

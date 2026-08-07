@@ -306,7 +306,7 @@ table {
 						<div class="col">
 							<button type="button" class="btn btn-default"
 								onclick="invoiceexpenditure()">
-								<i class="fa fa-id-badge" aria-hidden="true"></i> &nbsp; <b> Expenditure</b>
+								<i class="fa fa-id-badge" aria-hidden="true"></i> &nbsp; <b> Expense</b>
 							</button>
 						</div>
 					</div>
@@ -314,8 +314,8 @@ table {
 					<div class="card-tools">
 						<div class="col">
 							<button type="button" class="btn btn-default"
-								onclick="invoicewarrantdtl()">
-								<i class="fa fa-id-badge" aria-hidden="true"></i> &nbsp; <b> Item Modal Photo</b>
+								onclick="itemmodelphoto()">
+								<i class="fa fa-id-badge" aria-hidden="true"></i> &nbsp; <b> Upload Model Photo</b>
 							</button>
 						</div>
 					</div>

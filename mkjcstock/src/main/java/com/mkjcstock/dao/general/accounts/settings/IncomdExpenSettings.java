@@ -12,9 +12,10 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
 import com.mkjcstock.bean.general.accounts.settings.IncomExpendSettingsBean;
-import com.mkjcstock.bean.invoice.InvoiceSerialNoBean;
 import com.mkjcstock.dao.connection.basedao.BaseDAO;
 import com.mkjcstock.exception.DatabaseConnectionException;
+import com.mkjcstock.utility.nullables.CommonUtils;
+import com.mkjcstock.utility.nullables.JdbcUtils;
 
 public class IncomdExpenSettings extends BaseDAO {
 
@@ -391,34 +392,106 @@ public class IncomdExpenSettings extends BaseDAO {
 	
 	public boolean deleteInvExpenseDetl(Connection con, IncomExpendSettingsBean sb) {
 		boolean deletionSuccessful = false;
-		String inexid = sb.getInexid();
-		if (inexid == null || inexid.trim().isEmpty()) {
-			log.warn(
-					"DAO: Attempt to delete Account Income and expense Details with null or empty ID. Returning false.");
+		String invexid = sb.getInvexid();
+		if (invexid == null || invexid.trim().isEmpty()) {
+			log.warn("DAO: Attempt to delete Account Invoice expense Details with null or empty ID. Returning false.");
 			return false;
 		}
-		try (PreparedStatement ps = con.prepareStatement("DELETE FROM incexpensetngs WHERE inexid = ?")) {
-			long parsedId = Long.parseLong(inexid.trim());
+		try (PreparedStatement ps = con.prepareStatement("delete from invoiceexpenses WHERE invexid = ?")) {
+			long parsedId = Long.parseLong(invexid.trim());
 			ps.setLong(1, parsedId);
-			log.debug("DAO: Executing delete for Account Income and expense Details. ID: {}", inexid);
+			log.debug("DAO: Executing delete for Invoice expense Details. ID: {}", invexid);
 			int rowsAffected = ps.executeUpdate();
 			if (rowsAffected > 0) {
 				deletionSuccessful = true;
-				log.info("DAO: Successfully deleted Account Income and expense Details. ID: {}, Rows Affected: {}",
-						inexid, rowsAffected);
+				log.info("DAO: Successfully deleted Invoice expense Details. ID: {}, Rows Affected: {}",
+						invexid, rowsAffected);
 			} else {
-				log.warn("DAO: No Account Income and expense Details found for deletion. ID: {}", inexid);
+				log.warn("DAO: No Invoice expense Details found for deletion. ID: {}", invexid);
 			}
 		} catch (NumberFormatException e) {
-			log.error("DAO: Invalid Account Income and expense Details ID format. ID: {}", inexid, e);
+			log.error("DAO: Invalid Invoice expense Details ID format. ID: {}", invexid, e);
 		} catch (SQLException e) {
-			log.error("DAO: Database error while deleting Account Income and expense Details. ID: {}", inexid, e);
+			log.error("DAO: Database error while deleting Invoice expense Details. ID: {}", invexid, e);
 			throw new DatabaseConnectionException(
-					"Database error occurred while deleting Account Income and expense Details for ID: " + inexid, e);
+					"Database error occurred while deleting Invoice expense Details for ID: " + invexid, e);
 		} catch (Exception e) {
-			log.error("DAO: Unexpected error while deleting Account Income and expense Details. ID: {}", inexid, e);
+			log.error("DAO: Unexpected error while deleting Invoice expense Details. ID: {}", invexid, e);
 		}
 		return deletionSuccessful;
+	}
+	
+	public List<IncomExpendSettingsBean> getVdrInvoiceDetails(Connection con, IncomExpendSettingsBean bb) {
+		PreparedStatement ps = null;
+		ResultSet rs = null;
+		List<IncomExpendSettingsBean> baseClasses = new ArrayList<>();
+		StringBuilder sqlBuilder = new StringBuilder(
+			    "SELECT " +
+			    "vp.businessname AS businessname, " +
+			    "ifa.invfaid AS invfaid, " +
+			    "ifa.invoiceno AS mkjcInvoiceNo, " +
+			    "ifa.filename AS filename, " +
+			    "ifa.username AS username, " +
+			    "vi.invdate AS invdate, " +
+			    "vi.grandtotamt AS grandtotamt, " +
+			    "vi.invno AS invoiceNo, " +
+			    "vi.invqty AS invqty " +
+			    "FROM invfileattach ifa " +
+			    "INNER JOIN vdrinvinfos vi ON vi.qureid = ifa.qureid " +
+			    "INNER JOIN vendorprofile vp ON vp.vdrid = ifa.vdrid "
+			);
+		List<String> conditions = new ArrayList<>();
+		List<Object> parameters = new ArrayList<>();
+		if (bb != null) {
+			if (CommonUtils.hasValue(bb.getAcadid())) {
+			    conditions.add("ifa.acadid = ?");
+			    parameters.add(bb.getAcadid());
+			}
+
+			if (CommonUtils.hasValue(bb.getDepid())) {
+			    conditions.add("ifa.depid = ?");
+			    parameters.add(bb.getDepid());
+			}
+
+			if (CommonUtils.hasValue(bb.getQureid())) {
+			    conditions.add("ifa.qureid = ?");
+			    parameters.add(bb.getQureid());
+			}
+
+			if (CommonUtils.hasValue(bb.getVdrid())) {
+			    conditions.add("ifa.vdrid = ?");
+			    parameters.add(bb.getVdrid());
+			}
+			}
+			if (!conditions.isEmpty()) {
+			sqlBuilder.append(" where ").append(String.join(" and ", conditions));
+			}
+			try {
+				ps = con.prepareStatement(sqlBuilder.toString());
+				for (int i = 0; i < parameters.size(); i++) {
+				ps.setObject(i + 1, parameters.get(i));
+			}
+			rs = ps.executeQuery();
+			while (rs.next()) {
+				IncomExpendSettingsBean currentBb = new IncomExpendSettingsBean();
+				currentBb.setFilename(JdbcUtils.getString(rs, "filename"));
+				currentBb.setMkjcinvoiceno(JdbcUtils.getString(rs, "mkjcInvoiceNo"));
+				currentBb.setInvoiceno(JdbcUtils.getString(rs, "invoiceNo"));
+				currentBb.setInvfaid(JdbcUtils.getString(rs, "invfaid"));
+				currentBb.setUsername(JdbcUtils.getString(rs, "username"));
+				currentBb.setBusinessname(JdbcUtils.getString(rs, "businessname"));
+				currentBb.setInvdate(JdbcUtils.getString(rs, "invdate"));
+				currentBb.setGrdtotamt(String.valueOf(JdbcUtils.getDouble(rs, "grandtotamt")));
+				currentBb.setInvqty(JdbcUtils.getString(rs, "invqty"));
+				baseClasses.add(currentBb);
+			}
+		} catch (SQLException e) {
+			log.error("Error retrieving invoice attachment Details: " + e.getMessage());
+		} finally {
+			close(rs);
+			close(ps);
+		}
+		return baseClasses;
 	}
 	
 }

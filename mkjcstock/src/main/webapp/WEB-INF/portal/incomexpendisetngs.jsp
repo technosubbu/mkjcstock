@@ -167,7 +167,7 @@ if (getdelmessage !=null) {
                     	 <select class="form-control" id="actype" name="actype">
         					<option value="">Select Any One</option>
         					<option value="income">INCOME</option>
-        					<option value="expenditure">EXPENDITURE</option>
+        					<option value="expense">EXPENSE</option>
         				 </select>  
                       </div>
                       

@@ -20,7 +20,21 @@ public class IncomExpendSettingsBean
 	private String invfaid;
 	private String academicyear;
 	private String department;
-		
+	private String vdrid;
+	private String invdate;
+	private String invqty;
+	private String grdtotamt;
+	private String mkjcinvoiceno;
+	private String invoiceno;
+	private String filename;
+	private String businessname;
+	
+	public String getMkjcinvoiceno() {
+		return mkjcinvoiceno;
+	}
+	public void setMkjcinvoiceno(String mkjcinvoiceno) {
+		this.mkjcinvoiceno = mkjcinvoiceno;
+	}
 	public String getInexid() {
 		return inexid;
 	}
@@ -128,6 +142,48 @@ public class IncomExpendSettingsBean
 	}
 	public void setDepartment(String department) {
 		this.department = department;
+	}
+	public String getVdrid() {
+		return vdrid;
+	}
+	public void setVdrid(String vdrid) {
+		this.vdrid = vdrid;
+	}
+	public String getInvdate() {
+		return invdate;
+	}
+	public void setInvdate(String invdate) {
+		this.invdate = invdate;
+	}
+	public String getInvqty() {
+		return invqty;
+	}
+	public void setInvqty(String invqty) {
+		this.invqty = invqty;
+	}
+	public String getGrdtotamt() {
+		return grdtotamt;
+	}
+	public void setGrdtotamt(String grdtotamt) {
+		this.grdtotamt = grdtotamt;
+	}
+	public String getInvoiceno() {
+		return invoiceno;
+	}
+	public void setInvoiceno(String invoiceno) {
+		this.invoiceno = invoiceno;
+	}
+	public String getFilename() {
+		return filename;
+	}
+	public void setFilename(String filename) {
+		this.filename = filename;
+	}
+	public String getBusinessname() {
+		return businessname;
+	}
+	public void setBusinessname(String businessname) {
+		this.businessname = businessname;
 	}
 	
 }

@@ -257,7 +257,7 @@ table {
 			<div class="card">
 				<div class="card-header">
 					<h3 class="card-title">
-						<b>Warranty Terms</b>
+						<b>Invoice Expense Details</b>
 					</h3>
 					<div class="card-tools">
 						<div class="col">
@@ -372,19 +372,90 @@ table {
 		</div> -->
 	</div>
 
+<div class="row">
+		<div class="col-12">
+			<div class="card card-default">
+				<div class="card-header">
+					<div class="card-title">
+						<b>Vendor Invoice's Details</b>
+					</div>
+				</div>
+				<div class="card-body">
+					<div class="row">
+						<div class="col-3">
+							<div class="form-group">
+								<label for="imkjcinvno">MKJC Inv. No. </label> 
+								<input class="form-control" type="text" name="imkjcinvno" 
+									style="color:#4169E1;font-weight: bold;font-size:20px;" readonly
+									id="imkjcinvno" value="">
+							</div>
+						</div>
+						
+						<div class="col-7">
+							<div class="form-group">
+								<label for="ivdrbusname">Business Name (Vendor)</label> 
+								<input class="form-control" type="text" name="ivdrbusname"
+									style="color:#4169E1;font-weight: bold;font-size:20px;" readonly
+									id="ivdrbusname" value="">
+							</div>
+						</div>
+						
+						<div class="col-2">
+							<div class="form-group">
+								<label for="iinvdate">Vendor Invoice Date</label> 
+								<input class="form-control" type="text" name="iinvdate" 
+									style="color:#4169E1;font-weight: bold;font-size:20px;"
+									 readonly
+									id="iinvdate" value="">
+							</div>
+						</div>
+						</div>
+						<div class="row">
+						<div class="col-4">
+							<div class="form-group">
+								<label for="ivdrinvno">Vendor Invoice No. </label> 
+								<input class="form-control" type="text" name="ivdrinvno" 
+									style="color:#4169E1;font-weight: bold;font-size:20px;" readonly
+									id="ivdrinvno" value="">
+							</div>
+						</div>
+						<div class="col-4">
+							<div class="form-group">
+								<label for="ivdrtotamt">Grand Total Amount</label> 
+								<input class="form-control" type="text" name="ivdrtotamt" 
+									style="color:#4169E1;font-weight: bold;font-size:20px;"
+									readonly
+									id="ivdrtotamt" value="">
+							</div>
+						</div>
+						<div class="col-4">
+							<div class="form-group">
+								<label for="ivdrtotqty">Invoice Total Quantity</label> 
+								<input class="form-control" type="text" name="ivdrtotqty" 
+									style="color:#4169E1;font-weight: bold;font-size:20px;"
+									 readonly
+									id="ivdrtotqty" value="">
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
 	<div class="row">
 		<div class="col-6">
 			<div class="card card-info">
 				<div class="card-header">
 					<div class="card-title">
-						<b>Add the Expenditure</b>
+						<b>Add the Expense</b>
 					</div>
 				</div>
 				<div class="card-body">
 					<div class="row">
 						<div class="col-12">
 							<div class="form-group">
-								<label class="font-weight-bold"><i>Expenditure
+								<label class="font-weight-bold"><i>Expense
 										Information</i></label>
 
 								<div class="card card-outline card-info mb-0">
@@ -400,7 +471,7 @@ table {
 														<%
 														IncExpenSettngsService incExpenService = new IncExpenSettngsService();
 														IncomExpendSettingsBean iebean = new IncomExpendSettingsBean();
-														String typebean = "expenditure";
+														String typebean = "expense";
 														iebean.setType(typebean);
 														List<IncomExpendSettingsBean> rIncBean = incExpenService.getAllAccountTypeList(iebean);
 														Iterator<IncomExpendSettingsBean> itrBean = rIncBean.listIterator();

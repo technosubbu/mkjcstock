@@ -13,21 +13,15 @@ import org.apache.logging.log4j.Logger;
 
 import com.mkjcstock.bean.general.accounts.settings.IncomExpendSettingsBean;
 import com.mkjcstock.service.general.accounts.settings.IncExpenSettngsService;
-
-
 @WebServlet("/DelInvExpenseDetails")
 public class DelInvExpenseDetails extends HttpServlet {
-
     private static final long serialVersionUID = 1L;
     private static final Logger log = 
     LogManager.getLogger(DelInvExpenseDetails.class);
-    
     IncExpenSettngsService cs = new IncExpenSettngsService();
-    
     public DelInvExpenseDetails() {
         super();
     }
-    
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) {
         try {
@@ -37,61 +31,51 @@ public class DelInvExpenseDetails extends HttpServlet {
             log.error("Error sending method not allowed response.", e);
         }
     }
-    
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-
         log.info("Handling POST request for DelInvExpenseDetails");
-        String jspPath = "/WEB-INF/portal/editvdrinvoiceinfos.jsp";
+        String jspPath = "/WEB-INF/portal/enterexpenditureterms.jsp";
         IncomExpendSettingsBean inputBean = new IncomExpendSettingsBean();
         HttpSession session = request.getSession();
         boolean overallDeletionSuccess = false;
-
         try {
             String invexid = request.getParameter("dinvfaid");
-
             if (invexid == null || invexid.trim().isEmpty()) {
                 log.warn("Controller: Invoice expense Detail Reference ID cannot be empty.");
-
                 session.setAttribute(
                         "delmessage",
                         "Invoice expense Detail Reference ID cannot be empty.");
-
                 request.getRequestDispatcher(jspPath)
                        .forward(request, response);
                 return;
             }
 
             inputBean.setInvexid(invexid);
-            
             // Extract tracking audits into the carrier object metadata
             String currentSessionUser = (String) session.getAttribute("session_username");
             inputBean.setUsername(currentSessionUser != null ? currentSessionUser : "SYSTEM_DEL");
-
             overallDeletionSuccess = cs.deleteInvExpenseDetl(inputBean);
-
             if (overallDeletionSuccess) {
-                log.info("Controller: Invoice detail entry records deleted successfully. ID: {}",
+                log.info("Controller: Invoice expense detail entry records deleted successfully. ID: {}",
                 		invexid);
-
                 session.setAttribute(
                         "delmessage",
-                        "Invoice line item details deleted successfully.");
+                        "Invoice Invoice expense details deleted successfully.");
             } else {
-                log.warn("Controller: Failed to delete Invoice detail entry records ID: {}",
+                log.warn("Controller: Failed to delete Invoice expense entry records ID: {}",
                 		invexid);
 
                 session.setAttribute(
                         "delmessage",
-                        "Invoice line item details deletion failed.");
+                        "Invoice expense details deletion failed.");
             }
         } catch (Exception e) {
-            log.error("Controller: Unexpected error while deleting Invoice details.", e);
+            log.error("Controller: Unexpected error while deleting Invoice expense details.", e);
 
             session.setAttribute(
                     "delmessage",
-                    "Unable to delete Invoice line item due to an unexpected error.");
+                    "Unable to delete Invoice expense details due to an unexpected error.");
         } finally {
             try {
                 request.getRequestDispatcher(jspPath)

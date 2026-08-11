@@ -1751,4 +1751,15 @@
     <url-pattern>/portal/ItemModelImageDetails</url-pattern>
   </servlet-mapping>
     
+    
+    <servlet>
+    <display-name>AddWarrantyDetails</display-name>
+    <servlet-name>AddWarrantyDetails</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.invoice.warrantyterm.AddWarrantyDetails</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>AddWarrantyDetails</servlet-name>
+    <url-pattern>/portal/AddWarrantyDetails</url-pattern>
+  </servlet-mapping>
+    
 </web-app>

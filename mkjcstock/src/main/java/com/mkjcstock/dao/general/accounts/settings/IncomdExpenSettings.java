@@ -839,9 +839,7 @@ public class IncomdExpenSettings extends BaseDAO {
 	
 	public List<IncomExpendSettingsBean> getGenItemModelImagesList(Connection con, IncomExpendSettingsBean bb) {
 	    
-	    System.out.println("acadid details are " + bb.getAcadid());
-	    System.out.println("depid details are " + bb.getDepid());
-	    System.out.println("qureid details are " + bb.getQureid());
+	    
 	    PreparedStatement ps = null;
 	    ResultSet rs = null;
 	    List<IncomExpendSettingsBean> list = new ArrayList<>();
@@ -884,8 +882,7 @@ public class IncomdExpenSettings extends BaseDAO {
 	        rs = ps.executeQuery();
 	        while (rs.next()) {
 	            IncomExpendSettingsBean bean = new IncomExpendSettingsBean();
-	            
-	            
+	                      
 	            bean.setItmmdlimgid(rs.getString("itmmdlimgid"));
 	            bean.setFilename(rs.getString("filename"));
 	            bean.setGenitemname(rs.getString("genitem"));

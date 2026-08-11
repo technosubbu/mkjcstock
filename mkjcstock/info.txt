@@ -156,6 +156,13 @@ foreign key(qureid) references quotationregister(qureid),foreign key(genitemid) 
 foreign key(gitpid) references genericitemproperties(gitpid), foreign key(prosid) references propertysetup(prosid),
 foreign key(invid) references invoicedetails(invid));
 
+create table invitemwarterms(invwaid int(8)primary key auto_increment not null,acadid int(3),depid int(3),
+qureid int(3),vdrinvid bigint(10),invid bigint(10),genitemid int(8),instaldate varchar(300),duraterm varchar(100),durano int(8),
+warrexpidate date, status varchar(100),description varchar(300),username varchar(300),createdat datetime,
+foreign key(acadid) references academicyear(acadid), foreign key(depid) references departmenttype(depid),
+foreign key(qureid) references quotationregister(qureid),foreign key(vdrinvid) references vdrinvinfos(vdrinvid),
+foreign key(genitemid) references genericitem(genitemid),foreign key(invid) references invoicedetails(invid));
+
 
 
 

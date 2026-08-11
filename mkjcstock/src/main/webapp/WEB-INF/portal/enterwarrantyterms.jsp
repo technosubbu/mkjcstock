@@ -19,7 +19,7 @@
 <html>
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
-<title>Vendor Invoice Upload</title>
+<title>Warranty terms</title>
 <link rel="stylesheet" href="assets/css/dataTables.bootstrap4.min.css">
 <link rel="stylesheet" href="assets/css/responsive.bootstrap4.min.css">
 <link rel="stylesheet" href="assets/css/sansuriya.css">
@@ -255,6 +255,7 @@ table {
 					<h3 class="card-title">
 						<b>Warranty Terms</b>
 					</h3>
+					
 					<div class="card-tools">
 						<div class="col">
 							<button type="reset" id="invoicuplod" class="btn btn-dark ml-2">
@@ -262,6 +263,16 @@ table {
 							</button>
 						</div>
 					</div>
+					
+					<div class="card-tools">
+						<div class="col">
+							<button type="button" class="btn btn-info"
+								onclick="viewinvwarinfo()">
+								<i class="fa fa-id-badge" aria-hidden="true"></i> &nbsp; <b> View Details</b>
+							</button>
+						</div>
+					</div>
+					
 				</div>
 
 			</div>
@@ -342,6 +353,7 @@ table {
 											</select>
 										</div>
 									</div>
+									
 								</div>
 							</div>
 						</div>
@@ -353,12 +365,12 @@ table {
 		<div class="col-4">
 			<div class="card card-primary">
 				<div class="card-header">
-					<h3 class="card-title">Edit Properties(Specification)</h3>
+					<h3 class="card-title">Item Details are</h3>
 				</div>
 				<div class="card-body table-responsive">
 					<div class="col-12">
 						<label for="plgenitemva">Generic Item Name</label> <select
-							class="form-control getitemindividetail" id="plgenitemva"
+							class="form-control getinvexpnslst" id="plgenitemva"
 							name="plgenitemva" required>
 							<option value="">Select Any One</option>
 						</select>
@@ -367,7 +379,78 @@ table {
 			</div>
 		</div>
 	</div>
-
+	
+	<div class="row">
+		<div class="col-12">
+			<div class="card card-default">
+				<div class="card-header">
+					<div class="card-title">
+						<b>Vendor Invoice's Details</b>
+					</div>
+				</div>
+				<div class="card-body">
+					<div class="row">
+						<div class="col-3">
+							<div class="form-group">
+								<label for="imkjcinvno">MKJC Inv. No. </label> 
+								<input class="form-control" type="text" name="imkjcinvno" 
+									style="color:#4169E1;font-weight: bold;font-size:20px;" readonly
+									id="imkjcinvno" value="">
+							</div>
+						</div>
+						
+						<div class="col-7">
+							<div class="form-group">
+								<label for="ivdrbusname">Business Name (Vendor)</label> 
+								<input class="form-control" type="text" name="ivdrbusname"
+									style="color:#4169E1;font-weight: bold;font-size:20px;" readonly
+									id="ivdrbusname" value="">
+							</div>
+						</div>
+						
+						<div class="col-2">
+							<div class="form-group">
+								<label for="iinvdate">Purchase Date</label> 
+								<input class="form-control" type="text" name="iinvdate" 
+									style="color:#4169E1;font-weight: bold;font-size:20px;"
+									 readonly
+									id="iinvdate" value="">
+							</div>
+						</div>
+						</div>
+						<div class="row">
+						<div class="col-4">
+							<div class="form-group">
+								<label for="ivdrinvno">Vendor Invoice No. </label> 
+								<input class="form-control" type="text" name="ivdrinvno" 
+									style="color:#4169E1;font-weight: bold;font-size:20px;" readonly
+									id="ivdrinvno" value="">
+							</div>
+						</div>
+						<div class="col-4">
+							<div class="form-group">
+								<label for="ivdrtotamt">Grand Total Amount</label> 
+								<input class="form-control" type="text" name="ivdrtotamt" 
+									style="color:#4169E1;font-weight: bold;font-size:20px;"
+									readonly
+									id="ivdrtotamt" value="">
+							</div>
+						</div>
+						<div class="col-4">
+							<div class="form-group">
+								<label for="ivdrtotqty">Invoice Total Quantity</label> 
+								<input class="form-control" type="text" name="ivdrtotqty" 
+									style="color:#4169E1;font-weight: bold;font-size:20px;"
+									 readonly
+									id="ivdrtotqty" value="">
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	
 	<div class="row" id="invoiceindividualitem">
 		<div class="col-12">
 			<div class="card card-info">
@@ -389,13 +472,6 @@ table {
 										<div class="row">
 											<div class="col-3">
 												<div class="form-group">
-													<label for="vipurcdate" class="mr-3 mb-2">Purchase Date</label> <input
-														class="form-control" type="text" name="vipurcdate"
-														id="vipurcdate" readonly value="">
-												</div>
-											</div>
-											<div class="col-3">
-												<div class="form-group">
 													<label for="viinstaldate" class="mr-3 mb-2">Installation Date</label> <input
 														class="form-control" type="date" name="viinstaldate" id="viinstaldate"
 														value="">
@@ -404,9 +480,22 @@ table {
 
 											<div class="col-3">
 												<div class="form-group">
-													<label for="viwarper">Warranty Period</label><small > (days / months / years)</small> <input
-														class="form-control" type="text" name="viwarper" id="viwarper"
-														value="">
+													<label for="duraterm">Duration Term</label><small > (days / months / years)</small> 
+												<select class="form-control calcexpirdate" id="duraterm"
+												name="duraterm" required>
+												<option value="">Select Any One</option>
+												<option value="days">DAYS</option>
+												<option value="months">MONTHS</option>
+												<option value="years">YEARS</option>
+												</select>
+												</div>
+											</div>
+
+											<div class="col-3">
+												<div class="form-group">
+													<label for="durationno" class="mr-3 mb-2">Duration</label> <input
+														class="form-control" type="number" name="durationno" min="0"
+														id="durationno" value="">
 												</div>
 											</div>
 
@@ -414,26 +503,23 @@ table {
 												<div class="form-group">
 													<label for="viexpirdate" class="mr-3 mb-2">Warranty Expiry Date</label> <input
 														class="form-control" type="text" name="viexpirdate"
-														id="viexpirdate" value="" readonly>
+														id="viexpirdate" value="" style="color:#4169E1;font-weight: bold;font-size:20px;" readonly>
 												</div>
 											</div>
 										</div>
 										
 									<div class="row">
-									<div class="col-12">
-									<div class="form-group">
-									<label for="description">Description</label>
-									<textarea id="description" name="description" class="form-control" rows="5">
-									</textarea>
+										<div class="col-12">
+										<div class="form-group">
+										<label for="description">Description</label>
+										<textarea id="description" name="description" class="form-control" rows="5">Description</textarea>
+										</div>
+										</div>
 									</div>
 									</div>
-									</div>
-										
-									</div>
-
 									<div class="card-footer">
-										<button class="btn btn-info" onclick="updateinvpricinfo()">
-											<i class="fas fa-edit"></i> update
+										<button class="btn btn-success" onclick="enteritemwartyinfodetl()">
+											<i class="fas fa-edit"></i> Add Warranty Information
 										</button>
 									</div>
 								</div>
@@ -451,7 +537,6 @@ table {
 		</div>
 	</div>
 
-	
 	<%
 	} else {
 

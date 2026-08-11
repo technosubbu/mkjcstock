@@ -23,23 +23,18 @@ public AcademicYearBean createNewAcademicYear(AcademicYearBean bb)throws SQLExce
 {
 	try {
         if (bb == null || bb.getAcademicyear() == null || bb.getAcademicyear().isEmpty()) {
-           
             log.error("Error: Academic year cannot be null or empty."); 
             return null;
         }
-
         String acdemicyear = bb.getAcademicyear();
-
         if (isAcademicYearAvailable(acdemicyear)) {
             log.error("Warning: Base class '" + acdemicyear + "' already exists.");
             return null; 
         }
-        
         AcademicYearBean createdBean = bd.create(bb);
         log.info("Info: Successfully created base class: " + createdBean.getAcademicyear()); 
         return createdBean;
-
-    }catch (Exception e) { 
+         	}catch (Exception e) { 
         log.error("Critical Error: An unexpected error occurred while creating base class: " + e.getMessage()); 
         
         return null; 

@@ -28,7 +28,18 @@ public class IncomExpendSettingsBean
 	private String invoiceno;
 	private String filename;
 	private String businessname;
+	private String genitemid;
+	private String filepath;
+	private String gitpid;
+	private String prosid;
+	private String itmmdlimgid;
+	private String genitemname;
+	private String genitemproperty;
+	private String propertyvalue;
+	private String brandname;
+	private String brandvalue;
 	
+		
 	public String getMkjcinvoiceno() {
 		return mkjcinvoiceno;
 	}
@@ -184,6 +195,66 @@ public class IncomExpendSettingsBean
 	}
 	public void setBusinessname(String businessname) {
 		this.businessname = businessname;
+	}
+	public String getGenitemid() {
+		return genitemid;
+	}
+	public void setGenitemid(String genitemid) {
+		this.genitemid = genitemid;
+	}
+	public String getFilepath() {
+		return filepath;
+	}
+	public void setFilepath(String filepath) {
+		this.filepath = filepath;
+	}
+	public String getGitpid() {
+		return gitpid;
+	}
+	public void setGitpid(String gitpid) {
+		this.gitpid = gitpid;
+	}
+	public String getProsid() {
+		return prosid;
+	}
+	public void setProsid(String prosid) {
+		this.prosid = prosid;
+	}
+	public String getItmmdlimgid() {
+		return itmmdlimgid;
+	}
+	public void setItmmdlimgid(String itmmdlimgid) {
+		this.itmmdlimgid = itmmdlimgid;
+	}
+	public String getGenitemname() {
+		return genitemname;
+	}
+	public void setGenitemname(String genitemname) {
+		this.genitemname = genitemname;
+	}
+	public String getGenitemproperty() {
+		return genitemproperty;
+	}
+	public void setGenitemproperty(String genitemproperty) {
+		this.genitemproperty = genitemproperty;
+	}
+	public String getPropertyvalue() {
+		return propertyvalue;
+	}
+	public void setPropertyvalue(String propertyvalue) {
+		this.propertyvalue = propertyvalue;
+	}
+	public String getBrandname() {
+		return brandname;
+	}
+	public void setBrandname(String brandname) {
+		this.brandname = brandname;
+	}
+	public String getBrandvalue() {
+		return brandvalue;
+	}
+	public void setBrandvalue(String brandvalue) {
+		this.brandvalue = brandvalue;
 	}
 	
 }

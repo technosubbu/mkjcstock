@@ -26,34 +26,26 @@ public boolean createPropertyAssigntoGenItem(PropertiesAssigningtoItemBean bean)
     String genitemid = bean.getGenitemid();
     String status="active";
     for (int i = 0; i < gitpids.length; i++) {
-
         int gitpid = Integer.parseInt(gitpids[i].trim());
-        
-        //  SERVICE-LEVEL EXISTENCE CHECK (bean-based)
+               //  SERVICE-LEVEL EXISTENCE CHECK (bean-based)
         PropertiesAssigningtoItemBean checkBean =
                 new PropertiesAssigningtoItemBean();
-                
         checkBean.setGitpid(String.valueOf(gitpid));
         checkBean.setGenitemid(genitemid);
         checkBean.setStatus(status);
         PropertiesAssigningtoItemBean existing = dao.get(checkBean);
-
         if (existing != null) {
             throw new IllegalArgumentException(
                 "The same property already assigned to the concerned Item."
             );
         }
-        //  SAFE TO INSERT
         dao.assignPropertytoItem(
-           
             gitpid,
             genitemid,
             bean.getUsername(),
             bean.getStatus()
-            
-        );
+            );
     }
-
     return true;
 }
 

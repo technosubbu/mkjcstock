@@ -92,65 +92,39 @@ public class QuotePriceListComparisonService {
 	}
 	
 	public PLComparisonBean createPLComFileAttach(PLComparisonBean bb) throws Exception {
-
 	    Connection con = null;
-
 	    try {
-
 	        log.info("PLComparisonService : createPLComparison started");
-
 	        if (bb == null) {
 	            throw new IllegalArgumentException("PLComparisonBean is null.");
 	        }
-
 	        con = db.getconnection();
-
 	        TransactionManager.begin(con);
-
 	        PLComparisonBean existingBean = dao.getAttachDetails(con, bb);
-
 	        if (existingBean != null) {
-
 	            log.error("Already attached. QPLFID : {}",
 	                    existingBean.getQplfid());
-
 	            TransactionManager.rollback(con);
-
 	            throw new IllegalArgumentException(
 	                    "Already attached file for this vendor. QPLFID : "
 	                            + existingBean.getQplfid());
 	        }
-
 	        PLComparisonBean result = dao.createFileAttach(con, bb);
-
 	        if (result == null) {
-
 	            TransactionManager.rollback(con);
-
 	            throw new RuntimeException("Failed to upload the file.");
 	        }
-
 	        TransactionManager.commit(con);
-
 	        log.info("Price List created successfully. QPLFID : {}",
 	                result.getQplfid());
-
 	        return result;
-
 	    } catch (Exception e) {
-
 	        log.error("Exception in createPLComparison()", e);
-
 	        TransactionManager.rollback(con);
-
 	        throw e;
-
 	    } finally {
-
 	        TransactionManager.end(con);
-
 	        db.closeConnection(con);
-
 	        log.info("PLComparisonService : createPLComparison completed");
 	    }
 	}

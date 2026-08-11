@@ -533,7 +533,6 @@ table {
 											<tr  class="empty">
 												<td colspan="6">No Records Found</td>
 											</tr>
-
 										</tbody>
 									</table>
 									<div class="modal fade" id="pdfModal" tabindex="-1"

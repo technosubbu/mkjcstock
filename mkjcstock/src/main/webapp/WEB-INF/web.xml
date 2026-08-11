@@ -1720,6 +1720,35 @@
     <servlet-name>GetVdrInvoiceDetails</servlet-name>
     <url-pattern>/portal/GetVdrInvoiceDetails</url-pattern>
   </servlet-mapping>
+    
+  <servlet>
+    <display-name>AddGenItemPhotoUpload</display-name>
+    <servlet-name>AddGenItemPhotoUpload</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.invoice.genitemmodelimgupload.AddGenItemPhotoUpload</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>AddGenItemPhotoUpload</servlet-name>
+    <url-pattern>/portal/AddGenItemPhotoUpload</url-pattern>
+  </servlet-mapping>
+    
+  <servlet>
+    <display-name>DeleteGenItemModelImage</display-name>
+    <servlet-name>DeleteGenItemModelImage</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.invoice.genitemmodelimgupload.DeleteGenItemModelImage</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>DeleteGenItemModelImage</servlet-name>
+    <url-pattern>/portal/DeleteGenItemModelImage</url-pattern>
+  </servlet-mapping>
   
+  <servlet>
+    <display-name>ItemModelImageDetails</display-name>
+    <servlet-name>ItemModelImageDetails</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.invoice.genitemmodelimgupload.ItemModelImageDetails</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>ItemModelImageDetails</servlet-name>
+    <url-pattern>/portal/ItemModelImageDetails</url-pattern>
+  </servlet-mapping>
     
 </web-app>

@@ -449,12 +449,43 @@ table {
        </div>
        </div>
        	</div>
-
 				</div>
 			</div>
 		</div>
 	</div>
-
+		
+	<div class="row">
+		<div class="col-12">
+			<div class="card card-info">
+				<div class="card-header">
+					<div class="card-title">
+						<b>Item Model Informations  </b><i class="fas fa-info-circle text-light" 
+   style="cursor: pointer;" title="When the image is available, the item information from the vendor invoice will be displayed here."></i>
+						
+					</div>
+				</div>
+				<div class="card-body table-responsive p-0">
+				<table class="table table-hover text-wrap"
+				style="width:100%">
+				<thead class="text-wrap">
+				<tr>
+				<th width="10%">SI. No.</th>
+				<th width="10%">Photo</th>
+				<th width="30%">Item Name</th>
+				<th width="30%">Brand Name</th>
+				<th width="20%">Action</th>
+				</tr>
+				</thead>
+				<tbody id="item-model-info">
+				<tr class="empty">
+				<td colspan="5">No Records Found</td>
+				</tr>
+				</tbody>
+				</table>
+				</div>
+				</div>
+		</div>
+	</div>
 	
 	<%
 	} else {

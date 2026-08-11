@@ -12,6 +12,7 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
 import com.mkjcstock.bean.general.accounts.settings.IncomExpendSettingsBean;
+import com.mkjcstock.bean.pricelist.plcomparison.PLComparisonBean;
 import com.mkjcstock.dao.connection.basedao.BaseDAO;
 import com.mkjcstock.exception.DatabaseConnectionException;
 import com.mkjcstock.utility.nullables.CommonUtils;
@@ -197,7 +198,7 @@ public class IncomdExpenSettings extends BaseDAO {
 		}
 		return deletionSuccessful;
 	}
-	
+
 	public IncomExpendSettingsBean getInvoiceExpenseDetails(Connection con, IncomExpendSettingsBean bb) {
 		IncomExpendSettingsBean bean = null;
 		PreparedStatement ps = null;
@@ -220,16 +221,16 @@ public class IncomdExpenSettings extends BaseDAO {
 		}
 		return bean;
 	}
-	
+
 	public IncomExpendSettingsBean addInvoiceExpenseDetails(Connection con, IncomExpendSettingsBean bb)
 			throws SQLException {
-			
+
 		IncomExpendSettingsBean createdBean = new IncomExpendSettingsBean();
 		PreparedStatement ps = null;
 		PreparedStatement ps1 = null;
 		ResultSet rs = null;
-		ResultSet rs1=null;
-		String sqlquery="select invfaid from invfileattach where qureid=?";
+		ResultSet rs1 = null;
+		String sqlquery = "select invfaid from invfileattach where qureid=?";
 		ps1 = con.prepareStatement(sqlquery);
 		ps1.setString(1, bb.getQureid());
 		rs1 = ps1.executeQuery();
@@ -260,9 +261,9 @@ public class IncomdExpenSettings extends BaseDAO {
 					createdBean.setInvexid(rs.getString(1));
 					log.info("Generated invexid : {}", createdBean.getInvexid());
 					System.out.println("already attached Invexid id is: " + createdBean.getInvexid());
-						 }
-					}
-			} catch (SQLException e) {
+				}
+			}
+		} catch (SQLException e) {
 			log.error("Exception in invexid attachment. create()", e);
 			throw e;
 		} finally {
@@ -274,122 +275,124 @@ public class IncomdExpenSettings extends BaseDAO {
 	}
 
 	public List<IncomExpendSettingsBean> getAllInvoiceExpenseDetailsList(Connection con, IncomExpendSettingsBean bb) {
-	    PreparedStatement ps = null;
-	    ResultSet rs = null;
-	    List<IncomExpendSettingsBean> baseClasses = new ArrayList<>();
-	    
-	    // Constructing the query with explicit columns from all three joined tables.
-	    // Aliases are applied to overlapping columns (like status and description) to prevent ambiguity errors.
-	    StringBuilder sqlBuilder = new StringBuilder(
-	            "SELECT ie.invexid, ie.acadid, ie.depid, ie.qureid, ie.invfaid, ie.inexid, "
-	            + "ie.expensecategory AS category, ie.expensamt as expenseamt, ie.description AS ie_description, "
-	            + "ie.status AS ie_status, ie.username, ie.createdat, "
-	            + "ay.academicyear, ay.description AS ay_description, ay.status AS ay_status, "
-	            + "dt.departmentname AS department_type "
-	            + "FROM invoiceexpenses ie "
-	            + "LEFT JOIN academicyear ay ON ie.acadid = ay.acadid "
-	            + "LEFT JOIN departmenttype dt ON ie.depid = dt.depid "
-	            + "left join incexpensetngs as ixs on ixs.inexid=ie.inexid ");
-	            
-	    List<String> conditions = new ArrayList<>();
-	    List<Object> parameters = new ArrayList<>();
+		PreparedStatement ps = null;
+		ResultSet rs = null;
+		List<IncomExpendSettingsBean> baseClasses = new ArrayList<>();
 
-	    if (bb != null) {
-	        if (bb.getInexid() != null && !bb.getInexid().isEmpty()) {
-	            conditions.add("ie.inexid = ?");
-	            parameters.add(bb.getInexid());
-	        }
-	        if (bb.getType() != null && !bb.getType().isEmpty()) {
-	            // Updated to filter directly against the joined department type column
-	            conditions.add("dt.type = ?");
-	            parameters.add(bb.getType());
-	        }
-	        if (bb.getCategory() != null && !bb.getCategory().isEmpty()) {
-	            conditions.add("ie.expensecategory = ?");
-	            parameters.add(bb.getCategory());
-	        }
-	        if (bb.getStatus() != null && !bb.getStatus().isEmpty()) {
-	            // Filters based specifically on the invoice expense record status
-	            conditions.add("ie.status = ?");
-	            parameters.add(bb.getStatus());
-	        }
-	        if (bb.getQureid() != null && !bb.getQureid().isEmpty()) {
-	            // Filters based specifically on the invoice expense record status
-	            conditions.add("ie.qureid = ?");
-	            parameters.add(bb.getQureid());
-	        }
-	    }
-	      if (!conditions.isEmpty()) {
-	        sqlBuilder.append(" WHERE ").append(String.join(" AND ", conditions));
-	    }
-	    sqlBuilder.append(" ORDER BY ie.createdat DESC");
-	    try {
-	        ps = con.prepareStatement(sqlBuilder.toString());
-	        for (int i = 0; i < parameters.size(); i++) {
-	            ps.setObject(i + 1, parameters.get(i));
-	        }
-	        rs = ps.executeQuery();
-	        while (rs.next()) {
-	            IncomExpendSettingsBean currentBb = new IncomExpendSettingsBean();
-	            currentBb.setInvexid(rs.getString("ie.invexid"));
-	            currentBb.setInexid(rs.getString("inexid"));
-	            currentBb.setCategory(rs.getString("category"));
-	            currentBb.setDescription(rs.getString("ie_description"));
-	            currentBb.setStatus(rs.getString("ie_status"));
-	            currentBb.setUsername(rs.getString("username"));
-	            currentBb.setCreatedat(rs.getString("createdat"));
-	            currentBb.setDepartment(rs.getString("department_type"));
-	            currentBb.setAcademicyear(rs.getString("academicyear"));
-	            currentBb.setExpenseamt(rs.getString("expenseamt"));
-	            baseClasses.add(currentBb);
-	        }
-	    } catch (SQLException e) {
-	        log.error("Error retrieving Accounts settings with joins: " + e.getMessage());
-	    } finally {
-	        close(rs);
-	        close(ps);
-	    }
-	    return baseClasses;
+		// Constructing the query with explicit columns from all three joined tables.
+		// Aliases are applied to overlapping columns (like status and description) to
+		// prevent ambiguity errors.
+		StringBuilder sqlBuilder = new StringBuilder(
+				"SELECT ie.invexid, ie.acadid, ie.depid, ie.qureid, ie.invfaid, ie.inexid, "
+						+ "ie.expensecategory AS category, ie.expensamt as expenseamt, ie.description AS ie_description, "
+						+ "ie.status AS ie_status, ie.username, ie.createdat, "
+						+ "ay.academicyear, ay.description AS ay_description, ay.status AS ay_status, "
+						+ "dt.departmentname AS department_type " + "FROM invoiceexpenses ie "
+						+ "LEFT JOIN academicyear ay ON ie.acadid = ay.acadid "
+						+ "LEFT JOIN departmenttype dt ON ie.depid = dt.depid "
+						+ "left join incexpensetngs as ixs on ixs.inexid=ie.inexid ");
+
+		List<String> conditions = new ArrayList<>();
+		List<Object> parameters = new ArrayList<>();
+
+		if (bb != null) {
+			if (bb.getInexid() != null && !bb.getInexid().isEmpty()) {
+				conditions.add("ie.inexid = ?");
+				parameters.add(bb.getInexid());
+			}
+			if (bb.getType() != null && !bb.getType().isEmpty()) {
+				// Updated to filter directly against the joined department type column
+				conditions.add("dt.type = ?");
+				parameters.add(bb.getType());
+			}
+			if (bb.getCategory() != null && !bb.getCategory().isEmpty()) {
+				conditions.add("ie.expensecategory = ?");
+				parameters.add(bb.getCategory());
+			}
+			if (bb.getStatus() != null && !bb.getStatus().isEmpty()) {
+				// Filters based specifically on the invoice expense record status
+				conditions.add("ie.status = ?");
+				parameters.add(bb.getStatus());
+			}
+			if (bb.getQureid() != null && !bb.getQureid().isEmpty()) {
+				// Filters based specifically on the invoice expense record status
+				conditions.add("ie.qureid = ?");
+				parameters.add(bb.getQureid());
+			}
+		}
+		if (!conditions.isEmpty()) {
+			sqlBuilder.append(" WHERE ").append(String.join(" AND ", conditions));
+		}
+		sqlBuilder.append(" ORDER BY ie.createdat DESC");
+		try {
+			ps = con.prepareStatement(sqlBuilder.toString());
+			for (int i = 0; i < parameters.size(); i++) {
+				ps.setObject(i + 1, parameters.get(i));
+			}
+			rs = ps.executeQuery();
+			while (rs.next()) {
+				IncomExpendSettingsBean currentBb = new IncomExpendSettingsBean();
+				currentBb.setInvexid(rs.getString("ie.invexid"));
+				currentBb.setInexid(rs.getString("inexid"));
+				currentBb.setCategory(rs.getString("category"));
+				currentBb.setDescription(rs.getString("ie_description"));
+				currentBb.setStatus(rs.getString("ie_status"));
+				currentBb.setUsername(rs.getString("username"));
+				currentBb.setCreatedat(rs.getString("createdat"));
+				currentBb.setDepartment(rs.getString("department_type"));
+				currentBb.setAcademicyear(rs.getString("academicyear"));
+				currentBb.setExpenseamt(rs.getString("expenseamt"));
+				baseClasses.add(currentBb);
+			}
+		} catch (SQLException e) {
+			log.error("Error retrieving Accounts settings with joins: " + e.getMessage());
+		} finally {
+			close(rs);
+			close(ps);
+		}
+		return baseClasses;
 	}
-	
+
 	public boolean updateInvoiceExpense(Connection con, IncomExpendSettingsBean beanValue) {
-	    PreparedStatement ps = null;
-	    String propId = null;
-	    
-	    try {
-	        if (beanValue != null) {
-	            propId = beanValue.getInvexid();
-	        }
-	        log.debug("DAO starting update sequence for single invoice expense: {}", propId);
-	        
-	        // Target query updating only the target text specification column matching the primary key
-	        String updateQuery = "UPDATE invoiceexpenses SET expensamt = ? "
-	                           + "WHERE invexid = ?";
-	                           
-	        ps = con.prepareStatement(updateQuery);
-	        
-	        ps.setString(1, beanValue.getExpenseamt());
-	        ps.setString(2, propId);
-	       
-	        log.trace("Executing single row specification prepared statement update for invoice expense {}", propId);
-	        int count = ps.executeUpdate();
-	        
-	        if (count > 0) {
-	            log.info("Invoice expense updated successfully. Rows modified: {}", count, propId);
-	            return true;
-	        } else {
-	            log.warn("No item specification row was targeted or found matching criteria for invoice expense {}", propId);
-	            return false;
-	        }
-	    } catch (Exception e) {
-	        log.error("Fatal transaction execution exception encountered while updating item specification.", propId, e);
-	        return false;
-	    } finally {
-	        // Keeps consistency with your custom resource release pattern wrapper
-	        close(ps);
-	    }
+		PreparedStatement ps = null;
+		String propId = null;
+
+		try {
+			if (beanValue != null) {
+				propId = beanValue.getInvexid();
+			}
+			log.debug("DAO starting update sequence for single invoice expense: {}", propId);
+
+			// Target query updating only the target text specification column matching the
+			// primary key
+			String updateQuery = "UPDATE invoiceexpenses SET expensamt = ? " + "WHERE invexid = ?";
+
+			ps = con.prepareStatement(updateQuery);
+
+			ps.setString(1, beanValue.getExpenseamt());
+			ps.setString(2, propId);
+
+			log.trace("Executing single row specification prepared statement update for invoice expense {}", propId);
+			int count = ps.executeUpdate();
+
+			if (count > 0) {
+				log.info("Invoice expense updated successfully. Rows modified: {}", count, propId);
+				return true;
+			} else {
+				log.warn("No item specification row was targeted or found matching criteria for invoice expense {}",
+						propId);
+				return false;
+			}
+		} catch (Exception e) {
+			log.error("Fatal transaction execution exception encountered while updating item specification.", propId,
+					e);
+			return false;
+		} finally {
+			// Keeps consistency with your custom resource release pattern wrapper
+			close(ps);
+		}
 	}
-	
+
 	public boolean deleteInvExpenseDetl(Connection con, IncomExpendSettingsBean sb) {
 		boolean deletionSuccessful = false;
 		String invexid = sb.getInvexid();
@@ -404,8 +407,8 @@ public class IncomdExpenSettings extends BaseDAO {
 			int rowsAffected = ps.executeUpdate();
 			if (rowsAffected > 0) {
 				deletionSuccessful = true;
-				log.info("DAO: Successfully deleted Invoice expense Details. ID: {}, Rows Affected: {}",
-						invexid, rowsAffected);
+				log.info("DAO: Successfully deleted Invoice expense Details. ID: {}, Rows Affected: {}", invexid,
+						rowsAffected);
 			} else {
 				log.warn("DAO: No Invoice expense Details found for deletion. ID: {}", invexid);
 			}
@@ -420,55 +423,46 @@ public class IncomdExpenSettings extends BaseDAO {
 		}
 		return deletionSuccessful;
 	}
-	
+
 	public List<IncomExpendSettingsBean> getVdrInvoiceDetails(Connection con, IncomExpendSettingsBean bb) {
 		PreparedStatement ps = null;
 		ResultSet rs = null;
 		List<IncomExpendSettingsBean> baseClasses = new ArrayList<>();
-		StringBuilder sqlBuilder = new StringBuilder(
-			    "SELECT " +
-			    "vp.businessname AS businessname, " +
-			    "ifa.invfaid AS invfaid, " +
-			    "ifa.invoiceno AS mkjcInvoiceNo, " +
-			    "ifa.filename AS filename, " +
-			    "ifa.username AS username, " +
-			    "vi.invdate AS invdate, " +
-			    "vi.grandtotamt AS grandtotamt, " +
-			    "vi.invno AS invoiceNo, " +
-			    "vi.invqty AS invqty " +
-			    "FROM invfileattach ifa " +
-			    "INNER JOIN vdrinvinfos vi ON vi.qureid = ifa.qureid " +
-			    "INNER JOIN vendorprofile vp ON vp.vdrid = ifa.vdrid "
-			);
+		StringBuilder sqlBuilder = new StringBuilder("SELECT " + "vp.businessname AS businessname, "
+				+ "ifa.invfaid AS invfaid, " + "ifa.invoiceno AS mkjcInvoiceNo, " + "ifa.filename AS filename, "
+				+ "ifa.username AS username, " + "vi.invdate AS invdate, " + "vi.grandtotamt AS grandtotamt, "
+				+ "vi.invno AS invoiceNo, " + "vi.invqty AS invqty " + "FROM invfileattach ifa "
+				+ "INNER JOIN vdrinvinfos vi ON vi.qureid = ifa.qureid "
+				+ "INNER JOIN vendorprofile vp ON vp.vdrid = ifa.vdrid ");
 		List<String> conditions = new ArrayList<>();
 		List<Object> parameters = new ArrayList<>();
 		if (bb != null) {
 			if (CommonUtils.hasValue(bb.getAcadid())) {
-			    conditions.add("ifa.acadid = ?");
-			    parameters.add(bb.getAcadid());
+				conditions.add("ifa.acadid = ?");
+				parameters.add(bb.getAcadid());
 			}
 
 			if (CommonUtils.hasValue(bb.getDepid())) {
-			    conditions.add("ifa.depid = ?");
-			    parameters.add(bb.getDepid());
+				conditions.add("ifa.depid = ?");
+				parameters.add(bb.getDepid());
 			}
 
 			if (CommonUtils.hasValue(bb.getQureid())) {
-			    conditions.add("ifa.qureid = ?");
-			    parameters.add(bb.getQureid());
+				conditions.add("ifa.qureid = ?");
+				parameters.add(bb.getQureid());
 			}
 
 			if (CommonUtils.hasValue(bb.getVdrid())) {
-			    conditions.add("ifa.vdrid = ?");
-			    parameters.add(bb.getVdrid());
+				conditions.add("ifa.vdrid = ?");
+				parameters.add(bb.getVdrid());
 			}
-			}
-			if (!conditions.isEmpty()) {
+		}
+		if (!conditions.isEmpty()) {
 			sqlBuilder.append(" where ").append(String.join(" and ", conditions));
-			}
-			try {
-				ps = con.prepareStatement(sqlBuilder.toString());
-				for (int i = 0; i < parameters.size(); i++) {
+		}
+		try {
+			ps = con.prepareStatement(sqlBuilder.toString());
+			for (int i = 0; i < parameters.size(); i++) {
 				ps.setObject(i + 1, parameters.get(i));
 			}
 			rs = ps.executeQuery();
@@ -493,5 +487,420 @@ public class IncomdExpenSettings extends BaseDAO {
 		}
 		return baseClasses;
 	}
+
+	public IncomExpendSettingsBean getGenItemModelImageDetails(
+	        Connection con, IncomExpendSettingsBean bb) throws SQLException {
+
+	    IncomExpendSettingsBean bean = null;
+
+	    PreparedStatement ps = null;
+	    ResultSet rs = null;
+
+	    String sql =
+	            "SELECT " +
+	            "    (SELECT MAX(invid) " +
+	            "     FROM invoicedetails " +
+	            "     WHERE acadid = ? " +
+	            "       AND depid = ? " +
+	            "       AND qureid = ? " +
+	            "       AND genitemid = ?) AS invid, " +
+
+	            "    ps.gitpid, " +
+	            "    ps.prosid " +
+
+	            "FROM propertysetup ps " +
+	            "INNER JOIN genericitemproperties gip " +
+	            "        ON gip.gitpid = ps.gitpid " +
+	            "WHERE ps.genitemid = ? " +
+	            "  AND LOWER(TRIM(gip.propertyname)) = 'PHOTO' " +
+	            "LIMIT 1";
+
+	    try {
+
+	        ps = con.prepareStatement(sql);
+
+	        // invoicedetails
+	        ps.setString(1, bb.getAcadid());
+	        ps.setString(2, bb.getDepid());
+	        ps.setString(3, bb.getQureid());
+	        ps.setString(4, bb.getGenitemid());
+
+	        // propertysetup
+	        ps.setString(5, bb.getGenitemid());
+
+	        rs = ps.executeQuery();
+
+	        if (rs.next()) {
+
+	            bean = new IncomExpendSettingsBean();
+
+	            bean.setAcadid(bb.getAcadid());
+	            bean.setDepid(bb.getDepid());
+	            bean.setQureid(bb.getQureid());
+	            bean.setGenitemid(bb.getGenitemid());
+
+	            bean.setInvid(rs.getString("invid"));
+	            bean.setGitpid(rs.getString("gitpid"));
+	            bean.setProsid(rs.getString("prosid"));
+	        }
+	    } catch (SQLException e) {
+	        log.error(
+	            "Error getting Generic Item Model Image details. " +
+	            "acadid=" + bb.getAcadid() +
+	            ", depid=" + bb.getDepid() +
+	            ", qureid=" + bb.getQureid() +
+	            ", genitemid=" + bb.getGenitemid(),
+	            e
+	        );
+	        throw e;
+	    } finally {
+	        close(rs);
+	        close(ps);
+	    }
+	    return bean;
+	}
+	public boolean isGenItemModelImageExists(
+	        Connection con,
+	        IncomExpendSettingsBean bb) throws SQLException {
+	    PreparedStatement ps = null;
+	    ResultSet rs = null;
+
+	    String sql =
+	            "SELECT 1 " +
+	            "FROM genitemmodelimages " +
+	            "WHERE acadid = ? " +
+	            "  AND depid = ? " +
+	            "  AND qureid = ? " +
+	            "  AND genitemid = ? " +
+	            "LIMIT 1";
+	    try {
+	        ps = con.prepareStatement(sql);
+	        ps.setString(1, bb.getAcadid());
+	        ps.setString(2, bb.getDepid());
+	        ps.setString(3, bb.getQureid());
+	        ps.setString(4, bb.getGenitemid());
+	        rs = ps.executeQuery();
+	        return rs.next();
+	    } finally {
+	        close(rs);
+	        close(ps);
+	    }
+	}
+		
+	public IncomExpendSettingsBean createGenItmMdlImg(Connection con, IncomExpendSettingsBean bb) throws SQLException {
+		IncomExpendSettingsBean createdBean = null;
+		PreparedStatement ps = null;
+		ResultSet rs = null;
+		String sql = "INSERT INTO genitemmodelimages (acadid, depid, qureid, genitemid, gitpid, prosid, invid, "
+				+ " filename, description, status, username, createdat) "
+				+ "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NOW())";
+		try {
+			log.info("IncomExpenSettings : genitemmodelimages insert started");
+			ps = con.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS);
+			ps.setString(1, bb.getAcadid());
+			ps.setString(2, bb.getDepid());
+			ps.setString(3, bb.getQureid());
+			ps.setString(4, bb.getGenitemid());
+			if (bb.getGitpid() == null || bb.getGitpid().trim().isEmpty()) {
+				ps.setNull(5, java.sql.Types.INTEGER);
+			} else {
+				ps.setString(5, bb.getGitpid());
+			}
+			if (bb.getProsid() == null || bb.getProsid().trim().isEmpty()) {
+				ps.setNull(6, java.sql.Types.INTEGER);
+			} else {
+				ps.setString(6, bb.getProsid());
+			}
+			if (bb.getInvid() == null || bb.getInvid().trim().isEmpty()) {
+				ps.setNull(7, java.sql.Types.BIGINT);
+			} else {
+				ps.setString(7, bb.getInvid());
+			}
+			ps.setString(8, bb.getFilename());
+			ps.setString(9, bb.getDescription());
+			ps.setString(10, bb.getStatus());
+			ps.setString(11, bb.getUsername());
+			int rows = ps.executeUpdate();
+			if (rows > 0) {
+				createdBean = bb;
+				rs = ps.getGeneratedKeys();
+				if (rs.next()) {
+					createdBean.setItmmdlimgid(rs.getString(1));
+					log.info("Generated Itmmdlimgid : {}", createdBean.getItmmdlimgid());
+				}
+			}
+		} catch (SQLException e) {
+			log.error("Exception in Generic Item Model Image Attachment.create()", e);
+			throw e;
+		} finally {
+			close(rs);
+			close(ps);
+			log.info("IncomdExpenSettings : genitemmodelimages insert completed");
+		}
+		return createdBean;
+	}
 	
+	public boolean deleteGenItmMdlImg(
+	        Connection con,
+	        String itmmdlimgid) throws SQLException {
+
+	    PreparedStatement ps = null;
+
+	    String sql =
+	            "DELETE FROM genitemmodelimages " +
+	            "WHERE itmmdlimgid = ?";
+
+	    try {
+
+	        log.info(
+	            "IncomExpenSettings : genitemmodelimages delete started. " +
+	            "itmmdlimgid={}",
+	            itmmdlimgid
+	        );
+
+	        ps = con.prepareStatement(sql);
+
+	        ps.setString(1, itmmdlimgid);
+
+	        int rows = ps.executeUpdate();
+
+	        log.info(
+	            "genitemmodelimages delete completed. " +
+	            "itmmdlimgid={}, rows={}",
+	            itmmdlimgid,
+	            rows
+	        );
+
+	        return rows > 0;
+
+	    } catch (SQLException e) {
+
+	        log.error(
+	            "Exception while deleting Generic Item Model Image. " +
+	            "itmmdlimgid=" + itmmdlimgid,
+	            e
+	        );
+
+	        throw e;
+
+	    } finally {
+
+	        close(ps);
+	    }
+	}
+	
+	public IncomExpendSettingsBean getGenItemModelImageById(
+	        Connection con,
+	        String itmmdlimgid) throws SQLException {
+
+	    IncomExpendSettingsBean bean = null;
+
+	    PreparedStatement ps = null;
+	    ResultSet rs = null;
+
+	    String sql =
+	            "SELECT itmmdlimgid, acadid, depid, qureid, genitemid, " +
+	            "gitpid, prosid, invid, filename, description, status, " +
+	            "username, createdat " +
+	            "FROM genitemmodelimages " +
+	            "WHERE itmmdlimgid = ?";
+	    try {
+	        log.info(
+	            "Getting Generic Item Model Image details. " +
+	            "itmmdlimgid={}",
+	            itmmdlimgid
+	        );
+	        ps = con.prepareStatement(sql);
+
+	        ps.setString(1, itmmdlimgid);
+
+	        rs = ps.executeQuery();
+
+	        if (rs.next()) {
+
+	            bean = new IncomExpendSettingsBean();
+
+	            bean.setItmmdlimgid(
+	                rs.getString("itmmdlimgid")
+	            );
+
+	            bean.setAcadid(
+	                rs.getString("acadid")
+	            );
+
+	            bean.setDepid(
+	                rs.getString("depid")
+	            );
+
+	            bean.setQureid(
+	                rs.getString("qureid")
+	            );
+
+	            bean.setGenitemid(
+	                rs.getString("genitemid")
+	            );
+
+	            bean.setGitpid(
+	                rs.getString("gitpid")
+	            );
+
+	            bean.setProsid(
+	                rs.getString("prosid")
+	            );
+
+	            bean.setInvid(
+	                rs.getString("invid")
+	            );
+
+	            bean.setFilename(
+	                rs.getString("filename")
+	            );
+
+	            bean.setDescription(
+	                rs.getString("description")
+	            );
+
+	            bean.setStatus(
+	                rs.getString("status")
+	            );
+
+	            bean.setUsername(
+	                rs.getString("username")
+	            );
+	        }
+
+	    } catch (SQLException e) {
+
+	        log.error(
+	            "Error getting Generic Item Model Image details. " +
+	            "itmmdlimgid : " + itmmdlimgid,
+	            e
+	        );
+
+	        throw e;
+
+	    } finally {
+
+	        close(rs);
+	        close(ps);
+	    }
+
+	    return bean;
+	}
+	
+	public boolean deleteActionGenItmMdlImg(
+	        Connection con,
+	        String itmmdlimgid) throws SQLException {
+
+	    PreparedStatement ps = null;
+
+	    String sql =
+	            "DELETE FROM genitemmodelimages " +
+	            "WHERE itmmdlimgid = ?";
+
+	    try {
+
+	        log.info(
+	            "IncomExpenSettings : genitemmodelimages delete started. " +
+	            "itmmdlimgid={}",
+	            itmmdlimgid
+	        );
+
+	        ps = con.prepareStatement(sql);
+
+	        ps.setString(1, itmmdlimgid);
+
+	        int rows = ps.executeUpdate();
+
+	        log.info(
+	            "genitemmodelimages delete completed. " +
+	            "itmmdlimgid={}, rows={}",
+	            itmmdlimgid,
+	            rows
+	        );
+
+	        return rows > 0;
+
+	    } catch (SQLException e) {
+
+	        log.error(
+	            "Exception in deleting Generic Item Model Image. " +
+	            "itmmdlimgid : " + itmmdlimgid,
+	            e
+	        );
+
+	        throw e;
+
+	    } finally {
+
+	        close(ps);
+	    }
+	}
+	
+	public List<IncomExpendSettingsBean> getGenItemModelImagesList(Connection con, IncomExpendSettingsBean bb) {
+	    
+	    System.out.println("acadid details are " + bb.getAcadid());
+	    System.out.println("depid details are " + bb.getDepid());
+	    System.out.println("qureid details are " + bb.getQureid());
+	    PreparedStatement ps = null;
+	    ResultSet rs = null;
+	    List<IncomExpendSettingsBean> list = new ArrayList<>();
+	    
+	    StringBuilder sqlBuilder = new StringBuilder("SELECT gim.itmmdlimgid, gim.qureid, gim.filename, gim.description, "
+	            + "gim.status, gim.username, gim.createdat, gi.genitem, gip.propertyname, "
+	            + "brand_gip.propertyname AS brand_property, brand_vip.propvalue AS brand_value "
+	            + "FROM genitemmodelimages gim INNER JOIN genericitem gi ON gi.genitemid = gim.genitemid "
+	            + "INNER JOIN genericitemproperties gip ON gip.gitpid = gim.gitpid "
+	            + "LEFT JOIN genericitemproperties brand_gip ON brand_gip.propertyname = 'BRAND NAME' "
+	            + "LEFT JOIN vdrinvitemproperties brand_vip "
+	            + " ON brand_vip.invid = gim.invid AND brand_vip.genitemid = gi.genitemid "
+	            + " AND brand_vip.gitpid = brand_gip.gitpid ");
+	            
+	    List<String> conditions = new ArrayList<>();
+	    List<Object> parameters = new ArrayList<>();
+	    if (bb != null) {
+	        if (bb.getAcadid() != null && !bb.getAcadid().trim().isEmpty()) {
+	            conditions.add("gim.acadid = ?");
+	            parameters.add(bb.getAcadid());
+	        }
+	        if (bb.getDepid() != null && !bb.getDepid().trim().isEmpty()) {
+	            conditions.add("gim.depid = ?");
+	            parameters.add(bb.getDepid());
+	        }
+	        if (bb.getQureid() != null && !bb.getQureid().trim().isEmpty()) {
+	            conditions.add("gim.qureid = ?");
+	            parameters.add(bb.getQureid());
+	        }
+	    }
+	    if (!conditions.isEmpty()) {
+	        sqlBuilder.append(" WHERE ");
+	        sqlBuilder.append(String.join(" AND ", conditions));
+	    }
+	    try {
+	        ps = con.prepareStatement(sqlBuilder.toString());
+	        for (int i = 0; i < parameters.size(); i++) {
+	            ps.setObject(i + 1, parameters.get(i));
+	        }
+	        rs = ps.executeQuery();
+	        while (rs.next()) {
+	            IncomExpendSettingsBean bean = new IncomExpendSettingsBean();
+	            
+	            
+	            bean.setItmmdlimgid(rs.getString("itmmdlimgid"));
+	            bean.setFilename(rs.getString("filename"));
+	            bean.setGenitemname(rs.getString("genitem"));
+	            bean.setBrandname(rs.getString("brand_property")); 
+	            bean.setBrandvalue(rs.getString("brand_value"));   
+	            
+	            list.add(bean);
+	        }
+	    } catch (SQLException e) {
+	        log.error("Error retrieving vendor price list quote details", e);
+	    } finally {
+	        close(rs);
+	        close(ps);
+	    }
+	    return list;
+	}
+
 }

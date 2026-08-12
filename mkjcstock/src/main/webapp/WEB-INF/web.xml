@@ -1734,7 +1734,7 @@
   <servlet>
     <display-name>DeleteGenItemModelImage</display-name>
     <servlet-name>DeleteGenItemModelImage</servlet-name>
-    <servlet-class>com.mkjcstock.controller.general.invoice.genitemmodelimgupload.DeleteGenItemModelImage</servlet-class>
+    <servlet-class>com.mkjcstocGetQuotWarntyInfok.controller.general.invoice.genitemmodelimgupload.DeleteGenItemModelImage</servlet-class>
   </servlet>
   <servlet-mapping>
     <servlet-name>DeleteGenItemModelImage</servlet-name>
@@ -1750,9 +1750,8 @@
     <servlet-name>ItemModelImageDetails</servlet-name>
     <url-pattern>/portal/ItemModelImageDetails</url-pattern>
   </servlet-mapping>
-    
-    
-    <servlet>
+        
+  <servlet>
     <display-name>AddWarrantyDetails</display-name>
     <servlet-name>AddWarrantyDetails</servlet-name>
     <servlet-class>com.mkjcstock.controller.general.invoice.warrantyterm.AddWarrantyDetails</servlet-class>
@@ -1760,6 +1759,37 @@
   <servlet-mapping>
     <servlet-name>AddWarrantyDetails</servlet-name>
     <url-pattern>/portal/AddWarrantyDetails</url-pattern>
+  </servlet-mapping>
+       
+  <servlet>
+    <display-name>GetQuotWarntyInfo</display-name>
+    <servlet-name>GetQuotWarntyInfo</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.invoice.warrantyterm.GetQuotWarntyInfo</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>GetQuotWarntyInfo</servlet-name>
+    <url-pattern>/portal/GetQuotWarntyInfo</url-pattern>
+  </servlet-mapping>
+    
+  <servlet>
+    <display-name>DeleteGenItemWarInfos</display-name>
+    <servlet-name>DeleteGenItemWarInfos</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.invoice.warrantyterm.DeleteGenItemWarInfos</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>DeleteGenItemWarInfos</servlet-name>
+    <url-pattern>/portal/DeleteGenItemWarInfos</url-pattern>
+  </servlet-mapping>
+  
+  
+  <servlet>
+    <display-name>VendorInvoiceReportExcel</display-name>
+    <servlet-name>VendorInvoiceReportExcel</servlet-name>
+    <servlet-class>com.mkjcstock.export.excel.invoice.VendorInvoiceReportExcel</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>VendorInvoiceReportExcel</servlet-name>
+    <url-pattern>/portal/VendorInvoiceReportExcel</url-pattern>
   </servlet-mapping>
     
 </web-app>

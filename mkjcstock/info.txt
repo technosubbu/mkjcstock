@@ -164,6 +164,3 @@ foreign key(qureid) references quotationregister(qureid),foreign key(vdrinvid) r
 foreign key(genitemid) references genericitem(genitemid),foreign key(invid) references invoicedetails(invid));
 
 
-
-
-

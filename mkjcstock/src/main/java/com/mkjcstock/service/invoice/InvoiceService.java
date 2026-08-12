@@ -251,41 +251,29 @@ public InvoiceBean addHSNDetailedInvoiceDetails(InvoiceBean bb) throws Exception
     Connection con = null;
     try {
         log.info("InvoiceService : HSN Details Maintained has been started");
-
         if (bb == null) {
             throw new IllegalArgumentException("HSN details is empty.");
         }
-
         con = db.getconnection();
         TransactionManager.begin(con);
-
         // Check whether HSN already exists
         InvoiceBean existingBean = nDao.getItemHSNDetails(con, bb);
-
         if (existingBean != null) {
             log.info("HSN already exists. HSN ID : {}", existingBean.getHsnid());
-
             // Return existing HSN ID
             bb.setHsnid(existingBean.getHsnid());
-
             TransactionManager.commit(con);
             return bb;
         }
-
         // Insert new HSN
         InvoiceBean result = nDao.addGenItemHSNDetails(con, bb);
-
         if (result == null || result.getHsnid() == null) {
             TransactionManager.rollback(con);
             throw new RuntimeException("Failed to create HSN record.");
         }
-
         TransactionManager.commit(con);
-
         log.info("HSN created successfully. HSN ID : {}", result.getHsnid());
-
         return result;
-
     } catch (Exception e) {
         log.error("Exception in create HSN details", e);
         TransactionManager.rollback(con);
@@ -331,6 +319,25 @@ public InvoiceBean addGSTRateDetailedInvoiceDetails(InvoiceBean bb) throws Excep
         TransactionManager.end(con);
         db.closeConnection(con);
         log.info("InvoiceService : create invoice file attach completed");
+    }
+}
+
+
+public List<InvoiceBean> getVendorInvoiceDetails(InvoiceBean bb) {
+    Connection con = null;
+   try {
+        con = db.getconnection();
+        TransactionManager.begin(con);
+        List<InvoiceBean> list =
+        		nDao.getVendorInvoiceDetails(con,bb);
+        TransactionManager.commit(con);
+        return list;
+    } catch (Exception e) {
+        TransactionManager.rollback(con);
+        return null;
+    } finally {
+        TransactionManager.end(con);
+        db.closeConnection(con);
     }
 }
 }

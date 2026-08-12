@@ -37,6 +37,30 @@ private String igstpercentage;
 private String gstid;
 private String genitemid;
 private String invid;
+private String vdrinvid;
+private String invoicedate;
+private String grdtotalamt;
+private String igst;
+private String rate;
+private String quantity;
+private String unit;
+private String discount;
+private String ownername;
+private String Address;
+private String emailid;
+private String gstno;
+private String pancard;
+private String contactno;
+private String contactperson;
+private String contperconta;
+private String userid;
+private String staffname;
+private String usertype;
+private String userphoto;
+private String useremailid;
+private String quotationfilename;
+private String quotationdate;
+private String quotationtotalamount;
 
 public String getQupreid() {
 	return qupreid;
@@ -248,4 +272,150 @@ public String getInvid() {
 public void setInvid(String invid) {
 	this.invid = invid;
 }
+public String getVdrinvid() {
+	return vdrinvid;
+}
+public void setVdrinvid(String vdrinvid) {
+	this.vdrinvid = vdrinvid;
+}
+public String getInvoicedate() {
+	return invoicedate;
+}
+public void setInvoicedate(String invoicedate) {
+	this.invoicedate = invoicedate;
+}
+public String getGrdtotalamt() {
+	return grdtotalamt;
+}
+public void setGrdtotalamt(String grdtotalamt) {
+	this.grdtotalamt = grdtotalamt;
+}
+public String getIgst() {
+	return igst;
+}
+public void setIgst(String igst) {
+	this.igst = igst;
+}
+public String getRate() {
+	return rate;
+}
+public void setRate(String rate) {
+	this.rate = rate;
+}
+
+public String getQuantity() {
+	return quantity;
+}
+public void setQuantity(String quantity) {
+	this.quantity = quantity;
+}
+public String getUnit() {
+	return unit;
+}
+public void setUnit(String unit) {
+	this.unit = unit;
+}
+public String getDiscount() {
+	return discount;
+}
+public void setDiscount(String discount) {
+	this.discount = discount;
+}
+public String getOwnername() {
+	return ownername;
+}
+public void setOwnername(String ownername) {
+	this.ownername = ownername;
+}
+public String getAddress() {
+	return Address;
+}
+public void setAddress(String address) {
+	Address = address;
+}
+public String getEmailid() {
+	return emailid;
+}
+public void setEmailid(String emailid) {
+	this.emailid = emailid;
+}
+public String getGstno() {
+	return gstno;
+}
+public void setGstno(String gstno) {
+	this.gstno = gstno;
+}
+public String getPancard() {
+	return pancard;
+}
+public void setPancard(String pancard) {
+	this.pancard = pancard;
+}
+public String getContactno() {
+	return contactno;
+}
+public void setContactno(String contactno) {
+	this.contactno = contactno;
+}
+public String getContactperson() {
+	return contactperson;
+}
+public void setContactperson(String contactperson) {
+	this.contactperson = contactperson;
+}
+public String getContperconta() {
+	return contperconta;
+}
+public void setContperconta(String contperconta) {
+	this.contperconta = contperconta;
+}
+public String getUserid() {
+	return userid;
+}
+public void setUserid(String userid) {
+	this.userid = userid;
+}
+public String getStaffname() {
+	return staffname;
+}
+public void setStaffname(String staffname) {
+	this.staffname = staffname;
+}
+public String getUsertype() {
+	return usertype;
+}
+public void setUsertype(String usertype) {
+	this.usertype = usertype;
+}
+public String getUserphoto() {
+	return userphoto;
+}
+public void setUserphoto(String userphoto) {
+	this.userphoto = userphoto;
+}
+public String getUseremailid() {
+	return useremailid;
+}
+public void setUseremailid(String useremailid) {
+	this.useremailid = useremailid;
+}
+public String getQuotationfilename() {
+	return quotationfilename;
+}
+public void setQuotationfilename(String quotationfilename) {
+	this.quotationfilename = quotationfilename;
+}
+public String getQuotationdate() {
+	return quotationdate;
+}
+public void setQuotationdate(String quotationdate) {
+	this.quotationdate = quotationdate;
+}
+public String getQuotationtotalamount() {
+	return quotationtotalamount;
+}
+public void setQuotationtotalamount(String quotationtotalamount) {
+	this.quotationtotalamount = quotationtotalamount;
+}
+
 }

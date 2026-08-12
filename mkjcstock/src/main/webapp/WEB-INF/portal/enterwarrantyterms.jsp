@@ -464,9 +464,8 @@ table {
 						<div class="col-12">
 							<div class="form-group">
 								<label class="font-weight-bold"><i>Warranty Information</i></label>
-										<div id="invoicePriceCardWrapper">
-										
-								<div class="card card-outline card-info mb-0">
+								<div id="invoicePriceCardWrapper">
+									<div class="card card-outline card-info mb-0">
 									<div class="card-body p-2">
 									<input type="hidden" id="hiddeninvid" name="hiddeninvid" val="">
 										<div class="row">
@@ -507,7 +506,6 @@ table {
 												</div>
 											</div>
 										</div>
-										
 									<div class="row">
 										<div class="col-12">
 										<div class="form-group">
@@ -526,12 +524,7 @@ table {
 								</div>
 							</div>
 						</div>
-
-						
-
 					</div>
-
-					
 				</div>
 			</div>
 		</div>

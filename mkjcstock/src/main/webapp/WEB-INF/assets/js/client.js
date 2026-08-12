@@ -10432,40 +10432,22 @@ $(document)
 		            $('#durationno').addClass('green-border');
 		            return;
 		        }
-
-		        $('#viinstaldate, #duraterm, #durationno')
-		            .removeClass('green-border');
-
+		        $('#viinstaldate, #duraterm, #durationno').removeClass('green-border');
 		        // HTML date input gives YYYY-MM-DD
 		        let expiryDate = new Date(installDate + 'T00:00:00');
-
 		        duration = parseInt(duration, 10);
-
 		        // Calculate based on term
 		        if (term === 'days') {
-
-		            expiryDate.setDate(
-		                expiryDate.getDate() + duration
-		            );
-
+		            expiryDate.setDate(expiryDate.getDate() + duration );
 		        } else if (term === 'months') {
-
-		            expiryDate.setMonth(
-		                expiryDate.getMonth() + duration
-		            );
-
+		            expiryDate.setMonth(expiryDate.getMonth() + duration);
 		        } else if (term === 'years') {
-
-		            expiryDate.setFullYear(
-		                expiryDate.getFullYear() + duration
-		            );
+		            expiryDate.setFullYear(expiryDate.getFullYear() + duration);
 		        }
-
 		        // Format DD/MM/YYYY
 		        let day = String(expiryDate.getDate()).padStart(2, '0');
 		        let month = String(expiryDate.getMonth() + 1).padStart(2, '0');
 		        let year = expiryDate.getFullYear();
-
 		        //let formattedDate = day + '/' + month + '/' + year;
 				let formattedDate = year + '-' + month + '-' + day;
 		        // Set expiry date
@@ -10510,7 +10492,6 @@ function enteritemwartyinfodetl() {
 			return false;
 		}
 	}
-	
 	fd.append('waacadid', acadid);
 	fd.append('wadepid', depid);
 	fd.append('wagtqureid', gtqureid);
@@ -10523,7 +10504,6 @@ function enteritemwartyinfodetl() {
 	fd.append('wadurationno', durationno);
 	fd.append('wawartydate', wartydate);
 	fd.append('wadescription', description);
-	
 	$.ajax({
 		type: "POST",
 		url: "portal/AddWarrantyDetails",
@@ -10534,7 +10514,6 @@ function enteritemwartyinfodetl() {
 		success: function(data) {
 			//$('#invoicePriceCardWrapper').load(window.location.href + ' #invoicePriceCardWrapper > *');
 			$(".content-wrapper").html(data);
-			
 			$('html, body').animate({
 				scrollTop: 0 // Smooth scroll back to top to read messages
 			}, 400);
@@ -10548,7 +10527,6 @@ function enteritemwartyinfodetl() {
 		}
 	});
 }
-
 function viewinvwarinfo() {
 	$.ajax({
 		url: "portal/UpdateAcademicFileHandler",
@@ -10612,35 +10590,31 @@ $(document)
 			url: 'GetQuotWarntyInfo',
 			type: 'GET',
 			dataType: 'json',
-			data: {
+			data:{
 				getqureid: qureid,
 				acadid: acadid,
 				depid: depid,
 			},
 			success: function(data) {
-				let rows = "";
-				$.each(data, function(i, obj) {
-					let displayBrand = (obj.brandvalue) ? `${obj.brandvalue}` : 'N/A';
-					let imageUrl = `GenericItemModelImageDelivery?file=${encodeURIComponent(obj.filename)}`;
-					rows += `<tr>
-	                        <td>${i + 1}</td>
-	                        <td><img src="${imageUrl}" alt="Item Image" class="img-thumbnail" style="max-height: 50px; min-width: 50px; object-fit: cover;">
-	                        </td>
-	                        <td>${obj.genitemname}</td>
-	                        <td>${displayBrand}</td>
-	                        <td>
-	                            <button class="btn btn-danger btn-sm"
-	                                    id="${obj.itmmdlimgid}"
-										onclick="delitmmdl(this.id)"> 
+					let rows = "";
+			$.each(data, function(i, obj) {
+					let imageUrl = `GenericItemModelImageDelivery?file=${encodeURIComponent(obj.genitemmodelimage)}`;
+					rows += `<tr><td>${i + 1}</td>
+					<td><img src="${imageUrl}" alt="Item Image" class="img-thumbnail" style="max-height: 50px; min-width: 50px; object-fit: cover;">
+	                </td>
+					<td>${obj.genericitem}</td>        
+					<td>${obj.installationdate}</td>
+	                        <td>${obj.durationno} ${obj.durationterm} </td>
+							<td title="${obj.description}">${obj.warrantydate}</td>
+	                        <td><button class="btn btn-danger btn-sm"
+	                                    id="${obj.invwaid}"
+										onclick="delitmwarinfos(this.id)"> 
 									<i class="fas fa-trash"></i> Delete
-	                            </button>
-	                        </td>
-	                    </tr>`;
+	                            </button></td></tr>`;
 				});
-				if (rows === "") {
+				if (rows === ""){
 					rows = `<tr class="empty"><td colspan="5" class="text-center">No Records Found</td></tr>`;
 				}
-				// Targets the exact tbody ID from your HTML layout
 				$("#item-model-info").html(rows);
 			},
 			error: function(xhr, status, error) {
@@ -10649,9 +10623,98 @@ $(document)
 		});
 	}
 	
+	function delitmwarinfos(itemidvalue) {
+		var invwaid = itemidvalue;
+		if (!invwaid) {
+			alert("Item Based Warranty information is missed");
+			return;
+		}
+		if (!confirm("Are you sure you want to delete this?")) {
+			return;
+		}
+		$.ajax({
+			url: "DeleteGenItemWarInfos",
+			type: "POST",
+			data: {
+				diinvwaid: invwaid
+			},
+			success: function(response) {
+				$(".content-wrapper").html(response);
+			},
+			error: function() {
+				alert("Image deletion failed.");
+			}
+		});
+	}
+	
+	$(document).ready(function() {
+		// Standardized delegated event unbinding to prevent memory leaks or dual triggers
+		$(document).off("click", "#invoicereport").on("click", "#invoicereport", function(e) {
+			e.preventDefault();
+			$.ajax({
+				url: "portal/JSPFileHandler",
+				type: "GET",
+				data: { page: "vdrinvoicereport" },
+				dataType: "html", // Best Practice: Explicitly tell jQuery to expect HTML text back
+				success: function(result) {
+					$(".content-wrapper").html(result);
+				},
+				error: function(xhr, status, error) {
+					if (xhr.status === 403) {
+						alert("Security Error: You are not authorized.");
+					} else if (xhr.status === 404) {
+						alert("Error: The requested page could not be found.");
+					} else {
+						alert("An unexpected error occurred. Please try again.");
+					}
+				}
+			});
+		});
+	});
+	
+	$(document)
+		.off('click', '#downAcaYearExcelInvDetls')
+		.on('click', '#downAcaYearExcelInvDetls', function(e) {
+			e.preventDefault();
+			let acadid = $('#pracayr').val();
+			// Null / Empty validation
+			if (acadid == null || acadid.trim() === "") {
+				alert("Please select Academic Year");
+				return false;
+			}
+			/*if (depid == null || depid.trim() === "") {
+				alert("Please select Department");
+				return false;
+			}
+			if (qureid == null || qureid.trim() === "") {
+				alert("Please select Quotation Number");
+				return false;
+			}*/
+			let form = $('<form>', {
+				method: 'GET',
+				action: contextPath + '/portal/VendorInvoiceReportExcel'
+			});
+			form.append($('<input>', {
+				type: 'hidden',
+				name: 'acadid',
+				value: acadid
+			}));
+			/*form.append($('<input>', {
+				type: 'hidden',
+				name: 'depid',
+				value: depid
+			}));
+			form.append($('<input>', {
+				type: 'hidden',
+				name: 'qureid',
+				value: qureid
+			}));*/
+			$('body').append(form);
+			form.submit();
+		});
+	
 $(document).ready(function() {
 	$(document).off("click", "#villageortown").on("click", "#villageortown", function(e) {
-
 		//$("#villageortown").click(function(e){
 		e.preventDefault(); // Prevent default link behavior
 		//e.stopPropagation();

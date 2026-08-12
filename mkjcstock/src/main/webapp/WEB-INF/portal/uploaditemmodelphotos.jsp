@@ -460,8 +460,8 @@ table {
 				<div class="card-header">
 					<div class="card-title">
 						<b>Item Model Informations  </b><i class="fas fa-info-circle text-light" 
-   style="cursor: pointer;" title="When the image is available, the item information from the vendor invoice will be displayed here."></i>
-						
+   							style="cursor: pointer;" 
+   							title="When the image is available, the item information from the vendor invoice will be displayed here."></i>
 					</div>
 				</div>
 				<div class="card-body table-responsive p-0">

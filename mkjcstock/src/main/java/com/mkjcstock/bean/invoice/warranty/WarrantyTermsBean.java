@@ -49,6 +49,7 @@ private String ownername;
 private String contactno;
 private String genericitem;
 private String genitemphoto;
+private String genitemmodelimage;
 
 public String getVdrinvid() {
 	return vdrinvid;
@@ -331,6 +332,12 @@ public String getGenitemphoto() {
 }
 public void setGenitemphoto(String genitemphoto) {
 	this.genitemphoto = genitemphoto;
+}
+public String getGenitemmodelimage() {
+	return genitemmodelimage;
+}
+public void setGenitemmodelimage(String genitemmodelimage) {
+	this.genitemmodelimage = genitemmodelimage;
 }
 
 }

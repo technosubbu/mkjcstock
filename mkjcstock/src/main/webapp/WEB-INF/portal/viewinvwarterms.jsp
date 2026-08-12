@@ -443,104 +443,52 @@ table {
 		</div>
 	</div>
 	
-	<div class="row" id="invoiceindividualitem">
+	<div class="row">
 		<div class="col-12">
 			<div class="card card-info">
 				<div class="card-header">
 					<div class="card-title">
-						<b>Vendor Invoice's Informations (Individual Item)</b>
+						<b>Warranty Informations</b>
+						<i class="fas fa-info-circle text-light" 
+   						   style="cursor: pointer;" 
+   						   title="When the image is available,the item information from the vendor invoice will be displayed here.">
+   						</i>
 					</div>
 				</div>
-				<div class="card-body">
-					<div class="row">
-						<div class="col-12">
-							<div class="form-group">
-								<label class="font-weight-bold"><i>Warranty Information</i></label>
-										<div id="invoicePriceCardWrapper">
-										
-								<div class="card card-outline card-info mb-0">
-									<div class="card-body p-2">
-									<input type="hidden" id="hiddeninvid" name="hiddeninvid" val="">
-										<div class="row">
-											<div class="col-3">
-												<div class="form-group">
-													<label for="viinstaldate" class="mr-3 mb-2">Installation Date</label> <input
-														class="form-control" type="date" name="viinstaldate" id="viinstaldate"
-														value="">
-												</div>
-											</div>
-
-											<div class="col-3">
-												<div class="form-group">
-													<label for="duraterm">Duration Term</label><small > (days / months / years)</small> 
-												<select class="form-control calcexpirdate" id="duraterm"
-												name="duraterm" required>
-												<option value="">Select Any One</option>
-												<option value="days">DAYS</option>
-												<option value="months">MONTHS</option>
-												<option value="years">YEARS</option>
-												</select>
-												</div>
-											</div>
-
-											<div class="col-3">
-												<div class="form-group">
-													<label for="durationno" class="mr-3 mb-2">Duration</label> <input
-														class="form-control" type="number" name="durationno" min="0"
-														id="durationno" value="">
-												</div>
-											</div>
-
-											<div class="col-3">
-												<div class="form-group">
-													<label for="viexpirdate" class="mr-3 mb-2">Warranty Expiry Date</label> <input
-														class="form-control" type="text" name="viexpirdate"
-														id="viexpirdate" value="" style="color:#4169E1;font-weight: bold;font-size:20px;" readonly>
-												</div>
-											</div>
-										</div>
-										
-									<div class="row">
-										<div class="col-12">
-										<div class="form-group">
-										<label for="description">Description</label>
-										<textarea id="description" name="description" class="form-control" rows="5">Description</textarea>
-										</div>
-										</div>
-									</div>
-									</div>
-									<div class="card-footer">
-										<button class="btn btn-success" onclick="enteritemwartyinfodetl()">
-											<i class="fas fa-edit"></i> Add Warranty Information
-										</button>
-									</div>
-								</div>
-								</div>
-							</div>
-						</div>
-
-						
-
-					</div>
-
-					
+				<div class="card-body table-responsive p-0">
+				<table class="table table-hover text-wrap"
+				style="width:100%">
+				<thead class="text-wrap">
+				<tr>
+				<th width="10%">Si. No.</th>
+				<th width="10%">Image</th>
+				<th width="20%">Item Name</th>
+				<th width="10%">Installation Date</th>
+				<th width="10%">Duration</th>
+				<th width="10%">Warranty Expiry Date</th>
+				<th width="20%">Action</th>
+				</tr>
+				</thead>
+				<tbody id="item-model-info">
+				<tr class="empty">
+				<td colspan="5">No Records Found</td>
+				</tr>
+				</tbody>
+				</table>
 				</div>
-			</div>
+				</div>
 		</div>
 	</div>
 
 	<%
 	} else {
-
 	HttpSession session1 = request.getSession();
 	session1.removeAttribute("username");
-
 	session1.invalidate();
 	response.sendRedirect(request.getContextPath() + "/index.html");
-
 	}
 	%>
-
+	
 </body>
 <script
 	src="<%=request.getContextPath()%>/assets/js/jquery.dataTables.min.js"></script>

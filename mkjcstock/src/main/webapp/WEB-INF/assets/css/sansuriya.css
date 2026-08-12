@@ -1,57 +1,59 @@
 html {
-  font-size: 14px;
-}
- .modal-open {
-    overflow: scroll;
-	padding-right: 0px;
-} 
-.modal-dialog{
-    overflow-y: initial !important
-}
-.modal-body{
-    max-height: calc(100vh - 200px);
-    overflow-y: auto;
-}
-#tbodyid
-{
-	
-	 overflow: scroll;
-	 height:50%;
-}
-.content-wrapper{
-	position: relative;
-    min-height: 100% !important;
-padding-right:0px !important;
+	font-size: 14px;
 }
 
-body
-{
-	padding-right:0px !important;
+.modal-open {
+	overflow: scroll;
+	padding-right: 0px;
 }
+
+.modal-dialog {
+	overflow-y: initial !important
+}
+
+.modal-body {
+	max-height: calc(100vh - 200px);
+	overflow-y: auto;
+}
+
+#tbodyid {
+	overflow: scroll;
+	height: 50%;
+}
+
+.content-wrapper {
+	position: relative;
+	min-height: 100% !important;
+	padding-right: 0px !important;
+}
+
+body {
+	padding-right: 0px !important;
+}
+
 .green-border {
-  border: 5px solid red !important;  
+	border: 5px solid red !important;
 }
 
 .green-borderes {
-  border: 1px solid red !important;  
+	border: 1px solid red !important;
 }
- .loadingimage {
-    position: absolute;
-    left: 0;
-    top: 0;
-    width:100%;
-    height:100%;
-    background: rgba(255, 255, 255,.8)url('/img/sansuriya.gif') no-repeat;
-    z-index:999999;
-    right: 0;
-    bottom: 0;
-    text-align: center;
-    padding-top: 50%;
-}  
 
-tr:hover
-{
-	
+.loadingimage {
+	position: absolute;
+	left: 0;
+	top: 0;
+	width: 100%;
+	height: 100%;
+	background: rgba(255, 255, 255, .8) url('/img/sansuriya.gif') no-repeat;
+	z-index: 999999;
+	right: 0;
+	bottom: 0;
+	text-align: center;
+	padding-top: 50%;
+}
+
+tr:hover {
 	font-weight: bold;
 }
 
@@ -61,140 +63,179 @@ tr:hover
    speak for themselves. Background we set to 80% white with
    our animation centered, and no-repeating */
 .spinner {
-    display:    none;
-    position:   fixed;
-    z-index:    1000;
-    top:        0;
-    left:       0;
-    height:     100%;
-    width:      100%;
-    background: rgba( 255, 255, 255, .8 ) 
-                url('https://tenor.com/view/loading-buffering-spinning-waiting-gif-17313179') 
-                50% 50% 
-                no-repeat;
+	display: none;
+	position: fixed;
+	z-index: 1000;
+	top: 0;
+	left: 0;
+	height: 100%;
+	width: 100%;
+	background: rgba(255, 255, 255, .8)
+		url('https://tenor.com/view/loading-buffering-spinning-waiting-gif-17313179')
+		50% 50% no-repeat;
 }
 
 /* When the body has the loading class, we turn
    the scrollbar off with overflow:hidden */
 body.loading {
-    overflow: hidden;   
+	overflow: hidden;
 }
 
 /* Anytime the body has the loading class, our
    modal element will be visible */
-   
 #spinner {
-    display: none;
+	display: none;
 }
 
-.imghover
-{
-height:200px;
-width:200px;
-transition:0.5s;
-
-}
-.table thead > tr > td.vert-align_td,
-.table thead > tr > th.vert-align_th {
-   white-space: normal;
+.imghover {
+	height: 200px;
+	width: 200px;
+	transition: 0.5s;
 }
 
-.bankdetails          { overflow: auto; height: 800px; }
-.bankdetails thead th { position: sticky; top: 0; z-index: 1; }
+.table thead>tr>td.vert-align_td, .table thead>tr>th.vert-align_th {
+	white-space: normal;
+}
+
+.bankdetails {
+	overflow: auto;
+	height: 800px;
+}
+
+.bankdetails thead th {
+	position: sticky;
+	top: 0;
+	z-index: 1;
+}
 
 /* Just common table stuff. Really. */
-table  { border-collapse: collapse; width: 100%; }
-th, td { padding: 8px 16px; }
-th     { background:#eee; }
+table {
+	border-collapse: collapse;
+	width: 100%;
+}
 
-.empbasic          { overflow: auto; height: 800px; }
-.empbasic thead th { position: sticky; top: 0; z-index: 1; }
+th, td {
+	padding: 8px 16px;
+}
+
+th {
+	background: #eee;
+}
+
+.empbasic {
+	overflow: auto;
+	height: 800px;
+}
+
+.empbasic thead th {
+	position: sticky;
+	top: 0;
+	z-index: 1;
+}
 
 /* Just common table stuff. Really. */
-table  { border-collapse: collapse; width: 100%; }
-th, td { padding: 8px 16px; }
-th     { background:#eee; }
+table {
+	border-collapse: collapse;
+	width: 100%;
+}
 
+th, td {
+	padding: 8px 16px;
+}
 
+th {
+	background: #eee;
+}
 
-.nav-sidebar>.nav-item
-{font-size:12px;}
+.nav-sidebar>.nav-item {
+	font-size: 12px;
+}
 
 .nav-sidebar .nav-treeview>.nav-item>.nav-link>.nav-icon {
-    font-size: 11px;
+	font-size: 11px;
 }
 
-.zoomimg img:hover
-{
-	transform:scale(2);
+.zoomimg img:hover {
+	transform: scale(2);
 }
-
 
 .red-border12 {
-  border: 2px solid red !important;
-  background: #ffe6e6;
+	border: 2px solid red !important;
+	background: #ffe6e6;
 }
+
 .green-border12 {
-  border: 2px solid green !important;
+	border: 2px solid green !important;
 }
 
 .highlight-update {
-    background-color: #fff3cd; /* light green */
-    transition: background-color 1.5s ease;
+	background-color: #fff3cd; /* light green */
+	transition: background-color 1.5s ease;
 }
 
 .table td {
-    white-space: normal !important;
+	white-space: normal !important;
 }
 
-
-    .highlight {
-    background-color: #fff3cd !important;
-
+.highlight {
+	background-color: #fff3cd !important;
 }
-input.highlight,
-input.form-control.highlight,
-input.form-control[readonly].highlight,
-input.form-control:disabled.highlight {
-    background-color: #fff3cd !important;
-    color: #000 !important;
-    opacity: 1 !important;   /* required for disabled inputs */
+
+input.highlight, input.form-control.highlight, input.form-control[readonly].highlight,
+	input.form-control:disabled.highlight {
+	background-color: #fff3cd !important;
+	color: #000 !important;
+	opacity: 1 !important; /* required for disabled inputs */
 }
 
 .bg-pending {
-    background-color: #f8d7da !important;
+	background-color: #f8d7da !important;
 }
 
 .bg-complete {
-    background-color: #d4edda !important;
-}
-.staff-photo {
-    width: 180px;
-    height: 220px;
-    object-fit: cover;
-    border: 2px solid #dee2e6;
-    border-radius: 5px;
-    background: #fff;
-    padding: 3px;
+	background-color: #d4edda !important;
 }
 
+.staff-photo {
+	width: 180px;
+	height: 220px;
+	object-fit: cover;
+	border: 2px solid #dee2e6;
+	border-radius: 5px;
+	background: #fff;
+	padding: 3px;
+}
 
 /* Base image styling with a smooth animation transition */
-#sel-photo{
-    width:130px;
-    height:130px;
-    margin:auto;
+#sel-photo {
+	width: 130px;
+	height: 130px;
+	margin: auto;
 }
 
-#sel-img{
-    width:100%;
-    height:100%;
-    object-fit:contain;
+#sel-img {
+	width: 100%;
+	height: 100%;
+	object-fit: contain;
 }
 
 /* The active zoom class that jQuery triggers */
 .zoom-active {
-  transform: scale(2.0); /* Magnifies the image to 200% */
-  transform-origin: 50% 50%;
+	transform: scale(2.0); 
+	transform-origin: 50% 50%;
 }
 
+.img-thumbnail {
+    width: 50px;
+    height: 50px;
+    object-fit: contain;
+    object-position: center;
+    transition: transform 0.3s ease;
+    cursor: pointer;
+}
+
+.img-thumbnail:hover {
+    transform: scale(3);
+    position: relative;
+    z-index: 9999;
+}

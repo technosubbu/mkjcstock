@@ -224,7 +224,6 @@ public class IncomdExpenSettings extends BaseDAO {
 
 	public IncomExpendSettingsBean addInvoiceExpenseDetails(Connection con, IncomExpendSettingsBean bb)
 			throws SQLException {
-
 		IncomExpendSettingsBean createdBean = new IncomExpendSettingsBean();
 		PreparedStatement ps = null;
 		PreparedStatement ps1 = null;
@@ -238,8 +237,9 @@ public class IncomdExpenSettings extends BaseDAO {
 			createdBean.setInvfaid(rs1.getString("invfaid"));
 		}
 		String sql = "insert into invoiceexpenses(acadid,depid,qureid,invfaid,inexid,"
-				+ "expensecategory,expensamt,username,description,status,createdat)"
-				+ " values(?,?,?,?,?,?,?,?,?,?,now())";
+				+ "expensecategory,vehicletype,gst,filename,unit,quantity,totalamount,weight,"
+				+ "username,description,status,createdat)"
+				+ " values(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,now())";
 		try {
 			log.info("Invoice Expense Settings : expense Insert started");
 			ps = con.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS);
@@ -249,10 +249,17 @@ public class IncomdExpenSettings extends BaseDAO {
 			ps.setString(4, createdBean.getInvfaid());
 			ps.setString(5, bb.getInexid());
 			ps.setString(6, bb.getExpensecategory());
-			ps.setString(7, bb.getExpenseamt());
-			ps.setString(8, bb.getUsername());
-			ps.setString(9, bb.getDescription());
-			ps.setString(10, bb.getStatus());
+			ps.setString(7, bb.getVehicletype());
+			ps.setString(8, bb.getGst());
+			ps.setString(9, bb.getFilename());
+			ps.setString(10, bb.getUnit());
+			ps.setString(11, bb.getQuantity());
+			ps.setString(12, bb.getGrandtotalamount());
+			ps.setString(13, bb.getWeight());
+			ps.setString(14, bb.getUsername());
+			ps.setString(15, bb.getDescription());
+			ps.setString(16, bb.getStatus());
+			
 			int rows = ps.executeUpdate();
 			if (rows > 0) {
 				createdBean = bb;

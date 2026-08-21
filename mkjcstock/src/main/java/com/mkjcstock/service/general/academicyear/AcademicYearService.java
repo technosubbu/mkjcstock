@@ -9,8 +9,6 @@ import com.mkjcstock.bean.general.academicyear.AcademicYearBean;
 import com.mkjcstock.dao.general.academicyear.AcademicYearDao;
 import com.mkjcstock.exception.DatabaseConnectionException;
 
-
-
 public class AcademicYearService {
 	
 	final static Logger log = LogManager.getLogger(AcademicYearService.class);

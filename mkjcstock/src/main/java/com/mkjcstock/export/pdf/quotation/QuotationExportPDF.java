@@ -99,7 +99,7 @@ public class QuotationExportPDF {
 
 	private static void addMetaData(PDDocument document) {
 		document.getDocumentInformation().setCreator("MKJC");
-		document.getDocumentInformation().setTitle("Quotation Summary");
+		document.getDocumentInformation().setTitle("Requirement Summary");
 	}
 
 	// do add image header method
@@ -124,8 +124,8 @@ public class QuotationExportPDF {
 				headerImg = PDImageXObject.createFromByteArray(document, imageBytes, "mkjc-header");
 
 			} else {
-
-				System.out.println("HEADER IMAGE STREAM IS NULL");
+				log.error("HEADER IMAGE STREAM IS NULL");
+				
 			}
 
 		} catch (Exception ex) {
@@ -208,7 +208,7 @@ public class QuotationExportPDF {
 	}
 
 	private static float createTitleLine(PDPageContentStream contentStream, float currentY) throws IOException {
-		String titleText = "Quotation Report";
+		String titleText = "Requirement Report";
 		float pageWidth = 841.89f; // A4 Landscape Width
 
 		// Use your custom font configuration rules (Mapping iText Times Roman to
@@ -496,7 +496,7 @@ public class QuotationExportPDF {
 
 			cs.beginText();
 			cs.newLineAtOffset(leftMargin, yHolder[0]);
-			cs.showText("1. Quotation Summary");
+			cs.showText("1. Requirement Summary");
 			cs.endText();
 
 			yHolder[0] -= 20f;
@@ -597,7 +597,7 @@ public class QuotationExportPDF {
 	private static void drawDepartmentTableHeader(PDPageContentStream cs, float leftMargin, float y, float rowHeight,
 			float[] widths) throws IOException {
 
-		String[] headers = { "S.No", "Academic Year", "Department", "Room(Purpose of Room)", "Quotation No.", "Total Amount" };
+		String[] headers = { "S.No", "Academic Year", "Department", "Room(Purpose of Room)", "Requirement No.", "Total Amount" };
 
 		float x = leftMargin;
 

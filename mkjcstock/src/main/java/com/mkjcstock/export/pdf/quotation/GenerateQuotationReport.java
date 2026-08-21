@@ -44,7 +44,7 @@ public class GenerateQuotationReport extends HttpServlet {
         String endDate = request.getParameter("enddate");
 
         String fileName =
-                "Quotation_Report_"
+                "Requirement_Report_"
                         + System.currentTimeMillis()
                         + ".pdf";
 
@@ -57,7 +57,7 @@ public class GenerateQuotationReport extends HttpServlet {
                      getServletContext()
                              .getResourceAsStream(imgpath)) {
 
-            System.out.println("Image Stream = " + imgStream);
+			/* System.out.println("Image Stream = " + imgStream); */
 
             if (imgStream == null) {
                 throw new RuntimeException(

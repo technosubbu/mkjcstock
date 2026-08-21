@@ -13,6 +13,7 @@ import org.apache.logging.log4j.Logger;
 
 import com.mkjcstock.bean.invoice.InvoiceBean;
 import com.mkjcstock.dao.connection.basedao.BaseDAO;
+import com.mkjcstock.utility.date.dateconversion.DateConverter;
 
 public class InvoiceDao extends BaseDAO  {
 
@@ -655,11 +656,9 @@ public class InvoiceDao extends BaseDAO  {
 	}
 	
 	public List<InvoiceBean> getVendorInvoiceDetails(Connection con, InvoiceBean bb) {
-
 		PreparedStatement ps = null;
 		ResultSet rs = null;
 		List<InvoiceBean> baseClasses = new ArrayList<>();
-
 		StringBuilder sqlBuilder = new StringBuilder(
 				"SELECT vi.vdrinvid AS vdrinvid,vi.invid AS vi_invid, vi.qureid AS vi_qureid,vi.invno AS invno, "
 				+ "vi.invdate AS invdate,vi.invqty AS invqty,vi.grandtotamt AS grandtotamt, "
@@ -677,13 +676,14 @@ public class InvoiceDao extends BaseDAO  {
 				+ "qr.totalamount AS quotationtotalamount,a.acadid AS acadid,a.academicyear AS academicyear, "
 				+ "dt.depid AS depid,dt.depcode AS depcode, dt.departmentname AS departmentname, "
 				+ "sup.userid AS userid,sup.staffname AS staffname,sup.type AS usertype,sup.photo AS userphoto, "
-				+ "sup.emailid AS useremailid,sup.username AS username FROM vdrinvinfos AS vi "
+				+ "sup.emailid AS useremailid,sup.username AS username,ifa.invoiceno as mkjcinvoiceno from vdrinvinfos AS vi "
 				+ "INNER JOIN invoicedetails AS id ON id.invid = vi.invid "
 				+ "INNER JOIN vendorprofile AS vp ON vp.vdrid = id.vdrid "
 				+ "INNER JOIN quotationregister AS qr ON qr.qureid = vi.qureid "
 				+ "INNER JOIN academicyear AS a ON a.acadid = id.acadid "
 				+ "INNER JOIN departmenttype AS dt ON dt.depid = id.depid "
-				+ "LEFT JOIN stockuserprofiles AS sup ON sup.username = vi.username");
+				+ "LEFT JOIN stockuserprofiles AS sup ON sup.username = vi.username "
+				+ "left join invfileattach as ifa on ifa.qureid=qr.qureid ");
 
 		List<String> conditions = new ArrayList<>();
 		List<Object> parameters = new ArrayList<>();
@@ -694,65 +694,59 @@ public class InvoiceDao extends BaseDAO  {
 				conditions.add("id.acadid = ?");
 				parameters.add(bb.getAcadid());
 			}
-
 			if (bb.getDepid() != null && !bb.getDepid().isEmpty()) {
 				conditions.add("id.depid = ?");
 				parameters.add(bb.getDepid());
 			}
-
 			if (bb.getQureid() != null && !bb.getQureid().isEmpty()) {
 				conditions.add("vi.qureid = ?");
 				parameters.add(bb.getQureid());
 			}
-
 			if (bb.getVdrid() != null && !bb.getVdrid().isEmpty()) {
 				conditions.add("id.vdrid = ?");
 				parameters.add(bb.getVdrid());
 			}
-
 			if (bb.getInvid() != null && !bb.getInvid().isEmpty()) {
 				conditions.add("vi.invid = ?");
 				parameters.add(bb.getInvid());
 			}
-
 			if (bb.getInvoiceno() != null && !bb.getInvoiceno().isEmpty()) {
 				conditions.add("vi.invno = ?");
 				parameters.add(bb.getInvoiceno());
 			}
-
 			if (bb.getUsername() != null && !bb.getUsername().isEmpty()) {
 				conditions.add("vi.username = ?");
 				parameters.add(bb.getUsername());
 			}
+			if (bb.getStartdate() != null && !bb.getStartdate().trim().isEmpty()
+			        && bb.getEnddate() != null && !bb.getEnddate().trim().isEmpty()) {
+			    conditions.add("vi.invdate BETWEEN ? AND ?");
+			    parameters.add(bb.getStartdate());
+			    parameters.add(bb.getEnddate());
+			}
 		}
-
 		if (!conditions.isEmpty()) {
 			sqlBuilder.append(" WHERE ")
 					  .append(String.join(" AND ", conditions));
 		}
-
 		sqlBuilder.append(" ORDER BY vi.vdrinvid DESC ");
-
 		try {
-
 			ps = con.prepareStatement(sqlBuilder.toString());
-
 			for (int i = 0; i < parameters.size(); i++) {
 				ps.setObject(i + 1, parameters.get(i));
 			}
-
 			rs = ps.executeQuery();
-
 			while (rs.next()) {
-
 				InvoiceBean currentBb = new InvoiceBean();
-
 				// vdrinvinfos
 				currentBb.setVdrinvid(rs.getString("vdrinvid"));
 				currentBb.setInvid(rs.getString("vi_invid"));
 				currentBb.setQureid(rs.getString("vi_qureid"));
 				currentBb.setInvoiceno(rs.getString("invno"));
 				currentBb.setInvoicedate(rs.getString("invdate"));
+				String getdate=currentBb.getInvoicedate();
+				String outputdate=DateConverter.convertDateFormat(getdate);
+				currentBb.setInvoicedate(outputdate);
 				currentBb.setInvqty(rs.getString("invqty"));
 				currentBb.setGrdtotalamt(rs.getString("grandtotamt"));
 				currentBb.setUsername(rs.getString("vi_username"));
@@ -790,8 +784,10 @@ public class InvoiceDao extends BaseDAO  {
 				currentBb.setQuotationno(rs.getString("quotationno"));
 				currentBb.setQuotationfilename(rs.getString("quotationfilename"));
 				currentBb.setQuotationdate(rs.getString("quotationdate"));
-				currentBb.setQuotationtotalamount(
-						rs.getString("quotationtotalamount"));
+				String quotedate=currentBb.getQuotationdate();
+				String getquotedate=DateConverter.convertDateFormat(quotedate);
+				currentBb.setQuotationdate(getquotedate);
+				currentBb.setQuotationtotalamount(rs.getString("quotationtotalamount"));
 
 				// academicyear
 				currentBb.setAcadid(rs.getString("acadid"));
@@ -808,21 +804,16 @@ public class InvoiceDao extends BaseDAO  {
 				currentBb.setUsertype(rs.getString("usertype"));
 				currentBb.setUserphoto(rs.getString("userphoto"));
 				currentBb.setUseremailid(rs.getString("useremailid"));
-
+				currentBb.setMkjcinvoiceno(rs.getString("mkjcinvoiceno"));
 				baseClasses.add(currentBb);
 			}
-
 		} catch (SQLException e) {
-
 			log.error("Error retrieving vendor invoice details: "
 					+ e.getMessage());
-
 		} finally {
-
 			close(rs);
 			close(ps);
 		}
-
 		return baseClasses;
 	}
 	

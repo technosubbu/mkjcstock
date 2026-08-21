@@ -38,8 +38,49 @@ public class IncomExpendSettingsBean
 	private String propertyvalue;
 	private String brandname;
 	private String brandvalue;
-	
-		
+	private String vehicletype;
+	private String gst;
+	private String unit;
+	private String quantity;
+	private String grandtotalamount;
+	private String weight;
+			
+	public String getVehicletype() {
+		return vehicletype;
+	}
+	public void setVehicletype(String vehicletype) {
+		this.vehicletype = vehicletype;
+	}
+	public String getGst() {
+		return gst;
+	}
+	public void setGst(String gst) {
+		this.gst = gst;
+	}
+	public String getUnit() {
+		return unit;
+	}
+	public void setUnit(String unit) {
+		this.unit = unit;
+	}
+	public String getQuantity() {
+		return quantity;
+	}
+	public void setQuantity(String quantity) {
+		this.quantity = quantity;
+	}
+	public String getGrandtotalamount() {
+		return grandtotalamount;
+	}
+	public void setGrandtotalamount(String grandtotalamount) {
+		this.grandtotalamount = grandtotalamount;
+	}
+	public String getWeight() {
+		return weight;
+	}
+	public void setWeight(String weight) {
+		this.weight = weight;
+	}
 	public String getMkjcinvoiceno() {
 		return mkjcinvoiceno;
 	}

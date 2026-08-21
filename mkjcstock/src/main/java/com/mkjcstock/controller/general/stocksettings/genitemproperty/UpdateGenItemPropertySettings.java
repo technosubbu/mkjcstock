@@ -34,7 +34,7 @@ public class UpdateGenItemPropertySettings extends HttpServlet {
     	try{
     		
         String a = request.getParameter("gitpid");
-        String b = request.getParameter("propertyname");
+        String b = request.getParameter("appropriatetyname");
         String d = request.getParameter("udescription");
         String e = request.getParameter("usta1");
 
@@ -42,7 +42,7 @@ public class UpdateGenItemPropertySettings extends HttpServlet {
         bean.setPropertyname(b);
         bean.setDescription(d);
         bean.setStatus(e);
-
+        
         boolean updateSuccess= propertyService.updateGenericItemProperty(bean);
 
         if (updateSuccess) {

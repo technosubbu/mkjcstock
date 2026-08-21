@@ -50,15 +50,19 @@ String updatemessage=request.getParameter("updatemess");
 successMessage = (String) session.getAttribute("successMessage");
 errorMessage = (String) session.getAttribute("errorMessage");
 getdelmessage = (String) session.getAttribute("delmessage");
+%>
 
-if (successMessage !=null) {
-	message = successMessage;
-	session.removeAttribute("successMessage");
-}
-if (errorMessage !=null) {
-	errormessage = errorMessage;
-	session.removeAttribute("errorMessage");
-}
+<!-- Append this inside academicyear.jsp -->
+<% if (session.getAttribute("successMessage") != null) { %>
+    <input type="hidden" id="serverSuccessMessage" value="<%= session.getAttribute("successMessage") %>">
+    <% session.removeAttribute("successMessage"); %>
+<% } %>
+
+<% if (session.getAttribute("errorMessage") != null) { %>
+    <input type="hidden" id="serverErrorMessage" value="<%= session.getAttribute("errorMessage") %>">
+    <% session.removeAttribute("errorMessage"); %>
+<% } %>
+<%
 
 if (getdelmessage !=null) {
 	delmessage = getdelmessage;

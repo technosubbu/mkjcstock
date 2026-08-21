@@ -46,7 +46,7 @@ public class UpdatVendorPriceListStatus extends HttpServlet {
 	protected void doPost(HttpServletRequest request, HttpServletResponse response)
 			throws ServletException, IOException {
 		QuotationPreparationService service = new QuotationPreparationService();
-		String jspPath = "/WEB-INF/portal/qutegrandtotamtenter.jsp";
+		String jspPath = "/WEB-INF/portal/quotepricelistcompare.jsp";
 		RequestDispatcher dispatcher = request.getRequestDispatcher(jspPath);
 		HttpSession session = request.getSession(false);
 		String username = session != null ? (String) session.getAttribute("username") : "Unknown User";

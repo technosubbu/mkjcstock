@@ -346,8 +346,28 @@ rotate(
             </ul>
               </li>  -->
 
+<li class="nav-item">
+    <a href="#" class="nav-link"
+       style="background: #1e3934; font-weight: bold; color: white;">
+        <i class="fas fa-tachometer-alt nav-icon"></i>
+        <p>
+            DASHBOARD <i class="right fas fa-angle-left"></i>
+        </p>
+    </a>
+
+    <ul class="nav nav-treeview">
+        <li class="nav-item" id="dashbordpag">
+            <a href="#" class="nav-link">
+                <i class="far fa-circle nav-icon"></i>
+                <p>GENERAL</p>
+            </a>
+        </li>
+
+         </ul>
+</li>
+
 						<li class="nav-item"><a href="#" class="nav-link"
-							style="background: #1e3934; font-weight: bold; color: white;">
+							style="background: #5b8c84; font-weight: bold; color: white;">
 								<i class="fas fa-wrench nav-icon"></i>
 								<p>
 									SETTINGS <i class="fas fa-angle-left right "></i>
@@ -362,10 +382,9 @@ rotate(
 										<p>
 											BASE <i class="nav-icon fas fa-angle-left right"></i>
 										</p>
-								</a>
+										</a>
 
 									<ul class="nav nav-treeview">
-
 										<li class="nav-item" id="academicyear"><a href="#"
 											class="nav-link"> <i class="far fa-circle nav-icon"></i>
 												<p>ACADEMIC YEAR</p>
@@ -471,7 +490,7 @@ rotate(
 							</ul></li>
 
 						<li class="nav-item"><a href="#" class="nav-link"
-							style="background: #5b8c84; font-weight: bold; color: white;">
+							style="background: #1e3934; font-weight: bold; color: white;">
 								<i class="fas fa-tachometer-alt nav-icon"></i>
 								<p>
 									QUOTATION <i class="right fas fa-angle-left"></i>
@@ -496,30 +515,60 @@ rotate(
 
 								<li class="nav-item" id="pricelistcompare"><a href="#"
 									class="nav-link"> <i class="far fa-circle nav-icon"></i>
-										<p>COMPARISION</p>
+										<p>COMPARISON</p>
 								</a></li>
 							</ul></li>
 
-						<li class="nav-item"><a href="#" class="nav-link"
-							style="background: #1e3934; font-weight: bold; color: white;">
-								<i class="fas fa-tachometer-alt nav-icon"></i>
-								<p>
-									INVOICE <i class="right fas fa-angle-left"></i>
-								</p>
-						</a>
+<li class="nav-item">
+    <a href="#" class="nav-link"
+       style="background: #5b8c84; font-weight: bold; color: white;">
+        <i class="fas fa-tachometer-alt nav-icon"></i>
+        <p>
+            INVOICE <i class="right fas fa-angle-left"></i>
+        </p>
+    </a>
 
-							<ul class="nav nav-treeview">
-								<li class="nav-item" id="invoicuplod"><a href="#"
-									class="nav-link"> <i class="far fa-circle nav-icon"></i>
-										<p>UPLOAD INVOICE</p>
-								</a></li>
+    <ul class="nav nav-treeview">
 
-								<li class="nav-item" id="invoicereport"><a href="#"
-									class="nav-link"> <i class="far fa-circle nav-icon"></i>
-										<p>REPORT</p>
-								</a></li>
+        <!-- UPLOAD INVOICE -->
+        <li class="nav-item" id="invoicuplod">
+            <a href="#" class="nav-link">
+                <i class="far fa-circle nav-icon"></i>
+                <p>UPLOAD INVOICE</p>
+            </a>
+        </li>
 
-							</ul></li>
+        <!-- REPORT -->
+        <li class="nav-item">
+            <a href="#" class="nav-link"
+               style="background: #557a95; font-weight: bold; color: #F5F5F5;">
+                <i class="fas fa-hand-holding-usd nav-icon"></i>
+                <p>
+                    REPORT
+                    <i class="nav-icon fas fa-angle-left right"></i>
+                </p>
+            </a>
+
+            <ul class="nav nav-treeview">
+                <!-- Invoice Report -->
+                <li class="nav-item" id="invoicereport">
+                    <a href="#" class="nav-link">
+                        <i class="far fa-circle nav-icon"></i>
+                        <p>Invoice Summary</p>
+                    </a>
+                </li>
+
+                <!-- Site Settings -->
+                <li class="nav-item" id="datewiseinvoicereport">
+                    <a href="#" class="nav-link">
+                        <i class="far fa-circle nav-icon"></i>
+                        <p>Date Wise</p>
+                    </a>
+                </li>
+            </ul>
+        </li>
+    </ul>
+</li>
 					</ul>
 				</nav>
 				<!-- /.sidebar-menu -->
@@ -566,15 +615,11 @@ rotate(
 			</div>
 		</div>
 
-
-
-
-
 		<footer class="main-footer">
-			<strong>Copyright &copy; 2026-2027 <a href="#">MKJC</a>.
+			<strong>Copyright &copy; 2026-2027 <a href="http://mkjc.in/">MKJC</a>.
 			</strong> All rights reserved.
 			<div class="float-right d-none d-sm-inline-block">
-				<b>Version</b> 0.0.1
+				<b>Version</b> 0.2.1 (Alpha)
 			</div>
 
 		</footer>

@@ -402,13 +402,3 @@ public class GetDetailsFrmVdrInvoice extends HttpServlet {
 	 * return m.find() ? m.group(1) : "0"; }
 	 */
 }
-/*
- * Generate a complete enterprise-grade GetDetailsFrmVdrInvoice.java(single
- * downloadable Java file) using Jakarta Servlet,PDFBox 3. x,Tess4J, Log4j2.
- * Keep the same servlet
- * 
- * mapping (/GetDetailsFrmVdrInvoice), same request parameters (itemName,
- * fileName), same JSON response (found, hsn, qty, rate, disc, amount), optimize
- * OCR memory usage, improve regex extraction, use helper methods, and keep it
- * fully compatible with my existing jQuery client.
- */

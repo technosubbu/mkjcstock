@@ -57,7 +57,6 @@ username varchar(300),createdat datetime,
 foreign key(genitemid) references genericitem(genitemid),
 foreign key(depid) references departmenttype(depid));
 
-//
 create table vendorprofile(vdrid int(8)primary key auto_increment not null,builogo varchar(200),
 businessname varchar(300),ownername varchar(40),address varchar(300),emailid varchar(300),
 gstno varchar(60),pancard varchar(20),contactno varchar(40),contactperson varchar(40),
@@ -142,10 +141,11 @@ category varchar(300), description varchar(300), status varchar(100),username va
 createdat datetime);
 
 create table invoiceexpenses(invexid int(8)primary key auto_increment not null, acadid int(3),depid int(3),
-qureid int(3),invfaid int(8),inexid int(8),expensecategory varchar(300),expensamt double(19,2),
+qureid int(3),invfaid int(8),inexid int(8),expensecategory varchar(300),vehicletype varchar(300),gst double(19,2),
+filename varchar(300),unit varchar(80),quantity double(19,2),totalamount double(19,2),weight varchar(100),
 description varchar(300),status varchar(100),username varchar(100),createdat datetime,
-foreign key(acadid) references academicyear(acadid), 
-foreign key(depid) references departmenttype(depid),foreign key(qureid) references quotationregister(qureid),
+foreign key(acadid) references academicyear(acadid), foreign key(depid) references departmenttype(depid),
+foreign key(qureid) references quotationregister(qureid),
 foreign key(invfaid) references invfileattach(invfaid),foreign key(inexid) references incexpensetngs(inexid));
 
 create table genitemmodelimages(itmmdlimgid int(8)primary key auto_increment not null, acadid int(3),depid int(3),
@@ -163,4 +163,6 @@ foreign key(acadid) references academicyear(acadid), foreign key(depid) referenc
 foreign key(qureid) references quotationregister(qureid),foreign key(vdrinvid) references vdrinvinfos(vdrinvid),
 foreign key(genitemid) references genericitem(genitemid),foreign key(invid) references invoicedetails(invid));
 
+//
 
+drop invoiceexpenses this table and recreate that

@@ -134,7 +134,7 @@
 		<div class="col-12">
 			<div class="card">
 				<div class="card-header">
-					<h3 class="card-title">Quotation Register</h3>
+					<h3 class="card-title">Requirement Register</h3>
 
 					<!-- <div class="card-tools">
 <div class="col" id="adddept">
@@ -192,7 +192,7 @@
 				<form class="adddepartment" name="adddepartment" method="post"
 					action="">
 					<div class="modal-header">
-						<h4 class="modal-title">Add Quotation Register</h4>
+						<h4 class="modal-title">Add Requirement</h4>
 						<button type="button" class="close" data-dismiss="modal"
 							aria-label="Close">
 							<span aria-hidden="true">&times;</span>
@@ -254,7 +254,7 @@
 						</div>
 
 						<div class="form-group p-0 gquoteno">
-							<label for="gquoteno">Quotation Number</label> <input type="text"
+							<label for="gquoteno">Requirement Number</label> <input type="text"
 								class="form-control" id="gquoteno" name="gquoteno"
 								style="font-weight: bold; color: red; font-size: 24px;" readonly
 								value="">
@@ -418,7 +418,7 @@
 						<th>ACA. YEAR</th>
 						<th>DEPARTMENT</th>
 						<th>ROOM (Room Purpose)</th>
-						<th>QUOTATION NO</th>
+						<th>REQUIREMENT NO</th>
 						<th>TOTAL AMOUNT</th>
 						<th>ACTION</th>
 					</tr>
@@ -527,7 +527,7 @@
 				<form class="updatedepartment" name="updatedepartment" method="post"
 					action="">
 					<div class="modal-header">
-						<h4 class="modal-title">Update Quotation Information</h4>
+						<h4 class="modal-title">Update Requirement Information</h4>
 						<button type="button" class="close" data-dismiss="modal"
 							aria-label="Close">
 							<span aria-hidden="true">&times;</span>

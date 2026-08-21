@@ -39,10 +39,16 @@ public class InvoiceReportExcel extends HttpServlet {
     	String qureid = request.getParameter("qureid");
 		String acadid = request.getParameter("acadid");
 		String depid = request.getParameter("depid");
-
+		String vdrid = request.getParameter("vdrid");
+		String startdate=request.getParameter("startdate");
+		String enddate=request.getParameter("enddate");
+		
 		beanValue.setQureid(qureid);
 		beanValue.setAcadid(acadid);
 		beanValue.setDepid(depid);
+		beanValue.setVdrid(vdrid);
+		beanValue.setStartdate(startdate);
+		beanValue.setEnddate(enddate);
 		
         String filename = "Vendor_Invoice_Report_Summary" + System.currentTimeMillis() + ".xlsx";
         response.setContentType("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
@@ -113,7 +119,7 @@ public class InvoiceReportExcel extends HttpServlet {
             // ===== Subtitle =====
             XSSFRow subTitleRow = sheet.createRow(rowNum++);
             XSSFCell subTitleCell = subTitleRow.createCell(1);
-            subTitleCell.setCellValue("Academic Year Summary");
+            subTitleCell.setCellValue("Vendor Invoice Summary");
             subTitleCell.setCellStyle(subTitleStyle);
             sheet.addMergedRegion(new org.apache.poi.ss.util.CellRangeAddress(1, 1, 1, 10));
 
@@ -200,7 +206,7 @@ public class InvoiceReportExcel extends HttpServlet {
                 cell5.setCellStyle(normalStyle);
                 
                 XSSFCell cell6 = row.createCell(6);
-                cell6.setCellValue(bean.getMkjcInvoiceno);
+                cell6.setCellValue(bean.getMkjcinvoiceno());
                 cell6.setCellStyle(normalStyle);
                 
                 XSSFCell cell7 = row.createCell(7);
@@ -208,7 +214,7 @@ public class InvoiceReportExcel extends HttpServlet {
                 cell7.setCellStyle(normalStyle);
                 
                 XSSFCell cell8 = row.createCell(8);
-                cell8.setCellValue(bean.getVendorInvoiceno);
+                cell8.setCellValue(bean.getInvoiceno());
                 cell8.setCellStyle(normalStyle);
                 
                 XSSFCell cell9 = row.createCell(9);
@@ -224,7 +230,7 @@ public class InvoiceReportExcel extends HttpServlet {
                 cell11.setCellStyle(normalStyle);
                 
                 XSSFCell cell12 = row.createCell(12);
-                cell12.setCellValue(bean.getQuantity());
+                cell12.setCellValue(bean.getQuantity()+" "+bean.getUnit());
                 cell12.setCellStyle(normalStyle);
                 
                 XSSFCell cell13 = row.createCell(13);
@@ -236,9 +242,6 @@ public class InvoiceReportExcel extends HttpServlet {
                 cell14.setCellStyle(normalStyle);
                 
             }
-
-           
-
             // Freeze header
             sheet.createFreezePane(1, 7);
 

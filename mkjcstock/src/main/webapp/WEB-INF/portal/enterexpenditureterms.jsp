@@ -372,7 +372,7 @@ table {
 		</div> -->
 	</div>
 
-<div class="row">
+	<div class="row">
 		<div class="col-12">
 			<div class="card card-default">
 				<div class="card-header">
@@ -384,57 +384,54 @@ table {
 					<div class="row">
 						<div class="col-3">
 							<div class="form-group">
-								<label for="imkjcinvno">MKJC Inv. No. </label> 
-								<input class="form-control" type="text" name="imkjcinvno" 
-									style="color:#4169E1;font-weight: bold;font-size:20px;" readonly
-									id="imkjcinvno" value="">
+								<label for="imkjcinvno">MKJC Inv. No. </label> <input
+									class="form-control" type="text" name="imkjcinvno"
+									style="color: #4169E1; font-weight: bold; font-size: 20px;"
+									readonly id="imkjcinvno" value="">
 							</div>
 						</div>
-						
+
 						<div class="col-7">
 							<div class="form-group">
-								<label for="ivdrbusname">Business Name (Vendor)</label> 
-								<input class="form-control" type="text" name="ivdrbusname"
-									style="color:#4169E1;font-weight: bold;font-size:20px;" readonly
-									id="ivdrbusname" value="">
+								<label for="ivdrbusname">Business Name (Vendor)</label> <input
+									class="form-control" type="text" name="ivdrbusname"
+									style="color: #4169E1; font-weight: bold; font-size: 20px;"
+									readonly id="ivdrbusname" value="">
 							</div>
 						</div>
-						
+
 						<div class="col-2">
 							<div class="form-group">
-								<label for="iinvdate">Vendor Invoice Date</label> 
-								<input class="form-control" type="text" name="iinvdate" 
-									style="color:#4169E1;font-weight: bold;font-size:20px;"
-									 readonly
-									id="iinvdate" value="">
+								<label for="iinvdate">Vendor Invoice Date</label> <input
+									class="form-control" type="text" name="iinvdate"
+									style="color: #4169E1; font-weight: bold; font-size: 20px;"
+									readonly id="iinvdate" value="">
 							</div>
 						</div>
-						</div>
-						<div class="row">
+					</div>
+					<div class="row">
 						<div class="col-4">
 							<div class="form-group">
-								<label for="ivdrinvno">Vendor Invoice No. </label> 
-								<input class="form-control" type="text" name="ivdrinvno" 
-									style="color:#4169E1;font-weight: bold;font-size:20px;" readonly
-									id="ivdrinvno" value="">
-							</div>
-						</div>
-						<div class="col-4">
-							<div class="form-group">
-								<label for="ivdrtotamt">Grand Total Amount</label> 
-								<input class="form-control" type="text" name="ivdrtotamt" 
-									style="color:#4169E1;font-weight: bold;font-size:20px;"
-									readonly
-									id="ivdrtotamt" value="">
+								<label for="ivdrinvno">Vendor Invoice No. </label> <input
+									class="form-control" type="text" name="ivdrinvno"
+									style="color: #4169E1; font-weight: bold; font-size: 20px;"
+									readonly id="ivdrinvno" value="">
 							</div>
 						</div>
 						<div class="col-4">
 							<div class="form-group">
-								<label for="ivdrtotqty">Invoice Total Quantity</label> 
-								<input class="form-control" type="text" name="ivdrtotqty" 
-									style="color:#4169E1;font-weight: bold;font-size:20px;"
-									 readonly
-									id="ivdrtotqty" value="">
+								<label for="ivdrtotamt">Grand Total Amount</label> <input
+									class="form-control" type="text" name="ivdrtotamt"
+									style="color: #4169E1; font-weight: bold; font-size: 20px;"
+									readonly id="ivdrtotamt" value="">
+							</div>
+						</div>
+						<div class="col-4">
+							<div class="form-group">
+								<label for="ivdrtotqty">Invoice Total Quantity</label> <input
+									class="form-control" type="text" name="ivdrtotqty"
+									style="color: #4169E1; font-weight: bold; font-size: 20px;"
+									readonly id="ivdrtotqty" value="">
 							</div>
 						</div>
 					</div>
@@ -461,7 +458,7 @@ table {
 								<div class="card card-outline card-info mb-0">
 									<div class="card-body p-2">
 										<input type="hidden" id="hiddeninvid" name="hiddeninvid"
-											val="">
+											value="">
 										<div class="row">
 											<div class="col-6">
 												<div class="form-group">
@@ -489,12 +486,51 @@ table {
 
 											<div class="col-6">
 												<div class="form-group">
-													<label for="examount">Amount <small
+													<label for="vechitype">Vehicle Type <small
+														class="text-muted">(Agency or Courier)</small></label> <input
+														type="text" class="form-control" id="vechitype"
+														name="vechitype" value="">
+												</div>
+											</div>
+										</div>
+
+										<div class="row">
+										
+											<div class="col-3">
+												<label for="exunitvalue">Unit <small
+													class="text-muted">(Carton, etc)</small></label> <input type="text"
+													class="form-control" maxlength="79"
+													title="Box or Carton etc..., or Enter what you see"
+													id="exunitvalue" name="exunitvalue" value="">
+											</div>
+											<div class="col-3">
+												<label for="exqty">Quantity</label> <input type="number"
+													class="form-control" min="0" title="Enter the quantity on numbers"
+													id="exqty" name="exqty" value="">
+											</div>
+											<div class="col-3">
+												<label for="exweight">Weight</label> <input type="text"
+													class="form-control" min="0" title="Enter the weight parameters here"
+													placeholder="100 kgs"
+													id="exweight" name="exweight" value="">
+											</div>
+											<div class="col-3">
+												<label for="exgst">GST</label> <input type="number"
+													class="form-control" title="Enter the GST percentage value on numbers" min="0"
+													id="exgst" name="exgst" value="" 
+													oninput="if(this.value.length > 3) this.value = this.value.slice(0, 3);">
+											</div>
+										</div>
+
+										<div class="row">
+											<div class="col-12">
+												<div class="form-group">
+													<label for="exgrdtotamt">Grand Total Amount<small
 														class="text-muted"> (Inclu. GST)</small></label>
 													<div class="input-group ">
-														<input type="number" class="form-control" id="examount"
-															min="1" max="100000" name="examount" placeholder="10000"
-															autocomplete="off" title="Enter Expense amount"
+														<input type="number" class="form-control" id="exgrdtotamt"
+															min="1" max="100000" name="exgrdtotamt" placeholder="10000"
+															autocomplete="off" title="Enter the grand total amount"
 															required="" value=""
 															oninput="if(this.value.length > 7) this.value = this.value.slice(0, 7);"
 															style="color: green; font-size: 15px; font-weight: bold;">
@@ -505,6 +541,24 @@ table {
 												</div>
 											</div>
 										</div>
+
+										<div class="row">
+											<div class="col-12">
+												<div class="form-group">
+													<label for="invexpns">UPLOAD DOCUMENT (PDF Only)<span>**</span></label>
+													<div class="input-group">
+														<input type="file" class="form-control pdf-only-input"
+															id="invexpns" name="invexpns" accept=".pdf" required>
+													</div>
+													<!-- Error message container -->
+													<div class="pdf-error-msg"
+														style="color: red; font-size: 14px; font-weight: bold; margin-top: 5px; display: none;">
+														Invalid file type! Please select a PDF file only.</div>
+												</div>
+											</div>
+										</div>
+
+
 
 										<div class="row">
 											<div class="col-12">

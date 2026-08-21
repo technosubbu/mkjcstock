@@ -46,8 +46,8 @@ public class DeleteQuotationRegisterSettings extends HttpServlet {
 
             // Basic validation: Check if any IDs were selected
             if (selectedIds == null || selectedIds.length == 0) {
-                log.warn("Controller: No Quotation are selected for deletion.");
-                request.getSession().setAttribute("delmessage", "Quotation cannot be empty.");
+                log.warn("Controller: No Requirement are selected for deletion.");
+                request.getSession().setAttribute("delmessage", "Requirement cannot be empty.");
                 // Forward immediately and return
                 request.getRequestDispatcher(jspPath).forward(request, response);
                 return;
@@ -65,16 +65,16 @@ public class DeleteQuotationRegisterSettings extends HttpServlet {
 
             // Determine message based on the service result
             if (overallDeletionSuccess) {
-                log.info("Controller: Quotation deleted successfully. IDs: " + idsToProcess);
-                request.getSession().setAttribute("delmessage", "Quotation deleted successfully.");
+                log.info("Controller: Requirement deleted successfully. IDs: " + idsToProcess);
+                request.getSession().setAttribute("delmessage", "Requirement deleted successfully.");
             } else {
-                log.warn("Controller: Some or all Quotation failed to delete. IDs: " + idsToProcess);
-                request.getSession().setAttribute("delmessage", "Quotation deletion failed.");
+                log.warn("Controller: Some or all Requirement failed to delete. IDs: " + idsToProcess);
+                request.getSession().setAttribute("delmessage", "Requirement deletion failed.");
             }
 
         } catch (Exception e) { // Catch any unexpected runtime exceptions
-            log.error("Controller: An unexpected error occurred during Quotation deletion: " + e.getMessage(), e);
-            request.getSession().setAttribute("delmessage", "Quotation unable to delete due to an error.");
+            log.error("Controller: An unexpected error occurred during Requirement deletion: " + e.getMessage(), e);
+            request.getSession().setAttribute("delmessage", "Requirement unable to delete due to an error.");
         } finally {
             // Always perform the forward here, and only here
             // This ensures that regardless of success or failure, the page is displayed
@@ -83,7 +83,7 @@ public class DeleteQuotationRegisterSettings extends HttpServlet {
             } catch (ServletException | IOException e) {
                 // Log this as a critical error, as the user won't get a proper response
                 log.fatal("FATAL ERROR: Failed to forward to JSP after "
-                		+ "Quotation deletion processing: " + e.getMessage(), e);
+                		+ "Requirement deletion processing: " + e.getMessage(), e);
             }
         }
     }

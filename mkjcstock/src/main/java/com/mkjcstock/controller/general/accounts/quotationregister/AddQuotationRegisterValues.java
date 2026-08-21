@@ -50,9 +50,7 @@ public class AddQuotationRegisterValues extends HttpServlet {
         String username = (sessionObj != null)
                 ? (String) sessionObj.getAttribute("username")
                 : "unknown";
-
         try {
-
             // ===== GET PARAMETERS =====
            String  acadid = request.getParameter("acadid");
             String depid = request.getParameter("depid");
@@ -70,7 +68,7 @@ public class AddQuotationRegisterValues extends HttpServlet {
             String status = "submitted";
 
             if (quotano == null || quotano.trim().isEmpty()) {
-                request.getSession().setAttribute("errorMessage", "Quotation Number is missing.");
+                request.getSession().setAttribute("errorMessage", "Requirement Number is missing.");
                 dispatcher.forward(request, response);
                 return;
             }
@@ -106,8 +104,7 @@ public class AddQuotationRegisterValues extends HttpServlet {
                 rpid = beanRValue.get(0).getRpid();
             }
             quoteBean.setRpid(rpid);
-            
-            
+                        
             // ===== FILE UPLOAD =====
             Part filePart = request.getPart("file");
 
@@ -134,9 +131,7 @@ public class AddQuotationRegisterValues extends HttpServlet {
 
             File saveFile = new File(uploadDir, fileName);
             filePart.write(saveFile.getAbsolutePath());
-
             log.info("File uploaded: " + saveFile.getAbsolutePath());
-
             quoteBean.setFilename(fileName);
 
             // ===== SAVE TO DB =====
@@ -145,10 +140,10 @@ public class AddQuotationRegisterValues extends HttpServlet {
             System.out.println("after saved "+result.getQureid());
             if (result != null && result.getQureid() != null) {
                 request.getSession().setAttribute("successMessage",
-                        "Quotation has been submitted successfully!");
+                        "Requirement has been submitted successfully!");
             } else {
                 request.getSession().setAttribute("errorMessage",
-                        "Failed to submit a Quotation.");
+                        "Failed to submit a Requirement.");
             }
 
             dispatcher.forward(request, response);

@@ -267,10 +267,10 @@ table {
 					<h3 class="card-title">
 						<b>Vendor's Invoice Report</b>
 					</h3>
-					
-					
-					
-			 	</div>
+
+
+
+				</div>
 			</div>
 		</div>
 
@@ -353,7 +353,7 @@ table {
 
 									<div class="col-4">
 										<label for="prllvendorlist">Vendor List</label> <select
-											class="form-control getvdrphotodetails" id="prllvendorlist"
+											class="form-control" id="prllvendorlist"
 											name="prllvendorlist" required>
 											<option value="">Select Any One</option>
 											<%
@@ -386,22 +386,50 @@ table {
 								<div class="card-header">
 									<b>Invoice General Details</b>
 								</div>
-								<div class="card-body">
 
+								<div class="card-body">
 									<div class="row">
 										<div class="col-3">
-    								<button type="button" class="btn btn-light" id="downAcaYearExcel">
-                    				<i class="fas fa-file-excel"></i>Academic Year wise</button>
-				</div>
-				
+											<button type="button" class="btn btn-light"
+												id="downAcaYearExcelInvDetls">
+												<i class="fas fa-file-excel"></i>&nbsp;Academic Year wise
+											</button>
+										</div>
+
+										<div class="col-3">
+											<button type="button" class="btn btn-light"
+												id="downdepwiseexclinvdls">
+												<i class="fas fa-file-excel"></i>&nbsp;Department wise
+											</button>
+										</div>
+
+										<div class="col-3">
+											<button type="button" class="btn btn-light"
+												id="downqutenowiexclinvdls">
+												<i class="fas fa-file-excel"></i>&nbsp;Quotation No wise
+											</button>
+										</div>
+
+										<div class="col-3">
+											<div class="btn-group" role="group"
+												aria-label="Vendor wise Reports">
+												<button type="button" class="btn btn-light" id="downallvdrexclinvdls"><i class="fas fa-file-excel"></i>&nbsp;All the Invoices</button>
+												<button type="button" class="btn btn-light" id="downfiltrvdrexclinvdls"><i class="fas fa-file-excel"></i>&nbsp;Filter applied</button>
+												
+											</div>
+										</div>
+
 									</div>
+									
+									
 								</div>
+
 							</div>
 						</div>
 
-						
+
 					</div>
-				
+
 				</div>
 
 				<!-- <div class="card-footer justify-content-between">
@@ -415,7 +443,7 @@ table {
 
 	</div>
 
-	
+
 	<%
 	} else {
 

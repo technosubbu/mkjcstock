@@ -58,7 +58,7 @@ public class UpdateQuoteAttachFile extends HttpServlet {
             
             // CRITICAL FIX: Block file upload if database records are missing
             if (beanValue == null || beanValue.isEmpty() || beanValue.get(0) == null) {
-                request.getSession().setAttribute("errorMessage", "Quotation details not found.");
+                request.getSession().setAttribute("errorMessage", "Requirement details not found.");
                 dispatcher.forward(request, response);
                 return;
             }
@@ -69,7 +69,7 @@ public class UpdateQuoteAttachFile extends HttpServlet {
             System.out.println("depcode "+depcode+" quotationNo "+quotationNo);
             // Additional safety validation
             if (depcode == null || quotationNo == null) {
-                request.getSession().setAttribute("errorMessage", "Invalid department or quotation reference.");
+                request.getSession().setAttribute("errorMessage", "Invalid department or Requirement reference.");
                 dispatcher.forward(request, response);
                 return;
             }

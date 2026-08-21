@@ -61,6 +61,9 @@ private String useremailid;
 private String quotationfilename;
 private String quotationdate;
 private String quotationtotalamount;
+private String mkjcinvoiceno;
+private String startdate;
+private String enddate;
 
 public String getQupreid() {
 	return qupreid;
@@ -417,5 +420,22 @@ public String getQuotationtotalamount() {
 public void setQuotationtotalamount(String quotationtotalamount) {
 	this.quotationtotalamount = quotationtotalamount;
 }
-
+public String getMkjcinvoiceno() {
+	return mkjcinvoiceno;
+}
+public void setMkjcinvoiceno(String mkjcinvoiceno) {
+	this.mkjcinvoiceno = mkjcinvoiceno;
+}
+public String getStartdate() {
+	return startdate;
+}
+public void setStartdate(String startdate) {
+	this.startdate = startdate;
+}
+public String getEnddate() {
+	return enddate;
+}
+public void setEnddate(String enddate) {
+	this.enddate = enddate;
+}
 }

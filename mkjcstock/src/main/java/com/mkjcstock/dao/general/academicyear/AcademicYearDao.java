@@ -389,9 +389,7 @@ public class AcademicYearDao {
 
 			        return deletionSuccessful; // Return the final status
 			    }
-								
-				
-				
+						
 				
 				public int getActiveDepartmentCount(AcademicYearBean tb)
 				{
@@ -409,7 +407,7 @@ public class AcademicYearDao {
 									{
 										i=Integer.parseInt(rs2.getString(1));
 									}
-					} catch (SQLException e) {
+						} catch (SQLException e) {
 									e.printStackTrace();
 					}
 					finally{

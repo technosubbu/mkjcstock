@@ -31,7 +31,7 @@ public class DBConnection {
         try {
             Properties props = new Properties();
 
-            // Load db.properties from classpath
+            
             try (InputStream input = DBConnection.class.getClassLoader().getResourceAsStream("database.properties")) {
                 if (input == null) {
                     throw new RuntimeException("db.properties file not found in classpath");

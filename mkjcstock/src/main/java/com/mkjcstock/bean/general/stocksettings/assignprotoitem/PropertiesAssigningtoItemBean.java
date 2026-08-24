@@ -21,6 +21,7 @@ private String status;
 private String propertyvalue;
 private String qupripid;
 private String qureid;
+private String qupreid;
 
 public String getQureid() {
 	return qureid;
@@ -135,6 +136,12 @@ public String getIadpid() {
 }
 public void setIadpid(String iadpid) {
 	this.iadpid = iadpid;
+}
+public String getQupreid() {
+	return qupreid;
+}
+public void setQupreid(String qupreid) {
+	this.qupreid = qupreid;
 }
 
 }

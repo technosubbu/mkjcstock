@@ -321,7 +321,7 @@ public class PropertiesSetupItemDao {
 	public List<PropertiesAssigningtoItemBean> getIndiGenItemProperties(PropertiesAssigningtoItemBean bb) {
 		
 		String genitemid= bb.getGenitemid();
-		System.out.println("thsi is dao Generic item id is "+genitemid);
+		//System.out.println("thsi is dao Generic item id is "+genitemid);
 		List<PropertiesAssigningtoItemBean> baseClasses = new ArrayList<>();
 		
 		/*StringBuilder sqlBuilder = new StringBuilder("select ps.prosid,gp.gitpid,gp.propertyname,"
@@ -334,8 +334,7 @@ public class PropertiesSetupItemDao {
 				+ "from quoteprepitemprop as qpp" + 
 		" inner join genericitem as gi on gi.genitemid=qpp.genitemid "+
 		" inner join genericitemproperties as gp on gp.gitpid=qpp.gitpid where gp.propertyname!='photo'");
-		
-		
+			
 		List<String> conditions = new ArrayList<>();
 		List<Object> parameters = new ArrayList<>();
 		if (bb != null) {
@@ -343,6 +342,11 @@ public class PropertiesSetupItemDao {
 				if (bb.getGenitemid() != null && !bb.getGenitemid().isEmpty()) {
 					conditions.add("qpp.genitemid = ?");
 					parameters.add(bb.getGenitemid());
+				}
+				
+				if (bb.getQupreid() != null && !bb.getQupreid().isEmpty()) {
+					conditions.add("qpp.qupre = ?");
+					parameters.add(bb.getQupreid());
 				}
 		}
 		if (!conditions.isEmpty()) {
@@ -375,5 +379,7 @@ public class PropertiesSetupItemDao {
 		}
 		return baseClasses;
 	}
+	
+
 	
 }

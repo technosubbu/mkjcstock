@@ -1456,13 +1456,13 @@
     
    <servlet>
     <description></description>
-    <display-name>GetVdrPDFInvoiceDetails</display-name>
-    <servlet-name>GetVdrPDFInvoiceDetails</servlet-name>
-    <servlet-class>com.mkjcstock.utility.pdffileprocessor.invoicereader.GetVdrPDFInvoiceDetails</servlet-class>
+    <display-name>GetDetailsFrmVdrInvoice</display-name>
+    <servlet-name>GetDetailsFrmVdrInvoice</servlet-name>
+    <servlet-class>com.mkjcstock.utility.pdffileprocessor.scaninvocproces.GetDetailsFrmVdrInvoice</servlet-class>
   </servlet>
   <servlet-mapping>
-    <servlet-name>GetVdrPDFInvoiceDetails</servlet-name>
-    <url-pattern>/portal/GetVdrPDFInvoiceDetails</url-pattern>
+    <servlet-name>GetDetailsFrmVdrInvoice</servlet-name>
+    <url-pattern>/portal/GetDetailsFrmVdrInvoice</url-pattern>
   </servlet-mapping> 
     
   <!--  <servlet>

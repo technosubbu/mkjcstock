@@ -38,6 +38,7 @@ public class GetInvGenPrptDetals extends HttpServlet {
 
 		String deptid = request.getParameter("depid");
 		String genitemid = request.getParameter("genitemidvalue");
+		String qupreid=request.getParameter("getvqupreid");
 		System.out.println("this is controller genitem id "+genitemid);
 
 		response.setContentType("application/json");
@@ -49,7 +50,8 @@ public class GetInvGenPrptDetals extends HttpServlet {
 		PropertiesAssigningtoItemBean bean = new PropertiesAssigningtoItemBean();
 		bean.setDepid(deptid);
 		bean.setGenitemid(genitemid);
-
+		bean.setQupreid(qupreid);
+		//System.out.println("selected Generic item value is "+genitemid);
 		AssignPro2itemService service = new AssignPro2itemService();
 		Gson gson = new Gson();
 

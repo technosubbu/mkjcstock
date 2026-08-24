@@ -112,7 +112,7 @@ public List<PropertiesAssigningtoItemBean> getAllGenItemProperties(PropertiesAss
 
 public List<PropertiesAssigningtoItemBean> getIndiGenItemProperties(PropertiesAssigningtoItemBean bbean)
 {
-	System.out.println("this is service "+bbean.getGenitemid());
+	//System.out.println("this is service "+bbean.getGenitemid());
 	return dao.getIndiGenItemProperties(bbean);
 }
 

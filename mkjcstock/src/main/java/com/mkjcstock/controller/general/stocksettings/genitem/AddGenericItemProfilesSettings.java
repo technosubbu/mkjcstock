@@ -31,15 +31,13 @@ public class AddGenericItemProfilesSettings extends HttpServlet {
         super();
     }
     private static final String UPLOAD_DIR = "/opt/stockerp/stockgenericitemphoto/";
-   
-   
+     
     // doGet method remains the same - it's good practice to reject GET if not supported
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         response.sendError(HttpServletResponse.SC_METHOD_NOT_ALLOWED, "GET method is not supported for this URL.");
         log.warn("GET request attempted on Add User Profiles, which only supports POST.");
     }
     
-
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
     	
     	GenItemSettingsService genItemService = new GenItemSettingsService();

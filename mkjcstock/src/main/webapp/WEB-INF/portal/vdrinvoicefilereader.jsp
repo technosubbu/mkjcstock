@@ -404,7 +404,6 @@ table {
 									
 								</div>
 								<div class="card-body">
-
 									<div class="row">
 										<div class="col-12">
 											<div class="card collapsed-card" id="pricingdetails">
@@ -434,7 +433,6 @@ table {
 													<input type="submit" class="btn btn-success ml-8"
 														value="Add Rate Details" onclick="addinvoicdetails()">
 												</div>
-
 											</div>
 										</div>
 									</div>
@@ -479,7 +477,7 @@ table {
 										<div class="col-12">
 											<div class="card collapsed-card" id="serialnodetails">
 												<div class="card-header">
-													<div class="card-title">Serial Nos. - (Step - 3)</div>
+													<div class="card-title">Generic Item Serial Nos. (comma Separated) - (Step - 3)</div>
 
 													<div class="card-tools">
 
@@ -586,6 +584,55 @@ table {
 											</div>
 										</div>
 									</div>
+									
+									<div class="row">
+										<div class="col-12">
+											<div class="card collapsed-card" id="specserialnodetails">
+												<div class="card-header">
+													<div class="card-title">Generic Item Specifications Serial Nos. (comma Separated) - (Step - 5)</div>
+
+													<div class="card-tools">
+
+														<button type="button" class="btn btn-tool"
+															data-card-widget="maximize">
+															<i class="fas fa-expand"></i>
+														</button>
+														<button type="button" class="btn btn-tool"
+															data-card-widget="collapse">
+															<i class="fas fa-plus"></i>
+														</button>
+														<button type="button" class="btn btn-tool"
+															data-card-widget="remove">
+															<i class="fas fa-times"></i>
+														</button>
+													</div>
+												</div>
+												<div class="card-body" id="specserialnoContainer">
+												
+												<div class="form-group">
+													<label for="itemsepcs">Generic Item Specifications - (Step - 6)</label>
+														<select class="form-control genitemspecs" id="itemsepcs" name="itemsepcs">
+        												<option value="">Select Any One</option>
+        												</select>
+														
+														
+													</div>
+												
+													<div class="form-group">
+													
+														<label for="specserialNos">Serial Nos.</label>
+														<textarea id="specserialNos" class="form-control" rows="5"
+															placeholder="Serial Numbers (comma separated)"></textarea>
+													</div>
+												</div>
+												<div class="card-footer">
+													<input type="submit" class="btn btn-success ml-8"
+														value="Add Serial Nos." onclick="addserialnos()">
+												</div>
+											</div>
+										</div>
+									</div>
+									
 								</div>
 							</div>
 						</div>

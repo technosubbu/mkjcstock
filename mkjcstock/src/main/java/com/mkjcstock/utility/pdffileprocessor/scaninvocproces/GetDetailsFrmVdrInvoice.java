@@ -23,7 +23,6 @@ import java.awt.image.BufferedImage;
 @WebServlet("/GetDetailsFrmVdrInvoice")
 @MultipartConfig
 public class GetDetailsFrmVdrInvoice extends HttpServlet {
-
 	private static final long serialVersionUID = 1L;
 	private static final String UPLOAD_DIR = "/opt/stockerp/invoicecopy/";
 	private static final String TESSDATA_PATH = "/usr/share/tesseract-ocr/5/tessdata";

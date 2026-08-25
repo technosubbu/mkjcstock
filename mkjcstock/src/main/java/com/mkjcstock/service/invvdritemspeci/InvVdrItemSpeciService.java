@@ -130,6 +130,63 @@ public List<InvoiceSerialNoBean> createVdrInvItemSerialnoBatch(List<InvoiceSeria
     }
 }
 
+public List<InvoiceSerialNoBean> createVdrInvGenItemPropSerialnoBatch(List<InvoiceSerialNoBean> beanList) throws Exception {
+    Connection con = null;
+    try {
+        log.info("InvoiceService : Invoice file started");
+        if (beanList == null || beanList.isEmpty()) {
+            throw new IllegalArgumentException("Generic Item Specification details is empty.");
+        }
+        con = db.getconnection();
+        if (con == null) {
+            throw new SQLException("Failed to establish a valid database connection.");
+        }
+        
+        // 1. Establish absolute transaction isolation mode
+        con.setAutoCommit(false); 
+        
+        // 2. Register across system framework manager tracking layer
+        TransactionManager.begin(con);
+       
+        // 3. Process records down stream
+        List<InvoiceSerialNoBean> result = nDao.createVdrInvGenItemPropSerialnoBatch(con, beanList);
+
+        if (result == null || result.isEmpty()) {
+            throw new RuntimeException("Failed to save Invoice Properties: No records created.");
+        }
+        
+        // CHIEF SERVICE OPERATION FIX: Commit straight to JDBC socket FIRST 
+        con.commit(); 
+        log.info("JDBC level commit completed successfully.");
+        
+        // 4. Notify container framework management layer
+        TransactionManager.commit(con);
+        
+        InvoiceSerialNoBean summary = result.get(0);
+        log.info("Service completed summary metrics log statement: {}", summary.getDescription());
+        return result;
+           
+    } catch (Exception e) {
+        log.error("Exception in create invoice details", e);
+        if (con != null) {
+            try {
+                if (!con.getAutoCommit()) { 
+                    log.warn("Rolling back open database transactional pipeline sandboxes.");
+                    con.rollback();
+                }
+            } catch (Exception rollbackEx) {
+                log.error("Manual rollback fallback failed", rollbackEx);
+            }
+        }
+        throw e;
+    } finally {
+        // Guarantee resource disposal across multi-user environments
+        TransactionManager.end(con);
+        db.closeConnection(con);
+        log.info("InvVdrItemSpeciService : create invoice file attach completed");
+    }
+}
+
 public InvoiceSerialNoBean addVendorInvoiceInformationDetails(InvoiceSerialNoBean bb) throws Exception {
     Connection con = null;
     try {
@@ -213,6 +270,29 @@ public List<InvoiceSerialNoBean> getVendorInvoiceItemwiseSerialNoDetails(Invoice
         db.closeConnection(con);
     }
 }
+public List<InvoiceSerialNoBean> getVendorInvoiceItemSpecwiseSerialNoDetails(InvoiceSerialNoBean bb) {
+    Connection con = null;
+   try {
+	   log.info("InvVdrItemSpeciService : "
+	   		+ "Got Vendor Invoice's Details");
+	   if(bb==null) {
+		   throw new IllegalArgumentException("Vendor Invoice Item Serial No.'s details are empty");
+	   }
+        con = db.getconnection();
+        TransactionManager.begin(con);
+        List<InvoiceSerialNoBean> list =
+        		oDao.getVendorInvoiceItemSpecwiseSerialNoDetails(con,bb);
+        TransactionManager.commit(con);
+        return list;
+    } catch (Exception e) {
+        TransactionManager.rollback(con);
+        return null;
+    } finally {
+        TransactionManager.end(con);
+        db.closeConnection(con);
+    }
+}
+
 
 public List<InvoiceSerialNoBean> getVendorInvoiceGeneralInformation(InvoiceSerialNoBean bb) {
     Connection con = null;
@@ -295,6 +375,29 @@ public List<InvoiceSerialNoBean> getVendorInvoiceItemwiseSerialNoDetlUpdate(Invo
         TransactionManager.begin(con);
         List<InvoiceSerialNoBean> list =
         		oDao.getVendorInvoiceItemwiseSerialNoDetlUpdate(con,bb);
+        TransactionManager.commit(con);
+        return list;
+    } catch (Exception e) {
+        TransactionManager.rollback(con);
+        return null;
+    } finally {
+        TransactionManager.end(con);
+        db.closeConnection(con);
+    }
+}
+
+public List<InvoiceSerialNoBean> getVendorInvoiceItemSpecwiseSerialNoDetlUpdate(InvoiceSerialNoBean bb) {
+    Connection con = null;
+   try {
+ 	   log.info("InvVdrItemSpeciService : "
+ 	   		+ "Got Vendor Invoice's Details");
+ 	   if(bb==null) {
+ 		   throw new IllegalArgumentException("Vendor Invoice's General details is empty");
+ 	    }
+        con = db.getconnection();
+        TransactionManager.begin(con);
+        List<InvoiceSerialNoBean> list =
+        		oDao.getVendorInvoiceItemSpecwiseSerialNoDetlUpdate(con,bb);
         TransactionManager.commit(con);
         return list;
     } catch (Exception e) {

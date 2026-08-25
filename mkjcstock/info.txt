@@ -157,8 +157,8 @@ foreign key(gitpid) references genericitemproperties(gitpid), foreign key(prosid
 foreign key(invid) references invoicedetails(invid));
 
 create table invitemwarterms(invwaid int(8)primary key auto_increment not null,acadid int(3),depid int(3),
-qureid int(3),vdrinvid bigint(10),invid bigint(10),genitemid int(8),instaldate varchar(300),duraterm varchar(100),durano int(8),
-warrexpidate date, status varchar(100),description varchar(300),username varchar(300),createdat datetime,
+qureid int(3),vdrinvid bigint(10),invid bigint(10),genitemid int(8),instaldate varchar(300),duraterm varchar(100),
+durano int(8),warrexpidate date, status varchar(100),description varchar(300),username varchar(300),createdat datetime,
 foreign key(acadid) references academicyear(acadid), foreign key(depid) references departmenttype(depid),
 foreign key(qureid) references quotationregister(qureid),foreign key(vdrinvid) references vdrinvinfos(vdrinvid),
 foreign key(genitemid) references genericitem(genitemid),foreign key(invid) references invoicedetails(invid));
@@ -170,9 +170,11 @@ drop invoiceexpenses this table and recreate that
 ALTER TABLE invitemserialnos MODIFY serialno VARCHAR(100);
 
 create table invitemspecserialnos(invpropsnid bigint(10)primary key auto_increment not null, invid bigint(10),
-qureid int(3),gitpid int(4),serialno varchar(100),username varchar(100),description varchar(300),status varchar(100),
-createdat datetime,foreign key(invid) references invoicedetails(invid), 
-foreign key(qureid) references quotationregister(qureid),foreign key(gitpid) references genericitemproperties(gitpid));
+qureid int(3),gitpid int(4),qupripid int(8),invitpropid bigint(10), serialno varchar(100),username varchar(100),
+description varchar(300),status varchar(100),createdat datetime,foreign key(invid) references invoicedetails(invid),
+foreign key(qureid) references quotationregister(qureid),foreign key(gitpid) references genericitemproperties(gitpid),
+foreign key(qupripid) references quoteprepitemprop(qupripid),
+foreign key(invitpropid) references vdrinvitemproperties(invitpropid));
 
 
 

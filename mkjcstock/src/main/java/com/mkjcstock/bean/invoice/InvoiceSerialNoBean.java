@@ -50,8 +50,21 @@ private String itemname;
 private String itemphoto;
 private String itempropertyname;
 private String invsnid;
+private String specserialno;
+private String invpropsnid;
 
-
+public String getInvpropsnid() {
+	return invpropsnid;
+}
+public void setInvpropsnid(String invpropsnid) {
+	this.invpropsnid = invpropsnid;
+}
+public String getSpecserialno() {
+	return specserialno;
+}
+public void setSpecserialno(String specserialno) {
+	this.specserialno = specserialno;
+}
 public String getInvgrdqty() {
 	return invgrdqty;
 }

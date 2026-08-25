@@ -328,8 +328,8 @@ public class PropertiesSetupItemDao {
 				+"gp.status,gp.username from propertysetup as ps "
 				//+ "inner join assitemsettodept as a on a.genitemid=ps.genitemid "
 				+ "inner join genericitemproperties as gp on gp.gitpid=ps.gitpid "
-				+ "where propertyname!='photo'");*/
-		
+				+ "where propertyname!='photo'");
+		*/
 		StringBuilder sqlBuilder = new StringBuilder("select qpp.gitpid,gp.propertyname,qpp.propvalue,qpp.qupripid,qpp.qureid "
 				+ "from quoteprepitemprop as qpp" + 
 		" inner join genericitem as gi on gi.genitemid=qpp.genitemid "+
@@ -380,6 +380,112 @@ public class PropertiesSetupItemDao {
 		return baseClasses;
 	}
 	
+	public List<PropertiesAssigningtoItemBean> getInvioceIndiGenItemProperties(PropertiesAssigningtoItemBean bb) {
+
+	    List<PropertiesAssigningtoItemBean> baseClasses = new ArrayList<>();
+
+	    StringBuilder sqlBuilder = new StringBuilder(
+	        "SELECT " +
+	        "qpp.gitpid, " +
+	        "gp.propertyname, " +
+	        "qpp.propvalue AS quotepropvalue, " +
+	        "vip.propvalue AS invoicepropvalue, " +
+	        "qpp.qupripid, " +
+	        "qpp.qureid, " +
+	        "vip.invitpropid, " +
+	        "vip.invid " +
+	        "FROM quoteprepitemprop AS qpp " +
+	        "INNER JOIN genericitem AS gi " +
+	        "ON gi.genitemid = qpp.genitemid " +
+	        "INNER JOIN genericitemproperties AS gp " +
+	        "ON gp.gitpid = qpp.gitpid " +
+	        "LEFT JOIN vdrinvitemproperties AS vip " +
+	        "ON vip.qupripid = qpp.qupripid " +
+	        "AND vip.gitpid = qpp.gitpid " +
+	        "AND vip.qureid = qpp.qureid " +
+	        "WHERE gp.propertyname != 'photo'"
+	    );
+
+	    List<String> conditions = new ArrayList<>();
+	    List<Object> parameters = new ArrayList<>();
+
+	    if (bb != null) {
+
+	        if (bb.getGenitemid() != null && !bb.getGenitemid().isEmpty()) {
+	            conditions.add("qpp.genitemid = ?");
+	            parameters.add(bb.getGenitemid());
+	        }
+
+	        if (bb.getQupreid() != null && !bb.getQupreid().isEmpty()) {
+	            conditions.add("qpp.qupre = ?");
+	            parameters.add(bb.getQupreid());
+	        }
+	    }
+
+	    if (!conditions.isEmpty()) {
+	        sqlBuilder.append(" AND ")
+	                  .append(String.join(" AND ", conditions));
+	    }
+
+	    try (
+	        Connection cn = new DBConnection().getconnection();
+	        PreparedStatement s = cn.prepareStatement(sqlBuilder.toString())
+	    ) {
+
+	        for (int i = 0; i < parameters.size(); i++) {
+	            s.setObject(i + 1, parameters.get(i));
+	        }
+
+	        try (ResultSet rs = s.executeQuery()) {
+
+	            while (rs.next()) {
+
+	                PropertiesAssigningtoItemBean currentBb =
+	                    new PropertiesAssigningtoItemBean();
+
+	                currentBb.setGitpid(rs.getString("gitpid"));
+	                currentBb.setPropertyname(rs.getString("propertyname"));
+
+	                // Existing quotation property
+	                currentBb.setPropertyvalue(
+	                    rs.getString("quotepropvalue")
+	                );
+
+	                currentBb.setQupripid(
+	                    rs.getString("qupripid")
+	                );
+
+	                currentBb.setQureid(
+	                    rs.getString("qureid")
+	                );
+
+	                // New invoice property
+	                currentBb.setInvoicepropertyvalue(
+	                    rs.getString("invoicepropvalue")
+	                );
+
+	                currentBb.setInvitpropid(
+	                    rs.getString("invitpropid")
+	                );
+
+	                currentBb.setInvid(
+	                    rs.getString("invid")
+	                );
+
+	                baseClasses.add(currentBb);
+	            }
+	        }
+
+	    } catch (SQLException e) {
+	        log.error(
+	            "Error retrieving complete list(filter applied): "
+	            + e.getMessage(),
+	            e
+	        );
+	    }
+
+	    return baseClasses;
+	}
 
 	
 }

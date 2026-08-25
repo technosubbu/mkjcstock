@@ -341,6 +341,137 @@ public class VdrInvoiceSpeciDao extends BaseDAO {
         return processedBeans;
     }
     
+    public List<InvoiceSerialNoBean> createVdrInvGenItemPropSerialnoBatch(
+            Connection con,
+            List<InvoiceSerialNoBean> beanList) throws SQLException {
+
+        List<InvoiceSerialNoBean> processedBeans = new ArrayList<>();
+
+        PreparedStatement psGetInv = null;
+        PreparedStatement psCheck = null;
+        PreparedStatement psInsert = null;
+
+        ResultSet rsInv = null;
+        ResultSet rsCheck = null;
+
+        int insertedCount = 0;
+        int skippedCount = 0;
+        int totalCount = beanList.size();
+
+        try {
+            log.info("Enterprise Serial No Batch Process Initiated.");
+
+            if (beanList == null || beanList.isEmpty()) {
+                return processedBeans;
+            }
+
+            InvoiceSerialNoBean masterBean = beanList.get(0);
+
+            // --- 1. GET PARENT INVOICE ID ---
+            String getInvSql =
+                    "SELECT invid FROM invoicedetails "
+                  + "WHERE acadid=? AND depid=? AND qureid=? AND genitemid=? LIMIT 1";
+
+            psGetInv = con.prepareStatement(getInvSql);
+            psGetInv.setString(1, masterBean.getAcadid());
+            psGetInv.setString(2, masterBean.getDepid());
+            psGetInv.setString(3, masterBean.getQureid());
+            psGetInv.setString(4, masterBean.getGenitemid());
+
+            rsInv = psGetInv.executeQuery();
+            String invid = null;
+            if (rsInv.next()) {
+                invid = rsInv.getString("invid");
+            }
+            close(rsInv);
+
+            if (invid == null || invid.trim().isEmpty()) {
+                throw new SQLException("Invoice Details not found for Quotation: " + masterBean.getQureid());
+            }
+
+            // --- 2. PREPARE STATEMENTS FOR BATCHING ---
+            String checkSql = "SELECT invpropsnid FROM invitemspecserialnos WHERE invid=? AND serialno=? LIMIT 1";
+            String insertSql = "INSERT INTO invitemspecserialnos(invid, qureid, gitpid, qupripid, serialno, username, description, "
+            		+ "status, createdat,invitpropid) VALUES(?,?,?,?,?,?,?,?,NOW(),?)";
+
+            psCheck = con.prepareStatement(checkSql);
+            psInsert = con.prepareStatement(insertSql);
+            
+            // --- 3. FILTER DUPLICATES & BUILD MEMORY BATCH ---
+         // --- Inside VdrInvoiceSpeciDao.java ---
+
+         for (InvoiceSerialNoBean bb : beanList) {
+
+             // ---------------- Duplicate Check ----------------
+             psCheck.clearParameters();
+             psCheck.setString(1, invid);
+             psCheck.setString(2, bb.getSerialno());
+             rsCheck = psCheck.executeQuery();
+
+             if (rsCheck.next()) {
+                 skippedCount++;
+                 close(rsCheck);
+                 rsCheck = null;
+                 continue;
+             }
+             close(rsCheck);
+             rsCheck = null;
+
+             // ---------------- Add to Batch Pipeline ----------------
+             psInsert.clearParameters();
+             psInsert.setString(1, invid);
+             psInsert.setString(2, bb.getQureid());
+             psInsert.setString(3, bb.getGitpid());
+             psInsert.setString(4, bb.getQupripid());
+             psInsert.setString(5, bb.getSerialno());
+             psInsert.setString(6, bb.getUsername()); 
+             psInsert.setString(7, bb.getDescription());
+             psInsert.setString(8, bb.getStatus());
+             psInsert.setString(9, bb.getInvitpropid());
+
+             psInsert.addBatch(); // Groups inserts into memory queue buffer
+             insertedCount++;
+
+             bb.setInvid(invid);
+             processedBeans.add(bb);
+         }
+
+         // CHIEF DAO OPERATION FIX: Execute all batched inserts over the network at once
+         if (insertedCount > 0) {
+             int[] batchResults = psInsert.executeBatch();
+             log.info("JDBC Batch finalized. Staged rows in database memory: {}", batchResults.length);
+         }
+            // --- 5. LOG SUMMARY METRICS ---
+            log.info("====================================================");
+            log.info("Multi-User Shared Environment Batch Finalized");
+            log.info("Total Network Records Requested : {}", totalCount);
+            log.info("Total Batched Rows Inserted     : {}", insertedCount);
+            log.info("Total Confirmed Duplicates Skipped: {}", skippedCount);
+            log.info("====================================================");
+
+            if (!beanList.isEmpty()) {
+                InvoiceSerialNoBean resultBean = beanList.get(0);
+                resultBean.setDescription(
+                        "TOTAL=" + totalCount
+                      + ",INSERTED=" + insertedCount
+                      + ",SKIPPED=" + skippedCount);
+                processedBeans.add(0, resultBean);
+            }
+        } catch (SQLException e) {
+            log.error("Enterprise Batch Transaction execution rolled back or failed: {}", e.getMessage(), e);
+            throw e;
+        } finally {
+            close(rsInv);
+            close(rsCheck);
+            close(psGetInv);
+            close(psCheck);
+            close(psInsert);
+            log.info("Invoice Serial Number Resource Cleanup Finalized.");
+        }
+        
+        return processedBeans;
+    }
+    
     public InvoiceSerialNoBean getInvoiceInformationDetails(Connection con, InvoiceSerialNoBean bb) {
     	InvoiceSerialNoBean bean = null;
 		PreparedStatement ps = null;

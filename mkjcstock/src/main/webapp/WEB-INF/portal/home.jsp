@@ -673,11 +673,12 @@ rotate(
 
 	<script src="<%=request.getContextPath()%>/assets/js/client.js"
 		type="text/javascript"></script>
-
-
 	<script>
 		var contextPath = "${pageContext.request.contextPath}";
 	</script>
+
+
+
 
 </body>
 

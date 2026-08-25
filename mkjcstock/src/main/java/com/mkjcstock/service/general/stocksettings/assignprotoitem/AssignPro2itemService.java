@@ -116,4 +116,10 @@ public List<PropertiesAssigningtoItemBean> getIndiGenItemProperties(PropertiesAs
 	return dao.getIndiGenItemProperties(bbean);
 }
 
+public List<PropertiesAssigningtoItemBean> getInvioceIndiGenItemProperties(PropertiesAssigningtoItemBean bbean)
+{
+	//System.out.println("this is service "+bbean.getGenitemid());
+	return dao.getInvioceIndiGenItemProperties(bbean);
+}
+
 }

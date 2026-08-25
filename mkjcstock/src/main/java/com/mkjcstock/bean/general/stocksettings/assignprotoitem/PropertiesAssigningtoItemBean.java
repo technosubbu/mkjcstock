@@ -22,6 +22,9 @@ private String propertyvalue;
 private String qupripid;
 private String qureid;
 private String qupreid;
+private String invoicepropertyvalue;
+private String invitpropid;
+private String invid;
 
 public String getQureid() {
 	return qureid;
@@ -142,6 +145,24 @@ public String getQupreid() {
 }
 public void setQupreid(String qupreid) {
 	this.qupreid = qupreid;
+}
+public String getInvoicepropertyvalue() {
+	return invoicepropertyvalue;
+}
+public void setInvoicepropertyvalue(String invoicepropertyvalue) {
+	this.invoicepropertyvalue = invoicepropertyvalue;
+}
+public String getInvitpropid() {
+	return invitpropid;
+}
+public void setInvitpropid(String invitpropid) {
+	this.invitpropid = invitpropid;
+}
+public String getInvid() {
+	return invid;
+}
+public void setInvid(String invid) {
+	this.invid = invid;
 }
 
 }

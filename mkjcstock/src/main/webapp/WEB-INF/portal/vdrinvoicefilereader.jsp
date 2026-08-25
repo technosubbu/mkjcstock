@@ -387,11 +387,13 @@ table {
 										</div>
 									</div>
 
-									<div class="row">
+									
+				<div class="row">
 										<iframe id="pdfFrame"
 											style="width: 100%; height: 600px; border: none;"></iframe>
 
-									</div>
+									</div> 
+
 
 								</div>
 							</div>
@@ -614,20 +616,16 @@ table {
 														<select class="form-control genitemspecs" id="itemsepcs" name="itemsepcs">
         												<option value="">Select Any One</option>
         												</select>
-														
-														
-													</div>
-												
-													<div class="form-group">
-													
-														<label for="specserialNos">Serial Nos.</label>
+												</div>
+												<div class="form-group">
+													<label for="specserialNos">Serial Nos.</label>
 														<textarea id="specserialNos" class="form-control" rows="5"
 															placeholder="Serial Numbers (comma separated)"></textarea>
 													</div>
 												</div>
 												<div class="card-footer">
 													<input type="submit" class="btn btn-success ml-8"
-														value="Add Serial Nos." onclick="addserialnos()">
+														value="Add Serial Nos." onclick="addgenitemproperserialnos()">
 												</div>
 											</div>
 										</div>

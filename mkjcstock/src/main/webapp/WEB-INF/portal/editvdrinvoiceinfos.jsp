@@ -492,7 +492,7 @@ table {
 					<div class="row">
 						<div class="form-group">
 							<label class="font-weight-bold"><i>Serial Number
-									Informations</i></label>
+									Informations (Generic Items)</i></label>
 							<div class="card card-outline card-danger mb-0">
 								<div class="card-body p-2">
 									<div class="row">
@@ -507,6 +507,33 @@ table {
 													</tr>
 												</thead>
 												<tbody id="tbodyserialid"></tbody>
+											</table>
+										</div>
+									</div>
+								</div>
+								<div class="card-footer"></div>
+							</div>
+						</div>
+					</div>
+					
+					<div class="row">
+						<div class="form-group">
+							<label class="font-weight-bold"><i>Serial Number
+									Informations (Generic Items Specifications)</i></label>
+							<div class="card card-outline card-danger mb-0">
+								<div class="card-body p-2">
+									<div class="row">
+										<div class="table-responsive">
+											<table class="table table-bordered table-hover table-striped">
+												<thead>
+													<tr>
+														<th scope="col" width="5%">#</th>
+														<th scope="col" width="35%">Item Description</th>
+														<th scope="col" width="45%">Serial Nos.</th>
+														<!-- <th scope="col" width="15%" class="text-center">Action</th> -->
+													</tr>
+												</thead>
+												<tbody id="tbodyspecserialid"></tbody>
 											</table>
 										</div>
 									</div>
@@ -791,6 +818,38 @@ table {
 							</div>
 						</div>
 					</div>
+					
+					<div class="row">
+					<div class="col-6">
+							<div class="form-group">
+								<label class="font-weight-bold"><i>Item Specifications Serial Nos.</i></label>
+								<div class="card card-outline card-info mb-0">
+									<div class="card-body p-0">
+										<div class="table-responsive">
+											<table class="table table-sm table-striped table-hover mb-0"
+												id="specserialNoTable">
+												<thead class="bg-light">
+													<tr>
+														<th style="width: 35%">Si. Nos.</th>
+														<th style="width: 55%">Value</th>
+														<th style="width: 10%">Action</th>
+													</tr>
+												</thead>
+												<tbody id="dynamicspecSerialnoBody">
+													<!-- jQuery will inject rows here dynamically -->
+													<tr>
+														<td colspan="2" class="text-center text-muted p-3">
+															Select an item to view Serial Nos.</td>
+													</tr>
+												</tbody>
+											</table>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+					
 				</div>
 			</div>
 		</div>

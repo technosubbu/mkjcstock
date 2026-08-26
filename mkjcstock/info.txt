@@ -176,5 +176,17 @@ foreign key(qureid) references quotationregister(qureid),foreign key(gitpid) ref
 foreign key(qupripid) references quoteprepitemprop(qupripid),
 foreign key(invitpropid) references vdrinvitemproperties(invitpropid));
 
+create table itemspecinvoicedetails(invid bigint(10)primary key auto_increment not null, acadid int(3),
+depid int(3), qureid int(3),genitemid int(8),gitpid int(4),qupripid int(8),invitpropid bigint(10),vdrid int(8),invfaid int(8),gstid int(8),igst double(19,2),
+rate double(19,2),quantity double(19,2),unit varchar(30),discount double(19,2),
+totalamount double(19,2),gstrate double(19,2),username varchar(100),description varchar(300),
+status varchar(30),createdat datetime,foreign key(acadid) references academicyear(acadid),
+foreign key(genitemid) references genericitem(genitemid),foreign key(depid) references departmenttype(depid),
+foreign key(qureid) references quotationregister(qureid),foreign key(vdrid) references vendorprofile(vdrid),
+foreign key(invfaid) references invfileattach(invfaid),foreign key(gstid) references gstdetails(gstid),
+foreign key(gitpid) references genericitemproperties(gitpid),foreign key(qupripid) references quoteprepitemprop(qupripid),
+foreign key(invitpropid) references vdrinvitemproperties(invitpropid));
+
+
 
 

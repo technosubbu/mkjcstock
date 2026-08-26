@@ -8519,16 +8519,19 @@ function loadinvoicepdf(genitemname, filename) {
 $(document)
 	.off('change', '.genitemspecs')
 	.on('change', '.genitemspecs', function(e) {
+
 		e.preventDefault();
+
 		let depid = $('#prltgetdept').val();
 		let acadid = $('#pracayr').val();
 		let genitemid = $('#plgenitemva').find(':selected').data('genitemid');
-		let qupreid=$('#plgenitemva').val();
-		//let genitemname = $("#plgenitemva>option:selected").text();
-		// Change this line in your jQuery change handler:
-		let genitemname = $("#itemsepcs>option:selected").text(); // Add .trim() here!
+		let qupreid = $('#plgenitemva').val();
+
+		let genitemname = $("#itemsepcs>option:selected").text().trim();
+
 		let qureid = $('#pllqouteno').val();
 		let filename = $('#hfilename').val();
+
 		$.ajax({
 			url: 'portal/GetInvGenPrptDetals',
 			type: 'GET',
@@ -8538,19 +8541,344 @@ $(document)
 				acadid: acadid,
 				genitemidvalue: genitemid,
 				qureid: qureid,
-				getvqupreid:qupreid
+				getvqupreid: qupreid
 			},
 			success: function(data) {
-				// 1. Handle Empty Array []
+
 				if (!data || data.length === 0) {
-					$("#propertyContainer").html('<div class="text-muted text-center p-3">No price list values found.</div>');
+					$("#propertyContainer").html(
+						'<div class="text-muted text-center p-3">' +
+						'No price list values found.' +
+						'</div>'
+					);
 					return;
 				}
-			loadgenitempropinvoicepdf(genitemname, filename);
-			loaditemspecinvoicepdf(genitemname, filename);
-}
-});
-});
+
+				// ONE function
+				loadInvoiceDetails(genitemname, filename);
+			}
+		});
+	});
+
+	function loadInvoiceDetails(genitemname, filename) {
+
+		let genname = $.trim(genitemname);
+		let filenamevalue = filename;
+
+		if (!genname ||
+			genname === "Select Any One" ||
+			!filenamevalue) {
+			return;
+		}
+
+		// Loading messages
+		$("#specserialNos").val("Extracting serial numbers...");
+
+		$("#invoicespecContainer").html(
+			'<div class="text-center p-3">' +
+			'<i class="fa fa-spinner fa-spin"></i> ' +
+			'Extracting invoice details from scanned PDF...' +
+			'</div>'
+		);
+
+		$.ajax({
+			url: 'portal/GetDetailsFrmVdrInvoice',
+			type: 'GET',
+			dataType: 'json',
+
+			data: {
+				itemName: genname,
+				fileName: filenamevalue
+			},
+
+			success: function(data) {
+
+				/*
+				 * =====================================================
+				 * 1. SERIAL NUMBERS
+				 * =====================================================
+				 */
+
+				if (data && data.found === true) {
+
+					if (data.serialNos &&
+						$.trim(data.serialNos) !== "") {
+
+						let serials = data.serialNos.split(",");
+						let formatted = "";
+
+						$.each(serials, function(index, serial) {
+
+							formatted += $.trim(serial);
+
+							if (index < serials.length - 1) {
+								formatted += ",";
+							}
+
+							if ((index + 1) % 2 === 0 &&
+								index < serials.length - 1) {
+
+								formatted += "\n";
+
+							} else if (
+								index < serials.length - 1 &&
+								(index + 1) % 2 !== 0
+							) {
+
+								formatted += " ";
+							}
+						});
+
+						$("#specserialNos").val(formatted);
+
+					} else {
+
+						$("#specserialNos").val(
+							"Item found, but serial numbers not detected"
+						);
+					}
+
+				} else {
+
+					$("#specserialNos").val(
+						"Item not found in invoice"
+					);
+				}
+
+
+				/*
+				 * =====================================================
+				 * 2. INVOICE SPECIFICATION / PRICING
+				 * =====================================================
+				 */
+
+				if (data && data.found === true) {
+
+					let html = '<div class="row g-3">';
+
+					let fields = [
+						{
+							label: "HSN / SAC Code",
+							id: "ocrInvHsn",
+							val: data.hsn
+						},
+						{
+							label: "Quantity",
+							id: "ocrInvQty",
+							val: data.qty
+						},
+						{
+							label: "Unit",
+							id: "ocrInvUnit",
+							val: data.unit
+						},
+						{
+							label: "Rate",
+							id: "ocrInvRate",
+							val: data.rate
+						},
+						{
+							label: "Discount %",
+							id: "ocrInvDisc",
+							val: data.disc
+						},
+						{
+							label: "GST %",
+							id: "ocrInvGst",
+							val: data.gst
+						},
+						{
+							label: "CGST %",
+							id: "ocrInvCgst",
+							val: data.cgst
+						},
+						{
+							label: "SGST %",
+							id: "ocrInvSgst",
+							val: data.sgst
+						},
+						{
+							label: "IGST %",
+							id: "ocrInvIgst",
+							val: data.igst
+						},
+						{
+							label: "Total Amount",
+							id: "ocrInvAmount",
+							val: data.amount
+						}
+					];
+
+					let fourColumnFields = [
+						"ocrInvGst",
+						"ocrInvCgst",
+						"ocrInvSgst",
+						"ocrInvIgst"
+					];
+
+					$.each(fields, function(i, field) {
+
+						let colClass = "col-md-4";
+
+						if (fourColumnFields.includes(field.id)) {
+							colClass = "col-md-3";
+						}
+
+						html += `
+							<div class="${colClass} mb-3">
+
+								<label
+									class="form-label fw-bold text-secondary"
+									for="${field.id}">
+									${field.label}
+								</label>
+
+								<input
+									type="text"
+									id="${field.id}"
+									name="${field.id}"
+									class="form-control bg-light border-primary"
+									value="${field.val || ''}"
+									placeholder="Not detected">
+
+							</div>
+						`;
+					});
+
+					html += '</div>';
+
+					$("#invoicespecContainer").html(html);
+
+				} else {
+
+					/*
+					 * Item not found
+					 */
+
+					let html = '<div class="row g-3">';
+
+					let fields = [
+						{
+							label: "HSN / SAC Code",
+							id: "ocrInvHsn"
+						},
+						{
+							label: "Quantity",
+							id: "ocrInvQty"
+						},
+						{
+							label: "Unit",
+							id: "ocrInvUnit"
+						},
+						{
+							label: "Rate",
+							id: "ocrInvRate"
+						},
+						{
+							label: "Discount %",
+							id: "ocrInvDisc"
+						},
+						{
+							label: "GST %",
+							id: "ocrInvGst"
+						},
+						{
+							label: "CGST %",
+							id: "ocrInvCgst"
+						},
+						{
+							label: "SGST %",
+							id: "ocrInvSgst"
+						},
+						{
+							label: "IGST %",
+							id: "ocrInvIgst"
+						},
+						{
+							label: "Total Amount",
+							id: "ocrInvAmount"
+						}
+					];
+
+					$.each(fields, function(i, field) {
+
+						let colClass = "col-md-4";
+
+						if (
+							field.id === "ocrInvGst" ||
+							field.id === "ocrInvCgst" ||
+							field.id === "ocrInvSgst" ||
+							field.id === "ocrInvIgst"
+						) {
+							colClass = "col-md-3";
+						}
+
+						html += `
+							<div class="${colClass} mb-3">
+
+								<label
+									class="form-label fw-bold text-secondary"
+									for="${field.id}">
+									${field.label}
+								</label>
+
+								<input
+									type="text"
+									id="${field.id}"
+									name="${field.id}"
+									class="form-control bg-light border-primary"
+									value=""
+									placeholder="Not detected">
+
+							</div>
+						`;
+					});
+
+					html += '</div>';
+
+					$("#invoicespecContainer").html(html);
+				}
+			},
+
+			error: function(xhr, status, error) {
+
+				let errorMessage = "An unexpected error occurred.";
+
+				try {
+					if (xhr.responseText) {
+						errorMessage = xhr.responseText;
+					}
+				} catch (e) {
+				}
+
+				$("#invoicespecContainer").html(`
+					<div class="alert alert-danger m-0">
+
+						<h5>
+							<i class="fa fa-times-circle"></i>
+							OCR Script Execution Failure
+						</h5>
+
+						<p class="mb-1">
+							<strong>Status Code:</strong>
+							${xhr.status} (${status})
+						</p>
+
+						<p class="mb-0 small text-dark bg-white p-2 border">
+							<strong>Server Error Details:</strong>
+							${errorMessage}
+						</p>
+
+					</div>
+				`);
+
+				$("#specserialNos").val(
+					"OCR processing failed"
+				);
+			}
+		});
+	}
+
 
 
 function loadgenitempropinvoicepdf(genitemname, filename) {
@@ -9908,6 +10236,100 @@ $(document)
 								            <p class="mb-1"><strong>Status Code:</strong> ${xhr.status} (${status})</p>
 								            <p class="mb-0 small text-dark bg-white p-2 border"><strong>Server Error Details:</strong> ${errorMessage}</p>
 								        </div>`);
+			}
+		});
+	}
+	
+	function additemspecinvoicdetails() {
+		let acadid = $('#pracayr').val();
+		let depid = $('#prltgetdept').val();
+		let qureid = $('#pllqouteno').val();
+		let qupreid = $('#plgenitemva').val();
+		let genitemid = $('#plgenitemva').find(':selected').data('genitemid');
+		let invoiceno = $('#getinvoiceno').val();
+		let invhsn = $('#invHsn').val();
+		let invqty = $('#invQty').val();
+		let invunit = $('#invUnit').val();
+		let invrate = $('#invRate').val();
+		let invgst = $('#invGst').val();
+		let invigst = $('#invIgst').val();
+		let invdiscount = $('#invDisc').val();
+		let invtotal = $('#invAmount').val();
+
+		$('.green-border').removeClass('green-border');
+		// Quotation validation
+		if (invtotal === 'null' || invtotal === '' || invtotal === null) {
+			$('#invAmount').addClass('green-border').focus();
+			alert("Refresh the page and try again...!");
+			return false;
+		}
+		if (invgst === 'null' || invgst === '' || invgst === null) {
+			$('#invGst').addClass().focus();
+			alert("Refresh the page and try again");
+			return false;
+		}
+		if (invigst === 'null' || invigst === '' || invigst === null) {
+			$('#invIgst').addClass().focus();
+			alert("Refresh the page and try again");
+			return false;
+		}
+		var fd = new FormData();
+		function isEmpty(v) {
+			return v === undefined || v === null || v === '' || v === 'null' || Number(v) === 0;
+		}
+		const checks = [
+			{ val: acadid, id: '#pracayr', msg: 'Select the proper academic year' },
+			{ val: depid, id: '#prltgetdept', msg: 'Select the proper department' },
+			{ val: qureid, id: '#qureid', msg: 'Select the proper quotaion number' },
+			{ val: genitemid, id: '#plgenitemva', msg: 'Select the proper generic item name' },
+			{ val: qupreid, id: '#plgenitemva', msg: 'Select the proper generic item' },
+			{ val: invoiceno, id: '#getinvoiceno', msg: 'invoice refresh and try again' },
+			{ val: invhsn, id: '#invHsn', msg: 'hsn Refresh and try again' },
+			{ val: invqty, id: '#invQty', msg: 'quantiy Refresh and try again' },
+			{ val: invunit, id: '#invUnit', msg: 'unit Refresh and try again' },
+			{ val: invrate, id: '#invRate', msg: 'rate Refresh and try again' },
+			//{ val: invdiscount, id: '#invDisc', msg: 'Refresh and try again.' },
+			{ val: invtotal, id: '#invAmount', msg: 'total Refresh and try again' }
+		];
+		for (const check of checks) {
+			if (isEmpty(check.val)) {
+				alert(check.msg);
+				const $el = $(check.id);
+				$el.addClass('green-border').focus();
+
+				return false;
+			}
+		}
+		// Append values to FormData
+		fd.append('gacadid', acadid);
+		fd.append('gdepid', depid);
+		fd.append('gqureid', qureid);
+		fd.append('ggenitemid', genitemid);
+		fd.append('gqupreid', qupreid);
+		fd.append('ginvoiceno', invoiceno)
+		fd.append('ginvhsn', invhsn);
+		fd.append('ginvqty', invqty);
+		fd.append('ginvunit', invunit);
+		fd.append('ginvrate', invrate);
+		fd.append('ginvdiscount', invdiscount);
+		fd.append('ginvtotal', invtotal);
+		fd.append('ginvgst', invgst);
+		fd.append('ginvigst', invigst)
+		$('#invHsn,#invQty,#invUnit,#invrate,#invdiscount,#invtotal,#invGst,#invIgst')
+			.removeClass('green-border');
+		$.ajax({
+			url: "portal/AddInvoiceDetails",
+			data: fd,
+			type: "post",
+			processData: false,
+			contentType: false,
+			success: function(data) {
+				$(".content-wrapper").html(data);
+				$(window).scrollTop(0);
+			},
+			error: function(xhr, status, error) {
+				console.error("AJAX Error loading file:", error);
+				alert("Error loading file.");
 			}
 		});
 	}
@@ -12125,6 +12547,123 @@ $(document).ready(function() {
 		});
 	});
 });
+
+function additemspecinvoiceamtdetails() {
+	let acadid = $('#pracayr').val();
+	let depid = $('#prltgetdept').val();
+	let qureid = $('#pllqouteno').val();
+	let qupreid = $('#plgenitemva').val();
+	let genitemid = $('#plgenitemva').find(':selected').data('genitemid');
+	let invoiceno = $('#getinvoiceno').val();
+	let invhsn = $('#ocrInvHsn').val();
+	let invqty = $('#ocrInvQty').val();
+	let invunit = $('#ocrInvUnit').val();
+	let invrate = $('#ocrInvRate').val();
+	let invgst = $('#ocrInvGst').val();
+	let invigst = $('#ocrInvIgst').val();
+	let invdiscount = $('#ocrInvDisc').val();
+	let invtotal = $('#ocrInvAmount').val();
+	let qupripid=$('#itemsepcs').find(':selected').data('qupripid');
+	let gitpid=$('#itemsepcs').val();
+	let invitpropid=$('#itemsepcs').find(':selected').data('invitpropid');
+	$('.green-border').removeClass('green-border');
+
+	// Quotation validation
+	if (invtotal === 'null' || invtotal === '' || invtotal === null) {
+		$('#ocrInvAmount').addClass('green-border').focus();
+		alert("Refresh the page and try again...!");
+		return false;
+	}
+
+	if (invgst === 'null' || invgst === '' || invgst === null) {
+		$('#ocrInvGst').addClass().focus();
+		alert("Refresh the page and try again");
+		return false;
+	}
+
+	if (invigst === 'null' || invigst === '' || invigst === null) {
+		$('#ocrInvIgst').addClass().focus();
+		alert("Refresh the page and try again");
+		return false;
+	}
+
+	var fd = new FormData();
+
+	function isEmpty(v) {
+		return v === undefined ||
+			v === null ||
+			v === '' ||
+			v === 'null' ||
+			Number(v) === 0;
+	}
+
+	const checks = [
+		{ val: acadid, id: '#pracayr', msg: 'Select the proper academic year' },
+		{ val: depid, id: '#prltgetdept', msg: 'Select the proper department' },
+		{ val: qureid, id: '#qureid', msg: 'Select the proper quotaion number' },
+		{ val: genitemid, id: '#plgenitemva', msg: 'Select the proper generic item name' },
+		{ val: qupreid, id: '#plgenitemva', msg: 'Select the proper generic item' },
+		{ val: invoiceno, id: '#getinvoiceno', msg: 'invoice refresh and try again' },
+		{ val: invhsn, id: '#ocrInvHsn', msg: 'hsn Refresh and try again' },
+		{ val: invqty, id: '#ocrInvQty', msg: 'quantiy Refresh and try again' },
+		{ val: invunit, id: '#ocrInvUnit', msg: 'unit Refresh and try again' },
+		{ val: invrate, id: '#ocrInvRate', msg: 'rate Refresh and try again' },
+	//	{ val: invdiscount, id: '#ocrInvDisc', msg: 'Refresh and try again.' },
+		{ val: invtotal, id: '#ocrInvAmount', msg: 'total Refresh and try again' },
+		{ val: qupripid, id: '#itemsepcs', msg: 'Select the appropriate item specification' },
+		{ val: gitpid, id: '#itemsepcs', msg: 'Refresh and try again' },
+		{ val: invitpropid, id: '#itemsepcs', msg: 'Refresh and try again' },
+				
+	];
+
+	for (const check of checks) {
+		if (isEmpty(check.val)) {
+			alert(check.msg);
+			const $el = $(check.id);
+			$el.addClass('green-border').focus();
+			return false;
+		}
+	}
+
+	// Append values to FormData
+	fd.append('gacadid', acadid);
+	fd.append('gdepid', depid);
+	fd.append('gqureid', qureid);
+	fd.append('ggenitemid', genitemid);
+	fd.append('gqupreid', qupreid);
+	fd.append('ginvoiceno', invoiceno);
+	fd.append('ginvhsn', invhsn);
+	fd.append('ginvqty', invqty);
+	fd.append('ginvunit', invunit);
+	fd.append('ginvrate', invrate);
+	fd.append('ginvdiscount', invdiscount);
+	fd.append('ginvtotal', invtotal);
+	fd.append('ginvgst', invgst);
+	fd.append('ginvigst', invigst);
+	fd.append('gqupripid', qupripid);
+	fd.append('ggitpid', gitpid);
+	fd.append('ginvitpropid', invitpropid);
+
+	$('#ocrInvHsn,#ocrInvQty,#ocrInvUnit,#ocrInvRate,#ocrInvDisc,#ocrInvAmount,#ocrInvGst,#ocrInvIgst,#itemsepcs')
+		.removeClass('green-border');
+
+	$.ajax({
+		url: "portal/AddInvoiceDetails",
+		data: fd,
+		type: "post",
+		processData: false,
+		contentType: false,
+		success: function(data) {
+			$(".content-wrapper").html(data);
+			$(window).scrollTop(0);
+		},
+		error: function(xhr, status, error) {
+			console.error("AJAX Error loading file:", error);
+			alert("Error loading file.");
+		}
+	});
+}
+
 
 $(document).ready(function() {
 	$(document).off("click", "#villageortown").on("click", "#villageortown", function(e) {

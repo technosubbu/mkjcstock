@@ -191,6 +191,44 @@ public InvoiceBean addDetailedInvoiceDetails(InvoiceBean bb) throws Exception {
     }
 }
 
+public InvoiceBean addDetailedItemSpecInvoiceDetails(InvoiceBean bb) throws Exception {
+    Connection con = null;
+    try {
+        log.info("InvoiceService : Invoice file started");
+        if (bb == null) {
+            throw new IllegalArgumentException("Invoice details is empty.");
+        }
+        con = db.getconnection();
+        TransactionManager.begin(con);
+        InvoiceBean existingBean = nDao.getVendorInvoiceFileDetails(con, bb);
+        if (existingBean != null) {
+            log.error("Already attached. invid : {}",
+                    existingBean.getInvfaid());
+            TransactionManager.rollback(con);
+            throw new IllegalArgumentException(
+                    "Already attached file for this invoice. invid : "
+                            + existingBean.getInvfaid());
+        }
+        InvoiceBean result = nDao.addDetailedItemSpecInvoiceDetails(con, bb);
+        if (result == null) {
+           TransactionManager.rollback(con);
+            throw new RuntimeException("Failed to create the record.");
+        }
+        TransactionManager.commit(con);
+        log.info("Price List created successfully. invid : {}",
+                result.getInvfaid());
+        return result;
+    } catch (Exception e) {
+        log.error("Exception in create invoice file detils", e);
+        TransactionManager.rollback(con);
+        throw e;
+    } finally {
+        TransactionManager.end(con);
+        db.closeConnection(con);
+        log.info("InvoiceService : create invoice file attach completed");
+    }
+}
+
 public List<InvoiceBean> getInvoiceFileDetilQureidBased(InvoiceBean bb) {
     Connection con = null;
    try {

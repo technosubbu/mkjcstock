@@ -1498,6 +1498,17 @@
     <url-pattern>/portal/AddInvoiceDetails</url-pattern>
   </servlet-mapping>
     
+    <servlet>
+    <description></description>
+    <display-name>AddItemSpecInvoiceDetails</display-name>
+    <servlet-name>AddItemSpecInvoiceDetails</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.invoice.addinvdetails.AddItemSpecInvoiceDetails</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>AddItemSpecInvoiceDetails</servlet-name>
+    <url-pattern>/portal/AddItemSpecInvoiceDetails</url-pattern>
+  </servlet-mapping>
+  
   <servlet>
     <description></description>
     <display-name>AddVdrInvProperties</display-name>

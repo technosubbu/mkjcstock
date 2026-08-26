@@ -658,7 +658,7 @@ table {
 												</div>
 												<div class="card-footer">
 													<input type="submit" class="btn btn-success ml-8"
-														value="Add Rate Details" onclick="addinvoicdetails()">
+														value="Add Rate Details" onclick="additemspecinvoiceamtdetails()">
 												</div>
 											</div>
 										</div>
@@ -670,41 +670,14 @@ table {
 					</div>
 				</div>
 
-				<!-- <div class="card-footer justify-content-between">
-					<button type="button" class="btn btn-default">Close</button>
-					<input type="submit" class="btn btn-success ml-8"
-						value="Attach File" onclick="addinvfileattach()">
-				</div> -->
+				
 			</div>
 
 		</div>
 
 	</div>
 
-	<div id="updatestaffphoto-modal" class="modal fade"
-		data-backdrop="false" tabindex="-1" aria-hidden="true">
-		<div class="modal-dialog">
-			<div class="modal-content">
-				<form class="updatedepartment" name="updatedepartment" method="post"
-					action="">
-					<div class="modal-header">
-						<h4 class="modal-title">Change the Vendor's Invoice</h4>
-						<%-- Changed from "Update Department" --%>
-						<button type="button" class="close" data-dismiss="modal"
-							aria-label="Close">
-							<span aria-hidden="true">&times;</span>
-						</button>
-					</div>
-					<div class="modal-body" id="updateusercontent"></div>
-					<div class="modal-footer justify-content-between">
-						<button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
-						<input type="button" class="btn btn-primary" value="Update"
-							onclick="changvdrinvfile()">
-					</div>
-				</form>
-			</div>
-		</div>
-	</div>
+	
 	<%
 	} else {
 

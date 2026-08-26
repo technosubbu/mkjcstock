@@ -504,6 +504,54 @@ public class InvoiceDao extends BaseDAO  {
 		return createdBean;
 	}
 	
+	public InvoiceBean addDetailedItemSpecInvoiceDetails(Connection con, InvoiceBean bb) throws SQLException {
+		InvoiceBean createdBean = null;
+		PreparedStatement ps = null;
+		ResultSet rs = null;
+		String sql = "insert into itemspecinvoicedetails(acadid,depid,qureid,genitemid,"
+				+ "vdrid,invfaid,gstid,rate,quantity,unit,discount,totalamount,gstrate,username,description,status,createdat,igst)"
+				+ " values(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,now(),?)";
+		try {
+			log.info("InvoiceDao : Insert started");
+			ps = con.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS);
+			ps.setString(1, bb.getAcadid());
+			ps.setString(2, bb.getDepid());
+			ps.setString(3, bb.getQureid());
+			ps.setString(4, bb.getGenitemid());
+			ps.setString(5, bb.getVdrid());
+			ps.setString(6, bb.getInvfaid());
+			ps.setString(7, bb.getGstid());
+			ps.setString(8, bb.getInvrate());
+			
+			ps.setString(10, bb.getInvqty());
+			ps.setString(11, bb.getInvunit());
+			ps.setString(12, bb.getInvdiscount());
+			ps.setString(13, bb.getInvamount());
+			ps.setString(14, bb.getGstrate());
+			ps.setString(15, bb.getUsername());
+			ps.setString(16, bb.getDescription());
+			ps.setString(17, bb.getStatus());
+			ps.setString(18, bb.getIgstpercentage());
+			int rows = ps.executeUpdate();
+			if (rows > 0) {
+				createdBean = bb;
+				rs = ps.getGeneratedKeys();
+				if (rs.next()) {
+					createdBean.setInvid(rs.getString(1));
+					log.info("Generated Invid : {}", createdBean.getInvid());
+				}
+			}
+		} catch (SQLException e) {
+			log.error("Exception in Invfaid attachment. create()", e);
+			throw e;
+		} finally {
+			close(rs);
+			close(ps);
+			log.info("InvoiceDao : Insert completed");
+		}
+		return createdBean;
+	}
+	
 	public InvoiceBean getVendorInvoiceFileDetails(Connection con, InvoiceBean bb) {
 		InvoiceBean bean = null;
 		PreparedStatement ps = null;

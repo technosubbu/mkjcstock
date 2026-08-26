@@ -64,6 +64,9 @@ private String quotationtotalamount;
 private String mkjcinvoiceno;
 private String startdate;
 private String enddate;
+private String gitpid;
+private String qupripid;
+private String invitpropid;
 
 public String getQupreid() {
 	return qupreid;
@@ -438,4 +441,23 @@ public String getEnddate() {
 public void setEnddate(String enddate) {
 	this.enddate = enddate;
 }
+public String getGitpid() {
+	return gitpid;
+}
+public void setGitpid(String gitpid) {
+	this.gitpid = gitpid;
+}
+public String getQupripid() {
+	return qupripid;
+}
+public void setQupripid(String qupripid) {
+	this.qupripid = qupripid;
+}
+public String getInvitpropid() {
+	return invitpropid;
+}
+public void setInvitpropid(String invitpropid) {
+	this.invitpropid = invitpropid;
+}
+
 }

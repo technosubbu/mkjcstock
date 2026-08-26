@@ -381,57 +381,54 @@ table {
 					<div class="row">
 						<div class="col-3">
 							<div class="form-group">
-								<label for="imkjcinvno">MKJC Inv. No. </label> 
-								<input class="form-control" type="text" name="imkjcinvno" 
-									style="color:#4169E1;font-weight: bold;font-size:20px;" readonly
-									id="imkjcinvno" value="">
+								<label for="imkjcinvno">MKJC Inv. No. </label> <input
+									class="form-control" type="text" name="imkjcinvno"
+									style="color: #4169E1; font-weight: bold; font-size: 20px;"
+									readonly id="imkjcinvno" value="">
 							</div>
 						</div>
-						
+
 						<div class="col-7">
 							<div class="form-group">
-								<label for="ivdrbusname">Business Name (Vendor)</label> 
-								<input class="form-control" type="text" name="ivdrbusname"
-									style="color:#4169E1;font-weight: bold;font-size:20px;" readonly
-									id="ivdrbusname" value="">
+								<label for="ivdrbusname">Business Name (Vendor)</label> <input
+									class="form-control" type="text" name="ivdrbusname"
+									style="color: #4169E1; font-weight: bold; font-size: 20px;"
+									readonly id="ivdrbusname" value="">
 							</div>
 						</div>
-						
+
 						<div class="col-2">
 							<div class="form-group">
-								<label for="iinvdate">Vendor Invoice Date</label> 
-								<input class="form-control" type="text" name="iinvdate" 
-									style="color:#4169E1;font-weight: bold;font-size:20px;"
-									 readonly
-									id="iinvdate" value="">
+								<label for="iinvdate">Vendor Invoice Date</label> <input
+									class="form-control" type="text" name="iinvdate"
+									style="color: #4169E1; font-weight: bold; font-size: 20px;"
+									readonly id="iinvdate" value="">
 							</div>
 						</div>
-						</div>
-						<div class="row">
+					</div>
+					<div class="row">
 						<div class="col-4">
 							<div class="form-group">
-								<label for="ivdrinvno">Vendor Invoice No. </label> 
-								<input class="form-control" type="text" name="ivdrinvno" 
-									style="color:#4169E1;font-weight: bold;font-size:20px;" readonly
-									id="ivdrinvno" value="">
-							</div>
-						</div>
-						<div class="col-4">
-							<div class="form-group">
-								<label for="ivdrtotamt">Grand Total Amount</label> 
-								<input class="form-control" type="text" name="ivdrtotamt" 
-									style="color:#4169E1;font-weight: bold;font-size:20px;"
-									readonly
-									id="ivdrtotamt" value="">
+								<label for="ivdrinvno">Vendor Invoice No. </label> <input
+									class="form-control" type="text" name="ivdrinvno"
+									style="color: #4169E1; font-weight: bold; font-size: 20px;"
+									readonly id="ivdrinvno" value="">
 							</div>
 						</div>
 						<div class="col-4">
 							<div class="form-group">
-								<label for="ivdrtotqty">Invoice Total Quantity</label> 
-								<input class="form-control" type="text" name="ivdrtotqty" 
-									style="color:#4169E1;font-weight: bold;font-size:20px;"
-									 readonly
-									id="ivdrtotqty" value="">
+								<label for="ivdrtotamt">Grand Total Amount</label> <input
+									class="form-control" type="text" name="ivdrtotamt"
+									style="color: #4169E1; font-weight: bold; font-size: 20px;"
+									readonly id="ivdrtotamt" value="">
+							</div>
+						</div>
+						<div class="col-4">
+							<div class="form-group">
+								<label for="ivdrtotqty">Invoice Total Quantity</label> <input
+									class="form-control" type="text" name="ivdrtotqty"
+									style="color: #4169E1; font-weight: bold; font-size: 20px;"
+									readonly id="ivdrtotqty" value="">
 							</div>
 						</div>
 					</div>
@@ -515,7 +512,7 @@ table {
 							</div>
 						</div>
 					</div>
-					
+
 					<div class="row">
 						<div class="form-group">
 							<label class="font-weight-bold"><i>Serial Number
@@ -792,82 +789,106 @@ table {
 						<div class="col-6">
 							<div class="form-group">
 								<label class="font-weight-bold"><i>Item Serial Nos.</i></label>
+
 								<div class="card card-outline card-info mb-0">
-									<div class="card-body p-0">
+									<div class="card-body p-0"
+										style="max-height: 300px; overflow-y: auto; overflow-x: hidden;">
+
 										<div class="table-responsive">
 											<table class="table table-sm table-striped table-hover mb-0"
 												id="serialNoTable">
-												<thead class="bg-light">
+
+												<thead class="bg-light"
+													style="position: sticky; top: 0; z-index: 2;">
 													<tr>
 														<th style="width: 35%">Si. Nos.</th>
 														<th style="width: 55%">Value</th>
 														<th style="width: 10%">Action</th>
 													</tr>
 												</thead>
+
 												<tbody id="dynamicSerialnoBody">
 													<!-- jQuery will inject rows here dynamically -->
 													<tr>
-														<td colspan="2" class="text-center text-muted p-3">
+														<td colspan="3" class="text-center text-muted p-3">
 															Select an item to view Serial Nos.</td>
 													</tr>
 												</tbody>
+
 											</table>
 										</div>
+
 									</div>
 								</div>
 							</div>
 						</div>
-					</div>
-					
-					<div class="row">
-					<div class="col-6">
-							<div class="form-group">
-								<label class="font-weight-bold"><i>Item Specifications Serial Nos.</i></label>
-								<div class="card card-outline card-info mb-0">
-									<div class="card-body p-0">
-										<div class="table-responsive">
-											<table class="table table-sm table-striped table-hover mb-0"
-												id="specserialNoTable">
-												<thead class="bg-light">
-													<tr>
-														<th style="width: 35%">Si. Nos.</th>
-														<th style="width: 55%">Value</th>
-														<th style="width: 10%">Action</th>
-													</tr>
-												</thead>
-												<tbody id="dynamicspecSerialnoBody">
-													<!-- jQuery will inject rows here dynamically -->
-													<tr>
-														<td colspan="2" class="text-center text-muted p-3">
-															Select an item to view Serial Nos.</td>
-													</tr>
-												</tbody>
-											</table>
+
+
+						<div class="row">
+							<div class="col-6">
+								<div class="form-group">
+									<label class="font-weight-bold"><i>Item
+											Specifications Serial Nos.</i></label>
+									<div class="card card-outline card-info mb-0">
+										<div class="card-header">
+											<div class="form-group">
+												<label for="upgenitemedit">Generic Item
+													Specification</label> <select
+													class="form-control updategenitemspecdetail"
+													id="upgenitemedit" name="upgenitemedit">
+													<option value="">Select Any One</option>
+												</select>
+											</div>
 										</div>
+
+										<div class="card-body p-0"
+											style="max-height: 300px; overflow-y: auto; overflow-x: hidden;">
+											<div class="table-responsive">
+												<table class="table table-sm table-striped table-hover mb-0"
+													id="specserialNoTable">
+													<thead class="bg-light"
+														style="position: sticky; top: 0; z-index: 2;">
+														<tr>
+															<th style="width: 20%">Si. Nos.</th>
+															<th style="width: 35%">Sepc.</th>
+															<th style="width: 35%">Value</th>
+															<th style="width: 10%">Action</th>
+														</tr>
+													</thead>
+													<tbody id="dynamicspecSerialnoBody">
+														<tr>
+															<td colspan="4" class="text-center text-muted p-3">
+																Select an item to view Serial Nos.</td>
+														</tr>
+													</tbody>
+												</table>
+											</div>
+										</div>
+
+
 									</div>
 								</div>
 							</div>
 						</div>
+
 					</div>
-					
 				</div>
 			</div>
 		</div>
-	</div>
 
 
-	<%
-	} else {
+		<%
+		} else {
 
-	HttpSession session1 = request.getSession();
-	session1.removeAttribute("username");
+		HttpSession session1 = request.getSession();
+		session1.removeAttribute("username");
 
-	session1.invalidate();
-	response.sendRedirect(request.getContextPath() + "/index.html");
+		session1.invalidate();
+		response.sendRedirect(request.getContextPath() + "/index.html");
 
-	}
-	%>
-
+		}
+		%>
+	
 </body>
 <script
 	src="<%=request.getContextPath()%>/assets/js/jquery.dataTables.min.js"></script>

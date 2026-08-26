@@ -112,6 +112,7 @@ body.loading {
 table {
 	border-collapse: collapse;
 	width: 100%;
+	
 }
 
 th, td {
@@ -239,3 +240,5 @@ input.highlight, input.form-control.highlight, input.form-control[readonly].high
     position: relative;
     z-index: 9999;
 }
+
+

@@ -8547,6 +8547,7 @@ $(document)
 					return;
 				}
 			loadgenitempropinvoicepdf(genitemname, filename);
+			loaditemspecinvoicepdf(genitemname, filename);
 }
 });
 });
@@ -8568,11 +8569,7 @@ function loadgenitempropinvoicepdf(genitemname, filename) {
 			fileName: filenamevalue
 		},
 		success: function(data) {
-
-		  
-
 		    if (data && data.found === true) {
-
 		        if (data.serialNos && $.trim(data.serialNos) !== "") {
 
 		            var serials = data.serialNos.split(",");
@@ -9461,6 +9458,8 @@ $(document)
 				loadItemSpecifications(gtqureid, acadid, depid, qupreid, genitemid);
 				loaditemserialnos(gtqureid, acadid, depid, qupreid, genitemid);
 				loaditemspecserialnos(gtqureid, acadid, depid, qupreid, genitemid);
+				loaditemspecdetailsonly(gtqureid, acadid, depid, qupreid, genitemid);
+				
 			},
 			error: function(xhr, status, error) {
 				alert("Failed to load Prepared Generic Item List");
@@ -9517,61 +9516,6 @@ function loadItemSpecifications(qureid, acadid, depid, qupreid, genitemid) {
 		error: function(xhr, status, error) {
 			console.error("AJAX Error: ", error);
 			$tbody.html('<tr><td colspan="3" class="text-center text-danger p-3"><i class="fas fa-exclamation-triangle"></i> Error loading specifications.</td></tr>');
-		}
-	});
-}
-
-function loaditemspecserialnos(qureid, acadid, depid, qupreid, genitemid) {
-	let aqureid = qureid;
-	let aacadid = acadid;
-	let adepid = depid;
-	let aqupreid = qupreid;
-	let agenitemid = genitemid;
-	var $tbody = $("#dynamicSerialnoBody");
-	// Displays loading spinner across the modified 3-column layout
-	$tbody.html('<tr><td colspan="3" class="text-center p-3"><i class="fas fa-spinner fa-spin"></i> Loading serial numbers...</td></tr>');
-	$.ajax({
-		url: 'VdrInvcItemSralNofrUpdat',
-		type: 'GET',
-		data: {
-			getgtqureid: aqureid,
-			getacadid: aacadid,
-			getdepid: adepid,
-			getqupreid: aqupreid,
-			getgenitemid: agenitemid
-		},
-		dataType: 'json',
-		success: function(data) {
-			$tbody.empty();
-			if (data && data.length > 0) {
-				$.each(data, function(index, item) {
-					var snId = item.invsnid || '';
-					var serialVal = item.serialno || '';
-					var rowLabel = 'Serial No ' + (index + 1);
-
-					var rowHtml =
-						'<tr class="serial-row" data-snid="' + snId + '">' +
-						'    <td class="align-middle font-weight-bold text-muted text-sm">' + rowLabel + '</td>' +
-						'    <td>' +
-						'        <input type="text" class="form-control form-control-sm serial-input-value" value="' + serialVal + '" />' +
-						'    </td>' +
-						'    <td>' +
-
-						'        <button class="btn btn-info btn-sm btn-update-serial" onclick="updatesingleserialno(this, \'' + snId + '\')">' +
-						'            <i class="fas fa-edit"></i>' +
-						'        </button>' +
-						'    </td>' +
-						'</tr>';
-
-					$tbody.append(rowHtml);
-				});
-			} else {
-				$tbody.html('<tr><td colspan="3" class="text-center text-danger p-3">No serial numbers found for this item.</td></tr>');
-			}
-		},
-		error: function(xhr, status, error) {
-			console.error("AJAX Error: ", error);
-			$tbody.html('<tr><td colspan="3" class="text-center text-danger p-3"><i class="fas fa-exclamation-triangle"></i> Error loading serial numbers.</td></tr>');
 		}
 	});
 }
@@ -9659,7 +9603,6 @@ function loaditemspecserialnos(qureid, acadid, depid, qupreid, genitemid) {
 					var propval=item.propvalue || '';
 					var serialVal = item.serialno || '';
 					var rowLabel = 'Serial No ' + (index + 1);
-
 					var rowHtml =
 						'<tr class="serial-row" data-invpropsnid="' + snId + '">' +
 						'    <td class="align-middle font-weight-bold text-muted text-sm">' + rowLabel + '</td>' +
@@ -9668,17 +9611,15 @@ function loaditemspecserialnos(qureid, acadid, depid, qupreid, genitemid) {
 						'        <input type="text" class="form-control form-control-sm serial-input-value" value="' + serialVal + '" />' +
 						'    </td>' +
 						'    <td>' +
-
-						'        <button class="btn btn-info btn-sm btn-update-serial" onclick="updatesingleserialno(this, \'' + snId + '\')">' +
+						'        <button class="btn btn-info btn-sm btn-update-serial" onclick="updatesinglespecserialno(this, \'' + snId + '\')">' +
 						'            <i class="fas fa-edit"></i>' +
 						'        </button>' +
 						'    </td>' +
 						'</tr>';
-
 					$tbody.append(rowHtml);
 				});
 			} else {
-				$tbody.html('<tr><td colspan="3" class="text-center text-danger p-3">No serial numbers found for this item.</td></tr>');
+				$tbody.html('<tr><td colspan="4" class="text-center text-danger p-3">No serial numbers found for this item specification.</td></tr>');
 			}
 		},
 		error: function(xhr, status, error) {
@@ -9688,6 +9629,289 @@ function loaditemspecserialnos(qureid, acadid, depid, qupreid, genitemid) {
 	});
 }
 
+function loaditemspecdetailsonly(qureid, acadid, depid, qupreid, genitemid)
+{
+	let aqureid = qureid;
+		let aacadid = acadid;
+		let adepid = depid;
+		let aqupreid = qupreid;
+		let agenitemid = genitemid;
+			$.ajax({
+				url: 'portal/GetInvoiceGenItemPropertyDetals',
+				type: 'GET',
+				dataType: 'json',
+				data: {
+					depid: adepid,
+					acadid: aacadid,
+					genitemidvalue: agenitemid,
+					qureid: aqureid,
+					getvqupreid:aqupreid
+				},
+				success: function(datavalue) {
+					// 1. Handle Empty Array []
+					if (!datavalue || datavalue.length === 0) {
+						$("#upgenitemedit").html('<div class="text-muted text-center p-3">No list values found.</div>');
+						return;
+					}
+				    $('#upgenitemedit').empty();
+					$('#upgenitemedit').append(
+					    $('<option>', {
+					        value: '',
+					        text: 'Select Specifications'
+					    })
+					);
+					// Check whether there is at least one valid specification
+					let hasValue = false;
+					$.each(datavalue, function(index, item) {
+					    let val = item.invoicepropertyvalue;
+					    if (val != null && String(val).trim() !== '') {
+					        hasValue = true;
+					    }
+					});
+					if (!hasValue) {
+					    // No specification values found
+					    $('#itemsepcs').append(
+					        $('<option>', {
+					            value: '',
+					            text: 'Please go on below sub module'
+					        })
+					    );
+					} else {
+					    // Add only valid specification values
+						$.each(datavalue, function(index, item) {
+						    let val = item.invoicepropertyvalue;
+						    if (val == null || String(val).trim() === '') {
+						        return;
+						    }
+						    val = String(val).trim();
+						    let qupripid = item.qupripid || '';
+						    let gitpid = item.gitpid || '';
+						    let invitpropid = item.invitpropid || '';
+						    let option = $('<option>', {
+						        value: gitpid,
+						        text: val
+						    });
+						    option.attr('data-qupripid', qupripid);
+						    option.attr('data-invitpropid', invitpropid);
+						    $('#upgenitemedit').append(option);
+						});
+						}
+					},
+				error: function(xhr, status, error) {
+							if (xhr.status === 403) {
+								$("#upgenitemedit").html('<div class="alert alert-danger m-0">Security Error: You are not authorized.</div>');
+							} else {
+								$("#upgenitemedit").html('<div class="alert alert-danger m-0">An unexpected error occurred. Please try again.</div>');
+							}
+						}
+						});		
+}
+
+$(document)
+	.off('change', '.updategenitemspecdetail')
+	.on('change', '.updategenitemspecdetail', function(e) {
+		e.preventDefault();
+		let acadid = $('#pracayr').val();
+		let depid = $('#prltgetdept').val();
+		let gtqureid = $('#pllqouteno').val();
+		let genitemid = $('#plgenitemva').find(':selected').data('genitemid');
+		let qupreid = $('#plgenitemva').val();
+		let invitpropid = $('#upgenitemedit').find(':selected').data('invitpropid');
+
+		if (acadid === 'null' || acadid === '' || acadid === null || acadid === '0') {
+			alert("Select appropriate Academic Year");
+			$('#pracayr').addClass('green-border');
+			return false;
+		}
+		else if (depid === 'null' || depid === '' || depid === null || depid === '0') {
+			$('#prltgetdept').addClass('green-border');
+			alert("Select appropriate Department");
+			return false;
+		}
+		else if (gtqureid === 'null' || gtqureid === '' || gtqureid === null || gtqureid === '0') {
+			$('#pllqouteno').addClass('green-border');
+			alert("Select appropriate quotation no details");
+			return false;
+		}
+		else if (genitemid === 'null' || genitemid === '' || genitemid === null || genitemid === '0') {
+			$('#plgenitemva').addClass('green-border');
+			alert("Select appropriate Generic Item Details");
+			return false;
+		}
+		else if (qupreid === 'null' || qupreid === '' || qupreid === null || qupreid === '0') {
+			$('#plgenitemva').addClass('green-border');
+			alert("Refresh and try again ");
+			return false;
+		}
+		
+		else if (invitpropid === 'null' || invitpropid === '' || invitpropid === null) {
+			$('#upgenitemedit').addClass('green-border');
+			alert("Refresh and try again ");
+			return false;
+		}
+		$('#pracayr').removeClass('green-border');
+		$('#prltgetdept').removeClass('green-border');
+		$('#pllqouteno').removeClass('green-border');
+		$('#plgenitemva').removeClass('green-border');
+		var $tbody = $("#dynamicspecSerialnoBody");
+			// Displays loading spinner across the modified 3-column layout
+			$tbody.html('<tr><td colspan="3" class="text-center p-3"><i class="fas fa-spinner fa-spin"></i> Loading serial numbers...</td></tr>');
+			$.ajax({
+				url: 'VdrInvcItemSpecSralNofrUpdat', // need to change based on the item specifications
+				type: 'GET',
+				data: {
+					getgtqureid: gtqureid,
+					getacadid: acadid,
+					getdepid: depid,
+					getqupreid: qupreid,
+					getgenitemid: genitemid,
+					getinvitpropid:invitpropid
+				},
+				dataType: 'json',
+				success: function(data) {
+					$tbody.empty();
+					if (data && data.length > 0) {
+						$.each(data, function(index, item) {
+							var snId = item.invpropsnid || '';
+							var propval=item.propvalue || '';
+							var serialVal = item.serialno || '';
+							var rowLabel = 'Serial No ' + (index + 1);
+							var rowHtml =
+								'<tr class="serial-row" data-invpropsnid="' + snId + '">' +
+								'    <td class="align-middle font-weight-bold text-muted text-sm">' + rowLabel + '</td>' +
+								'<td class="align-middle font-weight-bold text-muted text-sm">' + propval + '</td>' +
+								'    <td>' +
+								'        <input type="text" class="form-control form-control-sm serial-input-value" value="' + serialVal + '" />' +
+								'    </td>' +
+								'    <td>' +
+								'        <button class="btn btn-info btn-sm btn-update-serial" onclick="updatesinglespecserialno(this, \'' + snId + '\')">' +
+								'            <i class="fas fa-edit"></i>' +
+								'        </button>' +
+								'    </td>' +
+								'</tr>';
+							$tbody.append(rowHtml);
+						});
+					} else {
+						$tbody.html('<tr><td colspan="4" class="text-center text-danger p-3">No serial numbers found for this item specification.</td></tr>');
+					}
+				},
+				error: function(xhr, status, error) {
+					console.error("AJAX Error: ", error);
+					$tbody.html('<tr><td colspan="3" class="text-center text-danger p-3"><i class="fas fa-exclamation-triangle"></i> Error loading serial numbers.</td></tr>');
+				}
+			});
+	});
+
+	function loaditemspecinvoicepdf(genitemname, filename) {
+		let genname = genitemname;
+		let filenamevalue = filename;
+		if (!genname || genname === "Select Any One" || !filenamevalue) {
+			return;
+		}
+		$("#invoicespecContainer").html('<div class="text-center p-3"><i class="fa fa-spinner fa-spin"></i> Extracting specifications from scanned PDF...</div>');
+		$.ajax({
+			url: 'portal/GetDetailsFrmVdrInvoice',
+			type: 'GET',
+			dataType: 'json',
+			data: {
+				itemName: genname,
+				fileName: filenamevalue
+			},
+			success: function(data) {
+				if (data && data.found) {
+					var html = '<div class="row g-3">';
+					var fields = [
+						{ label: "HSN / SAC Code", id: "invHsn", val: data.hsn },
+						{ label: "Quantity", id: "invQty", val: data.qty },
+						{ label: "Unit", id: "invUnit", val: data.unit },
+						{ label: "Rate", id: "invRate", val: data.rate },
+						{ label: "Discount %", id: "invDisc", val: data.disc },
+						{ label: "GST %", id: "invGst", val: data.gst },
+						{ label: "CGST %", id: "invCgst", val: data.cgst },
+						{ label: "SGST %", id: "invSgst", val: data.sgst },
+						{ label: "IGST %", id: "invIgst", val: data.igst },
+						{ label: "Total Amount", id: "invAmount", val: data.amount }
+					];
+					const fourColumnFields = [
+						"gst",
+						"cgst",
+						"sgst",
+						"igst"
+					];
+					$.each(fields, function(i, field) {
+						let colClass = "col-md-4"; // Default: 3 columns per row
+						if (fourColumnFields.includes(field.id)) {
+							colClass = "col-md-3"; // 4 columns per row
+						}
+						html += `<div class="${colClass} mb-3">
+					            <label class="form-label fw-bold text-secondary" for="${field.id}">
+					                ${field.label}
+					            </label>
+					            <input type="text"
+					                   id="${field.id}"
+					                   name="${field.id}"
+					                   class="form-control bg-light border-primary"
+					                   value="${field.val || ''}"
+					                   placeholder="Not detected">
+					        </div>`;
+					});
+					html += '</div>';
+					
+				} else {
+					var errorhtml = '<div class="row g-3">';
+								var fields = [
+										{ label: "HSN / SAC Code", id: "invHsn", val: "" },
+										{ label: "Quantity", id: "invQty", val: "" },
+										{ label: "Unit", id: "invUnit", val: ""},
+										{ label: "Rate", id: "invRate", val: "" },
+										{ label: "Discount %", id: "invDisc", val: "" },
+										{ label: "GST %", id: "invGst", val: "" },
+										{ label: "CGST %", id: "invCgst", val: "" },
+										{ label: "SGST %", id: "invSgst", val: "" },
+										{ label: "IGST %", id: "invIgst", val: ""},
+										{ label: "Total Amount", id: "invAmount", val: "" }
+										];
+										const newfourColumnFields = ["gst", "cgst", "sgst","igst"];
+										$.each(fields, function(i, field) {
+										let colClass = "col-md-4"; // Default: 3 columns per row
+										if (newfourColumnFields.includes(field.id)) {
+												colClass = "col-md-3"; // 4 columns per row
+											}
+											errorhtml += `<div class="${colClass} mb-3">
+													    <label class="form-label fw-bold text-secondary" for="${field.id}">
+													       ${field.label}
+													     </label>
+													      <input type="text" id="${field.id}" 
+																 name="${field.id}"
+																 class="form-control bg-light border-primary"
+																 value="${field.val || ''}"
+																 placeholder="Not detected">
+																        </div>`;
+																});
+																errorhtml += '</div>';
+										$("#invoicespecContainer").html(errorhtml);
+						/*'<div class="alert alert-warning m-0"><i class="fa fa-exclamation-triangle"></i> Chosen item name could not be mapped to an entry inside the uploaded invoice file.</div>'*/
+					
+					$("#serialNos").val("");
+				}
+			},
+			error: function(xhr, status, error) {
+				// Read the exact technical text returned from your servlet container
+				let errorMessage = "An unexpected error occurred.";
+				try {
+					if (xhr.responseText) {
+						errorMessage = xhr.responseText;
+					}
+				} catch (e) { }
+				$("#invoicespecContainer").html(`<div class="alert alert-danger m-0">
+								            <h5><i class="fa fa-times-circle"></i> OCR Script Execution Failure</h5>
+								            <p class="mb-1"><strong>Status Code:</strong> ${xhr.status} (${status})</p>
+								            <p class="mb-0 small text-dark bg-white p-2 border"><strong>Server Error Details:</strong> ${errorMessage}</p>
+								        </div>`);
+			}
+		});
+	}
+	
 function updateinvpricinfo() {
 	let invid = $('#hiddeninvid').val();
 	let acadid = $('#pracayr').val();
@@ -10013,6 +10237,35 @@ function updatesingleserialno(buttonElement, snId) {
 	$.ajax({
 		type: "POST",
 		url: "portal/UpdateSingleSerialNumber",
+		async: true,
+		data: dataString,
+		success: function(response) {
+			if (response.trim() === "SUCCESS") {
+				$currentRow.css("background-color", "#d4edda");
+				setTimeout(function() { $currentRow.css("background-color", ""); }, 1000);
+			} else {
+				alert("Failed to update serial: " + response);
+			}
+		},
+		error: function() {
+			alert("Network connection error.");
+		}
+	});
+}
+
+function updatesinglespecserialno(buttonElement, snId) {
+	let $button = $(buttonElement);
+	let $currentRow = $button.closest("tr");
+	let updatedSerialVal = $currentRow.find(".serial-input-value").val();
+	if (!updatedSerialVal || updatedSerialVal.trim() === "") {
+		alert("Serial number cannot be blank.");
+		return false;
+	}
+	let dataString = "invpropsnid=" + encodeURIComponent(snId) +
+		"&serialno=" + encodeURIComponent(updatedSerialVal.trim());
+	$.ajax({
+		type: "POST",
+		url: "portal/UpdateSingleSpecSerialNumber",
 		async: true,
 		data: dataString,
 		success: function(response) {

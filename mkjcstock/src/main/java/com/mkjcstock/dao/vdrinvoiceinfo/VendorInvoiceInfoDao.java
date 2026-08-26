@@ -929,7 +929,7 @@ public class VendorInvoiceInfoDao extends BaseDAO {
 	          + "vp.propvalue, "
 
 	          // Serial number
-	          + "sn.invsnid, "
+	        //  + "sn.invsnid, "
 	          + "sn.invpropsnid,"
 	          + "sn.serialno, "
 	          + "sn.description AS serial_desc "
@@ -1003,6 +1003,12 @@ public class VendorInvoiceInfoDao extends BaseDAO {
 	            conditions.add("id.genitemid = ?");
 	            parameters.add(bb.getGenitemid());
 	        }
+	        
+	        if (bb.getInvitpropid() != null && !bb.getInvitpropid().isEmpty()) {
+	            conditions.add("sn.invitpropid = ?");
+	            parameters.add(bb.getInvitpropid());
+	        }
+	        
 	    }
 
 	    if (!conditions.isEmpty()) {
@@ -1065,8 +1071,9 @@ public class VendorInvoiceInfoDao extends BaseDAO {
 	                    rs.getString("propvalue"));
 
 	            // Serial number details
-	            currentBb.setInvsnid(
-	                    rs.getString("invsnid"));
+				/*
+				 * currentBb.setInvsnid( rs.getString("invsnid"));
+				 */
 
 	            currentBb.setSerialno(
 	                    rs.getString("serialno"));
@@ -1290,6 +1297,50 @@ public class VendorInvoiceInfoDao extends BaseDAO {
 		}
 	}
 
+	public boolean updateItemSpecSerialNumber(Connection con, InvoiceSerialNoBean beanValue) {
+		PreparedStatement ps = null;
+		String snId = null;
+
+		try {
+			if (beanValue != null) {
+				snId = beanValue.getInvpropsnid();
+			}
+			log.debug("DAO starting update query execution against table 'invitemspecserialnos' for invpropsnid: {}", snId);
+
+			// Query targets the exact record based on the bigint auto_increment primary key
+			String updateQuery = "UPDATE invitemspecserialnos SET serialno = ? WHERE invpropsnid = ?";
+
+			ps = con.prepareStatement(updateQuery);
+
+			ps.setString(1, beanValue.getSerialno());
+
+			ps.setString(2, snId.trim());
+
+			log.trace(
+					"Executing generic item specification serial number prepared statement query update parameters against target invsnid reference: {}",
+					snId);
+			int count = ps.executeUpdate();
+
+			if (count > 0) {
+				log.info("generic item specification Serial number entry record saved successfully. Rows modified: {}. invpropsnid: {}", count, snId);
+				return true;
+			} else {
+				log.warn(
+						"No generic item specification serial number rows targeted for modification or found matching criteria for constraint context invpropsnid: {}",
+						snId);
+				return false;
+			}
+		} catch (Exception e) {
+			log.error(
+					"Fatal transaction execution exception encountered while updating generic item specification serial number configuration metrics. Target invpropsnid: {}",
+					snId, e);
+			return false;
+		} finally {
+			// Keeps consistency with your custom resource release pattern wrapper
+			close(ps);
+		}
+	}
+	
 	public boolean updateItemSerialNumber(Connection con, InvoiceSerialNoBean beanValue) {
 		PreparedStatement ps = null;
 		String snId = null;

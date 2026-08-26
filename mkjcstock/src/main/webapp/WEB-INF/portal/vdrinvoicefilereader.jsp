@@ -612,7 +612,7 @@ table {
 												<div class="card-body" id="specserialnoContainer">
 												
 												<div class="form-group">
-													<label for="itemsepcs">Generic Item Specifications - (Step - 6)</label>
+													<label for="itemsepcs">Generic Item Specifications</label>
 														<select class="form-control genitemspecs" id="itemsepcs" name="itemsepcs">
         												<option value="">Select Any One</option>
         												</select>
@@ -626,6 +626,39 @@ table {
 												<div class="card-footer">
 													<input type="submit" class="btn btn-success ml-8"
 														value="Add Serial Nos." onclick="addgenitemproperserialnos()">
+												</div>
+											</div>
+										</div>
+									</div>
+									
+									<div class="row">
+										<div class="col-12">
+											<div class="card collapsed-card" id="specpricingdetails">
+												<div class="card-header">
+													<div class="card-title">Item Specification Pricing Details - (Step - 6)</div>
+
+													<div class="card-tools">
+														<button type="button" class="btn btn-tool"
+															data-card-widget="maximize">
+															<i class="fas fa-expand"></i>
+														</button>
+														<button type="button" class="btn btn-tool"
+															data-card-widget="collapse">
+															<i class="fas fa-plus"></i>
+														</button>
+														<button type="button" class="btn btn-tool"
+															data-card-widget="remove">
+															<i class="fas fa-times"></i>
+														</button>
+													</div>
+												</div>
+
+												<div class="card-body" id="invoicespecContainer">
+													<!-- Properties will be loaded here -->
+												</div>
+												<div class="card-footer">
+													<input type="submit" class="btn btn-success ml-8"
+														value="Add Rate Details" onclick="addinvoicdetails()">
 												</div>
 											</div>
 										</div>

@@ -35,6 +35,7 @@ public class VdrInvcItemSpecSralNofrUpdat extends HttpServlet {
 		String depid=request.getParameter("getdepid");
 		String qupreid=request.getParameter("getqupreid");
 		String genitemid=request.getParameter("getgenitemid");
+		String getinvitpropid=request.getParameter("getinvitpropid");
 		InvoiceSerialNoBean bbean=new InvoiceSerialNoBean();
 		
 		bbean.setQureid(qureid);
@@ -42,7 +43,7 @@ public class VdrInvcItemSpecSralNofrUpdat extends HttpServlet {
 		bbean.setDepid(depid);
 		bbean.setQupreid(qupreid);
 		bbean.setGenitemid(genitemid);
-		
+		bbean.setInvitpropid(getinvitpropid);
 		List<InvoiceSerialNoBean> listvalue = service.getVendorInvoiceItemSpecwiseSerialNoDetlUpdate(bbean);
         String jsonOutput = gson.toJson(listvalue); 
         response.getWriter().write(jsonOutput);

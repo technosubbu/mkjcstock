@@ -1664,6 +1664,17 @@
     <servlet-name>UpdateSingleSerialNumber</servlet-name>
     <url-pattern>/portal/UpdateSingleSerialNumber</url-pattern>
   </servlet-mapping>
+  
+   <servlet>
+    <description></description>
+    <display-name>UpdateSingleSpecSerialNumber</display-name>
+    <servlet-name>UpdateSingleSpecSerialNumber</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.invoice.getinvoicedetails.UpdateSingleSpecSerialNumber</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>UpdateSingleSpecSerialNumber</servlet-name>
+    <url-pattern>/portal/UpdateSingleSpecSerialNumber</url-pattern>
+  </servlet-mapping>
     
   <servlet>
     <description></description>

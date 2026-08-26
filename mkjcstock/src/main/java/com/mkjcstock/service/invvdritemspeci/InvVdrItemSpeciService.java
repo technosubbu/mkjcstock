@@ -594,6 +594,55 @@ public boolean updateItemSerialNumber(InvoiceSerialNoBean bean) {
         }
     }
 }
+
+public boolean updateItemSpecSerialNumber(InvoiceSerialNoBean bean) {
+    Connection con = null;
+    String snId = (bean != null) ? bean.getInvsnid() : null;
+
+    log.debug("Service starting transactional single item serial number update loop. Target INVSNID: {}", snId);
+
+    try {
+        // Fetch explicit connection context map instance
+        con = db.getconnection();
+        
+        // Initiate transaction context isolation configuration boundary
+        TransactionManager.begin(con);
+        
+        // Call the specific underlying query executor pipeline
+        boolean status = oDao.updateItemSpecSerialNumber(con, bean);
+        
+        if (status) {
+            // Commit structural textual adjustments to the storage engine
+            TransactionManager.commit(con);
+            log.info("Serial number row modified and explicitly committed successfully. INVSNID: {}", snId);
+        } else {
+            // Revert changes if database constraints or missing keys updated zero rows
+            TransactionManager.rollback(con);
+            log.warn("DAO reported zero affected record instances. Transaction context rolled back. INVSNID: {}", snId);
+        }
+        return status;
+        
+    } catch (Exception e) {
+        // Rollback operations immediately upon hardware loss or execution failures
+        TransactionManager.rollback(con);
+        log.error("Critical error encountered during item serial number modification. Transaction rolled back. INVSNID: {}", snId, e);
+        return false;
+        
+    } finally {
+        // Close and return resources to pool
+        try { 
+            TransactionManager.end(con); 
+        } catch (Exception ex) { 
+            log.error("Failed to cleanly finalize transaction context loop for INVSNID: {}", snId, ex); 
+        }
+        try { 
+            db.closeConnection(con); 
+        } catch (Exception ex) { 
+            log.error("Failed to return active data source connection handle back to pool for INVSNID: {}", snId, ex); 
+        }
+    }
+}
+
 public boolean deleteInvoiceLineItemRecord(InvoiceSerialNoBean bbean) {
 
     boolean allDeletionsSuccessful = true;

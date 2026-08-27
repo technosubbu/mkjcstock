@@ -122,6 +122,47 @@ table {
 	word-break: break-word;
 	line-height: 2;
 }
+.invoice-work-area {
+    display: flex;
+    align-items: flex-start;
+}
+
+/* LEFT SIDE */
+.attachment-column {
+    align-self: flex-start;
+}
+
+/* RIGHT SIDE - ONLY THIS AREA SCROLLS */
+.vendor-scroll-column {
+    height: calc(100vh - 10px);
+    overflow-y: auto;
+    overflow-x: hidden;
+    align-self: flex-start;
+}
+
+/* Remove Bootstrap/card spacing issues */
+.vendor-scroll-column > .card {
+    margin-bottom: 0;
+}
+
+/* Scrollbar */
+.vendor-scroll-column::-webkit-scrollbar {
+    width: 7px;
+}
+
+.vendor-scroll-column::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+.vendor-scroll-column::-webkit-scrollbar-thumb {
+    background: #888;
+    border-radius: 5px;
+}
+
+.vendor-scroll-column::-webkit-scrollbar-thumb:hover {
+    background: #555;
+}
+
 </style>
 </head>
 
@@ -142,8 +183,8 @@ table {
 			if (cookie.getName().equals("JSESSIONID"))
 		sessionID = cookie.getValue();
 		}
-	}
-	%>
+	}%>
+	
 	<%
 	String datevalue = (String) (request.getAttribute("udatevalue") != null
 			? request.getAttribute("udatevalue")
@@ -278,7 +319,7 @@ table {
 					<!-- /.modal-content -->
 				</div>
 				<!-- /.card-header -->
-				<div class="card-body table-responsive">
+				<div class="card-body">
 					<form autocomplete="off">
 
 						<div class="card col-12">
@@ -356,9 +397,9 @@ table {
 							</div>
 						</div>
 					</form>
-					<div class="row">
+					<div class="row invoice-work-area">
 
-						<div class="col-7">
+						<div class="col-7 attachment-column">
 							<div class="card card-primary">
 								<div class="card-header">
 									<b>Attachment</b>
@@ -399,7 +440,7 @@ table {
 							</div>
 						</div>
 
-						<div class="col-5">
+						<div class="col-5 vendor-scroll-column">
 							<div class="card card-info">
 								<div class="card-header">
 									<b>Vendor Personal Information</b>
@@ -609,8 +650,8 @@ table {
 														</button>
 													</div>
 												</div>
-												<div class="card-body" id="specserialnoContainer">
 												
+											<div class="card-body" id="specserialnoContainer">
 												<div class="form-group">
 													<label for="itemsepcs">Generic Item Specifications</label>
 														<select class="form-control genitemspecs" id="itemsepcs" name="itemsepcs">
@@ -622,7 +663,7 @@ table {
 														<textarea id="specserialNos" class="form-control" rows="5"
 															placeholder="Serial Numbers (comma separated)"></textarea>
 													</div>
-												</div>
+											</div>
 												<div class="card-footer">
 													<input type="submit" class="btn btn-success ml-8"
 														value="Add Serial Nos." onclick="addgenitemproperserialnos()">

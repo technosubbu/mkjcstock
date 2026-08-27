@@ -67,6 +67,7 @@ private String enddate;
 private String gitpid;
 private String qupripid;
 private String invitpropid;
+private String itspecinvid;
 
 public String getQupreid() {
 	return qupreid;
@@ -308,7 +309,6 @@ public String getRate() {
 public void setRate(String rate) {
 	this.rate = rate;
 }
-
 public String getQuantity() {
 	return quantity;
 }
@@ -458,6 +458,12 @@ public String getInvitpropid() {
 }
 public void setInvitpropid(String invitpropid) {
 	this.invitpropid = invitpropid;
+}
+public String getItspecinvid() {
+	return itspecinvid;
+}
+public void setItspecinvid(String itspecinvid) {
+	this.itspecinvid = itspecinvid;
 }
 
 }

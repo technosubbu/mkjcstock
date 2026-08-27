@@ -509,8 +509,9 @@ public class InvoiceDao extends BaseDAO  {
 		PreparedStatement ps = null;
 		ResultSet rs = null;
 		String sql = "insert into itemspecinvoicedetails(acadid,depid,qureid,genitemid,"
-				+ "vdrid,invfaid,gstid,rate,quantity,unit,discount,totalamount,gstrate,username,description,status,createdat,igst)"
-				+ " values(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,now(),?)";
+				+ "vdrid,invfaid,rate,quantity,unit,discount,totalamount,gstrate,"
+				+ "username,description,status,createdat,igst,gitpid,qupripid,invitpropid,invid)"
+				+ " values(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,now(),?,?,?,?,?)";
 		try {
 			log.info("InvoiceDao : Insert started");
 			ps = con.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS);
@@ -520,29 +521,32 @@ public class InvoiceDao extends BaseDAO  {
 			ps.setString(4, bb.getGenitemid());
 			ps.setString(5, bb.getVdrid());
 			ps.setString(6, bb.getInvfaid());
-			ps.setString(7, bb.getGstid());
-			ps.setString(8, bb.getInvrate());
+			ps.setString(7, bb.getInvrate());
+			ps.setString(8, bb.getInvqty());
+			ps.setString(9, bb.getInvunit());
+			ps.setString(10, bb.getInvdiscount());
+			ps.setString(11, bb.getInvamount());
+			ps.setString(12, bb.getGstpercentage());
+			ps.setString(13, bb.getUsername());
+			ps.setString(14, bb.getDescription());
+			ps.setString(15, bb.getStatus());
+			ps.setString(16, bb.getIgstpercentage());
+			ps.setString(17, bb.getGitpid());
+			ps.setString(18, bb.getQupripid());
+			ps.setString(19, bb.getInvitpropid());
+			ps.setString(20, bb.getInvid());
 			
-			ps.setString(10, bb.getInvqty());
-			ps.setString(11, bb.getInvunit());
-			ps.setString(12, bb.getInvdiscount());
-			ps.setString(13, bb.getInvamount());
-			ps.setString(14, bb.getGstrate());
-			ps.setString(15, bb.getUsername());
-			ps.setString(16, bb.getDescription());
-			ps.setString(17, bb.getStatus());
-			ps.setString(18, bb.getIgstpercentage());
 			int rows = ps.executeUpdate();
-			if (rows > 0) {
-				createdBean = bb;
-				rs = ps.getGeneratedKeys();
+				if (rows > 0) {
+					createdBean = bb;
+					rs = ps.getGeneratedKeys();
 				if (rs.next()) {
-					createdBean.setInvid(rs.getString(1));
-					log.info("Generated Invid : {}", createdBean.getInvid());
+					createdBean.setItspecinvid(rs.getString(1));
+					log.info("Generated Itspecinvid : {}", createdBean.getItspecinvid());
 				}
 			}
 		} catch (SQLException e) {
-			log.error("Exception in Invfaid attachment. create()", e);
+			log.error("Exception in Itspecinvid attachment. create()", e);
 			throw e;
 		} finally {
 			close(rs);
@@ -579,6 +583,34 @@ public class InvoiceDao extends BaseDAO  {
 		return bean;
 	}
 	
+	
+	public InvoiceBean getVendorInvoiceFileDetailsGitpid(Connection con, InvoiceBean bb) {
+		InvoiceBean bean = null;
+		PreparedStatement ps = null;
+		ResultSet rs = null;
+		String sql = "SELECT itspecinvid from itemspecinvoicedetails WHERE acadid=? and depid=? and "
+				+ "qureid=? and vdrid=? and gitpid=?";
+		try {
+			ps = con.prepareStatement(sql);
+			ps.setString(1, bb.getAcadid());
+			ps.setString(2, bb.getDepid());
+			ps.setString(3, bb.getQureid());
+			ps.setString(4, bb.getVdrid());
+			ps.setString(5, bb.getGitpid());
+			rs = ps.executeQuery();
+			if (rs.next()) {
+				bean = new InvoiceBean();
+				bean.setInvid(rs.getString("invid"));
+			}
+		} catch (Exception e) {
+			e.printStackTrace();
+		} finally {
+			close(rs);
+			close(ps);
+		}
+		return bean;
+	}
+	
 	public InvoiceBean getItemHSNDetails(Connection con, InvoiceBean bb) {
 
 	    InvoiceBean bean = null;
@@ -588,18 +620,14 @@ public class InvoiceDao extends BaseDAO  {
 	    String sql = "SELECT hsnid FROM hsndetails WHERE genitemid=? AND hsncode=?";
 
 	    try {
-
 	        ps = con.prepareStatement(sql);
 	        ps.setString(1, bb.getGenitemid());
 	        ps.setString(2, bb.getInvhsn());   
-
 	        rs = ps.executeQuery();
-
 	        if (rs.next()) {
 	            bean = new InvoiceBean();
 	            bean.setHsnid(rs.getString("hsnid"));
 	        }
-
 	    } catch (Exception e) {
 	        e.printStackTrace();
 	    } finally {
@@ -689,7 +717,7 @@ public class InvoiceDao extends BaseDAO  {
 				rs = ps.getGeneratedKeys();
 				if (rs.next()) {
 					createdBean.setGstid(rs.getString(1));
-					log.info("Generated gstid : {}", createdBean.getHsnid());
+					log.info("Generated gstid : {}", createdBean.getGstid());
 					}
 			}
 		} catch (SQLException e) {

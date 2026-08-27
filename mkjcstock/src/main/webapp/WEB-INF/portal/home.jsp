@@ -164,10 +164,10 @@ rotate(
 
 .loading-text {
 	font-family: system-ui, -apple-system, sans-serif;
-	font-size: 0.95em;
-	font-weight: 500;
-	color: #495057;
 	margin: 0;
+	color: #495057;
+    font-size: 20px;
+    font-weight: 500;
 }
 
 @
@@ -609,8 +609,9 @@ rotate(
 			<!-- /.content -->
 			<div id="global-loader" class="loader-overlay">
 				<div class="spinner-box">
-					<div class="loading-spinner"></div>
-					<p class="loading-text">Loading Content please wait...</p>
+					<i class="fa fa-spinner fa-spin" style="font-size: 42px;
+    color: #007bff;"></i> 
+					<p class="loading-text">Loading please wait...</p>
 				</div>
 			</div>
 		</div>

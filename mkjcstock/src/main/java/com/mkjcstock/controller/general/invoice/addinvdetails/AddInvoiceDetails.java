@@ -187,11 +187,10 @@ public class AddInvoiceDetails extends HttpServlet {
 
 			// Proceed only if both IDs are available
 			if (bean.getHsnid() != null && !bean.getHsnid().trim().isEmpty()
-			        && bean.getGstid() != null && !bean.getGstid().trim().isEmpty()) {
-
+			        && bean.getGstid() != null && !bean.getGstid().trim().isEmpty()) 
+			{
 			    InvoiceService service = new InvoiceService();
 			    InvoiceBean result = service.addDetailedInvoiceDetails(bean);
-
 			    if (result == null) {
 			        request.getSession().setAttribute(
 			                "errorMessage",

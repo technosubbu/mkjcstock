@@ -869,13 +869,116 @@ table {
 									</div>
 								</div>
 							</div>
-						</div>
+							
+							<div class="col-6">
+    <div class="form-group">
+        <label class="font-weight-bold">
+            <i>Item Specifications Price Details</i>
+        </label>
 
+        <div class="card card-outline card-info mb-0">
+
+            <div class="card-body"
+                 style="max-height: 300px; overflow-y: auto; overflow-x: hidden;">
+
+                <!-- First Row -->
+                <div class="row">
+
+                    <div class="col-3">
+                        <div class="form-group">
+                            <label for="ivdrqty">Quantity</label>
+                            <input class="form-control"
+                                   type="number"
+                                   name="ivdrqty"
+                                   id="ivdrqty"
+                                   min="0"
+                                   value="">
+                        </div>
+                    </div>
+
+                    <div class="col-3">
+                        <div class="form-group">
+                            <label for="ivdrunit">Unit</label>
+                            <input class="form-control"
+                                   type="text"
+                                   name="ivdrunit"
+                                   id="ivdrunit"
+                                   value="">
+                        </div>
+                    </div>
+
+                    <div class="col-3">
+                        <div class="form-group">
+                            <label for="ivdrdis">Discount</label>
+                            <input class="form-control"
+                                   type="number"
+                                   name="ivdrdis"
+                                   id="ivdrdis"
+                                   value="">
+                        </div>
+                    </div>
+
+                    <div class="col-3">
+                        <div class="form-group">
+                            <label for="ivdrrate">Rate</label>
+                            <input class="form-control"
+                                   type="number"
+                                   name="ivdrrate"
+                                   id="ivdrrate"
+                                   value="">
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Second Row -->
+                <div class="row">
+
+                    <div class="col-4">
+                        <div class="form-group">
+                            <label for="ivdrgst">GST</label>
+                            <input class="form-control"
+                                   type="number"
+                                   name="ivdrgst"
+                                   id="ivdrgst"
+                                   value="">
+                        </div>
+                    </div>
+
+                    <div class="col-4">
+                        <div class="form-group">
+                            <label for="ivdrigst">IGST</label>
+                            <input class="form-control"
+                                   type="number"
+                                   name="ivdrigst"
+                                   id="ivdrigst"
+                                   value="">
+                        </div>
+                    </div>
+
+                    <div class="col-4">
+                        <div class="form-group">
+                            <label for="ivdrtotamt">Total Amount</label>
+                            <input class="form-control"
+                                   type="number"
+                                   name="ivdrtotamt"
+                                   id="ivdrtotamt"
+                                   value="">
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+	</div>
+	</div>
 					</div>
 				</div>
 			</div>
 		</div>
-
+</div>
 
 		<%
 		} else {

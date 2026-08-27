@@ -199,32 +199,38 @@ public InvoiceBean addDetailedItemSpecInvoiceDetails(InvoiceBean bb) throws Exce
             throw new IllegalArgumentException("Invoice details is empty.");
         }
         con = db.getconnection();
+        log.debug("Connection autoCommit before begin: {}", con.getAutoCommit());
         TransactionManager.begin(con);
-        InvoiceBean existingBean = nDao.getVendorInvoiceFileDetails(con, bb);
+        log.debug("Connection autoCommit after begin: {}", con.getAutoCommit());
+        InvoiceBean existingBean =
+                nDao.getVendorInvoiceFileDetailsGitpid(con, bb);
         if (existingBean != null) {
-            log.error("Already attached. invid : {}",
-                    existingBean.getInvfaid());
-            TransactionManager.rollback(con);
+            log.error("Already attached this generic item specification: {}",
+                    existingBean.getItspecinvid());
             throw new IllegalArgumentException(
-                    "Already attached file for this invoice. invid : "
-                            + existingBean.getInvfaid());
+                    "Already attached this generic item specification: "
+                            + existingBean.getItspecinvid());
         }
-        InvoiceBean result = nDao.addDetailedItemSpecInvoiceDetails(con, bb);
+        InvoiceBean result =
+                nDao.addDetailedItemSpecInvoiceDetails(con, bb);
         if (result == null) {
-           TransactionManager.rollback(con);
             throw new RuntimeException("Failed to create the record.");
         }
         TransactionManager.commit(con);
-        log.info("Price List created successfully. invid : {}",
-                result.getInvfaid());
+        log.info("Invoice file created successfully. itspecinvid: {}",
+                result.getItspecinvid());
         return result;
     } catch (Exception e) {
-        log.error("Exception in create invoice file detils", e);
-        TransactionManager.rollback(con);
+        log.error("Exception in create invoice file details", e);
+        if (con != null) {
+            TransactionManager.rollback(con);
+        }
         throw e;
     } finally {
-        TransactionManager.end(con);
-        db.closeConnection(con);
+        if (con != null) {
+            TransactionManager.end(con);
+            db.closeConnection(con);
+        }
         log.info("InvoiceService : create invoice file attach completed");
     }
 }
@@ -248,6 +254,87 @@ public List<InvoiceBean> getInvoiceFileDetilQureidBased(InvoiceBean bb) {
 }
 
 public InvoiceBean getVendorInvoiceFileDetails(InvoiceBean bb) throws Exception {
+    Connection con = null;
+    try {
+        log.info("InvoiceService : Invoice file started");
+        if (bb == null) {
+            throw new IllegalArgumentException("Invoice details is empty.");
+        }
+        con = db.getconnection();
+        TransactionManager.begin(con);
+        InvoiceBean existingBean = nDao.getAttachDetails(con, bb);
+        if (existingBean != null) {
+            log.error("Already attached. invfaid : {}",
+                    existingBean.getInvfaid());
+            TransactionManager.rollback(con);
+            throw new IllegalArgumentException(
+                    "Already attached file for this invoice. invfaid : "
+                            + existingBean.getInvfaid());
+        }
+        InvoiceBean result = nDao.addDetailedInvoiceDetails(con, bb);
+        if (result == null) {
+           TransactionManager.rollback(con);
+            throw new RuntimeException("Failed to upload the file.");
+        }
+        TransactionManager.commit(con);
+        log.info("Price List created successfully. invfaid : {}",
+                result.getInvfaid());
+        return result;
+    } catch (Exception e) {
+        log.error("Exception in create invoice file attach()", e);
+        TransactionManager.rollback(con);
+        throw e;
+    } finally {
+        TransactionManager.end(con);
+        db.closeConnection(con);
+        log.info("InvoiceService : create invoice file attach completed");
+    }
+}
+
+public InvoiceBean getInvoiceInvidDetails(InvoiceBean bb) throws Exception {
+    Connection con = null;
+    try {
+        log.info("InvoiceService : Invoice file started");
+        if (bb == null) {
+            throw new IllegalArgumentException("Invoice details is empty.");
+        }
+        con = db.getconnection();
+        TransactionManager.begin(con);
+        InvoiceBean existingBean = nDao.getVendorInvoiceFileDetails(con, bb);
+        if (existingBean == null) {
+            log.error("Invid not available");
+            TransactionManager.rollback(con);
+           throw new IllegalArgumentException(
+                    "Follow Step 1, then move on to Step 6. Invid is not available.");
+        }
+        TransactionManager.commit(con);
+        log.info("Invoice details retrieved successfully. invid : {}",
+                existingBean.getInvid());
+        return existingBean;
+    } catch (Exception e) {
+        log.error(
+                "Exception in getInvoiceInvidDetails",
+                e
+        );
+
+        if (con != null) {
+            TransactionManager.rollback(con);
+        }
+
+        throw e;
+
+    } finally {
+        if (con != null) {
+            TransactionManager.end(con);
+            db.closeConnection(con);
+        }
+
+        log.info("InvoiceService : Invoice file completed");
+    }
+}
+
+
+public InvoiceBean getItemSpecInvidDetails(InvoiceBean bb) throws Exception {
     Connection con = null;
     try {
         log.info("InvoiceService : Invoice file started");
@@ -337,7 +424,7 @@ public InvoiceBean addGSTRateDetailedInvoiceDetails(InvoiceBean bb) throws Excep
             log.error("Already attached. gstid : {}",
                     existingBean.getGstid());
             TransactionManager.rollback(con);
-            throw new IllegalArgumentException("Already attached file for this invoice. hsnid : "
+            throw new IllegalArgumentException("Already attached file for this invoice. gst id : "
                             + existingBean.getGstid());
         }
         InvoiceBean result = nDao.addGenGSTRateDetails(con, bb);

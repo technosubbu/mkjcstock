@@ -259,26 +259,19 @@ $('#secsparevalues').DataTable({
 })
 
 $(document).ready(function() {
-
-
 	var loaderTemplate = $('#global-loader').outerHTML || $('#global-loader')[0].outerHTML;
-
-
 	$(document).ajaxStart(function() {
-
 		if ($('#global-loader').length === 0) {
 			$('.content-wrapper').append(loaderTemplate);
 		}
 		$('#global-loader').css('display', 'flex');
 	});
 
-
 	$(document).ajaxStop(function() {
 		$('#global-loader').hide();
 	});
 
 });
-
 
 // amount value checkup
 $(document).on('input appropriatetychange paste', '.user-amount', function() {
@@ -8657,11 +8650,11 @@ $(document)
 					let html = '<div class="row g-3">';
 
 					let fields = [
-						{
+						/*{
 							label: "HSN / SAC Code",
 							id: "ocrInvHsn",
 							val: data.hsn
-						},
+						},*/
 						{
 							label: "Quantity",
 							id: "ocrInvQty",
@@ -8758,10 +8751,10 @@ $(document)
 					let html = '<div class="row g-3">';
 
 					let fields = [
-						{
+						/*{
 							label: "HSN / SAC Code",
 							id: "ocrInvHsn"
-						},
+						},*/
 						{
 							label: "Quantity",
 							id: "ocrInvQty"
@@ -9982,12 +9975,19 @@ function loaditemspecdetailsonly(qureid, acadid, depid, qupreid, genitemid)
 						return;
 					}
 				    $('#upgenitemedit').empty();
+					$('#upgenitemedit1').empty();
 					$('#upgenitemedit').append(
 					    $('<option>', {
 					        value: '',
 					        text: 'Select Specifications'
 					    })
 					);
+					$('#upgenitemedit1').append(
+										    $('<option>', {
+										        value: '',
+										        text: 'Select Specifications'
+										    })
+										);
 					// Check whether there is at least one valid specification
 					let hasValue = false;
 					$.each(datavalue, function(index, item) {
@@ -10022,14 +10022,18 @@ function loaditemspecdetailsonly(qureid, acadid, depid, qupreid, genitemid)
 						    option.attr('data-qupripid', qupripid);
 						    option.attr('data-invitpropid', invitpropid);
 						    $('#upgenitemedit').append(option);
+							$('#upgenitemedit1').append(option);
+							
 						});
 						}
 					},
 				error: function(xhr, status, error) {
 							if (xhr.status === 403) {
 								$("#upgenitemedit").html('<div class="alert alert-danger m-0">Security Error: You are not authorized.</div>');
+								$("#upgenitemedit1").html('<div class="alert alert-danger m-0">Security Error: You are not authorized.</div>');
 							} else {
 								$("#upgenitemedit").html('<div class="alert alert-danger m-0">An unexpected error occurred. Please try again.</div>');
+								$("#upgenitemedit1").html('<div class="alert alert-danger m-0">An unexpected error occurred. Please try again.</div>');
 							}
 						}
 						});		
@@ -12550,12 +12554,13 @@ $(document).ready(function() {
 
 function additemspecinvoiceamtdetails() {
 	let acadid = $('#pracayr').val();
+	console.log("selected academic year "+acadid);
 	let depid = $('#prltgetdept').val();
 	let qureid = $('#pllqouteno').val();
 	let qupreid = $('#plgenitemva').val();
 	let genitemid = $('#plgenitemva').find(':selected').data('genitemid');
 	let invoiceno = $('#getinvoiceno').val();
-	let invhsn = $('#ocrInvHsn').val();
+	//let invhsn = $('#ocrInvHsn').val();
 	let invqty = $('#ocrInvQty').val();
 	let invunit = $('#ocrInvUnit').val();
 	let invrate = $('#ocrInvRate').val();
@@ -12566,6 +12571,7 @@ function additemspecinvoiceamtdetails() {
 	let qupripid=$('#itemsepcs').find(':selected').data('qupripid');
 	let gitpid=$('#itemsepcs').val();
 	let invitpropid=$('#itemsepcs').find(':selected').data('invitpropid');
+	
 	$('.green-border').removeClass('green-border');
 
 	// Quotation validation
@@ -12604,7 +12610,7 @@ function additemspecinvoiceamtdetails() {
 		{ val: genitemid, id: '#plgenitemva', msg: 'Select the proper generic item name' },
 		{ val: qupreid, id: '#plgenitemva', msg: 'Select the proper generic item' },
 		{ val: invoiceno, id: '#getinvoiceno', msg: 'invoice refresh and try again' },
-		{ val: invhsn, id: '#ocrInvHsn', msg: 'hsn Refresh and try again' },
+		//{ val: invhsn, id: '#ocrInvHsn', msg: 'hsn Refresh and try again' },
 		{ val: invqty, id: '#ocrInvQty', msg: 'quantiy Refresh and try again' },
 		{ val: invunit, id: '#ocrInvUnit', msg: 'unit Refresh and try again' },
 		{ val: invrate, id: '#ocrInvRate', msg: 'rate Refresh and try again' },
@@ -12613,8 +12619,7 @@ function additemspecinvoiceamtdetails() {
 		{ val: qupripid, id: '#itemsepcs', msg: 'Select the appropriate item specification' },
 		{ val: gitpid, id: '#itemsepcs', msg: 'Refresh and try again' },
 		{ val: invitpropid, id: '#itemsepcs', msg: 'Refresh and try again' },
-				
-	];
+		];
 
 	for (const check of checks) {
 		if (isEmpty(check.val)) {
@@ -12624,7 +12629,6 @@ function additemspecinvoiceamtdetails() {
 			return false;
 		}
 	}
-
 	// Append values to FormData
 	fd.append('gacadid', acadid);
 	fd.append('gdepid', depid);
@@ -12632,7 +12636,7 @@ function additemspecinvoiceamtdetails() {
 	fd.append('ggenitemid', genitemid);
 	fd.append('gqupreid', qupreid);
 	fd.append('ginvoiceno', invoiceno);
-	fd.append('ginvhsn', invhsn);
+	//fd.append('ginvhsn', invhsn);
 	fd.append('ginvqty', invqty);
 	fd.append('ginvunit', invunit);
 	fd.append('ginvrate', invrate);
@@ -12643,12 +12647,12 @@ function additemspecinvoiceamtdetails() {
 	fd.append('gqupripid', qupripid);
 	fd.append('ggitpid', gitpid);
 	fd.append('ginvitpropid', invitpropid);
-
+	
 	$('#ocrInvHsn,#ocrInvQty,#ocrInvUnit,#ocrInvRate,#ocrInvDisc,#ocrInvAmount,#ocrInvGst,#ocrInvIgst,#itemsepcs')
 		.removeClass('green-border');
 
 	$.ajax({
-		url: "portal/AddInvoiceDetails",
+		url: "portal/AddItemSpecInvoiceDetails",
 		data: fd,
 		type: "post",
 		processData: false,
@@ -12663,7 +12667,6 @@ function additemspecinvoiceamtdetails() {
 		}
 	});
 }
-
 
 $(document).ready(function() {
 	$(document).off("click", "#villageortown").on("click", "#villageortown", function(e) {

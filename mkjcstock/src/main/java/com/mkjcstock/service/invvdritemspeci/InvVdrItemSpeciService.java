@@ -705,26 +705,40 @@ public boolean deleteInvoiceLineItemRecord(InvoiceSerialNoBean bbean) {
 
             TransactionManager.rollback(con);
             log.error("Service: Database error while deleting Invoice Details. Transaction rolled back. ID: {}", trimmedId, e);
-
             allDeletionsSuccessful = false;
-
         } catch (Exception e) {
-
             TransactionManager.rollback(con);
             log.error("Service: Unexpected error while deleting Invoice Details. Transaction rolled back. ID: {}", trimmedId, e);
-
             allDeletionsSuccessful = false;
-            
-        } finally {
-            
-            // Clean up and release database session connections back to pool arrays
+       } finally {
+           // Clean up and release database session connections back to pool arrays
             try { TransactionManager.end(con); } catch (Exception ex) { log.error("Error ending context for ID: {}", trimmedId, ex); }
             try { db.closeConnection(con); } catch (Exception ex) { log.error("Error releasing connection for ID: {}", trimmedId, ex); }
         }
     }
-
     return allDeletionsSuccessful;
 }
 
+public List<InvoiceSerialNoBean> getInvoiceItemSpecPriceDetails(InvoiceSerialNoBean bb) {
+    Connection con = null;
+   try {
+ 	   log.info("InvVdrItemSpeciService : Got Vendor Invoice's Details");
+ 	   if(bb==null) {
+ 		   throw new IllegalArgumentException("Vendor Invoice's Item Specification details is empty");
+ 	    }
+        con = db.getconnection();
+        TransactionManager.begin(con);
+        List<InvoiceSerialNoBean> list =
+        		oDao.getInvoiceItemSpecPriceDetails(con,bb);
+        TransactionManager.commit(con);
+        return list;
+    } catch (Exception e) {
+        TransactionManager.rollback(con);
+        return null;
+    } finally {
+        TransactionManager.end(con);
+        db.closeConnection(con);
+    }
+}
 
 }

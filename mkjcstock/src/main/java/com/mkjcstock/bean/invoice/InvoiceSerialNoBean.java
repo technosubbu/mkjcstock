@@ -52,6 +52,9 @@ private String itempropertyname;
 private String invsnid;
 private String specserialno;
 private String invpropsnid;
+private String itspecinvid;
+private String igst;
+private String rate;
 
 public String getInvpropsnid() {
 	return invpropsnid;
@@ -352,6 +355,24 @@ public String getInvsnid() {
 }
 public void setInvsnid(String invsnid) {
 	this.invsnid = invsnid;
+}
+public String getItspecinvid() {
+	return itspecinvid;
+}
+public void setItspecinvid(String itspecinvid) {
+	this.itspecinvid = itspecinvid;
+}
+public String getIgst() {
+	return igst;
+}
+public void setIgst(String igst) {
+	this.igst = igst;
+}
+public String getRate() {
+	return rate;
+}
+public void setRate(String rate) {
+	this.rate = rate;
 }
 
 }

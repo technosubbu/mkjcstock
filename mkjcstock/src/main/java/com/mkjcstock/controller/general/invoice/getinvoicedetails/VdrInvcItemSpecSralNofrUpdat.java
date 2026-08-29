@@ -36,18 +36,19 @@ public class VdrInvcItemSpecSralNofrUpdat extends HttpServlet {
 		String qupreid=request.getParameter("getqupreid");
 		String genitemid=request.getParameter("getgenitemid");
 		String getinvitpropid=request.getParameter("getinvitpropid");
+				
 		InvoiceSerialNoBean bbean=new InvoiceSerialNoBean();
-		
 		bbean.setQureid(qureid);
 		bbean.setAcadid(acadid);
 		bbean.setDepid(depid);
 		bbean.setQupreid(qupreid);
 		bbean.setGenitemid(genitemid);
 		bbean.setInvitpropid(getinvitpropid);
+		
 		List<InvoiceSerialNoBean> listvalue = service.getVendorInvoiceItemSpecwiseSerialNoDetlUpdate(bbean);
         String jsonOutput = gson.toJson(listvalue); 
         response.getWriter().write(jsonOutput);
-        log.info("Successfully returned " + listvalue.size() + " stock user as JSON."); 
+        log.info("Successfully returned " + listvalue.size() + "stock user as JSON"); 
         }
         catch (Exception e) {
         log.error("Unexpected error fetching stock user for AJAX: " + e.getMessage(), e); 

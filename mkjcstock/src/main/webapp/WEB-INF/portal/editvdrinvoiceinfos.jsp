@@ -144,6 +144,7 @@ table {
 		}
 	}
 	%>
+	
 	<%
 	String datevalue = (String) (request.getAttribute("udatevalue") != null
 			? request.getAttribute("udatevalue")
@@ -200,10 +201,10 @@ table {
 	}
 	%>
 
-
 	<%
 	if (message != "") {
 	%>
+	
 	<div class="alert alert-success" id="success-alert">
 		<button type="button" class="close" data-dismiss="alert">x</button>
 		<strong>Success! </strong>
@@ -612,7 +613,7 @@ table {
 										<div class="card-body p-2">
 
 											<input type="hidden" id="hiddeninvid" name="hiddeninvid"
-												val="">
+												value="">
 											<div class="row">
 												<div class="col-6">
 													<div class="form-group">
@@ -728,7 +729,6 @@ table {
 								</div>
 							</div>
 						</div>
-
 					</div>
 
 					<div class="row">
@@ -814,21 +814,17 @@ table {
 															Select an item to view Serial Nos.</td>
 													</tr>
 												</tbody>
-
 											</table>
 										</div>
-
 									</div>
 								</div>
 							</div>
 						</div>
 
-
 						<div class="row">
 							<div class="col-6">
 								<div class="form-group">
-									<label class="font-weight-bold"><i>Item
-											Specifications Serial Nos.</i></label>
+									<label class="font-weight-bold"><i>Item Specifications Serial Nos.</i></label>
 									<div class="card card-outline card-info mb-0">
 										<div class="card-header">
 											<div class="form-group">
@@ -864,32 +860,24 @@ table {
 												</table>
 											</div>
 										</div>
-
-
 									</div>
 								</div>
 							</div>
 							
-							<div class="col-6">
+	<div class="col-6">
     <div class="form-group">
         <label class="font-weight-bold">
             <i>Item Specifications Price Details</i>
         </label>
-
         <div class="card card-outline card-info mb-0">
-
             <div class="card-body"
                  style="max-height: 300px; overflow-y: auto; overflow-x: hidden;">
-
-                <!-- First Row -->
-                <div class="row">
-
+                 <div class="row">
                     <div class="col-3">
                         <div class="form-group">
                             <label for="ivdrqty">Quantity</label>
-                            <input class="form-control"
-                                   type="number"
-                                   name="ivdrqty"
+                            <input class="form-control" type="number"
+                                   name="ivdrqty" min="0"
                                    id="ivdrqty"
                                    min="0"
                                    value="">
@@ -911,7 +899,7 @@ table {
                         <div class="form-group">
                             <label for="ivdrdis">Discount</label>
                             <input class="form-control"
-                                   type="number"
+                                   type="number" min="0"
                                    name="ivdrdis"
                                    id="ivdrdis"
                                    value="">
@@ -922,23 +910,20 @@ table {
                         <div class="form-group">
                             <label for="ivdrrate">Rate</label>
                             <input class="form-control"
-                                   type="number"
+                                   type="number" min="0"
                                    name="ivdrrate"
                                    id="ivdrrate"
                                    value="">
                         </div>
                     </div>
-
                 </div>
-
-                <!-- Second Row -->
+                
                 <div class="row">
-
                     <div class="col-4">
                         <div class="form-group">
                             <label for="ivdrgst">GST</label>
                             <input class="form-control"
-                                   type="number"
+                                   type="number" min="0"
                                    name="ivdrgst"
                                    id="ivdrgst"
                                    value="">
@@ -949,7 +934,7 @@ table {
                         <div class="form-group">
                             <label for="ivdrigst">IGST</label>
                             <input class="form-control"
-                                   type="number"
+                                   type="number" min="0"
                                    name="ivdrigst"
                                    id="ivdrigst"
                                    value="">
@@ -958,18 +943,24 @@ table {
 
                     <div class="col-4">
                         <div class="form-group">
-                            <label for="ivdrtotamt">Total Amount</label>
+                            <label for="igetvdrtotamt">Total Amount</label>
                             <input class="form-control"
                                    type="number"
-                                   name="ivdrtotamt"
-                                   id="ivdrtotamt"
+                                   name="igetvdrtotamt"
+                                   id="igetvdrtotamt" min="0"
                                    value="">
                         </div>
                     </div>
-
+                     <input type="hidden" id="itspecinvid" name="itspecinvid" value=""/>
                 </div>
-
             </div>
+            
+            <div class="card-footer">
+           		 <button class="btn btn-info" onclick="updatgenitemspecdetails()">
+						<i class="fas fa-edit"></i> Update Price Details
+				</button>
+            </div>
+            
         </div>
     </div>
 	</div>

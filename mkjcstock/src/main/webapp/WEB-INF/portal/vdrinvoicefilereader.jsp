@@ -240,8 +240,6 @@ table {
 		session.removeAttribute("delmessage");
 	}
 	%>
-
-
 	<%
 	if (message != "") {
 	%>
@@ -310,7 +308,6 @@ table {
 
 	</div>
 	<div class="row">
-
 		<div class="col-12">
 			<!--    <div class="col-md-6 mx-auto"> -->
 			<div class="card card-primary" id="billentrycard">
@@ -633,9 +630,7 @@ table {
 											<div class="card collapsed-card" id="specserialnodetails">
 												<div class="card-header">
 													<div class="card-title">Generic Item Specifications Serial Nos. (comma Separated) - (Step - 5)</div>
-
 													<div class="card-tools">
-
 														<button type="button" class="btn btn-tool"
 															data-card-widget="maximize">
 															<i class="fas fa-expand"></i>
@@ -698,22 +693,18 @@ table {
 													<!-- Properties will be loaded here -->
 												</div>
 												<div class="card-footer">
-													<input type="submit" class="btn btn-success ml-8"
+												<input type="submit" class="btn btn-success ml-8"
 														value="Add Rate Details" onclick="additemspecinvoiceamtdetails()">
 												</div>
 											</div>
 										</div>
 									</div>
-									
 								</div>
 							</div>
 						</div>
 					</div>
 				</div>
-
-				
 			</div>
-
 		</div>
 
 	</div>

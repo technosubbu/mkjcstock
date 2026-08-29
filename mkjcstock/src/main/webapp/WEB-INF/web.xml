@@ -1619,9 +1619,8 @@
     <servlet-name>VdrInvcItemSralNofrUpdat</servlet-name>
     <url-pattern>/portal/VdrInvcItemSralNofrUpdat</url-pattern>
   </servlet-mapping>
-    
-    
-    <servlet>
+        
+  <servlet>
     <description></description>
     <display-name>VdrInvcItemSpecSralNofrUpdat</display-name>
     <servlet-name>VdrInvcItemSpecSralNofrUpdat</servlet-name>
@@ -1630,6 +1629,17 @@
   <servlet-mapping>
     <servlet-name>VdrInvcItemSpecSralNofrUpdat</servlet-name>
     <url-pattern>/portal/VdrInvcItemSpecSralNofrUpdat</url-pattern>
+  </servlet-mapping>
+     
+    <servlet>
+    <description></description>
+    <display-name>VdrInvcItemSpecAmountDetails</display-name>
+    <servlet-name>VdrInvcItemSpecAmountDetails</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.invoice.getinvoicedetails.VdrInvcItemSpecAmountDetails</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>VdrInvcItemSpecAmountDetails</servlet-name>
+    <url-pattern>/portal/VdrInvcItemSpecAmountDetails</url-pattern>
   </servlet-mapping>
     
   <servlet>
@@ -1878,7 +1888,7 @@
     <servlet-name>DateWiseInvoiceReportExcel</servlet-name>
     <url-pattern>/portal/DateWiseInvoiceReportExcel</url-pattern>
   </servlet-mapping>
-        
+  
   <servlet>
     <display-name>AddVdrInvSpecSerialNos</display-name>
     <servlet-name>AddVdrInvSpecSerialNos</servlet-name>

@@ -702,7 +702,6 @@ public class VendorInvoiceInfoDao extends BaseDAO {
 			for (int i = 0; i < parameters.size(); i++) {
 				ps.setObject(i + 1, parameters.get(i));
 			}
-
 			rs = ps.executeQuery();
 			while (rs.next()) {
 				InvoiceSerialNoBean currentBb = new InvoiceSerialNoBean();
@@ -718,7 +717,6 @@ public class VendorInvoiceInfoDao extends BaseDAO {
 				currentBb.setItemname(rs.getString("genitem"));
 				currentBb.setItemphoto(rs.getString("photo"));
 				currentBb.setBusinessname(rs.getString("businessname"));
-
 				// Map the row-by-row tracking components safely
 				currentBb.setInvitpropid(rs.getString("invitpropid")); // Primary tracking key
 				currentBb.setItempropertyname(rs.getString("propertyname")); // Viewable label (e.g. BRAND NAME)
@@ -933,29 +931,21 @@ public class VendorInvoiceInfoDao extends BaseDAO {
 	          + "sn.invpropsnid,"
 	          + "sn.serialno, "
 	          + "sn.description AS serial_desc "
-
 	          + "FROM invoicedetails AS id "
-
 	          + "INNER JOIN genericitem AS gi "
 	          + "ON gi.genitemid = id.genitemid "
-
 	          + "INNER JOIN hsndetails AS hd "
 	          + "ON hd.hsnid = id.hsnid "
-
 	          + "INNER JOIN gstdetails AS gst "
 	          + "ON gst.gstid = id.gstid "
-
 	          + "INNER JOIN vendorprofile AS vdr "
 	          + "ON vdr.vdrid = id.vdrid "
-
 	          + "LEFT JOIN vdrinvinfos AS vii "
 	          + "ON vii.qureid = id.qureid "
-
 	          // IMPORTANT:
 	          // vdrinvitemproperties must exist
 	          + "INNER JOIN vdrinvitemproperties AS vp "
 	          + "ON vp.invid = id.invid "
-
 	          // IMPORTANT:
 	          // serial number must exist for that property
 	          + "INNER JOIN invitemspecserialnos AS sn "
@@ -1164,7 +1154,126 @@ public class VendorInvoiceInfoDao extends BaseDAO {
 	    return baseClasses;
 	}
 
+	public List<InvoiceSerialNoBean> getInvoiceItemSpecPriceDetails(
+	        Connection con, InvoiceSerialNoBean bb) {
 
+	    PreparedStatement ps = null;
+	    ResultSet rs = null;
+
+	    List<InvoiceSerialNoBean> baseClasses = new ArrayList<>();
+
+	    StringBuilder sqlBuilder = new StringBuilder("select itspecinvid,acadid,depid,"
+	    		+ "qureid,invid,genitemid,gitpid,qupripid,"
+	            + "invitpropid,vdrid,invfaid,igst,rate,quantity,unit,discount,totalamount,"
+	            + "gstrate,username,description,status,createdat from itemspecinvoicedetails");
+	    List<String> conditions = new ArrayList<>();
+	    List<Object> parameters = new ArrayList<>();
+
+	    if (bb != null) {
+
+	        if (bb.getAcadid() != null && !bb.getAcadid().isEmpty()) {
+	            conditions.add("acadid = ?");
+	            parameters.add(bb.getAcadid());
+	        }
+	        if (bb.getDepid() != null && !bb.getDepid().isEmpty()) {
+	            conditions.add("depid = ?");
+	            parameters.add(bb.getDepid());
+	        }
+	        if (bb.getQureid() != null && !bb.getQureid().isEmpty()) {
+	            conditions.add("qureid = ?");
+	            parameters.add(bb.getQureid());
+	        }
+	        if (bb.getVdrid() != null && !bb.getVdrid().isEmpty()) {
+	            conditions.add("vdrid = ?");
+	            parameters.add(bb.getVdrid());
+	        }
+	        if (bb.getInvfaid() != null && !bb.getInvfaid().isEmpty()) {
+	            conditions.add("invfaid = ?");
+	            parameters.add(bb.getInvfaid());
+	        }
+	        if (bb.getInvid() != null && !bb.getInvid().isEmpty()) {
+	            conditions.add("invid = ?");
+	            parameters.add(bb.getInvid());
+	        }
+	        if (bb.getGenitemid() != null && !bb.getGenitemid().isEmpty()) {
+	            conditions.add("genitemid = ?");
+	            parameters.add(bb.getGenitemid());
+	        }
+	        if (bb.getInvitpropid() != null && !bb.getInvitpropid().isEmpty()) {
+	            conditions.add("invitpropid = ?");
+	            parameters.add(bb.getInvitpropid());
+	        }
+  	        if (bb.getGitpid() != null && !bb.getGitpid().isEmpty()) {
+	            conditions.add("gitpid = ?");
+	            parameters.add(bb.getGitpid());
+	        }
+	        if (bb.getQupripid() != null && !bb.getQupripid().isEmpty()) {
+	            conditions.add("qupripid = ?");
+	            parameters.add(bb.getQupripid());
+	        }
+	    }
+	    if (!conditions.isEmpty()) {
+	        sqlBuilder.append(" WHERE ")
+	                  .append(String.join(" AND ", conditions));
+	    }
+	    try {
+	        ps = con.prepareStatement(sqlBuilder.toString());
+	        for (int i = 0; i < parameters.size(); i++) {
+	            ps.setObject(i + 1, parameters.get(i));
+	        }
+	        rs = ps.executeQuery();
+	        while (rs.next()) {
+	            InvoiceSerialNoBean currentBb = new InvoiceSerialNoBean();
+	            currentBb.setItspecinvid(
+	                    rs.getString("itspecinvid"));
+	            currentBb.setAcadid(
+	                    rs.getString("acadid"));
+	            currentBb.setDepid(
+	                    rs.getString("depid"));
+	            currentBb.setQureid(
+	                    rs.getString("qureid"));
+	            currentBb.setInvid(
+	                    rs.getString("invid"));
+	            currentBb.setGenitemid(
+	                    rs.getString("genitemid"));
+	            currentBb.setGitpid(rs.getString("gitpid"));
+	            currentBb.setQupripid(rs.getString("qupripid"));
+	            currentBb.setInvitpropid(rs.getString("invitpropid"));
+	            currentBb.setVdrid(rs.getString("vdrid"));
+	            currentBb.setInvfaid(rs.getString("invfaid"));
+	            currentBb.setIgst(rs.getString("igst"));
+	            currentBb.setRate(rs.getString("rate"));
+	            currentBb.setInvqty(rs.getString("quantity"));
+	            currentBb.setInvunit(rs.getString("unit"));
+	            currentBb.setInvdiscount(rs.getString("discount"));
+	            currentBb.setTotalamount(rs.getString("totalamount"));
+	            currentBb.setGstrate(rs.getString("gstrate"));
+	            currentBb.setUsername(rs.getString("username"));
+	            currentBb.setDescription(rs.getString("description"));
+	            currentBb.setStatus(rs.getString("status"));
+	            currentBb.setCreatedat(rs.getString("createdat"));
+	            baseClasses.add(currentBb);
+	        }
+	    } catch (SQLException e) {
+	        log.error(
+	                "Error retrieving  "
+	                + e.getMessage(), e);
+	    } finally {
+	        if (rs != null) {
+	            try {
+	                rs.close();
+	            } catch (SQLException ignored) {
+	            }
+	        }
+	        if (ps != null) {
+	            try {
+	                ps.close();
+	            } catch (SQLException ignored) {
+	            }
+	        }
+	    }
+	    return baseClasses;
+	}
 
 	public boolean updateInvoicePriceDetails(Connection con, InvoiceSerialNoBean beanValue) {
 		PreparedStatement psInvoice = null;

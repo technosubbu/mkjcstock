@@ -590,6 +590,278 @@ public class IncExpenSettngsService {
 	    }
 	}
 	
+	public IncomExpendSettingsBean createGenItmSpecMdlImg(IncomExpendSettingsBean bb) throws Exception {
+	    Connection con = null;
+	    try {
+	        log.info(
+	            "IncExpenSettngsService : createGenItmSpecMdlImg started"
+	        );
+	        if (bb == null) {
+	            throw new IllegalArgumentException(
+	                "IncomExpendSettingsBean value is null."
+	            );
+	        }
+
+	        if (bb.getAcadid() == null ||
+	            bb.getAcadid().trim().isEmpty()) {
+
+	            throw new IllegalArgumentException(
+	                "Academic Year is missing."
+	            );
+	        }
+
+	        if (bb.getDepid() == null ||
+	            bb.getDepid().trim().isEmpty()) {
+
+	            throw new IllegalArgumentException(
+	                "Department is missing."
+	            );
+	        }
+
+	        if (bb.getQureid() == null ||
+	            bb.getQureid().trim().isEmpty()) {
+
+	            throw new IllegalArgumentException(
+	                "Quotation ID is missing."
+	            );
+	        }
+
+	        if (bb.getGenitemid() == null ||
+	            bb.getGenitemid().trim().isEmpty()) {
+
+	            throw new IllegalArgumentException(
+	                "Generic Item ID is missing."
+	            );
+	        }
+
+	        con = db.getconnection();
+
+	        TransactionManager.begin(con);
+
+	        // --------------------------------------------------
+	        // 1. Check duplicate record
+	        // --------------------------------------------------
+
+	        boolean exists =
+	                oDao.isGenItemSpecModelImageExists(con, bb);
+
+	        if (exists) {
+
+	            throw new IllegalArgumentException(
+	                "Generic Item Model Image already exists."
+	            );
+	        }
+
+	        // --------------------------------------------------
+	        // 2. Get invoice / photo property details
+	        // --------------------------------------------------
+
+	        IncomExpendSettingsBean details =
+	                oDao.getGenItemModelImageDetails(con, bb);
+
+	        if (details == null) {
+
+	            throw new IllegalArgumentException(
+	                "Photo property details not found for this Generic Item."
+	            );
+	        }
+	        bb.setInvid(details.getInvid());
+	        bb.setGitpid(details.getGitpid());
+	        bb.setProsid(details.getProsid());
+	        IncomExpendSettingsBean result =
+	                oDao.createGenItmMdlImg(con, bb);
+
+	        if (result == null) {
+
+	            throw new RuntimeException(
+	                "Failed to save Generic Item Model Image."
+	            );
+	        }
+
+	        // --------------------------------------------------
+	        // 5. Commit
+	        // --------------------------------------------------
+
+	        TransactionManager.commit(con);
+
+	        log.info(
+	            "Itmmdlimgid created successfully : {}",
+	            result.getItmmdlimgid()
+	        );
+
+	        return result;
+
+	    } catch (Exception e) {
+
+	        log.error(
+	            "Exception in createGenItmMdlImg()",
+	            e
+	        );
+
+	        if (con != null) {
+
+	            try {
+	                TransactionManager.rollback(con);
+	            } catch (Exception rollbackException) {
+
+	                log.error(
+	                    "Error while rolling back transaction",
+	                    rollbackException
+	                );
+	            }
+	        }
+
+	        throw e;
+
+	    } finally {
+
+	        if (con != null) {
+
+	            try {
+	                TransactionManager.end(con);
+	            } catch (Exception e) {
+
+	                log.error(
+	                    "Error while ending transaction",
+	                    e
+	                );
+	            }
+
+	            db.closeConnection(con);
+	        }
+
+	        log.info(
+	            "IncExpenSettngsService : createGenItmMdlImg completed"
+	        );
+	    }
+	}
+	
+	public IncomExpendSettingsBean createGenItmSpecAssembledMdlImg(IncomExpendSettingsBean bb) throws Exception {
+	    Connection con = null;
+	    try {
+	        log.info(
+	            "IncExpenSettngsService : createGenItmSpecMdlImg started"
+	        );
+	        if (bb == null) {
+	            throw new IllegalArgumentException(
+	                "IncomExpendSettingsBean value is null."
+	            );
+	        }
+
+	        if (bb.getAcadid() == null ||
+	            bb.getAcadid().trim().isEmpty()) {
+
+	            throw new IllegalArgumentException(
+	                "Academic Year is missing."
+	            );
+	        }
+
+	        if (bb.getDepid() == null ||
+	            bb.getDepid().trim().isEmpty()) {
+
+	            throw new IllegalArgumentException(
+	                "Department is missing."
+	            );
+	        }
+
+	        if (bb.getQureid() == null ||
+	            bb.getQureid().trim().isEmpty()) {
+
+	            throw new IllegalArgumentException(
+	                "Quotation ID is missing."
+	            );
+	        }
+
+	        if (bb.getGenitemid() == null ||
+	            bb.getGenitemid().trim().isEmpty()) {
+
+	            throw new IllegalArgumentException(
+	                "Generic Item ID is missing."
+	            );
+	        }
+
+	        con = db.getconnection();
+
+	        TransactionManager.begin(con);
+
+	        // --------------------------------------------------
+	        // 1. Check duplicate record
+	        // --------------------------------------------------
+
+	        boolean exists =
+	                oDao.isGenItemSpecModelImageCheckalreadyExistsorNot(con, bb);
+
+	        if (exists) {
+
+	            throw new IllegalArgumentException(
+	                "Generic Item Specification Model Image already exists."
+	            );
+	        }
+	       
+	        IncomExpendSettingsBean result =
+	                oDao.createGenItmSpecMdlImg(con, bb);
+
+	        if (result == null) {
+
+	            throw new RuntimeException(
+	                "Failed to save Generic Item specification model image."
+	            );
+	        }
+
+	        // --------------------------------------------------
+	        // 5. Commit
+	        // --------------------------------------------------
+
+	        TransactionManager.commit(con);
+
+	        log.info(
+	            "Itmmdlimgid created successfully : {}",
+	            result.getItmmdlimgid()
+	        );
+
+	        return result;
+
+	    } catch (Exception e) {
+
+	        log.error(
+	            "Exception in createGenItmSpecMdlImg()",
+	            e
+	        );
+
+	        if (con != null) {
+
+	            try {
+	                TransactionManager.rollback(con);
+	            } catch (Exception rollbackException) {
+
+	                log.error(
+	                    "Error while rolling back transaction",
+	                    rollbackException
+	                );
+	            }
+	        }
+	        throw e;
+	    } finally {
+	        if (con != null) {
+	            try {
+	                TransactionManager.end(con);
+	            } catch (Exception e) {
+	                log.error(
+	                    "Error while ending transaction",e);
+	            }
+
+	            db.closeConnection(con);
+	        }
+
+	        log.info(
+	            "IncExpenSettngsService : createGenItmMdlImg completed"
+	        );
+	    }
+	}
+	
+	
+	
+	
 	public boolean deleteGenItmMdlImg(String itmmdlimgid)
 	        throws Exception {
 

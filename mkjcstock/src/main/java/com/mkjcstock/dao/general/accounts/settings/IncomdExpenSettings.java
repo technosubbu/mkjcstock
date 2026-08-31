@@ -12,7 +12,6 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
 import com.mkjcstock.bean.general.accounts.settings.IncomExpendSettingsBean;
-import com.mkjcstock.bean.pricelist.plcomparison.PLComparisonBean;
 import com.mkjcstock.dao.connection.basedao.BaseDAO;
 import com.mkjcstock.exception.DatabaseConnectionException;
 import com.mkjcstock.utility.nullables.CommonUtils;
@@ -566,8 +565,7 @@ public class IncomdExpenSettings extends BaseDAO {
 	    }
 	    return bean;
 	}
-	public boolean isGenItemModelImageExists(
-	        Connection con,
+	public boolean isGenItemModelImageExists(Connection con,
 	        IncomExpendSettingsBean bb) throws SQLException {
 	    PreparedStatement ps = null;
 	    ResultSet rs = null;
@@ -907,4 +905,107 @@ public class IncomdExpenSettings extends BaseDAO {
 	    return list;
 	}
 
+	public IncomExpendSettingsBean createGenItmSpecMdlImg(Connection con, IncomExpendSettingsBean bb) throws SQLException {
+		IncomExpendSettingsBean createdBean = null;
+		PreparedStatement ps = null;
+		ResultSet rs = null;
+		String sql = "INSERT INTO genitemspecmodelimages (acadid, depid, qureid, genitemid, gitpid, prosid, invid, "
+				+ " qupripid,invitpropid,itspecinvid,filename, description, status, username, createdat) "
+				+ "VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,NOW())";
+		try {
+			log.info("Generic item speification model images insert started");
+			ps = con.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS);
+			ps.setString(1, bb.getAcadid());
+			ps.setString(2, bb.getDepid());
+			ps.setString(3, bb.getQureid());
+			ps.setString(4, bb.getGenitemid());
+			ps.setString(5, bb.getGitpid());
+			ps.setString(6, bb.getProsid());
+			ps.setString(7, bb.getInvid());
+			ps.setString(8, bb.getQupripid());
+			ps.setString(9, bb.getInvitpropid());
+			ps.setString(10, bb.getItspecinvid());
+			ps.setString(11, bb.getFilename());
+			ps.setString(12, bb.getDescription());
+			ps.setString(13, bb.getStatus());
+			ps.setString(14, bb.getUsername());
+			int rows = ps.executeUpdate();
+			if (rows > 0) {
+				createdBean = bb;
+				rs = ps.getGeneratedKeys();
+				if (rs.next()) {
+					createdBean.setItmpropmdlimgid(rs.getString(1));
+					log.info("Generated Itmpropmdlimgid : {}", createdBean.getItmpropmdlimgid());
+				}
+			}
+		} catch (SQLException e) {
+			log.error("Exception in Generic Item Specifics Model Image Attachment", e);
+			throw e;
+		} finally {
+			close(rs);
+			close(ps);
+			log.info("Generic item specific model images insert completed");
+		}
+		return createdBean;
+	}
+
+	public boolean isGenItemSpecModelImageExists(Connection con,
+	        IncomExpendSettingsBean bb) throws SQLException {
+	    PreparedStatement ps = null;
+	    ResultSet rs = null;
+
+	    String sql =
+	            "SELECT 1 " +
+	            "FROM genitemmodelimages " +
+	            "WHERE acadid = ? " +
+	            "  AND depid = ? " +
+	            "  AND qureid = ? " +
+	            "  AND genitemid = ? " +
+	            "LIMIT 1";
+	    try {
+	        ps = con.prepareStatement(sql);
+	        ps.setString(1, bb.getAcadid());
+	        ps.setString(2, bb.getDepid());
+	        ps.setString(3, bb.getQureid());
+	        ps.setString(4, bb.getGenitemid());
+	        rs = ps.executeQuery();
+	        return rs.next();
+	    } finally {
+	        close(rs);
+	        close(ps);
+	    }
+	}
+	
+	public boolean isGenItemSpecModelImageCheckalreadyExistsorNot(Connection con,
+	        IncomExpendSettingsBean bb) throws SQLException {
+	    PreparedStatement ps = null;
+	    ResultSet rs = null;
+	    String sql =
+	            "SELECT 1 " +
+	            "FROM genitemspecmodelimages " +
+	            "WHERE acadid = ? " +
+	            "  AND depid = ? " +
+	            "  AND qureid = ? " +
+	            "  AND genitemid = ? "
+	            + "and gitpid=? "
+	            + "and invitpropid=? "
+	            + "and qupripid=? "
+	            + "LIMIT 1";
+	    try {
+	        ps = con.prepareStatement(sql);
+	        ps.setString(1, bb.getAcadid());
+	        ps.setString(2, bb.getDepid());
+	        ps.setString(3, bb.getQureid());
+	        ps.setString(4, bb.getGenitemid());
+	        ps.setString(5, bb.getGitpid());
+	        ps.setString(6, bb.getInvitpropid());
+	        ps.setString(7, bb.getQupripid());
+   
+	        rs = ps.executeQuery();
+	        return rs.next();
+	    } finally {
+	        close(rs);
+	        close(ps);
+	    }
+	}
 }

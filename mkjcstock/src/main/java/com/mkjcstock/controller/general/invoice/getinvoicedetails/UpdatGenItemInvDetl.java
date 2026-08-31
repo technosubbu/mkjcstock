@@ -83,6 +83,4 @@ public class UpdatGenItemInvDetl extends HttpServlet {
             dispatcher.forward(request, response);
         }
     }
-
-
 }

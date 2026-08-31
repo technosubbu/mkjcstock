@@ -44,6 +44,10 @@ public class IncomExpendSettingsBean
 	private String quantity;
 	private String grandtotalamount;
 	private String weight;
+	private String qupripid;
+	private String invitpropid;
+	private String itspecinvid;
+	private String itmpropmdlimgid;
 			
 	public String getVehicletype() {
 		return vehicletype;
@@ -297,5 +301,28 @@ public class IncomExpendSettingsBean
 	public void setBrandvalue(String brandvalue) {
 		this.brandvalue = brandvalue;
 	}
-	
+	public String getQupripid() {
+		return qupripid;
+	}
+	public void setQupripid(String qupripid) {
+		this.qupripid = qupripid;
+	}
+	public String getInvitpropid() {
+		return invitpropid;
+	}
+	public void setInvitpropid(String invitpropid) {
+		this.invitpropid = invitpropid;
+	}
+	public String getItspecinvid() {
+		return itspecinvid;
+	}
+	public void setItspecinvid(String itspecinvid) {
+		this.itspecinvid = itspecinvid;
+	}
+	public String getItmpropmdlimgid() {
+		return itmpropmdlimgid;
+	}
+	public void setItmpropmdlimgid(String itmpropmdlimgid) {
+		this.itmpropmdlimgid = itmpropmdlimgid;
+	}
 }

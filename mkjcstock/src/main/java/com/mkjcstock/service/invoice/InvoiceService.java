@@ -235,6 +235,79 @@ public InvoiceBean addDetailedItemSpecInvoiceDetails(InvoiceBean bb) throws Exce
     }
 }
 
+public InvoiceBean getDetildItemSpecInvDetlsInfo(InvoiceBean bb) throws Exception {
+    Connection con = null;
+    try {
+        log.info("InvoiceService : Invoice file started");
+        if (bb == null) {
+            throw new IllegalArgumentException("Invoice details is empty.");
+        }
+        con = db.getconnection();
+        log.debug("Connection autoCommit before begin: {}", con.getAutoCommit());
+        TransactionManager.begin(con);
+        log.debug("Connection autoCommit after begin: {}", con.getAutoCommit());
+        InvoiceBean existingBean = nDao.getDetildItemSpecInvDetlsInfo(con, bb);
+        if (!(existingBean != null)) {
+            log.error("Already attached this generic item specification: {}",
+                    existingBean.getItspecinvid());
+            throw new IllegalArgumentException(
+                    " Please enter the invoice details: "
+                            + existingBean.getItspecinvid());
+        }
+        TransactionManager.commit(con);
+        return existingBean;
+    } catch (Exception e) {
+        log.error("Exception in create invoice file details", e);
+        if (con != null) {
+            TransactionManager.rollback(con);
+        }
+        throw e;
+    } finally {
+        if (con != null) {
+            TransactionManager.end(con);
+            db.closeConnection(con);
+        }
+        log.info("InvoiceService : create invoice file attach completed");
+    }
+}
+
+
+public InvoiceBean getInvoiceIdDetails(InvoiceBean bb) throws Exception {
+    Connection con = null;
+    try {
+        log.info("InvoiceService : Invoice file started");
+        if (bb == null) {
+            throw new IllegalArgumentException("Invoice details is empty.");
+        }
+        con = db.getconnection();
+        log.debug("Connection autoCommit before begin: {}", con.getAutoCommit());
+        TransactionManager.begin(con);
+        log.debug("Connection autoCommit after begin: {}", con.getAutoCommit());
+        InvoiceBean existingBean = nDao.getInvoiceIdDetails(con, bb);
+        if (!(existingBean != null)) {
+            log.error("Already attached this generic item specification: {}",
+                    existingBean.getInvid());
+            throw new IllegalArgumentException(
+                    "Please enter the invoice details before we upload images"
+                            + existingBean.getInvid());
+        }
+        TransactionManager.commit(con);
+        return existingBean;
+    } catch (Exception e) {
+        log.error("Exception in create invoice file details", e);
+        if (con != null) {
+            TransactionManager.rollback(con);
+        }
+        throw e;
+    } finally {
+        if (con != null) {
+            TransactionManager.end(con);
+            db.closeConnection(con);
+        }
+        log.info("InvoiceService : create invoice file attach completed");
+    }
+}
+
 public List<InvoiceBean> getInvoiceFileDetilQureidBased(InvoiceBean bb) {
     Connection con = null;
    try {

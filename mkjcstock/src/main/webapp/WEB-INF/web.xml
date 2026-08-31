@@ -1899,4 +1899,24 @@
     <url-pattern>/portal/AddVdrInvSpecSerialNos</url-pattern>
   </servlet-mapping>
     
+  <servlet>
+    <display-name>UpdatInvoiceGenItemSpecDetls</display-name>
+    <servlet-name>UpdatInvoiceGenItemSpecDetls</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.invoice.getinvoicedetails.UpdatInvoiceGenItemSpecDetls</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>UpdatInvoiceGenItemSpecDetls</servlet-name>
+    <url-pattern>/portal/UpdatInvoiceGenItemSpecDetls</url-pattern>
+  </servlet-mapping>
+       
+  <servlet>
+    <display-name>AddGenItemSpecPhotoUpload</display-name>
+    <servlet-name>AddGenItemSpecPhotoUpload</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.invoice.genitemmodelimgupload.AddGenItemSpecPhotoUpload</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>AddGenItemSpecPhotoUpload</servlet-name>
+    <url-pattern>/portal/AddGenItemSpecPhotoUpload</url-pattern>
+  </servlet-mapping>
+    
 </web-app>

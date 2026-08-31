@@ -262,6 +262,15 @@ table {
 							</button>
 						</div>
 					</div>
+					
+					<div class="card-tools">
+						<div class="col">
+							<button type="reset" class="btn btn-default ml-2" onclick="uplditmspecimg()">
+								<!-- <i class="fa fa-backward" aria-hidden="true"></i> --> &nbsp; Upload Item Specification Photos
+							</button>
+						</div>
+					</div>
+					
 				</div>
 
 			</div>

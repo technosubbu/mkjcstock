@@ -10036,7 +10036,7 @@ function loaditemspecdetailsonly(qureid, acadid, depid, qupreid, genitemid)
 								$("#upgenitemedit1").html('<div class="alert alert-danger m-0">An unexpected error occurred. Please try again.</div>');
 							}
 						}
-						});		
+						});
 }
 
 $(document)
@@ -11515,7 +11515,6 @@ function loadinvItemSpecifications(qureid, acadid, depid, qupreid, genitemid) {
 			getqupreid: aqupreid,
 			getgenitemid: agenitemid
 		},
-
 		dataType: 'json',
 		success: function(data) {
 			$tbody.empty();
@@ -11532,15 +11531,14 @@ function loadinvItemSpecifications(qureid, acadid, depid, qupreid, genitemid) {
 						'    <td>' +
 						'       <span>' + propVal + '</span>' +
 						'    </td>' +
-
 						'</tr>';
-
 					$tbody.append(rowHtml);
 				});
-
 			} else {
 				$tbody.html('<tr><td colspan="3" class="text-center text-warning p-3">No dynamic properties defined for this item.</td></tr>');
 			}
+			
+			loaditemspecdetailsonly(qureid, acadid, depid, qupreid, genitemid)
 		},
 		error: function(xhr, status, error) {
 			console.error("AJAX Error: ", error);
@@ -11563,27 +11561,19 @@ function loadinvItemSpecifications(qureid, acadid, depid, qupreid, genitemid) {
 });*/
 
 $("#itemImage").on("change", function() {
-
 	var file = this.files[0];
-
 	if (!file) {
 		return;
 	}
-
 	var maxSize = 50 * 1024; // 50 KB
-
 	if (file.size > maxSize) {
-
 		alert("Image size should not exceed 50 KB.");
-
 		// Clear the selected file
 		$(this).val("");
-
 		// Hide and clear preview
 		$("#previewImage")
 			.attr("src", "")
 			.hide();
-
 		return;
 	}
 	// Preview image
@@ -11753,6 +11743,7 @@ $(document)
 			}
 		});
 	});
+	
 $(document)
 	.off('change', '#viinstaldate, #duraterm, #durationno')
 	.on('change', '#viinstaldate, #duraterm, #durationno', function() {
@@ -12161,17 +12152,13 @@ $(document)
 	.off('click', '#downallvdrexclinvdls')
 	.on('click', '#downallvdrexclinvdls', function(e) {
 		e.preventDefault();
-
 		let vdrid = $('#prllvendorlist').val();
-
 		if (vdrid == null || vdrid.trim() === "") {
 			alert("Please select appropriate Vendor");
 			$('#prllvendorlist').addClass('green-border');
 			return false;
 		}
-
 		$('#prllvendorlist').removeClass('green-border');
-
 		let form = $('<form>', {
 			method: 'GET',
 			action: contextPath + '/portal/InvoiceReportExcel'
@@ -12784,7 +12771,8 @@ function updatgenitemspecdetails() {
 	let specrate = $('#ivdrrate').val();
 	let specgst = $('#ivdrgst').val();
 	let specigst = $('#ivdrigst').val();
-	let spectotamt = $('#ivdrtotamt').val();
+	let spectotamt = $('#igetvdrtotamt').val();
+	let itspecinvid=$('#itspecinvid').val();
 
 	if (acadid === 'null' || acadid === '' || acadid === null || acadid === '0') {
 		alert("Select appropriate Academic Year");
@@ -12866,13 +12854,18 @@ function updatgenitemspecdetails() {
 			alert("Refresh and try again");
 			return false;
 		}
+	else if (itspecinvid === 'null' || itspecinvid === '' || itspecinvid === null || itspecinvid === '0') {
+			$('#itspecinvid').addClass('green-border');
+			alert("Refresh and try again");
+			return false;
+		}
 
 	else {
 
 		// Remove validation borders
 		$('#pracayr, #prltgetdept, #pllqouteno, #plgenitemva, ' +
 			'#ivdrqty, #ivdrunit, #ivdrrate, #ivdrdis, #ivdrtotamt, ' +
-			'#ivdrigst, #ivdrgst, #hiddeninvid').removeClass('green-border');
+			'#ivdrigst, #ivdrgst, #hiddeninvid,#itspecinvid').removeClass('green-border');
 
 		let dataString1 =
 			"invid=" + encodeURIComponent(invid) +
@@ -12886,11 +12879,12 @@ function updatgenitemspecdetails() {
 			"&discount=" + encodeURIComponent(specdiscnt) +
 			"&totalamount=" + encodeURIComponent(spectotamt) +
 			"&igst=" + encodeURIComponent(specigst) +
-			"&gstrate=" + encodeURIComponent(specgst);
+			"&gstrate=" + encodeURIComponent(specgst)+
+			"&itspecinvid="+encodeURIComponent(itspecinvid);
 
 		$.ajax({
 			type: "POST",
-			url: "portal/UpdatGenItemInvDetl",
+			url: "portal/UpdatInvoiceGenItemSpecDetls",
 			async: true,
 			data: dataString1,
 			success: function(data) {
@@ -12912,6 +12906,63 @@ function updatgenitemspecdetails() {
 	}
 }
 
+function uplditmspecimg() {
+	$.ajax({
+		url: "portal/UpdateAcademicFileHandler",
+		type: "POST",
+		data: {
+			page: "uploditmspecmdlimg",
+		},
+		success: function(result) {
+			$(".content-wrapper").html(result);
+		},
+		error: function(xhr, status, error) {
+			if (xhr.status === 403) {
+				alert("Security Error: You are not authorized.");
+			} else {
+				alert("An unexpected error occurred. Please try again.");
+			}
+		}
+	});
+}
+
+$("#btnitmspecUpload").click(function() {
+	var file = $("#itemImage")[0].files[0];
+	if (!file) {
+		alert("Please select an image.");
+		return;
+	}
+	
+	var genitemid =$("#plgenitemva option:selected").data("genitemid");
+	let invitpropid = $('#upgenitemedit').find(':selected').data('invitpropid');
+	let qupripid = $('#upgenitemedit').find(':selected').data('qupripid');
+	let gitpid = $('#upgenitemedit').val();
+		
+	var formData = new FormData();
+	
+	formData.append("itemImage", file);
+	formData.append("qureid", $("#pllqouteno").val());
+	formData.append("genitemid", genitemid);
+	formData.append("acadid", $("#pracayr").val());
+	formData.append("depid", $("#prltgetdept").val());
+	formData.append("getinvitpropid",invitpropid);
+	formData.append("getqupripid",qupripid);
+	formData.append("getgitpid",gitpid);
+		
+	$.ajax({
+		url: "AddGenItemSpecPhotoUpload",
+		type: "POST",
+		data: formData,
+		processData: false,
+		contentType: false,
+		success: function(response) {
+			$(".content-wrapper").html(response);
+		},
+		error: function() {
+			alert("Upload failed.");
+		}
+	});
+});
 
 $(document).ready(function() {
 	$(document).off("click", "#villageortown").on("click", "#villageortown", function(e) {
@@ -14214,7 +14265,6 @@ $(document).ready(function() {
 			success: function(result) {
 				//initializeStatusFieldBehavior();
 				$(".content-wrapper").html(result);
-
 			},
 			error: function(xhr, status, error) {
 				console.error("AJAX Error loading staff basic details page:", status, error, xhr.responseText);
@@ -14320,7 +14370,6 @@ $(document).ready(function() {
 			success: function(result) {
 				//initializeStatusFieldBehavior();
 				$(".content-wrapper").html(result);
-
 			},
 			error: function(xhr, status, error) {
 				console.error("AJAX Error loading classes page:", status, error, xhr.responseText);

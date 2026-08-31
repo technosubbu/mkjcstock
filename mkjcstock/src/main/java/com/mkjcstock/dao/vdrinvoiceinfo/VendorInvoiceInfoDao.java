@@ -1590,5 +1590,40 @@ public class VendorInvoiceInfoDao extends BaseDAO {
 
 		return deletionSuccessful;
 	}
+	
+	public boolean updateGenItemSpecDetails(Connection con, InvoiceSerialNoBean beanValue) {
+		PreparedStatement psInvoice = null;
+		PreparedStatement psGst = null;
+		PreparedStatement psHsn = null;
+		String invId = null;
+		try {
+			if (beanValue != null) {
+				invId = beanValue.getInvid();
+			}
+			log.debug("DAO starting comprehensive isolated update sequence for itspecinvid: {}");
+			String updateInvoiceQuery = "UPDATE itemspecinvoicedetails SET igst = ?, rate = ?, quantity = ?, "
+					+ "unit = ?, discount = ?, totalamount = ?,gstrate=? WHERE itspecinvid = ?";
+			psInvoice = con.prepareStatement(updateInvoiceQuery);
+			psInvoice.setString(1, beanValue.getIgstpercentage());
+			psInvoice.setString(2, beanValue.getInvrate());
+			psInvoice.setString(3, beanValue.getInvqty());
+			psInvoice.setString(4, beanValue.getInvunit());
+			psInvoice.setString(5, beanValue.getInvdiscount());
+			psInvoice.setString(6, beanValue.getTotalamount());
+			psInvoice.setString(7, beanValue.getGstpercentage());
+			psInvoice.setString(8, beanValue.getItspecinvid());
+			int invoiceCount = psInvoice.executeUpdate();
+			log.info("Invoice details update complete. ", invoiceCount, invId);
+			return (invoiceCount > 0);
+		} catch (Exception e) {
+			log.error("Fatal transaction execution exception encountered inside batch table update loop for itspecinvid: {}",
+					invId, e);
+			return false;
+		} finally {
+			close(psInvoice);
+			close(psGst);
+			close(psHsn);
+		}
+	}
 
 }

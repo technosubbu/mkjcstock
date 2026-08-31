@@ -583,7 +583,33 @@ public class InvoiceDao extends BaseDAO  {
 		return bean;
 	}
 	
-	
+	public InvoiceBean getInvoiceIdDetails(Connection con, InvoiceBean bb) {
+		InvoiceBean bean = null;
+		PreparedStatement ps = null;
+		ResultSet rs = null;
+		String sql = "SELECT invid from invoicedetails WHERE acadid=? and depid=? and "
+				+ "qureid=? and genitemid=?";
+		try {
+			ps = con.prepareStatement(sql);
+			ps.setString(1, bb.getAcadid());
+			ps.setString(2, bb.getDepid());
+			ps.setString(3, bb.getQureid());
+			ps.setString(4, bb.getGenitemid());
+			rs = ps.executeQuery();
+			if (rs.next()) {
+				bean = new InvoiceBean();
+				bean.setInvid(rs.getString("invid"));
+				System.out.println("get Invoice Id is "+bean.getInvid());
+			}
+		} catch (Exception e) {
+			e.printStackTrace();
+		} finally {
+			close(rs);
+			close(ps);
+		}
+		return bean;
+	}
+		
 	public InvoiceBean getVendorInvoiceFileDetailsGitpid(Connection con, InvoiceBean bb) {
 		InvoiceBean bean = null;
 		PreparedStatement ps = null;
@@ -600,7 +626,36 @@ public class InvoiceDao extends BaseDAO  {
 			rs = ps.executeQuery();
 			if (rs.next()) {
 				bean = new InvoiceBean();
-				bean.setInvid(rs.getString("invid"));
+				bean.setItspecinvid(rs.getString("itspecinvid"));
+			}
+		} catch (Exception e) {
+			e.printStackTrace();
+		} finally {
+			close(rs);
+			close(ps);
+		}
+		return bean;
+	}
+	
+	public InvoiceBean getDetildItemSpecInvDetlsInfo(Connection con, InvoiceBean bb) {
+		InvoiceBean bean = null;
+		PreparedStatement ps = null;
+		ResultSet rs = null;
+		String sql = "SELECT itspecinvid from itemspecinvoicedetails WHERE acadid=? and depid=? and "
+				+ "qureid=? and genitemid=? and gitpid=? and qupripid=? and invitpropid=?";
+		try {
+			ps = con.prepareStatement(sql);
+			ps.setString(1, bb.getAcadid());
+			ps.setString(2, bb.getDepid());
+			ps.setString(3, bb.getQureid());
+			ps.setString(4, bb.getGenitemid());
+			ps.setString(5, bb.getGitpid());
+			ps.setString(6, bb.getQupripid());
+			ps.setString(7, bb.getInvitpropid());
+			rs = ps.executeQuery();
+			if (rs.next()) {
+				bean = new InvoiceBean();
+				bean.setItspecinvid(rs.getString("itspecinvid"));
 			}
 		} catch (Exception e) {
 			e.printStackTrace();

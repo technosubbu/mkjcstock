@@ -188,6 +188,18 @@ foreign key(invfaid) references invfileattach(invfaid),
 foreign key(gitpid) references genericitemproperties(gitpid),foreign key(qupripid) references quoteprepitemprop(qupripid),
 foreign key(invitpropid) references vdrinvitemproperties(invitpropid),foreign key(invid) references invoicedetails(invid));
 
+create table genitemspecmodelimages(itmpropmdlimgid int(8)primary key auto_increment not null,acadid int(3),depid int(3),
+qureid int(3),genitemid int(8),gitpid int(4),prosid int(8),invid bigint(10),qupripid int(8),invitpropid bigint(10),
+itspecinvid bigint(10),filename varchar(100),description varchar(300),status varchar(100),username varchar(100),createdat datetime,
+foreign key(acadid) references academicyear(acadid), foreign key(depid) references departmenttype(depid),
+foreign key(qureid) references quotationregister(qureid),foreign key(genitemid) references genericitem(genitemid),
+foreign key(gitpid) references genericitemproperties(gitpid), foreign key(prosid) references propertysetup(prosid),
+foreign key(invid) references invoicedetails(invid),foreign key(qupripid) references quoteprepitemprop(qupripid),
+foreign key(invitpropid) references vdrinvitemproperties(invitpropid),
+foreign key(itspecinvid) references itemspecinvoicedetails(itspecinvid));
+
+
+
 
 
 

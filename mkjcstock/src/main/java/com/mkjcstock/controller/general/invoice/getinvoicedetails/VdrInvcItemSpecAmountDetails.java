@@ -40,15 +40,7 @@ public class VdrInvcItemSpecAmountDetails extends HttpServlet {
 		String qupripid=request.getParameter("getqupripid");
 		String getinvitpropid=request.getParameter("getinvitpropid");
 		
-		System.out.println("acadid=" + acadid
-			    + ", depid=" + depid
-			    + ", qureid=" + qureid
-			    + ", genitemid=" + genitemid
-			    + ", gitpid=" + gitpid
-			    + ", qupripid=" + qupripid
-			    + ", getinvitpropid=" + getinvitpropid);
-
-				
+						
 		InvoiceSerialNoBean bbean=new InvoiceSerialNoBean();
 		
 		bbean.setAcadid(acadid);

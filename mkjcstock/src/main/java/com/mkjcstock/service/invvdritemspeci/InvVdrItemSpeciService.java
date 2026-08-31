@@ -459,6 +459,7 @@ public boolean updateInvoicePriceDetails(InvoiceSerialNoBean bean) {
         }
     }
 }
+
 public boolean updateItemSpecification(InvoiceSerialNoBean bean) {
     Connection con = null;
     String propId = (bean != null) ? bean.getInvitpropid() : null;
@@ -738,6 +739,57 @@ public List<InvoiceSerialNoBean> getInvoiceItemSpecPriceDetails(InvoiceSerialNoB
     } finally {
         TransactionManager.end(con);
         db.closeConnection(con);
+    }
+}
+
+public boolean updateGenItemSpecDetails(InvoiceSerialNoBean bean) {
+    Connection con = null;
+    
+    // Safety check to prevent NullPointerExceptions during initial state logging
+    String invId = (bean != null) ? bean.getInvid() : null;
+    
+
+    log.debug("Service starting invoice detail update process. Target INVID: {}, INVFAID: {}", invId);
+
+    try {
+        con = db.getconnection();
+        log.trace("Database connection successfully established for INVID: {}", invId);
+        
+        TransactionManager.begin(con);
+        log.trace("Transaction context initiated for INVID: {}", invId);
+        
+        // Pass connection context to the DAO layer
+        boolean status = oDao.updateGenItemSpecDetails(con, bean);
+        
+        if (status) {
+            TransactionManager.commit(con);
+            log.info("Invoice details updated and committed successfully. INVID: {}, INVFAID: {}", invId);
+        } else {
+            TransactionManager.rollback(con);
+            log.warn("DAO reported zero rows affected. Transaction rolled back. INVID: {}, INVFAID: {}", invId);
+        }
+        
+        return status;
+        
+    } catch (Exception e) {
+        TransactionManager.rollback(con);
+        log.error("Critical error encountered during invoice detail update. Transaction rolled back. INVID: {}, INVFAID: {}", invId,  e);
+        return false;
+        
+    } finally {
+        try {
+            TransactionManager.end(con);
+            log.trace("Transaction context finalized cleanly for INVID: {}", invId);
+        } catch (Exception ex) {
+            log.error("Failed to cleanly finalize transaction context for INVID: {}", invId, ex);
+        }
+        
+        try {
+            db.closeConnection(con);
+            log.trace("Database connection returned to pool for INVID: {}", invId);
+        } catch (Exception ex) {
+            log.error("Failed to close database connection for INVID: {}", invId, ex);
+        }
     }
 }
 

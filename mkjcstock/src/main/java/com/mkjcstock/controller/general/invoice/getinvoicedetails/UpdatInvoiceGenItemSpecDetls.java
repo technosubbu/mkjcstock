@@ -40,7 +40,7 @@ public class UpdatInvoiceGenItemSpecDetls extends HttpServlet {
 
         try {
             // 1. Map identity keys and text metadata fields
-            bean.setInvid(invIdStr);
+            //bean.setInvid(invIdStr);
             bean.setInvunit(request.getParameter("unit"));
             // 2. Map structural foreign key relational IDs
             bean.setAcadid(request.getParameter("acadid"));
@@ -55,11 +55,12 @@ public class UpdatInvoiceGenItemSpecDetls extends HttpServlet {
             bean.setGstpercentage(request.getParameter("gstrate"));
             bean.setIgstpercentage(request.getParameter("igst"));
             bean.setTotalamount(request.getParameter("totalamount"));
-
-            log.trace("Form parameters successfully parsed into bean instance for INVID: {}", invIdStr);
+            bean.setItspecinvid(request.getParameter("itspecinvid"));
+            
+            log.trace("Form parameters successfully parsed into bean instance: {}", invIdStr);
 
             // Execute the transactional business logic layer
-            boolean updateSuccess = invoiceService.updateInvoicePriceDetails(bean);
+            boolean updateSuccess = invoiceService.updateGenItemSpecDetails(bean);
 
             if (updateSuccess) {
                 log.info("Controller: Invoice update transaction committed successfully for INVID: {}", invIdStr);

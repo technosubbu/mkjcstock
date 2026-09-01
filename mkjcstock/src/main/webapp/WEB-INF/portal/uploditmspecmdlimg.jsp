@@ -336,12 +336,13 @@ table {
 									<div class="col-3">
 										<div class="form-group">
 											<label for="pllqouteno">Quotation No.</label> <select
-												class="form-control getwarindiitemdetails" id="pllqouteno"
+												class="form-control getwarindiitemspecdetls" id="pllqouteno"
 												name="pllqouteno" required>
 												<option value="">Select Any One</option>
 											</select>
 										</div>
 									</div>
+									
 								</div>
 							</div>
 						</div>
@@ -475,7 +476,7 @@ table {
 								<th width="10%">SI. No.</th>
 								<th width="10%">Photo</th>
 								<th width="30%">Item Name</th>
-								<th width="30%">Brand Name</th>
+								<th width="30%">Value</th>
 								<th width="20%">Action</th>
 							</tr>
 						</thead>

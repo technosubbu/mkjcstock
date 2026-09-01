@@ -1174,4 +1174,113 @@ public class IncExpenSettngsService {
         }
     }
 	
+	public List<IncomExpendSettingsBean> getGenItemSpecModelImagesList(
+			IncomExpendSettingsBean bean) {
+        Connection con = null;
+        try {
+            con = db.getconnection();
+            TransactionManager.begin(con);
+            List<IncomExpendSettingsBean> list =
+                    oDao.getGenItemSpecModelImagesList(con, bean);
+            TransactionManager.commit(con);
+            return list;
+        } catch (Exception e) {
+            TransactionManager.rollback(con);
+            e.printStackTrace();
+            return null;
+        } finally {
+            TransactionManager.end(con);
+            db.closeConnection(con);
+        }
+    }
+	
+	public boolean deleteGenItmSpecMdlImg(String itmpropmdlimgid)
+	        throws Exception {
+	    Connection con = null;
+	    try {
+	        log.info(
+	            "IncExpenSettngsService : deleteGenItmSpecMdlImg started. " +
+	            "itmpropmdlimgid={}",
+	            itmpropmdlimgid
+	        );
+	        if (itmpropmdlimgid == null ||
+	        		itmpropmdlimgid.trim().isEmpty()) {
+
+	            throw new IllegalArgumentException(
+	                "Generic Item Model Specification Image ID is missing."
+	            );
+	        }
+
+	        con = db.getconnection();
+	        TransactionManager.begin(con);
+	        boolean deleted =
+	                oDao.deleteGenItmSpecMdlImg(
+	                    con,
+	                    itmpropmdlimgid
+	                );
+
+	        if (!deleted) {
+
+	            throw new RuntimeException(
+	                "Failed to delete Generic Item Model Image."
+	            );
+	        }
+
+	        TransactionManager.commit(con);
+
+	        log.info(
+	            "Generic Item Model Image deleted successfully. " +
+	            "itmpropmdlimgid={}",
+	            itmpropmdlimgid
+	        );
+
+	        return true;
+
+	    } catch (Exception e) {
+
+	        log.error(
+	            "Exception in deleteGenItmSpecMdlImg(). " +
+	            "itmpropmdlimgid=" + itmpropmdlimgid,
+	            e
+	        );
+
+	        if (con != null) {
+
+	            try {
+
+	                TransactionManager.rollback(con);
+
+	            } catch (Exception rollbackException) {
+
+	                log.error(
+	                    "Error while rolling back delete transaction",
+	                    rollbackException
+	                );
+	            }
+	        }
+
+	        throw e;
+
+	    } finally {
+
+	        if (con != null) {
+
+	            try {
+
+	                TransactionManager.end(con);
+
+	            } catch (Exception e) {
+
+	                log.error("Error while ending delete transaction",e);
+	            }
+
+	            db.closeConnection(con);
+	        }
+
+	        log.info(
+	            "IncExpenSettngsService : deleteGenItmSpecMdlImg completed"
+	        );
+	    }
+	}
+	
 }

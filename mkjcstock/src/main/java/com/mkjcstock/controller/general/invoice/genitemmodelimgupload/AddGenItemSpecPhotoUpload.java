@@ -200,10 +200,7 @@ public class AddGenItemSpecPhotoUpload extends HttpServlet {
                 dispatcher.forward(request, response);
                 return;
             }
-
-            String submittedFileName =
-                    Paths.get(
-                        filePart.getSubmittedFileName()
+            String submittedFileName =Paths.get(filePart.getSubmittedFileName()
                     ).getFileName().toString();
 
             String extension = "";
@@ -243,8 +240,7 @@ public class AddGenItemSpecPhotoUpload extends HttpServlet {
                 }
             }
             saveFile = new File(uploadFolder, fileName);
-            IncomExpendSettingsBean bean =
-                    new IncomExpendSettingsBean();
+            IncomExpendSettingsBean bean = new IncomExpendSettingsBean();
 
             bean.setAcadid(acadid);
             bean.setDepid(depid);
@@ -257,42 +253,43 @@ public class AddGenItemSpecPhotoUpload extends HttpServlet {
             bean.setGitpid(gitpid);
             bean.setQupripid(qupripid);
             bean.setInvitpropid(invitpropid);
-           
+                       
+            InvoiceBean newValue=new InvoiceBean();
             
-           InvoiceBean newValue=new InvoiceBean();
-           newValue.setAcadid(acadid);
-           newValue.setDepid(depid);
-           newValue.setQureid(qureid);
-           newValue.setGenitemid(genitemid);
-           newValue.setGitpid(gitpid);
-           newValue.setQupripid(qupripid);
-           newValue.setInvitpropid(invitpropid);
+            newValue.setAcadid(acadid);
+            newValue.setDepid(depid);
+            newValue.setQureid(qureid);
+            newValue.setGenitemid(genitemid);
+            newValue.setGitpid(gitpid);
+            newValue.setQupripid(qupripid);
+            newValue.setInvitpropid(invitpropid);
             
             InvoiceService is=new InvoiceService();
-            newValue = is.getDetildItemSpecInvDetlsInfo(newValue);
+            InvoiceBean newBeanvalue=new InvoiceBean();
+            newBeanvalue = is.getDetildItemSpecInvDetlsInfo(newValue);
 
-			if (newValue == null) {
+			if (newBeanvalue == null || newBeanvalue.getItspecinvid()==null) {
 			    request.getSession().setAttribute(
 			            "errorMessage",
-			            "First attach the Invoice Details details.");
+			            "First attach the Invoice Details.");
 			    dispatcher.forward(request, response);
 			    return;
 			}
-						
-			String itspecinvid=newValue.getItspecinvid();
+			String itspecinvid=newBeanvalue.getItspecinvid();
 			bean.setItspecinvid(itspecinvid);	
+						
+			newBeanvalue=is.getInvoiceIdDetails(newValue);
+			String invid=newBeanvalue.getInvid();
 			
-			//InvoiceService InvIdValue=new InvoiceService();
-			newValue=is.getInvoiceIdDetails(newValue);
-			String invid=newValue.getInvid();
-			System.out.println("this is invid from controller "+invid);
+			newBeanvalue=is.getProsIdDetails(newValue);
+			String prosid=newBeanvalue.getProsid();
+			
 			bean.setInvid(invid);
+			bean.setProsid(prosid);
 			
 			result =service.createGenItmSpecAssembledMdlImg(bean);//start here
-
             if (result == null) {
-
-                log.warn(
+            log.warn(
                     "Generic Item Model Image database record " +
                     "could not be created. " +
                     "acadid={}, depid={}, qureid={}, " +
@@ -302,12 +299,10 @@ public class AddGenItemSpecPhotoUpload extends HttpServlet {
                     qureid,
                     genitemid
                 );
-
                 request.getSession().setAttribute(
                     "errorMessage",
                     "Image exists or could not be saved."
                 );
-
                 dispatcher.forward(request, response);
                 return;
             }
@@ -319,11 +314,7 @@ public class AddGenItemSpecPhotoUpload extends HttpServlet {
                 result.getItmmdlimgid()
             );
             try {
-
-                filePart.write(
-                    saveFile.getAbsolutePath()
-                );
-
+                filePart.write(saveFile.getAbsolutePath());
                 log.info(
                     "File uploaded successfully: {}",
                     saveFile.getAbsolutePath()

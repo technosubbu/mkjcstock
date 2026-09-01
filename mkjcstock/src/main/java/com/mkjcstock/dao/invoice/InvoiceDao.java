@@ -584,6 +584,7 @@ public class InvoiceDao extends BaseDAO  {
 	}
 	
 	public InvoiceBean getInvoiceIdDetails(Connection con, InvoiceBean bb) {
+		
 		InvoiceBean bean = null;
 		PreparedStatement ps = null;
 		ResultSet rs = null;
@@ -600,6 +601,29 @@ public class InvoiceDao extends BaseDAO  {
 				bean = new InvoiceBean();
 				bean.setInvid(rs.getString("invid"));
 				System.out.println("get Invoice Id is "+bean.getInvid());
+			}
+		} catch (Exception e) {
+			e.printStackTrace();
+		} finally {
+			close(rs);
+			close(ps);
+		}
+		return bean;
+	}
+	
+public InvoiceBean getProsIdDetails(Connection con, InvoiceBean bb) {
+		InvoiceBean bean = null;
+		PreparedStatement ps = null;
+		ResultSet rs = null;
+		String sql = "SELECT prosid from propertysetup WHERE genitemid=? and gitpid=?";
+		try {
+			ps = con.prepareStatement(sql);
+			ps.setString(1, bb.getGenitemid());
+			ps.setString(2, bb.getGitpid());
+			rs = ps.executeQuery();
+			if (rs.next()) {
+				bean = new InvoiceBean();
+				bean.setProsid(rs.getString("prosid"));
 			}
 		} catch (Exception e) {
 			e.printStackTrace();

@@ -68,6 +68,7 @@ private String gitpid;
 private String qupripid;
 private String invitpropid;
 private String itspecinvid;
+private String prosid;
 
 public String getQupreid() {
 	return qupreid;
@@ -465,5 +466,10 @@ public String getItspecinvid() {
 public void setItspecinvid(String itspecinvid) {
 	this.itspecinvid = itspecinvid;
 }
-
+public String getProsid() {
+	return prosid;
+}
+public void setProsid(String prosid) {
+	this.prosid = prosid;
+}
 }

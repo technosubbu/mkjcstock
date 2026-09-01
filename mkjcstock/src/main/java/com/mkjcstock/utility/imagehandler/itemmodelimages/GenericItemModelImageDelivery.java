@@ -22,7 +22,7 @@ public class GenericItemModelImageDelivery extends HttpServlet {
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
         String requestedFileName = request.getParameter("file");
-        System.out.println("requested file "+ requestedFileName);
+      
         if (requestedFileName != null) {
             // Decode the filename in case it was URL encoded (good practice)
             requestedFileName = URLDecoder.decode(requestedFileName, "UTF-8");

@@ -4813,9 +4813,7 @@ function addquoteprep() {
 	let acadid = $('#acayr').val();
 	let depid = $('#tgetdept').val();
 	let iadpid = $('#hidden-itemid').val();
-
 	var stockQty = $('#stockvalue').val();
-
 	var stockUnit = $('#unitLabel').text();
 	//let totquan = stockQty+stockUnit;
 	let unitprice = $('#ratevalue').val();
@@ -12153,6 +12151,9 @@ $(document)
 	.on('click', '#downallvdrexclinvdls', function(e) {
 		e.preventDefault();
 		let vdrid = $('#prllvendorlist').val();
+		let acadid = $('#pracayr').val();
+				let depid = $('#prltgetdept').val();
+				let qureid = $('#pllqouteno').val();
 		if (vdrid == null || vdrid.trim() === "") {
 			alert("Please select appropriate Vendor");
 			$('#prllvendorlist').addClass('green-border');
@@ -12964,6 +12965,215 @@ $("#btnitmspecUpload").click(function() {
 	});
 });
 
+$(document)
+	.off('change', '.getwarindiitemspecdetls')
+	.on('change', '.getwarindiitemspecdetls', function(e) {
+		e.preventDefault();
+		const qupreid = $('#pllqouteno').val();
+		const acadid = $('#pracayr').val();
+		const depid = $('#prltgetdept').val();
+		if (!qupreid) {
+			alert("Please select quotation number");
+			$('#pllqouteno').addClass('green-border');
+			return;
+		}
+		$('#pllqouteno').removeClass('green-border');
+		$.ajax({
+			url: 'portal/GetQuoteNoBasGenItemDetails',
+			type: 'GET',
+			dataType: 'json',
+			data: {
+				getqureid: qupreid,
+			},
+			success: function(data) {
+				$('#plgenitemva').empty();
+				$('#plgenitemva').append('<option value="">Select Item</option>');
+				$.each(data, function(index, item) {
+					$('#plgenitemva').append(
+						`<option data-genitemid="${item.genitemid}" value="${item.qupreid}">
+								${item.genitemname}
+								</option>`
+					);
+				});
+				loaditemspecmodelimage(qupreid, acadid, depid)
+			},
+			error: function(xhr, status, error) {
+				//console.log(xhr.responseText);
+				alert("Failed to load Quote Based Invoice Details");
+			}
+		});
+	});
+	
+	function loaditemspecmodelimage(qureid, acadid, depid) {
+		$.ajax({
+			url: 'ItemSpecModelImageDetails',
+			type: 'GET',
+			dataType: 'json',
+			data: {
+				getqureid: qureid,
+				acadid: acadid,
+				depid: depid,
+			},
+			success: function(data) {
+				let rows = "";
+				$.each(data, function(i, obj) {
+					let displayBrand = (obj.brandvalue) ? `${obj.brandvalue}` : 'N/A';
+					let imageUrl = `GenericItemSpecModelImageDelivery?file=${encodeURIComponent(obj.filename)}`;
+					rows += `
+	                    <tr>
+	                        <td>${i + 1}</td>
+	                        <td><img src="${imageUrl}" alt="Item Image" class="img-thumbnail" style="max-height: 50px; min-width: 50px; object-fit: cover;">
+	                            
+	                        </td>
+	                        <td>${obj.genitemname}</td>
+	                        <td>${displayBrand}</td>
+	                        <td>
+	                            <button class="btn btn-danger btn-sm"
+	                                    id="${obj.itmpropmdlimgid}"
+										onclick="delitmspecmdl(this.id)"> 
+									<i class="fas fa-trash"></i> Delete
+	                            </button>
+	                        </td>
+	                    </tr>`;
+				});
+
+				if (rows === "") {
+					rows = `<tr class="empty"><td colspan="5" class="text-center">No Records Found</td></tr>`;
+				}
+
+				// Targets the exact tbody ID from your HTML layout
+				$("#item-model-info").html(rows);
+			},
+			error: function(xhr, status, error) {
+				console.error("Failed to load item model images: ", error);
+			}
+		});
+	}
+
+	function delitmspecmdl(itemidvalue) {
+		var itmpropmdlimgid = itemidvalue;
+		if (!itmpropmdlimgid) {
+			alert("Generic Item Specification Model loading is error.");
+			return;
+		}
+		if (!confirm("Are you sure you want to delete this image?")) {
+			return;
+		}
+		$.ajax({
+			url: "DelGenItemSpecModlImg",
+			type: "POST",
+			data: {
+				itmpropmdlimgid: itmpropmdlimgid
+			},
+			success: function(response) {
+				$(".content-wrapper").html(response);
+			},
+			error: function() {
+				alert("Image deletion failed.");
+			}
+		});
+	}
+	
+	function updatesinglequoteprep() {
+		let acadid = $('#acayr').val();
+		let depid = $('#tgetdept').val();
+		let iadpid = $('#hidden-itemid').val();
+		
+
+		// Remove error borders from everything before starting validation
+		$('#acayr, #tgetdept, #itemNameInput, #stockvalue, #ratevalue, .propertyValue').removeClass('green-border');
+
+		// --- Primary Form Fields Validation ---
+		if (acadid === 'null' || acadid === '' || acadid === null || acadid === 0) {
+			alert("Select appropriate Academic Year");
+			$('#acayr').addClass('green-border');
+			return false;
+		}
+		else if (depid === 'null' || depid === '' || depid === null || depid === 0) {
+			$('#tgetdept').addClass('green-border');
+			alert("Select appropriate Department");
+			return false;
+		}
+		else if (iadpid === 'null' || iadpid === '' || iadpid === null || iadpid === 0) {
+			$('#itemNameInput').addClass('green-border');
+			alert("Select or Enter appropriate Item");
+			return false;
+		}
+	
+
+		// --- Dynamic DB Table Properties Validation ---
+		var appropriatetyList = [];
+		var isPropertyValid = true;
+
+		$(".propertyValue").each(function() {
+
+		    let $input = $(this);
+
+		    // Only process a field actually changed/typed by user
+		    if (!$input.data("userChanged")) {
+		        return true;
+		    }
+
+		    let val = $input.val() ? $input.val().trim() : '';
+		    let propertyName = $input.closest('tr').find('td:first').text().trim();
+
+		    if (val === '' || val.toLowerCase() === 'null') {
+		        alert("Please enter a value for " + propertyName);
+		        $input.addClass('green-border').focus();
+		        isPropertyValid = false;
+		        return false;
+		    }
+
+		    appropriatetyList.push({
+		        prosid: $input.data("prosid"),
+		        gitpid: $input.data("gitpid"),
+		        value: val
+		    });
+		});
+
+
+
+		// If table properties validation failed, halt processing
+		if (!isPropertyValid) {
+			return false;
+		}
+		if (appropriatetyList.length === 0) {
+			alert("The property list table contains no data.");
+			return false;
+		}
+		
+		
+
+		// --- All Checks Passed, Submit AJAX ---
+		let requestData = {
+			acadid: acadid,
+			depid: depid,
+			iadpid: iadpid,
+			appropriatetyList: appropriatetyList
+		};
+
+		$.ajax({
+			type: "POST",
+			url: "portal/AddSingleQuotationPreparation",
+			contentType: "application/json; charset=utf-8",
+			dataType: "html",
+			data: JSON.stringify(requestData),
+			success: function(data) {
+				$('.content-wrapper').html(data);
+				$('html, body').animate({
+					scrollTop: $('.content-wrapper').offset().top - 100
+				}, 400);
+			},
+			error: function(xhr, status, error) {
+				if (xhr.status === 403) {
+					alert("Security Error: You are not authorized.");
+				} else {
+					alert("An unexpected error occurred. Please try again.");
+				}
+			}
+		});
+	}
+	
 $(document).ready(function() {
 	$(document).off("click", "#villageortown").on("click", "#villageortown", function(e) {
 		//$("#villageortown").click(function(e){

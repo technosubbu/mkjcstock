@@ -905,6 +905,87 @@ public class IncomdExpenSettings extends BaseDAO {
 	    return list;
 	}
 
+	
+public List<IncomExpendSettingsBean> getGenItemSpecModelImagesList(Connection con, IncomExpendSettingsBean bb) {
+	       
+	    PreparedStatement ps = null;
+	    ResultSet rs = null;
+	    List<IncomExpendSettingsBean> list = new ArrayList<>();
+	    
+	    StringBuilder sqlBuilder = new StringBuilder(
+	    	    "SELECT " +
+	    	    "    gim.itmpropmdlimgid, " +
+	    	    "    vip.qureid, " +
+	    	    "    gim.filename, " +
+	    	    "    gim.description, " +
+	    	    "    gim.status, " +
+	    	    "    gim.username, " +
+	    	    "    gim.createdat, " +
+	    	    "    gi.genitem, " +
+	    	    "    gip.propertyname, " +
+	    	    "    vip.propvalue AS property_value, " +
+	    	    "    COALESCE(gim.filename, 'Not Available') AS image_filename " +
+
+	    	    "FROM vdrinvitemproperties vip " +
+
+	    	    "INNER JOIN genericitem gi " +
+	    	    "    ON gi.genitemid = vip.genitemid " +
+
+	    	    "INNER JOIN genericitemproperties gip " +
+	    	    "    ON gip.gitpid = vip.gitpid " +
+
+	    	    "LEFT JOIN genitemspecmodelimages gim " +
+	    	    "    ON gim.invitpropid = vip.invitpropid " +
+	    	    "    AND gim.invid = vip.invid " +
+	    	    "    AND gim.qureid = vip.qureid " +
+	    	    "    AND gim.genitemid = vip.genitemid " +
+	    	    "    AND gim.gitpid = vip.gitpid "
+	    	);
+	            
+	    List<String> conditions = new ArrayList<>();
+	    List<Object> parameters = new ArrayList<>();
+	    if (bb != null) {
+	        if (bb.getAcadid() != null && !bb.getAcadid().trim().isEmpty()) {
+	            conditions.add("gim.acadid = ?");
+	            parameters.add(bb.getAcadid());
+	        }
+	        if (bb.getDepid() != null && !bb.getDepid().trim().isEmpty()) {
+	            conditions.add("gim.depid = ?");
+	            parameters.add(bb.getDepid());
+	        }
+	        if (bb.getQureid() != null && !bb.getQureid().trim().isEmpty()) {
+	            conditions.add("gim.qureid = ?");
+	            parameters.add(bb.getQureid());
+	        }
+	    }
+	    if (!conditions.isEmpty()) {
+	        sqlBuilder.append(" WHERE ");
+	        sqlBuilder.append(String.join(" AND ", conditions));
+	    }
+	    try {
+	        ps = con.prepareStatement(sqlBuilder.toString());
+	        for (int i = 0; i < parameters.size(); i++) {
+	            ps.setObject(i + 1, parameters.get(i));
+	        }
+	        rs = ps.executeQuery();
+	        while (rs.next()) {
+	            IncomExpendSettingsBean bean = new IncomExpendSettingsBean();
+	            bean.setItmpropmdlimgid(rs.getString("itmpropmdlimgid"));
+	            bean.setFilename(rs.getString("filename"));
+	            bean.setGenitemname(rs.getString("genitem"));
+	            bean.setBrandname(rs.getString("gip.propertyname")); 
+	            bean.setBrandvalue(rs.getString("property_value"));
+	            list.add(bean);
+	        }
+	    } catch (SQLException e) {
+	        log.error("Error retrieving vendor price list quote details", e);
+	    } finally {
+	        close(rs);
+	        close(ps);
+	    }
+	    return list;
+	}
+	
 	public IncomExpendSettingsBean createGenItmSpecMdlImg(Connection con, IncomExpendSettingsBean bb) throws SQLException {
 		IncomExpendSettingsBean createdBean = null;
 		PreparedStatement ps = null;
@@ -1008,4 +1089,40 @@ public class IncomdExpenSettings extends BaseDAO {
 	        close(ps);
 	    }
 	}
+	
+	public boolean deleteGenItmSpecMdlImg(
+	        Connection con,
+	        String itmpropmdlimgid) throws SQLException {
+	    PreparedStatement ps = null;
+	    String sql =
+	            "DELETE FROM genitemspecmodelimages " +
+	            "WHERE itmpropmdlimgid = ?";
+	    try {
+	        log.info(
+	            "IncomExpenSettings : genitemspecmodelimages delete started. " +
+	            "itmpropmdlimgid={}",
+	            itmpropmdlimgid
+	        );
+	        ps = con.prepareStatement(sql);
+	        ps.setString(1, itmpropmdlimgid);
+	        int rows = ps.executeUpdate();
+	        log.info(
+	            "genitemspecmodelimages delete completed. " +
+	            "itmpropmdlimgid={}, rows={}",
+	            itmpropmdlimgid,
+	            rows
+	        );
+	        return rows > 0;
+	    } catch (SQLException e) {
+	        log.error(
+	            "Exception while deleting Generic Item Model Image. " +
+	            "itmpropmdlimgid=" + itmpropmdlimgid,
+	            e
+	        );
+	        throw e;
+	    } finally {
+	        close(ps);
+	    }
+	}
+	
 }

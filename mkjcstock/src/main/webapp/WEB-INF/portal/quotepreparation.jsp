@@ -503,9 +503,17 @@ table {
 					</form>
 				</div>
 				<div class="card-footer justify-content-between">
+				<div class="row">
+				<div class="col-4">
 					<!-- <button type="button" class="btn btn-default">Close</button> -->
-					<input type="submit" class="btn btn-success ml-8" value="Add"
+					<input type="button" class="btn btn-success ml-8" value="Add"
 						onclick="addquoteprep()">
+				</div>
+				<div class="col-4">
+						<input type="button" class="btn btn-info ml-8" value="Update single property"
+						onclick="updatesinglequoteprep()">
+				</div>
+						</div>
 				</div>
 			</div>
 			<!-- </div> -->
@@ -601,7 +609,7 @@ table {
 										(<strong>Specifications:</strong>
 										<%=gbean.getGenitemproperty()%>)
 										<button class="btn btn-info btn-xxs"
-											id="<%=gbean.getQureid()%>"
+											id="<%=gbean.getQupreid()%>"
 											onclick="updaquoteprepspeci(this.id)" data-toggle="modal"
 											data-target="#updateacademicyear-modal">
 

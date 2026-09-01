@@ -1812,7 +1812,7 @@
   <servlet>
     <display-name>DeleteGenItemModelImage</display-name>
     <servlet-name>DeleteGenItemModelImage</servlet-name>
-    <servlet-class>com.mkjcstocGetQuotWarntyInfok.controller.general.invoice.genitemmodelimgupload.DeleteGenItemModelImage</servlet-class>
+    <servlet-class>com.mkjcstock.controller.general.invoice.genitemmodelimgupload.DeleteGenItemModelImage</servlet-class>
   </servlet>
   <servlet-mapping>
     <servlet-name>DeleteGenItemModelImage</servlet-name>
@@ -1827,6 +1827,16 @@
   <servlet-mapping>
     <servlet-name>ItemModelImageDetails</servlet-name>
     <url-pattern>/portal/ItemModelImageDetails</url-pattern>
+  </servlet-mapping>
+    
+  <servlet>
+    <display-name>ItemSpecModelImageDetails</display-name>
+    <servlet-name>ItemSpecModelImageDetails</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.invoice.genitemmodelimgupload.ItemSpecModelImageDetails</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>ItemSpecModelImageDetails</servlet-name>
+    <url-pattern>/portal/ItemSpecModelImageDetails</url-pattern>
   </servlet-mapping>
         
   <servlet>
@@ -1918,5 +1928,26 @@
     <servlet-name>AddGenItemSpecPhotoUpload</servlet-name>
     <url-pattern>/portal/AddGenItemSpecPhotoUpload</url-pattern>
   </servlet-mapping>
+  
+  <servlet>
+    <display-name>GenericItemModelImageDelivery</display-name>
+    <servlet-name>GenericItemModelImageDelivery</servlet-name>
+    <servlet-class>com.mkjcstock.utility.imagehandler.itemmodelimages.GenericItemModelImageDelivery</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>GenericItemModelImageDelivery</servlet-name>
+    <url-pattern>/portal/GenericItemModelImageDelivery</url-pattern>
+  </servlet-mapping>
+    
+   <servlet>
+    <display-name>DelGenItemSpecModlImg</display-name>
+    <servlet-name>DelGenItemSpecModlImg</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.invoice.genitemmodelimgupload.DelGenItemSpecModlImg</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>DelGenItemSpecModlImg</servlet-name>
+    <url-pattern>/portal/DelGenItemSpecModlImg</url-pattern>
+  </servlet-mapping>
+   
     
 </web-app>

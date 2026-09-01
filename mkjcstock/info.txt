@@ -163,12 +163,6 @@ foreign key(acadid) references academicyear(acadid), foreign key(depid) referenc
 foreign key(qureid) references quotationregister(qureid),foreign key(vdrinvid) references vdrinvinfos(vdrinvid),
 foreign key(genitemid) references genericitem(genitemid),foreign key(invid) references invoicedetails(invid));
 
-//
-
-drop invoiceexpenses this table and recreate that
-
-ALTER TABLE invitemserialnos MODIFY serialno VARCHAR(100);
-
 create table invitemspecserialnos(invpropsnid bigint(10)primary key auto_increment not null, invid bigint(10),
 qureid int(3),gitpid int(4),qupripid int(8),invitpropid bigint(10), serialno varchar(100),username varchar(100),
 description varchar(300),status varchar(100),createdat datetime,foreign key(invid) references invoicedetails(invid),
@@ -197,9 +191,5 @@ foreign key(gitpid) references genericitemproperties(gitpid), foreign key(prosid
 foreign key(invid) references invoicedetails(invid),foreign key(qupripid) references quoteprepitemprop(qupripid),
 foreign key(invitpropid) references vdrinvitemproperties(invitpropid),
 foreign key(itspecinvid) references itemspecinvoicedetails(itspecinvid));
-
-
-
-
 
 

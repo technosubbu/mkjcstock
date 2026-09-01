@@ -28,6 +28,16 @@ public List<QuotationPreparationBean> createNewPreparationBatch(List<QuotationPr
     return bd.createPreparationBatch(beanList);
 }
 
+public List<QuotationPreparationBean> createSinglePreparationBatch(List<QuotationPreparationBean> beanList) throws SQLException {
+    if (beanList == null || beanList.isEmpty()) {
+        log.error("Error: Quotation Preparation list cannot be null or empty."); 
+        return null;
+    }
+    // Pure passthrough to the DAO layer
+    QuotationPreparationDao bd = new QuotationPreparationDao(); 
+    return bd.createSinglePreparationBatch(beanList);
+}
+
 public List<QuotationPreparationBean> getAllQuotePreparationNumberlist(QuotationPreparationBean bbean)
 {
 	return bd.getAllQuotePreparationNumberlist(bbean);

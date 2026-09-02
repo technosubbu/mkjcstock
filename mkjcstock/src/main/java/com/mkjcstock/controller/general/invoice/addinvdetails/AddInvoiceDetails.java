@@ -52,6 +52,7 @@ public class AddInvoiceDetails extends HttpServlet {
 			String ginvtotal=request.getParameter("ginvtotal");
 			String gstpercentage=request.getParameter("ginvgst");
 			String igstpercentage=request.getParameter("ginvigst");
+			String invfaid=request.getParameter("ghinvfaid");
 			
 			if (acadid == null || acadid.trim().isEmpty()) {
 				request.getSession().setAttribute("errorMessage", "Select proper academic year.");
@@ -126,6 +127,13 @@ public class AddInvoiceDetails extends HttpServlet {
 				return;
 			}
 			
+			if(invfaid == null || invfaid.trim().isEmpty()) {
+				request.getSession().setAttribute("errorMessage", "Attach the Invoice");
+				dispatcher.forward(request, response);
+				return;
+				
+			}
+			
 			InvoiceBean bean = new InvoiceBean();
 			bean.setAcadid(acadid);
 			bean.setDepid(depid);
@@ -141,6 +149,7 @@ public class AddInvoiceDetails extends HttpServlet {
 			bean.setInvrate(GetNumbersFrmtParser.extractAndParseAmount(ginvrate));
 			bean.setInvdiscount(GetNumbersFrmtParser.extractAndParseAmount(ginvdiscount));
 			bean.setInvamount(GetNumbersFrmtParser.extractAndParseAmount(ginvtotal));
+			bean.setInvfaid(invfaid);
 			bean.setUsername(username);
 			bean.setStatus("active");
 			
@@ -160,6 +169,9 @@ public class AddInvoiceDetails extends HttpServlet {
 			bean.setInvfaid(invoice.getInvfaid());
 			bean.setVdrid(invoice.getVdrid());
 						
+			System.out.println("the getted invfaid "+bean.getInvfaid());
+			System.out.println("the getted vdrid "+bean.getVdrid());
+			
 			// Add HSN Details
 			InvoiceService serviceHSN = new InvoiceService();
 			InvoiceBean hsnResult = serviceHSN.addHSNDetailedInvoiceDetails(bean);

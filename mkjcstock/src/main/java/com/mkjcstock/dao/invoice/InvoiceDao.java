@@ -557,11 +557,16 @@ public class InvoiceDao extends BaseDAO  {
 	}
 	
 	public InvoiceBean getVendorInvoiceFileDetails(Connection con, InvoiceBean bb) {
+		
+		System.out.println("acadid= "+bb.getAcadid()+" depid= "+bb.getDepid()+" "
+				+ "qureid= "+bb.getQureid()+" vdrid= "+bb.getVdrid()+" genitemid "+bb.getGenitemid()+
+				" invfaid "+bb.getInvfaid());
+		
 		InvoiceBean bean = null;
 		PreparedStatement ps = null;
 		ResultSet rs = null;
-		String sql = "SELECT invid from invoicedetails WHERE acadid=? and depid=? and "
-				+ "qureid=? and vdrid=? and genitemid=?";
+		String sql = "select invid from invoicedetails where acadid=? and depid=? and "
+				+ "qureid=? and vdrid=? and genitemid=? and invfaid=?";
 		try {
 			ps = con.prepareStatement(sql);
 			ps.setString(1, bb.getAcadid());
@@ -569,11 +574,14 @@ public class InvoiceDao extends BaseDAO  {
 			ps.setString(3, bb.getQureid());
 			ps.setString(4, bb.getVdrid());
 			ps.setString(5, bb.getGenitemid());
+			ps.setString(6, bb.getInvfaid());
 			rs = ps.executeQuery();
+			
 			if (rs.next()) {
 				bean = new InvoiceBean();
 				bean.setInvid(rs.getString("invid"));
 			}
+			
 		} catch (Exception e) {
 			e.printStackTrace();
 		} finally {

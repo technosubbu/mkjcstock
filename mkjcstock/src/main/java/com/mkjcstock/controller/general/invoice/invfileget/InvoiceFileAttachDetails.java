@@ -32,7 +32,6 @@ public class InvoiceFileAttachDetails extends HttpServlet {
         Gson gson = new Gson(); 
         
         try {
-        	
         String getacadeid=request.getParameter("getacadid");
 		String getdepid=request.getParameter("getdepid");
 		String qureid=request.getParameter("getqureid");

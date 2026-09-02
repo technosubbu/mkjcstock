@@ -56,8 +56,10 @@ public class GetGenItemProperDetails extends HttpServlet {
 			List<PropertiesAssigningtoItemBean> values = service.getAllGenItemProperties(bean);
 
 			for (PropertiesAssigningtoItemBean value : values) {
-				System.out.println(value.getPropertyname());
-				System.out.println(value.getProsid());
+				/*
+				 * System.out.println(value.getPropertyname());
+				 * System.out.println(value.getProsid());
+				 */
 			}
 
 			response.getWriter().write(gson.toJson(values));

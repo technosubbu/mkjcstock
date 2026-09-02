@@ -122,4 +122,9 @@ public List<PropertiesAssigningtoItemBean> getInvioceIndiGenItemProperties(Prope
 	return dao.getInvioceIndiGenItemProperties(bbean);
 }
 
+public List<PropertiesAssigningtoItemBean> getEmptyGenItemProperties(PropertiesAssigningtoItemBean bbean)
+{
+	return dao.getEmptyGenItemProperties(bbean);
+}
+
 }

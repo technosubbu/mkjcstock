@@ -958,6 +958,18 @@
     <servlet-name>GetGenItemProperDetails</servlet-name>
     <url-pattern>/portal/GetGenItemProperDetails</url-pattern>
   </servlet-mapping>
+  
+  
+  <servlet>
+    <description></description>
+    <display-name>GetEmptyGenItemProperDetails</display-name>
+    <servlet-name>GetEmptyGenItemProperDetails</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.stocksettings.proassigntoitem.GetEmptyGenItemProperDetails</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>GetEmptyGenItemProperDetails</servlet-name>
+    <url-pattern>/portal/GetEmptyGenItemProperDetails</url-pattern>
+  </servlet-mapping>
    
   <servlet>
     <description></description>
@@ -968,6 +980,17 @@
   <servlet-mapping>
     <servlet-name>AddQuotationPreparation</servlet-name>
     <url-pattern>/portal/AddQuotationPreparation</url-pattern>
+  </servlet-mapping>
+  
+  <servlet>
+    <description></description>
+    <display-name>AddSingleQuotationPreparation</display-name>
+    <servlet-name>AddSingleQuotationPreparation</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.accounts.quoteprep.AddSingleQuotationPreparation</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>AddSingleQuotationPreparation</servlet-name>
+    <url-pattern>/portal/AddSingleQuotationPreparation</url-pattern>
   </servlet-mapping>
       
    <servlet>

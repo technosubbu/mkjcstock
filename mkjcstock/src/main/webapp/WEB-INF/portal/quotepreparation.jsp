@@ -486,6 +486,7 @@ table {
 								</div>
 							</div>
 						</div>
+						
 						<div class="row">
 							<div class="col-12">
 								<div class="card">
@@ -499,6 +500,8 @@ table {
 								</div>
 							</div>
 						</div>
+						
+						
 
 					</form>
 				</div>
@@ -509,11 +512,33 @@ table {
 					<input type="button" class="btn btn-success ml-8" value="Add"
 						onclick="addquoteprep()">
 				</div>
-				<div class="col-4">
-						<input type="button" class="btn btn-info ml-8" value="Update single property"
+				
+						</div>
+				</div>
+				
+				
+			</div>
+			<div class="card">
+			<div class="card-body">
+			<div class="row">
+					<div class="col-12">
+						<div class="card">
+							<div class="card-header">New Property Only (Update purpose)
+										(Specifications)</div>
+
+							<div class="card-body" id="newPropertyContainer">
+										<!-- Properties will be loaded here -->
+							</div>
+
+							</div>
+						</div>
+					</div>
+			</div>
+			<div class="card-footer justify-content-between">
+			<div class="col-4">
+						<input type="button" class="btn btn-info ml-8" value="Update newly added property"
 						onclick="updatesinglequoteprep()">
 				</div>
-						</div>
 				</div>
 			</div>
 			<!-- </div> -->

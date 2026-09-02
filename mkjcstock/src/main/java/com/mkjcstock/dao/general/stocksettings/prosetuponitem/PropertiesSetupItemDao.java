@@ -318,6 +318,63 @@ public class PropertiesSetupItemDao {
 		return baseClasses;
 	}
 	
+	public List<PropertiesAssigningtoItemBean> getEmptyGenItemProperties(
+	        PropertiesAssigningtoItemBean bb) {
+
+	    List<PropertiesAssigningtoItemBean> baseClasses = new ArrayList<>();
+
+	    StringBuilder sqlBuilder = new StringBuilder(
+	        " SELECT ps.genitemid,ps.prosid,ps.gitpid,gip.propertyname,gip.status,gip.username,"
+	        + "q.propvalue FROM propertysetup ps INNER JOIN assitemsettodept a ON a.genitemid = ps.genitemid "
+	        + "INNER JOIN genericitemproperties gip ON gip.gitpid = ps.gitpid LEFT JOIN quoteprepitemprop q "
+	        + " ON q.genitemid = ps.genitemid AND q.gitpid = ps.gitpid WHERE gip.propertyname <> 'photo'"
+	        + "  AND (q.gitpid IS NULL OR q.propvalue IS NULL OR TRIM(q.propvalue) = '')");
+
+	    List<Object> parameters = new ArrayList<>();
+	    List<String> conditions = new ArrayList<>();
+	    if (bb != null) {
+
+	    	if (bb.getIadpid() != null && !bb.getIadpid().isEmpty()) {
+				conditions.add("a.iadpid = ?");
+				parameters.add(bb.getIadpid());
+				}
+			/*
+			 * if (bb.getIadpid() != null && !bb.getIadpid().isEmpty()) {
+			 * sqlBuilder.append(" AND q.iadpid = ?"); parameters.add(bb.getIadpid()); }
+			 */
+	    	if (!conditions.isEmpty()) {
+				sqlBuilder.append(" and ").append(String.join(" and ", conditions));
+				// System.out.println("Final SQL: " + sqlBuilder.toString());
+				// System.out.println("Parameters: " + parameters);
+			}
+	    }
+	    try (Connection cn = new DBConnection().getconnection();
+	         PreparedStatement s = cn.prepareStatement(sqlBuilder.toString())) {
+	        for (int i = 0; i < parameters.size(); i++) {
+	            s.setObject(i + 1, parameters.get(i));
+	        }
+	        try (ResultSet rs = s.executeQuery()) {
+	            while (rs.next()) {
+	                PropertiesAssigningtoItemBean currentBb =
+	                        new PropertiesAssigningtoItemBean();
+	                currentBb.setGenitemid(rs.getString("genitemid"));
+	                currentBb.setProsid(rs.getString("prosid"));
+	                currentBb.setGitpid(rs.getString("gitpid"));
+	                currentBb.setPropertyname(rs.getString("propertyname"));
+	                currentBb.setPropertyvalue(rs.getString("propvalue"));
+	                currentBb.setStatus(rs.getString("status"));
+	                currentBb.setUsername(rs.getString("username"));
+	                baseClasses.add(currentBb);
+	            }
+	        }
+	    } catch (SQLException e) {
+	        log.error("Error retrieving empty generic item properties: "
+	                + e.getMessage(), e);
+	    }
+
+	    return baseClasses;
+	}
+	
 	public List<PropertiesAssigningtoItemBean> getIndiGenItemProperties(PropertiesAssigningtoItemBean bb) {
 		
 		String genitemid= bb.getGenitemid();

@@ -39,7 +39,7 @@ public class GetInvGenPrptDetals extends HttpServlet {
 		String deptid = request.getParameter("depid");
 		String genitemid = request.getParameter("genitemidvalue");
 		String qupreid=request.getParameter("getvqupreid");
-		System.out.println("this is controller genitem id "+genitemid);
+		//System.out.println("this is controller genitem id "+genitemid);
 
 		response.setContentType("application/json");
 		response.setCharacterEncoding("UTF-8");

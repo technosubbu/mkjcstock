@@ -238,7 +238,7 @@ public class QuotationPreparationDao {
         }
     }
 	
-	public List<QuotationPreparationBean> createSinglePreparationBatch(
+	public List<QuotationPreparationBean> createSinglePreparationBatch_dummy(
 	        List<QuotationPreparationBean> beanList) throws SQLException {
 
 	    if (beanList == null || beanList.isEmpty()) {
@@ -388,16 +388,9 @@ public class QuotationPreparationDao {
 	                log.error("Rollback failed.", rollbackEx);
 	            }
 	        }
-
-	        log.error(
-	                "Failed to insert single quotation property.",
-	                e
-	        );
-
+	        log.error("Failed to insert single quotation property.",e);
 	        throw e;
-
 	    } finally {
-
 	        if (rs != null) {
 	            try {
 	                rs.close();
@@ -405,7 +398,205 @@ public class QuotationPreparationDao {
 	                log.warn("Failed to close ResultSet.", e);
 	            }
 	        }
+	        if (findPs != null) {
+	            try {
+	                findPs.close();
+	            } catch (SQLException e) {
+	                log.warn("Failed to close find statement.", e);
+	            }
+	        }
+	        if (insertPs != null) {
+	            try {
+	                insertPs.close();
+	            } catch (SQLException e) {
+	                log.warn("Failed to close insert statement.", e);
+	            }
+	        }
+	        if (c != null) {
+	            try {
+	                c.setAutoCommit(true);
+	                new DBConnection().closeConnection(c);
+	            } catch (Exception e) {
+	                log.error("Failed to close database connection.",e);
+	            }
+	        }
+	    }
+	}
+	
+	public List<QuotationPreparationBean> createSinglePreparationBatch(
+	        List<QuotationPreparationBean> beanList) throws SQLException {
+	    if (beanList == null || beanList.isEmpty()) {
+	        throw new SQLException("Property data cannot be empty.");
+	    }
+	    Connection c = null;
+	    PreparedStatement findPs = null;
+	    PreparedStatement insertPs = null;
+	    ResultSet rs = null;
 
+	    List<QuotationPreparationBean> processedBeans =
+	            new ArrayList<>();
+
+	    try {
+
+	        c = new DBConnection().getconnection();
+	        c.setAutoCommit(false);
+
+	        // =====================================================
+	        // USE FIRST BEAN TO FIND EXISTING qupre
+	        // =====================================================
+
+	        QuotationPreparationBean firstBean = beanList.get(0);
+
+	        String iadpid = firstBean.getIadpid();
+	        String genitemid = firstBean.getGenitemid();
+
+	        if (iadpid == null || iadpid.trim().isEmpty()) {
+	            throw new SQLException("iadpid is required.");
+	        }
+
+	        if (genitemid == null || genitemid.trim().isEmpty()) {
+	            throw new SQLException("genitemid is required.");
+	        }
+
+	        // =====================================================
+	        // FIND EXISTING qupre
+	        // =====================================================
+
+	        String findSql =
+	                "SELECT qupre " +
+	                "FROM quoteprepitemprop " +
+	                "WHERE iadpid = ? " +
+	                "AND genitemid = ? " +
+	                "AND qureid IS NULL " +
+	                "AND qupre IS NOT NULL " +
+	                "ORDER BY qupre DESC " +
+	                "LIMIT 1";
+
+	        findPs = c.prepareStatement(findSql);
+
+	        findPs.setString(1, iadpid);
+	        findPs.setString(2, genitemid);
+
+	        rs = findPs.executeQuery();
+
+	        String qupre = null;
+
+	        if (rs.next()) {
+	            qupre = rs.getString("qupre");
+	        }
+
+	        if (qupre == null || qupre.trim().isEmpty()) {
+	            throw new SQLException(
+	                    "Existing qupre not found for iadpid="
+	                    + iadpid
+	                    + ", genitemid="
+	                    + genitemid
+	            );
+	        }
+
+	        // =====================================================
+	        // BATCH INSERT
+	        // =====================================================
+
+	        String insertSql =
+	                "INSERT INTO quoteprepitemprop " +
+	                "(qupre, qureid, genitemid, iadpid, prosid, " +
+	                "propvalue, gitpid) " +
+	                "VALUES (?, ?, ?, ?, ?, ?, ?)";
+
+	        insertPs = c.prepareStatement(insertSql);
+
+	        for (QuotationPreparationBean bean : beanList) {
+
+	            // Validate each property
+	            if (bean.getProsid() == null ||
+	                    bean.getProsid().trim().isEmpty()) {
+	                throw new SQLException("prosid is required.");
+	            }
+
+	            if (bean.getGitpid() == null ||
+	                    bean.getGitpid().trim().isEmpty()) {
+	                throw new SQLException("gitpid is required.");
+	            }
+
+	            if (bean.getPropvalue() == null ||
+	                    bean.getPropvalue().trim().isEmpty()) {
+	                throw new SQLException("propvalue is required.");
+	            }
+
+	            // Same existing qupre for every batch row
+	            insertPs.setString(1, qupre);
+
+	            // qureid = NULL
+	            insertPs.setNull(2, java.sql.Types.INTEGER);
+
+	            insertPs.setString(3, bean.getGenitemid());
+	            insertPs.setString(4, bean.getIadpid());
+	            insertPs.setString(5, bean.getProsid());
+	            insertPs.setString(6, bean.getPropvalue());
+	            insertPs.setString(7, bean.getGitpid());
+
+	            // Add to batch instead of executing immediately
+	            insertPs.addBatch();
+	        }
+
+	        // =====================================================
+	        // EXECUTE BATCH
+	        // =====================================================
+
+	        int[] affectedRows = insertPs.executeBatch();
+
+	        // Verify batch result
+	        for (int i = 0; i < affectedRows.length; i++) {
+
+	            if (affectedRows[i] != 1 &&
+	                    affectedRows[i] != Statement.SUCCESS_NO_INFO) {
+
+	                throw new SQLException("Failed to insert property at batch index "+ i
+	                );
+	            }
+	        }
+
+	        // =====================================================
+	        // COMMIT
+	        // =====================================================
+	        c.commit();
+	        // Return processed beans
+	        for (QuotationPreparationBean bean : beanList) {
+	            QuotationPreparationBean createdBean =
+	                    new QuotationPreparationBean();
+	            createdBean.setQupreid(qupre);
+	            createdBean.setQureid(bean.getQureid());
+	            createdBean.setGenitemid(bean.getGenitemid());
+	            createdBean.setIadpid(bean.getIadpid());
+	            createdBean.setProsid(bean.getProsid());
+	            createdBean.setPropvalue(bean.getPropvalue());
+	            createdBean.setGitpid(bean.getGitpid());
+	            processedBeans.add(createdBean);
+	        }
+	        log.info("Batch property insertion successful. qupre={}, rows={}",
+	                qupre,
+	                processedBeans.size()
+	        );
+	        return processedBeans;
+	    } catch (SQLException e) {
+	        if (c != null) {
+	            try {
+	                c.rollback();
+	            } catch (SQLException rollbackEx) {
+	                log.error("Rollback failed.", rollbackEx);
+	            }
+	        }
+	        log.error("Failed to batch insert quotation properties.",e);
+	        throw e;
+	    } finally {
+	        if (rs != null) {
+	            try {
+	                rs.close();
+	            } catch (SQLException e) {
+	                log.warn("Failed to close ResultSet.", e);
+	            }
+	        }
 	        if (findPs != null) {
 	            try {
 	                findPs.close();

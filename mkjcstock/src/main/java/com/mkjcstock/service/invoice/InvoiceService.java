@@ -158,16 +158,16 @@ public InvoiceBean addDetailedInvoiceDetails(InvoiceBean bb) throws Exception {
     try {
         log.info("InvoiceService : Invoice file started");
         if (bb == null) {
-            throw new IllegalArgumentException("Invoice details is empty.");
+           throw new IllegalArgumentException("Invoice details is empty.");
         }
-        con = db.getconnection();
+        con= db.getconnection();
         TransactionManager.begin(con);
         InvoiceBean existingBean = nDao.getVendorInvoiceFileDetails(con, bb);
         if (existingBean != null) {
-            log.error("Already attached. invid : {}",
+           log.error("Already attached. invid : {}",
                     existingBean.getInvfaid());
-            TransactionManager.rollback(con);
-            throw new IllegalArgumentException(
+           TransactionManager.rollback(con);
+           throw new IllegalArgumentException(
                     "Already attached file for this invoice. invid : "
                             + existingBean.getInvfaid());
         }

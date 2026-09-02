@@ -408,8 +408,11 @@ table {
 										<div class="col-4">
 											<div class="form-group p-0">
 
-												<input type="hidden" id="hfilename" name="hfilename"
-													value=""> <label for="getinvoiceno">Invoice
+												<input type="hidden" id="hfilename" name="hfilename" value="">
+													
+											    <input type="hidden" id="hinvfaid"  name="hinvfaid" value="">
+													
+													 <label for="getinvoiceno">Invoice
 													Number (MKJC)</label> <input type="text" class="form-control"
 													id="getinvoiceno" name="getinvoiceno"
 													style="font-weight: bold; color: red; font-size: 18px;"

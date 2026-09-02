@@ -620,7 +620,7 @@ rotate(
 			<strong>Copyright &copy; 2026-2027 <a href="http://mkjc.in/">MKJC</a>.
 			</strong> All rights reserved.
 			<div class="float-right d-none d-sm-inline-block">
-				<b>Version</b> 0.2.1 (Alpha)
+				<b>Version</b> 0.2.3 (Alpha)
 			</div>
 
 		</footer>

@@ -188,7 +188,7 @@ public class AddInvoiceDetails extends HttpServlet {
 			// Add GST Details
 			InvoiceService serviceGSTRate = new InvoiceService();
 			InvoiceBean gstResult = serviceGSTRate.addGSTRateDetailedInvoiceDetails(bean);
-
+			System.out.println("completed gst details");
 			if (gstResult == null || gstResult.getGstid() == null || gstResult.getGstid().trim().isEmpty()) {
 			    request.getSession().setAttribute("errorMessage", "GST Rate Details not saved.");
 			    dispatcher.forward(request, response);
@@ -196,13 +196,16 @@ public class AddInvoiceDetails extends HttpServlet {
 			}
 
 			bean.setGstid(gstResult.getGstid());
-
+			System.out.println("bean.getgstid value= "+bean.getGstid());
 			// Proceed only if both IDs are available
 			if (bean.getHsnid() != null && !bean.getHsnid().trim().isEmpty()
 			        && bean.getGstid() != null && !bean.getGstid().trim().isEmpty()) 
 			{
 			    InvoiceService service = new InvoiceService();
+			    System.out.println("Starting invoice details");
 			    InvoiceBean result = service.addDetailedInvoiceDetails(bean);
+			    System.out.println("completed invoice details");
+			    
 			    if (result == null) {
 			        request.getSession().setAttribute(
 			                "errorMessage",
@@ -210,6 +213,7 @@ public class AddInvoiceDetails extends HttpServlet {
 			        dispatcher.forward(request, response);
 			        return;
 			    }
+			    
 			    request.getSession().setAttribute(
 			            "successMessage",
 			            "Price list submitted successfully.");

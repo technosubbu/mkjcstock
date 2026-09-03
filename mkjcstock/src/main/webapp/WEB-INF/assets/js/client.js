@@ -8542,7 +8542,7 @@ function loadinvoicepdf(genitemname, filename) {
 					{ label: "CGST %", id: "invCgst", val: data.cgst },
 					{ label: "SGST %", id: "invSgst", val: data.sgst },
 					{ label: "IGST %", id: "invIgst", val: data.igst },
-					{ label: "Total Amount", id: "invAmount", val: data.amount }
+					{ label: "Total Amount (Incl. Tax)", id: "invAmount", val: data.amount }
 				];
 				const fourColumnFields = [
 					"gst",
@@ -8925,7 +8925,7 @@ $(document)
 							id: "ocrInvIgst"
 						},
 						{
-							label: "Total Amount",
+							label: "Total Amount (Incl. Tax)",
 							id: "ocrInvAmount"
 						}
 					];

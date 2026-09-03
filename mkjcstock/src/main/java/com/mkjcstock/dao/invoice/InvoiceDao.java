@@ -557,11 +557,7 @@ public class InvoiceDao extends BaseDAO  {
 	}
 	
 	public InvoiceBean getVendorInvoiceFileDetails(Connection con, InvoiceBean bb) {
-		
-		System.out.println("acadid= "+bb.getAcadid()+" depid= "+bb.getDepid()+" "
-				+ "qureid= "+bb.getQureid()+" vdrid= "+bb.getVdrid()+" genitemid "+bb.getGenitemid()+
-				" invfaid "+bb.getInvfaid());
-		
+			
 		InvoiceBean bean = null;
 		PreparedStatement ps = null;
 		ResultSet rs = null;
@@ -580,6 +576,7 @@ public class InvoiceDao extends BaseDAO  {
 			if (rs.next()) {
 				bean = new InvoiceBean();
 				bean.setInvid(rs.getString("invid"));
+				System.out.println("this is dao invid "+bean.getInvid());
 			}
 			
 		} catch (Exception e) {

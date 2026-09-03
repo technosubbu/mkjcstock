@@ -109,10 +109,9 @@ public class GetDetailsFrmVdrInvoice extends HttpServlet {
 
 		            pageTexts.add(pageText);
 
-		            System.out.println(
-		                    "========== OCR PAGE " + (page + 1) + " ==========");
+		           // System.out.println("========== OCR PAGE " + (page + 1) + " ==========");
 
-		            System.out.println(pageText);
+		           // System.out.println(pageText);
 
 		        } catch (TesseractException e) {
 
@@ -139,7 +138,7 @@ public class GetDetailsFrmVdrInvoice extends HttpServlet {
 
 		String fullText = allTextBuilder.toString();
 
-		System.out.println(fullText + " FULL TEXT IS ");
+		//System.out.println(fullText + " FULL TEXT IS ");
 
 
 		boolean foundItem = false;
@@ -154,40 +153,33 @@ public class GetDetailsFrmVdrInvoice extends HttpServlet {
 		String target = normalizeOCRText(itemName);
 
 		for (int pageIndex = 0; pageIndex < pageTexts.size(); pageIndex++) {
-
 		    String pageText = pageTexts.get(pageIndex);
-
 		    String[] lines = pageText.split("\\r?\\n");
-
-		    System.out.println(
+		   /* System.out.println(
 		            "========== PROCESSING PAGE "
 		            + (pageIndex + 1)
 		            + " ==========");
-
+					*/
 		    for (int i = 0; i < lines.length; i++) {
-
 		        /*
 		         * Check current line + next 2 lines.
 		         * This handles OCR splitting product names.
 		         */
 		        StringBuilder searchWindow = new StringBuilder();
-
 		        for (int k = i; k < Math.min(lines.length, i + 3); k++) {
 		            searchWindow.append(lines[k]).append(" ");
 		        }
-
 		        String normalizedOCR =
 		                normalizeOCRText(searchWindow.toString());
-
-		        System.out.println(
+		        	/*       System.out.println(
 		                "PAGE " + (pageIndex + 1)
 		                + " LINE " + i
 		                + " : " + normalizedOCR);
-
+					*/
 		        if (!isItemMatch(normalizedOCR, target)) {
 		            continue;
-		        }
-
+		        	}
+		        /*
 		        System.out.println(
 		                "******** ITEM FOUND ********");
 		        System.out.println(
@@ -200,7 +192,7 @@ public class GetDetailsFrmVdrInvoice extends HttpServlet {
 		                "LINE   : " + i);
 		        System.out.println(
 		                "*****************************");
-
+		        */
 		        foundItem = true;
 
 		        /*
@@ -221,86 +213,66 @@ public class GetDetailsFrmVdrInvoice extends HttpServlet {
 		        // -----------------------------------
 
 		        StringBuilder blockBuilder = new StringBuilder();
-
 		        for (int j = i;
 		             j < Math.min(lines.length, i + 50);
 		             j++) {
-
 		            blockBuilder
 		                    .append(lines[j])
 		                    .append("\n");
 		        }
-
 		        String block = blockBuilder.toString();
-
 		        gstPercentage = extractGST(block);
-
 		        cgstPercentage = extractCGST(block);
 		        sgstPercentage = extractSGST(block);
-
 		        if ("0".equals(cgstPercentage)) {
 		            cgstPercentage = extractCGST(fullText);
 		        }
-
 		        if ("0".equals(sgstPercentage)) {
 		            sgstPercentage = extractSGST(fullText);
 		        }
-
 		        disc = extractDiscount(block);
-
 		        if ("0".equals(disc)) {
 		            disc = extractDiscount(fullText);
 		        }
-
 		        Matcher hsnMatcher = Pattern
 		                .compile(
 		                    "(?:HSN|SAC|HSN/SAC|HSN CODE|HSNCODE)"
 		                    + "\\s*:?\\s*(\\d{4,10})",
 		                    Pattern.CASE_INSENSITIVE)
 		                .matcher(block);
-
 		        if (hsnMatcher.find()) {
 		            hsn = hsnMatcher.group(1);
 		        }
-
 		        Matcher qtyMatcher = Pattern
 		                .compile(
 		                    "(\\d+(?:\\.\\d+)?)\\s*"
 		                    + "(NO\\.?|NOS\\.?|PCS|KG|LTR|KGS|L|FT|M|G|BOX|MTR|MTRS)",
 		                    Pattern.CASE_INSENSITIVE)
 		                .matcher(block);
-
 		        if (qtyMatcher.find()) {
 		            qty = qtyMatcher.group(1);
 		        }
-
 		        Matcher unitMatcher = Pattern
 		                .compile(
 		                    "\\b(\\d+)\\s*(?:per|\\/)?\\s*"
 		                    + "(NOS\\.?|NO\\.?|PCS|KGS|KG|LTR|BOX|MTRS|MTR|L|FT|M|G)\\b",
 		                    Pattern.CASE_INSENSITIVE)
 		                .matcher(block);
-
 		        if (unitMatcher.find()) {
 		            unit = unitMatcher.group(2);
 		        }
-
 		        Matcher moneyMatcher =
 		                Pattern.compile("([\\d,]+\\.\\d{2})")
 		                       .matcher(block);
-
 		        java.util.List<String> values =
 		                new java.util.ArrayList<>();
-
 		        while (moneyMatcher.find()) {
 		            values.add(moneyMatcher.group(1));
 		        }
-
 		        if (values.size() >= 2) {
 		            rate = values.get(0);
 		            amount = values.get(1);
 		        }
-
 		        /*
 		         * VERY IMPORTANT:
 		         * Do NOT break because another page may contain
@@ -309,8 +281,6 @@ public class GetDetailsFrmVdrInvoice extends HttpServlet {
 		        break;
 		    }
 		}
-
-		    
 		if (foundItem) {
 			String json = String.format(
 					"{\"found\":true," + "\"hsn\":\"%s\"," + "\"qty\":\"%s\"," + "\"unit\":\"%s\"," + "\"rate\":\"%s\","
@@ -332,8 +302,6 @@ public class GetDetailsFrmVdrInvoice extends HttpServlet {
 		
 		}
 		
-	
-
 	private String extractGST(String text) {
 
 		if (text == null)
@@ -815,14 +783,14 @@ public class GetDetailsFrmVdrInvoice extends HttpServlet {
 	                continue;
 	            }
 
-	            System.out.println(
+	           /* System.out.println(
 	                    "SERIAL PAGE "
 	                    + (pageIndex + 1)
 	                    + " LINE "
 	                    + i
 	                    + " : "
 	                    + line);
-
+	            */
 	            /*
 	             * ====================================
 	             * FIND HSN/SAC
@@ -837,9 +805,9 @@ public class GetDetailsFrmVdrInvoice extends HttpServlet {
 
 	                serialSectionStarted = true;
 
-	                System.out.println(
+	             /*   System.out.println(
 	                        "SERIAL SECTION STARTED");
-
+					*/
 	                /*
 	                 * Do not process HSN itself as a
 	                 * serial number.
@@ -865,9 +833,9 @@ public class GetDetailsFrmVdrInvoice extends HttpServlet {
 	                    "^(TOTAL|SUB TOTAL|SUBTOTAL|"
 	                    + "GRAND TOTAL|TAXABLE VALUE).*")) {
 
-	                System.out.println(
+	                /*System.out.println(
 	                        "TOTAL FOUND - STOP");
-
+						*/
 	                return serials;
 	            }
 
@@ -901,7 +869,6 @@ public class GetDetailsFrmVdrInvoice extends HttpServlet {
 	                if (token.isEmpty()) {
 	                    continue;
 	                }
-
 	                /*
 	                 * Ignore normal invoice words.
 	                 */
@@ -914,28 +881,23 @@ public class GetDetailsFrmVdrInvoice extends HttpServlet {
 	                    token.equals("AMOUNT") ||
 	                    token.equals("M/B") ||
 	                    token.equals("MB")) {
-
 	                    continue;
 	                }
-
 	                /*
 	                 * Serial must be 6-20 chars.
 	                 */
 	                if (!serialPattern.matcher(token).matches()) {
 	                    continue;
 	                }
-
 	                /*
 	                 * Must contain at least one digit.
 	                 */
 	                if (!token.matches(".*\\d.*")) {
 	                    continue;
 	                }
-
 	                if (!serials.contains(token)) {
-
 	                    serials.add(token);
-
+	                    /*
 	                    System.out.println(
 	                            "**********************");
 	                    System.out.println(
@@ -947,7 +909,7 @@ public class GetDetailsFrmVdrInvoice extends HttpServlet {
 	                    System.out.println(
 	                            "LINE = " + i);
 	                    System.out.println(
-	                            "**********************");
+	                            "**********************");*/
 	                }
 
 	                foundSerialOnLine = true;
@@ -965,11 +927,11 @@ public class GetDetailsFrmVdrInvoice extends HttpServlet {
 
 	            if (!serials.isEmpty() &&
 	                looksLikeNewProductLine(line)) {
-
+	            	/*
 	                System.out.println(
 	                        "NEW PRODUCT FOUND:");
 	                System.out.println(line);
-
+					*/
 	                return serials;
 	            }
 	        }
@@ -981,27 +943,21 @@ public class GetDetailsFrmVdrInvoice extends HttpServlet {
 	         *
 	         * Continue scanning page 3.
 	         */
+	        /*
 	        System.out.println(
 	                "END PAGE "
 	                + (pageIndex + 1)
-	                + " - CONTINUING...");
+	                + " - CONTINUING...");  */
 	    }
 
 	    return serials;
 	}
-
-
-
-
 	private boolean looksLikeNewProductLine(String line) {
-
 	    if (line == null ||
 	        line.trim().isEmpty()) {
 	        return false;
 	    }
-
 	    line = line.trim().toUpperCase();
-
 	    /*
 	     * Definitely not a product.
 	     */
@@ -1011,7 +967,6 @@ public class GetDetailsFrmVdrInvoice extends HttpServlet {
 	        line.contains("TOTAL")) {
 	        return false;
 	    }
-
 	    /*
 	     * Serial-list lines normally contain commas.
 	     */
@@ -1042,21 +997,14 @@ public class GetDetailsFrmVdrInvoice extends HttpServlet {
 	     * Count alphabetic words.
 	     */
 	    int alphabeticWords = 0;
-
 	    for (String word : words) {
-
 	        if (word.matches(".*[A-Z]{2,}.*")) {
 	            alphabeticWords++;
 	        }
 	    }
-
 	    return alphabeticWords >= 2;
 	}
-
-
-
-	
-	/*
+		/*
 	 * private String extractIGST(String text) {
 	 * 
 	 * if (text == null) return "0";

@@ -231,7 +231,7 @@ if (getdelmessage !=null) {
                     		<i class="fas fa-edit"></i> update
                   		</button>
                       <button class="btn btn-warning" id="<%=sb.getInexid() %>" 
-                      onclick="delincexpensdetl(this.id)">
+                      onclick="delscheduletype(this.id)">
                     		<i class="fas fa-times"></i> delete
                   	  </button>
                     </td>

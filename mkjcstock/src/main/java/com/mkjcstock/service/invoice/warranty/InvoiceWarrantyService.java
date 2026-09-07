@@ -8,7 +8,7 @@ import org.apache.logging.log4j.Logger;
 
 import com.mkjcstock.dao.connection.DBConnection;
 import com.mkjcstock.dao.connection.Manager.transaction.TransactionManager;
-import com.mkjcstock.bean.general.accounts.settings.IncomExpendSettingsBean;
+
 import com.mkjcstock.bean.invoice.warranty.WarrantyTermsBean;
 import com.mkjcstock.dao.invoice.warranty.InvoiceWarrantyTermsDao;
 
@@ -40,14 +40,7 @@ public class InvoiceWarrantyService {
 		}
 	}
 
-	/*
-	 * public List<WarrantyTermsBean> getWarrantyDetailsCheck(WarrantyTermsBean bb)
-	 * { Connection con = null; try { con = db.getconnection();
-	 * TransactionManager.begin(con); List<WarrantyTermsBean> list =
-	 * nDao.getWarrantyDetailsCheck(con,bb); TransactionManager.commit(con); return
-	 * list; } catch (Exception e) { TransactionManager.rollback(con); return null;
-	 * } finally { TransactionManager.end(con); db.closeConnection(con); } }
-	 */
+	
 
 	public WarrantyTermsBean addDetailedInvoiceDetails(WarrantyTermsBean bb) throws Exception {
 		Connection con = null;

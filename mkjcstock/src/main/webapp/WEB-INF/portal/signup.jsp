@@ -125,6 +125,7 @@ if (getdelmessage !=null) {
                                     <option value="">Select Role</option>
                                     <option value="admin">Admin</option>
                                     <option value="user">Users</option>
+                                    <option value="calendar">Calendar</option>
                                 </select>
                             </div>
            

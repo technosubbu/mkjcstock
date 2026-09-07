@@ -148,6 +148,8 @@ public class LoginPage extends HttpServlet {
 
             case "COHD", "CSHD", "ELPL", "TRPT", "HOKM", "INFR", "SCLB", "MESS", "ACCT", "STMD" -> 
                 "/WEB-INF/portal/computerhardwareuser.jsp";
+                
+            case "CALE"-> "/WEB-INF/portal/calendaruser.jsp"; 
 
             default -> "REDIRECT_TO_INDEX"; 
         }; 

@@ -13216,7 +13216,6 @@ $(document)
 	}
 	
 	function updatesinglequoteprep() {
-
 	    let acadid = $('#acayr').val();
 	    let depid = $('#tgetdept').val();
 	    let iadpid = $('#hidden-itemid').val();
@@ -13363,6 +13362,482 @@ $(document)
 	    return false;
 	}
 
+	$(document).ready(function() {
+		$(document).off("click", "#scheduletype").on("click", "#scheduletype", function(e) {
+			e.preventDefault();
+			$.ajax({
+				url: "portal/JSPFileHandler",
+				type: "GET",
+				data: { page: "scheduletype" },
+				success: function(result) {
+					$(".content-wrapper").html(result);
+				},
+				error: function(xhr, status, error) {
+					if (xhr.status === 403) {
+						alert("Security Error: You are not authorized.");
+					} else {
+						alert("An unexpected error occurred. Please try again.");
+					}
+				}
+			});
+		});
+	});
+	
+	function addscheduletype() {
+		var scheduletype = $('#setscheduletype').val();
+		let description = $('#setdescription').val();
+		$('#actype, #category, #description').removeClass('green-border');
+		// --- Primary Form Fields Validation ---
+		if (scheduletype === 'null' || scheduletype === '' || scheduletype === null || scheduletype === '0') {
+			alert("Enter Appropriate Schedule Type");
+			$('#setscheduletype').addClass('green-border');
+			return false;
+		}
+		else if (description === 'null' || description === '' || description === null || description === '0') {
+			$('#setdescription').addClass('green-border');
+			alert("Enter proper description");
+			return false;
+		}
+		$.ajax({
+			url: "portal/AddScheduleType",
+			type: "POST",
+			contentType: "application/json",
+			data: JSON.stringify({
+				scheduletype: scheduletype,
+				description: description
+			}),
+			success: function(data) {
+				$('.content-wrapper').html(data);
+
+				$('html, body').animate({
+					scrollTop: $('.content-wrapper').offset().top - 100
+				}, 400);
+			},
+			error: function(xhr, status, error) {
+				if (xhr.status === 403) {
+					alert("Security Error: You are not authorized.");
+				} else {
+					alert("An unexpected error occurred. Please try again.");
+				}
+			}
+		});
+	}
+	
+	function updatescheduletype(value) {
+		var depid = value;
+
+		$.ajax({
+			url: "portal/UpdateAcademicFileHandler", // This targets your servlet
+			type: "POST",
+			data: {
+				page: "updatescheduletype", // This tells the servlet which content you need
+				upacaid: depid        // This passes the ID of the academic year to update
+			},
+			success: function(data) {
+				//console.log("AJAX Response:", data);
+				$("#updatedeptmodalbodycontent").html(data);
+				initializeStatusFieldBehavior();
+				//initializeVillageFieldBehavior();
+				$('#updateacademicyear-modal').modal('show');
+			},
+			error: function(xhr, status, error) {
+				if (xhr.status === 403) {
+					alert("Security Error: You are not authorized.");
+				} else {
+					alert("An unexpected error occurred. Please try again.");
+				}
+			}
+		});
+	}	
+	
+	function updatschdletypedetails() {
+		let inexid = $("#udepid").val();
+		let utype = $("#utypename").val();
+		let udescription = $("#udescription").val();
+		let sta1 = $("#statusField").val();
+
+		if (utype === 'null' || utype === '' || utype === null || utype === 0) {
+			$('#utypename').addClass('green-border');
+			alert("Select Schedule type");
+		}
+		else if (udescription === 'null' || udescription === '' || udescription === null || udescription === 0) {
+			$('#udescription').addClass('green-border');
+			alert("Enter valid description");
+		}
+		else if (sta1 === 'null' || sta1 === '' || sta1 === null || sta1 === 0) {
+			$('#statusField').addClass();
+			alert("Select appropriate Status");
+		}
+		else if (inexid === 'null' || inexid === '' || inexid === null) {
+			alert("Refresh the page and try again");
+		}
+		else {
+			$('#utypename, #udescription').removeClass('green-border');
+			dataString1 = "inexid=" + inexid + "&utype=" + utype + "&udescription=" + udescription + "&ustatus=" + sta1;
+			$.ajax({
+				type: "POST",
+				url: "portal/UpdateScheduleType",
+				async: true,
+				data: dataString1,
+				success: function(data) {
+					isFormValid1 = data;
+					$("#updateyearbtn").attr("disabled", true);
+					$('.content-wrapper').html(data);
+					
+				},
+				error: function(xhr, status, error) {
+					if (xhr.status === 403) {
+						alert("Security Error: You are not authorized.");
+					} else {
+						alert("An unexpected error occurred. Please try again.");
+					}
+				}
+			});
+		}
+	}
+	
+	function delscheduletype(qupre) {
+		if (!confirm("Are you sure you want to delete this?")) {
+			return;
+		}
+		$.ajax({
+			type: "POST",
+			url: "portal/DeleteScheduleTypeDetls",
+			data: {
+				diinexid: qupre
+			},
+			async: true,
+			success: function(data) {
+				$('.content-wrapper').html(data);
+			},
+			error: function(xhr) {
+				if (xhr.status == 403) {
+					alert("Security Error: You are not authorized.");
+				} else {
+					alert("Unable to delete the record.");
+				}
+			}
+		});
+	}
+	
+	$(document).ready(function() {
+
+		$(document).off("click", "#scheduleevents").on("click", "#scheduleevents", function(e) {
+			e.preventDefault();
+			$.ajax({
+				url: "portal/JSPFileHandler",
+				type: "GET",
+				data: { page: "calendareventaddition" },
+				dataType: "html",
+				success: function(result) {
+					$(".content-wrapper").html(result);
+				},
+				error: function(xhr, status, error) {
+					if (xhr.status === 403) {
+						alert("Security Error: You are not authorized.");
+					} else if (xhr.status === 404) {
+						alert("Error: The requested page could not be found.");
+					} else {
+						alert("An unexpected error occurred. Please try again.");
+					}
+				}
+			});
+		});
+	});
+	
+	function addcalendarevent() {
+			let scheduletype = $('#schetype').val();
+			let eventtitle=$('#evetit').val();
+			let eventplace=$('#eveplace').val();
+			let targetaudi=$('#tgetaudi').val();
+			targetaudi = targetaudi ? targetaudi.join(',') : '';
+			let startdate=$('#startdatevalue').val();
+			let enddate=$('#enddatevalue').val();
+			let starttime=$('#starttime').val();
+			let endtime=$('#endtime').val();
+			let description = $('#description').val();
+			$('#schetype, #evetit,#eveplace,#startdatevalue,#enddatevalue,#starttime,#endtime,#tgetaudi, #description').removeClass('green-border');
+			// --- Primary Form Fields Validation ---
+			
+			if (!scheduletype || scheduletype === '0' || scheduletype === 'null') {
+			    alert("Enter Appropriate Schedule Type");
+			    $('#schetype').addClass('green-border');
+			    return false;
+			}
+			else if (!eventtitle || eventtitle === '0' || eventtitle === 'null') {
+			    alert("Enter Appropriate Event Title");
+			    $('#evetit').addClass('green-border');
+			    return false;
+			}
+			else if (!eventplace || eventplace === '0' || eventplace === 'null') {
+			    alert("Enter Appropriate Event Place");
+			    $('#eveplace').addClass('green-border');
+			    return false;
+			}
+			else if (!targetaudi || targetaudi.length === 0) {
+			    alert("Enter Appropriate Target Audience");
+			    $('#tgetaudi').addClass('green-border');
+			    return false;
+			}
+			else if (!startdate || startdate === '0' || startdate === 'null') {
+			    alert("Enter Start Date");
+			    $('#startdatevalue').addClass('green-border');
+			    return false;
+			}
+			else if (!enddate || enddate === '0' || enddate === 'null') {
+			    alert("Enter End Date");
+			    $('#enddatevalue').addClass('green-border');
+			    return false;
+			}
+			else if (!starttime || starttime === '0' || starttime === 'null') {
+			    alert("Enter Start Time");
+			    $('#starttime').addClass('green-border');
+			    return false;
+			}
+			else if (!endtime || endtime === '0' || endtime === 'null') {
+			    alert("Enter End Time");
+			    $('#endtime').addClass('green-border');
+			    return false;
+			}
+			else if (!description || description === '0' || description === 'null') {
+			    alert("Enter proper description");
+			    $('#description').addClass('green-border');
+			    return false;
+			}
+			else {
+			    
+				$('#schetype, #evetit,#eveplace,#startdatevalue,#enddatevalue,#starttime,#endtime,#tgetaudi, #description').removeClass('green-border');
+
+				 $.ajax({
+
+				        url: "portal/AddCalendarEvent",
+				        type: "POST",
+				        contentType: "application/json",
+				        dataType: "html",
+				        data: JSON.stringify({
+				            scheduletype: scheduletype,
+				            eventtitle: eventtitle,
+				            eventplace: eventplace,
+				            targetaudi: targetaudi,
+				            startdate: startdate,
+				            enddate: enddate,
+				            starttime: starttime,
+				            endtime: endtime,
+				            description: description
+
+				        }),
+
+				        success: function(data) {
+
+				            $('.content-wrapper').html(data);
+
+				            $('html, body').animate({
+				                scrollTop: $('.content-wrapper').offset().top - 100
+				            }, 400);
+
+				        },
+
+				        error: function(xhr, status, error) {
+
+				            if (xhr.status === 403) {
+
+				                alert("Security Error: You are not authorized.");
+
+				            } else {
+
+				                alert("An unexpected error occurred. Please try again.");
+				            }
+				        }
+				    });
+
+				    return true;
+				}
+				}
+				
+				function updateeventdetails(value) {
+						var depid = value;
+
+						$.ajax({
+							url: "portal/UpdateAcademicFileHandler", // This targets your servlet
+							type: "POST",
+							data: {
+								page: "updateeventtypedetails", // This tells the servlet which content you need
+								upacaid: depid        // This passes the ID of the academic year to update
+							},
+							success: function(data) {
+								//console.log("AJAX Response:", data);
+								$("#updatedeptmodalbodycontent").html(data);
+								initializeStatusFieldBehavior();
+								//initializeVillageFieldBehavior();
+								$('#updateacademicyear-modal').modal('show');
+							},
+							error: function(xhr, status, error) {
+								if (xhr.status === 403) {
+									alert("Security Error: You are not authorized.");
+								} else {
+									alert("An unexpected error occurred. Please try again.");
+								}
+							}
+						});
+					}
+				
+					function updateventsdtls() {
+
+					    let inexid = $("#udepid").val();
+
+					   // let utype = $("#utypename").val();
+					    let utitle = $("#utitle").val();
+					    let uplace = $("#uplace").val();
+					    let utargetaudi = $("#utargetaudi").val();
+					    let ustartdate = $("#ustartdate").val();
+					    let uenddate = $("#uenddate").val();
+					    let ustarttime = $("#ustarttime").val();
+					    let uendtime = $("#uendtime").val();
+					    let udescription = $("#udescription").val();
+					    let sta1 = $("#statusField").val();
+
+
+					    // Remove previous validation borders
+					    $(
+					        "#utitle, #uplace, #utargetaudi, " +
+					        "#ustartdate, #uenddate, #ustarttime, #uendtime, #udescription, #statusField"
+					    ).removeClass("green-border");
+
+
+					    // -----------------------------------------
+					    // VALIDATION
+					    // -----------------------------------------
+						if (!utitle || utitle === '0' || utitle === 'null') {
+
+					        $('#utitle').addClass('green-border');
+					        alert("Enter valid Event Title");
+					        return false;
+
+					    }
+					    else if (!uplace || uplace === '0' || uplace === 'null') {
+
+					        $('#uplace').addClass('green-border');
+					        alert("Enter valid Event Place");
+					        return false;
+
+					    }
+					    else if (!utargetaudi || utargetaudi === '0' || utargetaudi === 'null') {
+
+					        $('#utargetaudi').addClass('green-border');
+					        alert("Select Target Audience");
+					        return false;
+
+					    }
+					    else if (!ustartdate || ustartdate === '0' || ustartdate === 'null') {
+
+					        $('#ustartdate').addClass('green-border');
+					        alert("Enter Start Date");
+					        return false;
+
+					    }
+					    else if (!uenddate || uenddate === '0' || uenddate === 'null') {
+
+					        $('#uenddate').addClass('green-border');
+					        alert("Enter End Date");
+					        return false;
+
+					    }
+					    else if (!ustarttime || ustarttime === '0' || ustarttime === 'null') {
+
+					        $('#ustarttime').addClass('green-border');
+					        alert("Enter Start Time");
+					        return false;
+
+					    }
+					    else if (!uendtime || uendtime === '0' || uendtime === 'null') {
+
+					        $('#uendtime').addClass('green-border');
+					        alert("Enter End Time");
+					        return false;
+
+					    }
+					    else if (!udescription || udescription === '0' || udescription === 'null') {
+
+					        $('#udescription').addClass('green-border');
+					        alert("Enter valid description");
+					        return false;
+
+					    }
+					    else if (!sta1 || sta1 === '0' || sta1 === 'null') {
+
+					        $('#statusField').addClass('green-border');
+					        alert("Select appropriate Status");
+					        return false;
+
+					    }
+					    else if (!inexid || inexid === '0' || inexid === 'null') {
+
+					        alert("Refresh the page and try again");
+					        return false;
+					    }
+
+					    $.ajax({
+					        type: "POST",
+					        url: "portal/UpdateCalendarEvent",
+					        async: true,
+					        contentType: "application/json",
+					        dataType: "html",
+					        data: JSON.stringify({
+					            eventid: inexid,
+					            title: utitle,
+					            place: uplace,
+					            targetaudi: utargetaudi,
+					            startdate: ustartdate,
+					            enddate: uenddate,
+					            starttime: ustarttime,
+					            endtime: uendtime,
+					            description: udescription,
+					            status: sta1
+					        }),
+					        success: function(data) {
+					            isFormValid1 = data;
+					            $('.content-wrapper').html(data);
+					            $('html, body').animate({
+					                scrollTop: $('.content-wrapper').offset().top - 100
+					            }, 400);
+					        },
+					        error: function(xhr, status, error) {
+					            if (xhr.status === 403) {
+					                alert("Security Error: You are not authorized.");
+					            } else {
+					                alert(
+					                    "An unexpected error occurred. Please try again."
+					                );
+					            }
+					        }
+					    });
+
+					    return true;
+					}
+
+					function delcalendarevent(qupre) {
+							if (!confirm("Are you sure you want to delete this?")) {
+								return;
+							}
+							$.ajax({
+								type: "POST",
+								url: "portal/DeleteCalendarEvent",
+								data: {
+									diinexid: qupre
+								},
+								async: true,
+								success: function(data) {
+									$('.content-wrapper').html(data);
+								},
+								error: function(xhr) {
+									if (xhr.status == 403) {
+										alert("Security Error: You are not authorized.");
+									} else {
+										alert("Unable to delete the record.");
+									}
+								}
+							});
+						}
 	
 $(document).ready(function() {
 	$(document).off("click", "#villageortown").on("click", "#villageortown", function(e) {

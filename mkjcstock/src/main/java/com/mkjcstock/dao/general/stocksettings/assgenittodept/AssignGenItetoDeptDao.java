@@ -281,7 +281,7 @@ public List<AssignGenItemtoDeptBean> searchGenItems(String itemname,String depid
 	    
 	    String sql;
 	   
-	    sql ="select a.iadpid,g.genitemid,g.genitem,g.photo,d.departmentname,d.depcode from assitemsettodept as a "
+	    sql ="select a.iadpid,g.genitemid,g.itemcode,g.genitem,g.photo,d.departmentname,d.depcode from assitemsettodept as a "
 	    		+ "join genericitem as g on g.genitemid=a.genitemid join departmenttype as d on d.depid=a.depid "
 	    		+ "where a.depid=? and g.genitem like ? or g.genitem like CONCAT('% ', ?) LIMIT 5";
 	    
@@ -297,6 +297,7 @@ public List<AssignGenItemtoDeptBean> searchGenItems(String itemname,String depid
 	                bean.setGenitemid(rs.getString("g.genitemid"));
 	                bean.setDepcode(rs.getString("d.depcode"));
 	                bean.setGenitemname(rs.getString("g.genitem"));
+	                bean.setItemcode(rs.getString("g.itemcode"));
 	                bean.setPhoto(rs.getString("g.photo")); 
 	                bean.setIadpid(rs.getString("a.iadpid"));
 	                list.add(bean);

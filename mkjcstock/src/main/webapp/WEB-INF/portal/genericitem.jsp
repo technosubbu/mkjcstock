@@ -150,11 +150,20 @@ if (getdelmessage !=null) {
 </div>
 </div>
 
+<div class="card-tools">
+<div class="col" id="adddept">
+   <button type="button" class="btn btn-default" onclick="itemcodegenerator()">
+                    <i class="fa fa-id-badge" aria-hidden="true"></i> &nbsp; <b>ITEM CODE GENERATOR</b>
+   </button>
+</div>
+</div>
+
+
+
 </div>
           </div>
             </div>
-            
-          </div>
+       </div>
           
 <div id="adddept-modal" class="modal fade" id="modal-default" data-backdrop="false" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog">
@@ -168,7 +177,6 @@ if (getdelmessage !=null) {
             </div>
             
             <div class="modal-body">
-            		
             		<div class="form-group">
                       <label for="genitemname">GENERIC ITEM NAME<span>**</span></label>
                       <input type="text" class="form-control" id="genitemname" name="genitemname" 
@@ -203,17 +211,16 @@ if (getdelmessage !=null) {
           </div>
            
       <div class="card">
-            
-              <div class="card-body table-responsive p-0 empbasic">
+            <div class="card-body table-responsive p-0 empbasic">
                 <table id="dataTable" class="table table-head-fixed table-hover text-nowrap" class="display" style="width:100%">
                   <thead>
                     <tr>
-                    <th>SI. NO.</th>
+                      <th>SI. NO.</th>
                       <th>GENERIC ITEM NAME</th>
                       <th>PHOTO</th> 
                       <th>STATUS</th>
                       <th>ACTION</th>
-                      </tr>
+                    </tr>
                   </thead>
                   <tbody id="tbodyid">
                     <%! int x = 1; %>
@@ -261,6 +268,7 @@ if (getdelmessage !=null) {
                 </table>
               </div>
               </div>
+              
             <div id="updateacademicyear-modal" class="modal fade" data-backdrop="false" tabindex="-1" aria-hidden="true">
                       
         <div class="modal-dialog">

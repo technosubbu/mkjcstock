@@ -1,6 +1,4 @@
 
-
-
 function showAlert(msg) {
 	$('#alertBox').text(msg).fadeIn();
 	setTimeout(() => { $('#alertBox').fadeOut(); }, 4000);
@@ -2760,8 +2758,6 @@ function userassigning() {
 	});
 }
 
-
-
 $(function() {
 	$(document).on('change', '.getstaffuserphoto', function() {
 		const userid = $('#stockusersname').val();
@@ -2788,7 +2784,6 @@ $(function() {
 			}
 		});
 	});
-
 });
 
 function addstaffuserassigning() {
@@ -3613,19 +3608,15 @@ function additemtodept() {
 	$("input[name='genitemid']:checked").each(function() {
 		genitemids.push($(this).val());
 	});
-
 	let depid = $("input[name='depid']:checked").val();
-
 	if (genitemids.length === 0) {
 		alert("Please select concern Generics Item (You can select multiple)");
 		return;
 	}
-
 	if (!depid) {
 		alert("Select appropriate Department");
 		return;
 	}
-
 	$.ajax({
 		url: "portal/AddGenitemtoDept",
 		type: "POST",
@@ -3634,7 +3625,6 @@ function additemtodept() {
 			depid: depid
 		},
 		success: function(response) {
-
 			$('.content-wrapper').html(response);
 		},
 		error: function(xhr, status, error) {
@@ -13313,44 +13303,33 @@ $(document)
 
 	    // No properties
 	    if (appropriatetyList.length === 0) {
-
 	        alert("The property list table contains no data.");
-
 	        return false;
 	    }
-
 	    let requestData = {
 	        acadid: acadid,
 	        depid: depid,
 	        iadpid: iadpid,
 	        appropriatetyList: appropriatetyList
 	    };
-
 	    console.log(
 	        "Final Request:",
 	        JSON.stringify(requestData)
 	    );
-
-	    $.ajax({
+	   $.ajax({
 	        type: "POST",
 	        url: "portal/AddSingleQuotationPreparation",
 	        contentType: "application/json; charset=utf-8",
 	        dataType: "html",
 	        data: JSON.stringify(requestData),
-
 	        success: function (data) {
-
 	            $('.content-wrapper').html(data);
-
 	            $('html, body').animate({
 	                scrollTop: $('.content-wrapper').offset().top - 100
 	            }, 400);
 	        },
-
 	        error: function (xhr, status, error) {
-
 	            console.error("AJAX Error:", xhr.responseText);
-
 	            if (xhr.status === 403) {
 	                alert("Security Error: You are not authorized.");
 	            } else {
@@ -13358,7 +13337,6 @@ $(document)
 	            }
 	        }
 	    });
-
 	    return false;
 	}
 
@@ -13521,7 +13499,6 @@ $(document)
 	}
 	
 	$(document).ready(function() {
-
 		$(document).off("click", "#scheduleevents").on("click", "#scheduleevents", function(e) {
 			e.preventDefault();
 			$.ajax({
@@ -13605,11 +13582,8 @@ $(document)
 			    return false;
 			}
 			else {
-			    
-				$('#schetype, #evetit,#eveplace,#startdatevalue,#enddatevalue,#starttime,#endtime,#tgetaudi, #description').removeClass('green-border');
-
+			    $('#schetype, #evetit,#eveplace,#startdatevalue,#enddatevalue,#starttime,#endtime,#tgetaudi, #description').removeClass('green-border');
 				 $.ajax({
-
 				        url: "portal/AddCalendarEvent",
 				        type: "POST",
 				        contentType: "application/json",
@@ -13624,32 +13598,21 @@ $(document)
 				            starttime: starttime,
 				            endtime: endtime,
 				            description: description
-
 				        }),
-
 				        success: function(data) {
-
 				            $('.content-wrapper').html(data);
-
 				            $('html, body').animate({
 				                scrollTop: $('.content-wrapper').offset().top - 100
 				            }, 400);
-
 				        },
-
 				        error: function(xhr, status, error) {
-
 				            if (xhr.status === 403) {
-
 				                alert("Security Error: You are not authorized.");
-
 				            } else {
-
 				                alert("An unexpected error occurred. Please try again.");
 				            }
 				        }
 				    });
-
 				    return true;
 				}
 				}
@@ -13805,13 +13768,10 @@ $(document)
 					            if (xhr.status === 403) {
 					                alert("Security Error: You are not authorized.");
 					            } else {
-					                alert(
-					                    "An unexpected error occurred. Please try again."
-					                );
+					                alert("An unexpected error occurred. Please try again.");
 					            }
 					        }
 					    });
-
 					    return true;
 					}
 
@@ -13839,6 +13799,110 @@ $(document)
 							});
 						}
 	
+						function itemcodegenerator() {
+							$.ajax({
+								url: "portal/UpdateAcademicFileHandler",
+								type: "POST",
+								data: {
+									page: "gencodegenerator",
+								},
+								success: function(result) {
+									$(".content-wrapper").html(result);
+								},
+								error: function(xhr, status, error) {
+									if (xhr.status === 403) {
+										alert("Security Error: You are not authorized.");
+									} else {
+										alert("An unexpected error occurred. Please try again.");
+									}
+								}
+							});
+						}
+						
+						$(function() {
+							$(document).on('change', '.getgenitemphoto', function() {
+								const genitemid = $('#genitemname').val();
+								if (!genitemid) return;
+								$.ajax({
+									url: 'portal/GetGenItemDetailsItmId',
+									type: 'GET',
+									dataType: 'json',
+									data: {
+										getgenitemid: genitemid
+									},
+									success: function(data) {
+										const photo = data[0].photo;
+										$('#photoget1').html(`<img src="GenericItemImageDelivery?file=${photo}"
+													class="item-photo"
+													alt="item photo">`);
+									},
+									error: function() {
+										alert("Failed to load Generic Item Photos");
+									}
+								});
+							});
+						});
+						
+						function addgenitemcode() {
+							
+							let genitemname = $('#genitemname').val();
+							let genitemcode=$('#genitemcode').val();
+							if(!genitemname || genitemname === '0' || genitemname === 'null') {
+								$('#genitemname').addClass('green-border');
+								alert("Select proper Generic Item name");
+								return false;
+								}
+							else if(!genitemcode || genitemcode === '0' || genitemcode === 'null') {
+								$('#genitemcode').addClass('green-border');
+								alert("Enter the proper generic item code");
+								return false;
+								}
+							$.ajax({
+								url: "portal/AddGenitemCode",
+								type: "POST",
+								data: {
+									genitemname: genitemname,
+									genitemcode: genitemcode
+								},
+								success: function(response) {
+									$('.content-wrapper').html(response);
+								},
+								error: function(xhr, status, error) {
+									if (xhr.status === 403) {
+										alert("Security Error: You are not authorized.");
+									} else {
+										alert("An unexpected error occurred. Please try again.");
+									}
+								}
+							});
+						}	
+						
+			function delgenitemcode(id) {
+				if (confirm("Are you sure?, Do you want to delete this?")) {
+					var value = id;
+					$.ajax({
+						url: "portal/DeleteGenItemCode",
+						type: "post",
+						data: "values=" + value,
+						async: false,
+						success: function(data) {
+							$(".content-wrapper").html(data);
+							$('html, body').animate({
+							scrollTop: $el.offset().top - 100
+							}, 400);
+						},
+						error: function(xhr, status, error) {
+							if (xhr.status === 403) {
+								alert("Security Error: You are not authorized.");
+								} else {
+								alert("An unexpected error occurred. Please try again.");
+								}
+							}
+							});
+							}
+						return false;
+						}												
+						
 $(document).ready(function() {
 	$(document).off("click", "#villageortown").on("click", "#villageortown", function(e) {
 		//$("#villageortown").click(function(e){
@@ -14057,11 +14121,9 @@ $(".content-wrapper").html(result);
 
 $(document).ready(function() {
 	$(document).off("click", "#staffcategory").on("click", "#staffcategory", function(e) {
-
 		//$("#staffcategory").click(function(e){
 		e.preventDefault(); // Prevent default link behavior
 		e.stopPropagation();
-
 		$.ajax({
 			url: "JSPFileHandler", // Target the new dispatcher servlet
 			type: "GET", // Use GET for simply loading the page
@@ -14069,7 +14131,6 @@ $(document).ready(function() {
 			success: function(result) {
 				//initializeStatusFieldBehavior();
 				$(".content-wrapper").html(result);
-
 			},
 			error: function(xhr, status, error) {
 				console.error("AJAX Error loading staff category page:", status, error, xhr.responseText);

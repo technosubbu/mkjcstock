@@ -4,6 +4,7 @@ public class GenericItemSettingsBean {
 	
 private String genitemid;
 private String photo;
+private String genitemcode;
 private String genitemname;
 private String description;
 private String filepath;
@@ -67,6 +68,11 @@ public String getCreatedat() {
 public void setCreatedat(String createdat) {
 	this.createdat = createdat;
 }
-
+public String getGenitemcode() {
+	return genitemcode;
+}
+public void setGenitemcode(String genitemcode) {
+	this.genitemcode = genitemcode;
+}
 
 }

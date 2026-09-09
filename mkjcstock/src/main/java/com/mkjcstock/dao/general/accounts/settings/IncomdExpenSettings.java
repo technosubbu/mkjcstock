@@ -596,11 +596,12 @@ public class IncomdExpenSettings extends BaseDAO {
 		IncomExpendSettingsBean createdBean = null;
 		PreparedStatement ps = null;
 		ResultSet rs = null;
-		String sql = "INSERT INTO genitemmodelimages (acadid, depid, qureid, genitemid, gitpid, prosid, invid, "
+		String sql = "INSERT INTO genitemmodelimages (acadid, depid, qureid,"
+				+ " genitemid, gitpid, prosid, invid,"
 				+ " filename, description, status, username, createdat) "
 				+ "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NOW())";
 		try {
-			log.info("IncomExpenSettings : genitemmodelimages insert started");
+			log.info("Income Expense Settings : Generic Item Model Images Insert started");
 			ps = con.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS);
 			ps.setString(1, bb.getAcadid());
 			ps.setString(2, bb.getDepid());

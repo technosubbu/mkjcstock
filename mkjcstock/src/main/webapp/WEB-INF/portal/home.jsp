@@ -537,6 +537,13 @@ rotate(
                 <p>UPLOAD INVOICE</p>
             </a>
         </li>
+        
+        <li class="nav-item" id="invoicuplod">
+            <a href="#" class="nav-link">
+                <i class="far fa-circle nav-icon"></i>
+                <p>ITEM CODE UPDATE</p>
+            </a>
+        </li>
 
         <!-- REPORT -->
         <li class="nav-item">

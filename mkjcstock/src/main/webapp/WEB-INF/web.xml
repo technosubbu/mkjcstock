@@ -2050,5 +2050,39 @@
     <servlet-name>DeleteCalendarEvent</servlet-name>
     <url-pattern>/portal/DeleteCalendarEvent</url-pattern>
   </servlet-mapping> 
+    
+  <servlet>
+    <description></description>
+    <display-name>GetGenItemDetailsItmId</display-name>
+    <servlet-name>GetGenItemDetailsItmId</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.stocksettings.genitem.GetGenItemDetailsItmId</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>GetGenItemDetailsItmId</servlet-name>
+    <url-pattern>/portal/GetGenItemDetailsItmId</url-pattern>
+  </servlet-mapping> 
+    
+  <servlet>
+    <description></description>
+    <display-name>AddGenitemCode</display-name>
+    <servlet-name>AddGenitemCode</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.stocksettings.genitem.AddGenitemCode</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>AddGenitemCode</servlet-name>
+    <url-pattern>/portal/AddGenitemCode</url-pattern>
+  </servlet-mapping> 
+  
+  
+  <servlet>
+    <description></description>
+    <display-name>DeleteGenItemCode</display-name>
+    <servlet-name>DeleteGenItemCode</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.stocksettings.genitem.DeleteGenItemCode</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>DeleteGenItemCode</servlet-name>
+    <url-pattern>/portal/DeleteGenItemCode</url-pattern>
+  </servlet-mapping> 
   
 </web-app>

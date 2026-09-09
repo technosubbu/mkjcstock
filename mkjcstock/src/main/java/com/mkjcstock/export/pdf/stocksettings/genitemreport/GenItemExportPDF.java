@@ -498,7 +498,7 @@ public class GenItemExportPDF {
 
 			float tableWidth = PAGE_WIDTH - leftMargin - rightMargin;
 
-			float[] widths = calculateColumnWidths(tableWidth, new float[] { 1f, 2f, 2f, 2f, 2f, 2f });
+			float[] widths = calculateColumnWidths(tableWidth, new float[] { 1f, 2f, 1f,2f, 2f, 2f, 2f });
 
 			float[] yHolder = new float[] { 320f };
 
@@ -530,6 +530,7 @@ public class GenItemExportPDF {
 						String.valueOf(rowIndex + 1),
 
 						genItemBean.getGenitemname() == null ? "" : genItemBean.getGenitemname(),
+						genItemBean.getGenitemcode() == null ? "" : genItemBean.getGenitemcode(),
 						genItemBean.getDescription() == null ? "" : genItemBean.getDescription(),
 						genItemBean.getStatus() == null ? "" : genItemBean.getStatus(),
 						genItemBean.getUsername() == null ? "" : genItemBean.getUsername(),
@@ -615,7 +616,7 @@ public class GenItemExportPDF {
 	private static void drawDepartmentTableHeader(PDPageContentStream cs, float leftMargin, float y, float rowHeight,
 			float[] widths) throws IOException {
 
-		String[] headers = { "S.No", "Item Name", "Description", "Status","User Name","Created at" };
+		String[] headers = { "S.No", "Item Name","Code", "Description", "Status","User Name","Created at" };
 
 		float x = leftMargin;
 

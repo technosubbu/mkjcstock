@@ -258,9 +258,6 @@ table {
 					<h3 class="card-title">
 						<b>Quotation Preparation</b>
 					</h3>
-
-				
-
 					<div class="card-tools">
 <div class="col" id="adddept">
     <button type="button" class="btn btn-default" onclick="viewprepquotelist()">
@@ -268,16 +265,14 @@ table {
                   </button>
 </div>
 </div>
-
 				</div>
 			</div>
 		</div>
 
 	</div>
 	<div class="row">
-
 		<div class="col-lg-5">
-			<!--    <div class="col-md-6 mx-auto"> -->
+			
 			<div class="card card-secondary" id="billentrycard">
 				<div class="card-header">
 					<h3 class="card-title">Quotation Preparation</h3>
@@ -343,8 +338,6 @@ table {
 							</div>
 						</div>
 
-
-
 						<div class="row">
 							<div class="col-6">
 								<div class="card">
@@ -376,9 +369,21 @@ table {
 													<small class="text-muted d-block"> Generic Item </small>
 													<h6 class="text-primary font-weight-bold mb-2"
 														id="sel-name"></h6>
+													
+													<div class="row">
+													<div class="col-6">
 													<div class="form-group">
-														<small class="text-muted d-block"> Department </small> <span
-															class="badge badge-info" id="sel-code"></span>
+														<small class="text-muted d-block"> Item Code </small> 
+														<span class="badge badge-info" id="sel-code"></span>
+													</div>
+													</div>
+													<div class="col-6">
+													<div class="form-group">
+													<small class="text-muted d-block"> Dep. Code </small> 
+														<span class="badge badge-info" id="dep-code"></span>
+													</div>
+													</div>
+													
 													</div>
 													<input type="hidden" id="hidden-itemid" name="itemid">
 													<input type="hidden" id="hidden-itemcode" name="itemcode">
@@ -500,10 +505,7 @@ table {
 								</div>
 							</div>
 						</div>
-						
-						
-
-					</form>
+				</form>
 				</div>
 				<div class="card-footer justify-content-between">
 				<div class="row">
@@ -512,12 +514,11 @@ table {
 					<input type="button" class="btn btn-success ml-8" value="Add"
 						onclick="addquoteprep()">
 				</div>
-				
-						</div>
 				</div>
-				
-				
+				</div>
+							
 			</div>
+			
 			<div class="card">
 			<div class="card-body">
 			<div class="row">
@@ -525,11 +526,8 @@ table {
 						<div class="card">
 							<div class="card-header">New Property Only (Update purpose)
 										(Specifications)</div>
-
 							<div class="card-body" id="newPropertyContainer">
-										<!-- Properties will be loaded here -->
 							</div>
-
 							</div>
 						</div>
 					</div>
@@ -541,7 +539,6 @@ table {
 				</div>
 				</div>
 			</div>
-			<!-- </div> -->
 		</div>
 
 		<div class="col-lg-7">
@@ -573,7 +570,7 @@ table {
 						<tbody id="tbodyid">
 
 							<%!int x = 1;
-	int row = 0;%>
+								int row = 0;%>
 
 							<%
 							QuotationPreparationService ss1 = new QuotationPreparationService();
@@ -603,30 +600,22 @@ table {
 
 								<td class="text-center text-muted gqty"><%=gbean.getTotalquantity()%>
 								</td>
-
 								<td class="text-center text-dark gprice"><%=gbean.getUnitprice()%>
 								</td>
-
 								<td class="text-center font-weight-bold text-success gamount"><%=gbean.getTotalamount()%>
 								</td>
-
 								<!-- Action -->
 								<td class="text-center align-middle">
-
 									<button class="btn btn-info btn-xxs"
 										id="<%=gbean.getQupreid()%>" onclick="shortupitemdeta(this)">
 										<i class="fas fa-edit"></i>
 									</button>
-
 									<button class="btn btn-dark btn-xxs"
 										id="<%=gbean.getQupreid()%>" onclick="delquoitemprop(this.id)">
 										<i class="fas fa-trash"></i>
 									</button>
-
 								</td>
-
 							</tr>
-
 							<!-- Specification Row -->
 							<tr>
 								<td colspan="6" class="py-1">
@@ -655,10 +644,9 @@ table {
 								<td colspan="7" class="text-center">No Records Found</td>
 							</tr>
 							<%
-}
-%>
+							}
+							%>
 						</tbody>
-
 						<%
 						x = 1;
 						%>
@@ -669,9 +657,7 @@ table {
 					</table>
 				</div>
 				<div class="card-footer bg-light">
-
 					<div class="form-row align-items-end">
-
 						<!-- Quotation Number -->
 						<div class="col-lg-9 col-md-8 col-sm-12">
 							<div class="form-group mb-0">
@@ -685,24 +671,19 @@ table {
 									<%
 									QuotationRegisterService quoteService = new QuotationRegisterService();
 									QuotationRegisterBean qBean = new QuotationRegisterBean();
-
 									List<QuotationRegisterBean> qRBean = quoteService.getAllQuotationNumberlist(qBean);
 									Iterator<QuotationRegisterBean> itrqrb = qRBean.listIterator();
-
 									while (itrqrb.hasNext()) {
 										QuotationRegisterBean sbd = itrqrb.next();
 									%>
-
 									<option value="<%=sbd.getQureid()%>">(<%=sbd.getRoomnumber()%>)
 										<%=sbd.getQuotationno()%> -->
 										<%=sbd.getDepartment()%> -->
 										<%=sbd.getTotalamount()%>
 									</option>
-
 									<%
 									}
 									%>
-
 								</select>
 							</div>
 						</div>
@@ -936,7 +917,7 @@ $(function () {
   var $sku = $('#itemNameInput');
   var $list = $('#autocompleteList');
   var $selected = $('#selected-display');
-  var $selName = $('#sel-name'), $selCode = $('#sel-code'), $selId = $('#sel-id');
+  var $selName = $('#sel-name'), $selCode = $('#sel-code'),$depCode=$('#dep-code'), $selId = $('#sel-id');
   var $hidId = $('#hidden-itemid'), $hidCode = $('#hidden-itemcode');
 
   var items = [], active = -1, timer = null;
@@ -1082,7 +1063,8 @@ $(function () {
 
   // fill text fields
   $selName.text(it.genitemname || '');
-  $selCode.text(it.depcode || '');
+  $selCode.text(it.itemcode || 'NILL');
+  $depCode.text(it.depcode|| 'NILL');
   $selId.text(it.iadpid || '');
   $hidId.val(it.iadpid || '');
   $hidCode.val(it.depcode || '');
@@ -1110,7 +1092,7 @@ $(function () {
 
   function clearSelection(){
     $selected.hide();
-    $selName.text(''); $selCode.text(''); $selId.text('');
+    $selName.text(''); $selCode.text('');$depCode.text(''); $selId.text('');
     $hidId.val(''); $hidCode.val('');
     $('#sel-img').hide().attr('src', '');
   }

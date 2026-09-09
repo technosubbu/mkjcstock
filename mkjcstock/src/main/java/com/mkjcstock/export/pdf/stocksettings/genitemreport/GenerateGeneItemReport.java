@@ -6,7 +6,6 @@ import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.IOException;
@@ -17,7 +16,7 @@ import java.io.OutputStream;
 public class GenerateGeneItemReport extends HttpServlet {
 	private static final long serialVersionUID = 1L;
        
-    public GenerateGeneItemReport() {
+	public GenerateGeneItemReport() {
         super();
     }
 
@@ -25,74 +24,53 @@ public class GenerateGeneItemReport extends HttpServlet {
     protected void doGet(HttpServletRequest request,
                          HttpServletResponse response)
             throws ServletException, IOException {
-
         final ServletContext servletContext =
                 request.getSession().getServletContext();
-
         File tempDirObj =
                 (File) servletContext.getAttribute(
                         "javax.servlet.context.tempdir");
-
         if (tempDirObj == null) {
-            tempDirObj =
-                    new File(System.getProperty("java.io.tmpdir"));
+            tempDirObj =new File(System.getProperty("java.io.tmpdir"));
         }
-
         String imgpath = "WEB-INF/assets/img/mkjcheader.png";
-
         String startDate = request.getParameter("startdate");
         String endDate = request.getParameter("enddate");
-
         String fileName =
                 "Generic_Item_Report_"
                         + System.currentTimeMillis()
                         + ".pdf";
-
         String fullPath =
                 tempDirObj.getAbsolutePath()
                         + File.separator
                         + fileName;
-
         try (InputStream imgStream =
                      getServletContext()
                              .getResourceAsStream(imgpath)) {
-
-            System.out.println("Image Stream = " + imgStream);
-
             if (imgStream == null) {
                 throw new RuntimeException(
                         "Header image not found : " + imgpath);
             }
-
             // CREATE PDF
             GenItemExportPDF.createPDF(
                     fullPath,
                     startDate,
                     endDate,
                     imgStream);
-
             File pdfFile = new File(fullPath);
-
             response.setContentType("application/pdf");
             response.setHeader(
                     "Content-Disposition",
                     "inline; filename=" + fileName);
-
             response.setContentLengthLong(pdfFile.length());
-
             try (FileInputStream fis =
                          new FileInputStream(pdfFile);
-
                  OutputStream os =
                          response.getOutputStream()) {
-
                 byte[] buffer = new byte[8192];
                 int count;
-
                 while ((count = fis.read(buffer)) != -1) {
                     os.write(buffer, 0, count);
                 }
-
                 os.flush();
             }
             // DELETE TEMP FILE
@@ -103,7 +81,6 @@ public class GenerateGeneItemReport extends HttpServlet {
             e.printStackTrace();
         }
     }
-
 	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {        
 		doGet(request, response);
 	}

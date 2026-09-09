@@ -193,8 +193,7 @@ if (getdelmessage !=null) {
     			</select>                   
                       
                       </div>
-                      
-                                         
+                                                          
                       <div class="form-group">
                       <label for="stockusersname">STOCK USERS<span>**</span></label>
                                   			

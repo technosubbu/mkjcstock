@@ -64,7 +64,6 @@ public List<GenericItemSettingsBean> getAllGenericNamelist(GenericItemSettingsBe
 	return bd.getAllGenericNamelist(bbean);
 }
 
-
 public boolean updateGenericItem(GenericItemSettingsBean bb) {
 	boolean updateResult = false;
     try {
@@ -170,6 +169,95 @@ public boolean updateGenItemImage(GenericItemSettingsBean bb) {
     return updateResult;
 }
 
+public List<GenericItemSettingsBean> getEmptyGenericItemlist(GenericItemSettingsBean bbean)
+{
+	return bd.getEmptyGenericItemlist(bbean);
+}
 
+public boolean isGenericItemCodeAvailable(String genericitemname) {
+    
+    if (genericitemname == null || genericitemname.isEmpty() ) {
 
+        log.error("Warning: Attempted to check existence with null or empty Generic Item name."); 
+        return false;
+    }
+    try {
+    	GenericItemSettingsBean b = bd.getGenericItemCode(genericitemname);
+        return b != null; 
+    } catch (Exception e) {
+        log.error("Error: Failed to check base class existence for '" + genericitemname + "': " + e.getMessage());       
+        return false; 
+    }
+}
+
+public boolean createNewGenItmCode(GenericItemSettingsBean bb) {
+	
+	String genitemcode=bb.getGenitemcode();
+	
+	boolean updateResult = false;
+    try {
+    	
+    	if (isGenericItemCodeAvailable(genitemcode)) {
+            log.error("Warning: Generic Item '" + genitemcode + "' already exists.");
+            return updateResult; 
+        }
+    	
+        updateResult = bd.updateGenericItemCode(bb);
+
+        if (updateResult) {
+            log.info("Service layer: Generic Item code details for updated successfully.");
+        } else {
+            log.warn("Service layer: Generic Item with id '" + bb.getGenitemid() + "' not found for update.");
+            log.error("Generic Item with ID " + bb.getGenitemid() + " not found for update.");
+        }
+    } catch (DatabaseConnectionException e) {
+        log.error("Service layer: DAO error occurred for Generic Item name " + bb.getGenitemid(), e);
+        Throwable cause = e.getCause();
+        if (cause instanceof SQLException) {
+            SQLException sqlEx = (SQLException) cause;
+            if (sqlEx.getSQLState() != null && sqlEx.getSQLState().startsWith("23")) {
+                // Integrity constraint violation (e.g. duplicate entry)
+                log.warn("Duplicate entry for Generic Item code: " + bb.getGenitemid(), sqlEx);
+                log.error("A Generic Item code with this unique detail already exists. Please check your input.", sqlEx);
+            } else {
+                log.error("A SQL error occurred during Generic Item code update.", sqlEx);
+            }
+        } else {
+            log.error("An internal application error occurred during Generic Item code update.", e);
+        }
+    } catch (Exception ex) {
+        log.error("Unexpected error in service while updating Generic Item code for class id: " + bb.getGenitemid(), ex);
+    }
+    return updateResult;
+}
+
+public boolean deleteNewGenItmCode(GenericItemSettingsBean bb) {
+	boolean updateResult = false;
+    try {
+    	updateResult = bd.deleteNewGenItmCode(bb);
+        if (updateResult) {
+            log.info("Service layer: Generic Item code details for deleted successfully.");
+        } else {
+            log.warn("Service layer: Generic Item with id '" + bb.getGenitemid() + "' not found for deletion.");
+            log.error("Generic Item with ID " + bb.getGenitemid() + " not found for deletion.");
+        }
+    } catch (DatabaseConnectionException e) {
+        log.error("Service layer: DAO error occurred for deletion Generic Item " + bb.getGenitemid(), e);
+        Throwable cause = e.getCause();
+        if (cause instanceof SQLException) {
+            SQLException sqlEx = (SQLException) cause;
+            if (sqlEx.getSQLState() != null && sqlEx.getSQLState().startsWith("23")) {
+                // Integrity constraint violation (e.g. duplicate entry)
+                log.warn("Duplicate entry for Generic Item code: " + bb.getGenitemid(), sqlEx);
+            } else {
+                log.error("A SQL error occurred during Generic Item code deletion.", sqlEx);
+            }
+        } else {
+            log.error("An internal application error occurred during Generic Item code deletion.", e);
+        }
+    } catch (Exception ex) {
+        log.error("Unexpected error in service while deleting Generic Item code for class id: " + bb.getGenitemid(), ex);
+    }
+    return updateResult;
+}
 }

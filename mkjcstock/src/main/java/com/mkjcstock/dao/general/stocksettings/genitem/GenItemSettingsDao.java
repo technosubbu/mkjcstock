@@ -87,7 +87,7 @@ public class GenItemSettingsDao {
 	public List<GenericItemSettingsBean> getAllGenericNamelist(GenericItemSettingsBean bb) {
 
 		List<GenericItemSettingsBean> baseClasses = new ArrayList<>();
-		StringBuilder sqlBuilder = new StringBuilder("select genitemid,genitem,description,"
+		StringBuilder sqlBuilder = new StringBuilder("select genitemid,genitem,description,itemcode,"
 				+ "status,photo,username,createdat from genericitem");
 		List<String> conditions = new ArrayList<>();
 		List<Object> parameters = new ArrayList<>();
@@ -106,9 +106,7 @@ public class GenItemSettingsDao {
 				conditions.add("status = ?");
 				parameters.add(bb.getStatus());
 			}
-
 		}
-
 		if (!conditions.isEmpty()) {
 			sqlBuilder.append(" where ").append(String.join(" and ", conditions));
 			// System.out.println("Final SQL: " + sqlBuilder.toString());
@@ -126,6 +124,7 @@ public class GenItemSettingsDao {
 					GenericItemSettingsBean currentBb = new GenericItemSettingsBean();
 					currentBb.setGenitemid(rs.getString("genitemid"));
 					currentBb.setGenitemname(rs.getString("genitem"));
+					currentBb.setGenitemcode(rs.getString("itemcode"));
 					currentBb.setDescription(rs.getString("description"));
 					currentBb.setStatus(rs.getString("status"));
 					currentBb.setPhoto(rs.getString("photo"));
@@ -284,5 +283,151 @@ public class GenItemSettingsDao {
 		return updateSuccessfulm;
 		}
 	
+	public List<GenericItemSettingsBean> getEmptyGenericItemlist(GenericItemSettingsBean bb) {
+
+		List<GenericItemSettingsBean> baseClasses = new ArrayList<>();
+		StringBuilder sqlBuilder = new StringBuilder("select genitemid,genitem from genericitem where itemcode is null");
+		List<String> conditions = new ArrayList<>();
+		List<Object> parameters = new ArrayList<>();
+
+		if (bb != null) {
+			if (bb.getGenitemid() != null && !bb.getGenitemid().isEmpty()) {
+				conditions.add("genitemid = ?");
+				parameters.add(bb.getGenitemid());
+			}
+			if (bb.getGenitemname() != null && !bb.getGenitemname().isEmpty()) {
+				conditions.add("genitem = ?");
+				parameters.add(bb.getGenitemname());
+			}
+
+			if (bb.getStatus() != null && !bb.getStatus().isEmpty()) {
+				conditions.add("status = ?");
+				parameters.add(bb.getStatus());
+			}
+
+		}
+
+		if (!conditions.isEmpty()) {
+			sqlBuilder.append(" where ").append(String.join(" and ", conditions));
+			// System.out.println("Final SQL: " + sqlBuilder.toString());
+			// System.out.println("Parameters: " + parameters);
+		}
+
+		try (Connection cn = new DBConnection().getconnection();
+				PreparedStatement s = cn.prepareStatement(sqlBuilder.toString())) {
+		for (int i = 0; i < parameters.size(); i++) {
+				s.setObject(i + 1, parameters.get(i));
+			}
+			try (ResultSet rs = s.executeQuery()) {
+				while (rs.next()) {
+					GenericItemSettingsBean currentBb = new GenericItemSettingsBean();
+					currentBb.setGenitemid(rs.getString("genitemid"));
+					currentBb.setGenitemname(rs.getString("genitem"));
+				baseClasses.add(currentBb);
+				}
+			}
+		} catch (SQLException e) {
+			log.error("Error retrieving Generic Item with complete list(filter applied): " + e.getMessage());
+		}
+		return baseClasses;
+	}
+
+	public GenericItemSettingsBean getGenericItemCode(String genitemcode) {
+		GenericItemSettingsBean bbean = null;
+		try (Connection c = new DBConnection().getconnection();
+				PreparedStatement ps = c
+						.prepareStatement("select genitemid,genitem from genericitem where itemcode=? ")) {
+			ps.setString(1, genitemcode);
+			try (ResultSet rs = ps.executeQuery()) {
+				if (rs.next()) {
+					bbean = new GenericItemSettingsBean();
+					bbean.setGenitemname(rs.getString("genitem"));
+				}
+			}
+		} catch (SQLException e) {
+			log.error("Database error during Generic Name retrieval for '" + genitemcode + "': " + e);
+		}
+		return bbean;
+	}
 	
+public boolean updateGenericItemCode(GenericItemSettingsBean cb) {
+		
+		Connection c = null;
+		PreparedStatement ps = null;
+		boolean updateSuccessfulm = false;
+		String genitemid = cb.getGenitemid();
+		GenericItemSettingsBean sbean = null;
+		try {
+			sbean = new GenericItemSettingsBean();
+			c = new DBConnection().getconnection();
+			ps = c.prepareStatement("update genericitem set itemcode=? where genitemid=?");
+			c.setAutoCommit(false);
+			ps.setString(1, cb.getGenitemcode());
+			ps.setString(2, genitemid);
+
+			int rowsAffected = ps.executeUpdate();
+			if (rowsAffected > 0) {
+				updateSuccessfulm = true;
+				c.commit();
+				sbean.setGenitemid(cb.getGenitemid());
+			} else {
+				c.rollback();
+				updateSuccessfulm = false;
+			}
+		} catch (SQLException e) {
+			log.error("SQL Error during update Generic Item code details Item id: " + genitemid, e);
+			try {
+				if (c != null && !c.isClosed()) {
+					log.info("Attempting rollback for updating Generic Item code details: " + genitemid);
+					c.rollback();
+				}
+			} catch (SQLException rollbackEx) {
+				log.error("Error during rollback for updating Generic Item code details: " + genitemid, rollbackEx);
+			}
+			throw new DatabaseConnectionException(
+					"Database error occurred while updating Generic Item code details for ID: " + genitemid, e);
+		} finally {
+			new DBConnection().closeConnection(c);
+		}
+		return updateSuccessfulm;
+	}
+
+public boolean deleteNewGenItmCode(GenericItemSettingsBean cb) {
+	Connection c = null;
+	PreparedStatement ps = null;
+	boolean updateSuccessfulm = false;
+	String genitemid = cb.getGenitemid();
+	GenericItemSettingsBean sbean = null;
+	try {
+		sbean = new GenericItemSettingsBean();
+		c = new DBConnection().getconnection();
+		ps = c.prepareStatement("update genericitem set itemcode = null where genitemid=?");
+		c.setAutoCommit(false);
+		ps.setString(1, genitemid);
+		int rowsAffected = ps.executeUpdate();
+		if (rowsAffected > 0) {
+			updateSuccessfulm = true;
+			c.commit();
+			sbean.setGenitemid(cb.getGenitemid());
+		} else {
+			c.rollback();
+			updateSuccessfulm = false;
+		}
+	} catch (SQLException e) {
+		log.error("SQL Error during Delete Generic Item code details Item id: " + genitemid, e);
+		try {
+			if (c != null && !c.isClosed()) {
+				log.info("Attempting rollback for Delete Generic Item code details: " + genitemid);
+				c.rollback();
+			}
+		} catch (SQLException rollbackEx) {
+			log.error("Error during rollback for Delete Generic Item code details: " + genitemid, rollbackEx);
+		}
+		throw new DatabaseConnectionException(
+				"Database error occurred while Delete Generic Item code details for ID: " + genitemid, e);
+	} finally {
+		new DBConnection().closeConnection(c);
+	}
+	return updateSuccessfulm;
+}
 }

@@ -12,8 +12,14 @@ private String username;
 private String description;
 private String status;
 private String photo;
+private String itemcode;
 
-
+public String getItemcode() {
+	return itemcode;
+}
+public void setItemcode(String itemcode) {
+	this.itemcode = itemcode;
+}
 public String getIadpid() {
 	return iadpid;
 }

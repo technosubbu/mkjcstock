@@ -844,14 +844,13 @@ public class IncomdExpenSettings extends BaseDAO {
 	}
 	
 	public List<IncomExpendSettingsBean> getGenItemModelImagesList(Connection con, IncomExpendSettingsBean bb) {
-	    
-	    
+	    	    
 	    PreparedStatement ps = null;
 	    ResultSet rs = null;
 	    List<IncomExpendSettingsBean> list = new ArrayList<>();
 	    
 	    StringBuilder sqlBuilder = new StringBuilder("SELECT gim.itmmdlimgid, gim.qureid, gim.filename, gim.description, "
-	            + "gim.status, gim.username, gim.createdat, gi.genitem, gip.propertyname, "
+	            + "gim.status, gim.username, gim.createdat, gi.genitem, gip.propertyname,gim.itemcode, "
 	            + "brand_gip.propertyname AS brand_property, brand_vip.propvalue AS brand_value "
 	            + "FROM genitemmodelimages gim INNER JOIN genericitem gi ON gi.genitemid = gim.genitemid "
 	            + "INNER JOIN genericitemproperties gip ON gip.gitpid = gim.gitpid "
@@ -875,6 +874,11 @@ public class IncomdExpenSettings extends BaseDAO {
 	            conditions.add("gim.qureid = ?");
 	            parameters.add(bb.getQureid());
 	        }
+	        if (bb.getGenitemid() != null && !bb.getGenitemid().trim().isEmpty()) {
+	            conditions.add("gi.genitemid = ?");
+	            parameters.add(bb.getGenitemid());
+	        }
+	        
 	    }
 	    if (!conditions.isEmpty()) {
 	        sqlBuilder.append(" WHERE ");
@@ -894,7 +898,7 @@ public class IncomdExpenSettings extends BaseDAO {
 	            bean.setGenitemname(rs.getString("genitem"));
 	            bean.setBrandname(rs.getString("brand_property")); 
 	            bean.setBrandvalue(rs.getString("brand_value"));   
-	            
+	            bean.setItemcode(rs.getString("gim.itemcode"));
 	            list.add(bean);
 	        }
 	    } catch (SQLException e) {
@@ -916,7 +920,7 @@ public List<IncomExpendSettingsBean> getGenItemSpecModelImagesList(Connection co
 	    StringBuilder sqlBuilder = new StringBuilder(
 	    	    "SELECT " +
 	    	    "    gim.itmpropmdlimgid, " +
-	    	    "    vip.qureid, " +
+	    	    "    vip.qureid, gim.itemcode," +
 	    	    "    gim.filename, " +
 	    	    "    gim.description, " +
 	    	    "    gim.status, " +
@@ -958,6 +962,14 @@ public List<IncomExpendSettingsBean> getGenItemSpecModelImagesList(Connection co
 	            conditions.add("gim.qureid = ?");
 	            parameters.add(bb.getQureid());
 	        }
+	        if (bb.getGenitemid() != null && !bb.getGenitemid().trim().isEmpty()) {
+	            conditions.add("vip.genitemid = ?");
+	            parameters.add(bb.getGenitemid());
+	        }
+	        if (bb.getGitpid() != null && !bb.getGitpid().trim().isEmpty()) {
+	            conditions.add("vip.gitpid = ?");
+	            parameters.add(bb.getGitpid());
+	        }
 	    }
 	    if (!conditions.isEmpty()) {
 	        sqlBuilder.append(" WHERE ");
@@ -976,6 +988,7 @@ public List<IncomExpendSettingsBean> getGenItemSpecModelImagesList(Connection co
 	            bean.setGenitemname(rs.getString("genitem"));
 	            bean.setBrandname(rs.getString("gip.propertyname")); 
 	            bean.setBrandvalue(rs.getString("property_value"));
+	            bean.setItemcode(rs.getString("gim.itemcode"));
 	            list.add(bean);
 	        }
 	    } catch (SQLException e) {
@@ -1122,6 +1135,587 @@ public List<IncomExpendSettingsBean> getGenItemSpecModelImagesList(Connection co
 	        );
 	        throw e;
 	    } finally {
+	        close(ps);
+	    }
+	}
+	
+	public String updateDiffItemCode(Connection con, IncomExpendSettingsBean beanValue) {
+
+	    PreparedStatement ps = null;
+	    ResultSet rs = null;
+
+	    String propId = null;
+
+	    try {
+	        if (beanValue == null) {
+	            return "INVALID_REQUEST";
+	        }
+
+	        propId = beanValue.getItmmdlimgid();
+	        String pageItemCode = beanValue.getItemcode();
+
+	        log.debug("Starting item code validation. itmmdlimgid: {}, pageItemCode: {}",
+	                propId, pageItemCode);
+
+	        /*
+	         * 1. Get genitemid, filename and existing itemcode
+	         *    from genitemmodelimages
+	         *
+	         * 2. Get itemcode from genericitem
+	         */
+	        String selectQuery =
+	                "SELECT gim.genitemid, " +
+	                "       gim.filename, " +
+	                "       gim.itemcode AS image_itemcode, " +
+	                "       gi.itemcode AS generic_itemcode " +
+	                "FROM genitemmodelimages gim " +
+	                "LEFT JOIN genericitem gi ON gim.genitemid = gi.genitemid " +
+	                "WHERE gim.itmmdlimgid = ?";
+
+	        ps = con.prepareStatement(selectQuery);
+	        ps.setString(1, propId);
+
+	        rs = ps.executeQuery();
+
+	        if (!rs.next()) {
+	            log.warn("No genitemmodelimages record found for itmmdlimgid: {}", propId);
+	            return "RECORD_NOT_FOUND";
+	        }
+
+	        int genitemId = rs.getInt("genitemid");
+	        String filename = rs.getString("filename");
+	        String genericItemCode = rs.getString("generic_itemcode");
+
+	        log.debug(
+	                "Validation data - itmmdlimgid: {}, genitemid: {}, filename: {}, genericItemCode: {}",
+	                propId, genitemId, filename, genericItemCode
+	        );
+
+	        /*
+	         * 3. Check genericitem.itemcode
+	         */
+	        if (genericItemCode == null || genericItemCode.trim().isEmpty()) {
+
+	            log.warn(
+	                    "Generic item code is not available. Update rejected. itmmdlimgid: {}, genitemid: {}",
+	                    propId, genitemId
+	            );
+
+	            return "GENERIC_ITEM_CODE_NOT_AVAILABLE";
+	        }
+
+	        /*
+	         * 4. Check filename
+	         */
+	        if (filename == null || filename.trim().isEmpty()) {
+
+	            log.warn(
+	                    "Filename is not available. Update rejected. itmmdlimgid: {}, genitemid: {}",
+	                    propId, genitemId
+	            );
+
+	            return "FILENAME_NOT_AVAILABLE";
+	        }
+
+	        /*
+	         * 5. Check page item code
+	         */
+	        if (pageItemCode == null || pageItemCode.trim().isEmpty()) {
+
+	            log.warn(
+	                    "Page item code is empty. Update rejected. itmmdlimgid: {}",
+	                    propId
+	            );
+
+	            return "ITEM_CODE_NOT_AVAILABLE";
+	        }
+
+	        /*
+	         * 6. Compare first five characters
+	         */
+	        String genericPrefix = genericItemCode.trim().toUpperCase();
+	        String pagePrefix = pageItemCode.trim().toUpperCase();
+
+	        if (genericPrefix.length() < 5 || pagePrefix.length() < 5) {
+
+	            log.warn(
+	                    "Item code is shorter than 5 characters. genericItemCode: {}, pageItemCode: {}, itmmdlimgid: {}",
+	                    genericItemCode, pageItemCode, propId
+	            );
+
+	            return "ITEM_CODE_INVALID";
+	        }
+
+	        genericPrefix = genericPrefix.substring(0, 5);
+	        pagePrefix = pagePrefix.substring(0, 5);
+
+	        log.debug(
+	                "Comparing item code prefixes. Generic: {}, Page: {}",
+	                genericPrefix, pagePrefix
+	        );
+
+	        if (!genericPrefix.equals(pagePrefix)) {
+
+	            log.warn(
+	                    "Item code prefix mismatch. Generic prefix: {}, Page prefix: {}, itmmdlimgid: {}",
+	                    genericPrefix, pagePrefix, propId
+	            );
+
+	            return "ITEM_CODE_PREFIX_MISMATCH";
+	        }
+
+	        /*
+	         * 7. Validation passed - perform update
+	         */
+	        close(rs);
+	        rs = null;
+
+	        close(ps);
+	        ps = null;
+
+	        String updateQuery =
+	                "UPDATE genitemmodelimages " +
+	                "SET itemcode = ? " +
+	                "WHERE itmmdlimgid = ?";
+
+	        ps = con.prepareStatement(updateQuery);
+
+	        ps.setString(1, pageItemCode.trim());
+	        ps.setString(2, propId);
+
+	        int count = ps.executeUpdate();
+
+	        if (count > 0) {
+
+	            log.info(
+	                    "Item code updated successfully. itmmdlimgid: {}, rows modified: {}",
+	                    propId, count
+	            );
+
+	            return "SUCCESS";
+	        }
+
+	        log.warn(
+	                "No rows updated for itmmdlimgid: {}",
+	                propId
+	        );
+
+	        return "FAILED_TO_UPDATE";
+
+	    } catch (Exception e) {
+
+	        log.error(
+	                "Error while validating/updating item code. itmmdlimgid: {}",
+	                propId, e
+	        );
+
+	        return "SYSTEM_ERROR";
+
+	    } finally {
+	        close(rs);
+	        close(ps);
+	    }
+	}
+
+	public String deleteGenItemModelItemCode(
+	        Connection con,
+	        IncomExpendSettingsBean beanValue) {
+
+	    PreparedStatement ps = null;
+	    ResultSet rs = null;
+
+	    String propId = null;
+
+	    try {
+
+	        if (beanValue == null) {
+	            return "INVALID_REQUEST";
+	        }
+
+	        propId = beanValue.getItmmdlimgid();
+
+	        if (propId == null || propId.trim().isEmpty()) {
+	            return "INVALID_REQUEST";
+	        }
+
+	        /*
+	         * First check whether the record exists
+	         * and whether itemcode is already empty.
+	         */
+	        String selectQuery =
+	                "SELECT itemcode " +
+	                "FROM genitemmodelimages " +
+	                "WHERE itmmdlimgid = ?";
+
+	        ps = con.prepareStatement(selectQuery);
+	        ps.setString(1, propId);
+
+	        rs = ps.executeQuery();
+
+	        if (!rs.next()) {
+
+	            log.warn(
+	                    "No genitemmodelimages record found. itmmdlimgid: {}",
+	                    propId
+	            );
+
+	            return "RECORD_NOT_FOUND";
+	        }
+
+	        String itemCode = rs.getString("itemcode");
+
+	        if (itemCode == null || itemCode.trim().isEmpty()) {
+
+	            log.warn(
+	                    "Item code is already empty. itmmdlimgid: {}",
+	                    propId
+	            );
+
+	            return "ITEM_CODE_EMPTY";
+	        }
+
+	        close(rs);
+	        rs = null;
+
+	        close(ps);
+	        ps = null;
+
+	        /*
+	         * Clear only itemcode.
+	         * The genitemmodelimages record remains.
+	         */
+	        String deleteQuery =
+	                "UPDATE genitemmodelimages " +
+	                "SET itemcode = NULL " +
+	                "WHERE itmmdlimgid = ?";
+
+	        ps = con.prepareStatement(deleteQuery);
+
+	        ps.setString(1, propId);
+
+	        int count = ps.executeUpdate();
+
+	        if (count > 0) {
+
+	            log.info(
+	                    "Item code deleted successfully. itmmdlimgid: {}, rows modified: {}",
+	                    propId,
+	                    count
+	            );
+
+	            return "SUCCESS";
+	        }
+
+	        log.warn(
+	                "No rows modified while deleting item code. itmmdlimgid: {}",
+	                propId
+	        );
+
+	        return "FAILED_TO_DELETE";
+
+	    } catch (Exception e) {
+
+	        log.error(
+	                "Error while deleting item code. itmmdlimgid: {}",
+	                propId,
+	                e
+	        );
+
+	        return "SYSTEM_ERROR";
+
+	    } finally {
+
+	        close(rs);
+	        close(ps);
+	    }
+	}
+
+	public String updateDiffItemSpecCode(Connection con, IncomExpendSettingsBean beanValue) {
+
+	    PreparedStatement ps = null;
+	    ResultSet rs = null;
+
+	    String propId = null;
+
+	    try {
+	        if (beanValue == null) {
+	            return "INVALID_REQUEST";
+	        }
+
+	        propId = beanValue.getItmpropmdlimgid();
+	        String pageItemCode = beanValue.getItemcode();
+
+	        log.debug("Starting item code validation. itmmdlimgid: {}, pageItemCode: {}",
+	                propId, pageItemCode);
+
+	        /*
+	         * 1. Get genitemid, filename and existing itemcode
+	         *    from genitemmodelimages
+	         *
+	         * 2. Get itemcode from genericitem
+	         */
+	        String selectQuery =
+	                "SELECT gim.genitemid,gim.gitpid, " +
+	                "       gim.filename, " +
+	                "       gim.itemcode AS image_itemcode, " +
+	                "       gi.itemcode AS generic_itemcode " +
+	                "FROM genitemspecmodelimages gim " +
+	                "LEFT JOIN genericitem gi ON gim.genitemid = gi.genitemid " +
+	                "WHERE gim.itmpropmdlimgid = ?";
+
+	        ps = con.prepareStatement(selectQuery);
+	        ps.setString(1, propId);
+
+	        rs = ps.executeQuery();
+
+	        if (!rs.next()) {
+	            log.warn("No genitemmodelimages record found for itmpropmdlimgid: {}", propId);
+	            return "RECORD_NOT_FOUND";
+	        }
+
+	        int genitemId = rs.getInt("genitemid");
+	        String filename = rs.getString("filename");
+	        String genericItemCode = rs.getString("generic_itemcode");
+
+	        log.debug(
+	                "Validation data - itmpropmdlimgid: {}, genitemid: {}, filename: {}, genericItemCode: {}",
+	                propId, genitemId, filename, genericItemCode
+	        );
+
+	        /*
+	         * 3. Check genericitem.itemcode
+	         */
+	        if (genericItemCode == null || genericItemCode.trim().isEmpty()) {
+
+	            log.warn(
+	                    "Generic item code is not available. Update rejected. itmpropmdlimgid: {}, genitemid: {}",
+	                    propId, genitemId
+	            );
+
+	            return "GENERIC_ITEM_CODE_NOT_AVAILABLE";
+	        }
+
+	        /*
+	         * 4. Check filename
+	         */
+	        if (filename == null || filename.trim().isEmpty()) {
+
+	            log.warn(
+	                    "Filename is not available. Update rejected. itmpropmdlimgid: {}, genitemid: {}",
+	                    propId, genitemId
+	            );
+
+	            return "FILENAME_NOT_AVAILABLE";
+	        }
+
+	        /*
+	         * 5. Check page item code
+	         */
+	        if (pageItemCode == null || pageItemCode.trim().isEmpty()) {
+
+	            log.warn(
+	                    "Page item code is empty. Update rejected. itmpropmdlimgid: {}",
+	                    propId
+	            );
+
+	            return "ITEM_CODE_NOT_AVAILABLE";
+	        }
+
+	        /*
+	         * 6. Compare first five characters
+	         */
+	        String genericPrefix = genericItemCode.trim().toUpperCase();
+	        String pagePrefix = pageItemCode.trim().toUpperCase();
+
+	        if (genericPrefix.length() < 5 || pagePrefix.length() < 5) {
+
+	            log.warn(
+	                    "Item code is shorter than 5 characters. genericItemCode: {}, pageItemCode: {}, itmmdlimgid: {}",
+	                    genericItemCode, pageItemCode, propId
+	            );
+
+	            return "ITEM_CODE_INVALID";
+	        }
+
+	        genericPrefix = genericPrefix.substring(0, 5);
+	        pagePrefix = pagePrefix.substring(0, 5);
+
+	        log.debug(
+	                "Comparing item code prefixes. Generic: {}, Page: {}",
+	                genericPrefix, pagePrefix
+	        );
+
+	        if (!genericPrefix.equals(pagePrefix)) {
+
+	            log.warn(
+	                    "Item code prefix mismatch. Generic prefix: {}, Page prefix: {}, itmmdlimgid: {}",
+	                    genericPrefix, pagePrefix, propId
+	            );
+
+	            return "ITEM_CODE_PREFIX_MISMATCH";
+	        }
+
+	        /*
+	         * 7. Validation passed - perform update
+	         */
+	        close(rs);
+	        rs = null;
+
+	        close(ps);
+	        ps = null;
+
+	        String updateQuery =
+	                "UPDATE genitemspecmodelimages " +
+	                "SET itemcode = ? " +
+	                "WHERE itmpropmdlimgid = ?";
+
+	        ps = con.prepareStatement(updateQuery);
+
+	        ps.setString(1, pageItemCode.trim());
+	        ps.setString(2, propId);
+
+	        int count = ps.executeUpdate();
+
+	        if (count > 0) {
+
+	            log.info(
+	                    "Item code updated successfully. itmpropmdlimgid: {}, rows modified: {}",
+	                    propId, count
+	            );
+
+	            return "SUCCESS";
+	        }
+
+	        log.warn(
+	                propId
+	        );
+
+	        return "FAILED_TO_UPDATE";
+
+	    } catch (Exception e) {
+
+	        log.error(
+	                "Error while validating/updating item code. itmpropmdlimgid: {}",
+	                propId, e
+	        );
+
+	        return "SYSTEM_ERROR";
+
+	    } finally {
+	        close(rs);
+	        close(ps);
+	    }
+	}
+	
+	public String deleteGenItemSpecModelItemCode(
+	        Connection con,
+	        IncomExpendSettingsBean beanValue) {
+
+	    PreparedStatement ps = null;
+	    ResultSet rs = null;
+
+	    String propId = null;
+
+	    try {
+
+	        if (beanValue == null) {
+	            return "INVALID_REQUEST";
+	        }
+
+	        propId = beanValue.getItmpropmdlimgid();
+
+	        if (propId == null || propId.trim().isEmpty()) {
+	            return "INVALID_REQUEST";
+	        }
+
+	        /*
+	         * First check whether the record exists
+	         * and whether itemcode is already empty.
+	         */
+	        String selectQuery =
+	                "SELECT itemcode " +
+	                "FROM genitemspecmodelimages " +
+	                "WHERE itmpropmdlimgid = ?";
+
+	        ps = con.prepareStatement(selectQuery);
+	        ps.setString(1, propId);
+
+	        rs = ps.executeQuery();
+
+	        if (!rs.next()) {
+
+	            log.warn(
+	                    "No genitemspecmodelimages record found. itmpropmdlimgid: {}",
+	                    propId
+	            );
+
+	            return "RECORD_NOT_FOUND";
+	        }
+
+	        String itemCode = rs.getString("itemcode");
+
+	        if (itemCode == null || itemCode.trim().isEmpty()) {
+
+	            log.warn(
+	                    "Item code is already empty. itmmdlimgid: {}",
+	                    propId
+	            );
+
+	            return "ITEM_CODE_EMPTY";
+	        }
+
+	        close(rs);
+	        rs = null;
+
+	        close(ps);
+	        ps = null;
+
+	        /*
+	         * Clear only itemcode.
+	         * The genitemmodelimages record remains.
+	         */
+	        String deleteQuery =
+	                "UPDATE genitemspecmodelimages " +
+	                "SET itemcode = NULL " +
+	                "WHERE itmpropmdlimgid = ?";
+
+	        ps = con.prepareStatement(deleteQuery);
+
+	        ps.setString(1, propId);
+
+	        int count = ps.executeUpdate();
+
+	        if (count > 0) {
+
+	            log.info(
+	                    "Item code deleted successfully. itmpropmdlimgid: {}, rows modified: {}",
+	                    propId,
+	                    count
+	            );
+
+	            return "SUCCESS";
+	        }
+
+	        log.warn(
+	                "No rows modified while deleting item code. itmpropmdlimgid: {}",
+	                propId
+	        );
+
+	        return "FAILED_TO_DELETE";
+
+	    } catch (Exception e) {
+
+	        log.error(
+	                "Error while deleting item code. itmpropmdlimgid: {}",
+	                propId,
+	                e
+	        );
+
+	        return "SYSTEM_ERROR";
+
+	    } finally {
+
+	        close(rs);
 	        close(ps);
 	    }
 	}

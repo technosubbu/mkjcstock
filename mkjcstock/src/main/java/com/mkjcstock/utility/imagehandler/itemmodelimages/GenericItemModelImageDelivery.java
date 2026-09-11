@@ -33,16 +33,13 @@ public class GenericItemModelImageDelivery extends HttpServlet {
             response.sendError(HttpServletResponse.SC_BAD_REQUEST, "Invalid file name specified.");
             return;
         }
-
         File imageFile = new File(IMAGE_BASE_DIRECTORY, requestedFileName);
-
         if (!imageFile.exists() || !imageFile.isFile()) {
             // Log this error on the server for debugging
             System.err.println("ImageViewServlet: File not found or is not a file - " + imageFile.getAbsolutePath());
             response.sendError(HttpServletResponse.SC_NOT_FOUND, "Image not found: " + requestedFileName);
             return;
         }
-
         // Determine content type (MIME type)
         String contentType = URLConnection.guessContentTypeFromName(imageFile.getName());
         if (contentType == null) {

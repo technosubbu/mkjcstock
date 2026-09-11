@@ -530,7 +530,6 @@ rotate(
 
     <ul class="nav nav-treeview">
 
-        <!-- UPLOAD INVOICE -->
         <li class="nav-item" id="invoicuplod">
             <a href="#" class="nav-link">
                 <i class="far fa-circle nav-icon"></i>
@@ -538,10 +537,17 @@ rotate(
             </a>
         </li>
         
-        <li class="nav-item" id="invoicuplod">
+        <li class="nav-item" id="itemcodeupdate">
             <a href="#" class="nav-link">
                 <i class="far fa-circle nav-icon"></i>
-                <p>ITEM CODE UPDATE</p>
+                <p>ADD GENERAL ITEM CODE – DIFFERENT MODELS </p>
+            </a>
+        </li>
+        
+        <li class="nav-item" id="itemcodespec">
+            <a href="#" class="nav-link">
+                <i class="far fa-circle nav-icon"></i>
+                <p>ADD GENERAL ITEM SPEC. CODE - DIFFERENT MODELS</p>
             </a>
         </li>
 

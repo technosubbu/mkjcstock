@@ -38,11 +38,11 @@ public class ItemModelImageDetails extends HttpServlet {
             String qureid = request.getParameter("getqureid");
             
             IncomExpendSettingsBean bbean = new IncomExpendSettingsBean();
+            
             bbean.setDepid(getdepid);
             bbean.setAcadid(getacadeid);
             bbean.setQureid(qureid);
-            
-            
+                       
             List<IncomExpendSettingsBean> listvalue = service.getGenItemModelImagesList(bbean);
             String jsonOutput = gson.toJson(listvalue); 
             

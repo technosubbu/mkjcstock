@@ -11,6 +11,8 @@ private String filepath;
 private String filename;
 private String username;
 private String createdat;
+private String itemcode;
+private String gitpid;
 
 public String getUsername() {
 	return username;
@@ -73,6 +75,18 @@ public String getGenitemcode() {
 }
 public void setGenitemcode(String genitemcode) {
 	this.genitemcode = genitemcode;
+}
+public String getItemcode() {
+	return itemcode;
+}
+public void setItemcode(String itemcode) {
+	this.itemcode = itemcode;
+}
+public String getGitpid() {
+	return gitpid;
+}
+public void setGitpid(String gitpid) {
+	this.gitpid = gitpid;
 }
 
 }

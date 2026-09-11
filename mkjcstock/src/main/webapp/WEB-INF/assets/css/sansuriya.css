@@ -263,4 +263,17 @@ input.highlight, input.form-control.highlight, input.form-control[readonly].high
   background: #a8a8a8; 
 }
 
+.main-sidebar .nav-sidebar .nav-link {
+    display: flex;
+    align-items: flex-start;
+    white-space: normal !important;
+}
+
+.main-sidebar .nav-sidebar .nav-link p {
+    flex: 1;
+    margin: 0;
+    white-space: normal !important;
+    overflow-wrap: anywhere;
+    line-height: 1.3;
+}
 

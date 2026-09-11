@@ -239,8 +239,7 @@ if (getdelmessage !=null) {
                       
                       <td title=<%=sb.getDescription() %>> <%=sb.getGenitemname() %> </td>
                       <td class="pop">
-				
-                <img src=${pageContext.request.contextPath}/GenericItemImageDelivery?file=<%=sb.getPhoto() %> 
+				<img src=${pageContext.request.contextPath}/GenericItemImageDelivery?file=<%=sb.getPhoto() %> 
                 id="<%=sb.getGenitemid()%>" alt="Photo Not Available" title="Generic Item Photo" 
                      width="150px" height="80px"> 
                    	</td>

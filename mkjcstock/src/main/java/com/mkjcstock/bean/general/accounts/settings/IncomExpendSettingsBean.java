@@ -48,6 +48,7 @@ public class IncomExpendSettingsBean
 	private String invitpropid;
 	private String itspecinvid;
 	private String itmpropmdlimgid;
+	private String itemcode;
 			
 	public String getVehicletype() {
 		return vehicletype;
@@ -325,4 +326,11 @@ public class IncomExpendSettingsBean
 	public void setItmpropmdlimgid(String itmpropmdlimgid) {
 		this.itmpropmdlimgid = itmpropmdlimgid;
 	}
+	public String getItemcode() {
+		return itemcode;
+	}
+	public void setItemcode(String itemcode) {
+		this.itemcode = itemcode;
+	}
+	
 }

@@ -1264,22 +1264,287 @@ public class IncExpenSettngsService {
 	    } finally {
 
 	        if (con != null) {
-
 	            try {
-
 	                TransactionManager.end(con);
-
 	            } catch (Exception e) {
-
 	                log.error("Error while ending delete transaction",e);
 	            }
-
 	            db.closeConnection(con);
 	        }
+	        log.info("IncExpenSettngsService : deleteGenItmSpecMdlImg completed");
+	    }
+	}
+	
+	public String updateDiffItemCode(IncomExpendSettingsBean bean) {
 
-	        log.info(
-	            "IncExpenSettngsService : deleteGenItmSpecMdlImg completed"
+	    Connection con = null;
+	    String propId = (bean != null)
+	            ? bean.getItmmdlimgid()
+	            : null;
+	    log.debug(
+	            "Service starting item code validation/update. Target ID: {}",
+	            propId
+	    );
+	    try {
+	        con = db.getconnection();
+	        TransactionManager.begin(con);
+	        String status = oDao.updateDiffItemCode(con, bean);
+	        /*
+	         * Commit only when actual update was successful.
+	         */
+	        if ("SUCCESS".equals(status)) {
+	            TransactionManager.commit(con);
+	            log.info(
+	                    "Item code update committed successfully. itmmdlimgid: {}",
+	                    propId
+	            );
+	        } else {
+	            TransactionManager.rollback(con);
+	            log.warn(
+	                    "Item code update rejected. Transaction rolled back. itmmdlimgid: {}, status: {}",
+	                    propId, status
+	            );
+	        }
+	        return status;
+	    } catch (Exception e) {
+	        try {
+	            TransactionManager.rollback(con);
+	        } catch (Exception rollbackEx) {
+	            log.error("Rollback failed for itmmdlimgid: {}", propId, rollbackEx);
+	        }
+	        log.error(
+	                "Critical error during item code update. itmmdlimgid: {}",
+	                propId, e
 	        );
+	        return "SYSTEM_ERROR";
+	    } finally {
+	        try {
+	            TransactionManager.end(con);
+	        } catch (Exception ex) {
+	            log.error(
+	                    "Failed to finalize transaction. itmmdlimgid: {}",
+	                    propId, ex
+	            );
+	        }
+	        try {
+	            db.closeConnection(con);
+	        } catch (Exception ex) {
+	            log.error(
+	                    "Failed to close database connection. itmmdlimgid: {}",
+	                    propId, ex
+	            );
+	        }
+	    }
+	}
+	
+	public String deleteGenItemModelItemCode(IncomExpendSettingsBean bean) {
+
+	    Connection con = null;
+	    String propId = (bean != null)
+	                    ? bean.getItmmdlimgid()
+	                    : null;
+	    log.debug("Service starting item code delete. itmmdlimgid: {}",propId);
+	    try {
+	        con = db.getconnection();
+	        TransactionManager.begin(con);
+	        String status =oDao.deleteGenItemModelItemCode(con, bean);
+	        if ("SUCCESS".equals(status)) {
+	            TransactionManager.commit(con);
+	            log.info(
+	                    "Item code delete committed successfully. itmmdlimgid: {}",
+	                    propId
+	            );
+	        } else {
+
+	            TransactionManager.rollback(con);
+
+	            log.warn(
+	                    "Item code delete rejected. Transaction rolled back. itmmdlimgid: {}, status: {}",
+	                    propId,
+	                    status
+	            );
+	        }
+
+	        return status;
+
+	    } catch (Exception e) {
+
+	        try {
+	            TransactionManager.rollback(con);
+	        } catch (Exception rollbackEx) {
+	            log.error(
+	                    "Rollback failed. itmmdlimgid: {}",
+	                    propId,
+	                    rollbackEx
+	            );
+	        }
+
+	        log.error(
+	                "Critical error while deleting item code. itmmdlimgid: {}",
+	                propId,
+	                e
+	        );
+
+	        return "SYSTEM_ERROR";
+
+	    } finally {
+
+	        try {
+	            TransactionManager.end(con);
+	        } catch (Exception ex) {
+	            log.error(
+	                    "Failed to finalize transaction. itmmdlimgid: {}",
+	                    propId,
+	                    ex
+	            );
+	        }
+
+	        try {
+	            db.closeConnection(con);
+	        } catch (Exception ex) {
+	            log.error(
+	                    "Failed to close database connection. itmmdlimgid: {}",
+	                    propId,
+	                    ex
+	            );
+	        }
+	    }
+	}
+
+	
+	public String updateDiffItemSpecCode(IncomExpendSettingsBean bean) {
+
+	    Connection con = null;
+	    String propId = (bean != null)
+	            ? bean.getItmpropmdlimgid()
+	            : null;
+	    log.debug(
+	            "Service starting item code validation/update. Target ID: {}",
+	            propId
+	    );
+	    try {
+	        con = db.getconnection();
+	        TransactionManager.begin(con);
+	        String status = oDao.updateDiffItemSpecCode(con, bean);
+	        /*
+	         * Commit only when actual update was successful.
+	         */
+	        if ("SUCCESS".equals(status)) {
+	            TransactionManager.commit(con);
+	            log.info(
+	                    "Item code update committed successfully. itmmdlimgid: {}",
+	                    propId
+	            );
+	        } else {
+	            TransactionManager.rollback(con);
+	            log.warn(
+	                    "Item code update rejected. Transaction rolled back. itmmdlimgid: {}, status: {}",
+	                    propId, status
+	            );
+	        }
+	        return status;
+	    } catch (Exception e) {
+	        try {
+	            TransactionManager.rollback(con);
+	        } catch (Exception rollbackEx) {
+	            log.error("Rollback failed for itmmdlimgid: {}", propId, rollbackEx);
+	        }
+	        log.error(
+	                "Critical error during item code update. itmmdlimgid: {}",
+	                propId, e
+	        );
+	        return "SYSTEM_ERROR";
+	    } finally {
+	        try {
+	            TransactionManager.end(con);
+	        } catch (Exception ex) {
+	            log.error(
+	                    "Failed to finalize transaction. itmmdlimgid: {}",
+	                    propId, ex
+	            );
+	        }
+	        try {
+	            db.closeConnection(con);
+	        } catch (Exception ex) {
+	            log.error(
+	                    "Failed to close database connection. itmmdlimgid: {}",
+	                    propId, ex
+	            );
+	        }
+	    }
+	}
+
+	public String deleteGenItemSpecModelItemCode(IncomExpendSettingsBean bean) {
+
+	    Connection con = null;
+	    String propId = (bean != null)
+	                    ? bean.getItmpropmdlimgid()
+	                    : null;
+	    log.debug("Service starting item code delete. itmpropmdlimgid: {}",propId);
+	    try {
+	        con = db.getconnection();
+	        TransactionManager.begin(con);
+	        String status =oDao.deleteGenItemModelItemCode(con, bean);
+	        if ("SUCCESS".equals(status)) {
+	            TransactionManager.commit(con);
+	            log.info(
+	                    "Item code delete committed successfully. itmpropmdlimgid: {}",
+	                    propId
+	            );
+	        } else {
+
+	            TransactionManager.rollback(con);
+
+	            log.warn(
+	                    "Item code delete rejected. Transaction rolled back. itmpropmdlimgid: {}, status: {}",
+	                    propId,
+	                    status
+	            );
+	        }
+
+	        return status;
+
+	    } catch (Exception e) {
+
+	        try {
+	            TransactionManager.rollback(con);
+	        } catch (Exception rollbackEx) {
+	            log.error(
+	                    "Rollback failed. itmpropmdlimgid: {}",
+	                    propId,
+	                    rollbackEx
+	            );
+	        }
+
+	        log.error(
+	                "Critical error while deleting item code. itmpropmdlimgid: {}",
+	                propId,
+	                e
+	        );
+
+	        return "SYSTEM_ERROR";
+
+	    } finally {
+
+	        try {
+	            TransactionManager.end(con);
+	        } catch (Exception ex) {
+	            log.error(
+	                    "Failed to finalize transaction. itmpropmdlimgid: {}",
+	                    propId,
+	                    ex
+	            );
+	        }
+
+	        try {
+	            db.closeConnection(con);
+	        } catch (Exception ex) {
+	            log.error(
+	                    "Failed to close database connection.Itmpropmdlimgid: {}",
+	                    propId,
+	                    ex
+	            );
+	        }
 	    }
 	}
 	

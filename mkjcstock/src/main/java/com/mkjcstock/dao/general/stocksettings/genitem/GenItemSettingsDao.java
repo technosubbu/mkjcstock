@@ -85,13 +85,11 @@ public class GenItemSettingsDao {
 	}
 
 	public List<GenericItemSettingsBean> getAllGenericNamelist(GenericItemSettingsBean bb) {
-
 		List<GenericItemSettingsBean> baseClasses = new ArrayList<>();
 		StringBuilder sqlBuilder = new StringBuilder("select genitemid,genitem,description,itemcode,"
 				+ "status,photo,username,createdat from genericitem");
 		List<String> conditions = new ArrayList<>();
 		List<Object> parameters = new ArrayList<>();
-
 		if (bb != null) {
 			if (bb.getGenitemid() != null && !bb.getGenitemid().isEmpty()) {
 				conditions.add("genitemid = ?");
@@ -101,7 +99,6 @@ public class GenItemSettingsDao {
 				conditions.add("genitem = ?");
 				parameters.add(bb.getGenitemname());
 			}
-
 			if (bb.getStatus() != null && !bb.getStatus().isEmpty()) {
 				conditions.add("status = ?");
 				parameters.add(bb.getStatus());
@@ -115,7 +112,6 @@ public class GenItemSettingsDao {
 
 		try (Connection cn = new DBConnection().getconnection();
 				PreparedStatement s = cn.prepareStatement(sqlBuilder.toString())) {
-
 			for (int i = 0; i < parameters.size(); i++) {
 				s.setObject(i + 1, parameters.get(i));
 			}
@@ -430,4 +426,55 @@ public boolean deleteNewGenItmCode(GenericItemSettingsBean cb) {
 	}
 	return updateSuccessfulm;
 }
+
+public List<GenericItemSettingsBean> getGenericItemSpecificationlist(GenericItemSettingsBean bb) {
+	List<GenericItemSettingsBean> baseClasses = new ArrayList<>();
+	StringBuilder sqlBuilder = new StringBuilder("SELECT gi.genitemid,gi.genitem,gip.gitpid,gi.itemcode,gip.gitpid,gip.propertyname "
+			+ "FROM genericitemproperties gip JOIN genericitem gi ON LOWER(gi.genitem) LIKE "
+			+ "CONCAT('%', LOWER(gip.propertyname),'%')");
+	List<String> conditions = new ArrayList<>();
+	List<Object> parameters = new ArrayList<>();
+	if (bb != null) {
+		if (bb.getGenitemid() != null && !bb.getGenitemid().isEmpty()) {
+			conditions.add("genitemid = ?");
+			parameters.add(bb.getGenitemid());
+		}
+		if (bb.getGenitemname() != null && !bb.getGenitemname().isEmpty()) {
+			conditions.add("genitem = ?");
+			parameters.add(bb.getGenitemname());
+		}
+		if (bb.getStatus() != null && !bb.getStatus().isEmpty()) {
+			conditions.add("status = ?");
+			parameters.add(bb.getStatus());
+		}
+	}
+	if (!conditions.isEmpty()) {
+		sqlBuilder.append(" where ").append(String.join(" and ", conditions));
+		// System.out.println("Final SQL: " + sqlBuilder.toString());
+		// System.out.println("Parameters: " + parameters);
+	}
+	try (Connection cn = new DBConnection().getconnection();
+			PreparedStatement s = cn.prepareStatement(sqlBuilder.toString())) {
+		for (int i = 0; i < parameters.size(); i++) {
+			s.setObject(i + 1, parameters.get(i));
+		}
+		try (ResultSet rs = s.executeQuery()) {
+			while (rs.next()) {
+				GenericItemSettingsBean currentBb = new GenericItemSettingsBean();
+				currentBb.setGenitemid(rs.getString("genitemid"));
+				currentBb.setGitpid(rs.getString("gip.gitpid"));
+				currentBb.setGenitemname(rs.getString("gip.propertyname"));
+				currentBb.setGenitemcode(rs.getString("gi.itemcode"));
+				
+				baseClasses.add(currentBb);
+			}
+		}
+	} catch (SQLException e) {
+		log.error("Error retrieving Generic Item with complete list(filter applied): " + e.getMessage());
+	}
+	return baseClasses;
+}
+
+
+
 }

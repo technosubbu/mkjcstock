@@ -260,4 +260,11 @@ public boolean deleteNewGenItmCode(GenericItemSettingsBean bb) {
     }
     return updateResult;
 }
+
+public List<GenericItemSettingsBean>getGenericItemSpecificationlist(GenericItemSettingsBean bbean)
+{
+	return bd.getGenericItemSpecificationlist(bbean);
+}
+
+
 }

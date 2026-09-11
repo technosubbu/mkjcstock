@@ -149,7 +149,7 @@ foreign key(qureid) references quotationregister(qureid),
 foreign key(invfaid) references invfileattach(invfaid),foreign key(inexid) references incexpensetngs(inexid));
 
 create table genitemmodelimages(itmmdlimgid int(8)primary key auto_increment not null, acadid int(3),depid int(3),
-qureid int(3),genitemid int(8),gitpid int(4),prosid int(8),invid bigint(10),filename varchar(100),
+qureid int(3),genitemid int(8),gitpid int(4),prosid int(8),invid bigint(10),filename varchar(100),itemcode varchar(30),
 description varchar(300),status varchar(100),username varchar(100),createdat datetime,
 foreign key(acadid) references academicyear(acadid), foreign key(depid) references departmenttype(depid),
 foreign key(qureid) references quotationregister(qureid),foreign key(genitemid) references genericitem(genitemid),
@@ -184,7 +184,7 @@ foreign key(invitpropid) references vdrinvitemproperties(invitpropid),foreign ke
 
 create table genitemspecmodelimages(itmpropmdlimgid int(8)primary key auto_increment not null,acadid int(3),depid int(3),
 qureid int(3),genitemid int(8),gitpid int(4),prosid int(8),invid bigint(10),qupripid int(8),invitpropid bigint(10),
-itspecinvid bigint(10),filename varchar(100),description varchar(300),status varchar(100),username varchar(100),createdat datetime,
+itspecinvid bigint(10),filename varchar(100),itemcode varchar(30),description varchar(300),status varchar(100),username varchar(100),createdat datetime,
 foreign key(acadid) references academicyear(acadid), foreign key(depid) references departmenttype(depid),
 foreign key(qureid) references quotationregister(qureid),foreign key(genitemid) references genericitem(genitemid),
 foreign key(gitpid) references genericitemproperties(gitpid), foreign key(prosid) references propertysetup(prosid),
@@ -198,10 +198,31 @@ createdat datetime);
 
 CREATE TABLE schedule_events (event_id INT(11) PRIMARY KEY AUTO_INCREMENT,schid INT(3),title VARCHAR(255),place varchar(250),
     targetaudi varchar(255),startdate DATE,enddate date,starttime TIME,endtime TIME,description varchar(255),
-    status VARCHAR(30),username varchar(100),createdat DATETIME,FOREIGN KEY (schid) REFERENCES scheduletype(schid) ON DELETE CASCADE);
+    status VARCHAR(30),username varchar(100),createdat DATETIME,
+    FOREIGN KEY (schid) REFERENCES scheduletype(schid) ON DELETE CASCADE);
 
 //
 alter table genericitem add itemcode varchar(100) after photo;
 
+alter table genitemmodelimages add itemcode varchar(30) after filename;
 
+alter table genitemspecmodelimages add itemcode varchar(30) after filename;
+
+SELECT gi.genitemid,gi.genitem,gip.gitpid,gi.itemcode,gip.propertyname FROM genericitemproperties gip
+JOIN genericitem gi ON LOWER(gi.genitem) LIKE CONCAT('%', LOWER(gip.propertyname), '%');
+
+SELECT
+    gi.genitemid,
+    gi.genitem,
+    gip.gitpid,
+    gip.propertyname,
+    gismi.itmpropmdlimgid,
+    gismi.itemcode
+FROM genitemspecmodelimages gismi 
+JOIN genericitem gi
+    ON LOWER(gi.genitem) LIKE CONCAT('%', LOWER(gip.propertyname), '%')
+LEFT JOIN genericitemproperties gip
+    ON gismi.genitemid = gi.genitemid
+   AND gismi.gitpid = gip.gitpid
+   AND (gismi.itemcode IS NULL OR TRIM(gismi.itemcode) = '');
 

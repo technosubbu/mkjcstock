@@ -652,7 +652,7 @@ public class VendorInvoiceInfoDao extends BaseDAO {
 				+ "id.discount, id.totalamount, id.gstrate, id.gstid, "
 				+ "gi.genitem, gi.photo, vdr.businessname, hd.hsncode, " + "gst.gstid, gst.gstpercentage, "
 				+ "vii.invdate, vii.invqty, vii.grandtotamt, vii.invno, "
-				+ "vp.invitpropid, gp.propertyname, vp.propvalue " + "FROM invoicedetails AS id "
+				+ "vp.invitpropid, gp.propertyname, vp.propvalue FROM invoicedetails AS id "
 				+ "INNER JOIN genericitem AS gi ON gi.genitemid = id.genitemid "
 				+ "INNER JOIN hsndetails AS hd ON hd.hsnid = id.hsnid "
 				+ "INNER JOIN gstdetails AS gst ON gst.gstid = id.gstid "

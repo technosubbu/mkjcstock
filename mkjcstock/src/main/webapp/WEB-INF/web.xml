@@ -2072,8 +2072,7 @@
     <servlet-name>AddGenitemCode</servlet-name>
     <url-pattern>/portal/AddGenitemCode</url-pattern>
   </servlet-mapping> 
-  
-  
+    
   <servlet>
     <description></description>
     <display-name>DeleteGenItemCode</display-name>
@@ -2084,5 +2083,71 @@
     <servlet-name>DeleteGenItemCode</servlet-name>
     <url-pattern>/portal/DeleteGenItemCode</url-pattern>
   </servlet-mapping> 
+    
+  <servlet>
+    <description></description>
+    <display-name>GetDiffItemPhotoDetails</display-name>
+    <servlet-name>GetDiffItemPhotoDetails</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.invoice.genitemmodelimgupload.GetDiffItemPhotoDetails</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>GetDiffItemPhotoDetails</servlet-name>
+    <url-pattern>/portal/GetDiffItemPhotoDetails</url-pattern>
+  </servlet-mapping> 
+   
+   <servlet>
+  <description></description>
+    <display-name>GetDiffItemSpecPhotoDetls</display-name>
+    <servlet-name>GetDiffItemSpecPhotoDetls</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.invoice.genitemmodelimgupload.GetDiffItemSpecPhotoDetls</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>GetDiffItemSpecPhotoDetls</servlet-name>
+    <url-pattern>/portal/GetDiffItemSpecPhotoDetls</url-pattern>
+  </servlet-mapping> 
+   
+   <servlet>
+    <description></description>
+    <display-name>UpdatGenItemModelItemCode</display-name>
+    <servlet-name>UpdatGenItemModelItemCode</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.invoice.genitemmodelimgupload.UpdatGenItemModelItemCode</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>UpdatGenItemModelItemCode</servlet-name>
+    <url-pattern>/portal/UpdatGenItemModelItemCode</url-pattern>
+  </servlet-mapping> 
+  
+  <servlet>
+    <description></description>
+    <display-name>DeleteGenItemModelItemCode</display-name>
+    <servlet-name>DeleteGenItemModelItemCode</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.invoice.genitemmodelimgupload.DeleteGenItemModelItemCode</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>DeleteGenItemModelItemCode</servlet-name>
+    <url-pattern>/portal/DeleteGenItemModelItemCode</url-pattern>
+  </servlet-mapping> 
+
+	<servlet>
+    	<description></description>
+    	<display-name>UpdatGenItemSpecModelItemCode</display-name>
+    	<servlet-name>UpdatGenItemSpecModelItemCode</servlet-name>
+    	<servlet-class>com.mkjcstock.controller.general.invoice.genitemmodelimgupload.UpdatGenItemSpecModelItemCode</servlet-class>
+ 	</servlet>
+  	<servlet-mapping>
+    	<servlet-name>UpdatGenItemSpecModelItemCode</servlet-name>
+    	<url-pattern>/portal/UpdatGenItemSpecModelItemCode</url-pattern>
+  	</servlet-mapping> 
+  	
+  	<servlet>
+    	<description></description>
+    	<display-name>DeleteGenSpecItemModelItemCode</display-name>
+    	<servlet-name>DeleteGenSpecItemModelItemCode</servlet-name>
+    	<servlet-class>com.mkjcstock.controller.general.invoice.genitemmodelimgupload.DeleteGenSpecItemModelItemCode</servlet-class>
+ 	</servlet>
+  	<servlet-mapping>
+    	<servlet-name>DeleteGenSpecItemModelItemCode</servlet-name>
+    	<url-pattern>/portal/DeleteGenSpecItemModelItemCode</url-pattern>
+  	</servlet-mapping> 
   
 </web-app>

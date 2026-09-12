@@ -280,84 +280,95 @@ public class IncomdExpenSettings extends BaseDAO {
 		return createdBean;
 	}
 
-	public List<IncomExpendSettingsBean> getAllInvoiceExpenseDetailsList(Connection con, IncomExpendSettingsBean bb) {
-		PreparedStatement ps = null;
-		ResultSet rs = null;
-		List<IncomExpendSettingsBean> baseClasses = new ArrayList<>();
-
-		// Constructing the query with explicit columns from all three joined tables.
-		// Aliases are applied to overlapping columns (like status and description) to
-		// prevent ambiguity errors.
-		StringBuilder sqlBuilder = new StringBuilder(
-				"SELECT ie.invexid, ie.acadid, ie.depid, ie.qureid, ie.invfaid, ie.inexid, "
-						+ "ie.expensecategory AS category, ie.expensamt as expenseamt, ie.description AS ie_description, "
-						+ "ie.status AS ie_status, ie.username, ie.createdat, "
-						+ "ay.academicyear, ay.description AS ay_description, ay.status AS ay_status, "
-						+ "dt.departmentname AS department_type " + "FROM invoiceexpenses ie "
-						+ "LEFT JOIN academicyear ay ON ie.acadid = ay.acadid "
-						+ "LEFT JOIN departmenttype dt ON ie.depid = dt.depid "
-						+ "left join incexpensetngs as ixs on ixs.inexid=ie.inexid ");
-
-		List<String> conditions = new ArrayList<>();
-		List<Object> parameters = new ArrayList<>();
-
-		if (bb != null) {
-			if (bb.getInexid() != null && !bb.getInexid().isEmpty()) {
-				conditions.add("ie.inexid = ?");
-				parameters.add(bb.getInexid());
-			}
-			if (bb.getType() != null && !bb.getType().isEmpty()) {
-				// Updated to filter directly against the joined department type column
-				conditions.add("dt.type = ?");
-				parameters.add(bb.getType());
-			}
-			if (bb.getCategory() != null && !bb.getCategory().isEmpty()) {
-				conditions.add("ie.expensecategory = ?");
-				parameters.add(bb.getCategory());
-			}
-			if (bb.getStatus() != null && !bb.getStatus().isEmpty()) {
-				// Filters based specifically on the invoice expense record status
-				conditions.add("ie.status = ?");
-				parameters.add(bb.getStatus());
-			}
-			if (bb.getQureid() != null && !bb.getQureid().isEmpty()) {
-				// Filters based specifically on the invoice expense record status
-				conditions.add("ie.qureid = ?");
-				parameters.add(bb.getQureid());
-			}
-		}
-		if (!conditions.isEmpty()) {
-			sqlBuilder.append(" WHERE ").append(String.join(" AND ", conditions));
-		}
-		sqlBuilder.append(" ORDER BY ie.createdat DESC");
-		try {
-			ps = con.prepareStatement(sqlBuilder.toString());
-			for (int i = 0; i < parameters.size(); i++) {
-				ps.setObject(i + 1, parameters.get(i));
-			}
-			rs = ps.executeQuery();
-			while (rs.next()) {
-				IncomExpendSettingsBean currentBb = new IncomExpendSettingsBean();
-				currentBb.setInvexid(rs.getString("ie.invexid"));
-				currentBb.setInexid(rs.getString("inexid"));
-				currentBb.setCategory(rs.getString("category"));
-				currentBb.setDescription(rs.getString("ie_description"));
-				currentBb.setStatus(rs.getString("ie_status"));
-				currentBb.setUsername(rs.getString("username"));
-				currentBb.setCreatedat(rs.getString("createdat"));
-				currentBb.setDepartment(rs.getString("department_type"));
-				currentBb.setAcademicyear(rs.getString("academicyear"));
-				currentBb.setExpenseamt(rs.getString("expenseamt"));
-				baseClasses.add(currentBb);
-			}
-		} catch (SQLException e) {
-			log.error("Error retrieving Accounts settings with joins: " + e.getMessage());
-		} finally {
-			close(rs);
-			close(ps);
-		}
-		return baseClasses;
+	public List<IncomExpendSettingsBean> getAllInvoiceExpenseDetailsList(
+	        Connection con, IncomExpendSettingsBean bb) {
+	    PreparedStatement ps = null;
+	    ResultSet rs = null;
+	    List<IncomExpendSettingsBean> baseClasses = new ArrayList<>();
+	    StringBuilder sqlBuilder = new StringBuilder(
+	            "SELECT "
+	                    + "ie.invexid, "
+	                    + "ie.acadid, "
+	                    + "ie.depid, "
+	                    + "ie.qureid, "
+	                    + "ie.invfaid, "
+	                    + "ie.inexid, "
+	                    + "ie.expensecategory AS category, "
+	                    + "ie.totalamount AS expenseamt, "
+	                    + "ie.description AS ie_description, "
+	                    + "ie.status AS ie_status, "
+	                    + "ie.username, "
+	                    + "ie.createdat, "
+	                    + "ay.academicyear, "
+	                    + "ay.description AS ay_description, "
+	                    + "ay.status AS ay_status, "
+	                    + "dt.departmentname AS department_type "
+	                    + "FROM invoiceexpenses ie "
+	                    + "LEFT JOIN academicyear ay "
+	                    + "ON ie.acadid = ay.acadid "
+	                    + "LEFT JOIN departmenttype dt "
+	                    + "ON ie.depid = dt.depid "
+	                    + "LEFT JOIN incexpensetngs ixs "
+	                    + "ON ixs.inexid = ie.inexid "
+	    );
+	    List<String> conditions = new ArrayList<>();
+	    List<Object> parameters = new ArrayList<>();
+	    if (bb != null) {
+	        if (bb.getInexid() != null && !bb.getInexid().isEmpty()) {
+	            conditions.add("ie.inexid = ?");
+	            parameters.add(bb.getInexid());
+	        }
+	        if (bb.getType() != null && !bb.getType().isEmpty()) {
+	            conditions.add("dt.type = ?");
+	            parameters.add(bb.getType());
+	        }
+	        if (bb.getCategory() != null && !bb.getCategory().isEmpty()) {
+	            conditions.add("ie.expensecategory = ?");
+	            parameters.add(bb.getCategory());
+	        }
+	        if (bb.getStatus() != null && !bb.getStatus().isEmpty()) {
+	            conditions.add("ie.status = ?");
+	            parameters.add(bb.getStatus());
+	        }
+	        if (bb.getQureid() != null && !bb.getQureid().isEmpty()) {
+	            conditions.add("ie.qureid = ?");
+	            parameters.add(bb.getQureid());
+	        }
+	    }
+	    if (!conditions.isEmpty()) {
+	        sqlBuilder.append(" WHERE ")
+	                  .append(String.join(" AND ", conditions));
+	    }
+	    sqlBuilder.append(" ORDER BY ie.createdat DESC");
+	    try {
+	        ps = con.prepareStatement(sqlBuilder.toString());
+	        for (int i = 0; i < parameters.size(); i++) {
+	            ps.setObject(i + 1, parameters.get(i));
+	        }
+	        rs = ps.executeQuery();
+	        while (rs.next()) {
+	            IncomExpendSettingsBean currentBb =new IncomExpendSettingsBean();
+	            currentBb.setInvexid(rs.getString("invexid"));
+	            currentBb.setInexid(rs.getString("inexid"));
+	            currentBb.setCategory(rs.getString("category"));
+	            currentBb.setDescription(rs.getString("ie_description"));
+	            currentBb.setStatus(rs.getString("ie_status"));
+	            currentBb.setUsername(rs.getString("username"));
+	            currentBb.setCreatedat(rs.getString("createdat"));
+	            currentBb.setDepartment(rs.getString("department_type"));
+	            currentBb.setAcademicyear(rs.getString("academicyear"));
+	            currentBb.setExpenseamt(rs.getString("expenseamt"));
+	            baseClasses.add(currentBb);
+	        }
+	    } catch (SQLException e) {
+	        log.error("Error retrieving Accounts settings with joins: "+ e.getMessage(),e);
+	    } finally {
+	        close(rs);
+	        close(ps);
+	    }
+	    return baseClasses;
 	}
+
 
 	public boolean updateInvoiceExpense(Connection con, IncomExpendSettingsBean beanValue) {
 		PreparedStatement ps = null;

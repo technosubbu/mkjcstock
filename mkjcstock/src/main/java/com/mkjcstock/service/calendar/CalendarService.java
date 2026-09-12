@@ -1078,7 +1078,7 @@ public class CalendarService {
      * Used by FullCalendar.
      * ============================================================
      */
-    public List<CalendarBean> getActiveScheduleEvents() {
+    public List<CalendarBean> getActiveScheduleEvents(CalendarBean bean) {
 
         Connection con = null;
 
@@ -1093,7 +1093,7 @@ public class CalendarService {
             TransactionManager.begin(con);
 
             List<CalendarBean> list =
-                    nDao.getActiveScheduleEvents(con);
+                    nDao.getActiveScheduleEvents(con,bean);
 
             TransactionManager.commit(con);
 

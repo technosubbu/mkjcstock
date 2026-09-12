@@ -11364,7 +11364,6 @@ $(document)
 	});
 
 function updatvdrinexpense(buttonElement, invexid) {
-
 	if (!invexid || $.trim(invexid) === "") {
 		alert("Invalid expense record.");
 		return;
@@ -13801,14 +13800,12 @@ $(function() {
 			url: 'portal/GetGenItemDetailsItmId',
 			type: 'GET',
 			dataType: 'json',
-			data: {
-				getgenitemid: genitemid
-			},
+			data: {	getgenitemid: genitemid },
 			success: function(data) {
 				const photo = data[0].photo;
 				$('#photoget1').html(`<img src="GenericItemImageDelivery?file=${photo}"
-													class="item-photo"
-													alt="item photo">`);
+								class="item-photo" alt="item photo" 
+								style="width: 250px; border-radius: 5px; height:250px;">`);
 			},
 			error: function() {
 				alert("Failed to load Generic Item Photos");
@@ -14848,30 +14845,25 @@ function deleteitemspecmodelcode(buttonElement, propId) {
 		},
 		success: function(response) {
 		response = $.trim(response);
-
 			// ==========================================
 			// SUCCESS
 			// ==========================================
 			if (response === "SUCCESS") {
-
 				// Clear item code from current row
 				$currentRow
 					.find('input[name="itemcode"]')
 					.val("");
-
 				// Flash row green
 				$currentRow.css(
 					"background-color",
 					"#d4edda"
 				);
-
 				setTimeout(function() {
 					$currentRow.css(
 						"background-color",
 						""
 					);
 				}, 1000);
-
 				$(document).Toasts('create', {
 					class: 'bg-success',
 					title: 'Operation Successful',
@@ -14879,9 +14871,7 @@ function deleteitemspecmodelcode(buttonElement, propId) {
 					delay: 4000,
 					body: 'Item Code deleted successfully.'
 				});
-
 			}
-
 			// ==========================================
 			// RECORD NOT FOUND
 			// ==========================================
@@ -14896,7 +14886,6 @@ function deleteitemspecmodelcode(buttonElement, propId) {
 				});
 
 			}
-
 			// ==========================================
 			// ITEM CODE ALREADY EMPTY
 			// ==========================================

@@ -1,4 +1,3 @@
-
 <%@page import="com.mkjcstock.service.general.stocksettings.genitem.GenItemSettingsService"%>
 <%@page import="com.mkjcstock.bean.general.stocksettings.genericitem.GenericItemSettingsBean"%>
 <%@ page language="java" contentType="text/html; charset=ISO-8859-1"
@@ -12,11 +11,9 @@
 <html>
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
-
 <link rel="stylesheet" href="assets/css/dataTables.bootstrap4.min.css">
 <link rel="stylesheet" href="assets/css/responsive.bootstrap4.min.css">
 <link rel="stylesheet" href="assets/css/sansuriya.css">
-
 </head>
 <body>
 	<%
@@ -52,7 +49,6 @@ String updatemessage=request.getParameter("updatemess");
 successMessage = (String) session.getAttribute("successMessage");
 errorMessage = (String) session.getAttribute("errorMessage");
 getdelmessage = (String) session.getAttribute("delmessage");
-
 if (successMessage !=null) {
 	message = successMessage;
 	session.removeAttribute("successMessage");
@@ -61,36 +57,30 @@ if (errorMessage !=null) {
 	errormessage = errorMessage;
 	session.removeAttribute("errorMessage");
 }
-
 if (getdelmessage !=null) {
 	delmessage = getdelmessage;
 	session.removeAttribute("delmessage");
 }
-
 %>
-
 <% if (message!="") {%>
   <div class="alert alert-success" id="success-alert">
   <button type="button" class="close" data-dismiss="alert">x</button>
   <strong>Success! </strong> <%= message %>
 </div>     
 <% } %>
-        
         <% if (errormessage!="") {%>
    <div class="alert alert-warning" id="warning-alert">
 <button type="button" class="close" data-dismiss="alert">x</button>
   <strong>Warning! </strong> <%= errormessage %>
 </div>
    <% } %>     
-            
-             <% if (umessage!="") {%>
+<% if (umessage!="") {%>
    <div class="alert alert-info" id="info-alert">
 <button type="button" class="close" data-dismiss="alert">x</button>
   <strong>Info! </strong> <%= umessage %>
 </div>
    <% } %>
-                
-                  <% if (delmessage!="") {%>
+<% if (delmessage!="") {%>
    <div class="alert alert-danger" id="danger-alert">
 <button type="button" class="close" data-dismiss="alert">x</button>
   <strong>Info! </strong> <%= delmessage %>
@@ -118,7 +108,7 @@ if (getdelmessage !=null) {
               			List<GenericItemSettingsBean> sb1=ss.getEmptyGenericItemlist(inputBean1);
     		  			Iterator<GenericItemSettingsBean> irb=sb1.listIterator();
 						while(irb.hasNext())
-						{
+							{
 						GenericItemSettingsBean sbd=new GenericItemSettingsBean();
 						sbd=(GenericItemSettingsBean)irb.next();
 						%>
@@ -187,7 +177,6 @@ if (getdelmessage !=null) {
 						<i class="fas fa-times"></i>
 					</button>
 				</div>
-				
 				<h3 class="card-title">Assigned Generic Item Code</h3>
 				<div class="card-tools form-inline">
 									
@@ -210,26 +199,20 @@ if (getdelmessage !=null) {
 						<%
 							int count1 = 0;
 						%>
-						<%
-						GenItemSettingsService ss3 = new GenItemSettingsService();
+						<%GenItemSettingsService ss3 = new GenItemSettingsService();
 						GenericItemSettingsBean inputBean=new GenericItemSettingsBean();
-								List<GenericItemSettingsBean> l2 = ss3.getAllGenericNamelist(inputBean);
-								Iterator<GenericItemSettingsBean> itr2 = l2.listIterator();
-								while (itr2.hasNext()) {
-									if (count1 % 2 == 0) {
-										GenericItemSettingsBean sb = (GenericItemSettingsBean) itr2.next();
-						%>
-						<tr>
-							<td><%=x1%>.<%
-								x1++;
-							%></td>
+						List<GenericItemSettingsBean> l2 = ss3.getAllGenericNamelist(inputBean);
+							Iterator<GenericItemSettingsBean> itr2 = l2.listIterator();
+							while (itr2.hasNext()) {
+								if (count1 % 2 == 0) {
+								GenericItemSettingsBean sb = (GenericItemSettingsBean) itr2.next();%>
+						<tr><td><%=x1%>.<%x1++;%></td>
 							<td><%=sb.getGenitemname() %></td>
-							<td><%=sb.getGenitemcode()%></td>
-							<td>
-                <button class="btn btn-warning" id="<%= sb.getGenitemid()%>"
+							<td><%=sb.getGenitemcode()%></td><td>
+                	<button class="btn btn-warning" id="<%= sb.getGenitemid()%>"
                          onclick="delgenitemcode(this.id)">
-                  <i class="fas fa-times"></i> delete
-                </button></td>
+                  		<i class="fas fa-times"></i> delete
+                	</button></td>
 						</tr>
 						<%
 							}

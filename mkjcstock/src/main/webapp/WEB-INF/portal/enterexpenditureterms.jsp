@@ -203,8 +203,6 @@ table {
 		session.removeAttribute("delmessage");
 	}
 	%>
-
-
 	<%
 	if (message != "") {
 	%>
@@ -228,7 +226,6 @@ table {
 	<%
 	}
 	%>
-
 	<%
 	if (umessage != "") {
 	%>

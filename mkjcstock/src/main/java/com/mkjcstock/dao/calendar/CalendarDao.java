@@ -803,20 +803,21 @@ public class CalendarDao extends BaseDAO {
 	    }
 	}
 	 
-	public List<CalendarBean> getActiveScheduleEvents(Connection con) throws SQLException {
+	public List<CalendarBean> getActiveScheduleEvents(Connection con,CalendarBean beanvalue) throws SQLException {
 
 		PreparedStatement ps = null;
 		ResultSet rs = null;
+		String username=beanvalue.getUsername();
 
 		List<CalendarBean> list = new ArrayList<>();
-
 		String sql = "SELECT se.event_id,se.schid,st.typename,se.title,se.targetaudi,se.place,se.username, "
 				+ "se.startdate,se.enddate,se.starttime,se.endtime,se.description, "
 				+ "se.status,se.createdat FROM schedule_events se LEFT JOIN scheduletype st "
-				+ "ON st.schid = se.schid WHERE se.status = ? ORDER BY se.startdate DESC, se.starttime ASC";
+				+ "ON st.schid = se.schid WHERE se.status = ? and se.username=? ORDER BY se.startdate DESC, se.starttime ASC";
 		try {
 			ps = con.prepareStatement(sql);
 			ps.setString(1, "active");
+			ps.setString(2, username);
 			rs = ps.executeQuery();
 			while (rs.next()) {
 

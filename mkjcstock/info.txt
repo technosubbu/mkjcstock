@@ -197,9 +197,9 @@ typename varchar(300),description varchar(300),status varchar(30),
 createdat datetime);
 
 CREATE TABLE schedule_events (event_id INT(11) PRIMARY KEY AUTO_INCREMENT,schid INT(3),title VARCHAR(255),place varchar(250),
-    targetaudi varchar(255),startdate DATE,enddate date,starttime TIME,endtime TIME,description varchar(255),
-    status VARCHAR(30),username varchar(100),createdat DATETIME,
-    FOREIGN KEY (schid) REFERENCES scheduletype(schid) ON DELETE CASCADE);
+targetaudi varchar(255),startdate DATE,enddate date,starttime TIME,endtime TIME,description varchar(255),
+status VARCHAR(30),username varchar(100),createdat DATETIME,
+FOREIGN KEY (schid) REFERENCES scheduletype(schid) ON DELETE CASCADE);
 
 //
 alter table genericitem add itemcode varchar(100) after photo;

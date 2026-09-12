@@ -6,39 +6,31 @@ html {
 	overflow: scroll;
 	padding-right: 0px;
 }
-
 .modal-dialog {
 	overflow-y: initial !important
 }
-
 .modal-body {
 	max-height: calc(100vh - 200px);
 	overflow-y: auto;
 }
-
 #tbodyid {
 	overflow: scroll;
 	height: 50%;
 }
-
 .content-wrapper {
 	position: relative;
 	min-height: 100% !important;
 	padding-right: 0px !important;
 }
-
 body {
 	padding-right: 0px !important;
 }
-
 .green-border {
 	border: 5px solid red !important;
 }
-
 .green-borderes {
 	border: 1px solid red !important;
 }
-
 .loadingimage {
 	position: absolute;
 	left: 0;
@@ -52,11 +44,9 @@ body {
 	text-align: center;
 	padding-top: 50%;
 }
-
 tr:hover {
 	font-weight: bold;
 }
-
 /* Start by setting display:none to make this hidden.
    Then we position it in relation to the viewport window
    with position:fixed. Width, height, top and left speak
@@ -74,7 +64,6 @@ tr:hover {
 		url('https://tenor.com/view/loading-buffering-spinning-waiting-gif-17313179')
 		50% 50% no-repeat;
 }
-
 /* When the body has the loading class, we turn
    the scrollbar off with overflow:hidden */
 body.loading {
@@ -263,6 +252,8 @@ input.highlight, input.form-control.highlight, input.form-control[readonly].high
   background: #a8a8a8; 
 }
 
+/* 
+This is for Nav bar icons for wrap the content 
 .main-sidebar .nav-sidebar .nav-link {
     display: flex;
     align-items: flex-start;
@@ -275,5 +266,5 @@ input.highlight, input.form-control.highlight, input.form-control[readonly].high
     white-space: normal !important;
     overflow-wrap: anywhere;
     line-height: 1.3;
-}
+} */
 

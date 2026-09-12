@@ -31,7 +31,6 @@ public class AddGenItemPhotoUpload extends HttpServlet {
 
     private static final String UPLOAD_DIR =
             "/opt/stockerp/genitemmodelimg/";
-
     private static final String JSP_PATH =
             "/WEB-INF/portal/uploaditemmodelphotos.jsp";
 
@@ -46,12 +45,9 @@ public class AddGenItemPhotoUpload extends HttpServlet {
 
         HttpSession session =
                 request.getSession(false);
-
         String username = "unknown";
-
         if (session != null &&
             session.getAttribute("username") != null) {
-
             username =
                     (String) session.getAttribute("username");
         }

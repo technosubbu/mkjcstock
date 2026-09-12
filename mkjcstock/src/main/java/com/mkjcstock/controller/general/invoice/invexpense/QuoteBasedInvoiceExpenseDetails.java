@@ -12,15 +12,14 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
 import com.google.gson.Gson;
+
 import com.mkjcstock.bean.general.accounts.settings.IncomExpendSettingsBean;
 import com.mkjcstock.service.general.accounts.settings.IncExpenSettngsService;
 
 @WebServlet("/QuoteBasedInvoiceExpenseDetails")
 public class QuoteBasedInvoiceExpenseDetails extends HttpServlet {
 	private static final long serialVersionUID = 1L;
-	
-    private static final Logger log = LogManager.getLogger(QuoteBasedInvoiceExpenseDetails.class); 
-
+	private static final Logger log = LogManager.getLogger(QuoteBasedInvoiceExpenseDetails.class); 
     public QuoteBasedInvoiceExpenseDetails() {
         super();
           }
@@ -33,7 +32,7 @@ public class QuoteBasedInvoiceExpenseDetails extends HttpServlet {
         Gson gson = new Gson(); 
         try {
         String qureid=request.getParameter("getqureid");
-		IncomExpendSettingsBean bbean=new IncomExpendSettingsBean();
+       	IncomExpendSettingsBean bbean=new IncomExpendSettingsBean();
 		bbean.setQureid(qureid);
 		 List<IncomExpendSettingsBean> listvalue = service.getAllInvoiceExpenseDetailsList(bbean);
          String jsonOutput = gson.toJson(listvalue); // Convert list to JSON
@@ -49,8 +48,8 @@ public class QuoteBasedInvoiceExpenseDetails extends HttpServlet {
 			} catch (IOException e1) {
 				log.error(e1.getMessage());
 			}
-     }
- }
+        }
+	}
 	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		doGet(request, response);
 	}

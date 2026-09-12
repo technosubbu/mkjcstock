@@ -424,7 +424,9 @@ table {
 					%>
 					<%
 					CalendarService service = new CalendarService();
-					List<CalendarBean> l = service.getActiveScheduleEvents();
+					CalendarBean beanvalue=new CalendarBean();
+					beanvalue.setUsername(user);
+					List<CalendarBean> l = service.getActiveScheduleEvents(beanvalue);
 					Iterator<CalendarBean> itr = l.listIterator();
 					while (itr.hasNext()) {
 						if (count % 2 == 0) {

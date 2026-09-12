@@ -40,15 +40,14 @@ public class AddCalendarEvent extends HttpServlet {
         RequestDispatcher dispatcher =
                 request.getRequestDispatcher(JSP_PATH);
 
-        HttpSession session = request.getSession(false);
+        HttpSession session = request.getSession();
 
-        String username = "unknown";
+		String username = "unknown";
 
-        if (session != null &&
-            session.getAttribute("username") != null) {
+		if (session != null && session.getAttribute("username") != null) {
 
-            username = (String) session.getAttribute("username");
-        }
+			username = String.valueOf(session.getAttribute("username"));
+		}
 
         // --------------------------------------------------
         // 1. READ JSON PAYLOAD
@@ -326,7 +325,7 @@ public class AddCalendarEvent extends HttpServlet {
             bean.setEndtime(endtime);
             bean.setDescription(description);
             bean.setStatus(status);
-
+            bean.setUsername(username);
             // --------------------------------------------------
             // 6. SERVICE CALL
             // --------------------------------------------------

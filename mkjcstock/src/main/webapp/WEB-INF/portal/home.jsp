@@ -593,16 +593,7 @@ rotate(
     </a>
 
     <ul class="nav nav-treeview">
-
-        <!-- UPLOAD INVOICE
-        <li class="nav-item" id="invoicuplod">
-            <a href="#" class="nav-link">
-                <i class="far fa-circle nav-icon"></i>
-                <p>UPLOAD INVOICE</p>
-            </a>
-        </li>
--->
-        <li class="nav-item">
+       <li class="nav-item">
             <a href="#" class="nav-link"
                style="background: #557a95; font-weight: bold; color: #F5F5F5;">
                 <i class="fas fa-hand-holding-usd nav-icon"></i>
@@ -627,6 +618,46 @@ rotate(
                         <p>Schedule Events</p>
                     </a>
                 </li>
+                
+            </ul>
+        </li>
+    </ul>
+</li>
+
+<li class="nav-item">
+    <a href="#" class="nav-link"
+       style="background: #5b8c84; font-weight: bold; color: white;">
+        <i class="fas fa-tachometer-alt nav-icon"></i>
+        <p>
+            MKJC MAP <i class="right fas fa-angle-left"></i>
+        </p>
+    </a>
+
+    <ul class="nav nav-treeview">
+       <li class="nav-item">
+            <a href="#" class="nav-link"
+               style="background: #557a95; font-weight: bold; color: #F5F5F5;">
+                <i class="fas fa-hand-holding-usd nav-icon"></i>
+                <p>
+                    Map Manager
+                    <i class="nav-icon fas fa-angle-left right"></i>
+                </p>
+            </a>
+
+            <ul class="nav nav-treeview">
+                <li class="nav-item" id="">
+                    <a href="#" class="nav-link">
+                        <i class="far fa-circle nav-icon"></i>
+                        <p>View Map</p>
+                    </a>
+                </li>
+                
+               <!--  <li class="nav-item" id="scheduleevents">
+                    <a href="#" class="nav-link">
+                        <i class="far fa-circle nav-icon"></i>
+                        <p>Schedule Events</p>
+                    </a>
+                </li> -->
                 
             </ul>
         </li>

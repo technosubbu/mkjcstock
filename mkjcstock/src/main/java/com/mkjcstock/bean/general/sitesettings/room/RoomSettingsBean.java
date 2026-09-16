@@ -2,8 +2,11 @@ package com.mkjcstock.bean.general.sitesettings.room;
 
 public class RoomSettingsBean {
 	
+private String romutid;	
+private String acadid;
 private String floid;	
 private String bloid;
+private String romutili;
 private String romid;
 private String rpid;
 private String roomnumber;
@@ -15,7 +18,15 @@ private String floorcode;
 private String blockcode;
 private String description;
 private String status;
+private String username;
+private String createdat;
 
+public String getRomutid() {
+	return romutid;
+}
+public void setRomutid(String romutid) {
+	this.romutid = romutid;
+}
 public String getBloid() {
 	return bloid;
 }
@@ -94,6 +105,29 @@ public String getRoompurpose() {
 public void setRoompurpose(String roompurpose) {
 	this.roompurpose = roompurpose;
 }
-
+public String getAcadid() {
+	return acadid;
+}
+public void setAcadid(String acadid) {
+	this.acadid = acadid;
+}
+public String getRomutili() {
+	return romutili;
+}
+public void setRomutili(String romutili) {
+	this.romutili = romutili;
+}
+public String getUsername() {
+	return username;
+}
+public void setUsername(String username) {
+	this.username = username;
+}
+public String getCreatedat() {
+	return createdat;
+}
+public void setCreatedat(String createdat) {
+	this.createdat = createdat;
+}
 
 }

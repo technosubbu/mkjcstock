@@ -409,7 +409,6 @@ rotate(
 								</a>
 
 									<ul class="nav nav-treeview">
-
 										<li class="nav-item" id="department"><a href="#"
 											class="nav-link"> <i class="far fa-circle nav-icon"></i>
 												<p>DEPARTMENTS</p>
@@ -419,8 +418,6 @@ rotate(
 											class="nav-link"> <i class="far fa-circle nav-icon"></i>
 												<p>USER PROFILE</p>
 										</a></li>
-
-
 									</ul>
 							</ul> <!--  <ul class="nav nav-treeview">
               <li class="nav-item">
@@ -474,17 +471,15 @@ rotate(
 											ACCOUNTS SETTINGS <i class="nav-icon fas fa-angle-left right"></i>
 										</p>
 								</a>
-
 									<ul class="nav nav-treeview">
 										<li class="nav-item" id="vendorprofile"><a href="#"
 											class="nav-link"> <i class="far fa-circle nav-icon"></i>
-												<p>VENDOR PROFILES</p>
-										</a></li>
+												<p>VENDOR PROFILES</p></a></li>
 
 										<li class="nav-item" id="expensecate"><a href="#"
 											class="nav-link"> <i class="far fa-circle nav-icon"></i>
-												<p>INCOME / EXPENDITURE CATEGORY</p>
-										</a></li>
+												<p>INCOME / EXPENDITURE CATEGORY</p></a>
+										</li>
 
 									</ul>
 							</ul></li>
@@ -645,6 +640,13 @@ rotate(
             </a>
 
             <ul class="nav nav-treeview">
+                 <li class="nav-item" id="roomlayout">
+                    <a href="#" class="nav-link">
+                        <i class="far fa-circle nav-icon"></i>
+                        <p>Add Map Data</p>
+                    </a>
+                </li>
+                
                 <li class="nav-item" id="">
                     <a href="#" class="nav-link">
                         <i class="far fa-circle nav-icon"></i>

@@ -102,7 +102,7 @@ public class AddScheduleType extends HttpServlet {
 			CalendarService vdrInvService=new CalendarService();
 			CalendarBean calendarBean = vdrInvService.addScheduleTypeDetails(bean);
                           
-         // --- Process Service Response ---
+			// --- Process Service Response ---
             if (calendarBean != null && calendarBean.getSchid()!= null) {
                 log.info("Successfully added Schedule Type and category informations " + calendarBean.getSchid());
                 request.getSession().setAttribute("successMessage","Successfully added Schedule Type "

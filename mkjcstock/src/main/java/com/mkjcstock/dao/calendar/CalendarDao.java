@@ -1045,11 +1045,7 @@ public class CalendarDao extends BaseDAO {
 		return list;
 	}
 
-	/**
-	 * * ============================================================ * GET SINGLE
-	 * EVENT BY EVENT ID *
-	 * ============================================================
-	 */
+	
 	public CalendarBean getScheduleEventById(Connection con, String eventId) throws SQLException {
 		CalendarBean bean = new CalendarBean();
 		PreparedStatement ps = null;

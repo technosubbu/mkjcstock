@@ -575,4 +575,5 @@ public List<RoomSettingsBean> getRoomNumberforCabinNameDetailslist(RoomSettingsB
 						 }
 					return i;
 				}
+							
 }

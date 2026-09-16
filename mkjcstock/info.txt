@@ -202,6 +202,28 @@ status VARCHAR(30),username varchar(100),createdat DATETIME,
 FOREIGN KEY (schid) REFERENCES scheduletype(schid) ON DELETE CASCADE);
 
 //
+create table roomutilization(romutid int(8)primary key auto_increment not null,acadid int(3),bloid int(3),floid int(3),
+rpid int(3),romid int(3),utilzationname varchar(300),description varchar(300),status varchar(30),username varchar(100),
+createdat datetime,foreign key(acadid) references academicyear(acadid),foreign key(bloid) references block(bloid),
+foreign key(floid) references floor(floid), foreign key(rpid) references purposeofroom(rpid),
+foreign key(romid) references room(romid));
+
+CREATE TABLE roomlayout (layoutid INT PRIMARY KEY AUTO_INCREMENT,romid INT NOT NULL,
+shapetype VARCHAR(20) NOT NULL,posx DECIMAL(10,2) DEFAULT 0,posy DECIMAL(10,2) DEFAULT 0,
+width DECIMAL(10,2) DEFAULT 0,height DECIMAL(10,2) DEFAULT 0,rotation DECIMAL(10,2) DEFAULT 0,
+points TEXT,fillcolor VARCHAR(20),strokecolor VARCHAR(20),labelx DECIMAL(10,2) DEFAULT 0,
+labely DECIMAL(10,2) DEFAULT 0,zindex INT DEFAULT 1,status VARCHAR(20) DEFAULT 'active',
+FOREIGN KEY (romid) REFERENCES room(romid));
+
+CREATE TABLE floorelement (elementid INT PRIMARY KEY AUTO_INCREMENT,floid INT NOT NULL,
+    romid INT NULL,elementtype VARCHAR(30) NOT NULL,elementname VARCHAR(300),
+    shapetype VARCHAR(20) NOT NULL,posx DECIMAL(10,2) DEFAULT 0,posy DECIMAL(10,2) DEFAULT 0,
+    width DECIMAL(10,2) DEFAULT 0,height DECIMAL(10,2) DEFAULT 0,rotation DECIMAL(10,2) DEFAULT 0,
+    points TEXT,labelx DECIMAL(10,2) DEFAULT 0,labely DECIMAL(10,2) DEFAULT 0,fillcolor VARCHAR(20),
+    strokecolor VARCHAR(20),zindex INT DEFAULT 1,status VARCHAR(20) DEFAULT 'active',
+    FOREIGN KEY (floid) REFERENCES floor(floid),FOREIGN KEY (romid) REFERENCES room(romid));
+
+//
 alter table genericitem add itemcode varchar(100) after photo;
 
 alter table genitemmodelimages add itemcode varchar(30) after filename;

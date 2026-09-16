@@ -16,7 +16,6 @@ import com.google.gson.Gson;
 import com.mkjcstock.bean.general.sitesettings.floor.FloorSettingsBean;
 import com.mkjcstock.service.general.sitesettings.floor.FloorSettingsService;
 
-
 @WebServlet("/GetFloorBlockBasedAjax")
 public class GetFloorBlockBasedAjax extends HttpServlet {
 

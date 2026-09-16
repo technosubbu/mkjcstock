@@ -1524,13 +1524,10 @@ function roomsettings() {
 	});
 }
 
-
-$(function() {
-
-	// When Academic Year is changed
-	$(document).on('change', '.getfloorbafloor', function() {
+	$(function() {
+		$(document).on('change', '.getfloorbafloor', function(e) {
+				e.preventDefault();
 		let statusvalue = "active";
-
 		const blockid = $('#blockname').val();
 
 		// Reset dependent dropdown
@@ -13972,9 +13969,7 @@ function loaddiffgenitmimg(genitemid) {
 }
 
 function updateitemmodelcode(buttonElement, propId) {
-
 	if (!propId || String(propId).trim() === "") {
-
 		$(document).Toasts('create', {
 			class: 'bg-danger',
 			title: 'Invalid Selection',
@@ -14284,42 +14279,32 @@ function deleteitemmodelcode(buttonElement, propId) {
 	}
 
 	$.ajax({
-
 		type: "POST",
-
 		url: "portal/DeleteGenItemModelItemCode",
-
 		data: {
 			itmmdlimgid: propId
 		},
-
 		success: function(response) {
-
 			response = $.trim(response);
-
 			// ==========================================
 			// SUCCESS
 			// ==========================================
 			if (response === "SUCCESS") {
-
 				// Clear item code from current row
 				$currentRow
 					.find('input[name="itemcode"]')
 					.val("");
-
 				// Flash row green
 				$currentRow.css(
 					"background-color",
 					"#d4edda"
 				);
-
 				setTimeout(function() {
 					$currentRow.css(
 						"background-color",
 						""
 					);
 				}, 1000);
-
 				$(document).Toasts('create', {
 					class: 'bg-success',
 					title: 'Operation Successful',
@@ -14542,11 +14527,8 @@ function loaddiffgenitmspecimg(genitemid, gitpid) {
 														</button></td></tr>`;
 			});
 			if (rows === "") {
-				rows = `<tr>
-									                    <td colspan="5" class="text-center">
-									                        No Records Found
-									                    </td>
-									                </tr>`;
+				rows = `<tr><td colspan="5" class="text-center">
+						No Records Found</td></tr>`;
 			}
 			$("#diffgenitemimg").html(rows);
 		}
@@ -14947,6 +14929,363 @@ function deleteitemspecmodelcode(buttonElement, propId) {
 		}
 	});
 	return false;
+}
+
+$(document).ready(function() {
+	// Standardized delegated event unbinding to prevent memory leaks or dual triggers
+	$(document).off("click", "#roomlayout").on("click", "#roomlayout", function(e) {
+		e.preventDefault();
+		$.ajax({
+			url: "portal/JSPFileHandler",
+			type: "GET",
+			data: { page: "roomlayoutsettings" },
+			dataType: "html", // Best Practice: Explicitly tell jQuery to expect HTML text back
+			success: function(result) {
+				$(".content-wrapper").html(result);
+			},
+			error: function(xhr, status, error) {
+				if (xhr.status === 403) {
+					alert("Security Error: You are not authorized.");
+				} else if (xhr.status === 404) {
+					alert("Error: The requested page could not be found.");
+				} else {
+					alert("An unexpected error occurred. Please try again.");
+				}
+			}
+		});
+	});
+});
+
+$(function() {
+    // 1. Listen for changes on the source dropdowns that determine the room number
+    $(document).on('change', '#blockname, #floorname, #roompurpose', function() {
+        let statusvalue = "active";
+
+        const blockid = $('#blockname').val();
+        const floid = $('#floorname').val();
+        const rpid = $('#roompurpose').val();
+        
+        const $room = $('#roomnumber');
+
+        // Reset dependent dropdown with a loading state option
+        $room.empty().append('<option value="">Loading please wait....!</option>');
+        $('#hiddenromid').val("");
+
+        // Prevent AJAX if any required field is empty
+        if (!blockid || !floid || !rpid) {
+            $room.empty().append('<option value="">Select Any One</option>');
+            return;
+        }
+        // AJAX → fetch dependent data
+        $.ajax({
+            url: 'portal/GetRoomNumberBasedonPurpose',
+            type: 'GET',
+            dataType: 'json',
+            data: {
+                blockid: blockid,
+                floid: floid,
+                statusvalue: statusvalue,
+                rpid: rpid
+            },
+            success: function(data) {
+                $room.empty();
+                $room.append('<option value="">Select Any One</option>');
+                $('#hiddenromid').val("");
+
+                // 2. Loop through data and append option tags to the select dropdown
+                $.each(data, function(_, cls) {
+                    $room.append(`<option value="${cls.romid}">${cls.roomnumber}</option>`);
+                });
+            },
+            error: function() {
+                alert("Failed to load room numbers");
+                $room.empty().append('<option value="">Select Any One</option>');
+                $('#cabinnumber').val('');
+            }
+        });
+    });
+
+    // 3. Optional: If you still need to update #hiddenromid when they pick a room
+    $(document).on('change', '#roomnumber', function() {
+        $('#hiddenromid').val($(this).val());
+    });
+});
+
+function addroomlayout() {
+	let acadid = $('#pracayr').val();
+	let blockid = $('#blockname').val();
+	let floid = $('#floorname').val();
+	let rpid = $('#roompurpose').val();
+	let romid = $('#roomnumber').val();
+	let romutili = $('#roomutili').val();
+	let description = $('#description').val();
+	$('#pracayr, #blockname, #floorname, #roompurpose, #roomnumber, #roomutili, #description')
+		.removeClass('green-border');
+	if (!acadid || acadid === '0' || acadid === 'null') {
+		$('#pracayr').addClass('green-border');
+		alert("Select appropriate Academic Year");
+		return false;
+	}
+	if (!blockid || blockid === '0' || blockid === 'null') {
+		$('#blockname').addClass('green-border');
+		alert("Enter the proper Block name");
+		return false;
+	}
+	if (!floid || floid === '0' || floid === 'null') {
+		$('#floorname').addClass('green-border');
+		alert("Select appropriate Floor name");
+		return false;
+	}
+	if (!rpid || rpid === '0' || rpid === 'null') {
+		$('#roompurpose').addClass('green-border');
+		alert("Select appropriate Room purpose");
+		return false;
+	}
+
+	if (!romid || romid === '0' || romid === 'null') {
+		$('#roomnumber').addClass('green-border');
+		alert("Select appropriate Room Number");
+		return false;
+	}
+
+	if (!romutili || romutili === '0' || romutili === 'null') {
+		$('#roomutili').addClass('green-border');
+		alert("Enter the details");
+		return false;
+	}
+
+	$.ajax({
+		url: "portal/AddRoomUtilization",
+		type: "POST",
+		contentType: "application/json; charset=UTF-8",
+		dataType: "text",
+
+		data: JSON.stringify({
+			acadid: acadid,
+			blockid: blockid,
+			floid: floid,
+			rpid: rpid,
+			romid: romid,
+			romutili: romutili,
+			description: description
+		}),
+
+		success: function(response) {
+			response = $.trim(response);
+				// ==========================================
+			// SUCCESS
+			// ==========================================
+			if (response &&
+				response !== "FAILED" &&
+				response !== "SYSTEM_ERROR" &&
+				response !== "VALIDATION_ERROR" &&
+				response !== "INVALID_JSON" &&
+				response !== "INVALID_ACADEMIC_YEAR" &&
+				response !== "INVALID_BLOCK" &&
+				response !== "INVALID_FLOOR" &&
+				response !== "INVALID_ROOM_PURPOSE" &&
+				response !== "INVALID_ROOM_NUMBER" &&
+				response !== "INVALID_ROOM_UTILIZATION") {
+
+				$(document).Toasts('create', {
+					class: 'bg-success',
+					title: 'Operation Successful',
+					autohide: true,
+					delay: 4000,
+					body: 'Room utilization added successfully.'
+				});
+
+				// Only do this if the returned value is really HTML.
+				// $('.content-wrapper').html(response);
+			}
+
+			// ==========================================
+			// INVALID ACADEMIC YEAR
+			// ==========================================
+			else if (response === "INVALID_ACADEMIC_YEAR") {
+
+				$('#pracayr').addClass('green-border');
+
+				$(document).Toasts('create', {
+					class: 'bg-warning',
+					title: 'Invalid Academic Year',
+					autohide: true,
+					delay: 4000,
+					body: 'Please select an appropriate Academic Year.'
+				});
+			}
+
+			// ==========================================
+			// INVALID BLOCK
+			// ==========================================
+			else if (response === "INVALID_BLOCK") {
+
+				$('#blockname').addClass('green-border');
+
+				$(document).Toasts('create', {
+					class: 'bg-warning',
+					title: 'Invalid Block',
+					autohide: true,
+					delay: 4000,
+					body: 'Please select an appropriate Block.'
+				});
+			}
+
+			// ==========================================
+			// INVALID FLOOR
+			// ==========================================
+			else if (response === "INVALID_FLOOR") {
+
+				$('#floorname').addClass('green-border');
+
+				$(document).Toasts('create', {
+					class: 'bg-warning',
+					title: 'Invalid Floor',
+					autohide: true,
+					delay: 4000,
+					body: 'Please select an appropriate Floor.'
+				});
+			}
+
+			// ==========================================
+			// INVALID ROOM PURPOSE
+			// ==========================================
+			else if (response === "INVALID_ROOM_PURPOSE") {
+				$('#roompurpose').addClass('green-border');
+				$(document).Toasts('create', {
+					class: 'bg-warning',
+					title: 'Invalid Room Purpose',
+					autohide: true,
+					delay: 4000,
+					body: 'Please select an appropriate Room Purpose.'
+				});
+			}
+			// ==========================================
+			// INVALID ROOM NUMBER
+			// ==========================================
+			else if (response === "INVALID_ROOM_NUMBER") {
+
+				$('#roomnumber').addClass('green-border');
+
+				$(document).Toasts('create', {
+					class: 'bg-warning',
+					title: 'Invalid Room Number',
+					autohide: true,
+					delay: 4000,
+					body: 'Please select an appropriate Room Number.'
+				});
+			}
+
+			// ==========================================
+			// INVALID ROOM UTILIZATION
+			// ==========================================
+			else if (response === "INVALID_ROOM_UTILIZATION") {
+
+				$('#roomutili').addClass('green-border');
+
+				$(document).Toasts('create', {
+					class: 'bg-warning',
+					title: 'Invalid Room Utilization',
+					autohide: true,
+					delay: 4000,
+					body: 'Please enter the Room Utilization details.'
+				});
+			}
+
+			// ==========================================
+			// FAILED
+			// ==========================================
+			else if (response === "FAILED") {
+
+				$(document).Toasts('create', {
+					class: 'bg-danger',
+					title: 'Operation Failed',
+					autohide: true,
+					delay: 5000,
+					body: 'Room utilization could not be added.'
+				});
+			}
+
+			// ==========================================
+			// VALIDATION ERROR
+			// ==========================================
+			else if (response === "VALIDATION_ERROR") {
+
+				$(document).Toasts('create', {
+					class: 'bg-warning',
+					title: 'Validation Error',
+					autohide: true,
+					delay: 5000,
+					body: 'Please check the entered values.'
+				});
+			}
+
+			// ==========================================
+			// INVALID JSON
+			// ==========================================
+			else if (response === "INVALID_JSON") {
+
+				$(document).Toasts('create', {
+					class: 'bg-danger',
+					title: 'Invalid Request',
+					autohide: true,
+					delay: 5000,
+					body: 'Invalid data was sent to the server.'
+				});
+			}
+
+			// ==========================================
+			// SYSTEM ERROR
+			// ==========================================
+			else if (response === "SYSTEM_ERROR") {
+
+				$(document).Toasts('create', {
+					class: 'bg-danger',
+					title: 'System Error',
+					autohide: true,
+					delay: 5000,
+					body: 'A system error occurred while adding room utilization.'
+				});
+			}
+
+			// ==========================================
+			// UNKNOWN RESPONSE
+			// ==========================================
+			else {
+
+				$(document).Toasts('create', {
+					class: 'bg-danger',
+					title: 'Unexpected Response',
+					autohide: true,
+					delay: 5000,
+					body: 'Unexpected response received: ' + response
+				});
+			}
+		},
+
+		error: function(xhr, status, error) {
+			if (xhr.status === 403) {
+
+				$(document).Toasts('create', {
+					class: 'bg-danger',
+					title: 'Security Error',
+					autohide: true,
+					delay: 5000,
+					body: 'You are not authorized.'
+				});
+
+			} else {
+
+				$(document).Toasts('create', {
+					class: 'bg-danger',
+					title: 'Connection Error',
+					autohide: true,
+					delay: 5000,
+					body: 'An unexpected error occured'
+					});
+					}
+			}
+});
 }
 
 $(document).ready(function() {

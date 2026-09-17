@@ -14505,10 +14505,10 @@ function loaddiffgenitmspecimg(genitemid, gitpid) {
 				let idvalue = obj.itmpropmdlimgid;
 				let photo = filename ? `GenericItemSpecModelImageDelivery?file=${encodeURIComponent(filename)}` : '';
 				rows += `<tr><td>${i + 1}</td>
-								                    <td>${photo ? `<img src="${photo}" 
-									                                    class="item-photo"
-									                                    style="width:150px; height:150px; border-radius:5px;"
-									                                    alt="item photo">`: `<span>No Photo</span>`
+					     <td>${photo ? `<img src="${photo}" 
+						class="item-photo"
+						style="width:150px; height:150px; border-radius:5px;"
+						alt="item photo">`: `<span>No Photo</span>`
 					}
 									                    </td>
 									                    <td>${genitemname}</td>
@@ -15286,6 +15286,397 @@ function addroomlayout() {
 					}
 			}
 });
+}
+
+function updatromlay(value) {
+	var depid = value;
+	$.ajax({
+		url: "portal/UpdateAcademicFileHandler",
+		type: "POST",
+		data: {
+			page: "updatromlayout",
+			upacaid: depid        
+		},
+		success: function(data) {
+			$("#updatedeptmodalbodycontent").html(data);
+			initializeStatusFieldBehavior();
+			$('#updateacademicyear-modal').modal('show');
+		},
+		error: function(xhr, status, error) {
+			if (xhr.status === 403) {
+				alert("Security Error: You are not authorized.");
+			} else {
+				alert("An unexpected error occurred. Please try again.");
+			}
+		}
+	});
+}
+
+function updatromlaydetl() {
+	let romutid = $("#udepid").val();
+	let uromuti = $("#uromuti").val();
+	let udescription = $("#udescription").val();
+	let sta1 = $("#statusField").val();
+	// Remove previous validation borders
+	$("#utitle, #uromuti, #udescription,#statusField").removeClass("green-border");
+	if (!romutid || romutid === '0' || romutid === 'null') {
+		$('#udepid').addClass('green-border');
+		alert("Refresh and try again");
+		return false;
+	}
+	else if (!uromuti || uromuti === '0' || uromuti === 'null') {
+		$('#uromuti').addClass('green-border');
+		alert("Enter the Room utilization");
+		return false;
+	}
+	else if (!udescription || udescription === '0' || udescription === 'null') {
+		$('#udescription').addClass('green-border');
+		alert("Enter the description details");
+		return false;
+	}
+	else if (!sta1 || sta1 === '0' || sta1 === 'null') {
+		$('#statusField').addClass('green-border');
+		alert("Select appropriate Status");
+		return false;
+	}
+	$.ajax({
+		type: "POST",
+		url: "portal/UpdateRoomUtilization",
+		async: true,
+		contentType: "application/json",
+		dataType: "html",
+		data: JSON.stringify({
+			romutid: romutid,
+			uromuti: uromuti,
+			udescription: udescription,
+			status: sta1
+		}),
+		success: function(data) {
+			isFormValid1 = data;
+			$('.content-wrapper').html(data);
+			$('html, body').animate({
+				scrollTop: $('.content-wrapper').offset().top - 100
+			}, 400);
+		},
+		error: function(xhr, status, error) {
+			if (xhr.status === 403) {
+				alert("Security Error: You are not authorized.");
+			} else {
+				alert("An unexpected error occurred. Please try again.");
+			}
+		}
+	});
+	return true;
+}
+
+function delromlay(qupre) {
+	if (!confirm("Are you sure you want to delete this?")) {
+		return;
+	}
+	$.ajax({
+		type: "POST",
+		url: "portal/DeleteRoomUtilization",
+		data: {
+			romutid: qupre
+		},
+		async: true,
+		success: function(data) {
+			$('.content-wrapper').html(data);
+		},
+		error: function(xhr) {
+			if (xhr.status == 403) {
+				alert("Security Error: You are not authorized.");
+			} else {
+				alert("Unable to delete the record.");
+			}
+		}
+	});
+}
+
+function roomplotdesigns() {
+	$.ajax({
+		url: "portal/UpdateAcademicFileHandler",
+		type: "POST",
+		data: {
+			page: "roomplotsettings",
+		},
+		success: function(result) {
+			$(".content-wrapper").html(result);
+		},
+		error: function(xhr, status, error) {
+			if (xhr.status === 403) {
+				alert("Security Error: You are not authorized.");
+			} else {
+				alert("An unexpected error occurred. Please try again.");
+			}
+		}
+	});
+}
+
+function floorplotdesigns() {
+	$.ajax({
+		url: "portal/UpdateAcademicFileHandler",
+		type: "POST",
+		data: {
+			page: "floorplotsettings",
+		},
+		success: function(result) {
+			$(".content-wrapper").html(result);
+		},
+		error: function(xhr, status, error) {
+			if (xhr.status === 403) {
+				alert("Security Error: You are not authorized.");
+			} else {
+				alert("An unexpected error occurred. Please try again.");
+			}
+		}
+	});
+}
+
+function elementtype() {
+	$.ajax({
+		url: "portal/UpdateAcademicFileHandler",
+		type: "POST",
+		data: {
+			page: "elementtypesettings",
+		},
+		success: function(result) {
+			$(".content-wrapper").html(result);
+		},
+		error: function(xhr, status, error) {
+			if (xhr.status === 403) {
+				alert("Security Error: You are not authorized.");
+			} else {
+				alert("An unexpected error occurred. Please try again.");
+			}
+		}
+	});
+}
+
+function addspaceorareas() {
+	let typeofspace = $('#typeofspace').val();
+	let description = $('#description').val();
+	$('#typeofspace, #description').removeClass('green-border');
+	if (!typeofspace || typeofspace === '0' || typeofspace === 'null') {
+		$('#pracayr').addClass('green-border');
+		alert("Enter appropriate Space or Areas");
+		return false;
+	}
+	if (!description || description === '0' || description === 'null') {
+		$('#description').addClass('green-border');
+		alert("Enter the Description");
+		return false;
+	}
+	$.ajax({
+		url: "portal/AddSpaceorAreas",
+		type: "POST",
+		contentType: "application/json; charset=UTF-8",
+		dataType: "text",
+		data: JSON.stringify({
+			typeofspace: typeofspace,
+			description: description
+		}),
+		success: function(response) {
+			response = $.trim(response);
+				// ==========================================
+			// SUCCESS
+			// ==========================================
+			if (response &&
+				response !== "FAILED" &&
+				response !== "SYSTEM_ERROR" &&
+				response !== "VALIDATION_ERROR" &&
+				response !== "INVALID_JSON" &&
+				response !== "INVALID_SPACE_OR_AREAS" &&
+				response !== "INVALID_TYPE") {
+				$(document).Toasts('create', {
+					class: 'bg-success',
+					title: 'Operation Successful',
+					autohide: true,
+					delay: 4000,
+					body: 'Space or Areas added successfully.'
+				});
+			}
+			else if (response === "INVALID_SPACE_OR_AREAS") {
+				$('#typeofspace').addClass('green-border');
+				$(document).Toasts('create', {
+					class: 'bg-warning',
+					title: 'Invalid Space or Areas',
+					autohide: true,
+					delay: 4000,
+					body: 'Please select an appropriate Space or Areas.'
+				});
+			}
+			else if (response === "FAILED") {
+				$(document).Toasts('create', {
+					class: 'bg-danger',
+					title: 'Operation Failed',
+					autohide: true,
+					delay: 5000,
+					body: 'Space or Areas could not be added.'
+				});
+			}
+			else if (response === "VALIDATION_ERROR") {
+				$(document).Toasts('create', {
+					class: 'bg-warning',
+					title: 'Validation Error',
+					autohide: true,
+					delay: 5000,
+					body: 'Please check the entered values.'
+				});
+			}
+			else if (response === "INVALID_JSON") {
+				$(document).Toasts('create', {
+					class: 'bg-danger',
+					title: 'Invalid Request',
+					autohide: true,
+					delay: 5000,
+					body: 'Invalid data was sent to the server.'
+				});
+			}
+			else if (response === "SYSTEM_ERROR") {
+				$(document).Toasts('create', {
+					class: 'bg-danger',
+					title: 'System Error',
+					autohide: true,
+					delay: 5000,
+					body: 'A system error occurred while adding room utilization.'
+				});
+			}
+			else {
+				$(document).Toasts('create', {
+					class: 'bg-danger',
+					title: 'Unexpected Response',
+					autohide: true,
+					delay: 5000,
+					body: 'Unexpected response received: ' + response
+				});
+			}
+		},
+		error: function(xhr, status, error) {
+			if (xhr.status === 403) {
+				$(document).Toasts('create', {
+					class: 'bg-danger',
+					title: 'Security Error',
+					autohide: true,
+					delay: 5000,
+					body: 'You are not authorized.'
+				});
+			} else {
+				$(document).Toasts('create', {
+					class: 'bg-danger',
+					title: 'Connection Error',
+					autohide: true,
+					delay: 5000,
+					body: 'An unexpected error occured'
+					});
+					}
+			}
+});
+}
+
+function updtspaceorarea(value) {
+	var depid = value;
+	$.ajax({
+		url: "portal/UpdateAcademicFileHandler",
+		type: "POST",
+		data: {
+			page: "updatspaceorarea",
+			upacaid: depid        
+		},
+		success: function(data) {
+			$("#updatedeptmodalbodycontent").html(data);
+			initializeStatusFieldBehavior();
+			$('#updateacademicyear-modal').modal('show');
+		},
+		error: function(xhr, status, error) {
+			if (xhr.status === 403) {
+				alert("Security Error: You are not authorized.");
+			} else {
+				alert("An unexpected error occurred. Please try again.");
+			}
+		}
+	});
+}
+
+function updatromlaydetl() {
+	let romutid = $("#udepid").val();
+	let uromuti = $("#uromuti").val();
+	let udescription = $("#udescription").val();
+	let sta1 = $("#statusField").val();
+	// Remove previous validation borders
+	$("#utitle, #uromuti, #udescription,#statusField").removeClass("green-border");
+	if (!romutid || romutid === '0' || romutid === 'null') {
+		$('#udepid').addClass('green-border');
+		alert("Refresh and try again");
+		return false;
+	}
+	else if (!uromuti || uromuti === '0' || uromuti === 'null') {
+		$('#uromuti').addClass('green-border');
+		alert("Enter the Room utilization");
+		return false;
+	}
+	else if (!udescription || udescription === '0' || udescription === 'null') {
+		$('#udescription').addClass('green-border');
+		alert("Enter the description details");
+		return false;
+	}
+	else if (!sta1 || sta1 === '0' || sta1 === 'null') {
+		$('#statusField').addClass('green-border');
+		alert("Select appropriate Status");
+		return false;
+	}
+	$.ajax({
+		type: "POST",
+		url: "portal/UpdateRoomUtilization",
+		async: true,
+		contentType: "application/json",
+		dataType: "html",
+		data: JSON.stringify({
+			romutid: romutid,
+			uromuti: uromuti,
+			udescription: udescription,
+			status: sta1
+		}),
+		success: function(data) {
+			isFormValid1 = data;
+			$('.content-wrapper').html(data);
+			$('html, body').animate({
+				scrollTop: $('.content-wrapper').offset().top - 100
+			}, 400);
+		},
+		error: function(xhr, status, error) {
+			if (xhr.status === 403) {
+				alert("Security Error: You are not authorized.");
+			} else {
+				alert("An unexpected error occurred. Please try again.");
+			}
+		}
+	});
+	return true;
+}
+
+function delromlay(qupre) {
+	if (!confirm("Are you sure you want to delete this?")) {
+		return;
+	}
+	$.ajax({
+		type: "POST",
+		url: "portal/DeleteRoomUtilization",
+		data: {
+			romutid: qupre
+		},
+		async: true,
+		success: function(data) {
+			$('.content-wrapper').html(data);
+		},
+		error: function(xhr) {
+			if (xhr.status == 403) {
+				alert("Security Error: You are not authorized.");
+			} else {
+				alert("Unable to delete the record.");
+			}
+		}
+	});
 }
 
 $(document).ready(function() {

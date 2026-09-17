@@ -126,17 +126,13 @@ public class AddRoomUtilization extends HttpServlet {
                 && !dataObject.get("romutili").isJsonNull()
                 ? dataObject.get("romutili").getAsString().trim()
                 : "";
-
+        String status="active";
         String description =
                 dataObject.has("description")
                 && !dataObject.get("description").isJsonNull()
                 ? dataObject.get("description").getAsString().trim()
                 : "";
 
-
-        /*
-         * VALIDATION
-         */
         try {
 
             if (acadid.isEmpty()
@@ -162,7 +158,6 @@ public class AddRoomUtilization extends HttpServlet {
                 response.getWriter().write("INVALID_FLOOR");
                 return;
             }
-
             if (rpid.isEmpty()
                     || "0".equalsIgnoreCase(rpid)
                     || "null".equalsIgnoreCase(rpid)) {
@@ -195,6 +190,7 @@ public class AddRoomUtilization extends HttpServlet {
             bean.setRomutili(romutili);
             bean.setDescription(description);
             bean.setUsername(settedusername);
+            bean.setStatus(status);
             log.debug(
                     "Add room utilization request received. " +
                     "acadid: {}, blockid: {}, floid: {}, rpid: {}, " +

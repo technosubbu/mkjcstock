@@ -104,25 +104,7 @@ if (getdelmessage !=null) {
             <div class="card">
               <div class="card-header">
                 <h3 class="card-title">Cabins List</h3>
-          
-          <!-- <div class="card-tools">
-<div class="col" id="adddept">
-    <button type="button" class="btn btn-light" onclick="downacayearreport()">
-                    <i class="fas fa-file-pdf"></i> 
-                  PDF
-       </button>
-</div>
-</div>
-            <div class="card-tools">
-<div class="col" id="adddept">
-    <button type="button" class="btn btn-light" id="downloadacademicyearExcel">
-                    <i class="fas fa-file-excel"></i> 
-                    EXCEL
-                  
-       </button>
-       
-</div>
-</div>  -->    
+           
 <div class="card-tools">
 <div class="col" id="adddept">
     <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#adddept-modal">

@@ -4,6 +4,7 @@ public class RoomSettingsBean {
 	
 private String romutid;	
 private String acadid;
+private String academicyear;
 private String floid;	
 private String bloid;
 private String romutili;
@@ -20,7 +21,16 @@ private String description;
 private String status;
 private String username;
 private String createdat;
+private String spaceid;
+private String type;
 
+
+public String getAcademicyear() {
+	return academicyear;
+}
+public void setAcademicyear(String academicyear) {
+	this.academicyear = academicyear;
+}
 public String getRomutid() {
 	return romutid;
 }
@@ -128,6 +138,18 @@ public String getCreatedat() {
 }
 public void setCreatedat(String createdat) {
 	this.createdat = createdat;
+}
+public String getSpaceid() {
+	return spaceid;
+}
+public void setSpaceid(String spaceid) {
+	this.spaceid = spaceid;
+}
+public String getType() {
+	return type;
+}
+public void setType(String type) {
+	this.type = type;
 }
 
 }

@@ -159,33 +159,26 @@ if (getdelmessage !=null) {
             </div>
             
             <div class="modal-body">
-            
-            <div class="form-group">
-                      <label for="blockname">BLOCK NAME<span>**</span></label>
-                                  			
-            			<select class="form-control getfloorbafloor" id="blockname" name="blockname">
-        				<option value="">Select Any One</option>
-        					<% 
-                       BlockSettingsService service=new BlockSettingsService();
+                <div class="form-group">
+                     <label for="blockname">BLOCK NAME<span>**</span></label>
+            		<select class="form-control getfloorbafloor" id="blockname" name="blockname">
+        			<option value="">Select Any One</option>
+        			<% BlockSettingsService service=new BlockSettingsService();
                        BlockSettingsBean bean=new BlockSettingsBean();	  
-        			   //String activestatus="active";
-        			  // bean.setStatus(activestatus);
-                       List<BlockSettingsBean> listBean=service.getFilterBasedBlockNameList(bean);
+        			   List<BlockSettingsBean> listBean=service.getFilterBasedBlockNameList(bean);
     		  		   Iterator<BlockSettingsBean> acairb=listBean.listIterator();
 				       while(acairb.hasNext())
 				    {
 				    	   BlockSettingsBean sbd=new BlockSettingsBean();
-					sbd=(BlockSettingsBean)acairb.next();
-					%>
-       		 <option value="<%=sbd.getBloid()%>"><%=sbd.getBlockname()%></option>
+					sbd=(BlockSettingsBean)acairb.next();%>
+       		 		<option value="<%=sbd.getBloid()%>"><%=sbd.getBlockname()%></option>
         			<%} %>
-    			</select>                   
-                      
-                      </div>
+    				</select>                   
+                 </div>
                       
                       <div class="form-group">
                       <label for="floorname">FLOOR NAME<span>**</span></label>
-                                  			
+                            			
             			<select class="form-control" id="floorname" name="floorname">
         				<option value="">Select Any One</option>
         				        				
@@ -201,20 +194,17 @@ if (getdelmessage !=null) {
         				<% 
                        RoomPurposeSettingsService roomService=new RoomPurposeSettingsService();
                        RoomSettingsBean rbean=new RoomSettingsBean();	  
-        			   //String activestatus="active";
-        			  // bean.setStatus(activestatus);
-                       List<RoomSettingsBean> rlistBean=roomService.getRoomPurposeList();
+        			   List<RoomSettingsBean> rlistBean=roomService.getRoomPurposeList();
     		  		   Iterator<RoomSettingsBean> racairb=rlistBean.listIterator();
 				       while(racairb.hasNext())
-				    {
+				    		{
 				    	   RoomSettingsBean sbd=new RoomSettingsBean();
-					sbd=(RoomSettingsBean)racairb.next();
+							sbd=(RoomSettingsBean)racairb.next();
 					%>
        		 	<option value="<%=sbd.getRpid()%>"><%=sbd.getRoompurpose()%></option>
         			<%} %>	
     				</select>                   
-                      
-                      </div>
+                    </div>
             
                       <div class="form-group">
                       <label for="roomnumber">Room Number<span>**</span></label>
@@ -228,7 +218,6 @@ if (getdelmessage !=null) {
                       <textarea class="form-control" rows="8" id="description" name="description" maxlength="299" 
                       title="Enter block description this block is admission block" required>DESCRIPTION</textarea>
                       </div>
-                                                               
                       </div>
               
             <div class="modal-footer justify-content-between">
@@ -242,8 +231,7 @@ if (getdelmessage !=null) {
           </div>
            
       <div class="card">
-            
-              <div class="card-body table-responsive p-0 empbasic">
+            <div class="card-body table-responsive p-0 empbasic">
                 <table id="dataTable" class="table table-head-fixed table-hover text-nowrap" class="display" style="width:100%">
                   <thead>
                     <tr>

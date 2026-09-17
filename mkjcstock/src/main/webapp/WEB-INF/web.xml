@@ -2160,5 +2160,60 @@
     	<servlet-name>AddRoomUtilization</servlet-name>
     	<url-pattern>/portal/AddRoomUtilization</url-pattern>
   	</servlet-mapping> 
+  	
+  	<servlet>
+    	<description></description>
+   	 	<display-name>UpdateRoomUtilization</display-name>
+    	<servlet-name>UpdateRoomUtilization</servlet-name>
+    	<servlet-class>com.mkjcstock.controller.general.sitesettings.roomutilization.UpdateRoomUtilization</servlet-class>
+  	</servlet>
+  	<servlet-mapping>
+    	<servlet-name>UpdateRoomUtilization</servlet-name>
+    	<url-pattern>/portal/UpdateRoomUtilization</url-pattern>
+ 	</servlet-mapping>
+ 	
+ 	<servlet>
+    	<description></description>
+   	 	<display-name>DeleteRoomUtilization</display-name>
+    	<servlet-name>DeleteRoomUtilization</servlet-name>
+    	<servlet-class>com.mkjcstock.controller.general.sitesettings.roomutilization.DeleteRoomUtilization</servlet-class>
+  	</servlet>
+  	<servlet-mapping>
+    	<servlet-name>DeleteRoomUtilization</servlet-name>
+    	<url-pattern>/portal/DeleteRoomUtilization</url-pattern>
+ 	</servlet-mapping>
+ 	
+ 	<servlet>
+    	<description></description>
+    	<display-name>AddSpaceorAreas</display-name>
+    	<servlet-name>AddSpaceorAreas</servlet-name>
+    	<servlet-class>com.mkjcstock.controller.general.sitesettings.spaceorareas.AddSpaceorAreas</servlet-class>
+ 	</servlet>
+  	<servlet-mapping>
+    	<servlet-name>AddSpaceorAreas</servlet-name>
+    	<url-pattern>/portal/AddSpaceorAreas</url-pattern>
+  	</servlet-mapping> 
+  	
+  	<servlet>
+    	<description></description>
+   	 	<display-name>UpdateSpaceorAreas</display-name>
+    	<servlet-name>UpdateSpaceorAreas</servlet-name>
+    	<servlet-class>com.mkjcstock.controller.general.sitesettings.spaceorareas.UpdateSpaceorAreas</servlet-class>
+  	</servlet>
+  	<servlet-mapping>
+    	<servlet-name>UpdateSpaceorAreas</servlet-name>
+    	<url-pattern>/portal/UpdateSpaceorAreas</url-pattern>
+ 	</servlet-mapping>
+ 	
+ 	<servlet>
+    	<description></description>
+   	 	<display-name>DeleteSpaceorAreas</display-name>
+    	<servlet-name>DeleteSpaceorAreas</servlet-name>
+    	<servlet-class>com.mkjcstock.controller.general.sitesettings.spaceorareas.DeleteSpaceorAreas</servlet-class>
+  	</servlet>
+  	<servlet-mapping>
+    	<servlet-name>DeleteSpaceorAreas</servlet-name>
+    	<url-pattern>/portal/DeleteSpaceorAreas</url-pattern>
+ 	</servlet-mapping>
   
 </web-app>

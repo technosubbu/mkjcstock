@@ -6,10 +6,11 @@ import java.util.List;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import com.mkjcstock.dao.connection.DBConnection;
-
+import com.mkjcstock.bean.calendar.CalendarBean;
 import com.mkjcstock.bean.general.sitesettings.room.RoomSettingsBean;
 import com.mkjcstock.dao.connection.Manager.transaction.TransactionManager;
 import com.mkjcstock.dao.general.roomutilization.RoomUtilizationDao;
+import com.mkjcstock.exception.DatabaseConnectionException;
 
 public class RoomUtilizationService {
 	
@@ -109,4 +110,109 @@ public List<RoomSettingsBean> getAllRoomUtilizationonQuery(
     }
 }
 
+public boolean updateRoomUtilization(RoomSettingsBean bean) {
+	Connection con = null;
+	// Safety check to prevent NullPointerExceptions during initial state logging
+	String romutid = (bean != null) ? bean.getRomutid() : null;
+	log.debug("Service starting Update Room Utilization details update process. Target  {}", romutid);
+	try {
+		con = db.getconnection();
+		log.trace("Database connection successfully established for romutid: {}", romutid);
+		TransactionManager.begin(con);
+		log.trace("Transaction context initiated for romutid: {}", romutid);
+		// Pass connection context to the DAO layer
+		boolean status = dDao.updateRoomUtilization(con, bean);
+		if (status) {
+			TransactionManager.commit(con);
+			log.info("Room Utilization details updated and committed successfully. romutid: {}", romutid);
+		} else {
+			TransactionManager.rollback(con);
+			log.warn("DAO reported zero rows affected. Transaction rolled back. romutid: {}", romutid);
+		}
+		return status;
+	} catch (Exception e) {
+		TransactionManager.rollback(con);
+		log.error(
+				"Critical error encountered during Room Utilization details update. Transaction rolled back. romutid: {}",
+				romutid, e);
+		return false;
+	} finally {
+		try {
+			TransactionManager.end(con);
+			log.trace("Transaction context finalized cleanly for romutid: {}", romutid);
+		} catch (Exception ex) {
+			log.error("Failed to cleanly finalize transaction context for romutid: {}", romutid, ex);
+		}
+	try {
+			db.closeConnection(con);
+			log.trace("Database connection returned to pool for romutid: {}", romutid);
+		} catch (Exception ex) {
+			log.error("Failed to close database connection for romutid: {}", romutid, ex);
+		}
+	}
+}
+
+public boolean deleteRoomUtilization(RoomSettingsBean bbean) {
+	boolean allDeletionsSuccessful = true;
+	String romutid = bbean.getRomutid();
+	// Validate input parameters
+	if (romutid == null || romutid.trim().isEmpty()) {
+		log.warn("Service: Attempt to delete Events Details with null or empty ID. Returning false.");
+		return false;
+	}
+	// Support single or multiple comma-separated IDs mapping loops
+	String[] idsToDelete = romutid.split(",");
+	for (String id : idsToDelete) {
+		String trimmedId = id.trim();
+		if (trimmedId.isEmpty()) {
+			log.warn("Service: Encountered an empty ID. Skipping execution block.");
+			continue;
+		}
+		RoomSettingsBean currentDeleteBean = new RoomSettingsBean();
+		currentDeleteBean.setRomutid(trimmedId);
+		boolean currentDeletionStatus = false;
+		Connection con = null;
+		try {
+			con = db.getconnection();
+			TransactionManager.begin(con);
+			currentDeletionStatus = dDao.deleteRoomUtilization(con, currentDeleteBean);
+			if (currentDeletionStatus) {
+				TransactionManager.commit(con);
+				log.info("Service: Successfully deleted Events Details record and committed transaction. ID: {}",
+						trimmedId);
+			} else {
+				TransactionManager.rollback(con);
+				log.warn(
+						"Service: Failed to delete Events Details record or zero rows affected. Transaction rolled back. ID: {}",
+						trimmedId);
+				allDeletionsSuccessful = false;
+			}
+		} catch (DatabaseConnectionException e) {
+			TransactionManager.rollback(con);
+			log.error("Service: Database error while deleting Events Details. Transaction rolled back. ID: {}",
+					trimmedId, e);
+
+			allDeletionsSuccessful = false;
+		} catch (Exception e) {
+			TransactionManager.rollback(con);
+			log.error(
+					"Service: Unexpected error while deleting Events Details. Transaction rolled back. ID: {}",
+					trimmedId, e);
+			allDeletionsSuccessful = false;
+		} finally {
+			// Clean up and release database session connections back to pool arrays
+			try {
+				TransactionManager.end(con);
+			} catch (Exception ex) {
+				log.error("Error ending context for ID: {}", trimmedId, ex);
+			}
+			try {
+				db.closeConnection(con);
+			} catch (Exception ex) {
+				log.error("Error releasing connection for ID: {}", trimmedId, ex);
+			}
+		}
+	}
+	return allDeletionsSuccessful;
+	}
 }

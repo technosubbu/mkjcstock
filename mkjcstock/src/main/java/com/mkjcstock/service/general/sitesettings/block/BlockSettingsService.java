@@ -69,7 +69,6 @@ public List<BlockSettingsBean> getBlockNameList()
 
 public List<BlockSettingsBean> getFilterBasedBlockNameList(BlockSettingsBean bbean)
 {
-	
 	return bd.getAllBockNamelist(bbean);
 }
 

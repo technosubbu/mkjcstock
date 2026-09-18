@@ -1,3 +1,4 @@
+<%@page import="com.mkjcstock.service.roomutilization.SpacesorAreasService"%>
 <%@page import="com.mkjcstock.service.roomutilization.RoomUtilizationService"%>
 <%@page import="com.mkjcstock.bean.general.sitesettings.room.RoomSettingsBean"%>
 <%@page import="java.util.Iterator"%>
@@ -13,10 +14,10 @@ RoomSettingsBean academicYear = null;
      if (acadIdParam != null && !acadIdParam.isEmpty()) {
         try {
             String spaceid = acadIdParam;
-            RoomUtilizationService invoexpenService = new RoomUtilizationService();
+            SpacesorAreasService invoexpenService = new SpacesorAreasService();
             RoomSettingsBean getBean=new RoomSettingsBean();
             getBean.setSpaceid(spaceid);
-            List<RoomSettingsBean> ll = invoexpenService.getAllRoomUtilizationonQuery(getBean);
+            List<RoomSettingsBean> ll = invoexpenService.getAllSpacesorAreasonQuery(getBean);
             Iterator<RoomSettingsBean> itr1 = ll.listIterator();
 			while (itr1.hasNext()) {
 				RoomSettingsBean cb = (RoomSettingsBean) itr1.next();
@@ -24,9 +25,9 @@ RoomSettingsBean academicYear = null;
 				<div class="modal-body" id="actualModalFormContent">
 			    <input type="hidden" name="udepid" id="udepid" value="<%= acadIdParam %>"/>
 			    <div class="form-group">
-			        <label for="utype">Type</label>
-			        <input type="text" class="form-control" id="utype" name="utype" 
-			         value="<%= cb.getType()%>" readonly>
+			        <label for="utypevalue">Type</label>
+			        <input type="text" class="form-control" id="utypevalue" name="utypevalue" 
+			         value="<%= cb.getType()%>">
 			    </div>
 			  	 
 			  	<div class="form-group">

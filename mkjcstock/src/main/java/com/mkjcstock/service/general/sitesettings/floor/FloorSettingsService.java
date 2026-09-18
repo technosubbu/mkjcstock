@@ -73,6 +73,12 @@ public List<FloorSettingsBean> getFilterBasedFloorNameList(FloorSettingsBean bbe
 	return bd.getAllFloorNamelist(bbean);
 }
 
+public List<FloorSettingsBean> getFilterBasedFloorNameListDetails(
+        FloorSettingsBean bbean) {
+
+    return bd.getFilterBasedFloorNameListDetails(bbean);
+}
+
 public List<FloorSettingsBean> getFloorNameDetail(String floid)
 {
 	FloorSettingsBean sb=new FloorSettingsBean();

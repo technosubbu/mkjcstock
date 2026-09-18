@@ -259,14 +259,14 @@ table {
 					<h3 class="card-title">
 						<b>MAP Data</b>
 					</h3>
-					<div class="card-tools">
+					<!-- <div class="card-tools">
 						<div class="col" id="adddept">
 							<button type="button" class="btn btn-default"
 								onclick="elementtype()">
 								<i class="fa fa-id-badge" aria-hidden="true"></i> &nbsp; <b>Spaces (or) Areas</b>
 							</button>
 						</div>
-					</div>
+					</div> -->
 					
 					<!-- <div class="card-tools">
 						<div class="col" id="adddept">

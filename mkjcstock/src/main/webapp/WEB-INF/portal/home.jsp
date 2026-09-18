@@ -647,7 +647,7 @@ rotate(
                     </a>
                 </li>
                 
-                <li class="nav-item" id="">
+                <li class="nav-item" id="viewmapdetails">
                     <a href="#" class="nav-link">
                         <i class="far fa-circle nav-icon"></i>
                         <p>View Map</p>
@@ -768,12 +768,16 @@ rotate(
 	<script
 		src="<%=request.getContextPath()%>/assets/js/form-validation.js"
 		type="text/javascript"></script>
+		
+	
+<script src="<%=request.getContextPath()%>/assets/js/map/d3.min.js"></script>
 
-	<script src="<%=request.getContextPath()%>/assets/js/client.js"
-		type="text/javascript"></script>
-	<script>
-		var contextPath = "${pageContext.request.contextPath}";
-	</script>
+<script>
+    var contextPath = "<%=request.getContextPath()%>";
+</script>
+
+<script src="<%=request.getContextPath()%>/assets/js/client.js"></script>
+<script src="<%=request.getContextPath()%>/assets/js/map/floor-map.js"></script>
 
 
 

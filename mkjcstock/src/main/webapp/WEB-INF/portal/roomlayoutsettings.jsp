@@ -264,7 +264,7 @@ table {
 					<div class="card-tools">
 						<div class="col" id="adddept">
 							<button type="button" class="btn btn-default"
-								onclick="vendrprilistupload()">
+								onclick="floorplotdesigns()">
 								<i class="fa fa-id-badge" aria-hidden="true"></i> &nbsp; <b>Floor Plot Settings</b>
 							</button>
 						</div>

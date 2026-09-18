@@ -109,9 +109,9 @@ public class UpdateSpaceorAreas extends HttpServlet {
                         .trim()
                 : "";
         String utype =
-                dataObject.has("gettype")
-                && !dataObject.get("gettype").isJsonNull()
-                ? dataObject.get("gettype")
+                dataObject.has("utype")
+                && !dataObject.get("utype").isJsonNull()
+                ? dataObject.get("utype")
                         .getAsString()
                         .trim()
                 : "";
@@ -165,6 +165,7 @@ public class UpdateSpaceorAreas extends HttpServlet {
                 dispatcher.forward(request, response);
                 return;
             }
+            System.out.println("space id "+spaceid+ "utype= "+utype+" description= "+udescription+" status= "+status );
             bean.setSpaceid(spaceid);
             bean.setType(utype);
             bean.setDescription(udescription);

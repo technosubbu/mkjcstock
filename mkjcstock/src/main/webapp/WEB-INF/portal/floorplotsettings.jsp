@@ -1,7 +1,13 @@
-<%@page import="com.mkjcstock.bean.general.sitesettings.room.RoomSettingsBean"%>
-<%@page import="com.mkjcstock.service.roomutilization.RoomUtilizationService"%>
-<%@page import="com.mkjcstock.service.general.sitesettings.block.BlockSettingsService"%>
-<%@page import="com.mkjcstock.bean.general.sitesettings.block.BlockSettingsBean"%>
+<%@page
+	import="com.mkjcstock.service.roomutilization.SpacesorAreasService"%>
+<%@page
+	import="com.mkjcstock.bean.general.sitesettings.room.RoomSettingsBean"%>
+<%@page
+	import="com.mkjcstock.service.roomutilization.RoomUtilizationService"%>
+<%@page
+	import="com.mkjcstock.service.general.sitesettings.block.BlockSettingsService"%>
+<%@page
+	import="com.mkjcstock.bean.general.sitesettings.block.BlockSettingsBean"%>
 <%@page
 	import="com.mkjcstock.bean.general.stocksettings.departments.DepartmentSettingsBean"%>
 <%@page
@@ -252,45 +258,19 @@ table {
 	<%
 	}
 	%>
-	<!-- <div class="row">
+	<div class="row">
 		<div class="col-12">
 			<div class="card">
 				<div class="card-header">
 					<h3 class="card-title">
-						<b>MAP Data</b>
+						<b>Floor Plot Data Settings</b>
 					</h3>
 					<div class="card-tools">
 						<div class="col" id="adddept">
 							<button type="button" class="btn btn-default"
-								onclick="editquotepricelist()">
-								<i class="fa fa-id-badge" aria-hidden="true"></i> &nbsp; <b>Room Plot Designs</b>
-							</button>
-						</div>
-					</div>
-					
-					<div class="card-tools">
-						<div class="col" id="adddept">
-							<button type="button" class="btn btn-default"
-								onclick="vendrprilistupload()">
-								<i class="fa fa-id-badge" aria-hidden="true"></i> &nbsp; <b>File(Price List) Attachment</b>
-							</button>
-						</div>
-					</div>
-					
-					<div class="card-tools">
-						<div class="col" id="adddept">
-							<button type="button" class="btn btn-default"
-								onclick="vdrprilitviewddelete()">
-								<i class="fa fa-id-badge" aria-hidden="true"></i> &nbsp; <b>View and Delete</b>
-							</button>
-						</div>
-					</div>
-					
-					<div class="card-tools">
-						<div class="col" id="adddept">
-							<button type="button" class="btn btn-default"
-								onclick="quotefintotamt()">
-								<i class="fa fa-id-badge" aria-hidden="true"></i> &nbsp; <b>Quote Grand Total Amount</b>
+								onclick="elementtype()">
+								<i class="fa fa-id-badge" aria-hidden="true"></i> &nbsp; <b>Spaces
+									(or) Areas</b>
 							</button>
 						</div>
 					</div>
@@ -299,367 +279,418 @@ table {
 			</div>
 		</div>
 
-	</div> -->
+	</div>
 	<div class="row">
 
 		<div class="col-12">
 			<!--    <div class="col-md-6 mx-auto"> -->
 			<div class="card card-info" id="billentrycard">
 				<div class="card-header">
-					<h3 class="card-title">MAP Data</h3>
+					<h3 class="card-title">Floor Plot Data</h3>
 					<!-- /.modal-content -->
 				</div>
 				<!-- /.card-header -->
 				<div class="card-body table-responsive">
 					<form autocomplete="off">
 						<div class="card col-12">
+							<div class="card-body">
+								<div class="row">
+									<div class="col-2">
+										<div class="form-group">
+											<label for="pracayr">Academic Year<span>**</span></label> <select
+												class="form-control" id="pracayr" name="pracayr">
+												<option value="">Select Any One</option>
+												<%
+												AcademicYearService acaYearService = new AcademicYearService();
+												AcademicYearBean rbean = new AcademicYearBean();
+												String activestatus = "active";
+												List<AcademicYearBean> rlistBean = acaYearService.getStatusBasedAcademicYearList(activestatus);
+												Iterator<AcademicYearBean> racairb = rlistBean.listIterator();
+												while (racairb.hasNext()) {
+													AcademicYearBean sbd = new AcademicYearBean();
+													sbd = (AcademicYearBean) racairb.next();
+												%>
+												<option value="<%=sbd.getAcadid()%>"><%=sbd.getAcademicyear()%></option>
+												<%}%>
+											</select>
+										</div>
+									</div>
+
+									<div class="col-3">
+										<div class="form-group">
+											<label for="blockname">Block</label> <select
+												class="form-control getfloorbafloor" id="blockname"
+												name="blockname" required>
+												<option value="">Select Any One</option>
+												<%
+												BlockSettingsService blkService = new BlockSettingsService();
+												BlockSettingsBean dBean = new BlockSettingsBean();
+												String status = "active";
+												dBean.setStatus(status);
+												List<BlockSettingsBean> dListBean = blkService.getFilterBasedBlockNameList(dBean);
+												Iterator<BlockSettingsBean> dItrBean = dListBean.listIterator();
+												while (dItrBean.hasNext()) {
+													BlockSettingsBean sbd = new BlockSettingsBean();
+													sbd = (BlockSettingsBean) dItrBean.next();
+												%>
+												<option value="<%=sbd.getBloid()%>"><%=sbd.getBlockname()%>
+													-- (<%=sbd.getAlias()%>)
+												</option>
+												<%
+												}
+												%>
+											</select>
+										</div>
+									</div>
+
+									<div class="col-2">
+										<div class="form-group">
+											<label for="floorname">FLOOR NAME<span>**</span></label> <select
+												class="form-control getroompurposebafloor" id="floorname"
+												name="floorname">
+												<option value="">Select Any One</option>
+											</select>
+										</div>
+									</div>
+									
+								</div>
+							</div>
+						</div>
+					</form>
+
+					<div class="row">
+
+						<div class="col-12">
+
+							<div class="card card-info">
+
+								<div class="card-header">
+
+									<h6 class="card-title">
+										<b>Floor Element Details</b>
+									</h6>
+
+								</div>
+
 								<div class="card-body">
 									<div class="row">
-										<div class="col-2">
+										<div class="col-md-4">
 											<div class="form-group">
-												<label for="pracayr">Academic Year<span>**</span></label> 
-												<select class="form-control" id="pracayr" name="pracayr">
+												<label for="elementtype">Space or Area</label> <select
+													class="form-control" id="elementtype" name="elementtype"
+													required>
 													<option value="">Select Any One</option>
-													<%AcademicYearService acaYearService = new AcademicYearService();
-													AcademicYearBean rbean = new AcademicYearBean();
-													String activestatus = "active";
-													List<AcademicYearBean> rlistBean = acaYearService.getStatusBasedAcademicYearList(activestatus);
-													Iterator<AcademicYearBean> racairb = rlistBean.listIterator();
-													while (racairb.hasNext()) {
-														AcademicYearBean sbd = new AcademicYearBean();
-														sbd = (AcademicYearBean) racairb.next();%>
-													<option value="<%=sbd.getAcadid()%>"><%=sbd.getAcademicyear()%></option>
+													<%SpacesorAreasService spaceService1 = new SpacesorAreasService();
+													RoomSettingsBean rsBean = new RoomSettingsBean();
+														String status1="active";
+														rsBean.setStatus(status1);
+													List<RoomSettingsBean> dlstBean = spaceService1.getAllSpacesorAreasonQuery(rsBean);
+													Iterator<RoomSettingsBean> ditrBean = dlstBean.listIterator();
+													while (ditrBean.hasNext()) {
+														RoomSettingsBean sbd = new RoomSettingsBean();
+														sbd = (RoomSettingsBean) ditrBean.next();%>
+													<option value="<%=sbd.getSpaceid()%>"><%=sbd.getType()%></option>
 													<%}%>
 												</select>
 											</div>
 										</div>
-
-										<div class="col-3">
+										<div class="col-md-4">
 											<div class="form-group">
-												<label for="blockname">Block</label> <select
-													class="form-control getfloorbafloor" id="blockname"
-													name="blockname" required>
-													<option value="">Select Any One</option>
-													<%
-													BlockSettingsService blkService = new BlockSettingsService();
-														BlockSettingsBean dBean = new BlockSettingsBean();
-														String status="active";
-														dBean.setStatus(status);
-													List<BlockSettingsBean> dListBean = blkService.getFilterBasedBlockNameList(dBean);
-													Iterator<BlockSettingsBean> dItrBean = dListBean.listIterator();
-													while (dItrBean.hasNext()) {
-														BlockSettingsBean sbd = new BlockSettingsBean();
-														sbd = (BlockSettingsBean) dItrBean.next();%>
-													<option value="<%=sbd.getBloid()%>"><%=sbd.getBlockname()%> -- (<%=sbd.getAlias()%>)</option>
-													<%
-													}
-													%>
+												<label for="elementname"> Element Name <span
+													class="text-danger">*</span>
+												</label> <input type="text" class="form-control" id="elementname"
+													name="elementname" maxlength="300"
+													placeholder="Enter element name" required>
+
+											</div>
+										</div>
+										<div class="col-md-4">
+											<div class="form-group">
+												<label for="shapetype"> Shape Type <span
+													class="text-danger">*</span>
+												</label> <select class="form-control select2" id="shapetype"
+													name="shapetype" required>
+													<option value="">Select Shape</option>
+													<option value="rectangle">Rectangle</option>
+													<option value="circle">Circle</option>
+													<option value="polygon">Polygon</option>
+													<option value="line">Line</option>
+													<option value="custom">Custom</option>
 												</select>
 											</div>
 										</div>
-										
-						<div class="col-2">
-						<div class="form-group">
-                        <label for="floorname">FLOOR NAME<span>**</span></label>
-                        <select class="form-control getroompurposebafloor" id="floorname" name="floorname">
-        				<option value="">Select Any One</option>
-        				   				</select>                   
-                        </div>
-                        </div>
-                      
-                        <div class="col-3">
-				        <div class="form-group">
-                        <label for="roompurpose">PURPOSE of ROOM<span>**</span></label>
-                        <select class="form-control getroomnumberdetails" id="roompurpose" name="roompurpose">
-        			    <option value="">Select Any One</option>
-        			    </select>                   
-                        </div>
-                        </div>
-                      
-                      <div class="col-2">
-                      <div class="form-group">
-                      <label for="roomnumber">Room Number<span>**</span></label>
-                      <select class="form-control" id="roomnumber" name="roomnumber">
-        			   <option value="">Select Any One</option>
-        			   </select>
-        			  </div>
-                      </div>
-						</div>
-						</div>
-						</div>
-					</form>
+									</div>
 
-				<div class="row">
-					<div class="col-12">
-						<div class="card card-info">
-						<div class="card-header">
-						<h6 class="card-title"><b>Room Details</b></h6>
-						</div>
-							<div class="card-body">
-    <!-- Existing Fields: Room Utilization & Description -->
-    <!-- <div class="row">
-        <div class="col-12">
-            <div class="form-group">
-                <label for="roomutili">Room Utilization</label>
-                <input type="text" class="form-control" id="roomutili" name="roomutili" maxlength="290" value="">
-            </div>
-        </div>
-    </div> -->
 
-    <!-- Layout & Shape Configuration -->
-    <div class="row">
-        <!-- <div class="col-md-4">
-            <div class="form-group">
-                <label for="romid">Room ID <span class="text-danger">*</span></label>
-                <input type="number" class="form-control" id="romid" name="romid" required placeholder="e.g., 101">
-            </div>
-        </div> -->
-        <div class="col-md-4">
-            <div class="form-group">
-                <label for="shapetype">Shape Type <span class="text-danger">*</span></label>
-                <select class="form-control select2" id="shapetype" name="shapetype" required>
-                    <option value="">Select Shape</option>
-                    <option value="rectangle">Rectangle</option>
-                    <option value="circle">Circle</option>
-                    <option value="polygon">Polygon</option>
-                    <option value="custom">Custom</option>
-                </select>
-            </div>
-        </div>
-       <!--  <div class="col-md-4">
-            <div class="form-group">
-                <label for="status">Status</label>
-                <select class="form-control" id="status" name="status">
-                    <option value="active" selected>Active</option>
-                    <option value="inactive">Inactive</option>
-                    <option value="archived">Archived</option>
-                </select>
-            </div>
-        </div> -->
-    </div>
+									<!-- Dimensions & Coordinates -->
 
-    <!-- Dimensions & Coordinates -->
-    <div class="row">
-        <div class="col-md-3 col-sm-6">
-            <div class="form-group">
-                <label for="posx">Position X</label>
-                <input type="number" step="0.01" class="form-control" id="posx" name="posx" value="0.00">
-            </div>
-        </div>
-        <div class="col-md-3 col-sm-6">
-            <div class="form-group">
-                <label for="posy">Position Y</label>
-                <input type="number" step="0.01" class="form-control" id="posy" name="posy" value="0.00">
-            </div>
-        </div>
-        <div class="col-md-3 col-sm-6">
-            <div class="form-group">
-                <label for="width">Width</label>
-                <input type="number" step="0.01" class="form-control" id="width" name="width" value="0.00">
-            </div>
-        </div>
-        <div class="col-md-3 col-sm-6">
-            <div class="form-group">
-                <label for="height">Height</label>
-                <input type="number" step="0.01" class="form-control" id="height" name="height" value="0.00">
-            </div>
-        </div>
-    </div>
+									<div class="row">
+										<div class="col-md-3 col-sm-6">
+											<div class="form-group">
+												<label for="posx"> Position X </label> <input type="number"
+													step="0.01" class="form-control" id="posx" name="posx"
+													value="0.00">
+											</div>
+										</div>
 
-    <!-- Rotation & Styling -->
-    <div class="row">
-        <div class="col-md-3">
-            <div class="form-group">
-                <label for="rotation">Rotation (°)</label>
-                <input type="number" step="0.01" class="form-control" id="rotation" name="rotation" value="0.00">
-            </div>
-        </div>
-        <div class="col-md-3">
-            <div class="form-group">
-                <label for="zindex">Z-Index</label>
-                <input type="number" class="form-control" id="zindex" name="zindex" value="1">
-            </div>
-        </div>
-        <div class="col-md-3">
-            <div class="form-group">
-                <label for="fillcolor">Fill Color</label>
-                <div class="input-group my-colorpicker2">
-                    <input type="text" class="form-control" id="fillcolor" name="fillcolor" placeholder="#ffffff">
-                </div>
-            </div>
-        </div>
-        <div class="col-md-3">
-            <div class="form-group">
-                <label for="strokecolor">Stroke Color</label>
-                <input type="text" class="form-control" id="strokecolor" name="strokecolor" placeholder="#000000">
-            </div>
-        </div>
-    </div>
-  
-    <div class="row">
-        <div class="col-md-6">
-            <div class="form-group">
-                <label for="labelx">Label X Coordinate</label>
-                <input type="number" step="0.01" class="form-control" id="labelx" name="labelx" value="0.00">
-            </div>
-        </div>
-        <div class="col-md-6">
-            <div class="form-group">
-                <label for="labely">Label Y Coordinate</label>
-                <input type="number" step="0.01" class="form-control" id="labely" name="labely" value="0.00">
-            </div>
-        </div>
-    </div>
+										<div class="col-md-3 col-sm-6">
+											<div class="form-group">
+												<label for="posy"> Position Y </label> <input type="number"
+													step="0.01" class="form-control" id="posy" name="posy"
+													value="0.00">
+											</div>
+										</div>
 
-    
-    <div class="row">
-        <div class="col-12">
-            <div class="form-group">
-                <label for="points">Shape Points (JSON / Coordinate Array)</label>
-                <textarea class="form-control" rows="3" id="points" name="points" placeholder='e.g., [{"x": 10, "y": 20}, {"x": 30, "y": 40}]'></textarea>
-            </div>
-        </div>
-    </div>
+										<div class="col-md-3 col-sm-6">
+											<div class="form-group">
+												<label for="width"> Width </label> <input type="number"
+													step="0.01" class="form-control" id="width" name="width"
+													value="0.00">
+											</div>
+										</div>
+										<div class="col-md-3 col-sm-6">
+											<div class="form-group">
+												<label for="height"> Height </label> <input type="number"
+													step="0.01" class="form-control" id="height" name="height"
+													value="0.00">
+											</div>
+										</div>
+									</div>
+									<div class="row">
+										<div class="col-md-3">
+											<div class="form-group">
+												<label for="rotation"> Rotation (°) </label> <input
+													type="number" step="0.01" class="form-control"
+													id="rotation" name="rotation" value="0.00">
+											</div>
 
-    <div class="row">
-        <div class="col-12">
-            <div class="form-group">
-                <label for="description">DESCRIPTION <span class="text-danger">**</span></label>
-                <textarea class="form-control" rows="4" id="description" name="description" maxlength="250" title="Enter the description" required>DESCRIPTION</textarea>
-            </div>
-        </div>
-    </div>
-</div>
+										</div>
 
-							<div class="card-footer">
-							<input type="submit" class="btn btn-success ml-8" value="Add"
-							onclick="addroomlayout()">
+
+										<div class="col-md-3">
+
+											<div class="form-group">
+
+												<label for="zindex"> Z-Index </label> <input type="number"
+													class="form-control" id="zindex" name="zindex" value="1">
+
+											</div>
+
+										</div>
+
+
+										<div class="col-md-3">
+
+											<div class="form-group">
+
+												<label for="fillcolor"> Fill Color </label>
+
+												<div class="input-group my-colorpicker2">
+
+													<input type="text" class="form-control" id="fillcolor"
+														name="fillcolor" placeholder="#ffffff">
+
+												</div>
+
+											</div>
+
+										</div>
+
+
+										<div class="col-md-3">
+
+											<div class="form-group">
+
+												<label for="strokecolor"> Stroke Color </label>
+
+												<div class="input-group my-colorpicker2">
+
+													<input type="text" class="form-control" id="strokecolor"
+														name="strokecolor" placeholder="#000000">
+
+												</div>
+
+											</div>
+
+										</div>
+
+									</div>
+
+
+									<!-- Label Coordinates -->
+
+									<div class="row">
+
+										<div class="col-md-6">
+
+											<div class="form-group">
+
+												<label for="labelx"> Label X Coordinate </label> <input
+													type="number" step="0.01" class="form-control" id="labelx"
+													name="labelx" value="0.00">
+
+											</div>
+
+										</div>
+
+
+										<div class="col-md-6">
+
+											<div class="form-group">
+
+												<label for="labely"> Label Y Coordinate </label> <input
+													type="number" step="0.01" class="form-control" id="labely"
+													name="labely" value="0.00">
+
+											</div>
+
+										</div>
+
+									</div>
+									<!-- Polygon / Custom Shape Points -->
+									<div class="row">
+										<div class="col-12">
+											<div class="form-group">
+												<label for="points"> Shape Points </label>
+												<textarea class="form-control" rows="4" id="points"
+													name="points"
+													placeholder='Example: [{"x":10,"y":20},{"x":100,"y":20},{"x":100,"y":80}]'></textarea>
+												<small class="form-text text-muted"> Required mainly
+													for polygon/custom shapes. </small>
+											</div>
+										</div>
+									</div>
+								</div>
+								<div class="card-footer">
+								<input type="submit" class="btn btn-success ml-8" value="Add"
+										onclick="addfloormapdetails()">
+								</div>
 							</div>
 						</div>
-				
 					</div>
-</div>
-				<div class="row">
-					<div class="col-12">
-						<div class="card card-default">
+					<div class="row">
+						<div class="col-12">
+							<div class="card card-default">
 								<div class="card-header">
 									<b>Room Details</b>
 								</div>
 
 								<div class="card-body table-responsive p-0">
-			<table id="dataTable"
-				class="table table-head-fixed table-hover text-nowrap"
-				class="display" style="width: 100%">
-				<thead>
-					 <tr>
-						<th width="5%">SI. NO.</th>
-						<th width="25%">BLOCK</th>
-						<th width="10%">FLOOR</th>
-						<th width="5%">ROOM</th>
-						<th width="20%">ROOM UTILIZATION</th>
-						<th width="15%">ACTION</th>
-					</tr>
-				</thead>
-				<tbody id="tbodyid">
-					<%!int x = 1;%>
-					<%
-					int count = 0;
-					%>
-					<%
-					RoomUtilizationService service = new RoomUtilizationService();
-					RoomSettingsBean beanvalue=new RoomSettingsBean();
-					beanvalue.setUsername(user);
-					List<RoomSettingsBean> l = service.getAllRoomUtilizationonQuery(beanvalue);
-					Iterator<RoomSettingsBean> itr = l.listIterator();
-					while (itr.hasNext()) {
-						if (count % 2 == 0) {
-							RoomSettingsBean sbean = (RoomSettingsBean) itr.next();
-					%>
-					<tr>
-						<td><%=x%>.<%x++;%></td>
-						<td><%=sbean.getBlockname()%></td>
-						<td><%=sbean.getFloorname()%></td>
-						<td><%=sbean.getRoomnumber() %></td>
-						<td><%=sbean.getRomutili() %></td>
-						<td><button class="btn btn-info" id="<%=sbean.getRomutid()%>"
-								data-toggle="modal" data-target="#updateacademicyear-modal"
-								onclick="updatromlay(this.id)">
-								<i class="fas fa-edit"></i>
-						</button>
-						<button class="btn btn-warning" id="<%=sbean.getRomutid()%>"
-								onclick="delromlay(this.id)">
-								<i class="fas fa-times"></i>
-						</button></td>
-					</tr>
-					<%
-					}
-					count++;
-					%>
-					<%
-					}
-					%>
-					<%
-					if (count == 0) {
-					%>
-					<tr class="empty">
-						<td>No Records Found</td>
-					</tr>
-					<%}%>
-				</tbody>
-				<%
-				x = 1;
-				%>
-			</table>
-			</div>
-			</div>
-				
+									<table id="dataTable"
+										class="table table-head-fixed table-hover text-nowrap"
+										class="display" style="width: 100%">
+										<thead>
+											<tr>
+												<th width="5%">SI. NO.</th>
+												<th width="25%">BLOCK</th>
+												<th width="10%">FLOOR</th>
+												<th width="5%">ROOM</th>
+												<th width="20%">ROOM UTILIZATION</th>
+												<th width="15%">ACTION</th>
+											</tr>
+										</thead>
+										<tbody id="tbodyid">
+											<%!int x = 1;%>
+											<%
+											int count = 0;
+											%>
+											<%
+											RoomUtilizationService service = new RoomUtilizationService();
+											RoomSettingsBean beanvalue = new RoomSettingsBean();
+											beanvalue.setUsername(user);
+											List<RoomSettingsBean> l = service.getAllRoomUtilizationonQuery(beanvalue);
+											Iterator<RoomSettingsBean> itr = l.listIterator();
+											while (itr.hasNext()) {
+												if (count % 2 == 0) {
+													RoomSettingsBean sbean = (RoomSettingsBean) itr.next();
+											%>
+											<tr>
+												<td><%=x%>.<%x++;%></td>
+												<td><%=sbean.getBlockname()%></td>
+												<td><%=sbean.getFloorname()%></td>
+												<td><%=sbean.getRoomnumber()%></td>
+												<td><%=sbean.getRomutili()%></td>
+												<td><button class="btn btn-info"
+														id="<%=sbean.getRomutid()%>" data-toggle="modal"
+														data-target="#updateacademicyear-modal"
+														onclick="updatromlay(this.id)">
+														<i class="fas fa-edit"></i>
+													</button>
+													<button class="btn btn-warning"
+														id="<%=sbean.getRomutid()%>" onclick="delromlay(this.id)">
+														<i class="fas fa-times"></i>
+													</button></td>
+											</tr>
+											<%
+											}
+											count++;
+											%>
+											<%
+											}
+											%>
+											<%
+											if (count == 0) {
+											%>
+											<tr class="empty">
+												<td>No Records Found</td>
+											</tr>
+											<%}%>
+										</tbody>
+										<%
+										x = 1;
+										%>
+									</table>
+								</div>
+							</div>
+
 						</div>
 					</div>
-					</div>
-					
 				</div>
-						
+
 			</div>
-			
-<div id="updateacademicyear-modal" class="modal fade"
-		data-backdrop="false" tabindex="-1" aria-hidden="true">
 
-		<div class="modal-dialog">
-			<div class="modal-content">
-				<form class="updatedepartment" name="updatedepartment" method="post"
-					action="">
-					<div class="modal-header">
-						<h4 class="modal-title">Update Events</h4>
-						<button type="button" class="close" data-dismiss="modal"
-							aria-label="Close">
-							<span aria-hidden="true">&times;</span>
-						</button>
-					</div>
+		</div>
 
-					<div class="modal-body" id="updatedeptmodalbodycontent"></div>
-					<div class="modal-footer justify-content-between">
-						<button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
-						<input type="button" class="btn btn-primary" value="Update"
-							onclick="updatromlaydetl()">
-					</div>
-				</form>
+		<div id="updateacademicyear-modal" class="modal fade"
+			data-backdrop="false" tabindex="-1" aria-hidden="true">
+
+			<div class="modal-dialog">
+				<div class="modal-content">
+					<form class="updatedepartment" name="updatedepartment"
+						method="post" action="">
+						<div class="modal-header">
+							<h4 class="modal-title">Update Events</h4>
+							<button type="button" class="close" data-dismiss="modal"
+								aria-label="Close">
+								<span aria-hidden="true">&times;</span>
+							</button>
+						</div>
+
+						<div class="modal-body" id="updatedeptmodalbodycontent"></div>
+						<div class="modal-footer justify-content-between">
+							<button type="button" class="btn btn-default"
+								data-dismiss="modal">Close</button>
+							<input type="button" class="btn btn-primary" value="Update"
+								onclick="updatromlaydetl()">
+						</div>
+					</form>
+				</div>
 			</div>
 		</div>
+
 	</div>
-			
-		</div>
-		<%
-		} else {
+	<%
+	} else {
 
-		HttpSession session1 = request.getSession();
-		session1.removeAttribute("username");
+	HttpSession session1 = request.getSession();
+	session1.removeAttribute("username");
 
-		session1.invalidate();
-		response.sendRedirect(request.getContextPath() + "/index.html");
+	session1.invalidate();
+	response.sendRedirect(request.getContextPath() + "/index.html");
 
-		}
-		%>
-	
+	}
+	%>
+
 </body>
 <script
 	src="<%=request.getContextPath()%>/assets/js/jquery.dataTables.min.js"></script>

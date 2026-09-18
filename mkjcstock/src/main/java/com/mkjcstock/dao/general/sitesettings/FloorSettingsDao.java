@@ -167,6 +167,78 @@ public class FloorSettingsDao {
 	        return baseClasses;
 	    }
 		
+public List<FloorSettingsBean> getFilterBasedFloorNameListDetails(FloorSettingsBean bb) {
+			List<FloorSettingsBean> baseClasses = new ArrayList<>();
+	        StringBuilder sqlBuilder = new StringBuilder("select b.bloid as bloid,f.floid as floid,"
+	        		+ "b.blockname as blockname,f.floorname as floorname,f.floorcode as floorcode,"
+	        		+ "f.alias as alias,b.blockcode as blockcode,f.description as description,f.status as status"
+	        		+ " from floor as f join block as b on f.bloid=b.bloid");
+	        List<String> conditions = new ArrayList<>();
+	        List<Object> parameters = new ArrayList<>();
+
+	        if (bb != null) {
+	            if (bb.getBloid() != null && !bb.getBloid().isEmpty()) {
+	                conditions.add(" b.bloid = ?");
+	                parameters.add(bb.getBloid());
+	            }
+	            if (bb.getFloid() != null && !bb.getFloid().isEmpty()) {
+	                conditions.add(" f.floid = ?");
+	                parameters.add(bb.getFloid());
+	            }
+	            if (bb.getFloorname() != null && !bb.getFloorname().isEmpty()) {
+	                conditions.add("f.floorname = ?");
+	                parameters.add(bb.getFloorname());
+	            }
+	            if (bb.getFloorcode() != null && !bb.getFloorcode().isEmpty()) {
+	                conditions.add(" f.floorcode = ?");
+	                parameters.add(bb.getFloorcode());
+	            }
+	            if (bb.getStatus() != null && !bb.getStatus().isEmpty()) {
+	                conditions.add("f.status = ?"); 
+	                parameters.add(bb.getStatus()); 
+	            }
+	            if (bb.getAlias() != null && !bb.getAlias().isEmpty()) {
+	                conditions.add(" f.alias = ?"); 
+	                parameters.add(bb.getAlias()); 
+	            }
+	            if (bb.getBlockname() != null && !bb.getBlockname().isEmpty()) {
+	                conditions.add(" b.blockname = ?"); 
+	                parameters.add(bb.getBlockname()); 
+	            }
+	        	}
+
+	        if (!conditions.isEmpty()) {
+	            sqlBuilder.append(" where ").append(String.join(" and ", conditions));
+	            System.out.println("Final SQL: " + sqlBuilder.toString());
+	            System.out.println("Parameters: " + parameters);
+	        }
+
+	        try (Connection cn = new DBConnection().getconnection();
+	             PreparedStatement s = cn.prepareStatement(sqlBuilder.toString())) {
+
+	            for (int i = 0; i < parameters.size(); i++) {
+	                s.setObject(i + 1, parameters.get(i));
+	            }
+	            try (ResultSet rs = s.executeQuery()) {
+	                while (rs.next()) {
+	                	FloorSettingsBean currentBb = new FloorSettingsBean();
+	                	currentBb.setFloid(rs.getString("floid"));
+	                	currentBb.setBloid(rs.getString("bloid"));
+	                    currentBb.setBlockname(rs.getString("blockname"));
+	                    currentBb.setFloorname(rs.getString("floorname"));
+	                    currentBb.setFloorcode(rs.getString("floorcode"));
+	                    currentBb.setBlockcode(rs.getString("blockcode"));
+	                    currentBb.setAlias(rs.getString("alias"));
+	                    currentBb.setDescription(rs.getString("description"));
+	                    currentBb.setStatus(rs.getString("status"));
+	                    baseClasses.add(currentBb);
+	                }
+	            }
+	        } catch (SQLException e) {
+	            log.error("Error retrieving block name with filter: " + e.getMessage());
+	        }
+	        return baseClasses;
+	    }
 		
 		//Get all Department List
 				public List<FloorSettingsBean> getFloornameList()

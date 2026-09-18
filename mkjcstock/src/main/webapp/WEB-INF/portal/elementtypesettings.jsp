@@ -244,17 +244,32 @@ table {
 	<%
 	}
 	%>
-	
+	<div class="row">
+		<div class="col-12">
+			<div class="card">
+				<div class="card-header">
+					
+					<div class="card-tools">
+						<div class="col" id="adddept">
+							<button type="button" class="btn btn-dark"
+								onclick="floorplotdesigns()">
+								<i class="fa fa-arrow-left" aria-hidden="true"></i> &nbsp; <b>Back</b>
+							</button>
+						</div>
+					</div>
+
+				</div>
+			</div>
+		</div>
+
+	</div>
 	<div class="row">
 
 		<div class="col-12">
-			<!--    <div class="col-md-6 mx-auto"> -->
 			<div class="card card-info" id="billentrycard">
 				<div class="card-header">
 					<h3 class="card-title">Spaces (or) Areas</h3>
-					<!-- /.modal-content -->
 				</div>
-				<!-- /.card-header -->
 				<div class="card-body table-responsive">
 				<div class="row">
 					<div class="col-3">
@@ -299,9 +314,9 @@ table {
 				<thead>
 					 <tr>
 						<th width="5%">SI. NO.</th>
-						<th width="35%">TYPE</th>
-						<th width="10%">DESCRIPTION</th>
-						<th width="15%">ACTION</th>
+						<th width="15%">TYPE</th>
+						<th width="35%">DESCRIPTION</th>
+						<th width="10%">ACTION</th>
 					</tr>
 				</thead>
 				<tbody id="tbodyid">
@@ -321,11 +336,11 @@ table {
 						<td><%=sbean.getDescription()%></td>
 						<td><button class="btn btn-info" id="<%=sbean.getSpaceid()%>"
 								data-toggle="modal" data-target="#updateacademicyear-modal"
-								onclick="updtspaceorarea(this.id)">
+								onclick="updeledetailspage(this.id)">
 								<i class="fas fa-edit"></i>
 						</button>
 						<button class="btn btn-warning" id="<%=sbean.getSpaceid()%>"
-								onclick="delromlay(this.id)">
+								onclick="delspaceorarea(this.id)">
 								<i class="fas fa-times"></i>
 						</button></td>
 					</tr>
@@ -347,28 +362,25 @@ table {
 				</div>
 			</div>
 			
-<div id="updateacademicyear-modal" class="modal fade"
-		data-backdrop="false" tabindex="-1" aria-hidden="true">
-
-		<div class="modal-dialog">
-			<div class="modal-content">
-				<form class="updatedepartment" name="updatedepartment" method="post"
-					action="">
-					<div class="modal-header">
-						<h4 class="modal-title">Update Events</h4>
+	<div id="updateacademicyear-modal" class="modal fade" data-backdrop="false" tabindex="-1" aria-hidden="true">
+			<div class="modal-dialog">
+				<div class="modal-content">
+					<form class="updatedepartment" name="updatedepartment" method="post"
+						action="">
+						<div class="modal-header">
+						<h4 class="modal-title">Update Spaces or Areas</h4>
 						<button type="button" class="close" data-dismiss="modal"
 							aria-label="Close">
 							<span aria-hidden="true">&times;</span>
 						</button>
 					</div>
-
 					<div class="modal-body" id="updatedeptmodalbodycontent"></div>
 					<div class="modal-footer justify-content-between">
 						<button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
 						<input type="button" class="btn btn-primary" value="Update"
-							onclick="updatromlaydetl()">
+							onclick="updeledetailsondb()">
 					</div>
-				</form>
+					</form>
 			</div>
 		</div>
 	</div>

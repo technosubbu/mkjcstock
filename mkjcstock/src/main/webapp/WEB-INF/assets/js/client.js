@@ -1524,9 +1524,9 @@ function roomsettings() {
 	});
 }
 
-	$(function() {
-		$(document).on('change', '.getfloorbafloor', function(e) {
-				e.preventDefault();
+$(function() {
+	$(document).on('change', '.getfloorbafloor', function(e) {
+		e.preventDefault();
 		let statusvalue = "active";
 		const blockid = $('#blockname').val();
 
@@ -13797,7 +13797,7 @@ $(function() {
 			url: 'portal/GetGenItemDetailsItmId',
 			type: 'GET',
 			dataType: 'json',
-			data: {	getgenitemid: genitemid },
+			data: { getgenitemid: genitemid },
 			success: function(data) {
 				const photo = data[0].photo;
 				$('#photoget1').html(`<img src="GenericItemImageDelivery?file=${photo}"
@@ -14584,10 +14584,10 @@ function updateitemspecmodelcode(buttonElement, propId) {
 			propvalue: updatedValue
 		},
 		success: function(response) {
-		response = $.trim(response);
-		// ==========================================
-		// SUCCESS
-		// ==========================================
+			response = $.trim(response);
+			// ==========================================
+			// SUCCESS
+			// ==========================================
 			if (response === "SUCCESS") {
 
 				// Flash updated row green
@@ -14826,7 +14826,7 @@ function deleteitemspecmodelcode(buttonElement, propId) {
 			itmpropmdlimgid: propId
 		},
 		success: function(response) {
-		response = $.trim(response);
+			response = $.trim(response);
 			// ==========================================
 			// SUCCESS
 			// ==========================================
@@ -14957,58 +14957,58 @@ $(document).ready(function() {
 });
 
 $(function() {
-    // 1. Listen for changes on the source dropdowns that determine the room number
-    $(document).on('change', '#blockname, #floorname, #roompurpose', function() {
-        let statusvalue = "active";
+	// 1. Listen for changes on the source dropdowns that determine the room number
+	$(document).on('change', '#blockname, #floorname, #roompurpose', function() {
+		let statusvalue = "active";
 
-        const blockid = $('#blockname').val();
-        const floid = $('#floorname').val();
-        const rpid = $('#roompurpose').val();
-        
-        const $room = $('#roomnumber');
+		const blockid = $('#blockname').val();
+		const floid = $('#floorname').val();
+		const rpid = $('#roompurpose').val();
 
-        // Reset dependent dropdown with a loading state option
-        $room.empty().append('<option value="">Loading please wait....!</option>');
-        $('#hiddenromid').val("");
+		const $room = $('#roomnumber');
 
-        // Prevent AJAX if any required field is empty
-        if (!blockid || !floid || !rpid) {
-            $room.empty().append('<option value="">Select Any One</option>');
-            return;
-        }
-        // AJAX → fetch dependent data
-        $.ajax({
-            url: 'portal/GetRoomNumberBasedonPurpose',
-            type: 'GET',
-            dataType: 'json',
-            data: {
-                blockid: blockid,
-                floid: floid,
-                statusvalue: statusvalue,
-                rpid: rpid
-            },
-            success: function(data) {
-                $room.empty();
-                $room.append('<option value="">Select Any One</option>');
-                $('#hiddenromid').val("");
+		// Reset dependent dropdown with a loading state option
+		$room.empty().append('<option value="">Loading please wait....!</option>');
+		$('#hiddenromid').val("");
 
-                // 2. Loop through data and append option tags to the select dropdown
-                $.each(data, function(_, cls) {
-                    $room.append(`<option value="${cls.romid}">${cls.roomnumber}</option>`);
-                });
-            },
-            error: function() {
-                alert("Failed to load room numbers");
-                $room.empty().append('<option value="">Select Any One</option>');
-                $('#cabinnumber').val('');
-            }
-        });
-    });
+		// Prevent AJAX if any required field is empty
+		if (!blockid || !floid || !rpid) {
+			$room.empty().append('<option value="">Select Any One</option>');
+			return;
+		}
+		// AJAX → fetch dependent data
+		$.ajax({
+			url: 'portal/GetRoomNumberBasedonPurpose',
+			type: 'GET',
+			dataType: 'json',
+			data: {
+				blockid: blockid,
+				floid: floid,
+				statusvalue: statusvalue,
+				rpid: rpid
+			},
+			success: function(data) {
+				$room.empty();
+				$room.append('<option value="">Select Any One</option>');
+				$('#hiddenromid').val("");
 
-    // 3. Optional: If you still need to update #hiddenromid when they pick a room
-    $(document).on('change', '#roomnumber', function() {
-        $('#hiddenromid').val($(this).val());
-    });
+				// 2. Loop through data and append option tags to the select dropdown
+				$.each(data, function(_, cls) {
+					$room.append(`<option value="${cls.romid}">${cls.roomnumber}</option>`);
+				});
+			},
+			error: function() {
+				alert("Failed to load room numbers");
+				$room.empty().append('<option value="">Select Any One</option>');
+				$('#cabinnumber').val('');
+			}
+		});
+	});
+
+	// 3. Optional: If you still need to update #hiddenromid when they pick a room
+	$(document).on('change', '#roomnumber', function() {
+		$('#hiddenromid').val($(this).val());
+	});
 });
 
 function addroomlayout() {
@@ -15072,7 +15072,7 @@ function addroomlayout() {
 
 		success: function(response) {
 			response = $.trim(response);
-				// ==========================================
+			// ==========================================
 			// SUCCESS
 			// ==========================================
 			if (response &&
@@ -15282,10 +15282,10 @@ function addroomlayout() {
 					autohide: true,
 					delay: 5000,
 					body: 'An unexpected error occured'
-					});
-					}
+				});
 			}
-});
+		}
+	});
 }
 
 function updatromlay(value) {
@@ -15295,7 +15295,7 @@ function updatromlay(value) {
 		type: "POST",
 		data: {
 			page: "updatromlayout",
-			upacaid: depid        
+			upacaid: depid
 		},
 		success: function(data) {
 			$("#updatedeptmodalbodycontent").html(data);
@@ -15454,19 +15454,31 @@ function elementtype() {
 }
 
 function addspaceorareas() {
-	let typeofspace = $('#typeofspace').val();
-	let description = $('#description').val();
+	let typeofspace = $.trim($('#typeofspace').val());
+	let description = $.trim($('#description').val());
+
+	console.log("type of space:", typeofspace);
+	console.log("description:", description);
+
+	// Remove previous validation borders
 	$('#typeofspace, #description').removeClass('green-border');
-	if (!typeofspace || typeofspace === '0' || typeofspace === 'null') {
-		$('#pracayr').addClass('green-border');
+
+	// Validate Space / Areas
+	if (!typeofspace || typeofspace === '0') {
+		$('#typeofspace').addClass('green-border');
+
 		alert("Enter appropriate Space or Areas");
 		return false;
 	}
-	if (!description || description === '0' || description === 'null') {
+
+	// Validate Description
+	if (!description || description === '0') {
 		$('#description').addClass('green-border');
+
 		alert("Enter the Description");
 		return false;
 	}
+
 	$.ajax({
 		url: "portal/AddSpaceorAreas",
 		type: "POST",
@@ -15476,18 +15488,20 @@ function addspaceorareas() {
 			typeofspace: typeofspace,
 			description: description
 		}),
+
 		success: function(response) {
 			response = $.trim(response);
-				// ==========================================
+
 			// SUCCESS
-			// ==========================================
-			if (response &&
+			if (
+				response &&
 				response !== "FAILED" &&
 				response !== "SYSTEM_ERROR" &&
 				response !== "VALIDATION_ERROR" &&
 				response !== "INVALID_JSON" &&
 				response !== "INVALID_SPACE_OR_AREAS" &&
-				response !== "INVALID_TYPE") {
+				response !== "INVALID_TYPE"
+			) {
 				$(document).Toasts('create', {
 					class: 'bg-success',
 					title: 'Operation Successful',
@@ -15496,8 +15510,11 @@ function addspaceorareas() {
 					body: 'Space or Areas added successfully.'
 				});
 			}
+
+			// INVALID SPACE / AREAS
 			else if (response === "INVALID_SPACE_OR_AREAS") {
 				$('#typeofspace').addClass('green-border');
+
 				$(document).Toasts('create', {
 					class: 'bg-warning',
 					title: 'Invalid Space or Areas',
@@ -15506,6 +15523,21 @@ function addspaceorareas() {
 					body: 'Please select an appropriate Space or Areas.'
 				});
 			}
+
+			// INVALID TYPE
+			else if (response === "INVALID_TYPE") {
+				$('#typeofspace').addClass('green-border');
+
+				$(document).Toasts('create', {
+					class: 'bg-warning',
+					title: 'Invalid Type',
+					autohide: true,
+					delay: 4000,
+					body: 'Please select a valid Space or Areas type.'
+				});
+			}
+
+			// FAILED
 			else if (response === "FAILED") {
 				$(document).Toasts('create', {
 					class: 'bg-danger',
@@ -15515,6 +15547,8 @@ function addspaceorareas() {
 					body: 'Space or Areas could not be added.'
 				});
 			}
+
+			// VALIDATION ERROR
 			else if (response === "VALIDATION_ERROR") {
 				$(document).Toasts('create', {
 					class: 'bg-warning',
@@ -15524,6 +15558,8 @@ function addspaceorareas() {
 					body: 'Please check the entered values.'
 				});
 			}
+
+			// INVALID JSON
 			else if (response === "INVALID_JSON") {
 				$(document).Toasts('create', {
 					class: 'bg-danger',
@@ -15533,15 +15569,19 @@ function addspaceorareas() {
 					body: 'Invalid data was sent to the server.'
 				});
 			}
+
+			// SYSTEM ERROR
 			else if (response === "SYSTEM_ERROR") {
 				$(document).Toasts('create', {
 					class: 'bg-danger',
 					title: 'System Error',
 					autohide: true,
 					delay: 5000,
-					body: 'A system error occurred while adding room utilization.'
+					body: 'A system error occurred while adding Space or Areas.'
 				});
 			}
+
+			// UNEXPECTED RESPONSE
 			else {
 				$(document).Toasts('create', {
 					class: 'bg-danger',
@@ -15552,6 +15592,7 @@ function addspaceorareas() {
 				});
 			}
 		},
+
 		error: function(xhr, status, error) {
 			if (xhr.status === 403) {
 				$(document).Toasts('create', {
@@ -15567,11 +15608,13 @@ function addspaceorareas() {
 					title: 'Connection Error',
 					autohide: true,
 					delay: 5000,
-					body: 'An unexpected error occured'
-					});
-					}
+					body: 'An unexpected error occurred.'
+				});
 			}
-});
+		}
+	});
+
+	return false;
 }
 
 function updtspaceorarea(value) {
@@ -15581,7 +15624,7 @@ function updtspaceorarea(value) {
 		type: "POST",
 		data: {
 			page: "updatspaceorarea",
-			upacaid: depid        
+			upacaid: depid
 		},
 		success: function(data) {
 			$("#updatedeptmodalbodycontent").html(data);
@@ -15678,6 +15721,857 @@ function delromlay(qupre) {
 		}
 	});
 }
+
+function updeledetailspage(value) {
+	var depid = value;
+	$.ajax({
+		url: "portal/UpdateAcademicFileHandler",
+		type: "POST",
+		data: {
+			page: "updatspaceorarea",
+			upacaid: depid
+		},
+		success: function(data) {
+			$("#updatedeptmodalbodycontent").html(data);
+			initializeStatusFieldBehavior();
+			$('#updateacademicyear-modal').modal('show');
+		},
+		error: function(xhr, status, error) {
+			if (xhr.status === 403) {
+				alert("Security Error: You are not authorized.");
+			} else {
+				alert("An unexpected error occurred. Please try again.");
+			}
+		}
+	});
+}
+
+function updeledetailsondb() {
+	let spaceid = $("#udepid").val();
+	let utype = $("#utypevalue").val();
+	let udescription = $("#udescription").val();
+	let sta1 = $("#statusField").val();
+
+	// Remove previous validation borders
+	$("#utype, #udescription,#statusField").removeClass("green-border");
+	if (!spaceid || spaceid === '0' || spaceid === 'null') {
+		$('#udepid').addClass('green-border');
+		alert("Refresh and try again");
+		return false;
+	}
+	else if (!utype || utype === '0' || utype === 'null') {
+		$('#utypevalue').addClass('green-border');
+		alert("Enter the type");
+		return false;
+	}
+	else if (!udescription || udescription === '0' || udescription === 'null') {
+		$('#udescription').addClass('green-border');
+		alert("Enter the description details");
+		return false;
+	}
+	else if (!sta1 || sta1 === '0' || sta1 === 'null') {
+		$('#statusField').addClass('green-border');
+		alert("Select appropriate Status");
+		return false;
+	}
+	$.ajax({
+		type: "POST",
+		url: "portal/UpdateSpaceorAreas",
+		async: true,
+		contentType: "application/json; charset=UTF-8",
+		dataType: "html",
+		data: JSON.stringify({
+			spaceid: spaceid,
+			utype: utype,
+			udescription: udescription,
+			status: sta1
+		}),
+		success: function(data) {
+			$(".content-wrapper").html(data);
+		},
+		error: function(xhr, status, error) {
+			console.error("Status:", xhr.status);
+			console.error("Error:", error);
+			console.error("Response:", xhr.responseText);
+
+			if (xhr.status === 403) {
+				alert("Security Error: You are not authorized.");
+			} else {
+				alert("An unexpected error occurred. Please try again.");
+			}
+		}
+	});
+
+	return true;
+}
+
+function delspaceorarea(qupre) {
+	if (!confirm("Are you sure you want to delete this?")) {
+		return;
+	}
+	$.ajax({
+		type: "POST",
+		url: "portal/DeleteSpaceorAreas",
+		data: {
+			getspaceid: qupre
+		},
+		async: true,
+		success: function(data) {
+			$('.content-wrapper').html(data);
+		},
+		error: function(xhr) {
+			if (xhr.status == 403) {
+				alert("Security Error: You are not authorized.");
+			} else {
+				alert("Unable to delete the record.");
+			}
+		}
+	});
+}
+
+function addfloormapdetails() {
+
+	let academicYear = $.trim($('#pracayr').val());
+	let blockId = $.trim($('#blockname').val());
+	let floorId = $.trim($('#floorname').val());
+
+	let elementType = $.trim($('#elementtype').val());
+	let elementName = $.trim($('#elementname').val());
+	let shapeType = $.trim($('#shapetype').val());
+
+	let posX = $.trim($('#posx').val());
+	let posY = $.trim($('#posy').val());
+	let width = $.trim($('#width').val());
+	let height = $.trim($('#height').val());
+
+	let rotation = $.trim($('#rotation').val());
+	let zIndex = $.trim($('#zindex').val());
+
+	let fillColor = $.trim($('#fillcolor').val());
+	let strokeColor = $.trim($('#strokecolor').val());
+
+	let labelX = $.trim($('#labelx').val());
+	let labelY = $.trim($('#labely').val());
+
+	let points = $.trim($('#points').val());
+
+
+
+	// -----------------------------------------
+	// Remove previous validation borders
+	// -----------------------------------------
+	$(
+		'#pracayr, #blockname, #floorname, ' +
+		'#elementtype, #elementname, #shapetype, ' +
+		'#posx, #posy, #width, #height, ' +
+		'#rotation, #zindex, #fillcolor, #strokecolor, ' +
+		'#labelx, #labely, #points'
+	).removeClass('green-border');
+
+
+	// -----------------------------------------
+	// Academic Year Validation
+	// -----------------------------------------
+	if (!academicYear || academicYear === '0') {
+
+		$('#pracayr').addClass('green-border');
+
+		alert("Select Academic Year");
+		$('#pracayr').focus();
+
+		return false;
+	}
+
+
+	// -----------------------------------------
+	// Block Validation
+	// -----------------------------------------
+	if (!blockId || blockId === '0') {
+
+		$('#blockname').addClass('green-border');
+
+		alert("Select Block");
+		$('#blockname').focus();
+
+		return false;
+	}
+
+
+	// -----------------------------------------
+	// Floor Validation
+	// -----------------------------------------
+	if (!floorId || floorId === '0') {
+
+		$('#floorname').addClass('green-border');
+
+		alert("Select Floor");
+		$('#floorname').focus();
+
+		return false;
+	}
+
+
+	// -----------------------------------------
+	// Element Type Validation
+	// -----------------------------------------
+	if (!elementType || elementType === '0') {
+
+		$('#elementtype').addClass('green-border');
+
+		alert("Select Space or Area");
+		$('#elementtype').focus();
+
+		return false;
+	}
+
+
+	// -----------------------------------------
+	// Element Name Validation
+	// -----------------------------------------
+	if (!elementName || elementName === '0') {
+
+		$('#elementname').addClass('green-border');
+
+		alert("Enter Element Name");
+		$('#elementname').focus();
+
+		return false;
+	}
+
+
+	// -----------------------------------------
+	// Shape Type Validation
+	// -----------------------------------------
+	if (!shapeType || shapeType === '0') {
+
+		$('#shapetype').addClass('green-border');
+
+		alert("Select Shape Type");
+		$('#shapetype').focus();
+
+		return false;
+	}
+
+
+	// -----------------------------------------
+	// Numeric Validation
+	// -----------------------------------------
+	if (posX === '' || isNaN(posX)) {
+
+		$('#posx').addClass('green-border');
+
+		alert("Enter valid Position X");
+		$('#posx').focus();
+
+		return false;
+	}
+
+
+	if (posY === '' || isNaN(posY)) {
+
+		$('#posy').addClass('green-border');
+
+		alert("Enter valid Position Y");
+		$('#posy').focus();
+
+		return false;
+	}
+
+
+	if (width === '' || isNaN(width)) {
+
+		$('#width').addClass('green-border');
+
+		alert("Enter valid Width");
+		$('#width').focus();
+
+		return false;
+	}
+
+
+	if (height === '' || isNaN(height)) {
+
+		$('#height').addClass('green-border');
+
+		alert("Enter valid Height");
+		$('#height').focus();
+
+		return false;
+	}
+
+
+	if (rotation === '' || isNaN(rotation)) {
+
+		$('#rotation').addClass('green-border');
+
+		alert("Enter valid Rotation");
+		$('#rotation').focus();
+
+		return false;
+	}
+
+
+	if (zIndex === '' || isNaN(zIndex)) {
+
+		$('#zindex').addClass('green-border');
+
+		alert("Enter valid Z-Index");
+		$('#zindex').focus();
+
+		return false;
+	}
+
+
+	if (labelX === '' || isNaN(labelX)) {
+
+		$('#labelx').addClass('green-border');
+
+		alert("Enter valid Label X Coordinate");
+		$('#labelx').focus();
+
+		return false;
+	}
+
+
+	if (labelY === '' || isNaN(labelY)) {
+
+		$('#labely').addClass('green-border');
+
+		alert("Enter valid Label Y Coordinate");
+		$('#labely').focus();
+
+		return false;
+	}
+
+
+	// -----------------------------------------
+	// Polygon / Custom validation
+	// -----------------------------------------
+	if (
+		(shapeType === 'polygon' || shapeType === 'custom') &&
+		!points
+	) {
+
+		$('#points').addClass('green-border');
+
+		alert("Enter Shape Points for Polygon / Custom Shape");
+		$('#points').focus();
+
+		return false;
+	}
+
+
+	// -----------------------------------------
+	// JSON data
+	// -----------------------------------------
+	let requestData = {
+
+		pracayr: academicYear,
+		blockname: blockId,
+		floorname: floorId,
+
+		elementtype: elementType,
+		elementname: elementName,
+		shapetype: shapeType,
+
+		posx: posX,
+		posy: posY,
+
+		width: width,
+		height: height,
+
+		rotation: rotation,
+		zindex: zIndex,
+
+		fillcolor: fillColor,
+		strokecolor: strokeColor,
+
+		labelx: labelX,
+		labely: labelY,
+
+		points: points
+	};
+
+
+	console.log("Floor Map Request:", requestData);
+
+
+	// -----------------------------------------
+	// AJAX
+	// -----------------------------------------
+	$.ajax({
+
+		url: "portal/AddFloorPlotDetails",
+
+		type: "POST",
+
+		contentType: "application/json; charset=UTF-8",
+
+		dataType: "text",
+
+		data: JSON.stringify(requestData),
+
+
+		// -------------------------------------
+		// SUCCESS
+		// -------------------------------------
+		success: function(response) {
+
+			response = $.trim(response);
+
+			console.log("Server Response:", response);
+
+
+			// ---------------------------------
+			// SUCCESS
+			// ---------------------------------
+			if (
+				response &&
+				response !== "FAILED" &&
+				response !== "SYSTEM_ERROR" &&
+				response !== "VALIDATION_ERROR" &&
+				response !== "INVALID_JSON" &&
+				response !== "INVALID_ACADEMIC_YEAR" &&
+				response !== "INVALID_BLOCK" &&
+				response !== "INVALID_FLOOR" &&
+				response !== "INVALID_ELEMENT_TYPE" &&
+				response !== "INVALID_ELEMENT_NAME" &&
+				response !== "INVALID_SHAPE_TYPE" &&
+				response !== "INVALID_POINTS"
+			) {
+
+				$(document).Toasts('create', {
+
+					class: 'bg-success',
+
+					title: 'Operation Successful',
+
+					autohide: true,
+
+					delay: 4000,
+
+					body: 'Floor element added successfully.'
+
+				});
+
+
+				// Optional:
+				// clear form after successful insert
+				clearFloorMapForm();
+
+
+				// Optional:
+				// reload table
+				// loadFloorMapDetails();
+			}
+
+
+			// ---------------------------------
+			// Academic Year
+			// ---------------------------------
+			else if (response === "INVALID_ACADEMIC_YEAR") {
+
+				$('#pracayr').addClass('green-border');
+
+				$(document).Toasts('create', {
+
+					class: 'bg-warning',
+
+					title: 'Invalid Academic Year',
+
+					autohide: true,
+
+					delay: 4000,
+
+					body: 'Please select a valid Academic Year.'
+
+				});
+			}
+
+
+			// ---------------------------------
+			// Block
+			// ---------------------------------
+			else if (response === "INVALID_BLOCK") {
+
+				$('#blockname').addClass('green-border');
+
+				$(document).Toasts('create', {
+
+					class: 'bg-warning',
+
+					title: 'Invalid Block',
+
+					autohide: true,
+
+					delay: 4000,
+
+					body: 'Please select a valid Block.'
+
+				});
+			}
+
+
+			// ---------------------------------
+			// Floor
+			// ---------------------------------
+			else if (response === "INVALID_FLOOR") {
+
+				$('#floorname').addClass('green-border');
+
+				$(document).Toasts('create', {
+
+					class: 'bg-warning',
+
+					title: 'Invalid Floor',
+
+					autohide: true,
+
+					delay: 4000,
+
+					body: 'Please select a valid Floor.'
+
+				});
+			}
+
+
+			// ---------------------------------
+			// Element Type
+			// ---------------------------------
+			else if (response === "INVALID_ELEMENT_TYPE") {
+
+				$('#elementtype').addClass('green-border');
+
+				$(document).Toasts('create', {
+
+					class: 'bg-warning',
+
+					title: 'Invalid Space / Area',
+
+					autohide: true,
+
+					delay: 4000,
+
+					body: 'Please select a valid Space or Area.'
+
+				});
+			}
+
+
+			// ---------------------------------
+			// Element Name
+			// ---------------------------------
+			else if (response === "INVALID_ELEMENT_NAME") {
+
+				$('#elementname').addClass('green-border');
+
+				$(document).Toasts('create', {
+
+					class: 'bg-warning',
+
+					title: 'Invalid Element Name',
+
+					autohide: true,
+
+					delay: 4000,
+
+					body: 'Please enter the element name.'
+
+				});
+			}
+
+
+			// ---------------------------------
+			// Shape Type
+			// ---------------------------------
+			else if (response === "INVALID_SHAPE_TYPE") {
+
+				$('#shapetype').addClass('green-border');
+
+				$(document).Toasts('create', {
+
+					class: 'bg-warning',
+
+					title: 'Invalid Shape',
+
+					autohide: true,
+
+					delay: 4000,
+
+					body: 'Please select a valid shape type.'
+
+				});
+			}
+
+
+			// ---------------------------------
+			// Points
+			// ---------------------------------
+			else if (response === "INVALID_POINTS") {
+
+				$('#points').addClass('green-border');
+
+				$(document).Toasts('create', {
+
+					class: 'bg-warning',
+
+					title: 'Invalid Shape Points',
+
+					autohide: true,
+
+					delay: 4000,
+
+					body: 'Please enter valid shape points.'
+
+				});
+			}
+
+
+			// ---------------------------------
+			// FAILED
+			// ---------------------------------
+			else if (response === "FAILED") {
+
+				$(document).Toasts('create', {
+
+					class: 'bg-danger',
+
+					title: 'Operation Failed',
+
+					autohide: true,
+
+					delay: 5000,
+
+					body: 'Floor element could not be added.'
+
+				});
+			}
+
+
+			// ---------------------------------
+			// VALIDATION ERROR
+			// ---------------------------------
+			else if (response === "VALIDATION_ERROR") {
+
+				$(document).Toasts('create', {
+
+					class: 'bg-warning',
+
+					title: 'Validation Error',
+
+					autohide: true,
+
+					delay: 5000,
+
+					body: 'Please check the entered values.'
+
+				});
+			}
+
+
+			// ---------------------------------
+			// INVALID JSON
+			// ---------------------------------
+			else if (response === "INVALID_JSON") {
+
+				$(document).Toasts('create', {
+
+					class: 'bg-danger',
+
+					title: 'Invalid Request',
+
+					autohide: true,
+
+					delay: 5000,
+
+					body: 'Invalid data was sent to the server.'
+
+				});
+			}
+
+
+			// ---------------------------------
+			// SYSTEM ERROR
+			// ---------------------------------
+			else if (response === "SYSTEM_ERROR") {
+
+				$(document).Toasts('create', {
+
+					class: 'bg-danger',
+
+					title: 'System Error',
+
+					autohide: true,
+
+					delay: 5000,
+
+					body: 'A system error occurred while adding the floor element.'
+
+				});
+			}
+
+
+			// ---------------------------------
+			// UNEXPECTED RESPONSE
+			// ---------------------------------
+			else {
+
+				$(document).Toasts('create', {
+
+					class: 'bg-danger',
+
+					title: 'Unexpected Response',
+
+					autohide: true,
+
+					delay: 5000,
+
+					body: 'Unexpected response received: ' + response
+
+				});
+
+			}
+
+		},
+
+
+		// -------------------------------------
+		// AJAX ERROR
+		// -------------------------------------
+		error: function(xhr, status, error) {
+
+			console.error(
+				"AJAX Error:",
+				xhr.status,
+				status,
+				error,
+				xhr.responseText
+			);
+
+
+			if (xhr.status === 403) {
+
+				$(document).Toasts('create', {
+
+					class: 'bg-danger',
+
+					title: 'Security Error',
+
+					autohide: true,
+
+					delay: 5000,
+
+					body: 'You are not authorized.'
+
+				});
+
+			}
+
+			else if (xhr.status === 404) {
+
+				$(document).Toasts('create', {
+
+					class: 'bg-danger',
+
+					title: 'Servlet Not Found',
+
+					autohide: true,
+
+					delay: 5000,
+
+					body: 'AddFloorMapDetails servlet was not found.'
+
+				});
+
+			}
+
+			else {
+
+				$(document).Toasts('create', {
+
+					class: 'bg-danger',
+
+					title: 'Connection Error',
+
+					autohide: true,
+
+					delay: 5000,
+
+					body: 'An unexpected error occurred.'
+
+				});
+
+			}
+
+		}
+
+	});
+
+
+	return false;
+}
+
+$(document).ready(function () {
+    $(document)
+        .off("click.mkjcViewMap", "#viewmapdetails")
+        .on("click.mkjcViewMap", "#viewmapdetails", function (e) {
+            e.preventDefault();
+            var url =
+                (window.contextPath ||
+                 window.appCtx ||
+                 "") +
+                "/portal/JSPFileHandler";
+            $.ajax({
+                url: url,
+                type: "GET",
+                data: {
+                    page: "viewmapdetails"
+                },
+                dataType: "html",
+                cache: false,
+                beforeSend: function () {
+                    $(".content-wrapper")
+                        .addClass("mkjc-page-loading");
+                },
+                success: function (result) {
+                    $(".content-wrapper").html(result);
+                    if (typeof window.initFloorMap === "function") {
+                        window.initFloorMap();
+                    }
+                    $("html, body").animate({
+                        scrollTop: 0
+                    }, 250);
+                },
+                error: function (xhr, status, error) {
+                    var message = "Unable to open View Map.";
+                    if (xhr.status === 403) {
+                        message =
+                            "Security Error: You are not authorized.";
+                    } else if (xhr.status === 404) {
+                        message =
+                            "View Map page was not found.";
+                    }
+                    if ($.fn.Toasts) {
+                        $(document).Toasts("create", {
+                            class: "bg-danger",
+                            title: "View Map",
+                            autohide: true,
+                            delay: 5000,
+                            body: message
+                        });
+                    } else {
+                        alert(message);
+                    }
+                },
+                complete: function () {
+                    $(".content-wrapper")
+                        .removeClass("mkjc-page-loading");
+                }
+            });
+
+            return false;
+        });
+});
 
 $(document).ready(function() {
 	$(document).off("click", "#villageortown").on("click", "#villageortown", function(e) {

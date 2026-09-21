@@ -6,7 +6,6 @@
     response.setHeader("Expires","0");
     response.setDateHeader ("Expires", -1); 
 %>
-
 <!DOCTYPE html>
 <html>
 <%@page language="java" pageEncoding="UTF-8" %>
@@ -20,12 +19,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>MKJC</title>
-
-  
+ 
   <link rel="stylesheet" href="<%= request.getContextPath() %>/assets/css/all.min.css">
-  
   <link rel="stylesheet" href="<%= request.getContextPath() %>/assets/css/tempusdominus-bootstrap-4.min.css">
-  
   <link rel="stylesheet" href="<%= request.getContextPath() %>/assets/css/adminlte.min.css">
   <link rel="stylesheet" href="<%= request.getContextPath() %>/assets/css/fontawesome.min.css">
   <link rel="icon" type="image/x-icon" href="<%= request.getContextPath() %>/assets/img/logo.png">
@@ -36,7 +32,6 @@
 	<style>
 	
 	#scrolltobtn {
-/*   display: none; */
   position: fixed;
   bottom: 35px;
   right: 30px;
@@ -153,8 +148,6 @@ body {
     0% { transform: rotate(0deg); }
     100% { transform: rotate(360deg); }
 }
-
-    
 
 </style>
 	
@@ -370,36 +363,23 @@ if(cokname==null)
                  <p>USER PROFILE</p>
                  </a>
                  </li>
-                 
-                 
+                                 
                 </ul>
                 </ul>
-            
-           <!--  <ul class="nav nav-treeview">
-              <li class="nav-item">
-                <a href="#" class="nav-link">
-                  <i class="fas fa-hand-holding-usd nav-icon"></i>
-                  <p>10
-                  <i class="nav-icon fas fa-angle-left right"></i></p>
-                </a>
-                <ul class="nav nav-treeview">
-                <li class="nav-item" id="transportarea">
-                    <a href="#" class="nav-link">
-                      <i class="far fa-circle nav-icon"></i>
-                      <p>11</p>
-                    </a>
-                  </li>
-                 <li class="nav-item" id="transportareafeesetup">
-                <a href="#" class="nav-link">
-                    <i class="far fa-circle nav-icon"></i>
-                  <p>12</p>
-                </a>
+                                    
+                
+                
                 </li>
                 
-                </ul>
-                </ul> -->
-                
-                <ul class="nav nav-treeview">
+    <li class="nav-item">
+    	<a href="#" class="nav-link"
+       		style="background: #5b8c84; font-weight: bold; color: white;">
+        <i class="fas fa-tachometer-alt nav-icon"></i>
+        <p>
+            ITEM & PROPERTIES <i class="right fas fa-angle-left"></i>
+        </p>
+    </a>
+    <ul class="nav nav-treeview">
               <li class="nav-item">
                 <a href="#" class="nav-link">
                   <i class="fas fa-hand-holding-usd nav-icon"></i>
@@ -423,22 +403,76 @@ if(cokname==null)
                 </ul>
                 </ul>
                 
-                </li>
+               
+    				</li>
+    				
+    				<li class="nav-item">
+    	<a href="#" class="nav-link"
+       		style="background: #1e3934; font-weight: bold; color: white;">
+        <i class="fas fa-tachometer-alt nav-icon"></i>
+        <p>
+            ACCOUNTS <i class="right fas fa-angle-left"></i>
+        </p>
+    </a>
+    		<ul class="nav nav-treeview">
+				<li class="nav-item"><a href="#" class="nav-link"> <i
+						class="fas fa-hand-holding-usd nav-icon"></i>
+			<p>ACCOUNTS SETTINGS <i class="nav-icon fas fa-angle-left right"></i>
+					</p>
+				</a>
+									<ul class="nav nav-treeview">
+										<li class="nav-item" id="vendorprofile"><a href="#"
+											class="nav-link"> <i class="far fa-circle nav-icon"></i>
+												<p>VENDOR PROFILES</p></a></li>
+
+										<li class="nav-item" id="expensecate"><a href="#"
+											class="nav-link"> <i class="far fa-circle nav-icon"></i>
+												<p>INCOME / EXPENDITURE CATEGORY</p></a>
+										</li>
+
+									</ul>
+							</ul>
+    				
+    				</li>
+                
+                <li class="nav-item"><a href="#" class="nav-link"
+							style="background: #5b8c84; font-weight: bold; color: white;">
+								<i class="fas fa-tachometer-alt nav-icon"></i>
+								<p>
+									QUOTATION <i class="right fas fa-angle-left"></i>
+								</p>
+						</a>
+
+							<ul class="nav nav-treeview">
+								<li class="nav-item" id="quoteregister"><a href="#"
+									class="nav-link"> <i class="far fa-circle nav-icon"></i>
+										<p>REQUIREMENT</p>
+								</a></li>
+
+								<li class="nav-item" id="quoteprep"><a href="#"
+									class="nav-link"> <i class="far fa-circle nav-icon"></i>
+										<p>QUOTATION PREPARATIONS</p>
+								</a></li>
+
+								<li class="nav-item" id="pricelistprep"><a href="#"
+									class="nav-link"> <i class="far fa-circle nav-icon"></i>
+										<p>PRICE LIST PREPARATION</p>
+								</a></li>
+
+								<li class="nav-item" id="pricelistcompare"><a href="#"
+									class="nav-link"> <i class="far fa-circle nav-icon"></i>
+										<p>COMPARISON</p>
+								</a></li>
+							</ul>
+				</li>
+                
                 </ul>
                 
-          		</li>
-              
-         
-          <!-- Dashboard Closed -->
-          
-                         
-            
-          		               
-                </ul>
+          		
       </nav>
-      <!-- /.sidebar-menu -->
+      
     </div>
-    <!-- /.sidebar -->
+    
   </aside>
 
   <!-- Content Wrapper. Contains page content -->

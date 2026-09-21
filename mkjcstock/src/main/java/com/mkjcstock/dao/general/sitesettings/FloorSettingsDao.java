@@ -105,11 +105,11 @@ public class FloorSettingsDao {
 
 	        if (bb != null) {
 	            if (bb.getBloid() != null && !bb.getBloid().isEmpty()) {
-	                conditions.add(" b.bloid = ?");
+	                conditions.add(" f.bloid = ?");
 	                parameters.add(bb.getBloid());
 	            }
 	            if (bb.getFloid() != null && !bb.getFloid().isEmpty()) {
-	                conditions.add(" floid = ?");
+	                conditions.add(" f.floid = ?");
 	                parameters.add(bb.getFloid());
 	            }
 	            if (bb.getFloorname() != null && !bb.getFloorname().isEmpty()) {

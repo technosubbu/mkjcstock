@@ -69,7 +69,6 @@ public List<FloorSettingsBean> getFloornameList()
 
 public List<FloorSettingsBean> getFilterBasedFloorNameList(FloorSettingsBean bbean)
 {
-	
 	return bd.getAllFloorNamelist(bbean);
 }
 

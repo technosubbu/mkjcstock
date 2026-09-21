@@ -50,8 +50,7 @@
 			if (cookie.getName().equals("JSESSIONID"))
 		sessionID = cookie.getValue();
 		}
-	}
-	%>
+	}%>
 	<%
 	String message = "";
 	String errormessage = "";

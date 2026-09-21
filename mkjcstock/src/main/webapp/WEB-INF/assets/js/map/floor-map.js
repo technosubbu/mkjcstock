@@ -1,107 +1,23 @@
-/*
-
- * ============================================================
-
- * MKJC FLOOR MAP
-
- * ============================================================
-
- *
-
- * Pure:
-
- *      JSP
-
- *      Servlet
-
- *      JDBC
-
- *      jQuery
-
- *      D3.js
-
- *
-
- * NO hard-coded floor geometry.
-
- *
-
- * All map elements come from:
-
- *
-
- *      floorelement
-
- *
-
- * Database fields used:
-
- *
-
- *      elementid
-
- *      elementname
-
- *      shapetype
-
- *      posx
-
- *      posy
-
- *      width
-
- *      height
-
- *      rotation
-
- *      points
-
- *      labelx
-
- *      labely
-
- *      fillcolor
-
- *      strokecolor
-
- *      zindex
-
- *      status
-
- *
-
- * ============================================================
-
- */
-
 (function ($, d3) {
 
     "use strict";
 
-
-    /*
-
-     * ============================================================
-
-     * INITIALIZATION
-
-     * ============================================================
-
-     */
-
     function initFloorMap() {
+
+        if ($("#pracayr").length === 0 || $("#floorname").length === 0) {
+            return;
+        }
+
+        if (window.__mkjcFloorMapInitialized === true) {
+            ensureMapContainer();
+            return;
+        }
+
+        window.__mkjcFloorMapInitialized = true;
+
         console.log("Floor Map : initialized");
 
-
-        /*
-
-         * --------------------------------------------------------
-
-         * ACADEMIC YEAR
-
-         * --------------------------------------------------------
-
-         */
+        ensureMapContainer();
 
         $(document)
 
@@ -124,17 +40,6 @@
                 loadFloors();
 
             });
-
-
-        /*
-
-         * --------------------------------------------------------
-
-         * BLOCK
-
-         * --------------------------------------------------------
-
-         */
 
         $(document)
 
@@ -223,85 +128,6 @@
                 );
 
             });
-
-
-        /*
-
-         * --------------------------------------------------------
-
-         * VIEW MAP JSP MAY BE INJECTED AFTER THIS JS LOADS
-
-         *
-
-         * Therefore don't depend only on document.ready.
-
-         *
-
-         * Check after a short delay as an additional safeguard.
-
-         * --------------------------------------------------------
-
-         */
-
-        setTimeout(function () {
-
-            try {
-
-                var acadid = $("#pracayr").val();
-
-                var bloid = $("#blockname").val();
-
-                var floid = $("#floorname").val();
-
-
-                if (
-
-                    acadid &&
-
-                    bloid &&
-
-                    floid
-
-                ) {
-
-                    console.log(
-
-                        "Existing floor detected:",
-
-                        acadid,
-
-                        bloid,
-
-                        floid
-
-                    );
-
-                    loadFloorMap(
-
-                        acadid,
-
-                        bloid,
-
-                        floid
-
-                    );
-
-                }
-
-            } catch (e) {
-
-                console.warn(
-
-                    "Initial floor map check failed:",
-
-                    e
-
-                );
-
-            }
-
-        }, 300);
-
     }
 
 
@@ -575,248 +401,134 @@
 
     ) {
 
-        console.log(
-
-            "Loading floor map:",
-
-            acadid,
-
-            bloid,
-
-            floid
-
-        );
-
+        console.log("Loading floor map:", acadid, bloid, floid);
 
         clearMap();
 
         showMapLoading();
 
+        /* Load BOTH floor elements and room layouts. */
 
-        $.ajax({
+        var floorElements = $.ajax({
 
-            /*
-
-             * IMPORTANT
-
-             *
-
-             * Your Servlet is:
-
-             *
-
-             * @WebServlet("/GetFloorPlotsDetails")
-
-             *
-
-             */
-
-            url:
-
-                getContextPath() +
-
-                "/GetFloorPlotsDetails",
+            url: getContextPath() + "/GetFloorPlotsDetails",
 
             type: "POST",
 
             dataType: "json",
 
-            data: {
+            data: { acadid: acadid, bloid: bloid, floid: floid }
 
-                acadid: acadid,
+        });
 
-                bloid: bloid,
+        var roomLayouts = $.ajax({
 
-                floid: floid
+            url: getContextPath() + "/GetRoomLayoutDetails",
 
-            },
+            type: "POST",
 
+            dataType: "json",
 
-            success: function (data) {
+            data: { acadid: acadid, bloid: bloid, floid: floid }
 
-                console.log(
+        });
 
-                    "Floor Elements:",
+        $.when(floorElements, roomLayouts)
 
-                    data
+            .done(function (floorResponse, roomResponse) {
 
-                );
+                var floorData = Array.isArray(floorResponse[0])
 
+                    ? floorResponse[0] : [];
 
-                /*
+                var roomData = Array.isArray(roomResponse[0])
 
-                 * Validate response
+                    ? roomResponse[0] : [];
 
-                 */
+                console.log("Floor Elements:", floorData);
 
-                if (
+                console.log("Room Layouts:", roomData);
 
-                    !data ||
+                roomData = roomData.map(function (d) {
 
-                    !Array.isArray(data) ||
+                    return $.extend({}, d, {
 
-                    data.length === 0
+                        elementid: d.elementid != null ? d.elementid : d.layoutid,
 
-                ) {
+                        elementname: d.elementname || d.roomnumber || "",
+
+                        shapetype: d.shapetype || "RECTANGLE"
+
+                    });
+
+                });
+
+                var combined = floorData.concat(roomData);
+
+                if (combined.length === 0) {
 
                     clearMap();
 
-                    showMapMessage(
-
-                        "No map details found."
-
-                    );
+                    showMapMessage("No floor layout found.");
 
                     return;
 
                 }
 
+                drawFloorMap(combined);
 
-                /*
+            })
 
-                 * Draw map
+            .fail(function (xhr, status, error) {
 
-                 */
+                console.error("Floor map loading failed");
 
-                drawFloorMap(data);
+                console.error("HTTP Status:", xhr && xhr.status);
 
-            },
+                console.error("Status:", status);
 
+                console.error("Error:", error);
 
-            error: function (
-
-                xhr,
-
-                status,
-
-                error
-
-            ) {
-
-                console.error(
-
-                    "GetFloorPlotsDetails ERROR"
-
-                );
-
-                console.error(
-
-                    "HTTP Status:",
-
-                    xhr.status
-
-                );
-
-                console.error(
-
-                    "Status:",
-
-                    status
-
-                );
-
-                console.error(
-
-                    "Error:",
-
-                    error
-
-                );
-
-                console.error(
-
-                    "Response:",
-
-                    xhr.responseText
-
-                );
-
+                console.error("Response:", xhr && xhr.responseText);
 
                 clearMap();
 
-                showMapMessage(
+                showMapMessage("Unable to load floor map.");
 
-                    "Unable to load floor map."
-
-                );
-
-            }
-
-        });
+            });
 
     }
 
 
-    /*
-
-     * ============================================================
-
-     * DRAW FLOOR MAP
-
-     * ============================================================
-
-     */
-
     function drawFloorMap(elements) {
+
+        console.log("DRAW FLOOR MAP START");
+
+        console.log("Elements:", elements);
 
         clearMap();
 
+        if (!Array.isArray(elements) || elements.length === 0) {
 
-        /*
-
-         * Remove invalid/inactive records
-
-         */
-
-        elements = elements.filter(function (d) {
-
-            return (
-
-                d &&
-
-                String(d.status || "")
-
-                    .toLowerCase() !== "inactive"
-
-            );
-
-        });
-
-
-        if (elements.length === 0) {
-
-            showMapMessage(
-
-                "No active floor elements found."
-
-            );
+            showMapMessage("No floor layout found.");
 
             return;
 
         }
 
+        elements = elements.filter(function (d) {
 
-        /*
+            return d && String(d.status || "").toLowerCase() !== "inactive";
 
-         * --------------------------------------------------------
+        });
 
-         * SORT BY Z-INDEX
+        if (elements.length === 0) {
 
-         *
+            showMapMessage("No active room layout found.");
 
-         * IMPORTANT:
+            return;
 
-         *
-
-         * Database column is elementid.
-
-         *
-
-         * NOT floorelementid.
-
-         * --------------------------------------------------------
-
-         */
+        }
 
         elements.sort(function (a, b) {
 
@@ -824,39 +536,17 @@
 
             var zb = number(b.zindex);
 
-
             if (za !== zb) {
 
                 return za - zb;
 
             }
 
-
-            return (
-
-                number(a.elementid) -
-
-                number(b.elementid)
-
-            );
+            return number(a.elementid) - number(b.elementid);
 
         });
 
-
-        /*
-
-         * --------------------------------------------------------
-
-         * CALCULATE DATABASE BOUNDS
-
-         * --------------------------------------------------------
-
-         */
-
-        var bounds =
-
-            calculateBounds(elements);
-
+        var bounds = calculateBounds(elements);
 
         var minX = bounds.minX;
 
@@ -866,519 +556,199 @@
 
         var maxY = bounds.maxY;
 
+        console.log("Map bounds:", {
 
-        /*
+            minX: minX,
 
-         * --------------------------------------------------------
+            minY: minY,
 
-         * PADDING
+            maxX: maxX,
 
-         * --------------------------------------------------------
+            maxY: maxY
 
-         */
+        });
 
-        var padding = 40;
-
+        var padding = 30;
 
         var mapWidth =
 
-            (maxX - minX) +
-
-            (padding * 2);
-
+            (maxX - minX) + (padding * 2);
 
         var mapHeight =
 
-            (maxY - minY) +
+            (maxY - minY) + (padding * 2);
 
-            (padding * 2);
+        mapWidth = Math.max(mapWidth, 400);
 
+        mapHeight = Math.max(mapHeight, 300);
 
-        /*
+        console.log("SVG viewBox:", mapWidth, mapHeight);
 
-         * Minimum dimensions
+        var mapContainer = d3.select("#floorMap");
 
-         */
+		console.log("========== MAP DOM DEBUG ==========");
 
-        mapWidth =
+		console.log(
 
-            Math.max(
+		    "floorMap count:",
 
-                mapWidth,
+		    document.querySelectorAll("#floorMap").length
 
-                400
+		);
 
-            );
+		console.log(
 
+		    "floorMap element:",
 
-        mapHeight =
+		    document.getElementById("floorMap")
 
-            Math.max(
+		);
 
-                mapHeight,
+		console.log(
 
-                300
+		    "floorMap width:",
 
-            );
+		    $("#floorMap").width()
 
+		);
 
-        /*
+		console.log(
 
-         * --------------------------------------------------------
+		    "floorMap height:",
 
-         * CONTAINER
+		    $("#floorMap").height()
 
-         * --------------------------------------------------------
+		);
 
-         */
+		console.log(
 
-        var wrapper =
+		    "Existing SVG:",
 
-            document.getElementById(
+		    $("#floorMap").find("svg").length
 
-                "floorMapWrapper"
+		);
 
-            );
+		console.log("==================================");
 
+        if (mapContainer.empty()) {
 
-        var containerWidth =
+            console.error("#floorMap container not found");
 
-            wrapper
+            return;
 
-                ? wrapper.clientWidth
+        }
 
-                : 1000;
+        var svg = mapContainer
 
+            .append("svg")
 
-        /*
+            .attr("class", "mkjc-floor-svg")
 
-         * --------------------------------------------------------
+            .attr("width", "100%")
 
-         * DISPLAY SCALE
+            .attr("height", Math.max(mapHeight, 450) + "px")
 
-         *
+            .attr("viewBox", "0 0 " + mapWidth + " " + mapHeight)
 
-         * This does NOT change database coordinates.
+            .attr("preserveAspectRatio", "xMidYMid meet")
 
-         *
+            .style("display", "block")
 
-         * It only makes the SVG visually larger.
+            .style("visibility", "visible")
 
-         * --------------------------------------------------------
+            .style("opacity", "1")
 
-         */
-
-        /*
-         * Display scaling only.
-         * Database geometry is never modified.
-         */
-        var displayScale = 1.65;
-
-
-        var displayWidth =
-
-            Math.max(
-
-                mapWidth * displayScale,
-
-                containerWidth - 40
-
-            );
-
-
-        var displayHeight =
-
-            mapHeight * displayScale;
-
-
-        /*
-
-         * --------------------------------------------------------
-
-         * FLOOR MAP CONTAINER
-
-         * --------------------------------------------------------
-
-         */
-
-        var mapContainer =
-
-            d3.select("#floorMap");
-
-
-        /*
-
-         * --------------------------------------------------------
-
-         * SVG
-
-         * --------------------------------------------------------
-
-         */
-
-        var svg =
-
-            mapContainer
-
-                .append("svg")
-
-                .attr(
-
-                    "width",
-
-                    displayWidth
-
-                )
-
-                .attr(
-
-                    "height",
-
-                    displayHeight
-
-                )
-
-                .attr(
-
-                    "viewBox",
-
-                    "0 0 " +
-
-                    mapWidth +
-
-                    " " +
-
-                    mapHeight
-
-                )
-
-                .attr(
-
-                    "preserveAspectRatio",
-
-                    "xMidYMid meet"
-
-                )
-
-                .attr(
-
-                    "class",
-
-                    "mkjc-floor-svg"
-
-                );
-
-
-        /*
-
-         * --------------------------------------------------------
-
-         * SVG BACKGROUND
-
-         * --------------------------------------------------------
-
-         */
-
-        svg.style(
-
-            "background",
-
-            "#f8f9fa"
-
-        );
-
-
-        /*
-
-         * --------------------------------------------------------
-
-         * MAP BORDER
-
-         * --------------------------------------------------------
-
-         */
+            .style("background", "#ffffff");
 
         svg.append("rect")
 
-            .attr(
+            .attr("x", 0)
 
-                "x",
+            .attr("y", 0)
 
-                1
+            .attr("width", mapWidth)
 
-            )
+            .attr("height", mapHeight)
 
-            .attr(
+            .attr("fill", "#ffffff")
 
-                "y",
+            .attr("stroke", "#cccccc")
 
-                1
+            .attr("stroke-width", 1);
 
-            )
+        var viewport = svg
 
-            .attr(
+            .append("g")
 
-                "width",
+            .attr("class", "map-viewport");
 
-                mapWidth - 2
+        var contentGroup = viewport
 
-            )
+            .append("g")
 
-            .attr(
-
-                "height",
-
-                mapHeight - 2
-
-            )
+            .attr("class", "floor-content")
 
             .attr(
 
-                "fill",
+                "transform",
 
-                "none"
+                "translate(" +
 
-            )
+                (padding - minX) + "," +
 
-            .attr(
-
-                "stroke",
-
-                "#c8c8c8"
-
-            )
-
-            .attr(
-
-                "stroke-width",
-
-                1
+                (padding - minY) + ")"
 
             );
-
-
-        /*
-
-         * --------------------------------------------------------
-
-         * GRID
-
-         *
-
-         * Optional visual background.
-
-         * --------------------------------------------------------
-
-         */
-
-        createGrid(
-
-            svg,
-
-            mapWidth,
-
-            mapHeight
-
-        );
-
-
-        /*
-
-         * --------------------------------------------------------
-
-         * VIEWPORT
-
-         *
-
-         * Zoom operates on this group.
-
-         * --------------------------------------------------------
-
-         */
-
-        var viewport =
-
-            svg.append("g")
-
-                .attr(
-
-                    "class",
-
-                    "map-viewport"
-
-                );
-
-
-        /*
-
-         * --------------------------------------------------------
-
-         * CONTENT GROUP
-
-         *
-
-         * Database coordinates are shifted relative to
-
-         * calculated bounds.
-
-         * --------------------------------------------------------
-
-         */
-
-        var contentGroup =
-
-            viewport
-
-                .append("g")
-
-                .attr(
-
-                    "class",
-
-                    "floor-content"
-
-                )
-
-                .attr(
-
-                    "transform",
-
-                    "translate(" +
-
-                    (padding - minX) +
-
-                    "," +
-
-                    (padding - minY) +
-
-                    ")"
-
-                );
-
-
-        /*
-
-         * --------------------------------------------------------
-
-         * DRAW DATABASE ELEMENTS
-
-         * --------------------------------------------------------
-
-         */
 
         elements.forEach(function (element) {
 
-            drawElement(
+            console.log(
 
-                contentGroup,
+                "Drawing element:",
 
-                element
+                element.elementid,
+
+                element.elementname,
+
+                element.shapetype,
+
+                element.posx,
+
+                element.posy,
+
+                element.width,
+
+                element.height,
+
+                element.fillcolor,
+
+                element.strokecolor
 
             );
+
+            drawElement(contentGroup, element);
 
         });
 
 
-        /*
 
-         * --------------------------------------------------------
+        var zoomBehavior = d3.zoom()
 
-         * ZOOM
+            .scaleExtent([0.5, 5])
 
-         * --------------------------------------------------------
+            .on("zoom", function (event) {
 
-         */
+                viewport.attr("transform", event.transform);
 
-        var zoomBehavior =
+            });
 
-            d3.zoom()
+			svg.call(zoomBehavior);
 
-                .scaleExtent([
+			window.floorMapZoomBehavior = zoomBehavior;
 
-                    0.5,
+			createZoomControls(zoomBehavior);
 
-                    5
-
-                ])
-
-                .on(
-
-                    "zoom",
-
-                    function (event) {
-
-                        viewport.attr(
-
-                            "transform",
-
-                            event.transform
-
-                        );
-
-                    }
-
-                );
-
-
-        svg.call(
-
-            zoomBehavior
-
-        );
-
-
-        /*
-
-         * --------------------------------------------------------
-
-         * ZOOM CONTROLS
-
-         * --------------------------------------------------------
-
-         */
-
-        createZoomControls(
-
-            svg,
-
-            zoomBehavior
-
-        );
-
-
-        /*
-
-         * --------------------------------------------------------
-
-         * MAP TITLE
-
-         * --------------------------------------------------------
-
-         */
-
-        drawMapTitle(
-
-            svg,
-
-            elements,
-
-            mapWidth
-
-        );
-
-
-        /*
-
-         * --------------------------------------------------------
-
-         * CSS
-
-         * --------------------------------------------------------
-
-         */
-
-        addMapStyles();
-
+			addMapStyles();
 
         console.log(
 
@@ -1392,16 +762,6 @@
 
     }
 
-
-    /*
-
-     * ============================================================
-
-     * CALCULATE BOUNDS
-
-     * ============================================================
-
-     */
 
     function calculateBounds(elements) {
 
@@ -3648,222 +3008,131 @@
 
      */
 
-    function createZoomControls(
-
-        svg,
-
-        zoomBehavior
-
-    ) {
-
-        /*
-
-         * Controls are HTML over the SVG.
-
-         */
-
-        var map =
-
-            $("#floorMap");
-
-
-        var controls =
-
-            map
-
-                .append("div")
-
-                .addClass(
-
-                    "mkjc-map-controls"
-
-                );
-
-
-        /*
-
-         * Zoom +
-
-         */
-
-        controls
-
-            .append("button")
-
-            .attr(
-
-                "type",
-
-                "button"
-
-            )
-
-            .attr(
-
-                "class",
-
-                "mkjc-map-control"
-
-            )
-
-            .attr(
-
-                "title",
-
-                "Zoom in"
-
-            )
-
-            .text("+")
-
-            .on(
-
-                "click",
-
-                function () {
-
-                    svg
-
-                        .transition()
-
-                        .duration(250)
-
-                        .call(
-
-                            zoomBehavior.scaleBy,
-
-                            1.3
-
-                        );
-
-                }
-
-            );
-
-
-        /*
-
-         * Zoom -
-
-         */
-
-        controls
-
-            .append("button")
-
-            .attr(
-
-                "type",
-
-                "button"
-
-            )
-
-            .attr(
-
-                "class",
-
-                "mkjc-map-control"
-
-            )
-
-            .attr(
-
-                "title",
-
-                "Zoom out"
-
-            )
-
-            .text("−")
-
-            .on(
-
-                "click",
-
-                function () {
-
-                    svg
-
-                        .transition()
-
-                        .duration(250)
-
-                        .call(
-
-                            zoomBehavior.scaleBy,
-
-                            0.7
-
-                        );
-
-                }
-
-            );
-
-
-        /*
-
-         * Reset
-
-         */
-
-        controls
-
-            .append("button")
-
-            .attr(
-
-                "type",
-
-                "button"
-
-            )
-
-            .attr(
-
-                "class",
-
-                "mkjc-map-control"
-
-            )
-
-            .attr(
-
-                "title",
-
-                "Reset zoom"
-
-            )
-
-            .text("⟳")
-
-            .on(
-
-                "click",
-
-                function () {
-
-                    svg
-
-                        .transition()
-
-                        .duration(300)
-
-                        .call(
-
-                            zoomBehavior.transform,
-
-                            d3.zoomIdentity
-
-                        );
-
-                }
-
-            );
-
-    }
-
+	function createZoomControls(zoomBehavior) {
+
+	    var wrapper = $("#floorMapWrapper");
+
+	    if (!wrapper.length) {
+	        console.error("floorMapWrapper not found");
+	        return;
+	    }
+
+	    // Remove old controls
+	    wrapper.find(".mkjc-map-controls").remove();
+
+	    // Make wrapper the positioning parent
+	    wrapper.css("position", "relative");
+
+	    var controls = $("<div>")
+	        .addClass("mkjc-map-controls")
+	        .css({
+	            position: "absolute",
+	            top: "10px",
+	            right: "10px",
+	            zIndex: "1000",
+	            display: "flex",
+	            flexDirection: "column",
+	            gap: "4px"
+	        });
+
+	    var zoomIn = $("<button>")
+	        .attr({
+	            type: "button",
+	            title: "Zoom in"
+	        })
+	        .addClass("mkjc-map-control")
+	        .text("+");
+
+	    var zoomOut = $("<button>")
+	        .attr({
+	            type: "button",
+	            title: "Zoom out"
+	        })
+	        .addClass("mkjc-map-control")
+	        .text("−");
+
+	    var reset = $("<button>")
+	        .attr({
+	            type: "button",
+	            title: "Reset zoom"
+	        })
+	        .addClass("mkjc-map-control")
+	        .text("⟳");
+
+	    controls.append(zoomIn);
+	    controls.append(zoomOut);
+	    controls.append(reset);
+
+	    wrapper.append(controls);
+
+	    /*
+	     * Zoom In
+	     */
+	    zoomIn.off("click").on("click", function(e) {
+
+	        e.preventDefault();
+	        e.stopPropagation();
+
+	        var svg = d3.select("#floorMap svg");
+
+	        if (svg.empty()) {
+	            return;
+	        }
+
+	        svg.transition()
+	            .duration(250)
+	            .call(
+	                zoomBehavior.scaleBy,
+	                1.3
+	            );
+	    });
+
+	    /*
+	     * Zoom Out
+	     */
+	    zoomOut.off("click").on("click", function(e) {
+
+	        e.preventDefault();
+	        e.stopPropagation();
+
+	        var svg = d3.select("#floorMap svg");
+
+	        if (svg.empty()) {
+	            return;
+	        }
+
+	        svg.transition()
+	            .duration(250)
+	            .call(
+	                zoomBehavior.scaleBy,
+	                0.7
+	            );
+	    });
+
+	    /*
+	     * Reset
+	     */
+	    reset.off("click").on("click", function(e) {
+
+	        e.preventDefault();
+	        e.stopPropagation();
+
+	        var svg = d3.select("#floorMap svg");
+
+	        if (svg.empty()) {
+	            return;
+	        }
+
+	        svg.transition()
+	            .duration(300)
+	            .call(
+	                zoomBehavior.transform,
+	                d3.zoomIdentity
+	            );
+	    });
+
+	    console.log("Map zoom controls created");
+	}
 
     /*
 
@@ -4383,21 +3652,39 @@
     }
 
 
-    /*
-
-     * ============================================================
-
-     * CLEAR MAP
-
-     * ============================================================
-
-     */
-
+	function ensureMapContainer() {
+	    var map = $("#floorMap");
+	    if (!map.length) {
+	        console.error("ERROR: #floorMap does not exist");
+	        return $();
+	    }
+	    if (map.prop("tagName").toLowerCase() !== "div") {
+	        console.warn("Replacing invalid #floorMap element");
+	        var newMap = $("<div>", {
+	            id: "floorMap"
+	        });
+	        map.replaceWith(newMap);
+	        map = newMap;
+	    }
+	    map.css({
+	        position: "relative",
+	        width: "100%",
+	        minHeight: "450px",
+	        height: "450px",
+	        overflow: "auto",
+	        background: "#ffffff"
+	    });
+	    return map;
+	}
     function clearMap() {
 
-        $("#floorMap")
+        var map = ensureMapContainer();
 
-            .empty();
+        if (!map) {
+            return;
+        }
+
+        map.empty();
 
     }
 
@@ -4456,41 +3743,16 @@
 
     function showMapLoading() {
 
-        if (
+        var map = ensureMapContainer();
 
-            $("#floorMap").length === 0
-
-        ) {
-
+        if (!map) {
             return;
-
         }
 
-
-        $("#floorMap").html(
-
+        map.html(
             '<div class="text-center p-4">' +
-
-                '<div class="spinner-border text-primary" ' +
-
-                     'role="status">' +
-
-                    '<span class="sr-only">' +
-
-                        'Loading...' +
-
-                    '</span>' +
-
-                '</div>' +
-
-                '<div class="mt-2">' +
-
-                    'Loading floor map...' +
-
-                '</div>' +
-
+                '<div class="mkjc-map-loading">Loading floor map...</div>' +
             '</div>'
-
         );
 
     }
@@ -4507,37 +3769,20 @@
      */
 
     function showMapMessage(
-
         message
-
     ) {
 
-        if (
+        var map = ensureMapContainer();
 
-            $("#floorMap").length === 0
-
-        ) {
-
+        if (!map) {
             return;
-
         }
 
-
-        $("#floorMap")
-
-            .html(
-
-                '<div class="text-center p-4 text-muted">' +
-
-                    escapeHtml(
-
-                        message
-
-                    ) +
-
-                '</div>'
-
-            );
+        map.html(
+            '<div class="text-center p-4 text-muted">' +
+                escapeHtml(message) +
+            '</div>'
+        );
 
     }
 
@@ -4608,69 +3853,40 @@
             return "/" + parts[1];
 
         }
-
-
         return "";
-
     }
-
-
-    /*
-
-     * ============================================================
-
-     * MAP CSS
-
-     * ============================================================
-
-     */
-
+    
     function addMapStyles() {
-
         if (
-
             $("#mkjc-floor-map-style").length
-
-        ) {
-
+		   ) {
             return;
-
         }
-
-
         var css =
-
             '<style id="mkjc-floor-map-style">' +
-
                 '#floorMap {' +
-
                     'position: relative;' +
-
                     'width: 100%;' +
-
-                    'min-height: 300px;' +
-
+                    'min-height: 450px;' +
                     'text-align: center;' +
-
                 '}' +
-
                 '.mkjc-floor-svg {' +
-
                     'display: block;' +
-
                     'margin: 0 auto;' +
-
-                    'max-width: none;' +
-
+                    'width: 100%;' +
+                    'height: 450px;' +
+                    'min-height: 450px;' +
                     'background: #f8f9fa;' +
-
                     'border: 1px solid #d0d0d0;' +
-
                 '}' +
 
                 '.floor-element-shape {' +
 
                     'vector-effect: non-scaling-stroke;' +
+
+                    'visibility: visible;' +
+
+                    'opacity: 1;' +
 
                 '}' +
 
@@ -4723,131 +3939,59 @@
                 '}' +
 
                 '.mkjc-map-control:hover {' +
-
                     'background: #f1f1f1;' +
-
                 '}' +
-
                 '.floor-element-shape:hover {' +
-
                     'filter: brightness(0.97);' +
-
                 '}' +
-
             '</style>';
-
-
         $("head").append(css);
 
     }
-
-
-    /*
-     * ============================================================
-     * PUBLIC INITIALIZER
-     * ============================================================
-     *
-     * ViewMapDetails.jsp is injected by AJAX. client.js calls
-     * this function after the HTML has been inserted.
-     * ============================================================
-     */
-    window.initFloorMap = function () {
-
+	window.initFloorMap = function () {
         if (!window.jQuery || !window.d3) {
-
             console.error(
                 "MKJC Floor Map: jQuery and D3 are required."
             );
-
             return;
         }
-
         initFloorMap();
     };
-
-    /*
-     * Direct page-load support.
-     */
     $(document).ready(function () {
         initFloorMap();
     });
-
 	})(jQuery, d3);
-
-
-	/*
-
-	 * ============================================================
-
-	 * GLOBAL FLOOR MAP HELPERS
-
-	 * ============================================================
-
-	 */
-
 	window.clearMap = function () {
-
 	    $("#floorMap").empty();
-
 	};
-
-
 	window.showMapLoading = function () {
-
 	    if ($("#floorMap").length === 0) {
-
 	        return;
-
 	    }
-
 	    $("#floorMap").html(
-
 	        '<div class="text-center p-4">' +
-
 	            '<div class="spinner-border text-primary" ' +
-
 	                 'role="status">' +
-
 	                '<span class="sr-only">' +
-
 	                    'Loading...</span>' +
-
 	            '</div>' +
-
 	            '<div class="mt-2">' +
-
 	                'Loading floor map...' +
-
 	            '</div>' +
-
 	        '</div>'
-
 	    );
-
 	};
-
-
 	window.showMapMessage = function (message) {
-
 	    if ($("#floorMap").length === 0) {
-
 	        return;
-
 	    }
-
 	    $("#floorMap").html(
-
 	        '<div class="text-center p-4 text-muted">' +
-
 	            escapeMapHtml(message) +
-
 	        '</div>'
 
 	    );
-
 	};
-
-
 	window.escapeMapHtml = function (value) {
 
 	    return String(value)

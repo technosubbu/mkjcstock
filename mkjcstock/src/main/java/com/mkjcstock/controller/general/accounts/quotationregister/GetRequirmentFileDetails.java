@@ -41,12 +41,10 @@ public class GetRequirmentFileDetails extends HttpServlet {
 
 		response.setContentType("text/html");
 		PrintWriter out = response.getWriter();
-
 		if (list == null || list.isEmpty()) {
 			out.println("<tr><td colspan='5' class='text-center text-danger'>No Records Found</td></tr>");
 			return;
 		}
-
 		int i = 1;
 		for (QuotationRegisterBean sb : list) {
 			out.println("<tr>");

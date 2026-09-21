@@ -311,10 +311,8 @@ public class SpacesorAreasDao extends BaseDAO {
 				rs = ps.getGeneratedKeys();
 
 				if (rs.next()) {
-
-					createdBean.setFloorelementid(rs.getString(1));
-
-					log.info("Generated elementid : {}", createdBean.getFloorelementid());
+					createdBean.setElementid(rs.getString(1));
+					log.info("Generated elementid : {}", createdBean.getElementid());
 				}
 			}
 
@@ -355,7 +353,7 @@ public class SpacesorAreasDao extends BaseDAO {
 				+ "LEFT JOIN room r " + "ON fe.romid = r.romid "
 				+ "LEFT JOIN spacesorareas s " + "ON fe.spaceid = s.spaceid "
 				+ "WHERE 1=1 ");
-		if (bean != null && bean.getFloorelementid() != null && !bean.getFloorelementid().trim().isEmpty()) {
+		if (bean != null && bean.getElementid() != null && !bean.getElementid().trim().isEmpty()) {
 			sql.append("AND fe.elementid = ? ");
 		}
 		// =====================================================
@@ -428,17 +426,17 @@ public class SpacesorAreasDao extends BaseDAO {
 			// SET ELEMENT ID
 			// =================================================
 
-			if (bean != null && bean.getFloorelementid() != null && !bean.getFloorelementid().trim().isEmpty()) {
+			if (bean != null && bean.getElementid() != null && !bean.getElementid().trim().isEmpty()) {
 
 				try {
 
-					ps.setInt(index++, Integer.parseInt(bean.getFloorelementid().trim()));
+					ps.setInt(index++, Integer.parseInt(bean.getElementid().trim()));
 
 				} catch (NumberFormatException e) {
 
-					log.error("Invalid elementid supplied: {}", bean.getFloorelementid(), e);
+					log.error("Invalid elementid supplied: {}", bean.getElementid(), e);
 
-					throw new SQLException("Invalid elementid: " + bean.getFloorelementid(), e);
+					throw new SQLException("Invalid elementid: " + bean.getElementid(), e);
 				}
 			}
 
@@ -569,7 +567,7 @@ public class SpacesorAreasDao extends BaseDAO {
 
 				RoomSettingsBean result = new RoomSettingsBean();
 
-				result.setFloorelementid(rs.getString("elementid"));
+				result.setElementid(rs.getString("elementid"));
 
 				result.setAcadid(rs.getString("acadid"));
 

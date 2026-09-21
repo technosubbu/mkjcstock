@@ -84,32 +84,19 @@ public class GetFloorPlotsDetails extends HttpServlet {
                 return;
             }
 
-
-            /*
-             * =====================================================
-             * CREATE BEAN
-             * =====================================================
-             */
-
-            RoomSettingsBean bean =
-                    new RoomSettingsBean();
-
+            RoomSettingsBean bean = new RoomSettingsBean();
             bean.setAcadid(
                 acadid.trim()
             );
-
             bean.setBloid(
                 bloid.trim()
             );
-
             bean.setFloid(
                 floid.trim()
             );
-
             bean.setStatus(
                 "active"
             );
-
 
             /*
              * =====================================================
@@ -121,49 +108,19 @@ public class GetFloorPlotsDetails extends HttpServlet {
                     service.getAllFloorElementsonQuery(
                         bean
                     );
-
-
-            /*
-             * =====================================================
-             * CHECK RESULT
-             * =====================================================
-             */
-
             if (list == null) {
-
                 response.setStatus(
                     HttpServletResponse.SC_INTERNAL_SERVER_ERROR
                 );
-
                 out.print(
                     "{\"status\":\"error\","
                     + "\"message\":\"Unable to retrieve floor map details\"}"
                 );
-
                 out.flush();
-
                 return;
             }
-
-
-            /*
-             * =====================================================
-             * CONVERT TO JSON
-             * =====================================================
-             */
-
             Gson gson = new Gson();
-
-            String json =
-                    gson.toJson(list);
-
-
-            /*
-             * =====================================================
-             * SEND JSON
-             * =====================================================
-             */
-
+            String json = gson.toJson(list);
             out.print(json);
 
             out.flush();

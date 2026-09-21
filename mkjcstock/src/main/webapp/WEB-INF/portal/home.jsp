@@ -419,29 +419,7 @@ rotate(
 												<p>USER PROFILE</p>
 										</a></li>
 									</ul>
-							</ul> <!--  <ul class="nav nav-treeview">
-              <li class="nav-item">
-                <a href="#" class="nav-link">
-                  <i class="fas fa-hand-holding-usd nav-icon"></i>
-                  <p>10
-                  <i class="nav-icon fas fa-angle-left right"></i></p>
-                </a>
-                <ul class="nav nav-treeview">
-                <li class="nav-item" id="transportarea">
-                    <a href="#" class="nav-link">
-                      <i class="far fa-circle nav-icon"></i>
-                      <p>11</p>
-                    </a>
-                  </li>
-                 <li class="nav-item" id="transportareafeesetup">
-                <a href="#" class="nav-link">
-                    <i class="far fa-circle nav-icon"></i>
-                  <p>12</p>
-                </a>
-                </li>
-                
-                </ul>
-                </ul> -->
+							</ul> 
 
 							<ul class="nav nav-treeview">
 								<li class="nav-item"><a href="#" class="nav-link"> <i
@@ -471,18 +449,18 @@ rotate(
 											ACCOUNTS SETTINGS <i class="nav-icon fas fa-angle-left right"></i>
 										</p>
 								</a>
-									<ul class="nav nav-treeview">
-										<li class="nav-item" id="vendorprofile"><a href="#"
-											class="nav-link"> <i class="far fa-circle nav-icon"></i>
-												<p>VENDOR PROFILES</p></a></li>
+						<ul class="nav nav-treeview">
+							<li class="nav-item" id="vendorprofile"><a href="#"
+								class="nav-link"> <i class="far fa-circle nav-icon"></i>
+									<p>VENDOR PROFILES</p></a></li>
 
-										<li class="nav-item" id="expensecate"><a href="#"
-											class="nav-link"> <i class="far fa-circle nav-icon"></i>
-												<p>INCOME / EXPENDITURE CATEGORY</p></a>
-										</li>
-
-									</ul>
-							</ul></li>
+							<li class="nav-item" id="expensecate"><a href="#"
+								class="nav-link"> <i class="far fa-circle nav-icon"></i>
+									<p>INCOME / EXPENDITURE CATEGORY</p></a>
+							</li>
+							</ul>
+							</ul>
+				</li>
 
 						<li class="nav-item"><a href="#" class="nav-link"
 							style="background: #1e3934; font-weight: bold; color: white;">
@@ -765,11 +743,8 @@ rotate(
 	<script
 		src="<%=request.getContextPath()%>/assets/js/jquery-validation/additional-methods.js"
 		type="text/javascript"></script>
-	<script
-		src="<%=request.getContextPath()%>/assets/js/form-validation.js"
+<script src="<%=request.getContextPath()%>/assets/js/form-validation.js"
 		type="text/javascript"></script>
-		
-	
 <script src="<%=request.getContextPath()%>/assets/js/map/d3.min.js"></script>
 
 <script>
@@ -778,9 +753,6 @@ rotate(
 
 <script src="<%=request.getContextPath()%>/assets/js/client.js"></script>
 <script src="<%=request.getContextPath()%>/assets/js/map/floor-map.js"></script>
-
-
-
 
 </body>
 

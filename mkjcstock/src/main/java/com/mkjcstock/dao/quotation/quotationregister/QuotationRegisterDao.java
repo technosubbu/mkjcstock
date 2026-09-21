@@ -44,12 +44,10 @@ public class QuotationRegisterDao {
 	            ps.setString(9, bb.getDatevalue());
 	            ps.setString(10, bb.getFilename());
 	            ps.setString(11, bb.getTotalamount());
-	            
-	            
+	                  
 	            int affectedRows = ps.executeUpdate();
 	            if (affectedRows == 0) {
-              
-	                log.error("Creating Quotation Register failed, no rows affected ");
+	            log.error("Creating Quotation Register failed, no rows affected ");
 	            }
 	            try (ResultSet generatedKeys = ps.getGeneratedKeys()) {
 	                if (generatedKeys.next()) {
@@ -79,7 +77,7 @@ public class QuotationRegisterDao {
 	        return createdBean;
 				}
 
-		public QuotationRegisterBean getQuotationNumber(String depid,String quoteno)  { 
+			public QuotationRegisterBean getQuotationNumber(String depid,String quoteno){ 
 			QuotationRegisterBean bbean = null; 
               try (Connection c = new DBConnection().getconnection(); 
 	             PreparedStatement ps = c.prepareStatement("select depid,quotationno from quotationregister"
@@ -99,13 +97,13 @@ public class QuotationRegisterDao {
 	        return bbean; 
 	    }
 		
-		public QuotationRegisterBean getQuotationNumberDetails(String qureid)  { 
-			QuotationRegisterBean bbean = null; 
-              try (Connection c = new DBConnection().getconnection(); 
-	             PreparedStatement ps = c.prepareStatement("select q.filename,d.depcode from quotationregister as q "
+		public QuotationRegisterBean getQuotationNumberDetails(String qureid)  
+				{
+				QuotationRegisterBean bbean = null; 
+					try (Connection c = new DBConnection().getconnection(); 
+							PreparedStatement ps = c.prepareStatement("select q.filename,d.depcode from quotationregister as q "
 	             		+ "join departmenttype as d on d.depid=q.depid where q.qureid=? ")) {
-	            ps.setString(1, qureid);
-	                       
+	            ps.setString(1, qureid);	                       
 	            try (ResultSet rs = ps.executeQuery()) {
 	                if (rs.next()) { 
 	                    bbean = new QuotationRegisterBean();
@@ -115,14 +113,11 @@ public class QuotationRegisterDao {
 	                }
 	        } catch (SQLException e) {
 	            log.error("Database error during getting quotation details retrieval for '" + qureid + "': "+e);
-	        }
-	        return bbean; 
+	        } return bbean; 
 	    }
 		
 		public List<QuotationRegisterBean> getAllQuotationNumberlist(QuotationRegisterBean bb) {
-			
-	        List<QuotationRegisterBean> baseClasses = new ArrayList<>();
-	        
+		    List<QuotationRegisterBean> baseClasses = new ArrayList<>();
 	        StringBuilder sqlBuilder = new StringBuilder("select q.qureid,q.acadid,q.depid,q.romid,"
 	        		+ "q.rpid,q.quotationno as quoteno,q.totalamount as totamt,q.username,q.description,"
 	        		+ "q.status,r.roomnumber as roomnumber,rp.roompurpose as purposeofroom,d.depcode,q.filename,"
@@ -131,10 +126,8 @@ public class QuotationRegisterDao {
 	        		+ " from quotationregister as q join purposeofroom as rp on rp.rpid=q.rpid "
 	        		+ "join room as r on r.romid=q.romid join departmenttype as d on d.depid=q.depid "
 	        		+ "join academicyear as a on a.acadid=q.acadid");
-	        
 	        List<String> conditions = new ArrayList<>();
 	        List<Object> parameters = new ArrayList<>();
-
 	        if (bb != null) {
 	            if (bb.getQureid() != null && !bb.getQureid().isEmpty()) {
 	                conditions.add("q.qureid = ?");
@@ -164,11 +157,10 @@ public class QuotationRegisterDao {
 	            	   	 conditions.add("a.status = ?"); 
 		                parameters.add(bb.getAcademystatus()); 
 	            }
-	                        
 	            if(bb.getDepid()!=null && !bb.getDepid().isEmpty()) {
            	   	 conditions.add("q.depid = ?"); 
 	                parameters.add(bb.getDepid()); 
-           }
+	            }
 	            }
 
 	        	if (!conditions.isEmpty()) {
@@ -176,10 +168,8 @@ public class QuotationRegisterDao {
 	        		//System.out.println("Final SQL: " + sqlBuilder.toString());
 	        		//System.out.println("Parameters: " + parameters);
 	        	}
-
 	        try (Connection cn = new DBConnection().getconnection();
 	             PreparedStatement s = cn.prepareStatement(sqlBuilder.toString())) {
-
 	            for (int i = 0; i < parameters.size(); i++) {
 	                s.setObject(i + 1, parameters.get(i));
 	            }
@@ -201,12 +191,10 @@ public class QuotationRegisterDao {
 	                    currentBb.setStatus(rs.getString("q.status"));
 	                    currentBb.setDepcode(rs.getString("d.depcode"));
 	                    currentBb.setFilename(rs.getString("q.filename"));
-	                    
 	                    BigDecimal amount = rs.getBigDecimal("totamt");
-
 	                    String formatted = NumberUtil.toIndianFormat(amount);
 	                    currentBb.setTotalamount(String.valueOf("Rs."+formatted));
-	                    System.out.println(currentBb.getTotalamount());
+	                    //System.out.println(currentBb.getTotalamount());
 	                    
 	                    currentBb.setDatevalue(rs.getString("q.datevalue"));
 	                    currentBb.setFilename(rs.getString("q.filename"));

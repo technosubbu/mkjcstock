@@ -1,45 +1,27 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
-
 <%@ page import="com.mkjcstock.service.general.academicyear.AcademicYearService" %>
-<%@ page import="com.mkjcstock.bean.general.academicyear.AcademicYearBean" %>
+<%@ page import="com.mkjcstock.bean.general.academicyear.AcademicYearBean"%>
 <%@ page import="com.mkjcstock.service.general.sitesettings.block.BlockSettingsService" %>
-<%@ page import="com.mkjcstock.bean.general.sitesettings.block.BlockSettingsBean" %>
+<%@ page import="com.mkjcstock.bean.general.sitesettings.block.BlockSettingsBean"%>
 <%@ page import="java.util.List" %>
-
-<%
-    response.setHeader("Cache-Control", "no-cache, no-store, must-revalidate");
+<%response.setHeader("Cache-Control", "no-cache, no-store, must-revalidate");
     response.setHeader("Pragma", "no-cache");
     response.setHeader("Expires", "0");
     response.setDateHeader("Expires", -1);
-
     if (session.getAttribute("username") == null) {
-        response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
-        return;
-    }
-
-    AcademicYearService academicYearService =
-        new AcademicYearService();
-
-    List<AcademicYearBean> academicYears =
-        academicYearService.getStatusBasedAcademicYearList("active");
-
-    BlockSettingsService blockService =
-        new BlockSettingsService();
-
-    BlockSettingsBean blockFilter =
-        new BlockSettingsBean();
-
+    	response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
+        return;}
+    AcademicYearService academicYearService = new AcademicYearService();
+    List<AcademicYearBean> academicYears = academicYearService.getStatusBasedAcademicYearList("active");
+    BlockSettingsService blockService = new BlockSettingsService();
+    BlockSettingsBean blockFilter = new BlockSettingsBean();
     blockFilter.setStatus("active");
-
-    List<BlockSettingsBean> blocks =
-        blockService.getFilterBasedBlockNameList(blockFilter);
+    List<BlockSettingsBean> blocks = blockService.getFilterBasedBlockNameList(blockFilter);
 %>
-
 <style>
 #mkjcMapPage {
     width: 100%;
 }
-
 #mkjcMapPage .mkjc-map-header {
     border: 0;
     border-radius: 12px;
@@ -47,37 +29,31 @@
     margin-bottom: 16px;
     box-shadow: 0 4px 18px rgba(0,0,0,.08);
 }
-
 #mkjcMapPage .mkjc-map-header .card-header {
     border: 0;
     padding: 16px 20px;
     background: linear-gradient(135deg,#17a2b8 0%,#007bff 100%);
     color: #fff;
 }
-
 #mkjcMapPage .mkjc-map-header .card-title {
     margin: 0;
     font-size: 20px;
     font-weight: 700;
 }
-
 #mkjcMapPage .mkjc-map-header .subtitle {
     margin-top: 4px;
     font-size: 12px;
     opacity: .9;
 }
-
 #mkjcMapPage .mkjc-filter-card,
 #mkjcMapPage .mkjc-map-card {
     border: 0;
     border-radius: 12px;
     box-shadow: 0 4px 20px rgba(0,0,0,.07);
 }
-
 #mkjcMapPage .mkjc-filter-card .card-body {
     padding: 18px;
 }
-
 #mkjcMapPage .mkjc-filter-title {
     margin-bottom: 14px;
     color: #495057;
@@ -86,7 +62,6 @@
     text-transform: uppercase;
     letter-spacing: .05em;
 }
-
 #mkjcMapPage label {
     color: #495057;
     font-size: 12px;
@@ -162,6 +137,70 @@
 
 #mkjcMapPage .mkjc-map-help i {
     margin-right: 5px;
+}
+
+#floorMapWrapper {
+    position: relative;
+    width: 100%;
+    height: 450px;
+    min-height: 450px;
+    overflow: auto;
+    background: #ffffff;
+    border: 1px solid #ddd;
+    border-radius: 7px;
+}
+
+#floorMap {
+    position: relative;
+    width: 100%;
+    height: 450px;
+    min-height: 450px;
+    overflow: auto;
+    background: #ffffff;
+}
+
+#floorMap svg {
+    display: block;
+}
+
+#resetFloorMap {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 100;
+    width: 42px;
+    height: 42px;
+}
+
+#floorMapWrapper .mkjc-map-controls {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 1000;
+}
+
+#floorMapWrapper .mkjc-map-control {
+    width: 40px;
+    height: 40px;
+    margin-bottom: 4px;
+    border: 1px solid #999;
+    background: #ffffff;
+    color: #333333;
+    font-size: 22px;
+    font-weight: bold;
+    line-height: 38px;
+    text-align: center;
+    cursor: pointer;
+    border-radius: 3px;
+    padding: 0;
+}
+
+#floorMapWrapper .mkjc-map-control:hover {
+    background: #eeeeee;
+}
+
+#floorMapWrapper .mkjc-map-control:active {
+    background: #dddddd;
 }
 
 @media (max-width: 767.98px) {
@@ -254,14 +293,10 @@
 
                     <div class="form-group">
 
-                        <label for="blockname">
-                            Block
-                        </label>
-
-                        
+                        <label for="blockname"> Block </label>
 
                         <select
-                            class="form-control getfloorbafloor"
+                            class="form-control"
                             id="blockname"
                             name="blockname">
 
@@ -305,11 +340,7 @@
                         <label for="floorname">
                             Floor
                         </label>
-
-                        <!-- Map page must not trigger generic room-purpose code. -->
-
-                        <select
-                            class="form-control"
+                        <select class="form-control"
                             id="floorname"
                             name="floorname">
 
@@ -354,21 +385,10 @@
 
             <div id="floorMapWrapper">
 
-                <div id="floorMap">
+    <div id="floorMap"></div>
+   
 
-                    <div class="text-center text-muted p-5">
-
-                        <i class="fas fa-map fa-2x mb-3"></i>
-
-                        <div>
-                            Select an academic year, block and floor.
-                        </div>
-
-                    </div>
-
-                </div>
-
-            </div>
+</div>
 
 
             <div class="mkjc-map-help">
@@ -386,17 +406,3 @@
     </div>
 
 </div>
-
-<script>
-/*
- * ViewMapDetails.jsp is dynamically injected.
- * The real implementation remains in floor-map.js.
- */
-(function () {
-
-    if (typeof window.initFloorMap === "function") {
-        window.initFloorMap();
-    }
-
-})();
-</script>

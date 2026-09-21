@@ -390,8 +390,8 @@ public class SpacesorAreasService {
 	        // =====================================================
 
 	        if (result == null
-	                || result.getFloorelementid() == null
-	                || result.getFloorelementid().trim().isEmpty()) {
+	                || result.getElementid() == null
+	                || result.getElementid().trim().isEmpty()) {
 
 	            TransactionManager.rollback(con);
 
@@ -410,7 +410,7 @@ public class SpacesorAreasService {
 
 	        log.info(
 	                "Floor Element created successfully. floorelementid={}",
-	                result.getFloorelementid()
+	                result.getElementid()
 	        );
 
 

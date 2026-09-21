@@ -1529,37 +1529,26 @@ $(function() {
 		e.preventDefault();
 		let statusvalue = "active";
 		const blockid = $('#blockname').val();
-
-		// Reset dependent dropdown
 		$('#floorname')
 			.empty()
 			.append('<option value="">Loading...</option>');
 		$('#roomnumber').val('');
 		$('#cabinnumber').val('');
-
 		if (!blockid) return;
-
-		// AJAX → fetch dependent data
 		$.ajax({
 			url: 'portal/GetFloorBlockBasedAjax',
 			type: 'GET',
 			dataType: 'json',
-			data: {
-				blockid: blockid,
-				statusvalue: statusvalue
-			},
+			data: {blockid: blockid,
+				   statusvalue: statusvalue},
 			success: function(data) {
-
 				const $class = $('#floorname');
 				$class.empty()
 					.append('<option value="">Select Floor</option>');
-
 				$.each(data, function(_, cls) {
-					$class.append(
-						`<option value="${cls.floid}">
+					$class.append(`<option value="${cls.floid}">
 	                            ${cls.floorname}
-	                            </option>`
-					);
+	                            </option>`);
 				});
 			},
 			error: function(xhr, status, error) {
@@ -1571,7 +1560,6 @@ $(function() {
 			}
 		});
 	});
-
 });
 
 function createroomnumber() {
@@ -1580,12 +1568,10 @@ function createroomnumber() {
 	let roompurpose = $('#roompurpose').val();
 	let roomnumber = $('#roomnumber').val();
 	let description = $('#description').val();
-
 	if (blockname === 'null' || blockname === '' || blockname === null || blockname === 0) {
 		$('#blockname').addClass('green-border');
 		alert("Select appropriate Block");
 	}
-
 	else if (floorname === 'null' || floorname === '' || floorname === null || floorname === 0) {
 		$('#floorname').addClass('green-border');
 		$('#blockname').removeClass('green-border');
@@ -1639,7 +1625,6 @@ function createroomnumber() {
 function updateroomnumber(value) {
 	console.log("updated value: " + value);
 	var depid = value;
-
 	$.ajax({
 		url: "portal/UpdateAcademicFileHandler", // This targets your servlet
 		type: "POST",
@@ -1647,7 +1632,6 @@ function updateroomnumber(value) {
 			page: "updateroomnumbercontent", // This tells the servlet which content you need
 			upacaid: depid        // This passes the ID of the academic year to update
 		},
-
 		success: function(data) {
 			//console.log("AJAX Response:", data);
 			$("#updatedeptmodalbodycontent").html(data);
@@ -1670,7 +1654,6 @@ function getupdateroomnumbervalues() {
 	let roompurose = $("#uabbre").val();
 	let description1 = $('#udescription').val();
 	let sta1 = $("#statusField").val();
-
 	if (roompurose === 'null' || roompurose === '' || roompurose === null || roompurose === 0) {
 		$('#uabbre').addClass('green-border');
 		alert("Enter appropriate Room Purpose");
@@ -16450,100 +16433,99 @@ function addfloormapdetails() {
 
 
 			if (xhr.status === 403) {
-
 				$(document).Toasts('create', {
-
 					class: 'bg-danger',
-
 					title: 'Security Error',
-
 					autohide: true,
-
 					delay: 5000,
-
 					body: 'You are not authorized.'
-
 				});
-
 			}
-
 			else if (xhr.status === 404) {
-
 				$(document).Toasts('create', {
-
 					class: 'bg-danger',
-
 					title: 'Servlet Not Found',
-
 					autohide: true,
-
 					delay: 5000,
-
 					body: 'AddFloorMapDetails servlet was not found.'
-
-				});
-
+			});
 			}
-
 			else {
-
 				$(document).Toasts('create', {
-
 					class: 'bg-danger',
-
 					title: 'Connection Error',
-
 					autohide: true,
-
 					delay: 5000,
-
 					body: 'An unexpected error occurred.'
-
 				});
-
 			}
-
 		}
-
 	});
-
-
 	return false;
 }
 
 $(document).ready(function () {
+
     $(document)
         .off("click.mkjcViewMap", "#viewmapdetails")
         .on("click.mkjcViewMap", "#viewmapdetails", function (e) {
+
             e.preventDefault();
+
             var url =
                 (window.contextPath ||
                  window.appCtx ||
                  "") +
                 "/portal/JSPFileHandler";
+
             $.ajax({
+
                 url: url,
                 type: "GET",
+
                 data: {
                     page: "viewmapdetails"
                 },
+
                 dataType: "html",
                 cache: false,
+
                 beforeSend: function () {
+
                     $(".content-wrapper")
                         .addClass("mkjc-page-loading");
                 },
+
                 success: function (result) {
+
                     $(".content-wrapper").html(result);
+
+                    /*
+                     * The JSP is injected after document.ready.
+                     * Initialize the floor map only after its DOM exists.
+                     */
                     if (typeof window.initFloorMap === "function") {
                         window.initFloorMap();
                     }
+
                     $("html, body").animate({
                         scrollTop: 0
                     }, 250);
                 },
+
                 error: function (xhr, status, error) {
-                    var message = "Unable to open View Map.";
+
+                    console.error(
+                        "View Map JSP ERROR:",
+                        xhr.status,
+                        status,
+                        error,
+                        xhr.responseText
+                    );
+
+                    var message =
+                        "Unable to open View Map.";
+
                     if (xhr.status === 403) {
                         message =
                             "Security Error: You are not authorized.";
@@ -16551,7 +16533,9 @@ $(document).ready(function () {
                         message =
                             "View Map page was not found.";
                     }
+
                     if ($.fn.Toasts) {
+
                         $(document).Toasts("create", {
                             class: "bg-danger",
                             title: "View Map",
@@ -16559,11 +16543,14 @@ $(document).ready(function () {
                             delay: 5000,
                             body: message
                         });
+
                     } else {
                         alert(message);
                     }
                 },
+
                 complete: function () {
+
                     $(".content-wrapper")
                         .removeClass("mkjc-page-loading");
                 }

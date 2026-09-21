@@ -70,7 +70,8 @@ public class AuthenticationFilter implements Filter {
         WRITE_PROTECTED_PATHS.add("/portal/AddAssignStafftoDept");
         WRITE_PROTECTED_PATHS.add("/portal/UpdateAssignStafftoDept");
         WRITE_PROTECTED_PATHS.add("/portal/DeleteAssignStafftoDept");
-        WRITE_PROTECTED_PATHS.add("/portal/AddGenItemSettings");
+        //for item
+       /* WRITE_PROTECTED_PATHS.add("/portal/AddGenItemSettings");
         WRITE_PROTECTED_PATHS.add("/portal/UpdateGenItemSettings");
         WRITE_PROTECTED_PATHS.add("/portal/DeleteGenItemSettings");
         WRITE_PROTECTED_PATHS.add("/portal/AddGenericItemProfilesSettings");
@@ -79,12 +80,8 @@ public class AuthenticationFilter implements Filter {
         WRITE_PROTECTED_PATHS.add("/portal/UpdateGenItemPropertySettings");
         WRITE_PROTECTED_PATHS.add("/portal/DeleteGenItemPropertySettings");
         WRITE_PROTECTED_PATHS.add("/portal/AddProtoItem");
-        WRITE_PROTECTED_PATHS.add("/portal/DeleteAssignGenitemtoDeptSettings");
-               
-        
-        
-        
-        
+        WRITE_PROTECTED_PATHS.add("/portal/DeleteAssignGenitemtoDeptSettings");*/
+        //end item
         log.info("AuthenticationFilter initialized securely.");
     }
     

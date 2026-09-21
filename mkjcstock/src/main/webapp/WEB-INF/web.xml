@@ -2237,5 +2237,16 @@
     	<servlet-name>GetFloorPlotsDetails</servlet-name>
     	<url-pattern>/portal/GetFloorPlotsDetails</url-pattern>
   	</servlet-mapping> 
+    
+  <servlet>
+    	<description></description>
+    	<display-name>GetRoomLayoutDetails</display-name>
+    	<servlet-name>GetRoomLayoutDetails</servlet-name>
+    	<servlet-class>com.mkjcstock.controller.general.sitesettings.floor.GetRoomLayoutDetails</servlet-class>
+ 	</servlet>
+  	<servlet-mapping>
+    	<servlet-name>GetRoomLayoutDetails</servlet-name>
+    	<url-pattern>/portal/GetRoomLayoutDetails</url-pattern>
+  	</servlet-mapping> 
   
 </web-app>

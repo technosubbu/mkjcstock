@@ -1,7 +1,6 @@
 package com.mkjcstock.bean.general.sitesettings.room;
 
 public class RoomSettingsBean {
-
 	private String romutid;
 	private String acadid;
 	private String academicyear;
@@ -37,7 +36,7 @@ public class RoomSettingsBean {
 	private String labelx;
 	private String labely;
 	private String points;
-	private String floorelementid;
+	private String elementid;
 	private String blockalias;
 	private String flooralias;
 	private String spacetype;
@@ -323,12 +322,12 @@ public class RoomSettingsBean {
 		this.points = points;
 	}
 
-	public String getFloorelementid() {
-		return floorelementid;
+	public String getElementid() {
+		return elementid;
 	}
 
-	public void setFloorelementid(String floorelementid) {
-		this.floorelementid = floorelementid;
+	public void setElementid(String elementid) {
+		this.elementid = elementid;
 	}
 
 	public String getBlockalias() {

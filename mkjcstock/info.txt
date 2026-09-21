@@ -65,8 +65,7 @@ contperconta varchar(60),description varchar(300),status varchar(30),username va
 create table quotationregister(qureid int(3)primary key auto_increment not null, 
 acadid int(3),depid int(3),filename varchar(300),romid int(3),rpid int(3),datevalue date,quotationno varchar(300),
 totalamount double(19,2),username varchar(60),description varchar(300),status varchar(30),
-createdat datetime,
-foreign key(depid) references departmenttype(depid),foreign key(rpid) references purposeofroom(rpid),
+createdat datetime,foreign key(depid) references departmenttype(depid),foreign key(rpid) references purposeofroom(rpid),
 foreign key(acadid) references academicyear(acadid),foreign key(romid) references room(romid));
 
 create table quotepreparation(qupre int(8)primary key auto_increment not null,qureid int(3),acadid int(3),

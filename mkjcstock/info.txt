@@ -228,6 +228,20 @@ CREATE TABLE floorelement (elementid INT PRIMARY KEY AUTO_INCREMENT,acadid int,b
     foreign key (spaceid) references spacesorareas(spaceid));
 
 //
+Bus transport
+
+create areaname(areaid int primary key auto_increment,areaname varchar(300),
+alias varchar(100),district varchar(200),description varchar(300),status varchar(100),
+username varchar(100),createdat datetime);
+
+create vechicletype(vetyid int primary key auto_increment,areaid int,typeofvechicle varchar(300),
+alias varchar(200),description varchar(200),status varchar(100),username varchar(100),
+createdat datetime,FOREIGN KEY (areaid) REFERENCES areaname(areaid));
+
+create vechicleroute(vroid int primary key auto_increment, )
+create driverdetails()
+
+//
 alter table genericitem add itemcode varchar(100) after photo;
 
 alter table genitemmodelimages add itemcode varchar(30) after filename;

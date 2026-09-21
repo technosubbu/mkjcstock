@@ -19,9 +19,7 @@ import com.mkjcstock.exception.DatabaseConnectionException;
 import com.mkjcstock.utility.amount.scitonormal.NumberUtil;
 
 public class QuotationRegisterDao {
-	
 	final static Logger log = LogManager.getLogger(QuotationRegisterDao.class);
-
 		public QuotationRegisterBean createQuotation(QuotationRegisterBean bb) 
 			{
 			Connection c = null;
@@ -44,7 +42,6 @@ public class QuotationRegisterDao {
 	            ps.setString(9, bb.getDatevalue());
 	            ps.setString(10, bb.getFilename());
 	            ps.setString(11, bb.getTotalamount());
-	                  
 	            int affectedRows = ps.executeUpdate();
 	            if (affectedRows == 0) {
 	            log.error("Creating Quotation Register failed, no rows affected ");
@@ -57,12 +54,10 @@ public class QuotationRegisterDao {
 	                   	log.error("Creating Quotation Register creation failed, no ID obtained.");
 	                }
 	            }
-	            		
-	        	} catch (SQLException e) {
+	          	} catch (SQLException e) {
 	        		log.error("SQL Exception is "+e);
 	        	} finally {
-	            
-	            try {
+	              try {
 	                if (ps != null) {
 	                    ps.close();
 	                }
@@ -70,7 +65,6 @@ public class QuotationRegisterDao {
 	            	log.error(e.getMessage());
 	            }
 	            if (c != null) {
-				    
 				    new DBConnection().closeConnection(c);
 				  }
 	        		}

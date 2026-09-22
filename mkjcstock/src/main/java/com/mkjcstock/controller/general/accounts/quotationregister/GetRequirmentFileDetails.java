@@ -54,13 +54,13 @@ public class GetRequirmentFileDetails extends HttpServlet {
 			out.println("<td title=" + sb.getRoompurpose() + ">" + sb.getRoomnumber() + "</td>");
 			
 			out.println("<td><a href='javascript:void(0)' class='view-pdf-btn'"
-					+ "style='text-decoration:underline; color:#0d6efd;cursor:pointer;' data-depcode="+sb.getDepcode() + 
-					"data-file="+ sb.getFilename()+">"
+					+ "style='text-decoration:underline; color:#0d6efd;cursor:pointer;' data-depcode="+sb.getDepcode() 
+					+" "+"data-file="+ sb.getFilename()+">"
 					+ sb.getQuotationno()+"</a></td>");
 			
 			out.println("<td>" + sb.getTotalamount() + "</td>");
 
-			 out.println("<td><button class='btn btn-info' id="+ sb.getQureid()+
+			out.println("<td><button class='btn btn-info' id="+ sb.getQureid()+
 					 "data-toggle='modal' data-target='#updateacademicyear-modal'"+
 					"onclick='updatequotano(this.id)'>"+
 					"<i class='fas fa-edit'></i> update</button>"+

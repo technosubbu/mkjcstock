@@ -48,6 +48,11 @@ public List<QuotationPreparationBean> getAllQuotePreparationNumberReport()
 	return bd.getAllQuotePreparationNumberReport();
 }
 
+public List<QuotationPreparationBean> getAllQuotePreparationNumberReportUser(QuotationPreparationBean newBean)
+{
+	return bd.getAllQuotePreparationNumberReportUser(newBean);
+}
+
 public List<QuotationPreparationBean> getQuotationItemProperties(String qupreid) {
     return bd.getQuotationItemProperties(qupreid);
 }

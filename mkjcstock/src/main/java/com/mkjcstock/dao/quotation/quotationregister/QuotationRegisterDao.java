@@ -115,8 +115,7 @@ public class QuotationRegisterDao {
 	        StringBuilder sqlBuilder = new StringBuilder("select q.qureid,q.acadid,q.depid,q.romid,"
 	        		+ "q.rpid,q.quotationno as quoteno,q.totalamount as totamt,q.username,q.description,"
 	        		+ "q.status,r.roomnumber as roomnumber,rp.roompurpose as purposeofroom,d.depcode,q.filename,"
-	        		+ "q.createdat,q.datevalue,q.filename,"
-	        		+ "d.departmentname as departmentname,a.academicyear as academicyear "
+	        		+ "q.createdat,q.datevalue,q.filename,d.departmentname as departmentname,a.academicyear as academicyear "
 	        		+ " from quotationregister as q join purposeofroom as rp on rp.rpid=q.rpid "
 	        		+ "join room as r on r.romid=q.romid join departmenttype as d on d.depid=q.depid "
 	        		+ "join academicyear as a on a.acadid=q.acadid");
@@ -148,8 +147,8 @@ public class QuotationRegisterDao {
 	                parameters.add(bb.getStatus()); 
 	            }
 	            if(bb.getAcademystatus()!=null && !bb.getAcademystatus().isEmpty()) {
-	            	   	 conditions.add("a.status = ?"); 
-		                parameters.add(bb.getAcademystatus()); 
+	            	conditions.add("a.status = ?"); 
+		            parameters.add(bb.getAcademystatus()); 
 	            }
 	            if(bb.getDepid()!=null && !bb.getDepid().isEmpty()) {
            	   	 conditions.add("q.depid = ?"); 
@@ -189,7 +188,6 @@ public class QuotationRegisterDao {
 	                    String formatted = NumberUtil.toIndianFormat(amount);
 	                    currentBb.setTotalamount(String.valueOf("Rs."+formatted));
 	                    //System.out.println(currentBb.getTotalamount());
-	                    
 	                    currentBb.setDatevalue(rs.getString("q.datevalue"));
 	                    currentBb.setFilename(rs.getString("q.filename"));
 	                    baseClasses.add(currentBb);

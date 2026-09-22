@@ -278,31 +278,7 @@ if(cokname==null)
       <nav class="mt-2">
         <ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" role="menu" data-accordion="false">
                         
-          <!-- <li class="nav-item">
-            <a href="#" class="nav-link" style="background:#5b8c84;font-weight: bold; color:white;">
-              <i class="fas fa-tachometer-alt nav-icon"></i>
-              <p>
-                DASHBOARD
-                <i class="right fas fa-angle-left"></i>
-              </p>
-            </a>
-            
-            <ul class="nav nav-treeview">
-           <li class="nav-item" id="generaldashboard">
-                <a href="#" class="nav-link">
-                    <i class="far fa-circle nav-icon"></i>
-                  <p>GENERAL</p>
-                </a>
-                </li>
-                
-                <li class="nav-item" id="academicdashboard">
-                <a href="#" class="nav-link">
-                    <i class="far fa-circle nav-icon"></i>
-                  <p>value1</p>
-                </a>
-                </li>
-            </ul>
-              </li>  --> 
+         
               
               <li class="nav-item">
                 <a href="#" class="nav-link" style="background:#1e3934;font-weight: bold;color:white;">
@@ -402,8 +378,7 @@ if(cokname==null)
                  
                 </ul>
                 </ul>
-                
-               
+                           
     				</li>
     				
     				<li class="nav-item">
@@ -417,7 +392,7 @@ if(cokname==null)
     		<ul class="nav nav-treeview">
 				<li class="nav-item"><a href="#" class="nav-link"> <i
 						class="fas fa-hand-holding-usd nav-icon"></i>
-			<p>ACCOUNTS SETTINGS <i class="nav-icon fas fa-angle-left right"></i>
+						<p>ACCOUNTS SETTINGS <i class="nav-icon fas fa-angle-left right"></i>
 					</p>
 				</a>
 									<ul class="nav nav-treeview">
@@ -444,14 +419,19 @@ if(cokname==null)
 						</a>
 
 							<ul class="nav nav-treeview">
-								<li class="nav-item" id="quoteregister"><a href="#"
+								<li class="nav-item" id="quoteregisteruser"><a href="#"
 									class="nav-link"> <i class="far fa-circle nav-icon"></i>
 										<p>REQUIREMENT</p>
 								</a></li>
 
-								<li class="nav-item" id="quoteprep"><a href="#"
+								<li class="nav-item" id="quoteprepuser"><a href="#"
 									class="nav-link"> <i class="far fa-circle nav-icon"></i>
 										<p>QUOTATION PREPARATIONS</p>
+								</a></li>
+								
+								<li class="nav-item" id="quoteprep"><a href="#"
+									class="nav-link"> <i class="far fa-circle nav-icon"></i>
+										<p>REQUEST FOR APPROVAL</p>
 								</a></li>
 
 								<li class="nav-item" id="pricelistprep"><a href="#"
@@ -488,18 +468,9 @@ if(cokname==null)
         </div><!-- /.row -->
       </div><!-- /.container-fluid -->
     </div>
-    <!-- /.content-header -->
-
-    <!-- Main content -->
+   
     <section class="content">
-     <!--  <div class="container-fluid"> -->
-        <!-- Small boxes (Stat box) -->
-        
-        <!-- /.row -->
-      
-        <!-- </div> -->
-        <!-- /.row (main row) -->
-      <!-- /.container-fluid -->
+     
     </section>
     <!-- /.content -->
     <div id="global-loader" class="loader-overlay">

@@ -97,14 +97,11 @@ public List<DepartmentSettingsBean> getDepartmentNameDetail(String depid)
 
 public boolean updateDepartmentName(DepartmentSettingsBean bb) {
 	DepartmentSettingsDao sd=new DepartmentSettingsDao();
-	
 			
     boolean updateResult = false;
 
     try {
-    	
-    	
-    	
+    	   	
         updateResult = sd.updateDepartmentName(bb);
 
         if (updateResult) {

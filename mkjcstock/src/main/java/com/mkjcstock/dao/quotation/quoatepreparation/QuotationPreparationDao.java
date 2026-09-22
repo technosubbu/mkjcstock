@@ -742,20 +742,17 @@ public class QuotationPreparationDao {
 		      + "LEFT JOIN quotationregister AS qr ON qp.qureid = qr.qureid "
 		      + "LEFT JOIN quoteprepitemprop AS qpp ON qp.qupre = qpp.qupre"
 		    );
-		    
+
 		    List<String> conditions = new ArrayList<>();
 		    List<Object> parameters = new ArrayList<>();
-
 		    // Logical fix: default to showing unassigned quotes unless a specific target is provided
 		    boolean hasQureFilter = bb != null && (
 		        (bb.getQuotationno() != null && !bb.getQuotationno().isEmpty()) || 
 		        (bb.getQureid() != null && !bb.getQureid().isEmpty())
 		    );
-
 		    if (!hasQureFilter) {
 		        conditions.add("qp.qureid IS NULL");
 		    }
-
 		    if (bb != null) {
 		        if (bb.getQupreid() != null && !bb.getQupreid().isEmpty()) {
 		            conditions.add("qp.qupre = ?");
@@ -778,24 +775,19 @@ public class QuotationPreparationDao {
 		            parameters.add(bb.getQureid()); 
 		        }
 		    }
-
 		    // Build the WHERE clause gracefully
 		    if (!conditions.isEmpty()) {
 		        sqlBuilder.append(" WHERE ").append(String.join(" AND ", conditions));
 		    }
-
 		    // Explicit structural grouping requirements
 		    sqlBuilder.append(" GROUP BY qp.qupre, qp.datevalue, qp.acadid, qp.totalquantity, qp.unitprice, "
 		                    + "qp.totalamount, qp.username, qp.description, qp.status, qp.depid, qp.genitemid, "
 		                    + "ac.academicyear, d.departmentname, gi.genitem, gi.photo");
-
 		    try (Connection cn = new DBConnection().getconnection();
 		         PreparedStatement s = cn.prepareStatement(sqlBuilder.toString())) {
-
 		        for (int i = 0; i < parameters.size(); i++) {
 		            s.setObject(i + 1, parameters.get(i));
 		        }
-		        
 		        try (ResultSet rs = s.executeQuery()) {
 		            while (rs.next()) {
 		                QuotationPreparationBean currentBb = new QuotationPreparationBean();
@@ -829,7 +821,6 @@ public class QuotationPreparationDao {
 		
 		public List<QuotationPreparationBean> getAllQuotePreparationNumberReport() {
 		    List<QuotationPreparationBean> baseClasses = new ArrayList<>();
-		    
 		    // Kept the base query clean of the WHERE clause for dynamic building
 		    StringBuilder sqlBuilder = new StringBuilder(
 		        "SELECT qp.qupre, qp.qureid,qr.quotationno,ac.academicyear,d.departmentname,qp.username,"
@@ -927,8 +918,83 @@ public class QuotationPreparationDao {
 		    }
 		    return baseClasses;
 		}
+		
+		public List<QuotationPreparationBean> getAllQuotePreparationNumberReportUser(QuotationPreparationBean beanValue) {
+			System.out.println("department name value "+beanValue.getDepid());
+		    List<QuotationPreparationBean> baseClasses = new ArrayList<>();
+		    // Kept the base query clean of the WHERE clause for dynamic building
+		    StringBuilder sqlBuilder = new StringBuilder(
+		    	    "SELECT qp.qupre, qp.qureid, qr.quotationno, ac.academicyear, d.departmentname, "
+		    	    + "qp.username, qr.datevalue, qp.description, qp.status, qp.createdat, gi.genitem, "
+		    	    + "qp.totalquantity, qp.unitprice, qp.totalamount, r.roomnumber, f.floorname, "
+		    	    + "b.blockname, GROUP_CONCAT(CONCAT(gip.propertyname, ' : ', qpp.propvalue) "
+		    	    + "ORDER BY gip.propertyname SEPARATOR ', ') AS specification "
+		    	    + "FROM quotepreparation qp "
+		    	    + "LEFT JOIN quoteprepitemprop qpp ON qp.qupre = qpp.qupre "
+		    	    + "LEFT JOIN genericitemproperties gip ON qpp.gitpid = gip.gitpid "
+		    	    + "LEFT JOIN academicyear ac ON qp.acadid = ac.acadid "
+		    	    + "LEFT JOIN departmenttype d ON qp.depid = d.depid "
+		    	    + "LEFT JOIN quotationregister qr ON qp.qureid = qr.qureid "
+		    	    + "LEFT JOIN genericitem gi ON qp.genitemid = gi.genitemid "
+		    	    + "LEFT JOIN room r ON r.romid = qr.romid "
+		    	    + "LEFT JOIN floor f ON f.floid = r.floid "
+		    	    + "LEFT JOIN block b ON b.bloid = r.bloid "
+		    	);
+		    	List<String> conditions = new ArrayList<>();
+		    	List<Object> parameters = new ArrayList<>();
+		    	if (beanValue != null
+		    	        && beanValue.getDepid() != null
+		    	        && !beanValue.getDepid().trim().isEmpty()) {
+		    	    conditions.add("qp.depid = ?");
+		    	    parameters.add(beanValue.getDepid().trim());
+		    	}
+		    	if (!conditions.isEmpty()) {
+		    	    sqlBuilder.append(" WHERE ")
+		    	              .append(String.join(" AND ", conditions));
+		    	}
+
+		    	sqlBuilder.append(
+		    	    " GROUP BY qp.qupre, qp.qureid, qr.quotationno, ac.academicyear, "
+		    	    + "d.departmentname, qp.username, qr.datevalue, qp.description, qp.status, "
+		    	    + "qp.createdat, gi.genitem, qp.totalquantity, qp.unitprice, qp.totalamount, "
+		    	    + "r.roomnumber, f.floorname, b.blockname"
+		    	);
+		      
+		    try (Connection cn = new DBConnection().getconnection();
+		         PreparedStatement s = cn.prepareStatement(sqlBuilder.toString())) {
+		        for (int i = 0; i < parameters.size(); i++) {
+		            s.setObject(i + 1, parameters.get(i));
+		        }
+		            try (ResultSet rs = s.executeQuery()) {
+		            while (rs.next()) {
+		                QuotationPreparationBean currentBb = new QuotationPreparationBean();
+		                currentBb.setQupreid(rs.getString("qp.qupre"));
+		                currentBb.setQureid(rs.getString("qp.qureid"));
+		                currentBb.setQuotationno(rs.getString("qr.quotationno"));
+		                currentBb.setAcademicyear(rs.getString("ac.academicyear"));
+		                currentBb.setDepartmenttype(rs.getString("d.departmentname"));
+		                currentBb.setDatevalue(rs.getString("qr.datevalue"));
+		                currentBb.setDescription(rs.getString("qp.description"));
+		                currentBb.setCreatedat(rs.getString("qp.createdat"));
+		                currentBb.setGenitemname(rs.getString("gi.genitem"));
+		                currentBb.setTotalquantity(rs.getString("qp.totalquantity"));
+		                currentBb.setUnitprice(NumberUtil.toRsString(rs.getBigDecimal("qp.unitprice")));
+		                currentBb.setTotalamount(NumberUtil.toRsString(rs.getBigDecimal("qp.totalamount")));
+		                currentBb.setGenitemproperty(rs.getString("specification"));
+		               	currentBb.setUsername(rs.getString("qp.username"));
+		               	currentBb.setRoomnumber(rs.getString("r.roomnumber"));
+		               	currentBb.setFloorname(rs.getString("f.floorname"));
+		               	currentBb.setBlockname(rs.getString("b.blockname"));
+		                baseClasses.add(currentBb);
+		            }
+		        }
+		    } catch (SQLException e) {
+		        log.error("Error retrieving Quotation Preparation list: " + e.getMessage(), e);
+		    }
+		    return baseClasses;
+			}
 									
-				public boolean updateQuotationDetails(QuotationPreparationBean cb) {
+			public boolean updateQuotationDetails(QuotationPreparationBean cb) {
 					
 					Connection c = null;
 					PreparedStatement ps = null;

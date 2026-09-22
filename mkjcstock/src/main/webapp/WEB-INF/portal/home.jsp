@@ -407,8 +407,7 @@ rotate(
 											STOCK SETTINGS <i class="nav-icon fas fa-angle-left right"></i>
 										</p>
 								</a>
-
-									<ul class="nav nav-treeview">
+								<ul class="nav nav-treeview">
 										<li class="nav-item" id="department"><a href="#"
 											class="nav-link"> <i class="far fa-circle nav-icon"></i>
 												<p>DEPARTMENTS</p>

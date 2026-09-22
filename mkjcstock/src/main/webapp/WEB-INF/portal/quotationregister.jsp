@@ -135,26 +135,7 @@
 				<div class="card-header">
 					<h3 class="card-title">Requirement Register</h3>
 
-					<!-- <div class="card-tools">
-<div class="col" id="adddept">
-    <button type="button" class="btn btn-light" onclick="downacayearreport()">
-                    <i class="fas fa-file-pdf"></i> 
-                  PDF
-       </button>
-</div>
-</div>
-            <div class="card-tools">
-<div class="col" id="adddept">
-    <button type="button" class="btn btn-light" id="downloadacademicyearExcel">
-                    <i class="fas fa-file-excel"></i> 
-                    EXCEL
-                  
-       </button>
-       
-</div>
-</div>  -->
-
-					<div class="card-tools">
+		<div class="card-tools">
 <div class="col" id="adddept">
     <button type="button" class="btn btn-light" onclick="downquotereport()">
                     <i class="fas fa-file-pdf"></i> 
@@ -439,9 +420,7 @@
 					%>
 					<tr>
 						<td><%=x%>.<%x++;%></td>
-
 						<td><%=sbean.getAcademicyear()%></td>
-
 						<td><%=sbean.getDepartment()%></td>
 						<td><%=sbean.getRoomnumber()%> (<%=sbean.getRoompurpose()%>)</td>
 						<td> 
@@ -452,9 +431,8 @@
        data-file="<%=sbean.getFilename()%>">
         <%=sbean.getQuotationno()%>
     </a>
-</td>
+	</td>
 						<td><%=sbean.getTotalamount()%></td>
-
 						<td><button class="btn btn-info" id="<%=sbean.getQureid()%>"
 								data-toggle="modal" data-target="#updateacademicyear-modal"
 								onclick="updatequotano(this.id)">
@@ -491,15 +469,15 @@
 			</table>
 			
 			<div class="modal fade" id="pdfModal" tabindex="-1" role="dialog">
-  <div class="modal-dialog modal-xl" role="document">
-    <div class="modal-content">
+  			<div class="modal-dialog modal-xl" role="document">
+    		<div class="modal-content">
 
-      <div class="modal-header">
-        <h5 class="modal-title">Requirement File</h5>
-        <button type="button" class="close" data-dismiss="modal">
-          <span>&times;</span>
-        </button>
-      </div>
+     		<div class="modal-header">
+        	<h5 class="modal-title">Requirement File</h5>
+        	<button type="button" class="close" data-dismiss="modal">
+          	<span>&times;</span>
+        	</button>
+      		</div>
 
       <div class="modal-body">
         <iframe id="pdfFrame"

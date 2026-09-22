@@ -76,29 +76,24 @@ public class AddPrepItemMovedtoQuote extends HttpServlet {
 
 		String qureidvalue = dataObject.has("qureidvalue") && !dataObject.get("qureidvalue").isJsonNull() ? dataObject.get("qureidvalue").getAsString().trim() : "";
 				try {
-
 		    // Validate Quotation Number
 		    if (qureidvalue.isEmpty() || "null".equalsIgnoreCase(qureidvalue)) {
 		        request.getSession().setAttribute("errorMessage", "Select appropriate Quotation Number.");
 		        dispatcher.forward(request, response);
 		        return;
 		    }
-
 		    // Validate Selected Items
 		    if (!dataObject.has("selectedItems") || !dataObject.get("selectedItems").isJsonArray()) {
 		        request.getSession().setAttribute("errorMessage", "Missing selected item details.");
 		        dispatcher.forward(request, response);
 		        return;
 		    }
-
 		    JsonArray itemsArray = dataObject.getAsJsonArray("selectedItems");
-
 		    if (itemsArray.size() == 0) {
 		        request.getSession().setAttribute("errorMessage", "Please select which prepared item needs to move.");
 		        dispatcher.forward(request, response);
 		        return;
 		    }
-		    
 		    // Prepare Bean List
 		    List<QuotationPreparationBean> quotationList = new ArrayList<>();
 		    for (JsonElement element : itemsArray) {
@@ -110,9 +105,7 @@ public class AddPrepItemMovedtoQuote extends HttpServlet {
 
 		    // Execute Batch Update
 		    boolean updated = quotePrepService.movePreparedItemsToQuotation(quotationList);
-
 		    if (updated) {
-
 		        log.info("Successfully moved {} item(s) to quotation {}.",
 		                quotationList.size(), qureidvalue);
 		        request.getSession().setAttribute("successMessage",

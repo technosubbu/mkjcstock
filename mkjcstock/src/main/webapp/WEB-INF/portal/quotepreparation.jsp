@@ -316,7 +316,6 @@ table {
 													<%
 													DepartmentSettingsService depService = new DepartmentSettingsService();
 													DepartmentSettingsBean dBean = new DepartmentSettingsBean();
-
 													List<DepartmentSettingsBean> dListBean = depService.getFilterBasedDepartmentNameList(dBean);
 													Iterator<DepartmentSettingsBean> dItrBean = dListBean.listIterator();
 													while (dItrBean.hasNext()) {

@@ -894,6 +894,17 @@
     <servlet-name>AddQuotationRegisterValues</servlet-name>
     <url-pattern>/portal/AddQuotationRegisterValues</url-pattern>
   </servlet-mapping>
+  
+  <servlet>
+    <description></description>
+    <display-name>AddQuotationRegisterValuesUser</display-name>
+    <servlet-name>AddQuotationRegisterValuesUser</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.accounts.quotationregister.AddQuotationRegisterValuesUser</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>AddQuotationRegisterValuesUser</servlet-name>
+    <url-pattern>/portal/AddQuotationRegisterValuesUser</url-pattern>
+  </servlet-mapping>
       
    <servlet>
     <description></description>
@@ -937,6 +948,17 @@
   <servlet-mapping>
     <servlet-name>GenerateQuotationReport</servlet-name>
     <url-pattern>/portal/GenerateQuotationReport</url-pattern>
+  </servlet-mapping>
+  
+  <servlet>
+    <description></description>
+    <display-name>GenerateQuotationReportUser</display-name>
+    <servlet-name>GenerateQuotationReportUser</servlet-name>
+    <servlet-class>com.mkjcstock.export.pdf.quotation.GenerateQuotationReportUser</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>GenerateQuotationReportUser</servlet-name>
+    <url-pattern>/portal/GenerateQuotationReportUser</url-pattern>
   </servlet-mapping>
       
    <servlet>
@@ -997,6 +1019,17 @@
   
   <servlet>
     <description></description>
+    <display-name>AddQuotationPreparationUser</display-name>
+    <servlet-name>AddQuotationPreparationUser</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.accounts.quoteprep.AddQuotationPreparationUser</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>AddQuotationPreparationUser</servlet-name>
+    <url-pattern>/portal/AddQuotationPreparationUser</url-pattern>
+  </servlet-mapping>
+  
+  <servlet>
+    <description></description>
     <display-name>AddSingleQuotationPreparation</display-name>
     <servlet-name>AddSingleQuotationPreparation</servlet-name>
     <servlet-class>com.mkjcstock.controller.general.accounts.quoteprep.AddSingleQuotationPreparation</servlet-class>
@@ -1049,6 +1082,17 @@
     <servlet-name>AddPrepItemMovedtoQuote</servlet-name>
     <url-pattern>/portal/AddPrepItemMovedtoQuote</url-pattern>
   </servlet-mapping>
+    
+  <servlet>
+    <description></description>
+    <display-name>AddPrepItemMovedtoQuoteUser</display-name>
+    <servlet-name>AddPrepItemMovedtoQuoteUser</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.accounts.quoteprep.AddPrepItemMovedtoQuoteUser</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>AddPrepItemMovedtoQuoteUser</servlet-name>
+    <url-pattern>/portal/AddPrepItemMovedtoQuoteUser</url-pattern>
+  </servlet-mapping>
       
    <servlet>
     <description></description>
@@ -1092,6 +1136,17 @@
   <servlet-mapping>
     <servlet-name>PrepQuoteExcel</servlet-name>
     <url-pattern>/portal/PrepQuoteExcel</url-pattern>
+  </servlet-mapping>
+  
+  <servlet>
+    <description></description>
+    <display-name>PrepQuoteExcelUser</display-name>
+    <servlet-name>PrepQuoteExcelUser</servlet-name>
+    <servlet-class>com.mkjcstock.export.excel.general.prepquotation.PrepQuoteExcelUser</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>PrepQuoteExcelUser</servlet-name>
+    <url-pattern>/portal/PrepQuoteExcelUser</url-pattern>
   </servlet-mapping>
     
   <servlet>

@@ -15,8 +15,6 @@ import com.mkjcstock.bean.general.stocksettings.departments.DepartmentSettingsBe
 import com.mkjcstock.dao.connection.DBConnection;
 import com.mkjcstock.exception.DatabaseConnectionException;
 
-
-
 public class DepartmentSettingsDao {
 	
 	final static Logger log = LogManager.getLogger(DepartmentSettingsDao.class);

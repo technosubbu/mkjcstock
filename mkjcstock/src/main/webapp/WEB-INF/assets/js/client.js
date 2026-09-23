@@ -131,6 +131,23 @@ $("td span:contains('inactive')").each(function() {
 	$(this).html($(this).html().replace("inactive", "<span class='badge bg-danger badge-pill'>not in use</span>"));
 });
 
+$("td span").each(function () {
+  const html = $(this).html().replace(
+    /\b(submitted)\b/gi,
+    "<span class='badge bg-danger badge-pill'>submitted</span>"
+  );
+
+  $(this).html(html);
+});
+
+$("td span").each(function () {
+  const html = $(this).html().replace(
+    /\b(request)\b/gi,
+    "<span class='badge bg-warning badge-pill'>requested</span>"
+  );
+
+  $(this).html(html);
+});
 
 
 $("td span:contains('active')").each(function() {
@@ -4363,12 +4380,10 @@ function addquotationfile() {
 
 function addquotationfileuser() {
 	var fd = new FormData();
-
 	let fileInput = $('#qattachment')[0];
 	if (fileInput.files.length > 0) {
 		fd.append('file', fileInput.files[0]);
 	}
-	
 	let datevalue = $('#datevalue').val();
 	let quotano = $('#gquoteno').val();
 	let romid = $('#room').val();
@@ -4451,36 +4466,107 @@ function updatequotano(value) {
 	});
 }
 
+function changethestatus(value) {
+	if (confirm("Are you sure?, Do you want to do?")) {
+	var staqureid = value;
+	$.ajax({
+		url: "portal/UpdateQuotationStatus", 
+		type: "POST",
+		data: {
+			getqureid: staqureid
+		},
+		success:function(data) {
+			$('.content-wrapper').html(data);
+		},
+		error: function(xhr, status, error) {
+			if (xhr.status === 403) {
+				alert("Security Error: You are not authorized.");
+			} else {
+				alert("An unexpected error occurred. Please try again.");
+			}
+		}
+	});
+	}
+	return false;
+}
+
+function changetherequeststatus(value,setstatus) {
+	if (confirm("Are you sure?, Do you want to do?")) {
+	var staqureid = value;
+	$.ajax({
+		url: "portal/UpdateRequestQuotationStatus", 
+		type: "POST",
+		data: {
+			getqureid: staqureid,
+			getsetstatus:setstatus
+			},
+		success:function(data) {
+			$('.content-wrapper').html(data);
+		},
+		error: function(xhr, status, error) {
+			if (xhr.status === 403) {
+				alert("Security Error: You are not authorized.");
+			} else {
+				alert("An unexpected error occurred. Please try again.");
+			}
+		}
+	});
+	}
+	return false;
+}
+
+
+function updatequotanouser(value) {
+	var depid = value;
+	$.ajax({
+		url: "portal/UpdateAcademicFileHandler", 
+		type: "POST",
+		data: {
+			page: "updatequotanouser", 
+			upacaid: depid
+		},
+		success: function(data) {
+			//console.log("AJAX Response:", data);
+			$("#updatedeptmodalbodycontent").html(data);
+			initializeStatusFieldBehavior();
+			//initializeVillageFieldBehavior();
+			$('#updateacademicyear-modal').modal('show');
+		},
+		error: function(xhr, status, error) {
+			if (xhr.status === 403) {
+				alert("Security Error: You are not authorized.");
+			} else {
+				alert("An unexpected error occurred. Please try again.");
+			}
+		}
+	});
+}
+
 function getupdquoteno() {
 	let qureid = $("#udepid").val();
 	let datevalue = $("#udatevalue").val();
-	let totalamount = $("#utotamtv").val();
+	let totalamount = $("#utotamtv").val()
+	  .replace(/^Rs\.?\s*/, "")
+	  .replace(/,/g, "");
 	let description = $("#udescription").val();
-
 	if (qureid === 'null' || qureid === '' || qureid === null || qureid === 0) {
-
 		alert("Refresh the page and try again");
 	}
-
 	else if (datevalue === 'null' || datevalue === '' || datevalue === null || datevalue === 0) {
 		$('#udatevalue').addClass('green-border');
-
 		alert("Enter the date value ");
 	}
-
 	else if (totalamount === 'null' || totalamount === '' || totalamount === null || totalamount === 0.0) {
 		$('#udatevalue').removeClass('green-border');
 		$('#utotamtv').addClass('green-border');
 		alert("Enter total amount");
 	}
-
 	else if (description === 'null' || description === '' || description === null || description === 0) {
 		$('#udatevalue').removeClass('green-border');
 		$('#utotamtv').removeClass('green-border');
 		$('#udescription').addClass('green-border');
 		alert("Enter valid description");
 	}
-
 	else {
 		dataString1 = "vqureid=" + qureid + "&datevalue=" + datevalue + "&totalamount=" + totalamount + "&description=" + description,
 			$.ajax({
@@ -4496,6 +4582,53 @@ function getupdquoteno() {
 						scrollTop: $el.offset().top - 100 // adjust offset for header
 					}, 400);
 				},
+				error: function(xhr, status, error) {
+					if (xhr.status === 403) {
+						alert("Security Error: You are not authorized.");
+					} else {
+						alert("An unexpected error occurred. Please try again.");
+					}
+				}
+			});
+		}
+	}
+
+function getupdquotenouser() {
+	let qureid = $("#udepid").val();
+	let datevalue = $("#udatevalue").val();
+	let totalamount = $("#utotamtv").val()
+	  .replace(/^Rs\.?\s*/, "")
+	  .replace(/,/g, "");
+	let description = $("#udescription").val();
+	if (qureid === 'null' || qureid === '' || qureid === null || qureid === 0) {
+		alert("Refresh the page and try again");
+	}
+	else if (datevalue === 'null' || datevalue === '' || datevalue === null || datevalue === 0) {
+		$('#udatevalue').addClass('green-border');
+		alert("Enter the date value ");
+	}
+	else if (totalamount === 'null' || totalamount === '' || totalamount === null || totalamount === 0.0) {
+		$('#udatevalue').removeClass('green-border');
+		$('#utotamtv').addClass('green-border');
+		alert("Enter total amount");
+	}
+	else if (description === 'null' || description === '' || description === null || description === 0) {
+		$('#udatevalue').removeClass('green-border');
+		$('#utotamtv').removeClass('green-border');
+		$('#udescription').addClass('green-border');
+		alert("Enter valid description");
+	}
+	else {
+		dataString1 = "vqureid=" + qureid + "&datevalue=" + datevalue + "&totalamount=" + totalamount + "&description=" + description,
+			$.ajax({
+				type: "POST",
+				url: "portal/UpdateQuotationRegisterSettingsUser",
+				async: true,
+				data: dataString1,
+				success: function(data) {
+					isFormValid1 = data;
+					$('.content-wrapper').html(data);
+					},
 				error: function(xhr, status, error) {
 					if (xhr.status === 403) {
 						alert("Security Error: You are not authorized.");
@@ -4533,6 +4666,32 @@ function delquoregstr(id) {
 	return false;
 }
 
+function delquoregstruser(id) {
+	if (confirm("Are you sure?, Do you want to delete this?")) {
+		var value = id;
+		$.ajax({
+			url: "portal/DeleteQuotationRegisterSettingsUser",
+			type: "post",
+			data: "values=" + value,
+			async: false,
+			success: function(data) {
+				$(".content-wrapper").html(data);
+				$('html, body').animate({
+					scrollTop: $el.offset().top - 100
+				}, 400);
+			},
+			error: function(xhr, status, error) {
+				if (xhr.status === 403) {
+					alert("Security Error: You are not authorized.");
+				} else {
+					alert("An unexpected error occurred. Please try again.");
+				}
+			}
+		});
+	}
+	return false;
+}
+
 
 function updatquoteattach(value) {
 
@@ -4542,6 +4701,33 @@ function updatquoteattach(value) {
 		type: "POST",
 		data: {
 			page: "updatequoateattach", // This tells the servlet which content you need
+			upacaid: depid        // This passes the ID of the academic year to update
+		},
+		success: function(data) {
+			//console.log("AJAX Response:", data);
+			$("#updateusercontent").html(data);
+			//initializeStatusFieldBehavior();
+			//initializeVillageFieldBehavior();
+			$('#updatestaffphoto-modal').modal('show');
+		},
+		error: function(xhr, status, error) {
+			if (xhr.status === 403) {
+				alert("Security Error: You are not authorized.");
+			} else {
+				alert("An unexpected error occurred. Please try again.");
+			}
+		}
+	});
+}
+
+function updatquoteattachuser(value) {
+
+	var depid = value;
+	$.ajax({
+		url: "portal/UpdateAcademicFileHandler", // This targets your servlet
+		type: "POST",
+		data: {
+			page: "updatequoateattachuser", // This tells the servlet which content you need
 			upacaid: depid        // This passes the ID of the academic year to update
 		},
 		success: function(data) {
@@ -4602,7 +4788,41 @@ function updatequoatefile() {
 	});
 }
 
-$(document).on("click", ".view-pdf-btn", function(e) {
+function updatequoatefileuser() {
+	let qureid = $('#udepid').val();
+	var fd = new FormData();
+	let fileInput = $('#qattach1')[0];
+	if (fileInput.files.length > 0) {
+		fd.append('file', fileInput.files[0]);
+	}
+	if ($('#qattach1').get(0).files.length === 0) {
+		alert("Attach concern file");
+		$('#qattach1').addClass('green-border');
+		return false;
+	}
+	if (qureid === 'null' || qureid === '' || qureid === null) {
+		{
+			alert('Refresh the page and try again.');
+		}
+	}
+	$.ajax({
+		url: "UpdateQuoteAttachFileUser?qureid=" + qureid,
+		data: fd,
+		type: "post",
+		processData: false,
+		contentType: false,
+		success: function(data) {
+			$(".content-wrapper").html(data);
+			$(window).scrollTop(0);
+		},
+		error: function(xhr, status, error) {
+			console.error("AJAX Error loading file:", error);
+			alert("Error loading file.");
+		}
+	});
+}
+
+$(document).on("click", ".view-pdf-btn",function(e) {
 	e.preventDefault();
 	var depcode = $(this).data("depcode");
 	var fileName = $(this).data("file");
@@ -4610,18 +4830,14 @@ $(document).on("click", ".view-pdf-btn", function(e) {
 		+ "/QuotationRequirementFileDelivery"
 		+ "?depcode=" + encodeURIComponent(depcode)
 		+ "&file=" + encodeURIComponent(fileName);
-
 	//console.log(pdfUrl);
-
 	$("#pdfFrame").attr("src", pdfUrl);
 	$("#pdfModal").modal("show");
 });
 
 function getacaddepdetails() {
-
 	let acayearid = $('#tacayr').val();
 	let depid = $('#tgetdept').val();
-
 	// Runs if either acayearid OR depid has a value
 	if (acayearid || depid) {
 		//console.log("Proceeding with available filters...");
@@ -4770,6 +4986,56 @@ $(document).ready(function() {
 			url: "portal/JSPFileHandler",
 			type: "GET",
 			data: { page: "quotepreparationuser" },
+			dataType: "html", // Best Practice: Explicitly tell jQuery to expect HTML text back
+			success: function(result) {
+				$(".content-wrapper").html(result);
+			},
+			error: function(xhr, status, error) {
+				if (xhr.status === 403) {
+					alert("Security Error: You are not authorized.");
+				} else if (xhr.status === 404) {
+					alert("Error: The requested page could not be found.");
+				} else {
+					alert("An unexpected error occurred. Please try again.");
+				}
+			}
+		});
+	});
+});
+
+$(document).ready(function() {
+	
+	$(document).off("click", "#requestforapproval").on("click", "#requestforapproval", function(e) {
+		e.preventDefault();
+		$.ajax({
+			url: "portal/JSPFileHandler",
+			type: "GET",
+			data: { page: "requestforapproval" },
+			dataType: "html", // Best Practice: Explicitly tell jQuery to expect HTML text back
+			success: function(result) {
+				$(".content-wrapper").html(result);
+			},
+			error: function(xhr, status, error) {
+				if (xhr.status === 403) {
+					alert("Security Error: You are not authorized.");
+				} else if (xhr.status === 404) {
+					alert("Error: The requested page could not be found.");
+				} else {
+					alert("An unexpected error occurred. Please try again.");
+				}
+			}
+		});
+	});
+});
+
+$(document).ready(function() {
+	// Standardized delegated event unbinding to prevent memory leaks or dual triggers
+	$(document).off("click", "#requestedquotation").on("click", "#requestedquotation", function(e) {
+		e.preventDefault();
+		$.ajax({
+			url: "portal/JSPFileHandler",
+			type: "GET",
+			data: { page: "requestedquotation" },
 			dataType: "html", // Best Practice: Explicitly tell jQuery to expect HTML text back
 			success: function(result) {
 				$(".content-wrapper").html(result);
@@ -5261,17 +5527,12 @@ function addquoteprepuser() {
 
 			return false;
 		}
-
 		let prosid = $input.attr('data-prosid');
 		let gitpid = $input.attr('data-gitpid');
-		
-
 		if (!prosid ||
 			prosid === 'null' ||
 			!gitpid ||
 			gitpid === 'null') {
-
-			
 			alert(
 				"Invalid property configuration for " +
 				propertyName
@@ -5297,7 +5558,6 @@ function addquoteprepuser() {
 		alert("The property list table contains no data.");
 		return false;
 	}
-
 	let requestData = {
 		acadid: acadid,
 		depid: depid,
@@ -5309,7 +5569,6 @@ function addquoteprepuser() {
 		appropriatetyList:
 			appropriatetyList
 	};
-	
 	$.ajax({
 		type: "POST",
 		url: "portal/AddQuotationPreparationUser",
@@ -5424,6 +5683,76 @@ function shortupitemdeta(btn) {
 	);
 
 }
+
+function shortupitemdetauser(btn) {
+	var tr = $(btn).closest("tr");
+	if (tr.hasClass("editing")) {
+		return;
+	}
+	tr.addClass("editing");
+	var qtyTd = tr.find(".gqty");
+	var priceTd = tr.find(".gprice");
+	var amountTd = tr.find(".gamount");
+
+	// Save original values
+	tr.data("qty", qtyTd.html());
+	tr.data("price", priceTd.html());
+	tr.data("amount", amountTd.html());
+	tr.data("action", $(btn).parent().html());
+	// Save Primary Key
+	var qupre = $(btn).attr("id");
+	tr.data("qupre", qupre);
+	// Quantity
+	var qtyText = $.trim(qtyTd.text());
+	var arr = qtyText.split(" ");
+	var qty = arr[0];
+	var unit = arr.slice(1).join(" ");
+	tr.data("unit", unit);
+	// Price
+	var price = priceTd.text()
+		.replace("Rs.", "")
+		.replace(/,/g, "")
+		.trim();
+	qtyTd.html(
+		"<input type='number' class='form-control form-control-sm qtyBox' style='width:70px;display:inline-block' value='" + qty + "'> " + unit
+	);
+
+	priceTd.html(
+		"<input type='number' step='0.01' class='form-control form-control-sm priceBox' style='width:90px' value='" + price + "'>"
+	);
+
+	function calculate() {
+
+		var q = parseFloat(tr.find(".qtyBox").val()) || 0;
+		var p = parseFloat(tr.find(".priceBox").val()) || 0;
+
+		var calcQty = q;
+
+		if (unit.toLowerCase() == "gms" || unit.toLowerCase() == "gm") {
+			calcQty = q / 1000;
+		}
+
+		var total = calcQty * p;
+
+		amountTd.html("<b>Rs." + total.toFixed(2) + "</b>");
+	}
+
+	tr.off("keyup change", ".qtyBox,.priceBox");
+
+	tr.on("keyup change", ".qtyBox,.priceBox", calculate);
+
+	calculate();
+
+	$(btn).parent().html(
+		'<button class="btn btn-success btn-xxs mr-1" id="' + qupre + '" onclick="itemsaveRowuser(this)">' +
+		'<i class="fas fa-save"></i></button>' +
+
+		'<button class="btn btn-secondary btn-xxs" onclick="itemcancelRow(this)">' +
+		'<i class="fas fa-times"></i></button>'
+	);
+
+}
+
 function itemcancelRow(btn) {
 	var tr = $(btn).closest("tr");
 	tr.find(".gqty").html(tr.data("qty"));
@@ -5465,6 +5794,38 @@ function itemsaveRow(btn) {
 	});
 }
 
+function itemsaveRowuser(btn) {
+	var tr = $(btn).closest("tr");
+	var qupre = tr.data("qupre");   // Primary Key
+	var unit = tr.data("unit");     // gms, nos, kg...
+	var qty = parseFloat(tr.find(".qtyBox").val()) || 0;
+	var price = parseFloat(tr.find(".priceBox").val()) || 0;
+	// Save quantity exactly as entered
+	var totalQty = qty + " " + unit;
+	// Quantity used only for calculation
+	var calcQty = qty;
+	if (unit.toLowerCase() == "gms" || unit.toLowerCase() == "gm") {
+		calcQty = qty / 1000;
+	}
+	var amount = calcQty * price;
+	$.ajax({
+		type: "POST",
+		url: "portal/UpdateQuotationPreparationItemUser",
+		data: {
+			qupre: qupre,
+			totalquantity: totalQty,
+			unitprice: price,
+			totalamount: amount
+		},
+		success: function(data) {
+			$('.content-wrapper').html(data);
+		},
+		error: function() {
+			alert("Unable to update.");
+		}
+	});
+}
+
 function updaquoteprepspeci(value) {
 	var depid = value;
 	$.ajax({
@@ -5482,6 +5843,27 @@ function updaquoteprepspeci(value) {
 			$('#updateacademicyear-modal').modal('show');
 		},
 		error: function(xhr, status, error) {
+			if (xhr.status === 403) {
+				alert("Security Error: You are not authorized.");
+			} else {
+				alert("An unexpected error occurred. Please try again.");
+			}
+		}
+	});
+}
+
+function updaquoteprepspeciuser(value) {
+	var depid = value;
+	$.ajax({
+		url: "portal/UpdateAcademicFileHandler",
+		type: "POST",
+		data: {
+			page: "updatequotaprepdetailsuser", 
+			upacaid: depid        
+		},success: function(data) {
+			$("#updatedeptmodalbodycontent").html(data);
+			$('#updateacademicyear-modal').modal('show');
+		},error: function(xhr, status, error) {
 			if (xhr.status === 403) {
 				alert("Security Error: You are not authorized.");
 			} else {
@@ -5521,6 +5903,36 @@ function getgenitempropupdate() {
 	});
 }
 
+function getgenitempropupdateuser() {
+	var qupripid = [];
+	var propvalue = [];
+	$("input[name='qupripid']").each(function() {
+		qupripid.push($(this).val());
+	});
+	$("input[name='propvalue']").each(function() {
+		propvalue.push($(this).val());
+	});
+	$.ajax({
+		type: "POST",
+		url: "portal/UpdateQuotationPreparationItemPropUser",
+		traditional: true, // Important for sending arrays
+		data: {
+			qupripid: qupripid,
+			propvalue: propvalue
+		},
+		success: function(data) {
+			$('.content-wrapper').html(data);
+		},
+		error: function(xhr) {
+			if (xhr.status == 403) {
+				alert("Security Error: You are not authorized.");
+			} else {
+				alert("An unexpected error occurred.");
+			}
+		}
+	});
+}
+
 function delquoitemprop(qupre) {
 	if (!confirm("Are you sure you want to delete this quotation prepared item?")) {
 		return;
@@ -5528,6 +5940,30 @@ function delquoitemprop(qupre) {
 	$.ajax({
 		type: "POST",
 		url: "portal/DeleteQuotationPreparationItem",
+		data: {
+			qupre: qupre
+		},
+		async: true,
+		success: function(data) {
+			$('.content-wrapper').html(data);
+		},
+		error: function(xhr) {
+			if (xhr.status == 403) {
+				alert("Security Error: You are not authorized.");
+			} else {
+				alert("Unable to delete the record.");
+			}
+		}
+	});
+}
+
+function delquoitempropuser(qupre) {
+	if (!confirm("Are you sure you want to delete this quotation prepared item?")) {
+		return;
+	}
+	$.ajax({
+		type: "POST",
+		url: "portal/DeleteQuotationPreparationItemUser",
 		data: {
 			qupre: qupre
 		},

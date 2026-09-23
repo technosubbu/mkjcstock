@@ -2,6 +2,8 @@ package com.mkjcstock.service.quotation.quotationregister;
 
 import java.sql.SQLException;
 import java.util.List;
+import java.util.Map;
+
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
@@ -26,10 +28,8 @@ public QuotationRegisterBean createNewQuotation(QuotationRegisterBean bb)throws 
             log.error("Error: Quotation Register cannot be null or empty."); 
             return null;
         }
-
         String quoteno = bb.getQuotationno();
         String depid=bb.getDepid();
-       
         if (isQuotationAvailable(quoteno,depid)) {
             log.error("Warning: Quotation Number = '" + quoteno + "' already exists.");
             return null; 
@@ -37,8 +37,7 @@ public QuotationRegisterBean createNewQuotation(QuotationRegisterBean bb)throws 
         QuotationRegisterBean createdBean = bd.createQuotation(bb);
         log.info("Info: Successfully submitted quotation: " + createdBean.getQureid()); 
         return createdBean;
-
-    }catch (Exception e) { 
+    	}catch (Exception e) { 
         log.error("Critical Error: An unexpected error occurred while "
         		+ "creating user name: " + e.getMessage()); 
         return null; 
@@ -67,10 +66,18 @@ public List<QuotationRegisterBean> getAllQuotationNumberlist(QuotationRegisterBe
 	return bd.getAllQuotationNumberlist(bbean);
 }
 
+public List<QuotationRegisterBean> getAllQuotationRegisterDetailslist(QuotationRegisterBean bbean)
+{
+	return bd.getAllQuotationRegisterDetailslist(bbean);
+}
+
+public Map<String, Long> getQuotationStatusCounts() {
+    return bd.getQuotationStatusCounts();
+}
+
 public boolean updateQuotationDetails(QuotationRegisterBean bb) {
     boolean updateResult = false;
     try {
-    	
     	updateResult = bd.updateQuotationDetails(bb);
         if (updateResult) {
         	
@@ -178,6 +185,42 @@ public QuotationRegisterBean updateQuotationAttachment(QuotationRegisterBean bb)
         		+ "creating user name: " + e.getMessage()); 
         return null; 
     }
+}
+
+public boolean updateQuoteStatus(QuotationRegisterBean bb) {
+    boolean updateResult = false;
+    try {
+    	updateResult = bd.updateQuotationStatusDetails(bb);
+        if (updateResult) {
+        	
+            log.info("Service layer: Quotation Register details for updated successfully.");
+        } else {
+            log.warn("Service layer: Quotation Register with id '" + bb.getQureid()+ "' "
+            		+ "not found for update.");
+            log.error("Stock Quotation Register with ID " + bb.getQureid() + " not found for update.");
+        }
+    } catch (DatabaseConnectionException e) {
+        log.error("Service layer: DAO error occurred for Quotation Register " + bb.getQureid(), e);
+
+        Throwable cause = e.getCause();
+        if (cause instanceof SQLException) {
+            SQLException sqlEx = (SQLException) cause;
+            if (sqlEx.getSQLState() != null && sqlEx.getSQLState().startsWith("23")) {
+                // Integrity constraint violation (e.g. duplicate entry)
+                log.warn("Duplicate entry for Quotation Register : " + bb.getQureid(), sqlEx);
+                log.error("A Quotation Register member with this unique detail already exists. "
+                		+ "Please check your input.", sqlEx);
+            } else {
+                log.error("A SQL error occurred during Quotation Register update.", sqlEx);
+            }
+        } else {
+            log.error("An internal application error occurred during Quotation Register  update.", e);
+        }
+    } catch (Exception ex) {
+        log.error("Unexpected error in service while updating "
+        		+ "Quotation Register for class id: " + bb.getQureid(), ex);
+    }
+    return updateResult;
 }
 
 }

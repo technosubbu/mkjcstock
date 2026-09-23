@@ -8,7 +8,10 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -187,7 +190,6 @@ public class QuotationRegisterDao {
 	                    BigDecimal amount = rs.getBigDecimal("totamt");
 	                    String formatted = NumberUtil.toIndianFormat(amount);
 	                    currentBb.setTotalamount(String.valueOf("Rs."+formatted));
-	                    //System.out.println(currentBb.getTotalamount());
 	                    currentBb.setDatevalue(rs.getString("q.datevalue"));
 	                    currentBb.setFilename(rs.getString("q.filename"));
 	                    baseClasses.add(currentBb);
@@ -198,7 +200,123 @@ public class QuotationRegisterDao {
 	        }
 	        return baseClasses;
 	    	}
-									
+					
+		public List<QuotationRegisterBean> getAllQuotationRegisterDetailslist(QuotationRegisterBean bb) {
+
+		    List<QuotationRegisterBean> baseClasses = new ArrayList<>();
+
+		    StringBuilder sqlBuilder = new StringBuilder(
+		        "select q.qureid, q.acadid, q.depid, q.romid, q.rpid, " +
+		        "q.quotationno as quoteno, q.totalamount as totamt, q.username, " +
+		        "q.description, q.status, r.roomnumber as roomnumber, " +
+		        "rp.roompurpose as purposeofroom, d.depcode, q.filename, " +
+		        "q.createdat, q.datevalue, d.departmentname as departmentname, " +
+		        "a.academicyear as academicyear " +
+		        "from quotationregister as q " +
+		        "join purposeofroom as rp on rp.rpid = q.rpid " +
+		        "join room as r on r.romid = q.romid " +
+		        "join departmenttype as d on d.depid = q.depid " +
+		        "join academicyear as a on a.acadid = q.acadid " +
+		        "where q.status in (?, ?, ?)"
+		    );
+
+		    List<String> conditions = new ArrayList<>();
+		    List<Object> parameters = new ArrayList<>(
+		        Arrays.asList("request", "approved", "rejected")
+		    );
+
+		    if (bb != null) {
+		        if (bb.getQureid() != null && !bb.getQureid().isEmpty()) {
+		            conditions.add("q.qureid = ?");
+		            parameters.add(bb.getQureid());
+		        }
+		        if (bb.getAcadid() != null && !bb.getAcadid().isEmpty()) {
+		            conditions.add("q.acadid = ?");
+		            parameters.add(bb.getAcadid());
+		        }
+		        if (bb.getRomid() != null && !bb.getRomid().isEmpty()) {
+		            conditions.add("q.romid = ?");
+		            parameters.add(bb.getRomid());
+		        }
+		        if (bb.getRpid() != null && !bb.getRpid().isEmpty()) {
+		            conditions.add("q.rpid = ?");
+		            parameters.add(bb.getRpid());
+		        }
+		        if (bb.getQuotationno() != null && !bb.getQuotationno().isEmpty()) {
+		            conditions.add("q.quotationno = ?");
+		            parameters.add(bb.getQuotationno());
+		        }
+		        if (bb.getStatus() != null && !bb.getStatus().isEmpty()) {
+		            conditions.add("q.status = ?");
+		            parameters.add(bb.getStatus());
+		        }
+		        if (bb.getAcademystatus() != null
+		                && !bb.getAcademystatus().isEmpty()) {
+		            conditions.add("a.status = ?");
+		            parameters.add(bb.getAcademystatus());
+		        }
+		        if (bb.getDepid() != null && !bb.getDepid().isEmpty()) {
+		            conditions.add("q.depid = ?");
+		            parameters.add(bb.getDepid());
+		        }
+		    }
+
+		    if (!conditions.isEmpty()) {
+		        sqlBuilder.append(" and ")
+		                  .append(String.join(" and ", conditions));
+		    }
+
+		    // Request rows first; approved and rejected rows follow in status order.
+		    sqlBuilder.append(
+		        " order by case when q.status = 'request' then 0 else 1 end asc, " +
+		        "q.status asc"
+		    );
+
+		    try (Connection cn = new DBConnection().getconnection();
+		         PreparedStatement s = cn.prepareStatement(sqlBuilder.toString())) {
+
+		        for (int i = 0; i < parameters.size(); i++) {
+		            s.setObject(i + 1, parameters.get(i));
+		        }
+
+		        try (ResultSet rs = s.executeQuery()) {
+		            while (rs.next()) {
+		                QuotationRegisterBean currentBb = new QuotationRegisterBean();
+
+		                currentBb.setQureid(rs.getString("qureid"));
+		                currentBb.setAcadid(rs.getString("acadid"));
+		                currentBb.setDepid(rs.getString("depid"));
+		                currentBb.setRomid(rs.getString("romid"));
+		                currentBb.setRpid(rs.getString("rpid"));
+		                currentBb.setQuotationno(rs.getString("quoteno"));
+		                currentBb.setRoompurpose(rs.getString("purposeofroom"));
+		                currentBb.setRoomnumber(rs.getString("roomnumber"));
+		                currentBb.setDepartment(rs.getString("departmentname"));
+		                currentBb.setAcademicyear(rs.getString("academicyear"));
+		                currentBb.setDescription(rs.getString("description"));
+		                currentBb.setUsername(rs.getString("username"));
+		                currentBb.setStatus(rs.getString("status"));
+		                currentBb.setDepcode(rs.getString("depcode"));
+		                currentBb.setFilename(rs.getString("filename"));
+
+		                BigDecimal amount = rs.getBigDecimal("totamt");
+		                String formatted = NumberUtil.toIndianFormat(amount);
+		                currentBb.setTotalamount(String.valueOf("Rs." + formatted));
+
+		                currentBb.setDatevalue(rs.getString("datevalue"));
+		                baseClasses.add(currentBb);
+		            }
+		        }
+		    } catch (SQLException e) {
+		        log.error(
+		            "Error retrieving quotation register list with filters applied.",
+		            e
+		        );
+		    }
+
+		    return baseClasses;
+		}
+		
 				public boolean updateQuotationDetails(QuotationRegisterBean cb) {
 					
 					Connection c = null;
@@ -472,4 +590,90 @@ try {
 return createdBean;
 	}
 
+public Map<String, Long> getQuotationStatusCounts() {
+    Map<String, Long> counts = new LinkedHashMap<>();
+    String sql = """
+        SELECT status, COUNT(*) AS status_count
+        FROM quotationregister
+        WHERE status IN (?, ?, ?, ?)
+        GROUP BY status
+        """;
+    try (Connection cn = new DBConnection().getconnection();
+         PreparedStatement ps = cn.prepareStatement(sql)) {
+        ps.setString(1, "submitted");
+        ps.setString(2, "request");
+        ps.setString(3, "rejected");
+        ps.setString(4, "approved");
+        try (ResultSet rs = ps.executeQuery()) {
+            while (rs.next()) {
+                counts.put(rs.getString("status"), rs.getLong("status_count"));
+            }
+        }
+    } catch (SQLException e) {
+        log.error("Error retrieving quotation status counts: " + e.getMessage(), e);
+    }
+    return counts;
+}
+
+public boolean updateQuotationStatusDetails(QuotationRegisterBean cb) {
+    String qureid = cb.getQureid();
+    String newStatus = cb.getStatus();
+
+    String currentStatusSql =
+            "select status from quotationregister where qureid=? for update";
+    String updateSql =
+            "update quotationregister set status=? where qureid=?";
+
+    try (Connection c = new DBConnection().getconnection()) {
+        c.setAutoCommit(false);
+
+        try (PreparedStatement select = c.prepareStatement(currentStatusSql)) {
+            select.setString(1, qureid);
+
+            try (ResultSet rs = select.executeQuery()) {
+                if (!rs.next()) {
+                    c.rollback();
+                    return false; // quotation not found
+                }
+
+                String currentStatus = rs.getString("status");
+                boolean allowed =
+                        ("submitted".equalsIgnoreCase(currentStatus)
+                                && "request".equalsIgnoreCase(newStatus))
+
+                        || ("request".equalsIgnoreCase(currentStatus)
+                                && ("approved".equalsIgnoreCase(newStatus)
+                                    || "rejected".equalsIgnoreCase(newStatus)
+                                    || "submitted".equalsIgnoreCase(newStatus)))
+
+                        || (("approved".equalsIgnoreCase(currentStatus)
+                                || "rejected".equalsIgnoreCase(currentStatus))
+                                && "request".equalsIgnoreCase(newStatus));
+
+                if (!allowed) {
+                    c.rollback();
+                    return false; // invalid transition
+                }
+            }
+        }
+
+        try (PreparedStatement update = c.prepareStatement(updateSql)) {
+            update.setString(1, newStatus);
+            update.setString(2, qureid);
+
+            if (update.executeUpdate() == 0) {
+                c.rollback();
+                return false;
+            }
+        }
+
+        c.commit();
+        return true;
+    } catch (SQLException e) {
+        log.error("SQL error updating quotation status for ID: " + qureid, e);
+        throw new DatabaseConnectionException(
+                "Database error occurred while updating quotation status for ID: " + qureid,
+                e);
+    }
+}
 }

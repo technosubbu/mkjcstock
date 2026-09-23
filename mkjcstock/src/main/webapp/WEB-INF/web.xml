@@ -862,6 +862,39 @@
     <url-pattern>/portal/UpdateQuotationRegisterSettings</url-pattern>
   </servlet-mapping>
   
+  <servlet>
+    <description></description>
+    <display-name>UpdateQuotationStatus</display-name>
+    <servlet-name>UpdateQuotationStatus</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.accounts.quotationregister.UpdateQuotationStatus</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>UpdateQuotationStatus</servlet-name>
+    <url-pattern>/portal/UpdateQuotationStatus</url-pattern>
+  </servlet-mapping>
+  
+  <servlet>
+    <description></description>
+    <display-name>UpdateRequestQuotationStatus</display-name>
+    <servlet-name>UpdateRequestQuotationStatus</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.accounts.quotationregister.UpdateRequestQuotationStatus</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>UpdateRequestQuotationStatus</servlet-name>
+    <url-pattern>/portal/UpdateRequestQuotationStatus</url-pattern>
+  </servlet-mapping>
+  
+  <servlet>
+    <description></description>
+    <display-name>UpdateQuotationRegisterSettingsUser</display-name>
+    <servlet-name>UpdateQuotationRegisterSettingsUser</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.accounts.quotationregister.UpdateQuotationRegisterSettingsUser</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>UpdateQuotationRegisterSettingsUser</servlet-name>
+    <url-pattern>/portal/UpdateQuotationRegisterSettingsUser</url-pattern>
+  </servlet-mapping>
+  
    <servlet>
     <description></description>
     <display-name>DeleteQuotationRegisterSettings</display-name>
@@ -871,6 +904,17 @@
   <servlet-mapping>
     <servlet-name>DeleteQuotationRegisterSettings</servlet-name>
     <url-pattern>/portal/DeleteQuotationRegisterSettings</url-pattern>
+  </servlet-mapping>
+  
+  <servlet>
+    <description></description>
+    <display-name>DeleteQuotationRegisterSettingsUser</display-name>
+    <servlet-name>DeleteQuotationRegisterSettingsUser</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.accounts.quotationregister.DeleteQuotationRegisterSettingsUser</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>DeleteQuotationRegisterSettingsUser</servlet-name>
+    <url-pattern>/portal/DeleteQuotationRegisterSettingsUser</url-pattern>
   </servlet-mapping>
   
   <servlet>
@@ -915,6 +959,17 @@
   <servlet-mapping>
     <servlet-name>UpdateQuoteAttachFile</servlet-name>
     <url-pattern>/portal/UpdateQuoteAttachFile</url-pattern>
+  </servlet-mapping>
+  
+  <servlet>
+    <description></description>
+    <display-name>UpdateQuoteAttachFileUser</display-name>
+    <servlet-name>UpdateQuoteAttachFileUser</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.accounts.quotationregister.UpdateQuoteAttachFileUser</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>UpdateQuoteAttachFileUser</servlet-name>
+    <url-pattern>/portal/UpdateQuoteAttachFileUser</url-pattern>
   </servlet-mapping>
       
    <servlet>
@@ -1049,6 +1104,17 @@
     <servlet-name>UpdateQuotationPreparationItem</servlet-name>
     <url-pattern>/portal/UpdateQuotationPreparationItem</url-pattern>
   </servlet-mapping>
+  
+  <servlet>
+    <description></description>
+    <display-name>UpdateQuotationPreparationItemUser</display-name>
+    <servlet-name>UpdateQuotationPreparationItemUser</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.accounts.quoteprep.UpdateQuotationPreparationItemUser</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>UpdateQuotationPreparationItemUser</servlet-name>
+    <url-pattern>/portal/UpdateQuotationPreparationItemUser</url-pattern>
+  </servlet-mapping>
       
    <servlet>
     <description></description>
@@ -1060,6 +1126,17 @@
     <servlet-name>UpdateQuotationPreparationItemProp</servlet-name>
     <url-pattern>/portal/UpdateQuotationPreparationItemProp</url-pattern>
   </servlet-mapping>
+  
+  <servlet>
+    <description></description>
+    <display-name>UpdateQuotationPreparationItemPropUser</display-name>
+    <servlet-name>UpdateQuotationPreparationItemPropUser</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.accounts.quoteprep.UpdateQuotationPreparationItemPropUser</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>UpdateQuotationPreparationItemPropUser</servlet-name>
+    <url-pattern>/portal/UpdateQuotationPreparationItemPropUser</url-pattern>
+  </servlet-mapping>
       
     <servlet>
     <description></description>
@@ -1070,6 +1147,17 @@
   <servlet-mapping>
     <servlet-name>DeleteQuotationPreparationItem</servlet-name>
     <url-pattern>/portal/DeleteQuotationPreparationItem</url-pattern>
+  </servlet-mapping>
+  
+  <servlet>
+    <description></description>
+    <display-name>DeleteQuotationPreparationItemUser</display-name>
+    <servlet-name>DeleteQuotationPreparationItemUser</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.accounts.quoteprep.DeleteQuotationPreparationItemUser</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>DeleteQuotationPreparationItemUser</servlet-name>
+    <url-pattern>/portal/DeleteQuotationPreparationItemUser</url-pattern>
   </servlet-mapping>
    
    <servlet>

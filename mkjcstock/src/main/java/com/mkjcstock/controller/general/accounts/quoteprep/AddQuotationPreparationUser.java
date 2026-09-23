@@ -37,13 +37,11 @@ public class AddQuotationPreparationUser extends HttpServlet {
 	public AddQuotationPreparationUser() {
 		super();
 	}
-
 	protected void doGet(HttpServletRequest request, HttpServletResponse response)
 			throws ServletException, IOException {
 		response.sendError(HttpServletResponse.SC_METHOD_NOT_ALLOWED, "GET method is not supported for this URL.");
 		log.warn("GET request attempted on AddQuotationPreparation, which only supports POST.");
 	}
-
 	protected void doPost(HttpServletRequest request, HttpServletResponse response)
 			throws ServletException, IOException {
 		QuotationPreparationService quotePrepService = new QuotationPreparationService();

@@ -1,5 +1,6 @@
 <%@page import="com.mkjcstock.bean.generalbean.GeneralBean"%>
-<%@page import="com.mkjcstock.service.general.activeservice.GeneralService"%>
+<%@page
+	import="com.mkjcstock.service.general.activeservice.GeneralService"%>
 <%@page
 	import="com.mkjcstock.bean.quotation.register.QuotationRegisterBean"%>
 <%@page
@@ -204,8 +205,6 @@ table {
 		session.removeAttribute("delmessage");
 	}
 	%>
-
-
 	<%
 	if (message != "") {
 	%>
@@ -261,12 +260,14 @@ table {
 						<b>Quotation Preparation</b>
 					</h3>
 					<div class="card-tools">
-<div class="col" id="adddept">
-    <button type="button" class="btn btn-default" onclick="viewprepquotelistuser()">
-                    <i class="fa fa-id-badge" aria-hidden="true"></i> &nbsp; <b>View Prepared Quotations</b>
-                  </button>
-</div>
-</div>
+						<div class="col" id="adddept">
+							<button type="button" class="btn btn-default"
+								onclick="viewprepquotelistuser()">
+								<i class="fa fa-id-badge" aria-hidden="true"></i> &nbsp; <b>View
+									Prepared Quotations</b>
+							</button>
+						</div>
+					</div>
 				</div>
 			</div>
 		</div>
@@ -274,7 +275,7 @@ table {
 	</div>
 	<div class="row">
 		<div class="col-lg-5">
-			
+
 			<div class="card card-secondary" id="billentrycard">
 				<div class="card-header">
 					<h3 class="card-title">Quotation Preparation</h3>
@@ -316,24 +317,28 @@ table {
 													onchange="changesomevalue()" required>
 													<option value="">Select Any One</option>
 													<%
-								String sessionUser = (String) session.getAttribute("username");
-								if (sessionUser != null && !sessionUser.trim().isEmpty()) {
-									GeneralService depservice = new GeneralService();
-									GeneralBean dbean = depservice.getActiveDepid(sessionUser);
-									if (dbean != null && dbean.getDepid() != null) {
-								%>
-								<option value="<%=dbean.getDepid()%>">
-									<%=dbean.getDepartmentname()%>
-								</option>
-								<%} else {%>
-								<option value="">No active department found</option>
-								<%}} else {%>
-								<option value="">Session expired. Please log in again.</option>
-								<%}%>
+													String sessionUser = (String) session.getAttribute("username");
+													if (sessionUser != null && !sessionUser.trim().isEmpty()) {
+														GeneralService depservice = new GeneralService();
+														GeneralBean dbean = depservice.getActiveDepid(sessionUser);
+														if (dbean != null && dbean.getDepid() != null) {
+													%>
+													<option value="<%=dbean.getDepid()%>">
+														<%=dbean.getDepartmentname()%>
+													</option>
+													<%} else {%>
+													<option value="">No active department found</option>
+													<%
+													}
+													} else {
+													%>
+													<option value="">Session expired. Please log in
+														again.</option>
+													<%}%>
 												</select>
 											</div>
 										</div>
-								</div>
+									</div>
 								</div>
 							</div>
 						</div>
@@ -356,40 +361,35 @@ table {
 													<input type="text" id="itemNameInput" name="itemname"
 														placeholder="Enter Generic Item name..."
 														class="form-control" value="" />
-
 												</div>
-
 												<!-- simple dropdown (kept as sibling so we can reuse for both inputs) -->
 												<div id="autocompleteList" class="autocomplete-list"
 													style="display: none; border: 1px solid #ccc; background: #fff; max-height: 200px; overflow: auto;"></div>
-
 												<div id="selected-display"
 													style="display: none; margin-top: 8px;">
-
 													<small class="text-muted d-block"> Generic Item </small>
 													<h6 class="text-primary font-weight-bold mb-2"
 														id="sel-name"></h6>
-													
+
 													<div class="row">
-													<div class="col-6">
-													<div class="form-group">
-														<small class="text-muted d-block"> Item Code </small> 
-														<span class="badge badge-info" id="sel-code"></span>
-													</div>
-													</div>
-													<div class="col-6">
-													<div class="form-group">
-													<small class="text-muted d-block"> Dep. Code </small> 
-														<span class="badge badge-info" id="dep-code"></span>
-													</div>
-													</div>
-													
+														<div class="col-6">
+															<div class="form-group">
+																<small class="text-muted d-block"> Item Code </small> <span
+																	class="badge badge-info" id="sel-code"></span>
+															</div>
+														</div>
+														<div class="col-6">
+															<div class="form-group">
+																<small class="text-muted d-block"> Dep. Code </small> <span
+																	class="badge badge-info" id="dep-code"></span>
+															</div>
+														</div>
+
 													</div>
 													<input type="hidden" id="hidden-itemid" name="itemid">
 													<input type="hidden" id="hidden-itemcode" name="itemcode">
 												</div>
 												<!-- image container -->
-
 												<div class="row">
 													<div class="col-12">
 														<div id="sel-photo">
@@ -397,10 +397,7 @@ table {
 																style="width: 100px; height: 100px; object-fit: contain; display: none;">
 														</div>
 													</div>
-
 												</div>
-
-
 											</div>
 										</div>
 									</div>
@@ -411,14 +408,10 @@ table {
 								<div class="card">
 									<div class="card-body">
 										<div class="row">
-
 											<div class="form-group">
-
 												<label class="font-weight-bold">Unit</label>
-
 												<div class="card card-outline card-info mb-0">
 													<div class="card-body p-2">
-
 														<label class="mr-3 mb-2"> <input type="radio"
 															name="qtyUnit" value="nos" checked> <b>Nos.</b>
 														</label> <label class="mr-3 mb-2"> <input type="radio"
@@ -432,10 +425,8 @@ table {
 														</label> <label class="mb-2"> <input type="radio"
 															name="qtyUnit" value="gms"> <b>gm.</b>
 														</label>
-
 													</div>
 												</div>
-
 											</div>
 										</div>
 										<div class="row">
@@ -491,7 +482,7 @@ table {
 								</div>
 							</div>
 						</div>
-						
+
 						<div class="row">
 							<div class="col-12">
 								<div class="card">
@@ -505,38 +496,38 @@ table {
 								</div>
 							</div>
 						</div>
-				</form>
+					</form>
 				</div>
 				<div class="card-footer justify-content-between">
-				<div class="row">
-				<div class="col-4">
-					<!-- <button type="button" class="btn btn-default">Close</button> -->
-					<input type="button" class="btn btn-success ml-8" value="Add"
-						onclick="addquoteprepuser()">
+					<div class="row">
+						<div class="col-4">
+							<!-- <button type="button" class="btn btn-default">Close</button> -->
+							<input type="button" class="btn btn-success ml-8" value="Add"
+								onclick="addquoteprepuser()">
+						</div>
+					</div>
 				</div>
-				</div>
-				</div>
-							
+
 			</div>
-			
+
 			<div class="card">
-			<div class="card-body">
-			<div class="row">
-					<div class="col-12">
-						<div class="card">
-							<div class="card-header">New Property Only (Update purpose)
-										(Specifications)</div>
-							<div class="card-body" id="newPropertyContainer">
-							</div>
+				<div class="card-body">
+					<div class="row">
+						<div class="col-12">
+							<div class="card">
+								<div class="card-header">New Property Only (Update
+									purpose) (Specifications)</div>
+								<div class="card-body" id="newPropertyContainer"></div>
 							</div>
 						</div>
 					</div>
-			</div>
-			<div class="card-footer justify-content-between">
-			<div class="col-4">
-						<input type="button" class="btn btn-info ml-8" value="Update newly added property"
-						onclick="updatesinglequoteprep()">
 				</div>
+				<div class="card-footer justify-content-between">
+					<div class="col-4">
+						<input type="button" class="btn btn-info ml-8"
+							value="Update newly added property"
+							onclick="updatesinglequoteprep()">
+					</div>
 				</div>
 			</div>
 		</div>
@@ -567,15 +558,16 @@ table {
 						</thead>
 						<tbody id="tbodyid">
 							<%!int x = 1;
-								int row = 0;%>
-							<%String depid="";
+	int row = 0;%>
+							<%
+							String depid = "";
 							QuotationPreparationService ss1 = new QuotationPreparationService();
 							QuotationPreparationBean bbean1 = new QuotationPreparationBean();
 							String sessionUser3 = (String) session.getAttribute("username");
 							if (sessionUser3 != null && !sessionUser3.trim().isEmpty()) {
 								GeneralService depservice = new GeneralService();
 								GeneralBean dbean = depservice.getActiveDepid(sessionUser3);
-								depid=dbean.getDepid();	
+								depid = dbean.getDepid();
 							}
 							bbean1.setDepid(depid);
 							List<QuotationPreparationBean> l = ss1.getAllQuotePreparationNumberlist(bbean1);
@@ -585,14 +577,13 @@ table {
 							%>
 							<tr class="<%=rowClass%>">
 								<td rowspan="2" class="text-center align-middle"><%=x++%></td>
-								<td class="text-center px-1"><input class="checkbox checkvalue"
-									type="checkbox" id="checkidvalue" value="<%=gbean.getQupreid()%>">
-								</td>
+								<td class="text-center px-1"><input
+									class="checkbox checkvalue" type="checkbox" id="checkidvalue"
+									value="<%=gbean.getQupreid()%>"></td>
 								<td class="font-weight-bold text-primary"
 									data-qupreid="<%=gbean.getQupreid()%>" data-toggle="modal"
-									data-target="#updatestaffphoto-modal" style="cursor: pointer;" 
-									onclick="viewgenitempropdetails(this)">
-									<%=gbean.getGenitemname()%>
+									data-target="#updatestaffphoto-modal" style="cursor: pointer;"
+									onclick="viewgenitempropdetails(this)"><%=gbean.getGenitemname()%>
 								</td>
 								<td class="text-center text-muted gqty"><%=gbean.getTotalquantity()%>
 								</td>
@@ -603,11 +594,13 @@ table {
 								<!-- Action -->
 								<td class="text-center align-middle">
 									<button class="btn btn-info btn-xxs"
-										id="<%=gbean.getQupreid()%>" onclick="shortupitemdeta(this)">
+										id="<%=gbean.getQupreid()%>"
+										onclick="shortupitemdetauser(this)">
 										<i class="fas fa-edit"></i>
 									</button>
 									<button class="btn btn-dark btn-xxs"
-										id="<%=gbean.getQupreid()%>" onclick="delquoitemprop(this.id)">
+										id="<%=gbean.getQupreid()%>"
+										onclick="delquoitempropuser(this.id)">
 										<i class="fas fa-trash"></i>
 									</button>
 								</td>
@@ -620,7 +613,7 @@ table {
 										<%=gbean.getGenitemproperty()%>)
 										<button class="btn btn-info btn-xxs"
 											id="<%=gbean.getQupreid()%>"
-											onclick="updaquoteprepspeci(this.id)" data-toggle="modal"
+											onclick="updaquoteprepspeciuser(this.id)" data-toggle="modal"
 											data-target="#updateacademicyear-modal">
 											<i class="fas fa-edit"></i>
 										</button>
@@ -652,23 +645,24 @@ table {
 						<!-- Quotation Number -->
 						<div class="col-lg-9 col-md-8 col-sm-12">
 							<div class="form-group mb-0">
-								<label for="qureidvalue" class="font-weight-bold"> Quotation
-									Number <span class="text-danger">*</span>
-								</label> <select class="form-control" id="qureidvalue" name="qureidvalue">
+								<label for="qureidvalue" class="font-weight-bold">
+									Quotation Number <span class="text-danger">*</span>
+								</label> <select class="form-control" id="qureidvalue"
+									name="qureidvalue">
 									<option value="">Select Quotation Number</option>
 									<option value="" disabled>(Room No) Quote No -->
 										Department --> (Total Amount)</option>
 									<%
-									String depid1="";
+									String depid1 = "";
 									QuotationRegisterService quoteService = new QuotationRegisterService();
 									QuotationRegisterBean qBean = new QuotationRegisterBean();
-										String sessionUser4 = (String) session.getAttribute("username");
-										if (sessionUser4 != null && !sessionUser4.trim().isEmpty()) {
-											GeneralService depservice = new GeneralService();
-											GeneralBean dbean1 = depservice.getActiveDepid(sessionUser4);
-											depid1=dbean1.getDepid();	
-										}
-										qBean.setDepid(depid1);
+									String sessionUser4 = (String) session.getAttribute("username");
+									if (sessionUser4 != null && !sessionUser4.trim().isEmpty()) {
+										GeneralService depservice = new GeneralService();
+										GeneralBean dbean1 = depservice.getActiveDepid(sessionUser4);
+										depid1 = dbean1.getDepid();
+									}
+									qBean.setDepid(depid1);
 									List<QuotationRegisterBean> qRBean = quoteService.getAllQuotationNumberlist(qBean);
 									Iterator<QuotationRegisterBean> itrqrb = qRBean.listIterator();
 									while (itrqrb.hasNext()) {
@@ -693,15 +687,12 @@ table {
 								<i class="fa fa-plus mr-1"></i> Move
 							</button>
 						</div>
-
 					</div>
-
 				</div>
 			</div>
 
 			<div id="updateacademicyear-modal" class="modal fade"
 				data-backdrop="false" tabindex="-1" aria-hidden="true">
-
 				<div class="modal-dialog">
 					<div class="modal-content">
 						<form class="updatedepartment" name="updatedepartment"
@@ -713,13 +704,12 @@ table {
 									<span aria-hidden="true">&times;</span>
 								</button>
 							</div>
-
 							<div class="modal-body" id="updatedeptmodalbodycontent"></div>
 							<div class="modal-footer justify-content-between">
 								<button type="button" class="btn btn-default"
 									data-dismiss="modal">Close</button>
 								<input type="button" class="btn btn-primary" value="Update"
-									onclick="getgenitempropupdate()">
+									onclick="getgenitempropupdateuser()">
 							</div>
 						</form>
 					</div>
@@ -728,7 +718,6 @@ table {
 
 			<div id="updatestaffphoto-modal" class="modal fade"
 				data-backdrop="false" tabindex="-1" aria-hidden="true">
-
 				<div class="modal-dialog">
 					<div class="modal-content">
 						<form class="updatedepartment" name="updatedepartment"
@@ -741,142 +730,20 @@ table {
 									<span aria-hidden="true">&times;</span>
 								</button>
 							</div>
-
 							<div class="modal-body" id="updateusercontent"></div>
-
-							
 						</form>
 					</div>
 				</div>
 			</div>
 
-			<!-- new table -->
-
-
-			<!-- <div class="card card-secondary">
-			<div class="card-header">
-				<div class="card-tools">
-					<button type="button" class="btn btn-tool"
-						data-card-widget="collapse">
-						<i class="fas fa-minus"></i>
-					</button>
-					<button type="button" class="btn btn-tool"
-						data-card-widget="remove">
-						<i class="fas fa-times"></i>
-					</button>
-				</div>
-				<h3 class="card-title">
-					<b>Final Total</b>
-				</h3>
-			</div>
-			<div class="card-body">
-				<div class="row">
-
-					
-						<div class="card">
-						<div class="card-body table-responsive p-0 empbasic">
-				<table id="dataTable"
-					class="table table-head-fixed table-hover text-nowrap"
-					class="display">
-					<thead>
-						<tr>
-							<td>TOTALAMOUNT</td>
-							<td>CGSTRATE</td>
-							<td>SGSTRATE</td>
-							<td>RATE OF GST</td>
-							<td>GRAND TOTAL</td>
-						</tr>
-					</thead>
-					<tbody id="gstSummaryTbody">
-
-						single summary row with stable ids so JS can update them
-						<tr id="gstSummaryRow">
-							<td id="totalAmount"></td>
-							<td id="cgstAmountPercent"></td>
-							percentage value (if you stored percent here)
-							<td id="sgstAmountPercent"></td>
-							<td id="rateOfGst"></td>
-							<td id="grandTotal"></td>
-						</tr>
-
-					</tbody>
-
-
-				</table>
-
-
-			</div>
-
-		</div> -->
-
-
-			<!-- deleted -->
-			<!-- <div class="card card-secondary">
-			<div class="card-header">
-				<h3 class="card-title">CUSTOMER DETAILS</h3>
-				/.modal-content
-			</div>
-			<div class="card-body table-responsive">
-				<form autocomplete="off">
-					
-							<div class="row">
-			<div class="form-group col-sm-4"> 
-					<label for="billnamevalue">BILL NAME</label>
-					<textarea name="billnamevalue" id="billnamevalue" class="form-control" style="color:blue; font-size:18px; font-weight:bold;" 
-					value="" maxlength="200"></textarea>
-					</div>
-					
-					<div class="form-group col-sm-4"> 
-					<label for="address">ADDRESS</label>
-					<textarea name="address" id="address" class="form-control" style="color:blue; font-size:18px; font-weight:bold;"
-					value="" maxlength="200"></textarea>
-					</div>
-					
-					<div class="form-group col-sm-4"> 
-					<label for="gstnovalue">GST NO</label>
-					<input type="text" name="gstnovalue" id="gstnovalue" class="form-control" 
-					value="" maxlength="200" style="color:red; font-size:20px; font-weight:bold;">
-					</div>
-  	</div>
-  	<div class="row">
-					<div class="form-group col-sm-4"> 
-					<label for="mobno">MOBILE NO</label>
-					<input type="text" name="mobno" id="mobno" class="form-control" 
-					value="" maxlength="11" style="color:green; font-size:20px; font-weight:bold;">
-					</div>
-				<div class="form-group col-sm-4">
-				<label for="firstdatevalue">DATE</label>
-      <input type="date" id="firstdatevalue" class="form-control" name="firstdatevalue" value="" style="color:red;font-size:20px;font-weight:bold;">
-      </div>
-  		<div class="form-group col-sm-2">
-							<label for="cgst">CGST</label> <input type="number"
-								class="form-control" id="cgst" name="cgst" required
-								value="">
-					</div>
-					<div class="form-group col-sm-2">
-							<label for="sgst">SGST</label> <input type="number"
-								class="form-control" id="sgst" name="sgst" required
-								value="">
-					</div>
-					</div>
-				</form>
-				
-			</div>
-			<div class="card-footer"> <button class="btn btn-success" id="dummymoveAllBtn">Move GST Bill</button>
-<div id="resultMessage" style="margin-top:10px; font-weight:bold;"></div></div>
-		</div> -->
 		</div>
-
 	</div>
 	<%
 	} else {
-
 	HttpSession session1 = request.getSession();
 	session1.removeAttribute("username");
-
 	session1.invalidate();
 	response.sendRedirect(request.getContextPath() + "/index.html");
-
 	}
 	%>
 </body>
@@ -899,8 +766,6 @@ table {
 	type="text/javascript"></script>
 <script src="<%=request.getContextPath()%>/assets/js/client.js"
 	type="text/javascript"></script>
-
-
 <script>
 $(function () {
   // Replace this with your real image servlet/prefix:
@@ -909,7 +774,6 @@ $(function () {
   // var IMAGE_URL_PREFIX = '/displayImage?img=';          // servlet that expects ?img=filename
   // var IMAGE_URL_PREFIX = '/images/';                    // static folder
   var IMAGE_URL_PREFIX = '${pageContext.request.contextPath}/GenericItemImageDelivery?file=';
-
   var $container = $('#textbox-container');
   //var $sku = $('#itemSkuInput');
   var $sku = $('#itemNameInput');
@@ -917,16 +781,12 @@ $(function () {
   var $selected = $('#selected-display');
   var $selName = $('#sel-name'), $selCode = $('#sel-code'),$depCode=$('#dep-code'), $selId = $('#sel-id');
   var $hidId = $('#hidden-itemid'), $hidCode = $('#hidden-itemcode');
-
   var items = [], active = -1, timer = null;
   var DEBOUNCE = 250;
   var currentInput = $sku;
-
   $sku.on('input', function(){ 
 	    this.value = this.value.replace(/[^a-zA-Z0-9 ]/g, ''); 
 	});
-
-
   $('input[name="optionsRadios"]').on('change', function(){
     clearSelection();
     $('#sel-img').hide().attr('src', '');
@@ -949,7 +809,6 @@ $(function () {
       currentInput = $sku;
     }
   });
-
   function onInput() {
     clearSelection();
     var q = $(this).val().trim();
@@ -957,7 +816,6 @@ $(function () {
     clearTimeout(timer);
     timer = setTimeout(function(){ fetchItems(q); }, DEBOUNCE);
   }
-
   function onKey(e) {
     if ($list.is(':hidden')) return;
     if (e.key === 'ArrowDown') { e.preventDefault(); if (active < items.length-1) active++; highlight(); }
@@ -965,15 +823,10 @@ $(function () {
     else if (e.key === 'Enter') { e.preventDefault(); if (active >= 0) choose(active); }
     else if (e.key === 'Escape') { $list.hide(); }
   }
-
   $sku.on('input', onInput).on('keydown', onKey);
-
   $(document).on('click', function(e){
     if (!$(e.target).closest('#textbox-container, #autocompleteList').length) $list.hide();
-    
-  
-  });
-
+ });
   function fetchItems(q) {
     var type = $('input[name="optionsRadios"]:checked').val();
     let depid=$('#tgetdept').val();

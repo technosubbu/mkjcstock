@@ -1,3 +1,5 @@
+<%@page import="java.util.Map"%>
+<%@page import="com.mkjcstock.service.quotation.quotationregister.QuotationRegisterService"%>
 <%@page
 	import="com.mkjcstock.bean.general.academicyear.AcademicYearBean"%>
 <%@page
@@ -389,18 +391,16 @@ rotate(
 											class="nav-link"> <i class="far fa-circle nav-icon"></i>
 												<p>ACADEMIC YEAR</p>
 										</a></li>
-
 										<li class="nav-item" id="block"><a href="#"
 											class="nav-link"> <i class="far fa-circle nav-icon"></i>
 												<p>SITE SETTINGS</p>
 										</a></li>
-
 									</ul>
-							</ul>
+							 </ul>
 
 							<ul class="nav nav-treeview">
-
-								<li class="nav-item"><a href="#" class="nav-link"
+								<li class="nav-item">
+								<a href="#" class="nav-link"
 									style="background: #5d5c61; font-weight: bold; color: white;">
 										<i class="fas fa-users nav-icon"></i>
 										<p>
@@ -460,13 +460,35 @@ rotate(
 							</ul>
 							</ul>
 				</li>
-
+				
+				
+						<%QuotationRegisterService quoteregservice1=new QuotationRegisterService();
+    							Map<String, Long> statusCounts1 =
+        						quoteregservice1.getQuotationStatusCounts();
+    							long submittedCount1 = statusCounts1.getOrDefault("submitted", 0L);
+    							long requestedCount1 = statusCounts1.getOrDefault("request", 0L);
+    							long rejectedCount1  = statusCounts1.getOrDefault("rejected", 0L);
+    							long approvedCount1  = statusCounts1.getOrDefault("approved", 0L);
+								%>
+						
 						<li class="nav-item"><a href="#" class="nav-link"
 							style="background: #1e3934; font-weight: bold; color: white;">
 								<i class="fas fa-tachometer-alt nav-icon"></i>
 								<p>
 									QUOTATION <i class="right fas fa-angle-left"></i>
 								</p>
+								
+  								<span title="Requested Quotaiton Count" class="badge rounded-pill bg-info fs-6"  style="font-size: 14px;">
+  								<%=requestedCount1 %>
+  								</span>
+								<span title="Approved Quotaiton Count" class="badge rounded-pill bg-success fs-6" style="font-size: 14px;">
+  								<%=approvedCount1 %>
+								</span>
+								<span title="Rejected Quotaiton Count" class="badge rounded-pill bg-danger"  style="font-size: 14px;">
+  								<%=rejectedCount1 %>
+  								</span>
+								
+								
 						</a>
 
 							<ul class="nav nav-treeview">
@@ -479,6 +501,33 @@ rotate(
 									class="nav-link"> <i class="far fa-circle nav-icon"></i>
 										<p>QUOTATION PREPARATIONS</p>
 								</a></li>
+								
+								<%QuotationRegisterService quoteregservice=new QuotationRegisterService();
+    							Map<String, Long> statusCounts =
+        						quoteregservice.getQuotationStatusCounts();
+    							long submittedCount = statusCounts.getOrDefault("submitted", 0L);
+    							long requestedCount = statusCounts.getOrDefault("request", 0L);
+    							long rejectedCount  = statusCounts.getOrDefault("rejected", 0L);
+    							long approvedCount  = statusCounts.getOrDefault("approved", 0L);
+								%>
+								<li class="nav-item" id="requestedquotation" style="background: #1e3934; border: 1px solid #fff; border-radius: 6px;">
+								<a href="#" class="nav-link"> 
+								<i class="far fa-circle nav-icon"></i>
+								<p>REQUESTED</p>
+								<%-- <span title="Sumitted Quotaiton Count" class="badge rounded-pill bg-primary fs-6"  style="font-size: 14px;">
+  								<%=submittedCount %>
+  								</span> --%>
+  								<span title="Requested Quotaiton Count" class="badge rounded-pill bg-info fs-6"  style="font-size: 14px;">
+  								<%=requestedCount %>
+  								</span>
+								<span title="Approved Quotaiton Count" class="badge rounded-pill bg-success fs-6" style="font-size: 14px;">
+  								<%=approvedCount %>
+								</span>
+								<span title="Rejected Quotaiton Count" class="badge rounded-pill bg-danger"  style="font-size: 14px;">
+  								<%=rejectedCount %>
+  								</span>
+  								</a>
+								</li>
 
 								<li class="nav-item" id="pricelistprep"><a href="#"
 									class="nav-link"> <i class="far fa-circle nav-icon"></i>

@@ -30,13 +30,11 @@ public class AddPrepItemMovedtoQuoteUser extends HttpServlet {
 	final static Logger log = LogManager.getLogger(AddPrepItemMovedtoQuote.class);
 	public AddPrepItemMovedtoQuoteUser() {
 		super();
-	}
-	protected void doGet(HttpServletRequest request, HttpServletResponse response)
+	}protected void doGet(HttpServletRequest request, HttpServletResponse response)
 			throws ServletException, IOException {
 		response.sendError(HttpServletResponse.SC_METHOD_NOT_ALLOWED, "GET method is not supported for this URL.");
 		log.warn("GET request attempted on AddQuotationPreparation, which only supports POST.");
-	}
-	protected void doPost(HttpServletRequest request, HttpServletResponse response)
+	}protected void doPost(HttpServletRequest request, HttpServletResponse response)
 			throws ServletException, IOException {
 		QuotationPreparationService quotePrepService = new QuotationPreparationService();
 		String jspPath = "/WEB-INF/portal/quotepreparationuser.jsp";
@@ -52,31 +50,22 @@ public class AddPrepItemMovedtoQuoteUser extends HttpServlet {
 		} catch (Exception e) {
 			log.error("Error reading JSON stream: " + e.getMessage());
 		}
-
-		// --- 2. PARSE THE JSON OBJECT ---
 		Gson gson = new Gson();
 		JsonObject dataObject = null;
-		try {
-			dataObject = gson.fromJson(jsonBuffer.toString(), JsonObject.class);
+		try {dataObject = gson.fromJson(jsonBuffer.toString(), JsonObject.class);
 		} catch (Exception e) {
-			log.error("Parsing failed. Invalid JSON layout received.");
-		}
-
+			log.error("Parsing failed. Invalid JSON layout received.");}
 		if (dataObject == null) {
 			request.getSession().setAttribute("errorMessage", "Invalid payload request received.");
 			dispatcher.forward(request, response);
 			return;
-		}
-
-		String qureidvalue = dataObject.has("qureidvalue") && !dataObject.get("qureidvalue").isJsonNull() ? dataObject.get("qureidvalue").getAsString().trim() : "";
+		}String qureidvalue = dataObject.has("qureidvalue") && !dataObject.get("qureidvalue").isJsonNull() ? dataObject.get("qureidvalue").getAsString().trim() : "";
 				try {
-		    // Validate Quotation Number
 		    if (qureidvalue.isEmpty() || "null".equalsIgnoreCase(qureidvalue)) {
 		        request.getSession().setAttribute("errorMessage", "Select appropriate Quotation Number.");
 		        dispatcher.forward(request, response);
 		        return;
 		    }
-		    // Validate Selected Items
 		    if (!dataObject.has("selectedItems") || !dataObject.get("selectedItems").isJsonArray()) {
 		        request.getSession().setAttribute("errorMessage", "Missing selected item details.");
 		        dispatcher.forward(request, response);
@@ -88,7 +77,6 @@ public class AddPrepItemMovedtoQuoteUser extends HttpServlet {
 		        dispatcher.forward(request, response);
 		        return;
 		    }
-		    // Prepare Bean List
 		    List<QuotationPreparationBean> quotationList = new ArrayList<>();
 		    for (JsonElement element : itemsArray) {
 		        QuotationPreparationBean bean = new QuotationPreparationBean();
@@ -96,8 +84,6 @@ public class AddPrepItemMovedtoQuoteUser extends HttpServlet {
 		        bean.setQupreid(element.getAsString());
 		        quotationList.add(bean);
 		    }
-
-		    // Execute Batch Update
 		    boolean updated = quotePrepService.movePreparedItemsToQuotation(quotationList);
 		    if (updated) {
 		        log.info("Successfully moved {} item(s) to quotation {}.",
@@ -109,7 +95,7 @@ public class AddPrepItemMovedtoQuoteUser extends HttpServlet {
 		                "Unable to move the selected prepared item(s). Please try again.");
 		    }
 		    dispatcher.forward(request, response);
-		} catch (Exception e) {
+			} catch (Exception e) {
 		    log.error("Unexpected error occurred.", e);
 		    request.getSession().setAttribute("errorMessage",
 		            "An unexpected error occurred. Please contact support.");

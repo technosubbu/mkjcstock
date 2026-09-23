@@ -209,7 +209,7 @@
 								<%
 								}
 								%>
-							</select>
+							</select>getupdquotenouser
 						</div>--%>
 
 						<div class="form-group">
@@ -384,16 +384,16 @@
 						<td><%=sbean.getTotalamount()%></td>
 						<td><button class="btn btn-info" id="<%=sbean.getQureid()%>"
 								data-toggle="modal" data-target="#updateacademicyear-modal"
-								onclick="updatequotano(this.id)">
+								onclick="updatequotanouser(this.id)">
 								<i class="fas fa-edit"></i> update
 							</button>
 							<button class="btn btn-warning" id="<%=sbean.getQureid()%>"
-								onclick="delquoregstr(this.id)">
+								onclick="delquoregstruser(this.id)">
 								<i class="fas fa-times"></i> delete
 							</button>
 							<button class="btn btn-info" id="<%=sbean.getQureid()%>"
 								data-toggle="modal" data-target="#updatestaffphoto-modal"
-								onclick="updatquoteattach(this.id)">
+								onclick="updatquoteattachuser(this.id)">
 								<i class="fas fa-edit"></i> update attachment
 							</button></td>
 				</tr>
@@ -462,7 +462,7 @@
 					<div class="modal-footer justify-content-between">
 						<button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
 						<input type="button" class="btn btn-primary" value="Update"
-							onclick="getupdquoteno()">
+							onclick="getupdquotenouser()">
 					</div>
 				</form>
 			</div>
@@ -490,13 +490,12 @@
 					<div class="modal-footer justify-content-between">
 						<button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
 						<input type="button" class="btn btn-primary" value="Update"
-							onclick="updatequoatefile()">
+							onclick="updatequoatefileuser()">
 					</div>
 				</form>
 			</div>
 		</div>
 	</div>
-
 	<%
 	} else {
 
@@ -505,9 +504,7 @@
 
 	session1.invalidate();
 	response.sendRedirect(request.getContextPath());
-
-	}
-	%>
+	}%>
 </body>
 <script
 	src="<%=request.getContextPath()%>/assets/js/jquery.dataTables.min.js"></script>
@@ -517,7 +514,6 @@
 	src="<%=request.getContextPath()%>/assets/js/dataTables.responsive.min.js"></script>
 <script
 	src="<%=request.getContextPath()%>/assets/js/responsive.bootstrap4.min.js"></script>
-
 <script
 	src="<%=request.getContextPath()%>/assets/js/jquery-validation/jquery.validate.js"
 	type="text/javascript"></script>
@@ -532,6 +528,4 @@
 </script>
 <script src="<%=request.getContextPath()%>/assets/js/client.js"
 	type="text/javascript"></script>
-
-
 </html>

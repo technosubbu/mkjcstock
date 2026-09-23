@@ -1,3 +1,5 @@
+<%@page import="com.mkjcstock.service.quotation.quotationregister.QuotationRegisterService"%>
+<%@page import="java.util.Map"%>
 <%@page import="com.mkjcstock.bean.general.academicyear.AcademicYearBean"%>
 <%@page import="com.mkjcstock.service.general.academicyear.AcademicYearService"%>
 <%
@@ -410,30 +412,51 @@ if(cokname==null)
     				
     				</li>
                 
-                <li class="nav-item"><a href="#" class="nav-link"
+                	<li class="nav-item">
+                	<a href="#" class="nav-link"
 							style="background: #5b8c84; font-weight: bold; color: white;">
 								<i class="fas fa-tachometer-alt nav-icon"></i>
 								<p>
 									QUOTATION <i class="right fas fa-angle-left"></i>
 								</p>
-						</a>
+					</a>
 
 							<ul class="nav nav-treeview">
 								<li class="nav-item" id="quoteregisteruser"><a href="#"
 									class="nav-link"> <i class="far fa-circle nav-icon"></i>
 										<p>REQUIREMENT</p>
-								</a></li>
-
+								</a>
+								</li>
 								<li class="nav-item" id="quoteprepuser"><a href="#"
 									class="nav-link"> <i class="far fa-circle nav-icon"></i>
 										<p>QUOTATION PREPARATIONS</p>
 								</a></li>
-								
-								<li class="nav-item" id="quoteprep"><a href="#"
-									class="nav-link"> <i class="far fa-circle nav-icon"></i>
-										<p>REQUEST FOR APPROVAL</p>
-								</a></li>
-
+								<%QuotationRegisterService quoteregservice=new QuotationRegisterService();
+    							Map<String, Long> statusCounts =
+        						quoteregservice.getQuotationStatusCounts();
+    							long submittedCount = statusCounts.getOrDefault("submitted", 0L);
+    							long requestedCount = statusCounts.getOrDefault("request", 0L);
+    							long rejectedCount  = statusCounts.getOrDefault("rejected", 0L);
+    							long approvedCount  = statusCounts.getOrDefault("approved", 0L);
+								%>
+								<li class="nav-item" id="requestforapproval">
+								<a href="#" class="nav-link"> 
+								<i class="far fa-circle nav-icon"></i>
+								<p>RAISE REQUEST</p>
+								<span title="Sumitted Quotaiton Count" class="badge rounded-pill bg-primary fs-6"  style="font-size: 14px;">
+  								<%=submittedCount %>
+  								</span>
+  								<span title="Requested Quotaiton Count" class="badge rounded-pill bg-info fs-6"  style="font-size: 14px;">
+  								<%=requestedCount %>
+  								</span>
+								<span title="Approved Quotaiton Count" class="badge rounded-pill bg-success fs-6" style="font-size: 14px;">
+  								<%=approvedCount %>
+								</span>
+								<span title="Rejected Quotaiton Count" class="badge rounded-pill bg-danger"  style="font-size: 14px;">
+  								<%=rejectedCount %>
+  								</span>
+  								</a>
+								</li>
 								<li class="nav-item" id="pricelistprep"><a href="#"
 									class="nav-link"> <i class="far fa-circle nav-icon"></i>
 										<p>PRICE LIST PREPARATION</p>

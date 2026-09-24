@@ -174,14 +174,13 @@
 							<span aria-hidden="true">&times;</span>
 						</button>
 					</div>
-
 					<div class="modal-body">
 						<div class="form-group">
 							<label for="datevalue">Date (Requirement Received)<span>**</span></label>
 							<input type="date" class="form-control" id="datevalue"
 								name="datevalue" value="">
 						</div>
-
+						
 						<div class="form-group">
 							<label for="acayr">Academic Year<span>**</span></label> <select
 								class="form-control" id="acayr" name="acayr">
@@ -256,7 +255,6 @@
 									</select>
 								</div>
 							</div>
-
 							<div class="col-4">
 								<div class="form-group">
 									<label for="floorname">Floor<span>**</span></label> <select
@@ -266,7 +264,6 @@
 									</select>
 								</div>
 							</div>
-
 							<div class="col-4">
 								<div class="form-group">
 									<label for="room">Room<span>**</span></label> <select
@@ -274,11 +271,8 @@
 										<option value="">Select Any One</option>
 									</select>
 								</div>
-
 							</div>
-
 						</div>
-
 						<div class="form-group">
 							<label for="totalamount">TOTAL AMOUNT (Approx. Value)<span>**</span></label>
 							<div class="input-group mb-3">
@@ -288,10 +282,8 @@
 									title="Enter total amount (Approximate)" id="totalamount"
 									name="totalamount" value="" required
 									style="font-weight: bold; color: #333333; font-size: 22px;">
-
 							</div>
 						</div>
-
 						<div class="form-group">
 							<label for="qattachment">UPLOAD DOCUMENT (PDF Only)<span>**</span></label>
 							<div class="input-group">
@@ -299,21 +291,17 @@
 								<input type="file" class="form-control pdf-only-input"
 									id="qattachment" name="qattachment" accept=".pdf" required>
 							</div>
-							<!-- Error message container -->
 							<div class="pdf-error-msg"
 								style="color: red; font-size: 14px; font-weight: bold; margin-top: 5px; display: none;">
 								Invalid file type! Please select a PDF file only.</div>
 						</div>
-
 						<div class="form-group">
 							<label for="description">DESCRIPTION <span>**</span></label>
 							<textarea class="form-control" rows="8" id="description"
 								name="description" maxlength="299"
 								title="Enter stock user description" required>DESCRIPTION</textarea>
 						</div>
-
 					</div>
-
 					<div class="modal-footer justify-content-between">
 						<button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
 						<input type="button" class="btn btn-primary" value="Add"
@@ -321,7 +309,6 @@
 					</div>
 				</form>
 			</div>
-
 		</div>
 	</div>
 
@@ -367,16 +354,14 @@
 					%>
 					<tr>
 						<td><%=x%>.<%x++;%></td>
-
 						<td><%=sbean.getAcademicyear()%></td>
 						<td><%=sbean.getDepartment()%></td>
 						<td><%=sbean.getRoomnumber()%> (<%=sbean.getRoompurpose()%>)</td>
 						<td><%=sbean.getQuotationno()%></td>
 						<td><%=sbean.getTotalamount()%></td>
 						<td><span><%=sbean.getStatus() %></span></td>
-						<td>
-						<button class="btn btn-warning" id="<%=sbean.getQureid()%>"
-								onclick="changetherequeststatus(this.id,'submitted')">
+						<td><button class="btn btn-warning" id="<%=sbean.getQureid()%>"
+								onclick="changetherequeststatususer(this.id,'submitted')">
 								<i class="fas fa-sync"></i> Rollback
 						</button>
 						<button class="btn btn-info" id="<%=sbean.getQureid()%>"
@@ -434,9 +419,9 @@
 			</div>
 		</div>
 	</div>
+	
 	<div id="updateacademicyear-modal" class="modal fade"
 		data-backdrop="false" tabindex="-1" aria-hidden="true">
-
 		<div class="modal-dialog">
 			<div class="modal-content">
 				<form class="updatedepartment" name="updatedepartment" method="post"
@@ -448,7 +433,6 @@
 							<span aria-hidden="true">&times;</span>
 						</button>
 					</div>
-
 					<div class="modal-body" id="updatedeptmodalbodycontent"></div>
 					<div class="modal-footer justify-content-between">
 						<button type="button" class="btn btn-default" data-dismiss="modal">Close</button>

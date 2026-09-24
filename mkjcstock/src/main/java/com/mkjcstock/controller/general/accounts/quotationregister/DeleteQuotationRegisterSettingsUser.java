@@ -51,7 +51,7 @@ public class DeleteQuotationRegisterSettingsUser extends HttpServlet {
             // Prepare the bean for the service call
             inputBean.setQureid(idsToProcess);
             // Call the service layer method, which now returns a boolean
-            overallDeletionSuccess = cs.deleteQuotationRegister(inputBean);
+            overallDeletionSuccess = cs.deleteQuotationRegisterUser(inputBean);
             // Determine message based on the service result
             if (overallDeletionSuccess) {
                 log.info("Controller: Requirement deleted successfully. IDs: " + idsToProcess);

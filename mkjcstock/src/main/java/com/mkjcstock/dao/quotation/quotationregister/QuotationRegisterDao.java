@@ -419,7 +419,58 @@ public class QuotationRegisterDao {
 				        log.warn("DAO: Attempt to delete Quotation Register with null or empty ID. Returning false.");
 				        return false;
 				    }
+				    // Step 1: Handle physical file deletion first while data exists
+				    if (filename != null && !filename.trim().isEmpty() && depcode != null && !depcode.trim().isEmpty()) {
+				        try {
+				            File fileToDelete = new File(UPLOAD_DIR + depcode + File.separator + filename);
+				            if (fileToDelete.exists()) {
+				                if (fileToDelete.delete()) {
+				                    log.info("DAO: Associated file deleted successfully from storage: " + fileToDelete.getAbsolutePath());
+				                } else {
+				                    log.error("DAO: Failed to delete physical file: " + fileToDelete.getAbsolutePath());
+				                }
+				            } else {
+				                log.warn("DAO: Physical file not found on disk, continuing with database record deletion: " + fileToDelete.getAbsolutePath());
+				            }
+				        } catch (Exception e) {
+				            log.error("DAO: Error trying to delete physical file: " + e.getMessage(), e);
+				        }
+				    }
+				    // Step 2: Perform the database row deletion (Connection is inside try-with-resources to prevent memory leaks)
+				    try (Connection connection = new DBConnection().getconnection();
+				    		PreparedStatement ps = connection.prepareStatement("delete from quotationregister where qureid=?")) {
+				        connection.setAutoCommit(false); // Start transaction
+				        ps.setString(1, qureid);
+				        int rowsAffected = ps.executeUpdate(); // Execute delete
+				        if (rowsAffected > 0) {
+				            connection.commit(); // Commit transaction if successful
+				            log.info("DAO: Successfully deleted Quotation Register with ID: " + qureid);
+				            deletionSuccessful = true;
+				        } else {
+				            connection.rollback(); 
+				            log.warn("DAO: No Quotation Register row found with ID " + qureid + " for deletion. Rolling back.");
+				        }
+				    } catch (SQLException e) {
+				        log.error("DAO: Database error during deletion of Quotation Register with ID: " + qureid + ". Error: " + e.getMessage(), e);
+				    } catch (Exception e) {
+				        log.error("DAO: An unexpected error occurred while deleting Quotation Register with ID: " + qureid + ". Error: " + e.getMessage(), e);
+				    }
+				    
+				    return deletionSuccessful;
+				}
+				
+				public boolean deleteQuotationRegisterUser(QuotationRegisterBean sb) {
+				    boolean deletionSuccessful = false;
+				    String qureid = sb.getQureid();
+				    String depcode=sb.getDepcode();		    
+				    String filename = sb.getFilename();
+				    // Base storage path matching your configuration
+				    final String UPLOAD_DIR = "/opt/stockerp/quotationrequirement/";
 
+				    if (qureid == null || qureid.trim().isEmpty()) {
+				        log.warn("DAO: Attempt to delete Quotation Register with null or empty ID. Returning false.");
+				        return false;
+				    }
 				    // Step 1: Handle physical file deletion first while data exists
 				    if (filename != null && !filename.trim().isEmpty() && depcode != null && !depcode.trim().isEmpty()) {
 				        try {
@@ -438,25 +489,21 @@ public class QuotationRegisterDao {
 				            // We continue anyway so database cleanup isn't blocked by OS filesystem anomalies
 				        }
 				    }
-
 				    // Step 2: Perform the database row deletion (Connection is inside try-with-resources to prevent memory leaks)
 				    try (Connection connection = new DBConnection().getconnection();
-				         PreparedStatement ps = connection.prepareStatement("delete from quotationregister where qureid=?")) {
-
+				    		PreparedStatement ps = connection.prepareStatement("delete from quotationregister where qureid=? and status=?")) {
 				        connection.setAutoCommit(false); // Start transaction
-
 				        ps.setString(1, qureid);
+				        ps.setString(2, "submitted");
 				        int rowsAffected = ps.executeUpdate(); // Execute delete
-
 				        if (rowsAffected > 0) {
 				            connection.commit(); // Commit transaction if successful
 				            log.info("DAO: Successfully deleted Quotation Register with ID: " + qureid);
 				            deletionSuccessful = true;
 				        } else {
-				            connection.rollback(); // Rollback if no rows were affected (ID not found)
+				            connection.rollback(); 
 				            log.warn("DAO: No Quotation Register row found with ID " + qureid + " for deletion. Rolling back.");
 				        }
-
 				    } catch (SQLException e) {
 				        log.error("DAO: Database error during deletion of Quotation Register with ID: " + qureid + ". Error: " + e.getMessage(), e);
 				    } catch (Exception e) {

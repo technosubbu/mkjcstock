@@ -156,6 +156,50 @@ public boolean deleteQuotationRegister(QuotationRegisterBean bbean)
     return allDeletionsSuccessful; // Return overall status
 }
 
+public boolean deleteQuotationRegisterUser(QuotationRegisterBean bbean)
+{
+	boolean allDeletionsSuccessful = true; // Assume success initially
+    String qureid = bbean.getQureid();
+       
+    QuotationRegisterBean beanValue=bd.getQuotationNumberDetails(qureid);
+    String filename=beanValue.getFilename();
+    String depcode=beanValue.getDepcode();
+    // Handle null or empty input string
+    if (qureid == null || qureid.trim().isEmpty()) {
+        log.warn("Service: Attempt to delete Quotation Register with null "
+        		+ "or empty ID string. Returning false.");
+        return false;
+    }
+
+    // Split the comma-separated string into individual IDs
+    String[] idsToDelete = qureid.split(",");
+
+    // Iterate through each ID and attempt to delete it
+    for (String id : idsToDelete) {
+        String trimmedId = id.trim(); // Trim whitespace from each ID
+        if (trimmedId.isEmpty()) {
+            log.warn("Service: Encountered an empty ID in the comma-separated string. Skipping.");
+            continue; // Skip empty strings that might result from extra commas
+        }
+        QuotationRegisterBean currentDeleteBean = new QuotationRegisterBean();
+        currentDeleteBean.setQureid(trimmedId); 
+        currentDeleteBean.setFilename(filename);
+        currentDeleteBean.setDepcode(depcode);
+        // Set the ID for the current deletion attempt
+        // Call the DAO method, which now returns a boolean
+        boolean currentDeletionStatus = bd.deleteQuotationRegisterUser(currentDeleteBean);
+        if (currentDeletionStatus) {
+            log.info("Service: Successfully processed deletion for Quotation ID: " + trimmedId);
+        } else {
+            log.warn("Service: Failed to delete Quotation with "
+            		+ "ID: " + trimmedId + ". (DAO returned false)");
+            allDeletionsSuccessful = false; 
+            // If even one deletion fails, the overall operation is not fully successful
+        }
+    }
+    return allDeletionsSuccessful; // Return overall status
+}
+
 
 public QuotationRegisterBean getQuoteIncre(QuotationRegisterBean bbean)
 {

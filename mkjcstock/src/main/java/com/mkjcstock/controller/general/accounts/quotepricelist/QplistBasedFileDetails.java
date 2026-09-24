@@ -19,9 +19,7 @@ import com.mkjcstock.service.pricelistcomparison.QuotePriceListComparisonService
 @WebServlet("/QplistBasedFileDetails")
 public class QplistBasedFileDetails extends HttpServlet {
 	private static final long serialVersionUID = 1L;
-	
-    private static final Logger log = LogManager.getLogger(QplistBasedFileDetails.class); 
-
+	private static final Logger log = LogManager.getLogger(QplistBasedFileDetails.class); 
     public QplistBasedFileDetails() {
         super();
           }
@@ -30,12 +28,10 @@ public class QplistBasedFileDetails extends HttpServlet {
 	{
     	response.setContentType("application/json");
         response.setCharacterEncoding("UTF-8");
-
         QuotePriceListComparisonService service=new QuotePriceListComparisonService();
         Gson gson = new Gson(); 
-        
         try {
-        	
+ 	
         String getacadeid=request.getParameter("getacadeid");
 		String getdepid=request.getParameter("getdeid");
 		String qureid=request.getParameter("qureid");

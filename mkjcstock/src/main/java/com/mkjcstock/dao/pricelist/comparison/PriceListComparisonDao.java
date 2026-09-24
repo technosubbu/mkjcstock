@@ -127,7 +127,6 @@ public class PriceListComparisonDao extends BaseDAO {
 				conditions.add("qpl.acadid = ?");
 				parameters.add(bb.getAcadid());
 			}
-
 			if (bb.getDepid() != null && !bb.getDepid().isEmpty()) {
 				conditions.add("qpl.depid = ?");
 				parameters.add(bb.getDepid());
@@ -139,6 +138,10 @@ public class PriceListComparisonDao extends BaseDAO {
 			if (bb.getVdrid() != null && !bb.getVdrid().isEmpty()) {
 				conditions.add("v.vdrid = ?");
 				parameters.add(bb.getVdrid());
+			}
+			if (bb.getQuotationstatus() != null && !bb.getQuotationstatus().isEmpty()) {
+				conditions.add("qr.status = ?");
+				parameters.add(bb.getQuotationstatus());
 			}
 		}
 
@@ -212,6 +215,10 @@ public class PriceListComparisonDao extends BaseDAO {
 			if (bb.getVdrid() != null && !bb.getVdrid().isEmpty()) {
 				conditions.add("v.vdrid = ?");
 				parameters.add(bb.getVdrid());
+			}
+			if (bb.getQuotationstatus() != null && !bb.getQuotationstatus().isEmpty()) {
+				conditions.add("qr.status = ?");
+				parameters.add(bb.getQuotationstatus());
 			}
 			}
 			if (!conditions.isEmpty()) {
@@ -392,9 +399,9 @@ public class PriceListComparisonDao extends BaseDAO {
 		ResultSet rs = null;
 		List<PLComparisonBean> baseClasses = new ArrayList<>();
 		StringBuilder sqlBuilder = new StringBuilder(
-				"SELECT " + "qpl.qplid, " + "v.businessname,qr.quotationno,qpl.qureid,qpl.datevalue, " + "v.gstno, "
-						+ "v.builogo, " + "v.contperconta, " + "qpf.qplfid, " + "qpf.attachment, " + "qpf.createdat, "
-						+ "qpf.username, " + "qpf.status " + "FROM quotepricelistfile qpf "
+				"SELECT " + "qpl.qplid, v.businessname,qr.quotationno,qpl.qureid,qpl.datevalue,v.gstno, "
+						+ "v.builogo, v.contperconta, qpf.qplfid, qpf.attachment, qpf.createdat, "
+						+ "qpf.username,qpf.status FROM quotepricelistfile qpf "
 						+ "LEFT JOIN quotepricelist qpl ON qpf.qplid = qpl.qplid "
 						+ "INNER JOIN vendorprofile v ON v.vdrid = qpl.vdrid "
 						+ "INNER JOIN quotationregister qr ON qr.qureid = qpl.qureid ");

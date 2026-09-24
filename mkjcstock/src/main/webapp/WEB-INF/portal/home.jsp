@@ -442,26 +442,24 @@ rotate(
 							</ul>
 
 							<ul class="nav nav-treeview">
-								<li class="nav-item"><a href="#" class="nav-link"> <i
+								<li class="nav-item">
+								<a href="#" class="nav-link"> <i
 										class="fas fa-hand-holding-usd nav-icon"></i>
 										<p>
 											ACCOUNTS SETTINGS <i class="nav-icon fas fa-angle-left right"></i>
 										</p>
 								</a>
 						<ul class="nav nav-treeview">
-							<li class="nav-item" id="vendorprofile"><a href="#"
-								class="nav-link"> <i class="far fa-circle nav-icon"></i>
-									<p>VENDOR PROFILES</p></a></li>
+										<li class="nav-item" id="vendorprofile"><a href="#"
+											class="nav-link"> <i class="far fa-circle nav-icon"></i>
+												<p>VENDOR PROFILES</p></a></li>
 
-							<li class="nav-item" id="expensecate"><a href="#"
-								class="nav-link"> <i class="far fa-circle nav-icon"></i>
-									<p>INCOME / EXPENDITURE CATEGORY</p></a>
-							</li>
-							</ul>
-							</ul>
+										<li class="nav-item" id="expensecate"><a href="#"
+											class="nav-link"> <i class="far fa-circle nav-icon"></i>
+												<p>INCOME / EXPENDITURE CATEGORY</p></a></li>
+									</ul></ul>
 				</li>
-				
-				
+								
 						<%QuotationRegisterService quoteregservice1=new QuotationRegisterService();
     							Map<String, Long> statusCounts1 =
         						quoteregservice1.getQuotationStatusCounts();
@@ -487,8 +485,7 @@ rotate(
 								<span title="Rejected Quotaiton Count" class="badge rounded-pill bg-danger"  style="font-size: 14px;">
   								<%=rejectedCount1 %>
   								</span>
-								
-								
+												
 						</a>
 
 							<ul class="nav nav-treeview">
@@ -500,7 +497,8 @@ rotate(
 								<li class="nav-item" id="quoteprep"><a href="#"
 									class="nav-link"> <i class="far fa-circle nav-icon"></i>
 										<p>QUOTATION PREPARATIONS</p>
-								</a></li>
+								</a>
+								</li>
 								
 								<%QuotationRegisterService quoteregservice=new QuotationRegisterService();
     							Map<String, Long> statusCounts =

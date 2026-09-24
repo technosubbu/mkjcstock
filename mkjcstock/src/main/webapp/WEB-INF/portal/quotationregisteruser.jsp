@@ -167,7 +167,6 @@
 				</div>
 			</div>
 		</div>
-
 	</div>
 	<div id="adddept-modal" class="modal fade" id="modal-default"
 		data-backdrop="false" tabindex="-1" aria-hidden="true">

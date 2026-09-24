@@ -886,6 +886,17 @@
   
   <servlet>
     <description></description>
+    <display-name>UpdateRequestQuotationStatusUser</display-name>
+    <servlet-name>UpdateRequestQuotationStatusUser</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.accounts.quotationregister.UpdateRequestQuotationStatusUser</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>UpdateRequestQuotationStatusUser</servlet-name>
+    <url-pattern>/portal/UpdateRequestQuotationStatusUser</url-pattern>
+  </servlet-mapping>
+    
+  <servlet>
+    <description></description>
     <display-name>UpdateQuotationRegisterSettingsUser</display-name>
     <servlet-name>UpdateQuotationRegisterSettingsUser</servlet-name>
     <servlet-class>com.mkjcstock.controller.general.accounts.quotationregister.UpdateQuotationRegisterSettingsUser</servlet-class>
@@ -1280,6 +1291,17 @@
     <servlet-name>DepIDBasedQuoteNoDetails</servlet-name>
     <url-pattern>/portal/DepIDBasedQuoteNoDetails</url-pattern>
   </servlet-mapping>
+  
+  <servlet>
+    <description></description>
+    <display-name>DepIDBasedQuoteNoDetailsUser</display-name>
+    <servlet-name>DepIDBasedQuoteNoDetailsUser</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.accounts.quotationregister.DepIDBasedQuoteNoDetailsUser</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>DepIDBasedQuoteNoDetailsUser</servlet-name>
+    <url-pattern>/portal/DepIDBasedQuoteNoDetailsUser</url-pattern>
+  </servlet-mapping>
       
    <servlet>
     <description></description>
@@ -1290,6 +1312,17 @@
   <servlet-mapping>
     <servlet-name>AddQuotationPriceList</servlet-name>
     <url-pattern>/portal/AddQuotationPriceList</url-pattern>
+  </servlet-mapping>
+  
+  <servlet>
+    <description></description>
+    <display-name>AddQuotationPriceListUser</display-name>
+    <servlet-name>AddQuotationPriceListUser</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.accounts.quotepricelist.AddQuotationPriceListUser</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>AddQuotationPriceListUser</servlet-name>
+    <url-pattern>/portal/AddQuotationPriceListUser</url-pattern>
   </servlet-mapping>
       
    <servlet>
@@ -1335,6 +1368,17 @@
     <servlet-name>UpdateQuoteVendorPriceList</servlet-name>
     <url-pattern>/portal/UpdateQuoteVendorPriceList</url-pattern>
   </servlet-mapping>
+  
+  <servlet>
+    <description></description>
+    <display-name>UpdateQuoteVendorPriceListUser</display-name>
+    <servlet-name>UpdateQuoteVendorPriceListUser</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.accounts.quoteprep.UpdateQuoteVendorPriceListUser</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>UpdateQuoteVendorPriceListUser</servlet-name>
+    <url-pattern>/portal/UpdateQuoteVendorPriceListUser</url-pattern>
+  </servlet-mapping>
    
    <servlet>
     <description></description>
@@ -1345,6 +1389,17 @@
   <servlet-mapping>
     <servlet-name>DepIDBasedPriceListDetails</servlet-name>
     <url-pattern>/portal/DepIDBasedPriceListDetails</url-pattern>
+  </servlet-mapping>
+  
+  <servlet>
+    <description></description>
+    <display-name>DepIDBasedPriceListDetailsUser</display-name>
+    <servlet-name>DepIDBasedPriceListDetailsUser</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.accounts.quotationregister.DepIDBasedPriceListDetailsUser</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>DepIDBasedPriceListDetailsUser</servlet-name>
+    <url-pattern>/portal/DepIDBasedPriceListDetailsUser</url-pattern>
   </servlet-mapping>
       
    <servlet>
@@ -1368,6 +1423,17 @@
     <servlet-name>QuoteIDBasedIndiVendorDetails</servlet-name>
     <url-pattern>/portal/QuoteIDBasedIndiVendorDetails</url-pattern>
   </servlet-mapping>
+  
+  <servlet>
+    <description></description>
+    <display-name>QuoteIDBasedIndiVendorDetailsUser</display-name>
+    <servlet-name>QuoteIDBasedIndiVendorDetailsUser</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.accounts.quotepricelist.QuoteIDBasedIndiVendorDetailsUser</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>QuoteIDBasedIndiVendorDetailsUser</servlet-name>
+    <url-pattern>/portal/QuoteIDBasedIndiVendorDetailsUser</url-pattern>
+  </servlet-mapping>
     
   <servlet>
     <description></description>
@@ -1379,6 +1445,17 @@
     <servlet-name>AddQuotationPriceListAttachment</servlet-name>
     <url-pattern>/portal/AddQuotationPriceListAttachment</url-pattern>
   </servlet-mapping>
+  
+  <servlet>
+    <description></description>
+    <display-name>AddQuotationPriceListAttachmentUser</display-name>
+    <servlet-name>AddQuotationPriceListAttachmentUser</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.accounts.quotepricelist.AddQuotationPriceListAttachmentUser</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>AddQuotationPriceListAttachmentUser</servlet-name>
+    <url-pattern>/portal/AddQuotationPriceListAttachmentUser</url-pattern>
+  </servlet-mapping>
     
   <servlet>
     <description></description>
@@ -1389,6 +1466,17 @@
   <servlet-mapping>
     <servlet-name>QplistBasedFileDetails</servlet-name>
     <url-pattern>/portal/QplistBasedFileDetails</url-pattern>
+  </servlet-mapping>
+  
+  <servlet>
+    <description></description>
+    <display-name>QplistBasedFileDetailsUser</display-name>
+    <servlet-name>QplistBasedFileDetailsUser</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.accounts.quotepricelist.QplistBasedFileDetailsUser</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>QplistBasedFileDetailsUser</servlet-name>
+    <url-pattern>/portal/QplistBasedFileDetailsUser</url-pattern>
   </servlet-mapping>
    
    <servlet>

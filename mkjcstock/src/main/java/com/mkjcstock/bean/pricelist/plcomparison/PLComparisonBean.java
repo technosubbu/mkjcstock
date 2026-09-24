@@ -71,6 +71,7 @@ public class PLComparisonBean {
 	private String vendorRating;
 	private String recommendation;
 	private String grandtotalamount;
+	private String quotationstatus;
 	
 	public String getVendorRating() {
 		return vendorRating;
@@ -485,6 +486,12 @@ public class PLComparisonBean {
 	}
 	public void setGrandtotalamount(String grandtotalamount) {
 		this.grandtotalamount = grandtotalamount;
+	}
+	public String getQuotationstatus() {
+		return quotationstatus;
+	}
+	public void setQuotationstatus(String quotationstatus) {
+		this.quotationstatus = quotationstatus;
 	}
 	
 }

@@ -341,12 +341,8 @@ if(cokname==null)
                  <p>USER PROFILE</p>
                  </a>
                  </li>
-                                 
                 </ul>
                 </ul>
-                                    
-                
-                
                 </li>
                 
     <li class="nav-item">
@@ -457,7 +453,7 @@ if(cokname==null)
   								</span>
   								</a>
 								</li>
-								<li class="nav-item" id="pricelistprep"><a href="#"
+								<li class="nav-item" id="pricelistprepuser"><a href="#"
 									class="nav-link"> <i class="far fa-circle nav-icon"></i>
 										<p>PRICE LIST PREPARATION</p>
 								</a></li>

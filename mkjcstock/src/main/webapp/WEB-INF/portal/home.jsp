@@ -469,14 +469,14 @@ rotate(
     							long approvedCount1  = statusCounts1.getOrDefault("approved", 0L);
 								%>
 						
-						<li class="nav-item"><a href="#" class="nav-link"
+						<li class="nav-item">
+						<a href="#" class="nav-link"
 							style="background: #1e3934; font-weight: bold; color: white;">
 								<i class="fas fa-tachometer-alt nav-icon"></i>
 								<p>
 									QUOTATION <i class="right fas fa-angle-left"></i>
 								</p>
-								
-  								<span title="Requested Quotaiton Count" class="badge rounded-pill bg-info fs-6"  style="font-size: 14px;">
+								<span title="Requested Quotaiton Count" class="badge rounded-pill bg-info fs-6"  style="font-size: 14px;">
   								<%=requestedCount1 %>
   								</span>
 								<span title="Approved Quotaiton Count" class="badge rounded-pill bg-success fs-6" style="font-size: 14px;">
@@ -485,10 +485,8 @@ rotate(
 								<span title="Rejected Quotaiton Count" class="badge rounded-pill bg-danger"  style="font-size: 14px;">
   								<%=rejectedCount1 %>
   								</span>
-												
 						</a>
-
-							<ul class="nav nav-treeview">
+						<ul class="nav nav-treeview">
 								<li class="nav-item" id="quoteregister"><a href="#"
 									class="nav-link"> <i class="far fa-circle nav-icon"></i>
 										<p>REQUIREMENT</p>

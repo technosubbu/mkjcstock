@@ -520,7 +520,7 @@ table {
 					<div class="modal-footer justify-content-between">
 						<button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
 						<input type="button" class="btn btn-primary" value="Update"
-							onclick="updavdrprcattac()">
+							onclick="updavdrprcattacuser()">
 					</div>
 				</form>
 			</div>

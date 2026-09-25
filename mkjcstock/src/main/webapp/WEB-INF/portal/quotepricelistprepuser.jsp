@@ -1,5 +1,6 @@
 <%@page import="com.mkjcstock.bean.generalbean.GeneralBean"%>
-<%@page import="com.mkjcstock.service.general.activeservice.GeneralService"%>
+<%@page
+	import="com.mkjcstock.service.general.activeservice.GeneralService"%>
 <%@page
 	import="com.mkjcstock.bean.general.accounts.vendorprofile.VendorProfileBean"%>
 <%@page
@@ -265,39 +266,43 @@ table {
 					<h3 class="card-title">
 						<b>Price List Preparation</b>
 					</h3>
-					
+
 					<div class="card-tools">
 						<div class="col" id="adddept">
 							<button type="button" class="btn btn-default"
 								onclick="editquotepricelistuser()">
-								<i class="fa fa-id-badge" aria-hidden="true"></i> &nbsp; <b>Edit Price List</b>
+								<i class="fa fa-id-badge" aria-hidden="true"></i> &nbsp; <b>Edit
+									Price List</b>
 							</button>
 						</div>
 					</div>
-					
+
 					<div class="card-tools">
 						<div class="col" id="adddept">
 							<button type="button" class="btn btn-default"
 								onclick="vendrprilistuploaduser()">
-								<i class="fa fa-id-badge" aria-hidden="true"></i> &nbsp; <b>File(Price List) Attachment</b>
+								<i class="fa fa-id-badge" aria-hidden="true"></i> &nbsp; <b>File(Price
+									List) Attachment</b>
 							</button>
 						</div>
 					</div>
-					
+
 					<div class="card-tools">
 						<div class="col" id="adddept">
 							<button type="button" class="btn btn-default"
 								onclick="vdrprilitviewddeleteuser()">
-								<i class="fa fa-id-badge" aria-hidden="true"></i> &nbsp; <b>View and Delete</b>
+								<i class="fa fa-id-badge" aria-hidden="true"></i> &nbsp; <b>View
+									and Delete</b>
 							</button>
 						</div>
 					</div>
-					
+
 					<div class="card-tools">
 						<div class="col" id="adddept">
 							<button type="button" class="btn btn-default"
-								onclick="quotefintotamt()">
-								<i class="fa fa-id-badge" aria-hidden="true"></i> &nbsp; <b>Quote Grand Total Amount</b>
+								onclick="quotefintotamtuser()">
+								<i class="fa fa-id-badge" aria-hidden="true"></i> &nbsp; <b>Quote
+									Grand Total Amount</b>
 							</button>
 						</div>
 					</div>
@@ -308,209 +313,212 @@ table {
 
 	</div>
 	<div class="row">
-
 		<div class="col-12">
-			<!--    <div class="col-md-6 mx-auto"> -->
 			<div class="card card-info" id="billentrycard">
 				<div class="card-header">
 					<h3 class="card-title">Price List Preparation</h3>
-					<!-- /.modal-content -->
 				</div>
-				<!-- /.card-header -->
 				<div class="card-body table-responsive">
 					<form autocomplete="off">
-						
-							<div class="card col-12">
+						<div class="card col-12">
+							<div class="card-body">
+								<div class="row">
+									<div class="col-3">
+										<div class="form-group">
+											<label for="datevalue">Date</label> <input
+												class="form-control" type="date" id="datevalue"
+												name="datevalue" value="" />
+										</div>
+									</div>
+
+									<div class="col-4">
+										<div class="form-group">
+											<label for="pracayr">Academic Year<span>**</span></label> <select
+												class="form-control" id="pracayr" name="pracayr">
+												<option value="">Select Any One</option>
+												<%
+												AcademicYearService acaYearService = new AcademicYearService();
+												AcademicYearBean rbean = new AcademicYearBean();
+												String activestatus = "active";
+												List<AcademicYearBean> rlistBean = acaYearService.getStatusBasedAcademicYearList(activestatus);
+												Iterator<AcademicYearBean> racairb = rlistBean.listIterator();
+												while (racairb.hasNext()) {
+													AcademicYearBean sbd = new AcademicYearBean();
+													sbd = (AcademicYearBean) racairb.next();
+												%>
+												<option value="<%=sbd.getAcadid()%>"><%=sbd.getAcademicyear()%></option>
+												<%
+												}
+												%>
+											</select>
+										</div>
+									</div>
+
+									<div class="col-5">
+										<div class="form-group">
+											<label for="prltgetdept">Departments</label> <select
+												class="form-control getdepquotenouser" id="prltgetdept"
+												name="prltgetdept" required>
+												<option value="">Select Any One</option>
+												<%
+												String sessionUser = (String) session.getAttribute("username");
+												if (sessionUser != null && !sessionUser.trim().isEmpty()) {
+													GeneralService depservice = new GeneralService();
+													GeneralBean dbean = depservice.getActiveDepid(sessionUser);
+													if (dbean != null && dbean.getDepid() != null) {
+												%>
+												<option value="<%=dbean.getDepid()%>"><%=dbean.getDepcode()%>
+													--
+													<%=dbean.getDepartmentname()%></option>
+												<%
+												} else {
+												%>
+												<option value="">No active department found</option>
+												<%
+												}
+												} else {
+												%>
+												<option value="">Session expired. Please log in
+													again.</option>
+												<%}%>
+											</select>
+										</div>
+									</div>
+
+								</div>
+							</div>
+						</div>
+					</form>
+
+
+
+					<div class="row">
+						<div class="col-6">
+							<div class="card card-info">
+								<div class="card-header">
+									<h6 class="card-title">
+										<b>Vendor Details</b>
+									</h6>
+								</div>
+								<div class="card-body">
+									<div class="col-12">
+										<label for="prlvendorlist">Vendor List</label> <select
+											class="form-control getvendorprofiledetails"
+											id="prlvendorlist" name="prlvendorlist" required>
+											<option value="">Select Any One</option>
+											<%
+											VendorProfileService vdrService = new VendorProfileService();
+											VendorProfileBean vBean = new VendorProfileBean();
+											List<VendorProfileBean> vdrBean = vdrService.getFilterBasedBusinessNameList(vBean);
+											Iterator<VendorProfileBean> vdrItrBean = vdrBean.listIterator();
+											while (vdrItrBean.hasNext()) {
+												VendorProfileBean sbd = new VendorProfileBean();
+												sbd = (VendorProfileBean) vdrItrBean.next();
+											%>
+											<option value="<%=sbd.getVdrid()%>">
+												<%=sbd.getBusinessname()%>
+											</option>
+											<%
+											}
+											%>
+										</select>
+									</div>
+								</div>
+							</div>
+
+							<div class="card card-info">
+								<div class="card-header">
+									<b>Vendor Personal Information</b>
+								</div>
+
 								<div class="card-body">
 									<div class="row">
-										<div class="col-3">
-											<div class="form-group">
-												<label for="datevalue">Date</label> <input
-													class="form-control" type="date" id="datevalue"
-													name="datevalue" value="" />
-											</div>
-										</div>
-
 										<div class="col-4">
-											<div class="form-group">
-												<label for="pracayr">Academic Year<span>**</span></label> <select
-													class="form-control" id="pracayr" name="pracayr">
-													<option value="">Select Any One</option>
-													<%
-													AcademicYearService acaYearService = new AcademicYearService();
-													AcademicYearBean rbean = new AcademicYearBean();
-													String activestatus = "active";
-													List<AcademicYearBean> rlistBean = acaYearService.getStatusBasedAcademicYearList(activestatus);
-													Iterator<AcademicYearBean> racairb = rlistBean.listIterator();
-													while (racairb.hasNext()) {
-														AcademicYearBean sbd = new AcademicYearBean();
-														sbd = (AcademicYearBean) racairb.next();
-													%>
-													<option value="<%=sbd.getAcadid()%>"><%=sbd.getAcademicyear()%></option>
-													<%
-													}
-													%>
-												</select>
+											<div id="photoget1">
+												<img src="default-user.jpg" alt="Business Logo">
 											</div>
 										</div>
 
-										<div class="col-5">
+										<div class="form-group col-8">
+											<label for="businame">Business Name</label>
+											<div id="businame"></div>
+										</div>
+									</div>
+									<div class="row">
+										<div class="col-6">
 											<div class="form-group">
-												<label for="prltgetdept">Departments</label> <select
-													class="form-control getdepquotenouser" id="prltgetdept"
-													name="prltgetdept" required>
-													<option value="">Select Any One</option>
-									<%String sessionUser = (String) session.getAttribute("username");
-									if (sessionUser != null && !sessionUser.trim().isEmpty()) {
-									GeneralService depservice = new GeneralService();
-									GeneralBean dbean = depservice.getActiveDepid(sessionUser);
-									if (dbean != null && dbean.getDepid() != null) { %>
-								<option value="<%=dbean.getDepid()%>"><%=dbean.getDepcode() %> -- <%=dbean.getDepartmentname()%></option>
-								<%
-								} else {
-								%>
-								<option value="">No active department found</option>
-								<%
-								}
-								} else {
-								%>
-								<option value="">Session expired. Please log in again.</option>
-								<%}%>
-							</select>
+												<label for="plgstno">GST No.</label>
+												<div id="plgstno"></div>
 											</div>
 										</div>
-
+										<div class="6">
+											<div class="form-group">
+												<label for="conpern">Contact No. (Contact Person)</label>
+												<div id="conpern"></div>
+											</div>
+										</div>
 									</div>
 								</div>
 							</div>
-					</form>
-				
 
-
-				<div class="row">
-					<div class="col-6">
-						<div class="card card-info">
-						<div class="card-header">
-												<h6 class="card-title"><b>Vendor Details</b></h6>
-											</div>
-							<div class="card-body">
+							<div class="row">
 								<div class="col-12">
-									<label for="prlvendorlist">Vendor List</label> <select
-										class="form-control getvendorprofiledetails"
-										id="prlvendorlist" name="prlvendorlist" required>
-										<option value="">Select Any One</option>
-										<%
-										VendorProfileService vdrService = new VendorProfileService();
-										VendorProfileBean vBean = new VendorProfileBean();
-										List<VendorProfileBean> vdrBean = vdrService.getFilterBasedBusinessNameList(vBean);
-										Iterator<VendorProfileBean> vdrItrBean = vdrBean.listIterator();
-										while (vdrItrBean.hasNext()) {
-											VendorProfileBean sbd = new VendorProfileBean();
-											sbd = (VendorProfileBean) vdrItrBean.next();
-										%>
-										<option value="<%=sbd.getVdrid()%>">
-											<%=sbd.getBusinessname()%>
-										</option>
-										<%
-										}
-										%>
-									</select>
-								</div>
-							</div>
-						</div>
-
-						<div class="card card-info">
-							<div class="card-header"><b>Vendor Personal Information</b></div>
-
-							<div class="card-body">
-								<div class="row">
-									<div class="col-4">
-										<div id="photoget1">
-											<img src="default-user.jpg" alt="Business Logo">
+									<div class="card card-info">
+										<div class="card-header">
+											<b>Vendor Discount & Payment Terms and conditions</b>
 										</div>
-									</div>
 
-									<div class="form-group col-8">
-										<label for="businame">Business Name</label>
-										<div id="businame"></div>
-									</div>
-								</div>
-								<div class="row">
-									<div class="col-6">
-										<div class="form-group">
-											<label for="plgstno">GST No.</label>
-											<div id="plgstno"></div>
-										</div>
-									</div>
-									<div class="6">
-										<div class="form-group">
-											<label for="conpern">Contact No. (Contact Person)</label>
-											<div id="conpern"></div>
-										</div>
-									</div>
-								</div>
-							</div>
-						</div>
-
-						<div class="row">
-							<div class="col-12">
-								<div class="card card-info">
-									<div class="card-header"><b>Vendor Discount & Payment Terms and conditions</b></div>
-
-									<div class="card-body">
-										<div class="row">
-											<div class="col-6">
-												<div class="form-group">
-													<label for="disper">Discount <small
-														class="text-muted"> (Inclu. GST)</small></label>
-													<div class="input-group ">
-														<input type="number" class="form-control" id="disper"
-															min="0" name="disper" placeholder="40" maxlength="3"
-															autocomplete="off" title="Enter Discount Percentage"
-															required value="">
-														<div class="input-group-prepend">
-															<span class="input-group-text">%</span>
+										<div class="card-body">
+											<div class="row">
+												<div class="col-6">
+													<div class="form-group">
+														<label for="disper">Discount <small
+															class="text-muted"> (Inclu. GST)</small></label>
+														<div class="input-group ">
+															<input type="number" class="form-control" id="disper"
+																min="0" name="disper" placeholder="40" maxlength="3"
+																autocomplete="off" title="Enter Discount Percentage"
+																required value="">
+															<div class="input-group-prepend">
+																<span class="input-group-text">%</span>
+															</div>
 														</div>
 													</div>
-
 												</div>
-											</div>
 
-
-											<div class="col-6">
-												<div class="form-group">
-													<label for="finamt">Final Amount <small
-														class="text-muted"> (Inclu. GST)</small></label>
-													<div class="input-group ">
-														<input type="number" class="form-control" id="finamt"
-															min="0" name="finamt" maxlength="10" autocomplete="off"
-															title="Enter Final Amount" required value="">
-
+												<div class="col-6">
+													<div class="form-group">
+														<label for="finamt">Final Amount <small
+															class="text-muted"> (Inclu. GST)</small></label>
+														<div class="input-group ">
+															<input type="number" class="form-control" id="finamt"
+																min="0" name="finamt" maxlength="10" autocomplete="off"
+																title="Enter Final Amount" required value="">
+														</div>
 													</div>
-
 												</div>
 											</div>
-										</div>
 
-										<div class="col-12">
-											<div class="form-group">
-												<label for="warterm">Warranty terms</label> <input
-													type="text" class="form-control" id="warterm"
-													name="warterm" placeholder="One year" maxlength="200"
-													autocomplete="off" title="Warranty terms" required value="">
+											<div class="col-12">
+												<div class="form-group">
+													<label for="warterm">Warranty terms</label> <input
+														type="text" class="form-control" id="warterm"
+														name="warterm" placeholder="One year" maxlength="200"
+														autocomplete="off" title="Warranty terms" required
+														value="">
+												</div>
 											</div>
-										</div>
 
-										<div class="col-12">
-											<div class="form-group">
-												<label for="payterm">Payment terms</label> <input
-													type="text" class="form-control" id="payterm"
-													name="payterm" placeholder="one month" maxlength="200"
-													autocomplete="off" title="Payment terms" required value="">
+											<div class="col-12">
+												<div class="form-group">
+													<label for="payterm">Payment terms</label> <input
+														type="text" class="form-control" id="payterm"
+														name="payterm" placeholder="one month" maxlength="200"
+														autocomplete="off" title="Payment terms" required value="">
+												</div>
 											</div>
-										</div>
 
-										<!-- <div class="col-12">
+											<!-- <div class="col-12">
 											<div class="form-group">
 							<label for="qattachment">Attachment (PDF Only)<span>**</span></label>
 							<div class="input-group">
@@ -524,263 +532,264 @@ table {
 								Invalid file type! Please select a PDF file only.</div>
 						</div>
 										</div> -->
-
-
-									</div>
-
-								</div>
-							</div>
-
-						</div>
-					</div>
-
-					<div class="col-6">
-						<div class="card card-info">
-						
-						<div class="card-header"><b>Generic Item Details & Spec.</b></div>
-						
-							<div class="card-body">
-								<div class="row">
-									<div class="col-4">
-										<div class="form-group">
-											<label for="plqouteno">Quotation No.</label> <select
-												class="form-control getquoteprepvalue" id="plqouteno"
-												name="plqouteno" required>
-												<option value="">Select Any One</option>
-												
-											</select>
-										</div>
-									</div>
-
-									<div class="col-8">
-										<div class="form-group">
-											<label for="plgenitemva">Generic Item Name</label> <select
-												id="plgenitemva" class="form-control getprepgeniteminfo"
-												title="Select Item">
-												<option value="">Select any one</option>
-											</select>
-
 										</div>
 									</div>
 								</div>
-								<div class="row">
-									<div class="col-4">
-										<div class="card">
-											<div class="card-body text-center">
-												<div id="itempva">
-													<img src="default-user.jpg" class="img-fluid rounded"
-														alt="Generic Item Photo"
-														style="width: 120px; height: 120px; object-fit: contain;">
-												</div>
-											</div>
-										</div>
-									</div>
-
-									<div class="col-8">
-										<div class="card card-outline card-primary rounded mb-2">
-
-											<div class="card-header py-2">
-												<h6 class="card-title mb-0">Specifications</h6>
-											</div>
-
-											<div class="card-body p-2">
-												<div id="specification"></div>
-											</div>
-
-										</div>
-									</div>
-								</div>
-
 							</div>
 						</div>
 
-
-						<div class="col-12">
+						<div class="col-6">
 							<div class="card card-info">
-							<div class="card-header"><b>Generic Item Amount Details</b></div>
+
+								<div class="card-header">
+									<b>Generic Item Details & Spec.</b>
+								</div>
+
 								<div class="card-body">
 									<div class="row">
-										<div class="col-6">
+										<div class="col-4">
 											<div class="form-group">
-												<label for="rankvalue">Spec. Rank</label> <select
-													class="form-control" id="rankvalue" name="rankvalue">
-													<option value="">Select any value</option>
-													<option value="lower">Lower</option>
-													<option value="standard">Standard</option>
-													<option value="advanced">Advanced</option>
+												<label for="plqouteno">Quotation No.</label> <select
+													class="form-control getquoteprepvalue" id="plqouteno"
+													name="plqouteno" required>
+													<option value="">Select Any One</option>
+
 												</select>
 											</div>
 										</div>
 
-										<div class="col-6">
+										<div class="col-8">
 											<div class="form-group">
+												<label for="plgenitemva">Generic Item Name</label> <select
+													id="plgenitemva" class="form-control getprepgeniteminfo"
+													title="Select Item">
+													<option value="">Select any one</option>
+												</select>
 
-												<label class="font-weight-bold">Unit</label>
-
-												<div class="card card-outline card-info mb-0">
-													<div class="card-body p-2">
-
-														<label class="mr-3 mb-2"> <input type="radio"
-															name="qtyUnit" value="nos" checked> <b>Nos.</b>
-														</label> <label class="mr-3 mb-2"> <input type="radio"
-															name="qtyUnit" value="kgs"> <b>Kgs.</b>
-														</label> <label class="mr-3 mb-2"> <input type="radio"
-															name="qtyUnit" value="ltr"> <b>L.</b>
-														</label> <label class="mr-3 mb-2"> <input type="radio"
-															name="qtyUnit" value="mtr"> <b>m.</b>
-														</label> <label class="mr-3 mb-2"> <input type="radio"
-															name="qtyUnit" value="ft"> <b>Ft.</b>
-														</label> <label class="mb-2"> <input type="radio"
-															name="qtyUnit" value="gms"> <b>gm.</b>
-														</label>
-
+											</div>
+										</div>
+									</div>
+									<div class="row">
+										<div class="col-4">
+											<div class="card">
+												<div class="card-body text-center">
+													<div id="itempva">
+														<img src="default-user.jpg" class="img-fluid rounded"
+															alt="Generic Item Photo"
+															style="width: 120px; height: 120px; object-fit: contain;">
 													</div>
+												</div>
+											</div>
+										</div>
+
+										<div class="col-8">
+											<div class="card card-outline card-primary rounded mb-2">
+
+												<div class="card-header py-2">
+													<h6 class="card-title mb-0">Specifications</h6>
+												</div>
+
+												<div class="card-body p-2">
+													<div id="specification"></div>
 												</div>
 
 											</div>
 										</div>
 									</div>
 
-									<div class="row">
-										<div class="col-6">
-											<div class="card">
-												<div class="card-header">
+								</div>
+							</div>
 
-													<h3 class="card-title">Price List data <small>(Vendor)</small> </h3>
-												</div>
-												<div class="card-body">
-												<div class="col-12">
-												<div id="stockField" class="form-group"
-												style="display: none;">
-												<label for="stockvalue">Total Quantity</label>
-												<div class="input-group">
-													<input type="number" class="form-control" id="stockvalue"
-														name="stockvalue" min="0"
-														placeholder="Enter stock value..." maxlength="13"
-														autocomplete="off" required
-														style="color: blue; font-size: 15px; font-weight: bold;"
-														onkeyup="clearunitamt()">
-													<div class="input-group-prepend">
-														<span class="input-group-text" id="unitLabel">Nos</span>
-													</div>
-												</div>
 
-											</div>
-											
-											</div>
-											<div class="col-12">
-											<div class="form-group">
-												<label for="nratevalue">MRP <small
-													class="text-muted"> (Inclu. GST)</small></label>
-												<div class="input-group ">
-													<input type="number" class="form-control" id="nratevalue"
-														min="0" name="nratevalue" placeholder="10000"
-														maxlength="13" autocomplete="off" title="Enter Rate"
-														onkeyup="chkventotal(this.value)" required value=""
-														style="color: green; font-size: 15px; font-weight: bold;">
-													<div class="input-group-prepend">
-														<span class="input-group-text">Rs.</span>
-													</div>
-												</div>
-												
-											</div>
-											</div>
-											
-											<div class="col-12">
-											<div class="form-group">
-												<label for="ntotamt">Total Amount <small
-													class="text-muted">(Rs.)</small></label>
-												<div class="input-group ">
-													<input type="number" class="form-control" id="ntotamt"
-														min="0" name="ntotamt" placeholder="10000" maxlength="13"
-														autocomplete="off" title="Enter Total Amount" readonly
-														value=""
-														style="color: red; font-size: 15px; font-weight: bold;">
-													<div class="input-group-prepend">
-														<span class="input-group-text">Rs.</span>
-													</div>
-												</div>
-												
-											</div>
-										</div>
-											
-												</div>
-												
-											</div>
-										</div>
-										<div class="col-6">
-											<div class="card">
-												<div class="card-header">
-
-													<h3 class="card-title">Quote. Data<small>(Incharge)</small></h3>
-												</div>
-												
-												<div class="card-body">
-												<div class="col-12">
-											<div class="form-group">
-												<label for="qouteqtyval">Quote. Quantity</label> <input
-													type="text" id="qouteqtyval" name="qouteqtyval"
-													class="form-control text-danger font-weight-bold w-100"
-													style="font-size: 16px;" readonly="readonly" value="">
-												<!-- <div id="oldquantity"></div> -->
-											</div>
-										</div>
-										
-										<div class="col-12">
-											<div class="form-group">
-												<label for="qapupri">Approx. Unit Price</label> <input
-													type="text" id="qapupri" name="qapupri"
-													class="form-control text-danger font-weight-bold w-100"
-													style="font-size: 16px;" readonly="readonly" value="">
-												<!-- <div id="oldquantity"></div> -->
-											</div>
-										</div>
-										
-										<div class="col-12">
-											<div class="form-group">
-												<label for="qatotamt">Total Amount</label> <input
-													type="text" id="qatotamt" name="qatotamt"
-													class="form-control text-danger font-weight-bold w-100"
-													style="font-size: 16px;" readonly="readonly" value="">
-												
-											</div>
-										</div>
-										
-												</div>
-											</div>
-										</div>
+							<div class="col-12">
+								<div class="card card-info">
+									<div class="card-header">
+										<b>Generic Item Amount Details</b>
 									</div>
-
-
-									<div class="row">
-										<div class="col-6">
-											
-										</div>
-										
+									<div class="card-body">
 										<div class="row">
-											
+											<div class="col-6">
+												<div class="form-group">
+													<label for="rankvalue">Spec. Rank</label> <select
+														class="form-control" id="rankvalue" name="rankvalue">
+														<option value="">Select any value</option>
+														<option value="lower">Lower</option>
+														<option value="standard">Standard</option>
+														<option value="advanced">Advanced</option>
+													</select>
+												</div>
+											</div>
+
+											<div class="col-6">
+												<div class="form-group">
+
+													<label class="font-weight-bold">Unit</label>
+
+													<div class="card card-outline card-info mb-0">
+														<div class="card-body p-2">
+
+															<label class="mr-3 mb-2"> <input type="radio"
+																name="qtyUnit" value="nos" checked> <b>Nos.</b>
+															</label> <label class="mr-3 mb-2"> <input type="radio"
+																name="qtyUnit" value="kgs"> <b>Kgs.</b>
+															</label> <label class="mr-3 mb-2"> <input type="radio"
+																name="qtyUnit" value="ltr"> <b>L.</b>
+															</label> <label class="mr-3 mb-2"> <input type="radio"
+																name="qtyUnit" value="mtr"> <b>m.</b>
+															</label> <label class="mr-3 mb-2"> <input type="radio"
+																name="qtyUnit" value="ft"> <b>Ft.</b>
+															</label> <label class="mb-2"> <input type="radio"
+																name="qtyUnit" value="gms"> <b>gm.</b>
+															</label>
+
+														</div>
+													</div>
+
+												</div>
+											</div>
 										</div>
-										
+
+										<div class="row">
+											<div class="col-6">
+												<div class="card">
+													<div class="card-header">
+
+														<h3 class="card-title">
+															Price List data <small>(Vendor)</small>
+														</h3>
+													</div>
+													<div class="card-body">
+														<div class="col-12">
+															<div id="stockField" class="form-group"
+																style="display: none;">
+																<label for="stockvalue">Total Quantity</label>
+																<div class="input-group">
+																	<input type="number" class="form-control"
+																		id="stockvalue" name="stockvalue" min="0"
+																		placeholder="Enter stock value..." maxlength="13"
+																		autocomplete="off" required
+																		style="color: blue; font-size: 15px; font-weight: bold;"
+																		onkeyup="clearunitamt()">
+																	<div class="input-group-prepend">
+																		<span class="input-group-text" id="unitLabel">Nos</span>
+																	</div>
+																</div>
+
+															</div>
+
+														</div>
+														<div class="col-12">
+															<div class="form-group">
+																<label for="nratevalue">MRP <small
+																	class="text-muted"> (Inclu. GST)</small></label>
+																<div class="input-group ">
+																	<input type="number" class="form-control"
+																		id="nratevalue" min="0" name="nratevalue"
+																		placeholder="10000" maxlength="13" autocomplete="off"
+																		title="Enter Rate" onkeyup="chkventotal(this.value)"
+																		required value=""
+																		style="color: green; font-size: 15px; font-weight: bold;">
+																	<div class="input-group-prepend">
+																		<span class="input-group-text">Rs.</span>
+																	</div>
+																</div>
+
+															</div>
+														</div>
+
+														<div class="col-12">
+															<div class="form-group">
+																<label for="ntotamt">Total Amount <small
+																	class="text-muted">(Rs.)</small></label>
+																<div class="input-group ">
+																	<input type="number" class="form-control" id="ntotamt"
+																		min="0" name="ntotamt" placeholder="10000"
+																		maxlength="13" autocomplete="off"
+																		title="Enter Total Amount" readonly value=""
+																		style="color: red; font-size: 15px; font-weight: bold;">
+																	<div class="input-group-prepend">
+																		<span class="input-group-text">Rs.</span>
+																	</div>
+																</div>
+
+															</div>
+														</div>
+
+													</div>
+
+												</div>
+											</div>
+											<div class="col-6">
+												<div class="card">
+													<div class="card-header">
+
+														<h3 class="card-title">
+															Quote. Data<small>(Incharge)</small>
+														</h3>
+													</div>
+
+													<div class="card-body">
+														<div class="col-12">
+															<div class="form-group">
+																<label for="qouteqtyval">Quote. Quantity</label> <input
+																	type="text" id="qouteqtyval" name="qouteqtyval"
+																	class="form-control text-danger font-weight-bold w-100"
+																	style="font-size: 16px;" readonly="readonly" value="">
+																<!-- <div id="oldquantity"></div> -->
+															</div>
+														</div>
+
+														<div class="col-12">
+															<div class="form-group">
+																<label for="qapupri">Approx. Unit Price</label> <input
+																	type="text" id="qapupri" name="qapupri"
+																	class="form-control text-danger font-weight-bold w-100"
+																	style="font-size: 16px;" readonly="readonly" value="">
+																<!-- <div id="oldquantity"></div> -->
+															</div>
+														</div>
+
+														<div class="col-12">
+															<div class="form-group">
+																<label for="qatotamt">Total Amount</label> <input
+																	type="text" id="qatotamt" name="qatotamt"
+																	class="form-control text-danger font-weight-bold w-100"
+																	style="font-size: 16px;" readonly="readonly" value="">
+
+															</div>
+														</div>
+
+													</div>
+												</div>
+											</div>
+										</div>
+
+
+										<div class="row">
+											<div class="col-6"></div>
+
+											<div class="row"></div>
+
+										</div>
 									</div>
 								</div>
 							</div>
+
 						</div>
-					
-					</div>
-					</div>
-					</div>
-					<div class="card-footer justify-content-between">
-						<!-- <button type="button" class="btn btn-default">Close</button> -->
-						<input type="submit" class="btn btn-success ml-8" value="Add"
-							onclick="addpricelistuser()">
 					</div>
 				</div>
-				<!-- </div> -->
-			
+				<div class="card-footer justify-content-between">
+					<!-- <button type="button" class="btn btn-default">Close</button> -->
+					<input type="submit" class="btn btn-success ml-8" value="Add"
+						onclick="addpricelistuser()">
+				</div>
 			</div>
-			
+			<!-- </div> -->
 
-			<%-- <div class="col-7">
+		</div>
+
+
+		<%-- <div class="col-7">
 			<div class="row">
 				<div class="col-12">
 					<div class="card card-info">
@@ -1021,19 +1030,19 @@ table {
 
 		</div>
  --%>
-		</div>
-		<%
-		} else {
+	</div>
+	<%
+	} else {
 
-		HttpSession session1 = request.getSession();
-		session1.removeAttribute("username");
+	HttpSession session1 = request.getSession();
+	session1.removeAttribute("username");
 
-		session1.invalidate();
-		response.sendRedirect(request.getContextPath() + "/index.html");
+	session1.invalidate();
+	response.sendRedirect(request.getContextPath() + "/index.html");
 
-		}
-		%>
-	
+	}
+	%>
+
 </body>
 <script
 	src="<%=request.getContextPath()%>/assets/js/jquery.dataTables.min.js"></script>

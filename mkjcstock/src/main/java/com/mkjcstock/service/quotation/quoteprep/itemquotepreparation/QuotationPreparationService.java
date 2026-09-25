@@ -360,33 +360,19 @@ public class QuotationPreparationService {
     }
     
     public boolean updateFinaliseVendorPriceList(QuotationPreparationBean bean) {
-
         Connection con = null;
-
         try {
-
-            con = db.getconnection();
-
+           con = db.getconnection();
             TransactionManager.begin(con);
-
             boolean status = dao.updateFinaliseVendorPriceList(con, bean);
-
             TransactionManager.commit(con);
-
             log.info("Quote Pricelist updated successfully. QPLID: {}", bean.getQplid());
-
             return status;
-
         } catch (Exception e) {
-
             TransactionManager.rollback(con);
-
             log.error("Error while updating Quote Pricelist. QPLID: {}", bean.getQplid(), e);
-
             return false;
-
         } finally {
-
             TransactionManager.end(con);
             db.closeConnection(con);
         }

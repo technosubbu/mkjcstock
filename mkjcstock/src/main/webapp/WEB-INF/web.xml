@@ -1555,6 +1555,17 @@
     <servlet-name>UpdatQuteGrdTotAmt</servlet-name>
     <url-pattern>/portal/UpdatQuteGrdTotAmt</url-pattern>
   </servlet-mapping>
+  
+  <servlet>
+    <description></description>
+    <display-name>UpdatQuteGrdTotAmtUser</display-name>
+    <servlet-name>UpdatQuteGrdTotAmtUser</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.accounts.quotecompare.UpdatQuteGrdTotAmtUser</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>UpdatQuteGrdTotAmtUser</servlet-name>
+    <url-pattern>/portal/UpdatQuteGrdTotAmtUser</url-pattern>
+  </servlet-mapping>
     
   <servlet>
     <description></description>
@@ -1643,6 +1654,17 @@
     <servlet-name>AddInvoiceFileAttachment</servlet-name>
     <url-pattern>/portal/AddInvoiceFileAttachment</url-pattern>
   </servlet-mapping>
+  
+  <servlet>
+    <description></description>
+    <display-name>AddInvoiceFileAttachmentUser</display-name>
+    <servlet-name>AddInvoiceFileAttachmentUser</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.invoice.invfileattach.AddInvoiceFileAttachmentUser</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>AddInvoiceFileAttachmentUser</servlet-name>
+    <url-pattern>/portal/AddInvoiceFileAttachmentUser</url-pattern>
+  </servlet-mapping>
     
   <servlet>
     <description></description>
@@ -1653,6 +1675,17 @@
   <servlet-mapping>
     <servlet-name>InvoiceFileAttachDetails</servlet-name>
     <url-pattern>/portal/InvoiceFileAttachDetails</url-pattern>
+  </servlet-mapping>
+  
+  <servlet>
+    <description></description>
+    <display-name>InvoiceFileAttachDetailsUser</display-name>
+    <servlet-name>InvoiceFileAttachDetailsUser</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.invoice.invfileget.InvoiceFileAttachDetailsUser</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>InvoiceFileAttachDetailsUser</servlet-name>
+    <url-pattern>/portal/InvoiceFileAttachDetailsUser</url-pattern>
   </servlet-mapping>
     
   <servlet>
@@ -1676,6 +1709,17 @@
     <servlet-name>UpdateVdrInvoiceFile</servlet-name>
     <url-pattern>/portal/UpdateVdrInvoiceFile</url-pattern>
   </servlet-mapping>
+  
+  <servlet>
+    <description></description>
+    <display-name>UpdateVdrInvoiceFileUser</display-name>
+    <servlet-name>UpdateVdrInvoiceFileUser</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.invoice.invfileattach.UpdateVdrInvoiceFileUser</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>UpdateVdrInvoiceFileUser</servlet-name>
+    <url-pattern>/portal/UpdateVdrInvoiceFileUser</url-pattern>
+  </servlet-mapping>
     
    <servlet>
     <description></description>
@@ -1686,6 +1730,17 @@
   <servlet-mapping>
     <servlet-name>DeleteVdrInvoiceFile</servlet-name>
     <url-pattern>/portal/DeleteVdrInvoiceFile</url-pattern>
+  </servlet-mapping>
+  
+  <servlet>
+    <description></description>
+    <display-name>DeleteVdrInvoiceFileUser</display-name>
+    <servlet-name>DeleteVdrInvoiceFileUser</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.invoice.invfileattach.DeleteVdrInvoiceFileUser</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>DeleteVdrInvoiceFileUser</servlet-name>
+    <url-pattern>/portal/DeleteVdrInvoiceFileUser</url-pattern>
   </servlet-mapping>
   
   <servlet>
@@ -1709,7 +1764,18 @@
     <servlet-name>DeleteIndiVdrInvoiceFile</servlet-name>
     <url-pattern>/portal/DeleteIndiVdrInvoiceFile</url-pattern>
   </servlet-mapping>
-    
+  
+  <servlet>
+    <description></description>
+    <display-name>DeleteIndiVdrInvoiceFileUser</display-name>
+    <servlet-name>DeleteIndiVdrInvoiceFileUser</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.invoice.invfileattach.DeleteIndiVdrInvoiceFileUser</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>DeleteIndiVdrInvoiceFileUser</servlet-name>
+    <url-pattern>/portal/DeleteIndiVdrInvoiceFileUser</url-pattern>
+  </servlet-mapping>
+      
   <servlet>
     <description></description>
     <display-name>GetInvGenPrptDetals</display-name>
@@ -1764,6 +1830,17 @@
     <servlet-name>AddInvoiceDetails</servlet-name>
     <url-pattern>/portal/AddInvoiceDetails</url-pattern>
   </servlet-mapping>
+  
+  <servlet>
+    <description></description>
+    <display-name>AddInvoiceDetailsUser</display-name>
+    <servlet-name>AddInvoiceDetailsUser</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.invoice.addinvdetails.AddInvoiceDetailsUser</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>AddInvoiceDetailsUser</servlet-name>
+    <url-pattern>/portal/AddInvoiceDetailsUser</url-pattern>
+  </servlet-mapping>
     
     <servlet>
     <description></description>
@@ -1774,6 +1851,17 @@
   <servlet-mapping>
     <servlet-name>AddItemSpecInvoiceDetails</servlet-name>
     <url-pattern>/portal/AddItemSpecInvoiceDetails</url-pattern>
+  </servlet-mapping>
+  
+  <servlet>
+    <description></description>
+    <display-name>AddItemSpecInvoiceDetailsUser</display-name>
+    <servlet-name>AddItemSpecInvoiceDetailsUser</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.invoice.addinvdetails.AddItemSpecInvoiceDetailsUser</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>AddItemSpecInvoiceDetailsUser</servlet-name>
+    <url-pattern>/portal/AddItemSpecInvoiceDetailsUser</url-pattern>
   </servlet-mapping>
   
   <servlet>
@@ -1789,6 +1877,17 @@
   
   <servlet>
     <description></description>
+    <display-name>AddVdrInvPropertiesUser</display-name>
+    <servlet-name>AddVdrInvPropertiesUser</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.invoice.invfileprop.AddVdrInvPropertiesUser</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>AddVdrInvPropertiesUser</servlet-name>
+    <url-pattern>/portal/AddVdrInvPropertiesUser</url-pattern>
+  </servlet-mapping>
+  
+  <servlet>
+    <description></description>
     <display-name>AddVdrInvSerialNos</display-name>
     <servlet-name>AddVdrInvSerialNos</servlet-name>
     <servlet-class>com.mkjcstock.controller.general.invoice.invfileprop.AddVdrInvSerialNos</servlet-class>
@@ -1800,6 +1899,17 @@
   
   <servlet>
     <description></description>
+    <display-name>AddVdrInvSerialNosUser</display-name>
+    <servlet-name>AddVdrInvSerialNosUser</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.invoice.invfileprop.AddVdrInvSerialNosUser</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>AddVdrInvSerialNosUser</servlet-name>
+    <url-pattern>/portal/AddVdrInvSerialNosUser</url-pattern>
+  </servlet-mapping>
+  
+  <servlet>
+    <description></description>
     <display-name>AddVdrInvoiceInformation</display-name>
     <servlet-name>AddVdrInvoiceInformation</servlet-name>
     <servlet-class>com.mkjcstock.controller.general.invoice.invfileprop.AddVdrInvoiceInformation</servlet-class>
@@ -1807,6 +1917,17 @@
   <servlet-mapping>
     <servlet-name>AddVdrInvoiceInformation</servlet-name>
     <url-pattern>/portal/AddVdrInvoiceInformation</url-pattern>
+  </servlet-mapping>
+  
+  <servlet>
+    <description></description>
+    <display-name>AddVdrInvoiceInformationUser</display-name>
+    <servlet-name>AddVdrInvoiceInformationUser</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.invoice.invfileprop.AddVdrInvoiceInformationUser</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>AddVdrInvoiceInformationUser</servlet-name>
+    <url-pattern>/portal/AddVdrInvoiceInformationUser</url-pattern>
   </servlet-mapping>
     
   <servlet>
@@ -2174,6 +2295,16 @@
   <servlet-mapping>
     <servlet-name>AddVdrInvSpecSerialNos</servlet-name>
     <url-pattern>/portal/AddVdrInvSpecSerialNos</url-pattern>
+  </servlet-mapping>
+  
+  <servlet>
+    <display-name>AddVdrInvSpecSerialNosUser</display-name>
+    <servlet-name>AddVdrInvSpecSerialNosUser</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.invoice.invfileprop.AddVdrInvSpecSerialNosUser</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>AddVdrInvSpecSerialNosUser</servlet-name>
+    <url-pattern>/portal/AddVdrInvSpecSerialNosUser</url-pattern>
   </servlet-mapping>
     
   <servlet>

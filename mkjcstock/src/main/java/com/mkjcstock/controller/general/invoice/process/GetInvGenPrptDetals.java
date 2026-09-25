@@ -20,11 +20,9 @@ import com.mkjcstock.service.general.stocksettings.assignprotoitem.AssignPro2ite
 public class GetInvGenPrptDetals extends HttpServlet {
 	private static final long serialVersionUID = 1L;
 	final static Logger log = LogManager.getLogger(GetInvGenPrptDetals.class);
-
 	public GetInvGenPrptDetals() {
 		super();
 	}
-
 	@Override
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) {
 		try {
@@ -33,14 +31,10 @@ public class GetInvGenPrptDetals extends HttpServlet {
 			log.error(e);
 		}
 	}
-
 	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws IOException {
-
 		String deptid = request.getParameter("depid");
 		String genitemid = request.getParameter("genitemidvalue");
 		String qupreid=request.getParameter("getvqupreid");
-		//System.out.println("this is controller genitem id "+genitemid);
-
 		response.setContentType("application/json");
 		response.setCharacterEncoding("UTF-8");
 		response.setHeader("Cache-Control", "no-cache, no-store, must-revalidate");
@@ -51,17 +45,11 @@ public class GetInvGenPrptDetals extends HttpServlet {
 		bean.setDepid(deptid);
 		bean.setGenitemid(genitemid);
 		bean.setQupreid(qupreid);
-		//System.out.println("selected Generic item value is "+genitemid);
 		AssignPro2itemService service = new AssignPro2itemService();
 		Gson gson = new Gson();
 
 		try {
 			List<PropertiesAssigningtoItemBean> values = service.getIndiGenItemProperties(bean);
-			/*
-			 * for (PropertiesAssigningtoItemBean value : values) {
-			 * System.out.println(value.getPropertyname());
-			 * System.out.println(value.getProsid()); }
-			 */
 			response.getWriter().write(gson.toJson(values));
 			log.info("Returned {} records", values.size());
 		} catch (Exception e) {
@@ -73,22 +61,8 @@ public class GetInvGenPrptDetals extends HttpServlet {
 
 	private static class ErrorResponse {
 		String message;
-
 		ErrorResponse(String message) {
 			this.message = message;
 		}
 	}
 }
-
-/*
- * user click to save var propertyList = [];
- * 
- * $(".propertyValue").each(function () {
- * 
- * propertyList.push({ prosid: $(this).data("prosid"), gitpid:
- * $(this).data("gitpid"), value: $(this).val() });
- * 
- * });
- * 
- * console.log(propertyList);
- */

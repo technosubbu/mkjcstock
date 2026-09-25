@@ -270,7 +270,7 @@ table {
 
 					<div class="card-tools">
 						<div class="col">
-							<button type="reset" id="pricelistprep" class="btn btn-dark ml-2">
+							<button type="reset" id="pricelistprepuser" class="btn btn-dark ml-2">
 								<i class="fa fa-backward" aria-hidden="true"></i> &nbsp; BACK
 							</button>
 						</div>
@@ -331,7 +331,7 @@ table {
 									<div class="col-5">
 										<div class="form-group">
 											<label for="prltgetdept">Departments</label> <select
-												class="form-control getdepquotpricltupld" id="prltgetdept"
+												class="form-control getdepquotpricltuplduser" id="prltgetdept"
 												name="prltgetdept" required>
 												<option value="">Select Any One</option>
 								<%String sessionUser = (String) session.getAttribute("username");

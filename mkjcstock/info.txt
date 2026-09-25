@@ -223,10 +223,9 @@ shapetype VARCHAR(20) NOT NULL,posx DECIMAL(10,2) DEFAULT 0,posy DECIMAL(10,2) D
 width DECIMAL(10,2) DEFAULT 0,height DECIMAL(10,2) DEFAULT 0,rotation DECIMAL(10,2) DEFAULT 0,
 points TEXT,labelx DECIMAL(10,2) DEFAULT 0,labely DECIMAL(10,2) DEFAULT 0,fillcolor VARCHAR(20),
 strokecolor VARCHAR(20),zindex INT DEFAULT 1,status VARCHAR(20) DEFAULT 'active',
-    foreign key(acadid) references academicyear(acadid),foreign key(bloid) references block(bloid),
-    FOREIGN KEY (floid) REFERENCES floor(floid),FOREIGN KEY (romid) REFERENCES room(romid),
-    foreign key (spaceid) references spacesorareas(spaceid));
-
+foreign key (acadid) references academicyear(acadid),foreign key(bloid) references block(bloid),
+foreign key (floid) REFERENCES floor(floid),FOREIGN KEY (romid) REFERENCES room(romid),
+foreign key (spaceid) references spacesorareas(spaceid));
 
 //
 Bus transport

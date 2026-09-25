@@ -15,14 +15,10 @@ import com.google.gson.Gson;
 import com.mkjcstock.bean.general.accounts.vendorprofile.VendorProfileBean;
 import com.mkjcstock.service.general.accounts.vendorprofile.VendorProfileService;
 
-
-
 @WebServlet("/GetIDBasedVendorPersonalDetails")
 public class GetIDBasedVendorPersonalDetails extends HttpServlet {
 	private static final long serialVersionUID = 1L;
-	
-    private static final Logger log = LogManager.getLogger(GetIDBasedVendorPersonalDetails.class); 
-
+	private static final Logger log = LogManager.getLogger(GetIDBasedVendorPersonalDetails.class); 
     public GetIDBasedVendorPersonalDetails() {
         super();
           }
@@ -31,24 +27,21 @@ public class GetIDBasedVendorPersonalDetails extends HttpServlet {
 	{
     	response.setContentType("application/json");
         response.setCharacterEncoding("UTF-8");
-
         VendorProfileService service=new VendorProfileService();
         Gson gson = new Gson(); 
-        
-        try {
-        
-		 String vdrid=request.getParameter("vdrid");
+            try {
+         String vdrid=request.getParameter("vdrid");
 		 VendorProfileBean bbean=new VendorProfileBean();
 	     bbean.setVdrid(vdrid);
 		 List<VendorProfileBean> listvalue = service.getIdBasedVendorDetails(bbean);
-         String jsonOutput = gson.toJson(listvalue); // Convert list to JSON
+         String jsonOutput = gson.toJson(listvalue); 
          response.getWriter().write(jsonOutput);
          log.info("Successfully returned " + listvalue.size() + " stock user as JSON."); // Uncomment if using Log4j
         	}
         catch (Exception e) {
          log.error("Unexpected error fetching stock user for AJAX: " + e.getMessage(), e); // Uncomment if using Log4j
          System.err.println("Unexpected error fetching stock user for AJAX: " + e.getMessage());
-         response.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR); // Set 500 status
+         response.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR); 
          try {
 				response.getWriter().write(gson.toJson("An unexpected error occurred: " + e.getMessage()));
 			} catch (IOException e1) {

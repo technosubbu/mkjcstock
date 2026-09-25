@@ -1002,8 +1002,7 @@ public class QuotationPreparationItemViewDao extends BaseDAO {
         PreparedStatement ps = null;
         try {
             String updateQuery = "UPDATE quotepricelist SET "
-                    + "quotetotamt = ? "
-                    + "WHERE acadid = ? and depid = ? and qureid = ? and vdrid = ?";
+                    + "quotetotamt = ? WHERE acadid = ? and depid = ? and qureid = ? and vdrid = ?";
             ps = con.prepareStatement(updateQuery);
             ps.setString(1, beanValue.getGrandtotalamount());
             ps.setString(2, beanValue.getAcadid());
@@ -1025,8 +1024,7 @@ public class QuotationPreparationItemViewDao extends BaseDAO {
             close(ps);
         }
     }  
-    
-    
+       
     public boolean updateFinaliseVendorPriceList(Connection con,
             QuotationPreparationBean beanValue) {
 
@@ -1038,16 +1036,11 @@ public class QuotationPreparationItemViewDao extends BaseDAO {
         	 String updateRemaningPriceListStatus =
                      "UPDATE quotepricelist SET status = 'not_recommended' WHERE "
                      + "acadid = ? and depid=? and qureid=? ";
-        	
-            String updateRecommendedPriceListStatus =
+        	 String updateRecommendedPriceListStatus =
                     "UPDATE quotepricelist SET status = 'recommended' WHERE "
                     + "acadid = ? and depid=? and qureid=? and vdrid=?";
-        
-
             psPrep = con.prepareStatement(updateRemaningPriceListStatus);
             psProp = con.prepareStatement(updateRecommendedPriceListStatus);
-
-            
 
             // Update remaining price list based on the vendor
    

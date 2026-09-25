@@ -2,9 +2,7 @@
 <%@page import="com.mkjcstock.bean.pricelist.plcomparison.PLComparisonBean"%>
 <%@page import="java.util.Iterator"%>
 <%@page import="java.util.List"%>
-
 <%@ page language="java" contentType="text/html; charset=ISO-8859-1" pageEncoding="ISO-8859-1"%>
-
 <%
 String acadIdParam = (String) request.getAttribute("upacaid");
 String currentAcayear =  "";
@@ -12,8 +10,7 @@ String currentDescription =  "";
 String currentStatus = "";
 String hiddenAcadId =  "";
 PLComparisonBean academicYear = null;
-  
-    if (acadIdParam != null && !acadIdParam.isEmpty()) {
+      if (acadIdParam != null && !acadIdParam.isEmpty()) {
         try {
             String qplfid = acadIdParam;
             QuotePriceListComparisonService quoateService = new QuotePriceListComparisonService();
@@ -80,6 +77,7 @@ PLComparisonBean academicYear = null;
 								style="color: red; font-size: 14px; font-weight: bold; margin-top: 5px; display: none;">
 								Invalid file type! Please select a PDF file only.</div>
 				</div>
+			    
 			    </div>
 			<%
 			}

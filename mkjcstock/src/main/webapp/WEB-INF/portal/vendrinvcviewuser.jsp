@@ -334,7 +334,7 @@ table {
 												class="form-control getvdrinvocdetailsuser" id="prltgetdept"
 												name="prltgetdept" required>
 												<option value="">Select Any One</option>
-												<%String sessionUser = (String) session.getAttribute("username");
+								<%String sessionUser = (String) session.getAttribute("username");
 									if (sessionUser != null && !sessionUser.trim().isEmpty()) {
 									GeneralService depservice = new GeneralService();
 									GeneralBean dbean = depservice.getActiveDepid(sessionUser);

@@ -7,23 +7,18 @@ import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import com.google.gson.Gson;
-
 import com.mkjcstock.bean.invoice.InvoiceSerialNoBean;
 import com.mkjcstock.service.invvdritemspeci.InvVdrItemSpeciService;
-
 @WebServlet("/VendorInvoiceIndiviItemDetails")
 public class VendorInvoiceIndiviItemDetails extends HttpServlet {
 	private static final long serialVersionUID = 1L;
 	private static final Logger log = LogManager.getLogger(VendorInvoiceIndiviItemDetails.class); 
-	
-    public VendorInvoiceIndiviItemDetails() {
+	public VendorInvoiceIndiviItemDetails() {
         super();
           }
-    
     @Override
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) 
 	{
@@ -57,8 +52,8 @@ public class VendorInvoiceIndiviItemDetails extends HttpServlet {
 			} catch (IOException e1) {
 				log.error(e1.getMessage());
 			}
-     }
- }
+        }
+	}
 	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		doHead(request, response);
 	}

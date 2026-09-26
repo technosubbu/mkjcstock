@@ -18,32 +18,23 @@ import com.mkjcstock.service.invvdritemspeci.InvVdrItemSpeciService;
 public class UpdateSingleSpecSerialNumber extends HttpServlet {
     private static final long serialVersionUID = 1L;
     private static final Logger log = LogManager.getLogger(UpdateSingleSpecSerialNumber.class);
-
     public UpdateSingleSpecSerialNumber() {
         super();
     }
-
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response) 
             throws ServletException, IOException {
-        
         InvVdrItemSpeciService invoiceService = new InvVdrItemSpeciService();
         InvoiceSerialNoBean bean = new InvoiceSerialNoBean();
         HttpSession session = request.getSession();
-        
         String invSnIdStr = request.getParameter("invpropsnid");
         String serialNo = request.getParameter("serialno");
-
         log.debug("Controller received serial number update request. Parameters -> INVSNID: {}, SERIALNO: {}", invSnIdStr, serialNo);
-
-        // Configure plain-text responses for AJAX success evaluation
         response.setContentType("text/plain");
         response.setCharacterEncoding("UTF-8");
 
         try {
-            // Bind variables to bean properties
-            
-        	bean.setInvpropsnid(invSnIdStr); // Handled as String inside bean, parsed to Long in DAO
+           	bean.setInvpropsnid(invSnIdStr); // Handled as String inside bean, parsed to Long in DAO
             bean.setSerialno(serialNo);
             
             // Extract logged-in username context from application session

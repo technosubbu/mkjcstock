@@ -19,9 +19,7 @@ import com.mkjcstock.service.quotation.quoteprep.itemquotepreparation.QuotationP
 @WebServlet("/GetQuoteNoBasGenItemDetails")
 public class GetQuoteNoBasGenItemDetails extends HttpServlet {
 	private static final long serialVersionUID = 1L;
-	
-    private static final Logger log = LogManager.getLogger(GetQuoteNoBasGenItemDetails.class); 
-
+	private static final Logger log = LogManager.getLogger(GetQuoteNoBasGenItemDetails.class); 
     public GetQuoteNoBasGenItemDetails() {
         super();
           }
@@ -30,26 +28,22 @@ public class GetQuoteNoBasGenItemDetails extends HttpServlet {
 	{
     	response.setContentType("application/json");
         response.setCharacterEncoding("UTF-8");
-        
         QuotationPreparationService service=new QuotationPreparationService();
         Gson gson = new Gson(); 
-      
         try {
 		String qureid=request.getParameter("getqureid");
-
 		QuotationPreparationBean bbean=new QuotationPreparationBean();
 		bbean.setQureid(qureid);
-		
-		 List<QuotationPreparationBean> listvalue = service.getAllQuotePreparationNumberlist(bbean);
-         String jsonOutput = gson.toJson(listvalue); // Convert list to JSON
-         response.getWriter().write(jsonOutput);
-         log.info("Successfully returned " + listvalue.size() + " generic item details as JSON."); // Uncomment if using Log4j
-        	}
+		List<QuotationPreparationBean> listvalue = service.getAllQuotePreparationNumberlist(bbean);
+        String jsonOutput = gson.toJson(listvalue); // Convert list to JSON
+        response.getWriter().write(jsonOutput);
+        log.info("Successfully returned " + listvalue.size() + " generic item details as JSON."); // Uncomment if using Log4j
+        }
         catch (Exception e) {
          log.error("Unexpected error fetching stock user for AJAX: " + e.getMessage(), e); // Uncomment if using Log4j
          System.err.println("Unexpected error fetching stock user for AJAX: " + e.getMessage());
          response.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR); // Set 500 status
-         try {
+         try{
 				response.getWriter().write(gson.toJson("An unexpected error occurred: " + e.getMessage()));
 			} catch (IOException e1) {
 				log.error(e1.getMessage());

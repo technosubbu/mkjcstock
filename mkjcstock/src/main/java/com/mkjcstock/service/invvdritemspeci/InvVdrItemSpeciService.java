@@ -251,8 +251,7 @@ public List<InvoiceSerialNoBean> getVendorInvoiceFileDetails(InvoiceSerialNoBean
 public List<InvoiceSerialNoBean> getVendorInvoiceItemwiseSerialNoDetails(InvoiceSerialNoBean bb) {
     Connection con = null;
    try {
-	   log.info("InvVdrItemSpeciService : "
-	   		+ "Got Vendor Invoice's Details");
+	   log.info("InvVdrItemSpeciService : Got Vendor Invoice's Details");
 	   if(bb==null) {
 		   throw new IllegalArgumentException("Vendor Invoice Item Serial No.'s details are empty");
 	   }
@@ -270,6 +269,7 @@ public List<InvoiceSerialNoBean> getVendorInvoiceItemwiseSerialNoDetails(Invoice
         db.closeConnection(con);
     }
 }
+
 public List<InvoiceSerialNoBean> getVendorInvoiceItemSpecwiseSerialNoDetails(InvoiceSerialNoBean bb) {
     Connection con = null;
    try {

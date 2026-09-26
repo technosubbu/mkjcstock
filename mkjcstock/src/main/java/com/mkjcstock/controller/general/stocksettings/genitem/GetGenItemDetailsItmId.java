@@ -19,9 +19,7 @@ import com.google.gson.Gson;
 @WebServlet("/GetGenItemDetailsItmId")
 public class GetGenItemDetailsItmId extends HttpServlet {
 	private static final long serialVersionUID = 1L;
-	
-    private static final Logger log = LogManager.getLogger(GetGenItemDetailsItmId.class); 
-
+	private static final Logger log = LogManager.getLogger(GetGenItemDetailsItmId.class); 
     public GetGenItemDetailsItmId() {
         super();
           }
@@ -30,7 +28,6 @@ public class GetGenItemDetailsItmId extends HttpServlet {
 	{
     	response.setContentType("application/json");
         response.setCharacterEncoding("UTF-8");
-
         GenItemSettingsService service=new GenItemSettingsService();
         Gson gson = new Gson(); 
         try {
@@ -41,7 +38,6 @@ public class GetGenItemDetailsItmId extends HttpServlet {
          String jsonOutput = gson.toJson(listvalue); // Convert list to JSON
          response.getWriter().write(jsonOutput);
           log.info("Successfully returned " + listvalue.size() + " stock user as JSON."); // Uncomment if using Log4j
-
      }  catch (Exception e) {
           log.error("Unexpected error fetching stock user for AJAX: " + e.getMessage(), e); // Uncomment if using Log4j
          System.err.println("Unexpected error fetching stock user for AJAX: " + e.getMessage());

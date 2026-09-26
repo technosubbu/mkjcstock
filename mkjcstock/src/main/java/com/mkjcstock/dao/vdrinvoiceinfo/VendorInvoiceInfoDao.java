@@ -765,23 +765,20 @@ public class VendorInvoiceInfoDao extends BaseDAO {
 		PreparedStatement ps = null;
 		ResultSet rs = null;
 		List<InvoiceSerialNoBean> baseClasses = new ArrayList<>();
-
 		StringBuilder sqlBuilder = new StringBuilder("SELECT id.invid, id.qureid, id.genitemid, id.vdrid, id.invfaid, "
 				+ "id.username, id.status, id.createdat, " + "id.rate, id.igst, id.hsnid, id.quantity, id.unit, "
 				+ "id.discount, id.totalamount, id.gstrate, id.gstid, "
 				+ "gi.genitem, gi.photo, vdr.businessname, hd.hsncode, " + "gst.gstid, gst.gstpercentage, "
 				+ "vii.invdate, vii.invqty, vii.grandtotamt, vii.invno, "
-				+ "sn.invsnid, sn.serialno, sn.description AS serial_desc " // Selected fields from serial no table
+				+ "sn.invsnid, sn.serialno, sn.description AS serial_desc " 
 				+ "FROM invoicedetails AS id " + "INNER JOIN genericitem AS gi ON gi.genitemid = id.genitemid "
 				+ "INNER JOIN hsndetails AS hd ON hd.hsnid = id.hsnid "
 				+ "INNER JOIN gstdetails AS gst ON gst.gstid = id.gstid "
 				+ "INNER JOIN vendorprofile AS vdr ON id.vdrid = vdr.vdrid "
 				+ "LEFT JOIN vdrinvinfos AS vii ON vii.qureid = id.qureid "
 				+ "INNER JOIN invitemserialnos AS sn ON sn.qureid = id.qureid AND sn.genitemid = id.genitemid"); 
-
 		List<String> conditions = new ArrayList<>();
 		List<Object> parameters = new ArrayList<>();
-
 		if (bb != null) {
 			if (bb.getAcadid() != null && !bb.getAcadid().isEmpty()) {
 				conditions.add("id.acadid = ?");
@@ -811,16 +808,15 @@ public class VendorInvoiceInfoDao extends BaseDAO {
 				conditions.add("id.genitemid = ?");
 				parameters.add(bb.getGenitemid());
 			}
-		}
-		if (!conditions.isEmpty()) {
-			sqlBuilder.append(" WHERE ").append(String.join(" AND ", conditions));
-		}
-		try {
-			ps = con.prepareStatement(sqlBuilder.toString());
-			for (int i = 0; i < parameters.size(); i++) {
-				ps.setObject(i + 1, parameters.get(i));
 			}
-
+			if (!conditions.isEmpty()) {
+			sqlBuilder.append(" WHERE ").append(String.join(" AND ", conditions));
+			}
+			try {
+				ps = con.prepareStatement(sqlBuilder.toString());
+				for (int i = 0; i < parameters.size(); i++) {
+				ps.setObject(i + 1, parameters.get(i));
+				}
 			rs = ps.executeQuery();
 			while (rs.next()) {
 				InvoiceSerialNoBean currentBb = new InvoiceSerialNoBean();
@@ -835,12 +831,9 @@ public class VendorInvoiceInfoDao extends BaseDAO {
 				currentBb.setItemname(rs.getString("genitem"));
 				currentBb.setItemphoto(rs.getString("photo"));
 				currentBb.setBusinessname(rs.getString("businessname"));
-
-				// Map serial number table elements into bean tracking fields
 				currentBb.setInvsnid(rs.getString("invsnid")); // Serial Primary Key
 				currentBb.setSerialno(rs.getString("serialno")); // Actual Serial String
 				currentBb.setDescription(rs.getString("serial_desc")); // Row Serial Description
-
 				currentBb.setInvdate(rs.getString("invdate"));
 				String datevalue = currentBb.getInvdate();
 				if (datevalue != null) {
@@ -862,10 +855,10 @@ public class VendorInvoiceInfoDao extends BaseDAO {
 				currentBb.setGstid(rs.getString("gstid"));
 				currentBb.setGstpercentage(rs.getString("gstpercentage"));
 				baseClasses.add(currentBb);
-			}
-		} catch (SQLException e) {
-			log.error("Error retrieving invoice serial number details: " + e.getMessage());
-		} finally {
+					}
+					} catch (SQLException e) {
+						log.error("Error retrieving invoice serial number details: " + e.getMessage());
+					} finally {
 			if (rs != null)
 				try {
 					rs.close();

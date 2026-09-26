@@ -12,7 +12,6 @@ import org.apache.logging.log4j.Logger;
 import com.google.gson.Gson;
 import com.mkjcstock.bean.general.accounts.settings.IncomExpendSettingsBean;
 import com.mkjcstock.service.general.accounts.settings.IncExpenSettngsService;
-
 @WebServlet("/GetVdrInvoiceDetails")
 public class GetVdrInvoiceDetails extends HttpServlet {
 	private static final long serialVersionUID = 1L;
@@ -31,24 +30,23 @@ public class GetVdrInvoiceDetails extends HttpServlet {
         String qureid=request.getParameter("getqureid");
 		IncomExpendSettingsBean bbean=new IncomExpendSettingsBean();
 		bbean.setQureid(qureid);
-			
-		 List<IncomExpendSettingsBean> listvalue = service.getVdrInvoiceDetails(bbean);
-         String jsonOutput = gson.toJson(listvalue); 
-         response.getWriter().write(jsonOutput);
-         log.info("Successfully returned " + listvalue.size() + " Invoice details as JSON."); 
+		List<IncomExpendSettingsBean> listvalue = service.getVdrInvoiceDetails(bbean);
+        String jsonOutput = gson.toJson(listvalue); 
+        response.getWriter().write(jsonOutput);
+        log.info("Successfully returned " + listvalue.size() + " Invoice details as JSON."); 
         	}
         catch (Exception e) {
-         log.error("Unexpected error fetching Invoice details for AJAX: " + e.getMessage(), e);
-         System.err.println("Unexpected error fetching Invoice details for AJAX: " + e.getMessage());
-         response.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR); 
-         try {
+        log.error("Unexpected error fetching Invoice details for AJAX: " + e.getMessage(), e);
+        System.err.println("Unexpected error fetching Invoice details for AJAX: " + e.getMessage());
+        response.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR); 
+        try {
 				response.getWriter().write(gson.toJson("An unexpected error occurred: " + e.getMessage()));
 			} catch (IOException e1) {
 				log.error(e1.getMessage());
 			}
-     }
- }
+        }
+	}
 	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		doHead(request, response);
+		}
 	}
-}

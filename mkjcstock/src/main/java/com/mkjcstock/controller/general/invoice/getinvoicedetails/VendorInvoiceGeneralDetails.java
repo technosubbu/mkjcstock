@@ -1,5 +1,4 @@
 package com.mkjcstock.controller.general.invoice.getinvoicedetails;
-
 import java.io.IOException;
 import java.util.List;
 import jakarta.servlet.ServletException;
@@ -10,10 +9,8 @@ import jakarta.servlet.http.HttpServletResponse;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import com.google.gson.Gson;
-
 import com.mkjcstock.bean.invoice.InvoiceSerialNoBean;
 import com.mkjcstock.service.invvdritemspeci.InvVdrItemSpeciService;
-
 @WebServlet("/VendorInvoiceGeneralDetails")
 public class VendorInvoiceGeneralDetails extends HttpServlet {
 	private static final long serialVersionUID = 1L;

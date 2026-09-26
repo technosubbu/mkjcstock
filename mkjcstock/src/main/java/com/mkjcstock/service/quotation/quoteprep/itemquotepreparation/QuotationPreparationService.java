@@ -21,34 +21,23 @@ public class QuotationPreparationService {
 
     // ================= LIST ALL QUOTE PREPARATION =================
     public List<QuotationPreparationBean> getAllQuotePreparationNumberlist(QuotationPreparationBean bb) {
-
         Connection con = null;
-
         try {
             con = db.getconnection();
-
             TransactionManager.begin(con);
-
             List<QuotationPreparationBean> list =
                     dao.getAllQuotePreparationNumberlist(bb);
-
             TransactionManager.commit(con);
-
             return list;
-
         } catch (Exception e) {
-
             TransactionManager.rollback(con);
             return null;
-
         } finally {
-
             TransactionManager.end(con);
             db.closeConnection(con);
         }
     }
-    
-    
+   
     public List<QuotationPreparationBean> getAllQuotePreparationDetaildlist(QuotationPreparationBean bb) {
 
         Connection con = null;

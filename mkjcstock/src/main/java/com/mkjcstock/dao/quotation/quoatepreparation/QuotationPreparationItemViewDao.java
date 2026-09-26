@@ -18,9 +18,7 @@ public class QuotationPreparationItemViewDao extends BaseDAO {
 	final static Logger log = LogManager.getLogger(QuotationPreparationItemViewDao.class);
 	
     public List<QuotationPreparationBean> getAllQuotePreparationNumberlist(QuotationPreparationBean bb) {
-
         List<QuotationPreparationBean> list = new ArrayList<>();
-
         StringBuilder sql = new StringBuilder(
             "SELECT qp.qupre AS quote_prep_id, qp.datevalue AS prep_date, qp.acadid, " +
             "qp.totalquantity AS quantity, qp.unitprice AS unit_price, qp.totalamount AS line_total, " +
@@ -36,47 +34,37 @@ public class QuotationPreparationItemViewDao extends BaseDAO {
             "LEFT JOIN quotationregister qr ON qp.qureid = qr.qureid " +
             "LEFT JOIN quoteprepitemprop qpp ON qp.qupre = qpp.qupre "
         );
-
         List<String> conditions = new ArrayList<>();
         List<Object> params = new ArrayList<>();
-
         boolean hasQuotationFilter = bb != null &&
             ((bb.getQuotationno() != null && !bb.getQuotationno().isEmpty()) ||
              (bb.getQureid() != null && !bb.getQureid().isEmpty()));
-
         // default condition
         if (!hasQuotationFilter) {
             conditions.add("qp.qureid IS NULL");
         }
-
         if (bb != null) {
-
             if (bb.getQupreid() != null && !bb.getQupreid().isEmpty()) {
                 conditions.add("qp.qupre = ?");
                 params.add(bb.getQupreid());
             }
-
             if (bb.getDatevalue() != null && !bb.getDatevalue().isEmpty()) {
                 conditions.add("qp.datevalue = ?");
                 params.add(bb.getDatevalue());
             }
-
             if (bb.getDepid() != null && !bb.getDepid().isEmpty()) {
                 conditions.add("qp.depid = ?");
                 params.add(bb.getDepid());
             }
-
             if (bb.getQuotationno() != null && !bb.getQuotationno().isEmpty()) {
                 conditions.add("qr.quotationno = ?");
                 params.add(bb.getQuotationno());
             }
-
             if (bb.getQureid() != null && !bb.getQureid().isEmpty()) {
                 conditions.add("qr.qureid = ?");
                 params.add(bb.getQureid());
             }
         }
-
         if (!conditions.isEmpty()) {
             sql.append(" WHERE ").append(String.join(" AND ", conditions));
         }

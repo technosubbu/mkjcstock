@@ -19,11 +19,9 @@ import com.mkjcstock.service.invvdritemspeci.InvVdrItemSpeciService;
 public class VendorInvoiceItemPropertyDetails extends HttpServlet {
 	private static final long serialVersionUID = 1L;
 	private static final Logger log = LogManager.getLogger(VendorInvoiceItemPropertyDetails.class); 
-	
-    public VendorInvoiceItemPropertyDetails() {
+	    public VendorInvoiceItemPropertyDetails() {
         super();
           }
-    
     @Override
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) 
 	{
@@ -37,20 +35,17 @@ public class VendorInvoiceItemPropertyDetails extends HttpServlet {
 		String depid=request.getParameter("getdepid");
 		String qupreid=request.getParameter("getqupreid");
 		String genitemid=request.getParameter("getgenitemid");
-		
 		InvoiceSerialNoBean bbean=new InvoiceSerialNoBean();
-		
 		bbean.setQureid(qureid);
 		bbean.setAcadid(acadid);
 		bbean.setDepid(depid);
 		bbean.setQupreid(qupreid);
 		bbean.setGenitemid(genitemid);
-		
 		List<InvoiceSerialNoBean> listvalue = service.getVendorInvoiceItemwisePropertyDetails(bbean);
         String jsonOutput = gson.toJson(listvalue); 
         response.getWriter().write(jsonOutput);
         log.info("Successfully returned " + listvalue.size() + " stock user as JSON."); 
-        }
+        	}
         catch (Exception e) {
         log.error("Unexpected error fetching stock user for AJAX: " + e.getMessage(), e); 
         System.err.println("Unexpected error fetching stock user for AJAX: " + e.getMessage());
@@ -59,10 +54,10 @@ public class VendorInvoiceItemPropertyDetails extends HttpServlet {
 			response.getWriter().write(gson.toJson("An unexpected error occurred: " + e.getMessage()));
 			} catch (IOException e1) {
 				log.error(e1.getMessage());
-			}
-     }
- }
+				}
+        	}
+	}
 	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		doHead(request, response);
-	}
+		}
 }

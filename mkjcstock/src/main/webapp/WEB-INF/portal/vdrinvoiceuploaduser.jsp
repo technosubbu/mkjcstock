@@ -292,7 +292,7 @@ table {
 					<div class="card-tools">
 						<div class="col">
 							<button type="button" class="btn btn-default"
-								onclick="editvdrinvdetails()">
+								onclick="editvdrinvdetailsuser()">
 								<i class="fa fa-id-badge" aria-hidden="true"></i> &nbsp; <b> Edit Invoice</b>
 							</button>
 						</div>
@@ -301,7 +301,7 @@ table {
 					<div class="card-tools">
 						<div class="col">
 							<button type="button" class="btn btn-default"
-								onclick="invoiceexpenditure()">
+								onclick="invoiceexpenditureuser()">
 								<i class="fa fa-id-badge" aria-hidden="true"></i> &nbsp; <b> Expense</b>
 							</button>
 						</div>
@@ -310,7 +310,7 @@ table {
 					<div class="card-tools">
 						<div class="col">
 							<button type="button" class="btn btn-default"
-								onclick="itemmodelphoto()">
+								onclick="itemmodelphotouser()">
 								<i class="fa fa-id-badge" aria-hidden="true"></i> &nbsp; <b> Upload Model Photo</b>
 							</button>
 						</div>
@@ -319,7 +319,7 @@ table {
 					<div class="card-tools">
 						<div class="col">
 							<button type="button" class="btn btn-default"
-								onclick="invoicewarrantdtl()">
+								onclick="invoicewarrantdtluser()">
 								<i class="fa fa-id-badge" aria-hidden="true"></i> &nbsp; <b> Warranty</b>
 							</button>
 						</div>

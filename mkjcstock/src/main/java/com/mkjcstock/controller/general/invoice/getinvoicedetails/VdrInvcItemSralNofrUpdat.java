@@ -7,14 +7,11 @@ import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import com.google.gson.Gson;
-
 import com.mkjcstock.bean.invoice.InvoiceSerialNoBean;
 import com.mkjcstock.service.invvdritemspeci.InvVdrItemSpeciService;
-
 @WebServlet("/VdrInvcItemSralNofrUpdat")
 public class VdrInvcItemSralNofrUpdat extends HttpServlet {
 	private static final long serialVersionUID = 1L;
@@ -36,13 +33,11 @@ public class VdrInvcItemSralNofrUpdat extends HttpServlet {
 		String qupreid=request.getParameter("getqupreid");
 		String genitemid=request.getParameter("getgenitemid");
 		InvoiceSerialNoBean bbean=new InvoiceSerialNoBean();
-		
 		bbean.setQureid(qureid);
 		bbean.setAcadid(acadid);
 		bbean.setDepid(depid);
 		bbean.setQupreid(qupreid);
 		bbean.setGenitemid(genitemid);
-		
 		List<InvoiceSerialNoBean> listvalue = service.getVendorInvoiceItemwiseSerialNoDetlUpdate(bbean);
         String jsonOutput = gson.toJson(listvalue); 
         response.getWriter().write(jsonOutput);

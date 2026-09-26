@@ -18,11 +18,9 @@ import com.mkjcstock.service.invvdritemspeci.InvVdrItemSpeciService;
 public class UpdatInvGenDetails extends HttpServlet {
     private static final long serialVersionUID = 1L;
     private static final Logger log = LogManager.getLogger(UpdatInvGenDetails.class);
-
     public UpdatInvGenDetails() {
         super();
     }
-
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response) 
             throws ServletException, IOException {
@@ -38,20 +36,15 @@ public class UpdatInvGenDetails extends HttpServlet {
         response.setCharacterEncoding("UTF-8");
 
         try {
-           
+   
             bean.setInvid(request.getParameter("invid"));
-                  
             bean.setInvoiceno(request.getParameter("invno"));
             bean.setInvdate(request.getParameter("invdate")); 
             bean.setInvgrdqty(request.getParameter("invqty"));
             bean.setInvgrdtotal(request.getParameter("grandtotamt")); 
-                       
             String currentSessionUser = (String) session.getAttribute("session_username");
             bean.setUsername(currentSessionUser != null ? currentSessionUser : "SYSTEM_MASTER_AJAX");
-
             log.trace("Master parameter arguments successfully bound to bean payload properties.");
-
-           
             boolean updateSuccess = invoiceService.updateVendorInvoiceMasterRecords(bean);
             
             if (updateSuccess) {

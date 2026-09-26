@@ -385,14 +385,15 @@ rotate(
 								</p>
 						</a>
 							<ul class="nav nav-treeview">
-								<li class="nav-item"><a href="#" class="nav-link"> <i
+								<li class="nav-item">
+								<a href="#" class="nav-link"> <i
 										class="fas fa-hand-holding-usd nav-icon"></i>
 										<p>
 											GENERIC ITEM <i class="nav-icon fas fa-angle-left right"></i>
 										</p>
-								</a>
+									</a>
 									<ul class="nav nav-treeview">
-										<li class="nav-item" id="genericitem"><a href="#"
+										<li class="nav-item" id="genericitemuser"><a href="#"
 											class="nav-link"> <i class="far fa-circle nav-icon"></i>
 												<p>ITEM NAME</p>
 										</a></li>
@@ -401,7 +402,6 @@ rotate(
 												class="far fa-circle nav-icon"></i>
 												<p>ITEM DETAILS (properties)</p>
 										</a></li>
-
 									</ul>
 							</ul></li>
 
@@ -478,23 +478,25 @@ rotate(
 								</a></li>
 							</ul></li>
 
-						<li class="nav-item"><a href="#" class="nav-link"
-							style="background: #1e3934; font-weight: bold; color: white;">
+						<li class="nav-item">
+							<a href="#" class="nav-link" style="background: #1e3934; 
+							   font-weight: bold; color: white;">
 								<i class="fas fa-tachometer-alt nav-icon"></i>
 								<p>
 									INVOICE <i class="right fas fa-angle-left"></i>
 								</p>
-						</a>
+							</a>
 							<ul class="nav nav-treeview">
 								<li class="nav-item" id="invoicuploduser"><a href="#"
 									class="nav-link"> <i class="far fa-circle nav-icon"></i>
 										<p>UPLOAD INVOICE</p>
 								</a></li>
-								<li class="nav-item" id="itemcodeupdate"><a href="#"
+								<li class="nav-item" id="itemcodeupdateuser"><a href="#"
 									class="nav-link"> <i class="far fa-circle nav-icon"></i>
 										<p>ADD GENERAL ITEM CODE – DIFFERENT MODELS</p>
-								</a></li>
-								<li class="nav-item" id="itemcodespec"><a href="#"
+								</a>
+								</li>
+								<li class="nav-item" id="itemcodespecuser"><a href="#"
 									class="nav-link"> <i class="far fa-circle nav-icon"></i>
 										<p>ADD GENERAL ITEM SPEC. CODE - DIFFERENT MODELS</p>
 								</a></li>
@@ -504,11 +506,11 @@ rotate(
 										<p>
 											REPORT <i class="nav-icon fas fa-angle-left right"></i>
 										</p>
-								</a>
+									</a>
 
 									<ul class="nav nav-treeview">
 										<!-- Invoice Report -->
-										<li class="nav-item" id="invoicereport"><a href="#"
+										<li class="nav-item" id="invoicereportuser"><a href="#"
 											class="nav-link"> <i class="far fa-circle nav-icon"></i>
 												<p>Invoice Summary</p>
 										</a></li>

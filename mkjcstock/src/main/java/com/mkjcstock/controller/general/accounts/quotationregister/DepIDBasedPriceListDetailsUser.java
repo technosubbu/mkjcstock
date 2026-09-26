@@ -14,8 +14,6 @@ import org.apache.logging.log4j.Logger;
 import com.google.gson.Gson;
 import com.mkjcstock.bean.pricelist.plcomparison.PLComparisonBean;
 import com.mkjcstock.service.pricelistcomparison.QuotePriceListComparisonService;
-
-
 @WebServlet("/DepIDBasedPriceListDetailsUser")
 public class DepIDBasedPriceListDetailsUser extends HttpServlet {
 	private static final long serialVersionUID = 1L;
@@ -38,16 +36,16 @@ public class DepIDBasedPriceListDetailsUser extends HttpServlet {
 		bbean.setDepid(getdepid);
 		bbean.setAcadid(getacadeid);
 		bbean.setQuotationstatus(status);
-		 List<PLComparisonBean> listvalue = service.getPriceListbasedQuoteNumber(bbean);
-         String jsonOutput = gson.toJson(listvalue); // Convert list to JSON
-         response.getWriter().write(jsonOutput);
-         log.info("Successfully returned " + listvalue.size() + " stock user as JSON."); 
-        	}
+		List<PLComparisonBean> listvalue = service.getPriceListbasedQuoteNumber(bbean);
+        String jsonOutput = gson.toJson(listvalue); // Convert list to JSON
+        response.getWriter().write(jsonOutput);
+        log.info("Successfully returned " + listvalue.size() + " stock user as JSON."); 
+        }
         catch (Exception e) {
-         log.error("Unexpected error fetching stock user for AJAX: " + e.getMessage(), e); 
-         System.err.println("Unexpected error fetching stock user for AJAX: " + e.getMessage());
-         response.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR); // Set 500 status
-         try {
+        log.error("Unexpected error fetching stock user for AJAX: " + e.getMessage(), e); 
+        System.err.println("Unexpected error fetching stock user for AJAX: " + e.getMessage());
+        response.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR); // Set 500 status
+        try {
 				response.getWriter().write(gson.toJson("An unexpected error occurred: " + e.getMessage()));
 			} catch (IOException e1) {
 				log.error(e1.getMessage());

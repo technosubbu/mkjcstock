@@ -622,6 +622,17 @@
   
   <servlet>
     <description></description>
+    <display-name>AddGenericItemProfilesSettingsUser</display-name>
+    <servlet-name>AddGenericItemProfilesSettingsUser</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.stocksettings.genitem.AddGenericItemProfilesSettingsUser</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>AddGenericItemProfilesSettingsUser</servlet-name>
+    <url-pattern>/portal/AddGenericItemProfilesSettingsUser</url-pattern>
+  </servlet-mapping>
+  
+  <servlet>
+    <description></description>
     <display-name>UpdateStockUserPhoto</display-name>
     <servlet-name>UpdateStockUserPhoto</servlet-name>
     <servlet-class>com.mkjcstock.controller.general.stocksettings.userprofiles.UpdateStockUserPhoto</servlet-class>
@@ -1268,6 +1279,17 @@
   <servlet-mapping>
     <servlet-name>GetQuoteNoBasGenItemDetails</servlet-name>
     <url-pattern>/portal/GetQuoteNoBasGenItemDetails</url-pattern>
+  </servlet-mapping>
+  
+  <servlet>
+    <description></description>
+    <display-name>GetQuoteNoBasGenItemDetailsUser</display-name>
+    <servlet-name>GetQuoteNoBasGenItemDetailsUser</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.accounts.quoteprep.GetQuoteNoBasGenItemDetailsUser</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>GetQuoteNoBasGenItemDetailsUser</servlet-name>
+    <url-pattern>/portal/GetQuoteNoBasGenItemDetailsUser</url-pattern>
   </servlet-mapping>
       
    <servlet>
@@ -1951,8 +1973,7 @@
     <servlet-name>VendorInvoiceItemSerialNoDetails</servlet-name>
     <url-pattern>/portal/VendorInvoiceItemSerialNoDetails</url-pattern>
   </servlet-mapping>
-  
-  
+    
   <servlet>
     <description></description>
     <display-name>VendorInvoiceItemSpecSerialNoDetails</display-name>
@@ -2043,6 +2064,17 @@
     
   <servlet>
     <description></description>
+    <display-name>UpdatGenItemInvDetlUser</display-name>
+    <servlet-name>UpdatGenItemInvDetlUser</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.invoice.getinvoicedetails.UpdatGenItemInvDetlUser</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>UpdatGenItemInvDetlUser</servlet-name>
+    <url-pattern>/portal/UpdatGenItemInvDetlUser</url-pattern>
+  </servlet-mapping>
+    
+  <servlet>
+    <description></description>
     <display-name>UpdatGenItemInvPropValue</display-name>
     <servlet-name>UpdatGenItemInvPropValue</servlet-name>
     <servlet-class>com.mkjcstock.controller.general.invoice.getinvoicedetails.UpdatGenItemInvPropValue</servlet-class>
@@ -2098,6 +2130,17 @@
   
   <servlet>
     <description></description>
+    <display-name>DeleteInvDetlInformationsUser</display-name>
+    <servlet-name>DeleteInvDetlInformationsUser</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.invoice.getinvoicedetails.DeleteInvDetlInformationsUser</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>DeleteInvDetlInformationsUser</servlet-name>
+    <url-pattern>/portal/DeleteInvDetlInformationsUser</url-pattern>
+  </servlet-mapping>
+  
+  <servlet>
+    <description></description>
     <display-name>AddIncomExpensDetals</display-name>
     <servlet-name>AddIncomExpensDetals</servlet-name>
     <servlet-class>com.mkjcstock.controller.general.accounts.settings.AddIncomExpensDetals</servlet-class>
@@ -2148,6 +2191,16 @@
   </servlet-mapping>
   
   <servlet>
+    <display-name>AddInvoiceExpenseDetalsUser</display-name>
+    <servlet-name>AddInvoiceExpenseDetalsUser</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.invoice.invexpense.AddInvoiceExpenseDetalsUser</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>AddInvoiceExpenseDetalsUser</servlet-name>
+    <url-pattern>/portal/AddInvoiceExpenseDetalsUser</url-pattern>
+  </servlet-mapping>
+  
+  <servlet>
     <display-name>QuoteBasedInvoiceExpenseDetails</display-name>
     <servlet-name>QuoteBasedInvoiceExpenseDetails</servlet-name>
     <servlet-class>com.mkjcstock.controller.general.invoice.invexpense.QuoteBasedInvoiceExpenseDetails</servlet-class>
@@ -2175,6 +2228,16 @@
   <servlet-mapping>
     <servlet-name>DelInvExpenseDetails</servlet-name>
     <url-pattern>/portal/DelInvExpenseDetails</url-pattern>
+  </servlet-mapping>
+  
+  <servlet>
+    <display-name>DelInvExpenseDetailsUser</display-name>
+    <servlet-name>DelInvExpenseDetailsUser</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.invoice.invexpense.DelInvExpenseDetailsUser</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>DelInvExpenseDetailsUser</servlet-name>
+    <url-pattern>/portal/DelInvExpenseDetailsUser</url-pattern>
   </servlet-mapping>
   
   <servlet>
@@ -2236,6 +2299,16 @@
     <servlet-name>AddWarrantyDetails</servlet-name>
     <url-pattern>/portal/AddWarrantyDetails</url-pattern>
   </servlet-mapping>
+  
+  <servlet>
+    <display-name>AddWarrantyDetailsUser</display-name>
+    <servlet-name>AddWarrantyDetailsUser</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.invoice.warrantyterm.AddWarrantyDetailsUser</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>AddWarrantyDetailsUser</servlet-name>
+    <url-pattern>/portal/AddWarrantyDetailsUser</url-pattern>
+  </servlet-mapping>
        
   <servlet>
     <display-name>GetQuotWarntyInfo</display-name>
@@ -2255,6 +2328,16 @@
   <servlet-mapping>
     <servlet-name>DeleteGenItemWarInfos</servlet-name>
     <url-pattern>/portal/DeleteGenItemWarInfos</url-pattern>
+  </servlet-mapping>
+    
+  <servlet>
+    <display-name>DeleteGenItemWarInfosUser</display-name>
+    <servlet-name>DeleteGenItemWarInfosUser</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.invoice.warrantyterm.DeleteGenItemWarInfosUser</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>DeleteGenItemWarInfosUser</servlet-name>
+    <url-pattern>/portal/DeleteGenItemWarInfosUser</url-pattern>
   </servlet-mapping>
     
   <servlet>
@@ -2316,6 +2399,16 @@
     <servlet-name>UpdatInvoiceGenItemSpecDetls</servlet-name>
     <url-pattern>/portal/UpdatInvoiceGenItemSpecDetls</url-pattern>
   </servlet-mapping>
+  
+  <servlet>
+    <display-name>UpdatInvoiceGenItemSpecDetlsUser</display-name>
+    <servlet-name>UpdatInvoiceGenItemSpecDetlsUser</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.invoice.getinvoicedetails.UpdatInvoiceGenItemSpecDetlsUser</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>UpdatInvoiceGenItemSpecDetlsUser</servlet-name>
+    <url-pattern>/portal/UpdatInvoiceGenItemSpecDetlsUser</url-pattern>
+  </servlet-mapping>
        
   <servlet>
     <display-name>AddGenItemSpecPhotoUpload</display-name>
@@ -2325,6 +2418,16 @@
   <servlet-mapping>
     <servlet-name>AddGenItemSpecPhotoUpload</servlet-name>
     <url-pattern>/portal/AddGenItemSpecPhotoUpload</url-pattern>
+  </servlet-mapping>
+  
+  <servlet>
+    <display-name>AddGenItemSpecPhotoUploadUser</display-name>
+    <servlet-name>AddGenItemSpecPhotoUploadUser</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.invoice.genitemmodelimgupload.AddGenItemSpecPhotoUploadUser</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>AddGenItemSpecPhotoUploadUser</servlet-name>
+    <url-pattern>/portal/AddGenItemSpecPhotoUploadUser</url-pattern>
   </servlet-mapping>
   
   <servlet>
@@ -2444,6 +2547,17 @@
   <servlet-mapping>
     <servlet-name>DeleteGenItemCode</servlet-name>
     <url-pattern>/portal/DeleteGenItemCode</url-pattern>
+  </servlet-mapping> 
+  
+  <servlet>
+    <description></description>
+    <display-name>DeleteGenItemCodeUser</display-name>
+    <servlet-name>DeleteGenItemCodeUser</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.stocksettings.genitem.DeleteGenItemCodeUser</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>DeleteGenItemCodeUser</servlet-name>
+    <url-pattern>/portal/DeleteGenItemCodeUser</url-pattern>
   </servlet-mapping> 
     
   <servlet>

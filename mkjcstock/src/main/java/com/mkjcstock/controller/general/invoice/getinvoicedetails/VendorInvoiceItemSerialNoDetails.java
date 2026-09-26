@@ -25,33 +25,28 @@ public class VendorInvoiceItemSerialNoDetails extends HttpServlet {
 	{
     	response.setContentType("application/json");
         response.setCharacterEncoding("UTF-8");
-
         InvVdrItemSpeciService service=new InvVdrItemSpeciService();
         Gson gson = new Gson(); 
-        
         try {
-                
-		String qureid=request.getParameter("getqureid");
-				
+        String qureid=request.getParameter("getqureid");
 		InvoiceSerialNoBean bbean=new InvoiceSerialNoBean();
 		bbean.setQureid(qureid);
-				
-		 List<InvoiceSerialNoBean> listvalue = service.getVendorInvoiceItemwiseSerialNoDetails(bbean);
-         String jsonOutput = gson.toJson(listvalue); // Convert list to JSON
-         response.getWriter().write(jsonOutput);
-         log.info("Successfully returned " + listvalue.size() + " stock user as JSON."); // Uncomment if using Log4j
+		List<InvoiceSerialNoBean> listvalue = service.getVendorInvoiceItemwiseSerialNoDetails(bbean);
+        String jsonOutput = gson.toJson(listvalue); // Convert list to JSON
+        response.getWriter().write(jsonOutput);
+        log.info("Successfully returned " + listvalue.size() + " stock user as JSON."); // Uncomment if using Log4j
         	}
         catch (Exception e) {
-         log.error("Unexpected error fetching stock user for AJAX: " + e.getMessage(), e); // Uncomment if using Log4j
-         System.err.println("Unexpected error fetching stock user for AJAX: " + e.getMessage());
-         response.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR); // Set 500 status
-         try {
+        log.error("Unexpected error fetching stock user for AJAX: " + e.getMessage(), e); // Uncomment if using Log4j
+        System.err.println("Unexpected error fetching stock user for AJAX: " + e.getMessage());
+        response.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR); // Set 500 status
+        try {
 				response.getWriter().write(gson.toJson("An unexpected error occurred: " + e.getMessage()));
 			} catch (IOException e1) {
 				log.error(e1.getMessage());
 			}
-     }
- }
+        }
+	}
 	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		doHead(request, response);
 	}

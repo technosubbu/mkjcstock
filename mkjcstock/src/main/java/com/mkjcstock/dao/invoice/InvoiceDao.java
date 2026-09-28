@@ -843,13 +843,10 @@ public InvoiceBean getProsIdDetails(Connection con, InvoiceBean bb) {
 				+ "INNER JOIN academicyear AS a ON a.acadid = id.acadid "
 				+ "INNER JOIN departmenttype AS dt ON dt.depid = id.depid "
 				+ "LEFT JOIN stockuserprofiles AS sup ON sup.username = vi.username "
-				+ "left join invfileattach as ifa on ifa.qureid=qr.qureid ");
-
+				+ "left join invfileattach as ifa on ifa.qureid=qr.qureid");
 		List<String> conditions = new ArrayList<>();
 		List<Object> parameters = new ArrayList<>();
-
 		if (bb != null) {
-
 			if (bb.getAcadid() != null && !bb.getAcadid().isEmpty()) {
 				conditions.add("id.acadid = ?");
 				parameters.add(bb.getAcadid());
@@ -913,7 +910,6 @@ public InvoiceBean getProsIdDetails(Connection con, InvoiceBean bb) {
 				currentBb.setDescription(rs.getString("vi_description"));
 				currentBb.setStatus(rs.getString("vi_status"));
 				currentBb.setCreatedat(rs.getString("vi_createdat"));
-
 				// invoicedetails
 				currentBb.setGenitemid(rs.getString("genitemid"));
 				currentBb.setVdrid(rs.getString("vdrid"));
@@ -927,7 +923,6 @@ public InvoiceBean getProsIdDetails(Connection con, InvoiceBean bb) {
 				currentBb.setDiscount(rs.getString("discount"));
 				currentBb.setTotalamount(rs.getString("totalamount"));
 				currentBb.setGstrate(rs.getString("gstrate"));
-
 				// vendorprofile
 				currentBb.setBuilogo(rs.getString("builogo"));
 				currentBb.setBusinessname(rs.getString("businessname"));
@@ -939,7 +934,161 @@ public InvoiceBean getProsIdDetails(Connection con, InvoiceBean bb) {
 				currentBb.setContactno(rs.getString("contactno"));
 				currentBb.setContactperson(rs.getString("contactperson"));
 				currentBb.setContperconta(rs.getString("contperconta"));
+				// quotationregister
+				currentBb.setQuotationno(rs.getString("quotationno"));
+				currentBb.setQuotationfilename(rs.getString("quotationfilename"));
+				currentBb.setQuotationdate(rs.getString("quotationdate"));
+				String quotedate=currentBb.getQuotationdate();
+				String getquotedate=DateConverter.convertDateFormat(quotedate);
+				currentBb.setQuotationdate(getquotedate);
+				currentBb.setQuotationtotalamount(rs.getString("quotationtotalamount"));
 
+				// academicyear
+				currentBb.setAcadid(rs.getString("acadid"));
+				currentBb.setAcademicyear(rs.getString("academicyear"));
+
+				// departmenttype
+				currentBb.setDepid(rs.getString("depid"));
+				currentBb.setDepcode(rs.getString("depcode"));
+				currentBb.setDepartmenttype(rs.getString("departmentname"));
+
+				// stockuserprofiles
+				currentBb.setUserid(rs.getString("userid"));
+				currentBb.setStaffname(rs.getString("staffname"));
+				currentBb.setUsertype(rs.getString("usertype"));
+				currentBb.setUserphoto(rs.getString("userphoto"));
+				currentBb.setUseremailid(rs.getString("useremailid"));
+				currentBb.setMkjcinvoiceno(rs.getString("mkjcinvoiceno"));
+				baseClasses.add(currentBb);
+			}
+		} catch (SQLException e) {
+			log.error("Error retrieving vendor invoice details: "
+					+ e.getMessage());
+		} finally {
+			close(rs);
+			close(ps);
+		}
+		return baseClasses;
+	}
+	
+	public List<InvoiceBean> getVendorInvoiceDetailsUser(Connection con, InvoiceBean bb) {
+		PreparedStatement ps = null;
+		ResultSet rs = null;
+		List<InvoiceBean> baseClasses = new ArrayList<>();
+		StringBuilder sqlBuilder = new StringBuilder(
+				"SELECT vi.vdrinvid AS vdrinvid,vi.invid AS vi_invid, vi.qureid AS vi_qureid,vi.invno AS invno, "
+				+ "vi.invdate AS invdate,vi.invqty AS invqty,vi.grandtotamt AS grandtotamt, "
+				+ "vi.username AS vi_username, vi.description AS vi_description, vi.status AS vi_status, "
+				+ "vi.createdat AS vi_createdat, id.invid AS invid, id.acadid AS id_acadid, "
+				+ "id.depid AS id_depid,id.qureid AS id_qureid,id.genitemid AS genitemid,id.vdrid AS vdrid, "
+				+ "id.invfaid AS invfaid,id.gstid AS gstid,id.igst AS igst,id.rate AS rate, "
+				+ "id.hsnid AS hsnid,id.quantity AS quantity,id.unit AS unit,id.discount AS discount, "
+				+ "id.totalamount AS totalamount,id.gstrate AS gstrate,id.username AS id_username, "
+				+ "id.description AS id_description,id.status AS id_status,id.createdat AS id_createdat, "
+				+ "vp.builogo AS builogo, vp.businessname AS businessname,vp.ownername AS ownername, "
+				+ "vp.address AS address,vp.emailid AS emailid, vp.gstno AS gstno, vp.pancard AS pancard, "
+				+ "vp.contactno AS contactno,vp.contactperson AS contactperson,vp.contperconta AS contperconta, "
+				+ "qr.quotationno AS quotationno,qr.filename AS quotationfilename,qr.datevalue AS quotationdate, "
+				+ "qr.totalamount AS quotationtotalamount,a.acadid AS acadid,a.academicyear AS academicyear, "
+				+ "dt.depid AS depid,dt.depcode AS depcode, dt.departmentname AS departmentname, "
+				+ "sup.userid AS userid,sup.staffname AS staffname,sup.type AS usertype,sup.photo AS userphoto, "
+				+ "sup.emailid AS useremailid,sup.username AS username,ifa.invoiceno as mkjcinvoiceno from vdrinvinfos AS vi "
+				+ "INNER JOIN invoicedetails AS id ON id.invid = vi.invid "
+				+ "INNER JOIN vendorprofile AS vp ON vp.vdrid = id.vdrid "
+				+ "INNER JOIN quotationregister AS qr ON qr.qureid = vi.qureid "
+				+ "INNER JOIN academicyear AS a ON a.acadid = id.acadid "
+				+ "INNER JOIN departmenttype AS dt ON dt.depid = id.depid "
+				+ "LEFT JOIN stockuserprofiles AS sup ON sup.username = vi.username "
+				+ "left join invfileattach as ifa on ifa.qureid=qr.qureid");
+		List<String> conditions = new ArrayList<>();
+		List<Object> parameters = new ArrayList<>();
+		if (bb != null) {
+			if (bb.getAcadid() != null && !bb.getAcadid().isEmpty()) {
+				conditions.add("id.acadid = ?");
+				parameters.add(bb.getAcadid());
+			}
+			if (bb.getDepid() != null && !bb.getDepid().isEmpty()) {
+				conditions.add("id.depid = ?");
+				parameters.add(bb.getDepid());
+			}
+			if (bb.getQureid() != null && !bb.getQureid().isEmpty()) {
+				conditions.add("vi.qureid = ?");
+				parameters.add(bb.getQureid());
+			}
+			if (bb.getVdrid() != null && !bb.getVdrid().isEmpty()) {
+				conditions.add("id.vdrid = ?");
+				parameters.add(bb.getVdrid());
+			}
+			if (bb.getInvid() != null && !bb.getInvid().isEmpty()) {
+				conditions.add("vi.invid = ?");
+				parameters.add(bb.getInvid());
+			}
+			if (bb.getInvoiceno() != null && !bb.getInvoiceno().isEmpty()) {
+				conditions.add("vi.invno = ?");
+				parameters.add(bb.getInvoiceno());
+			}
+			if (bb.getUsername() != null && !bb.getUsername().isEmpty()) {
+				conditions.add("vi.username = ?");
+				parameters.add(bb.getUsername());
+			}
+			if (bb.getStartdate() != null && !bb.getStartdate().trim().isEmpty()
+			        && bb.getEnddate() != null && !bb.getEnddate().trim().isEmpty()) {
+			    conditions.add("vi.invdate BETWEEN ? AND ?");
+			    parameters.add(bb.getStartdate());
+			    parameters.add(bb.getEnddate());
+			}
+		}
+		if (!conditions.isEmpty()) {
+			sqlBuilder.append(" WHERE ")
+					  .append(String.join(" AND ", conditions));
+		}
+		sqlBuilder.append(" ORDER BY vi.vdrinvid DESC ");
+		try {
+			ps = con.prepareStatement(sqlBuilder.toString());
+			for (int i = 0; i < parameters.size(); i++) {
+				ps.setObject(i + 1, parameters.get(i));
+			}
+			rs = ps.executeQuery();
+			while (rs.next()) {
+				InvoiceBean currentBb = new InvoiceBean();
+				currentBb.setVdrinvid(rs.getString("vdrinvid"));
+				currentBb.setInvid(rs.getString("vi_invid"));
+				currentBb.setQureid(rs.getString("vi_qureid"));
+				currentBb.setInvoiceno(rs.getString("invno"));
+				currentBb.setInvoicedate(rs.getString("invdate"));
+				String getdate=currentBb.getInvoicedate();
+				String outputdate=DateConverter.convertDateFormat(getdate);
+				currentBb.setInvoicedate(outputdate);
+				currentBb.setInvqty(rs.getString("invqty"));
+				currentBb.setGrdtotalamt(rs.getString("grandtotamt"));
+				currentBb.setUsername(rs.getString("vi_username"));
+				currentBb.setDescription(rs.getString("vi_description"));
+				currentBb.setStatus(rs.getString("vi_status"));
+				currentBb.setCreatedat(rs.getString("vi_createdat"));
+				// invoicedetails
+				currentBb.setGenitemid(rs.getString("genitemid"));
+				currentBb.setVdrid(rs.getString("vdrid"));
+				currentBb.setInvfaid(rs.getString("invfaid"));
+				currentBb.setGstid(rs.getString("gstid"));
+				currentBb.setIgst(rs.getString("igst"));
+				currentBb.setRate(rs.getString("rate"));
+				currentBb.setHsnid(rs.getString("hsnid"));
+				currentBb.setQuantity(rs.getString("quantity"));
+				currentBb.setUnit(rs.getString("unit"));
+				currentBb.setDiscount(rs.getString("discount"));
+				currentBb.setTotalamount(rs.getString("totalamount"));
+				currentBb.setGstrate(rs.getString("gstrate"));
+				// vendorprofile
+				currentBb.setBuilogo(rs.getString("builogo"));
+				currentBb.setBusinessname(rs.getString("businessname"));
+				currentBb.setOwnername(rs.getString("ownername"));
+				currentBb.setAddress(rs.getString("address"));
+				currentBb.setEmailid(rs.getString("emailid"));
+				currentBb.setGstno(rs.getString("gstno"));
+				currentBb.setPancard(rs.getString("pancard"));
+				currentBb.setContactno(rs.getString("contactno"));
+				currentBb.setContactperson(rs.getString("contactperson"));
+				currentBb.setContperconta(rs.getString("contperconta"));
 				// quotationregister
 				currentBb.setQuotationno(rs.getString("quotationno"));
 				currentBb.setQuotationfilename(rs.getString("quotationfilename"));

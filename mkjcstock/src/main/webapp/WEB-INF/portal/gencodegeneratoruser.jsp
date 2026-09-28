@@ -159,7 +159,7 @@ if (getdelmessage !=null) {
 			<button type="reset" id="genericitemuser" class="btn btn-dark ml-2"> 
                     <i class="fa fa-backward" aria-hidden="true"></i> &nbsp; BACK
                   </button>
-			<button type="button" class="btn btn-primary ml-8" id="normalSetBtn" onclick="addgenitemcode()">Add Code</button> 
+			<button type="button" class="btn btn-primary ml-8" id="normalSetBtn" onclick="addgenitemcodeuser()">Add Code</button> 
 			
 			</div>
 		</div>

@@ -446,9 +446,7 @@ table {
 									<b>Attachment</b>
 								</div>
 								<div class="card-body">
-
 									<div class="row">
-
 										<div class="col-6">
 											<div class="form-group p-0 ginvno">
 												<label for="ginvno">Invoice Number (MKJC)</label> <input
@@ -461,18 +459,15 @@ table {
 											<div class="form-group">
 												<label for="qattachment">Attachment (PDF Only)<span>**</span></label>
 												<div class="input-group">
-
 													<input type="file" class="form-control pdf-only-input"
 														id="qattachment" name="qattachment" accept=".pdf" required>
 												</div>
-
 											</div>
 										</div>
 									</div>
 								</div>
 							</div>
 						</div>
-
 						<div class="col-6">
 							<div class="card card-info">
 								<div class="card-header">

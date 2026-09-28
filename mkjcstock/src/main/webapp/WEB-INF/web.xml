@@ -2359,6 +2359,16 @@
     <servlet-name>InvoiceReportExcel</servlet-name>
     <url-pattern>/portal/InvoiceReportExcel</url-pattern>
   </servlet-mapping>
+  
+  <servlet>
+    <display-name>InvoiceReportExcelUser</display-name>
+    <servlet-name>InvoiceReportExcelUser</servlet-name>
+    <servlet-class>com.mkjcstock.export.excel.invoice.InvoiceReportExcelUser</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>InvoiceReportExcelUser</servlet-name>
+    <url-pattern>/portal/InvoiceReportExcelUser</url-pattern>
+  </servlet-mapping>
         
   <servlet>
     <display-name>DateWiseInvoiceReportExcel</display-name>
@@ -2536,6 +2546,17 @@
   <servlet-mapping>
     <servlet-name>AddGenitemCode</servlet-name>
     <url-pattern>/portal/AddGenitemCode</url-pattern>
+  </servlet-mapping> 
+  
+   <servlet>
+    <description></description>
+    <display-name>AddGenitemCodeUser</display-name>
+    <servlet-name>AddGenitemCodeUser</servlet-name>
+    <servlet-class>com.mkjcstock.controller.general.stocksettings.genitem.AddGenitemCodeUser</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>AddGenitemCodeUser</servlet-name>
+    <url-pattern>/portal/AddGenitemCodeUser</url-pattern>
   </servlet-mapping> 
     
   <servlet>

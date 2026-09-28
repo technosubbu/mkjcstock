@@ -546,35 +546,29 @@ rotate(
     </a>
 
     <ul class="nav nav-treeview">
-
         <li class="nav-item" id="invoicuplod">
             <a href="#" class="nav-link">
                 <i class="far fa-circle nav-icon"></i>
                 <p>UPLOAD INVOICE</p>
             </a>
         </li>
-        
         <li class="nav-item" id="itemcodeupdate">
             <a href="#" class="nav-link">
                 <i class="far fa-circle nav-icon"></i>
                 <p>ADD GENERAL ITEM CODE – DIFFERENT MODELS </p>
             </a>
         </li>
-        
         <li class="nav-item" id="itemcodespec">
             <a href="#" class="nav-link">
                 <i class="far fa-circle nav-icon"></i>
                 <p>ADD GENERAL ITEM SPEC. CODE - DIFFERENT MODELS</p>
             </a>
         </li>
-
-        <!-- REPORT -->
         <li class="nav-item">
             <a href="#" class="nav-link"
                style="background: #557a95; font-weight: bold; color: #F5F5F5;">
                 <i class="fas fa-hand-holding-usd nav-icon"></i>
-                <p>
-                    REPORT
+                <p>REPORT
                     <i class="nav-icon fas fa-angle-left right"></i>
                 </p>
             </a>
@@ -587,7 +581,6 @@ rotate(
                         <p>Invoice Summary</p>
                     </a>
                 </li>
-
                 <!-- Site Settings -->
                 <li class="nav-item" id="datewiseinvoicereport">
                     <a href="#" class="nav-link">
@@ -603,6 +596,25 @@ rotate(
 <li class="nav-item">
     <a href="#" class="nav-link"
        style="background: #1e3934; font-weight: bold; color: white;">
+        <i class="fas fa-tachometer-alt nav-icon"></i>
+        <p>
+            QUALITY CHECK <i class="right fas fa-angle-left"></i>
+        </p>
+    </a>
+
+    <ul class="nav nav-treeview">
+        <li class="nav-item" id="applyqc">
+            <a href="#" class="nav-link">
+                <i class="far fa-circle nav-icon"></i>
+                <p>APPLY QUALITY CHECK</p>
+            </a>
+        </li>
+    </ul>
+</li>
+
+<li class="nav-item">
+    <a href="#" class="nav-link"
+       style="background: #5b8c84; font-weight: bold; color: white;">
         <i class="fas fa-tachometer-alt nav-icon"></i>
         <p>
             CALENDAR <i class="right fas fa-angle-left"></i>
@@ -643,7 +655,7 @@ rotate(
 
 <li class="nav-item">
     <a href="#" class="nav-link"
-       style="background: #5b8c84; font-weight: bold; color: white;">
+       style="background: #1e3934; font-weight: bold; color: white;">
         <i class="fas fa-tachometer-alt nav-icon"></i>
         <p>
             MKJC MAP <i class="right fas fa-angle-left"></i>
@@ -675,19 +687,11 @@ rotate(
                         <p>View Map</p>
                     </a>
                 </li>
-                
-               <!--  <li class="nav-item" id="scheduleevents">
-                    <a href="#" class="nav-link">
-                        <i class="far fa-circle nav-icon"></i>
-                        <p>Schedule Events</p>
-                    </a>
-                </li> -->
-                
+                                   
             </ul>
         </li>
     </ul>
 </li>
-
 					</ul>
 				</nav>
 				<!-- /.sidebar-menu -->
@@ -705,25 +709,10 @@ rotate(
 						<div class="col-sm-6">
 							<h1 class="m-0">Dashboard</h1>
 						</div>
-						<!-- /.col -->
-						<!-- /.col -->
 					</div>
-					<!-- /.row -->
-				</div>
-				<!-- /.container-fluid -->
 			</div>
-			<!-- /.content-header -->
-
-			<!-- Main content -->
+			</div>
 			<section class="content">
-				<!--  <div class="container-fluid"> -->
-				<!-- Small boxes (Stat box) -->
-
-				<!-- /.row -->
-
-				<!-- </div> -->
-				<!-- /.row (main row) -->
-				<!-- /.container-fluid -->
 			</section>
 			<!-- /.content -->
 			<div id="global-loader" class="loader-overlay">

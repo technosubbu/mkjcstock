@@ -500,8 +500,11 @@ rotate(
 									class="nav-link"> <i class="far fa-circle nav-icon"></i>
 										<p>ADD GENERAL ITEM SPEC. CODE - DIFFERENT MODELS</p>
 								</a></li>
-								<li class="nav-item"><a href="#" class="nav-link"
-									style="background: #557a95; font-weight: bold; color: #F5F5F5;">
+								
+							</ul></li>
+							
+							<li class="nav-item"><a href="#" class="nav-link"
+									style="background: #5b8c84; font-weight: bold; color: #F5F5F5;">
 										<i class="fas fa-hand-holding-usd nav-icon"></i>
 										<p>
 											REPORT <i class="nav-icon fas fa-angle-left right"></i>
@@ -522,7 +525,6 @@ rotate(
 												<p>Date Wise</p>
 										</a></li>
 									</ul></li>
-							</ul></li>
 					</ul>
 				</nav>
 			</div>

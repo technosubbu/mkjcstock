@@ -402,7 +402,7 @@ table {
 
 										<div class="col-3">
 											<button type="button" class="btn btn-light"
-												id="downdepwiseexclinvdls">
+												id="downdepwiseexclinvdlsuser">
 												<i class="fas fa-file-excel"></i>&nbsp;Department wise
 											</button>
 										</div>

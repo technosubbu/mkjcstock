@@ -15582,21 +15582,14 @@ $(document)
 			$('#pracayr').addClass('green-border');
 			return false;
 		}
-
 		if (depid == null || depid.trim() === "") {
 			alert("Please select appropriate Department");
 			$('#pracayr').removeClass('green-border');
 			$('#prltgetdept').addClass('green-border');
 			return false;
 		}
-
 		$('#pracayr').removeClass('green-border');
 		$('#prltgetdept').removeClass('green-border');
-
-		/*if (qureid == null || qureid.trim() === "") {
-			alert("Please select Quotation Number");
-			return false;
-		}*/
 		let form = $('<form>', {
 			method: 'GET',
 			action: contextPath + '/portal/InvoiceReportExcel'
@@ -15619,6 +15612,44 @@ $(document)
 		$('body').append(form);
 		form.submit();
 	});
+	
+	$(document)
+		.off('click', '#downdepwiseexclinvdlsuser')
+		.on('click', '#downdepwiseexclinvdlsuser', function(e) {
+			e.preventDefault();
+			let acadid = $('#pracayr').val();
+			let depid = $('#prltgetdept').val();
+			// Null / Empty validation
+			if (acadid == null || acadid.trim() === "") {
+				alert("Please select appropriate Academic Year");
+				$('#pracayr').addClass('green-border');
+				return false;
+			}
+			if (depid == null || depid.trim() === "") {
+				alert("Please select appropriate Department");
+				$('#pracayr').removeClass('green-border');
+				$('#prltgetdept').addClass('green-border');
+				return false;
+			}
+			$('#pracayr').removeClass('green-border');
+			$('#prltgetdept').removeClass('green-border');
+			let form = $('<form>', {
+				method: 'GET',
+				action: contextPath + '/portal/InvoiceReportExcelUser'
+			});
+			form.append($('<input>', {
+				type: 'hidden',
+				name: 'acadid',
+				value: acadid
+			}));
+			form.append($('<input>', {
+				type: 'hidden',
+				name: 'depid',
+				value: depid
+			}));
+			$('body').append(form);
+			form.submit();
+		});
 
 $(document)
 	.off('click', '#downqutenowiexclinvdls')
@@ -17561,6 +17592,39 @@ function addgenitemcode() {
 	}
 	$.ajax({
 		url: "portal/AddGenitemCode",
+		type: "POST",
+		data: {
+			genitemname: genitemname,
+			genitemcode: genitemcode
+		},
+		success: function(response) {
+			$('.content-wrapper').html(response);
+		},
+		error: function(xhr, status, error) {
+			if (xhr.status === 403) {
+				alert("Security Error: You are not authorized.");
+			} else {
+				alert("An unexpected error occurred. Please try again.");
+			}
+		}
+	});
+}
+
+function addgenitemcodeuser() {
+	let genitemname = $('#genitemname').val();
+	let genitemcode = $('#genitemcode').val();
+	if (!genitemname || genitemname === '0' || genitemname === 'null') {
+		$('#genitemname').addClass('green-border');
+		alert("Select proper Generic Item name");
+		return false;
+	}
+	else if (!genitemcode || genitemcode === '0' || genitemcode === 'null') {
+		$('#genitemcode').addClass('green-border');
+		alert("Enter the proper generic item code");
+		return false;
+	}
+	$.ajax({
+		url: "portal/AddGenitemCodeUser",
 		type: "POST",
 		data: {
 			genitemname: genitemname,
@@ -19887,34 +19951,21 @@ function addfloormapdetails() {
 
 
 	console.log("Floor Map Request:", requestData);
-
-
 	// -----------------------------------------
 	// AJAX
 	// -----------------------------------------
 	$.ajax({
-
 		url: "portal/AddFloorPlotDetails",
-
 		type: "POST",
-
 		contentType: "application/json; charset=UTF-8",
-
 		dataType: "text",
-
 		data: JSON.stringify(requestData),
-
-
 		// -------------------------------------
 		// SUCCESS
 		// -------------------------------------
 		success: function(response) {
-
 			response = $.trim(response);
-
 			console.log("Server Response:", response);
-
-
 			// ---------------------------------
 			// SUCCESS
 			// ---------------------------------
@@ -19932,33 +19983,20 @@ function addfloormapdetails() {
 				response !== "INVALID_SHAPE_TYPE" &&
 				response !== "INVALID_POINTS"
 			) {
-
 				$(document).Toasts('create', {
-
 					class: 'bg-success',
-
 					title: 'Operation Successful',
-
 					autohide: true,
-
 					delay: 4000,
-
 					body: 'Floor element added successfully.'
-
 				});
-
-
 				// Optional:
 				// clear form after successful insert
-				clearFloorMapForm();
-
-
+			clearFloorMapForm();
 				// Optional:
 				// reload table
 				// loadFloorMapDetails();
 			}
-
-
 			// ---------------------------------
 			// Academic Year
 			// ---------------------------------
@@ -20369,6 +20407,23 @@ $(document).ready(function () {
         });
 });
 
+$(document).ready(function() {
+	$(document).off("click", "#applyqc").on("click", "#applyqc", function(e) {
+		e.preventDefault();
+		$.ajax({
+			url: "portal/JSPFileHandler",
+			type: "GET", 
+			data: { page: "applyqualitycheck" }, 
+			success: function(result) {
+				$(".content-wrapper").html(result);
+			},
+			error: function(xhr, status, error) {
+				console.error("Error loading page:", status, error, xhr.responseText);
+				alert("Error loading page.");
+			}
+		});
+	});
+});
 
 $(document).ready(function() {
 	$(document).off("click", "#villageortown").on("click", "#villageortown", function(e) {

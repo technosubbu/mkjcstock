@@ -570,8 +570,6 @@ public InvoiceBean addGSTRateDetailedInvoiceDetails(InvoiceBean bb) throws Excep
     }
 }
 
-
-
 public List<InvoiceBean> getVendorInvoiceDetails(InvoiceBean bb) {
     Connection con = null;
    try {
@@ -589,6 +587,25 @@ public List<InvoiceBean> getVendorInvoiceDetails(InvoiceBean bb) {
         db.closeConnection(con);
     }
 }
+
+public List<InvoiceBean> getVendorInvoiceDetailsUser(InvoiceBean bb) {
+    Connection con = null;
+   try {
+        con = db.getconnection();
+        TransactionManager.begin(con);
+        List<InvoiceBean> list =
+        		nDao.getVendorInvoiceDetailsUser(con,bb);
+        TransactionManager.commit(con);
+        return list;
+    } catch (Exception e) {
+        TransactionManager.rollback(con);
+        return null;
+    } finally {
+        TransactionManager.end(con);
+        db.closeConnection(con);
+    }
+}
+
 
 public InvoiceBean getProsIdDetails(InvoiceBean bb) throws Exception {
     Connection con = null;

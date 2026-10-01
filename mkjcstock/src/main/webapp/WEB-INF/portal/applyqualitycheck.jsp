@@ -10,8 +10,6 @@
 <%@page import="java.util.List"%>
 <%@page import="java.util.HashMap"%>
 <%@page import="java.util.Iterator"%>
-<%@page import="jakarta.servlet.*"%>
-<%@page import="jakarta.servlet.http.*"%>
 
 <%@ page language="java" contentType="text/html; charset=ISO-8859-1"
 	pageEncoding="ISO-8859-1"%>
@@ -144,7 +142,7 @@ table {
 		}
 	}
 	%>
-	
+
 	<%
 	String datevalue = (String) (request.getAttribute("udatevalue") != null
 			? request.getAttribute("udatevalue")
@@ -204,7 +202,7 @@ table {
 	<%
 	if (message != "") {
 	%>
-	
+
 	<div class="alert alert-success" id="success-alert">
 		<button type="button" class="close" data-dismiss="alert">x</button>
 		<strong>Success! </strong>
@@ -311,7 +309,7 @@ table {
 									<div class="col-6">
 										<div class="form-group">
 											<label for="prltgetdept">Departments</label> <select
-												class="form-control getdepquotpricltupld" id="prltgetdept"
+												class="form-control getdepquotpricltupldqc" id="prltgetdept"
 												name="prltgetdept" required>
 												<option value="">Select Any One</option>
 												<%
@@ -338,7 +336,7 @@ table {
 										<!-- getquotbasitemname -->
 										<div class="form-group">
 											<label for="pllqouteno">Quotation No.</label> <select
-												class="form-control getquotbasinvdeta" id="pllqouteno"
+												class="form-control getquotbasinvdetaqc" id="pllqouteno"
 												name="pllqouteno" required>
 												<option value="">Select Any One</option>
 											</select>
@@ -360,7 +358,7 @@ table {
 				<div class="card-body table-responsive">
 					<div class="col-12">
 						<label for="plgenitemva">Generic Item Name</label> <select
-							class="form-control getitemindividetail" id="plgenitemva"
+							class="form-control getitemindividetailqc" id="plgenitemva"
 							name="plgenitemva" required>
 							<option value="">Select Any One</option>
 						</select>
@@ -453,12 +451,9 @@ table {
 							<div class="form-group">
 								<label class="font-weight-bold"><i>Pricing
 										Information</i></label>
-
 								<div class="card card-outline card-danger mb-0">
 									<div class="card-body p-2">
-
 										<div class="row">
-
 											<div class="table-responsive">
 												<table
 													class="table table-bordered table-hover table-striped mb-0">
@@ -472,13 +467,11 @@ table {
 															<th width="8%" class="text-center">IGST (%)</th>
 															<th width="8%" class="text-center">GST (%)</th>
 															<th width="12%" class="text-right">Total Amount</th>
-															<th width="15%" class="text-center">Action</th>
 														</tr>
 													</thead>
 													<tbody id="tbodyid"></tbody>
 												</table>
 											</div>
-
 										</div>
 									</div>
 									<div class="card-footer"></div>
@@ -516,8 +509,7 @@ table {
 
 					<div class="row">
 						<div class="form-group">
-							<label class="font-weight-bold"><i>Serial Number
-									Informations (Generic Items Specifications)</i></label>
+							<label class="font-weight-bold"><i>Serial Number Informations (Generic Items Specifications)</i></label>
 							<div class="card card-outline card-danger mb-0">
 								<div class="card-body p-2">
 									<div class="row">
@@ -528,7 +520,6 @@ table {
 														<th scope="col" width="5%">#</th>
 														<th scope="col" width="35%">Item Description</th>
 														<th scope="col" width="45%">Serial Nos.</th>
-														<!-- <th scope="col" width="15%" class="text-center">Action</th> -->
 													</tr>
 												</thead>
 												<tbody id="tbodyspecserialid"></tbody>
@@ -542,11 +533,9 @@ table {
 					</div>
 
 					<div class="row">
-
 						<div class="col-12">
 							<div class="form-group">
-								<label class="font-weight-bold"><i>Invoice General
-										Details</i></label>
+								<label class="font-weight-bold"><i>Invoice General Details</i></label>
 								<div class="card card-outline card-danger mb-0">
 									<div class="card-body p-2">
 										<div class="row">
@@ -606,8 +595,7 @@ table {
 					<div class="row">
 						<div class="col-5">
 							<div class="form-group">
-								<label class="font-weight-bold"><i>Pricing
-										Information</i></label>
+								<label class="font-weight-bold"><i>Pricing Information</i></label>
 								<div id="invoicePriceCardWrapper">
 									<div class="card card-outline card-info mb-0">
 										<div class="card-body p-2">
@@ -626,20 +614,18 @@ table {
 													<div class="form-group">
 														<label for="viqty" class="mr-3 mb-2">Quantity</label> <input
 															class="form-control" type="text" name="viqty" id="viqty"
-															value="">
+															value="" readonly>
 													</div>
 												</div>
-
 												<div class="col-3">
 													<div class="form-group">
 														<label for="viunit">Unit</label> <input
 															class="form-control" type="text" name="viunit"
-															id="viunit" value="">
+															id="viunit" value="" readonly>
 													</div>
 												</div>
 
 											</div>
-
 											<div class="row">
 												<div class="col-4">
 													<div class="form-group">
@@ -648,7 +634,6 @@ table {
 															id="virate" value="">
 													</div>
 												</div>
-
 												<div class="col-3">
 													<div class="form-group">
 														<label for="vidisc" class="mr-3 mb-2">Discount</label> <input
@@ -656,7 +641,6 @@ table {
 															id="vidisc" value="">
 													</div>
 												</div>
-
 												<div class="col-5">
 													<div class="form-group">
 														<label for="vitotamt">Total Amount</label> <input
@@ -665,7 +649,6 @@ table {
 													</div>
 												</div>
 											</div>
-
 											<div class="row">
 												<div class="col-6">
 													<div class="form-group">
@@ -674,7 +657,6 @@ table {
 															id="viigst" value="">
 													</div>
 												</div>
-
 												<div class="col-6">
 													<div class="form-group">
 														<label for="vigst">GST</label> <input class="form-control"
@@ -683,12 +665,6 @@ table {
 												</div>
 											</div>
 										</div>
-
-										<div class="card-footer">
-											<button class="btn btn-info" onclick="updateinvpricinfo()">
-												<i class="fas fa-edit"></i> update
-											</button>
-										</div>
 									</div>
 								</div>
 							</div>
@@ -696,8 +672,7 @@ table {
 
 						<div class="col-7">
 							<div class="form-group">
-								<label class="font-weight-bold"><i>Item
-										Specification</i></label>
+								<label class="font-weight-bold"><i>Item Specification</i></label>
 								<div class="card card-outline card-info mb-0">
 									<div class="card-body p-0">
 										<div class="table-responsive">
@@ -707,11 +682,9 @@ table {
 													<tr>
 														<th style="width: 35%">Property</th>
 														<th style="width: 55%">Value</th>
-														<th style="width: 10%">Action</th>
 													</tr>
 												</thead>
 												<tbody id="dynamicPropertyBody">
-													<!-- jQuery will inject rows here dynamically -->
 													<tr>
 														<td colspan="3" class="text-center text-muted p-3">Select
 															an item to view specifications.</td>
@@ -720,12 +693,37 @@ table {
 											</table>
 										</div>
 									</div>
-									<!-- <div class="card-footer text-right">
-										<button class="btn btn-info btn-sm" id="btnUpdateSpecs"
-											onclick="updategenericproperty(this)" disabled>
-											<i class="fas fa-edit"></i> Update Specifications
-										</button>
-									</div> -->
+									<div class="card-footer">
+										<div class="row">
+											<div class="col-sm-6">
+												<div class="form-group">
+													<label for="difproduct">Total Defect Product</label> 
+													<input class="form-control" type="number" name="difproduct"
+														id="difproduct" value="" min="0">
+												</div>
+											</div>
+											<div class="col-sm-6">
+												<div class="form-group">
+                      <label for="descdet">Description <span>**</span></label>
+                      <textarea class="form-control" rows="4" id="descdet" name="descdet" 
+                      placeholder="Enter the description details"
+                       maxlength="299" required>DESCRIPTION</textarea>
+                      </div>
+											</div>
+										</div>
+										<div class="row">
+											<div class="col-sm-6">
+												<div class="form-group" style="padding-top: 25px;">
+													<button type="button" title="Mark as Defect"
+														class="btn btn-sm btn-info" onclick="addtoqcdefect()">
+														<i class="fas fa-bug"></i>&nbsp; Mark as Defect
+													</button>
+												</div>
+											</div>
+										</div>
+
+
+									</div>
 								</div>
 							</div>
 						</div>
@@ -734,12 +732,10 @@ table {
 					<div class="row">
 						<div class="col-6">
 							<div class="form-group">
-								<label class="font-weight-bold"><i>Invoice General
-										Details</i></label>
+								<label class="font-weight-bold"><i>Invoice General Details</i></label>
 								<div id="vendorInvoiceMasterWrapper">
 									<div class="card card-outline card-info mb-0">
 										<div class="card-body p-2">
-
 											<div class="row">
 												<div class="col-6">
 													<div class="form-group">
@@ -748,7 +744,6 @@ table {
 															id="viinvno" value="">
 													</div>
 												</div>
-
 												<div class="col-6">
 													<div class="form-group">
 														<label for="viinvdate">Vendor Invoice Date</label> <input
@@ -765,7 +760,6 @@ table {
 															id="vigrdtotqty" value="">
 													</div>
 												</div>
-
 												<div class="col-6">
 													<div class="form-group">
 														<label for="vigrdtotamt">Grand Total Amount</label> <input
@@ -773,13 +767,7 @@ table {
 															id="vigrdtotamt" value="">
 													</div>
 												</div>
-
 											</div>
-										</div>
-										<div class="card-footer">
-											<button class="btn btn-info" onclick="updateinvcgeninfo()">
-												<i class="fas fa-edit"></i> update
-											</button>
 										</div>
 									</div>
 								</div>
@@ -824,7 +812,8 @@ table {
 						<div class="row">
 							<div class="col-6">
 								<div class="form-group">
-									<label class="font-weight-bold"><i>Item Specifications Serial Nos.</i></label>
+									<label class="font-weight-bold"><i>Item
+											Specifications Serial Nos.</i></label>
 									<div class="card card-outline card-info mb-0">
 										<div class="card-header">
 											<div class="form-group">
@@ -863,126 +852,27 @@ table {
 									</div>
 								</div>
 							</div>
-							
-	<div class="col-6">
-    <div class="form-group">
-        <label class="font-weight-bold">
-            <i>Item Specifications Price Details</i>
-        </label>
-        <div class="card card-outline card-info mb-0">
-            <div class="card-body"
-                 style="max-height: 300px; overflow-y: auto; overflow-x: hidden;">
-                 <div class="row">
-                    <div class="col-3">
-                        <div class="form-group">
-                            <label for="ivdrqty">Quantity</label>
-                            <input class="form-control" type="number"
-                                   name="ivdrqty" min="0"
-                                   id="ivdrqty"
-                                   min="0"
-                                   value="">
-                        </div>
-                    </div>
 
-                    <div class="col-3">
-                        <div class="form-group">
-                            <label for="ivdrunit">Unit</label>
-                            <input class="form-control"
-                                   type="text"
-                                   name="ivdrunit"
-                                   id="ivdrunit"
-                                   value="">
-                        </div>
-                    </div>
 
-                    <div class="col-3">
-                        <div class="form-group">
-                            <label for="ivdrdis">Discount</label>
-                            <input class="form-control"
-                                   type="number" min="0"
-                                   name="ivdrdis"
-                                   id="ivdrdis"
-                                   value="">
-                        </div>
-                    </div>
-
-                    <div class="col-3">
-                        <div class="form-group">
-                            <label for="ivdrrate">Rate</label>
-                            <input class="form-control"
-                                   type="number" min="0"
-                                   name="ivdrrate"
-                                   id="ivdrrate"
-                                   value="">
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="row">
-                    <div class="col-4">
-                        <div class="form-group">
-                            <label for="ivdrgst">GST</label>
-                            <input class="form-control"
-                                   type="number" min="0"
-                                   name="ivdrgst"
-                                   id="ivdrgst"
-                                   value="">
-                        </div>
-                    </div>
-
-                    <div class="col-4">
-                        <div class="form-group">
-                            <label for="ivdrigst">IGST</label>
-                            <input class="form-control"
-                                   type="number" min="0"
-                                   name="ivdrigst"
-                                   id="ivdrigst"
-                                   value="">
-                        </div>
-                    </div>
-
-                    <div class="col-4">
-                        <div class="form-group">
-                            <label for="igetvdrtotamt">Total Amount</label>
-                            <input class="form-control"
-                                   type="number"
-                                   name="igetvdrtotamt"
-                                   id="igetvdrtotamt" min="0"
-                                   value="">
-                        </div>
-                    </div>
-                     <input type="hidden" id="itspecinvid" name="itspecinvid" value=""/>
-                </div>
-            </div>
-            
-            <div class="card-footer">
-           		 <button class="btn btn-info" onclick="updatgenitemspecdetails()">
-						<i class="fas fa-edit"></i> Update Price Details
-				</button>
-            </div>
-            
-        </div>
-    </div>
-	</div>
-	</div>
+						</div>
 					</div>
 				</div>
 			</div>
 		</div>
-</div>
+	</div>
 
-		<%
-		} else {
+	<%
+	} else {
 
-		HttpSession session1 = request.getSession();
-		session1.removeAttribute("username");
+	HttpSession session1 = request.getSession();
+	session1.removeAttribute("username");
 
-		session1.invalidate();
-		response.sendRedirect(request.getContextPath() + "/index.html");
+	session1.invalidate();
+	response.sendRedirect(request.getContextPath() + "/index.html");
 
-		}
-		%>
-	
+	}
+	%>
+
 </body>
 <script
 	src="<%=request.getContextPath()%>/assets/js/jquery.dataTables.min.js"></script>

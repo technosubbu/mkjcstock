@@ -317,18 +317,13 @@ rotate(
 				<nav class="mt-2">
 					<ul class="nav nav-pills nav-sidebar flex-column"
 						data-widget="treeview" role="menu" data-accordion="false">
-
-
-
 						<li class="nav-item"><a href="#" class="nav-link"
 							style="background: #1e3934; font-weight: bold; color: white;">
 								<i class="fas fa-wrench nav-icon"></i>
 								<p>
 									SETTINGS <i class="fas fa-angle-left right "></i>
-									<!-- <span class="right badge badge-danger">New</span> -->
 								</p>
 						</a>
-
 							<ul class="nav nav-treeview">
 								<li class="nav-item"><a href="#" class="nav-link"
 									style="background: #557a95; font-weight: bold; color: #F5F5F5;">
@@ -337,22 +332,17 @@ rotate(
 											BASE <i class="nav-icon fas fa-angle-left right"></i>
 										</p>
 								</a>
-
 									<ul class="nav nav-treeview">
-
 										<li class="nav-item" id="academicyear"><a href="#"
 											class="nav-link"> <i class="far fa-circle nav-icon"></i>
 												<p>ACADEMIC YEAR</p>
 										</a></li>
-
 										<li class="nav-item" id="block"><a href="#"
 											class="nav-link"> <i class="far fa-circle nav-icon"></i>
 												<p>SITE SETTINGS</p>
 										</a></li>
-
 									</ul>
 							</ul>
-
 							<ul class="nav nav-treeview">
 
 								<li class="nav-item"><a href="#" class="nav-link"
@@ -364,12 +354,10 @@ rotate(
 								</a>
 
 									<ul class="nav nav-treeview">
-
 										<li class="nav-item" id="department"><a href="#"
 											class="nav-link"> <i class="far fa-circle nav-icon"></i>
 												<p>DEPARTMENTS</p>
 										</a></li>
-
 										<li class="nav-item" id="userprofiles"><a href="#"
 											class="nav-link"> <i class="far fa-circle nav-icon"></i>
 												<p>USER PROFILE</p>
@@ -405,40 +393,33 @@ rotate(
 									</ul>
 							</ul></li>
 
-						<li class="nav-item"><a href="#" class="nav-link"
+						<li class="nav-item">
+						<a href="#" class="nav-link"
 							style="background: #1e3934; font-weight: bold; color: white;">
 								<i class="fas fa-tachometer-alt nav-icon"></i>
-								<p>
-									ACCOUNTS <i class="right fas fa-angle-left"></i>
-								</p>
+								<p>ACCOUNTS <i class="right fas fa-angle-left"></i></p>
 						</a>
 							<ul class="nav nav-treeview">
-								<li class="nav-item"><a href="#" class="nav-link"> <i
-										class="fas fa-hand-holding-usd nav-icon"></i>
-										<p>
-											ACCOUNTS SETTINGS <i class="nav-icon fas fa-angle-left right"></i>
-										</p>
+								<li class="nav-item">
+								<a href="#" class="nav-link"> <i class="fas fa-hand-holding-usd nav-icon"></i>
+									<p>	ACCOUNTS SETTINGS <i class="nav-icon fas fa-angle-left right"></i></p>
 								</a>
-									<ul class="nav nav-treeview">
+								<ul class="nav nav-treeview">
 										<li class="nav-item" id="vendorprofile"><a href="#"
 											class="nav-link"> <i class="far fa-circle nav-icon"></i>
-												<p>VENDOR PROFILES</p></a></li>
-
+										<p>VENDOR PROFILES</p></a></li>
 										<li class="nav-item" id="expensecate"><a href="#"
 											class="nav-link"> <i class="far fa-circle nav-icon"></i>
-												<p>INCOME / EXPENDITURE CATEGORY</p></a></li>
-
-									</ul>
+										<p>INCOME / EXPENDITURE CATEGORY</p></a></li>
+								</ul>
 							</ul></li>
-
 						<li class="nav-item"><a href="#" class="nav-link"
 							style="background: #5b8c84; font-weight: bold; color: white;">
 								<i class="fas fa-tachometer-alt nav-icon"></i>
 								<p>
 									QUOTATION <i class="right fas fa-angle-left"></i>
 								</p>
-						</a>
-
+								</a>
 							<ul class="nav nav-treeview">
 								<li class="nav-item" id="quoteregisteruser"><a href="#"
 									class="nav-link"> <i class="far fa-circle nav-icon"></i>
@@ -557,18 +538,12 @@ rotate(
 				</div>
 			</div>
 		</div>
-
-
-
-
-
 		<footer class="main-footer">
 			<strong>Copyright &copy; 2026-2027 <a href="#">MKJC</a>.
 			</strong> All rights reserved.
 			<div class="float-right d-none d-sm-inline-block">
 				<b>Version</b> 0.0.1
 			</div>
-
 		</footer>
 	</div>
 	<!-- ./wrapper -->
@@ -605,8 +580,6 @@ rotate(
 
 	<!-- AdminLTE App -->
 	<script src="<%=request.getContextPath()%>/assets/js/adminlte.js"></script>
-	<!-- AdminLTE for demo purposes -->
-
 	<script
 		src="<%=request.getContextPath()%>/assets/js/jquery-validation/jquery.validate.js"
 		type="text/javascript"></script>
@@ -621,8 +594,6 @@ rotate(
 		type="text/javascript"></script>
 	<script src="<%=request.getContextPath()%>/assets/js/client.js"
 		type="text/javascript"></script>
-
-
 	<script>
 		var contextPath = "${pageContext.request.contextPath}";
 	</script>

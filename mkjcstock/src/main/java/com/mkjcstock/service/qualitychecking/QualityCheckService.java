@@ -1,0 +1,117 @@
+package com.mkjcstock.service.qualitychecking;
+
+import java.sql.Connection;
+import java.util.List;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+import com.mkjcstock.bean.qualtychck.QualityCheckingBean;
+import com.mkjcstock.dao.connection.DBConnection;
+import com.mkjcstock.dao.connection.Manager.transaction.TransactionManager;
+import com.mkjcstock.dao.qualitychecking.QualityCheckDao;
+
+public class QualityCheckService {
+	private static final Logger log = LogManager.getLogger(QualityCheckService.class);
+	private final QualityCheckDao dao = new QualityCheckDao();
+	private final DBConnection db = new DBConnection();
+
+	public QualityCheckingBean addQualityCheckDetails(QualityCheckingBean bean) throws Exception {
+		if (bean == null) {
+			throw new IllegalArgumentException("Quality check details are required.");
+		}
+		Connection con = null;
+		try {
+			log.info("Quality check creation started");
+			con = db.getconnection();
+			TransactionManager.begin(con);
+
+			QualityCheckingBean existing = dao.getQualityCheckInvoiceDetails(con, bean);
+			if (existing != null) {
+				throw new IllegalArgumentException(
+						"Already applied for defect product. Quality check ID: " + existing.getQcid());
+			}
+
+			QualityCheckingBean result = dao.addQualityCheckDetails(con, bean);
+			if (result == null) {
+				throw new IllegalStateException("Failed to create the quality check record.");
+			}
+			TransactionManager.commit(con);
+			log.info("Quality check created successfully. qcid: {}", result.getQcid());
+			return result;
+		} catch (Exception e) {
+			rollback(con);
+			log.error("Error creating quality check", e);
+			throw e;
+		} finally {
+			endAndClose(con);
+		}
+	}
+
+	public List<QualityCheckingBean> getInvfaidDetails(QualityCheckingBean bean) throws Exception {
+		Connection con = null;
+		try {
+			con = db.getconnection();
+			TransactionManager.begin(con);
+			List<QualityCheckingBean> results = dao.getInvfaidDetails(con, bean);
+			TransactionManager.commit(con);
+			return results;
+		} catch (Exception e) {
+			rollback(con);
+			log.error("Error retrieving invoice details for quality check", e);
+			throw e;
+		} finally {
+			endAndClose(con);
+		}
+	}
+
+	public QualityCheckingBean addQualityCheckDetailsSerialNo(QualityCheckingBean bean) throws Exception {
+		if (bean == null) {
+			throw new IllegalArgumentException("Quality check details are required.");
+		}
+		Connection con = null;
+		try {
+			log.info("Quality check creation started");
+			con = db.getconnection();
+			TransactionManager.begin(con);
+			QualityCheckingBean existing = dao.getQualityCheckInvoiceDetailsSiNo(con, bean);
+			if (existing != null) {
+				throw new IllegalArgumentException(
+						"Already applied for defect product. Quality check ID: " + existing.getQcseid());
+			}
+			QualityCheckingBean result = dao.addQualityCheckDetailsSiNo(con, bean);
+			if (result == null) {
+				throw new IllegalStateException("Failed to create the quality check record.");
+			}
+			TransactionManager.commit(con);
+			log.info("Quality check created successfully. qcid: {}", result.getQcseid());
+			return result;
+		} catch (Exception e) {
+			rollback(con);
+			log.error("Error creating quality check", e);
+			throw e;
+		} finally {
+			endAndClose(con);
+		}
+	}
+	
+	private void rollback(Connection con){
+		if (con != null) {
+			try {
+				TransactionManager.rollback(con);
+			} catch (Exception rollbackError) {
+				log.error("Error rolling back quality check transaction", rollbackError);
+			}
+		}
+	}
+
+	private void endAndClose(Connection con){
+		if (con != null) {
+			try {
+				TransactionManager.end(con);
+			} catch (Exception endError) {
+				log.error("Error ending quality check transaction", endError);
+			} finally {
+				db.closeConnection(con);
+			}
+		}
+	}
+}

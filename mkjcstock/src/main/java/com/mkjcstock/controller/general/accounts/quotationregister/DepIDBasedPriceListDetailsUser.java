@@ -50,8 +50,8 @@ public class DepIDBasedPriceListDetailsUser extends HttpServlet {
 			} catch (IOException e1) {
 				log.error(e1.getMessage());
 			}
-     }
- }
+        }
+	}
 	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		doHead(request, response);
 	}

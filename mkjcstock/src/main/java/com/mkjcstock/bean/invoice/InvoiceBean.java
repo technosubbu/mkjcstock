@@ -69,6 +69,7 @@ private String qupripid;
 private String invitpropid;
 private String itspecinvid;
 private String prosid;
+private String quotationstatus;
 
 public String getQupreid() {
 	return qupreid;
@@ -472,4 +473,11 @@ public String getProsid() {
 public void setProsid(String prosid) {
 	this.prosid = prosid;
 }
+public String getQuotationstatus() {
+	return quotationstatus;
+}
+public void setQuotationstatus(String quotationstatus) {
+	this.quotationstatus = quotationstatus;
+}
+
 }

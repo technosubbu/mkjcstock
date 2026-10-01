@@ -320,7 +320,7 @@ table {
 									<div class="col-4">
 										<div class="form-group">
 											<label for="prltgetdept">Departments</label> <select
-												class="form-control getdepquotpricltuplduser" id="prltgetdept"
+												class="form-control getdepquotpricltupld" id="prltgetdept"
 												name="prltgetdept" required>
 												<option value="">Select Any One</option>
 												<%String sessionUser = (String) session.getAttribute("username");

@@ -988,7 +988,7 @@ public InvoiceBean getProsIdDetails(Connection con, InvoiceBean bb) {
 				+ "vp.builogo AS builogo, vp.businessname AS businessname,vp.ownername AS ownername, "
 				+ "vp.address AS address,vp.emailid AS emailid, vp.gstno AS gstno, vp.pancard AS pancard, "
 				+ "vp.contactno AS contactno,vp.contactperson AS contactperson,vp.contperconta AS contperconta, "
-				+ "qr.quotationno AS quotationno,qr.filename AS quotationfilename,qr.datevalue AS quotationdate, "
+				+ "qr.quotationno AS quotationno,qr.status as quotestatus,qr.filename AS quotationfilename,qr.datevalue AS quotationdate, "
 				+ "qr.totalamount AS quotationtotalamount,a.acadid AS acadid,a.academicyear AS academicyear, "
 				+ "dt.depid AS depid,dt.depcode AS depcode, dt.departmentname AS departmentname, "
 				+ "sup.userid AS userid,sup.staffname AS staffname,sup.type AS usertype,sup.photo AS userphoto, "
@@ -1114,6 +1114,7 @@ public InvoiceBean getProsIdDetails(Connection con, InvoiceBean bb) {
 				currentBb.setUserphoto(rs.getString("userphoto"));
 				currentBb.setUseremailid(rs.getString("useremailid"));
 				currentBb.setMkjcinvoiceno(rs.getString("mkjcinvoiceno"));
+				currentBb.setQuotationstatus(rs.getString("quotestatus"));
 				baseClasses.add(currentBb);
 			}
 		} catch (SQLException e) {

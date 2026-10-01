@@ -32,19 +32,15 @@ public class InvoiceReportExcelUser extends HttpServlet {
 
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-    	
     	InvoiceBean beanValue=new InvoiceBean();
-    	
     	String qureid = request.getParameter("qureid");
 		String acadid = request.getParameter("acadid");
 		String depid = request.getParameter("depid");
 		String vdrid = request.getParameter("vdrid");
 		String startdate=request.getParameter("startdate");
 		String enddate=request.getParameter("enddate");
-		
 		HttpSession sessionobj = request.getSession(false);
 		String settedusername = (sessionobj != null) ? (String) sessionobj.getAttribute("username") : "unknownUser";
-		
 		beanValue.setQureid(qureid);
 		beanValue.setAcadid(acadid);
 		beanValue.setDepid(depid);
@@ -52,17 +48,13 @@ public class InvoiceReportExcelUser extends HttpServlet {
 		beanValue.setStartdate(startdate);
 		beanValue.setEnddate(enddate);
 		beanValue.setUsername(settedusername);
-		
 		String filename = "Vendor_Invoice_Report_Summary" + System.currentTimeMillis() + ".xlsx";
         response.setContentType("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
         response.setHeader("Content-Disposition", "attachment;filename=" + filename);
-
         try (XSSFWorkbook workbook = new XSSFWorkbook();
              ServletOutputStream out = response.getOutputStream()) {
-
             XSSFSheet sheet = workbook.createSheet("Vendor Invoice Summary");
             sheet.setDefaultColumnWidth(10);
-
             // ===== Styles =====
             XSSFCellStyle titleStyle = workbook.createCellStyle();
             XSSFFont titleFont = workbook.createFont();
@@ -73,7 +65,6 @@ public class InvoiceReportExcelUser extends HttpServlet {
             titleStyle.setAlignment(HorizontalAlignment.CENTER);
             titleStyle.setFillForegroundColor(IndexedColors.BLACK.getIndex());
             titleStyle.setFillPattern(FillPatternType.SOLID_FOREGROUND);
-
             XSSFCellStyle subTitleStyle = workbook.createCellStyle();
             XSSFFont subFont = workbook.createFont();
             subFont.setBold(true);
@@ -164,8 +155,8 @@ public class InvoiceReportExcelUser extends HttpServlet {
             headerRow.createCell(11).setCellValue("Contact No.");
             headerRow.createCell(12).setCellValue("Total Quantity");
             headerRow.createCell(13).setCellValue("Grand Total Amount");
-            headerRow.createCell(14).setCellValue("Prepared By");
-            
+            headerRow.createCell(14).setCellValue("Quotation Status");
+            headerRow.createCell(15).setCellValue("Prepared By");
             // Apply existing header style
             for (int c = 1; c <= 14; c++) {
                 headerRow.getCell(c).setCellStyle(headerStyle);
@@ -241,9 +232,12 @@ public class InvoiceReportExcelUser extends HttpServlet {
                 cell13.setCellStyle(normalStyle);
                 
                 XSSFCell cell14 = row.createCell(14);
-                cell14.setCellValue(bean.getStaffname());
+                cell14.setCellValue(bean.getQuotationstatus());
                 cell14.setCellStyle(normalStyle);
                 
+                XSSFCell cell15 = row.createCell(15);
+                cell15.setCellValue(bean.getStaffname());
+                cell15.setCellStyle(normalStyle);
             }
             // Freeze header
             sheet.createFreezePane(1, 7);

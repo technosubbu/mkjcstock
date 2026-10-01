@@ -176,7 +176,7 @@ public class AddInvoiceDetails extends HttpServlet {
 			InvoiceService serviceHSN = new InvoiceService();
 			InvoiceBean hsnResult = serviceHSN.addHSNDetailedInvoiceDetails(bean);
 			//String control=hsnResult.getHsnid();
-						
+
 			if (hsnResult == null || hsnResult.getHsnid() == null || hsnResult.getHsnid().trim().isEmpty()) {
 			    request.getSession().setAttribute("errorMessage", "HSN Details not saved.");
 			    dispatcher.forward(request, response);

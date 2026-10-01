@@ -1488,95 +1488,60 @@ public class VendorInvoiceInfoDao extends BaseDAO {
 	}
 
 	public boolean deleteInvoiceLineItemRow(Connection con, InvoiceSerialNoBean sb) {
-
 		boolean deletionSuccessful = false;
-
 		String invId = sb.getInvid();
-
 		int rowsAffected = 0;
-
 		// Validate input parameters
 		if (invId == null || invId.trim().isEmpty()) {
-
 			log.warn("DAO: Attempt to delete Invoice Details with null or empty ID. Returning false.");
-
 			return false;
 		}
-
 		// Try-with-resources handles statement closure automatically without needing a
 		// finally block for ps
 		try (PreparedStatement psSerial = con.prepareStatement("delete from invitemserialnos where invid = ?");
-				PreparedStatement psSpeci = con.prepareStatement("delete from vdrinvitemproperties where invid = ?");
-				PreparedStatement psInvoice = con.prepareStatement("delete from invoicedetails where invid = ?")) {
-
+			 PreparedStatement psSpeci = con.prepareStatement("delete from vdrinvitemproperties where invid = ?");
+			 PreparedStatement psInvoice = con.prepareStatement("delete from invoicedetails where invid = ?")) {
 			con.setAutoCommit(false);
-
 			long parsedInvId = Long.parseLong(invId.trim());
-
 			// Step 1: Clean up child records from invitemserialnos
 			psSerial.setLong(1, parsedInvId);
 			psSerial.executeUpdate();
-
 			// Step 2: Clean up child records from invvdritemspeci
 			psSpeci.setLong(1, parsedInvId);
 			psSpeci.executeUpdate();
-
 			// Step 3: Clean up parent row from invoicedetails last
 			psInvoice.setLong(1, parsedInvId);
 			rowsAffected = psInvoice.executeUpdate();
-
 			if (rowsAffected > 0) {
-
 				con.commit();
-
 				log.info("DAO: Successfully deleted Invoice Details with ID: " + invId);
-
 				deletionSuccessful = true;
-
 			} else {
-
 				con.rollback();
-
 				log.warn("DAO: No Invoice Details found with ID: " + invId + ". Rolling back transaction.");
 			}
-
 		} catch (SQLException e) {
-
 			log.error("DAO: Database error during deletion of Invoice Details with ID: " + invId + ". Error: "
 					+ e.getMessage(), e);
-
 			try {
-
 				if (con != null && !con.getAutoCommit()) {
-
 					con.rollback();
-
 					log.info("DAO: Transaction rolled back successfully.");
 				}
-
 			} catch (SQLException rollbackEx) {
-
 				log.error("DAO: Error during rollback for Invoice Details ID: " + invId, rollbackEx);
 			}
-
 			throw new DatabaseConnectionException(
 					"Database error occurred while deleting Invoice Details for ID: " + invId, e);
-
 		} catch (Exception e) {
-
 			log.error("DAO: Unexpected error while deleting Invoice Details with ID: " + invId, e);
-
 		} finally {
-
 			try {
-
 				if (con != null) {
 					// Reset auto-commit state so the connection is clean for the next service loop
 					con.setAutoCommit(true);
 				}
-
 			} catch (Exception e) {
-
 				log.error("Error while resetting auto-commit state on database connection.", e);
 			}
 		}

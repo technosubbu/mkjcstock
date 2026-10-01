@@ -25,17 +25,12 @@ public class VendorInvoiceDetails extends HttpServlet {
 	{
     	response.setContentType("application/json");
         response.setCharacterEncoding("UTF-8");
-
         InvVdrItemSpeciService service=new InvVdrItemSpeciService();
         Gson gson = new Gson(); 
-        
         try {
-                
-		String qureid=request.getParameter("getqureid");
-				
+        String qureid=request.getParameter("getqureid");
 		InvoiceSerialNoBean bbean=new InvoiceSerialNoBean();
 		bbean.setQureid(qureid);
-				
 		 List<InvoiceSerialNoBean> listvalue = service.getVendorInvoiceFileDetails(bbean);
          String jsonOutput = gson.toJson(listvalue); // Convert list to JSON
          response.getWriter().write(jsonOutput);

@@ -29,22 +29,18 @@ public class AddVdrInvSpecSerialNosUser extends HttpServlet {
     public AddVdrInvSpecSerialNosUser() {
         super();
     }
-
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
         response.sendError(HttpServletResponse.SC_METHOD_NOT_ALLOWED, "GET method is not supported for this URL.");
         log.warn("GET request attempted on AddVdrInvSerialNos, which only supports POST.");
     }
-
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
         InvVdrItemSpeciService invVdrItemService = new InvVdrItemSpeciService();
-        
         String jspPath = "/WEB-INF/portal/vdrinvoicefilereaderuser.jsp";
         RequestDispatcher dispatcher = request.getRequestDispatcher(jspPath);
         HttpSession sessionobj = request.getSession(false);
         String settedusername = (sessionobj != null) ? (String) sessionobj.getAttribute("username") : "unknownUser";
-
         // --- 1. READ JSON PAYLOAD ---
         StringBuilder jsonBuffer = new StringBuilder();
         String line;
@@ -55,7 +51,6 @@ public class AddVdrInvSpecSerialNosUser extends HttpServlet {
         } catch (Exception e) {
             log.error("Error reading JSON stream: " + e.getMessage());
         }
-
         // --- 2. PARSE THE JSON OBJECT ---
         Gson gson = new Gson();
         JsonObject dataObject = null;
@@ -64,13 +59,11 @@ public class AddVdrInvSpecSerialNosUser extends HttpServlet {
         } catch (Exception e) {
             log.error("Parsing failed. Invalid JSON layout received.");
         }
-
         if (dataObject == null) {
             request.getSession().setAttribute("errorMessage", "Invalid payload request received.");
             dispatcher.forward(request, response);
             return;
         }
-
         // --- 3. RETRIEVE UTILITY PARAMETERS ---
         String acadid = dataObject.has("giacadid") && !dataObject.get("giacadid").isJsonNull() ? dataObject.get("giacadid").getAsString().trim() : "";
         String depid = dataObject.has("gidepid") && !dataObject.get("gidepid").isJsonNull() ? dataObject.get("gidepid").getAsString().trim() : "";
@@ -81,11 +74,8 @@ public class AddVdrInvSpecSerialNosUser extends HttpServlet {
         String qupripid=dataObject.has("qupripid") && !dataObject.get("qupripid").isJsonNull() ? dataObject.get("qupripid").getAsString().trim():"";
         String gitpid=dataObject.has("gitpid") && !dataObject.get("gitpid").isJsonNull() ? dataObject.get("gitpid").getAsString().trim():"";
         String invitpropid=dataObject.has("invitpropid") && !dataObject.get("invitpropid").isJsonNull() ? dataObject.get("invitpropid").getAsString().trim():"";
-        
-        
         String status = "active";
         String description = "Generic Item Specification";
-
         try {
             // --- 4. FORM FIELD DATA VALIDATION ---
             if (acadid.isEmpty() || "null".equalsIgnoreCase(acadid)) {
@@ -135,16 +125,13 @@ public class AddVdrInvSpecSerialNosUser extends HttpServlet {
                 dispatcher.forward(request, response);
                 return;
             }
-
             // --- 5. PARSE & PROCESS COMMA/LINE-SEPARATED SERIAL NUMBERS ---
             String[] serialTokens = rawSerialNos.split("[,\\r\\n]+");
             List<InvoiceSerialNoBean> itemPropList = new ArrayList<>();
-
             for (String token : serialTokens) {
                 String cleanSerial = token.trim();
                 if (!cleanSerial.isEmpty()) {
                     InvoiceSerialNoBean rowBean = new InvoiceSerialNoBean();
-                    
                     rowBean.setAcadid(acadid);
                     rowBean.setDepid(depid);
                     rowBean.setQureid(qureid);
@@ -157,41 +144,30 @@ public class AddVdrInvSpecSerialNosUser extends HttpServlet {
                     rowBean.setDescription(description);
                     rowBean.setUsername(settedusername);
                     rowBean.setInvitpropid(invitpropid);
-                    
                     itemPropList.add(rowBean);
                 }
             }
-
             if (itemPropList.isEmpty()) {
                 request.getSession().setAttribute("errorMessage", "No valid serial numbers found to parse.");
                 dispatcher.forward(request, response);
                 return;
             }
-
             // --- 6. EXECUTE TRANSACTION SERVICE BLOCK ---
-         // --- Inside your Servlet's doPost try block ---
             List<InvoiceSerialNoBean> resultList = invVdrItemService.createVdrInvGenItemPropSerialnoBatch(itemPropList);
-
             if (resultList != null && !resultList.isEmpty()) {
                 InvoiceSerialNoBean summaryBean = resultList.get(0);
                 String summaryMetrics = summaryBean.getDescription();
-                
                 log.info("Batch Action Completed. Metrics Report: " + summaryMetrics);
-                
                 String formattedMessage = "Serial numbers processed successfully! (" + summaryMetrics + ")";
-                
                 // Set this explicitly to the request context
                 request.getSession().setAttribute("successMessage", formattedMessage);
             } else {
                 request.getSession().setAttribute("errorMessage", "Failed to save data records to backend database.");
             }
-
-
-        } catch (Exception e) {
+        	} catch (Exception e) {
             log.error("General Exception error caught within controller stream: " + e.getMessage(), e);
             request.getSession().setAttribute("errorMessage", "Error: " + e.getMessage());
         }
-
         dispatcher.forward(request, response);
     }
 }

@@ -252,15 +252,9 @@ table {
 			<div class="card">
 				<div class="card-header">
 					<h3 class="card-title">
-						<b>Vendor Invoice's Update & Delete</b>
+						<b>Apply Quality Check</b>
 					</h3>
-					<div class="card-tools">
-						<div class="col">
-							<button type="reset" id="invoicuplod" class="btn btn-dark ml-2">
-								<i class="fa fa-backward" aria-hidden="true"></i> &nbsp; BACK
-							</button>
-						</div>
-					</div>
+					
 				</div>
 
 			</div>
@@ -353,7 +347,7 @@ table {
 		<div class="col-4">
 			<div class="card card-primary">
 				<div class="card-header">
-					<h3 class="card-title">Edit Properties(Specification)</h3>
+					<h3 class="card-title">Property wise Invoice Details(Specification)</h3>
 				</div>
 				<div class="card-body table-responsive">
 					<div class="col-12">

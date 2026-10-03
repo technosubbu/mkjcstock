@@ -15,8 +15,6 @@ import com.mkjcstock.bean.general.academicyear.AcademicYearBean;
 import com.mkjcstock.dao.connection.DBConnection;
 import com.mkjcstock.exception.DatabaseConnectionException;
 
-
-
 public class AcademicYearDao {
 	
 	final static Logger log = LogManager.getLogger(AcademicYearDao.class);
@@ -142,6 +140,8 @@ public class AcademicYearDao {
 	        return baseClasses;
 	    }
 		
+		
+
 		
 		//Get all Department List
 				public List<AcademicYearBean> getAcademicYearList(AcademicYearBean bb)
@@ -425,4 +425,130 @@ public class AcademicYearDao {
 						 }
 					return i;
 				}
+				
+				public List<AcademicYearBean> getLast10TagTracks() {
+
+				    List<AcademicYearBean> tagTracks = new ArrayList<>();
+
+				    String sql =
+				            "SELECT TOP 10 " +
+				            "t.Id, " +
+				            "t.EntityType, " +
+				            "t.Uid, " +
+				            "t.Code, " +
+				            "t.Title, " +
+				            "t.EnteredOn, " +
+				            "t.ExitedOn, " +
+				            "t.MemberPrivilege, " +
+				            "m.Id AS MemberId, " +
+				            "m.TagId AS MemberTagId, " +
+				            "m.Code AS MemberCode, " +
+				            "m.Name AS MemberName, " +
+				            "m.Email AS MemberEmail, " +
+				            "m.Mobile AS MemberMobile, " +
+				            "m.Privilege AS MemberPrivilegeName " +
+				            "FROM TagTracks t " +
+				            "LEFT JOIN Members m ON t.Uid = m.TagId " +
+				            "ORDER BY t.EnteredOn DESC";
+
+				    try (Connection cn = new DBConnection().getconnection();
+				         PreparedStatement s = cn.prepareStatement(sql);
+				         ResultSet rs = s.executeQuery()) {
+
+				        while (rs.next()) {
+
+				            AcademicYearBean bb = new AcademicYearBean();
+
+				            // TagTracks
+				            bb.setId(rs.getString("Id"));
+				            bb.setEntityType(rs.getInt("EntityType"));
+				            bb.setUid(rs.getString("Uid"));
+				            bb.setCode(rs.getString("Code"));
+				            bb.setTitle(rs.getString("Title"));
+				            bb.setEnteredOn(rs.getString("EnteredOn"));
+				            bb.setExitedOn(rs.getString("ExitedOn"));
+				            bb.setMemberPrivilege(
+				                    rs.getString("MemberPrivilege")
+				            );
+
+				            // Members
+				            bb.setMemberId(rs.getString("MemberId"));
+				            bb.setMemberTagId(rs.getString("MemberTagId"));
+				            bb.setMemberCode(rs.getString("MemberCode"));
+				            bb.setMemberName(rs.getString("MemberName"));
+				            bb.setMemberEmail(rs.getString("MemberEmail"));
+				            bb.setMemberMobile(rs.getString("MemberMobile"));
+				            bb.setMemberPrivilegeName(
+				                    rs.getString("MemberPrivilegeName")
+				            );
+
+				            // Add to correct list
+				            tagTracks.add(bb);
+				        }
+
+				    } catch (SQLException e) {
+				        log.error("Error retrieving last 10 TagTracks records", e);
+				    }
+
+				    return tagTracks;
+				}
+
+
+				public List<AcademicYearBean> getLast10Members() {
+
+				    List<AcademicYearBean> members = new ArrayList<>();
+
+				    String sql =
+				        "SELECT TOP 10 " +
+				        "Id, TagId, Agency, Code, Password, Name, DateOfBirth, " +
+				        "Address, Email, Mobile, Privilege, ScreenMessage, ValidFrom, " +
+				        "ValidTo, RegisteredBy, RegisteredOn, LastUpdatedOn, " +
+				        "MembershipStatus, SendSms, SendEmail, UsePrint, Block, " +
+				        "SystemNotification, Phone " +
+				        "FROM Members " +
+				        "ORDER BY RegisteredOn DESC";
+
+				    try (Connection cn = new DBConnection().getconnection();
+				         PreparedStatement s = cn.prepareStatement(sql);
+				         ResultSet rs = s.executeQuery()) {
+
+				        while (rs.next()) {
+
+				        	AcademicYearBean bb = new AcademicYearBean();
+
+				            bb.setId(rs.getString("Id"));
+				            bb.setTagId(rs.getString("TagId"));
+				            bb.setAgency(rs.getString("Agency"));
+				            bb.setCode(rs.getString("Code"));
+				            bb.setPassword(rs.getString("Password"));
+				            bb.setName(rs.getString("Name"));
+				            bb.setDateOfBirth(rs.getString("DateOfBirth"));
+				            bb.setAddress(rs.getString("Address"));
+				            bb.setEmail(rs.getString("Email"));
+				            bb.setMobile(rs.getString("Mobile"));
+				            bb.setPrivilege(rs.getString("Privilege"));
+				            bb.setScreenMessage(rs.getString("ScreenMessage"));
+				            bb.setValidFrom(rs.getString("ValidFrom"));
+				            bb.setValidTo(rs.getString("ValidTo"));
+				            bb.setRegisteredBy(rs.getString("RegisteredBy"));
+				            bb.setRegisteredOn(rs.getString("RegisteredOn"));
+				            bb.setLastUpdatedOn(rs.getString("LastUpdatedOn"));
+				            bb.setMembershipStatus(rs.getInt("MembershipStatus"));
+				            bb.setSendSms(rs.getBoolean("SendSms"));
+				            bb.setSendEmail(rs.getBoolean("SendEmail"));
+				            bb.setUsePrint(rs.getBoolean("UsePrint"));
+				            bb.setBlock(rs.getBoolean("Block"));
+				            bb.setSystemNotification(rs.getBoolean("SystemNotification"));
+				            bb.setPhone(rs.getString("Phone"));
+
+				            members.add(bb);
+				        }
+
+				    } catch (SQLException e) {
+				        log.error("Error retrieving last 10 Members records", e);
+				    }
+
+				    return members;
+				}
+				
 }

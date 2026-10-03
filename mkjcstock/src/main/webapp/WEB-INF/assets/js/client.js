@@ -433,6 +433,25 @@ $(document).ready(function() {
 	});
 });
 
+$(document).ready(function() {
+	$(document).off("click", "#mkjclibrary").on("click", "#mkjclibrary", function(e) {
+		e.preventDefault();
+
+		$.ajax({
+			url: "portal/JSPFileHandler",
+			type: "GET",
+			data: { page: "mkjclibtrack" },
+			success: function(result) {
+				$(".content-wrapper").html(result);
+			},
+			error: function(xhr, status, error) {
+				console.error("AJAX Error loading academicyear:", status, error, xhr.responseText);
+				alert("Error loading Academic Year content.");
+			}
+		});
+	});
+});
+
 function addpendingcommonfee() {
 
 	let selectedText = $('#settypestunamedetails').find("option:selected").text();
@@ -21066,7 +21085,7 @@ $(document)
 					let qupreid = $('#plgenitemva').val();
 					let genitemid = $('#plgenitemva').find(':selected').data('genitemid');
 					let invoiceno = $('#hiddeninvid').val();
-					let getinvsnid=invsnid;
+					//let getinvsnid=invsnid;
 					let getinvpropsnid=invpropsnid;
 					
 					if (acadid === 'null' || acadid === '' || acadid === null) {
@@ -21098,11 +21117,6 @@ $(document)
 						alert("Refresh and try again");
 						return false;
 					}
-					if (getinvsnid=== 'null' || getinvsnid=== '' || getinvsnid===null || getinvsnid==='0')
-					{
-						alert("Refresh and try again");
-						return false;
-					}
 					if (getinvpropsnid=== 'null' || getinvpropsnid=== '' || getinvpropsnid===null || getinvpropsnid==='0')
 					{
 						alert("Refresh and try again");
@@ -21119,7 +21133,7 @@ $(document)
 						{ val: genitemid, id: '#plgenitemva', msg: 'Select the proper generic item name' },
 						{ val: qupreid, id: '#plgenitemva', msg: 'Select the proper generic item' },
 						{ val: invoiceno, id: '#hiddeninvid', msg: 'Refresh and try again' },
-						{ val: getinvsnid, id:'#di', msg:'Refresh and try again'},
+						//{ val: getinvsnid, id:'#di', msg:'Refresh and try again'},
 						{ val: getinvpropsnid, id:'#getinvpropsnid',msg:'Refresh and try again'}
 					];
 					for (const check of checks) {
@@ -21136,7 +21150,7 @@ $(document)
 					fd.append('ggenitemid', genitemid);
 					fd.append('gqupreid', qupreid);
 					fd.append('ginvoiceno', invoiceno);
-					fd.append('ginvsnid',invsnid);
+					fd.append('ggetinvpropsnid',getinvpropsnid);
 					$('#pracayr,#prltgetdept,#qureid,#plgenitemva,#plgenitemva').removeClass('green-border');
 					$.ajax({
 						url: "portal/AddQualitySpecSerialNo",
@@ -21155,6 +21169,168 @@ $(document)
 					});
 				}
 			
+				$(document).ready(function() {
+					$(document).off("click", "#appviewrdelqc").on("click", "#appviewrdelqc", function(e) {
+						e.preventDefault();
+						$.ajax({
+							url: "portal/JSPFileHandler",
+							type: "GET", 
+							data: { page: "viewordelqualitycheck" }, 
+							success: function(result) {
+								$(".content-wrapper").html(result);
+							},
+							error: function(xhr, status, error) {
+								console.error("Error loading page:", status, error, xhr.responseText);
+								alert("Error loading page.");
+							}
+						});
+					});
+				});
+				
+				$(document)
+					.off('change', '.getitemqcvwrdel')
+					.on('change', '.getitemqcvwrdel', function(e) {
+						e.preventDefault();
+						$('#invoiceindividualitem').show();
+						$('#invoicealltheitem').hide();
+						$('#hiddeninvid').val("");
+						let acadid = $('#pracayr').val();
+						let depid = $('#prltgetdept').val();
+						let gtqureid = $('#pllqouteno').val();
+						let genitemid = $('#plgenitemva').find(':selected').data('genitemid');
+						let qupreid = $('#plgenitemva').val();
+						if (acadid === 'null' || acadid === '' || acadid === null || acadid === '0') {
+							alert("Select appropriate Academic Year");
+							$('#pracayr').addClass('green-border');
+							return false;
+						}
+						else if (depid === 'null' || depid === '' || depid === null || depid === '0') {
+							$('#prltgetdept').addClass('green-border');
+							alert("Select appropriate Department");
+							return false;
+						}
+						else if (gtqureid === 'null' || gtqureid === '' || gtqureid === null || gtqureid === '0') {
+							$('#pllqouteno').addClass('green-border');
+							alert("Select appropriate quotation no details");
+							return false;
+						}
+						else if (genitemid === 'null' || genitemid === '' || genitemid === null || genitemid === '0') {
+							$('#plgenitemva').addClass('green-border');
+							alert("Select appropriate Generic Item Details");
+							return false;
+						}
+						else if (qupreid === 'null' || qupreid === '' || qupreid === null || qupreid === '0') {
+							$('#plgenitemva').addClass('green-border');
+							alert("Refresh and try again ");
+							return false;
+						}
+						$('#pracayr').removeClass('green-border');
+						$('#prltgetdept').removeClass('green-border');
+						$('#pllqouteno').removeClass('green-border');
+						$('#plgenitemva').removeClass('green-border');
+						$.ajax({
+							url: 'portal/VendorInvoiceIndiviItemDetails',
+							type: 'GET',
+							dataType: 'json',
+							data: {
+								getacadid: acadid,
+								getdepid: depid,
+								getgtqureid: gtqureid,
+								getgenitemid: genitemid,
+								getqupreid: qupreid
+							},
+							success: function(data) {
+								if (data && data.length > 0) {
+									$.each(data, function(i, obj) {
+										let formattedDate = 'N/A';
+										if (obj.invdate && obj.invdate !== 'N/A') {
+											let parts = obj.invdate.split('-');
+											formattedDate = `${parts[2]}-${parts[1]}-${parts[0]}`;
+										}
+										$('#hiddeninvid').val(obj.invid || '');
+										$('#vihsnsac').val(obj.hsncode || '');
+										$('#viqty').val(obj.invqty || '0');
+										$('#vidisc').val(obj.invdiscount || '0.00');
+										$('#viunit').val(obj.invunit || '');
+										$('#virate').val(obj.invrate || '0.00');
+										$('#vitotamt').val(obj.totalamount || '0.00');
+										$('#viigst').val(obj.igstpercentage || '0.00');
+										$('#vigst').val(obj.gstpercentage || '0');
+										var halfGst = obj.gstpercentage ? (parseFloat(obj.gstpercentage)/2).toFixed(2) : '0.00';
+										$('#vicgst').val(halfGst);
+										$('#visgst').val(halfGst);
+										// Serial Numbers
+										// $('#viserialno').val(obj.serialno || 'No serial numbers tracked.');	
+										// Invoice General Header Details
+										$('#viinvno').val(obj.invoiceno || 'N/A');
+										$('#viinvdate').val(formattedDate || 'N/A');
+										$('#vigrdtotqty').val(obj.invgrdqty || 'N/A');
+										$('#vigrdtotamt').val(obj.invgrdtotal || 'N/A');
+									});
+								} else {
+									$('#hiddeninvid').val("");
+									alert("No details found for the selected individual item.");
+									// Reset fields
+									$('#vihsnsac, #viqty, #vidisc, #viunit, #virate, #vitotamt, #viigst, #vigst, #vicgst, #visgst, #viinvno, #viinvdate, #vigrdtotqty, #vigrdtotamt').val('');
+								}
+								loaditemqcdetails(gtqureid, acadid, depid, qupreid, genitemid);
+								//loaditemserialnosqc(gtqureid, acadid, depid, qupreid, genitemid);
+								//loaditemspecserialnosqc(gtqureid, acadid, depid, qupreid, genitemid);
+								//loaditemspecdetailsonlyqc(gtqureid, acadid, depid, qupreid, genitemid);
+							},
+							error: function(xhr, status, error) {
+								alert("Failed to load Prepared Generic Item List");
+							}
+						});
+					});
+					
+					function loaditemqcdetails(qureid, acadid, depid, qupreid, genitemid) {
+						let aqureid = qureid;
+						let aacadid = acadid;
+						let adepid = depid;
+						let aqupreid = qupreid;
+						let agenitemid = genitemid;
+						var $tbody = $("#dynamicPropertyBody");
+						$tbody.html('<tr><td colspan="3" class="text-center p-3"><i class="fas fa-spinner fa-spin"></i> Loading specifications...</td></tr>');
+						$.ajax({
+							url: 'VendorInvoiceItemPropertyDetails',
+							type: 'GET',
+							data: {
+								getgtqureid: aqureid,
+								getacadid: aacadid,
+								getdepid: adepid,
+								getqupreid: aqupreid,
+								getgenitemid: agenitemid
+								},
+							dataType: 'json',
+							success: function(data){
+								$tbody.empty();
+								if (data && data.length > 0) {
+									$.each(data, function(index, item) {
+										// Safe fallbacks to prevent rendering undefined properties
+										var propId = item.invitpropid || '';
+										var propName = item.itempropertyname || 'Unknown Property';
+										var propVal = item.propvalue || '';
+										var rowHtml =
+											'<tr class="property-row" data-id="' + propId + '">' +
+											'    <td class="align-middle font-weight-bold text-muted text-sm">' + propName + '</td>' +
+											'    <td>' +
+											'        <input type="text" class="form-control form-control-sm prop-input-value" value="' + propVal + '" />' +
+											'    </td>' +
+											'</tr>';
+								$tbody.append(rowHtml);
+									});
+								} else {
+								$tbody.html('<tr><td colspan="3" class="text-center text-warning p-3">No dynamic properties defined for this item.</td></tr>');
+								}
+							},
+							error: function(xhr, status, error) {
+								console.error("AJAX Error: ", error);
+								$tbody.html('<tr><td colspan="3" class="text-center text-danger p-3"><i class="fas fa-exclamation-triangle"></i> Error loading specifications.</td></tr>');
+							}
+						});
+					}
+				
 $(document).ready(function() {
 	$(document).off("click", "#villageortown").on("click", "#villageortown", function(e) {
 		//$("#villageortown").click(function(e){

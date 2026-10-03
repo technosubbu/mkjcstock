@@ -172,4 +172,11 @@ public int getActiveDepartmentCount(String statusname)
 	AcademicYearDao dd=new AcademicYearDao();
 return dd.getActiveDepartmentCount(bcb);	
 }
+
+public List<AcademicYearBean> getLibraryTrackList()
+{
+	
+	return bd.getLast10TagTracks();
+			
+}
 }

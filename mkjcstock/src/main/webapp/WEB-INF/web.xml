@@ -2767,5 +2767,16 @@
     	<servlet-name>AddQualityCheckSerialNo</servlet-name>
     	<url-pattern>/portal/AddQualityCheckSerialNo</url-pattern>
   	</servlet-mapping>
+  	
+  	<servlet>
+    	<description></description>
+    	<display-name>AddQualitySpecSerialNo</display-name>
+    	<servlet-name>AddQualitySpecSerialNo</servlet-name>
+    	<servlet-class>com.mkjcstock.controller.qualitycheck.AddQualitySpecSerialNo</servlet-class>
+ 	</servlet>
+  	<servlet-mapping>
+    	<servlet-name>AddQualitySpecSerialNo</servlet-name>
+    	<url-pattern>/portal/AddQualitySpecSerialNo</url-pattern>
+  	</servlet-mapping>
   
 </web-app>

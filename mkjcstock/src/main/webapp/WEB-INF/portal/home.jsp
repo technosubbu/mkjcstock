@@ -366,13 +366,12 @@ rotate(
         </li>
 
          </ul>
-</li>
-
-						<li class="nav-item"><a href="#" class="nav-link"
-							style="background: #5b8c84; font-weight: bold; color: white;">
-								<i class="fas fa-wrench nav-icon"></i>
-								<p>
-									SETTINGS <i class="fas fa-angle-left right "></i>
+	</li>
+	<li class="nav-item"><a href="#" class="nav-link"
+			style="background: #5b8c84; font-weight: bold; color: white;">
+				<i class="fas fa-wrench nav-icon"></i>
+							<p>
+							SETTINGS <i class="fas fa-angle-left right "></i>
 									<!-- <span class="right badge badge-danger">New</span> -->
 								</p>
 						</a>
@@ -609,6 +608,21 @@ rotate(
                 <p>APPLY QUALITY CHECK</p>
             </a>
         </li>
+        
+        <li class="nav-item" id="appviewrdelqc">
+            <a href="#" class="nav-link">
+                <i class="far fa-circle nav-icon"></i>
+                <p>VEW AND DELETE QC</p>
+            </a>
+        </li>
+        
+        <li class="nav-item" id="mkjclibrary">
+        <a href="#" class="nav-link"> 
+        <i class="far fa-circle nav-icon"></i>
+		<p>MKJC LIBRARY</p>
+		</a>
+		</li>
+        
     </ul>
 </li>
 

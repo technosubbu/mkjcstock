@@ -34,8 +34,8 @@ public class AddQualitySpecSerialNo extends HttpServlet {
 			String genitemid = requiredParameter(request, "ggenitemid", "Select proper generic item");
 			String qupreid = requiredParameter(request, "gqupreid", "Select the proper generic item");
 			String invid=requiredParameter(request, "ginvoiceno", "Select the proper generic item");
-			String invsnid=requiredParameter(request, "ginvsnid", "Refresh and try again");
-			String invpropsnid=requiredParameter(request, "ginvpropsnid", "Refresh and try again");
+			//String invsnid=requiredParameter(request, "ginvsnid", "Refresh and try again");
+			String invpropsnid=requiredParameter(request, "ggetinvpropsnid", "Refresh and try again");
 			String defectproduct="1";
 		QualityCheckingBean bean = new QualityCheckingBean();
 			bean.setAcadid(acadid);
@@ -43,7 +43,7 @@ public class AddQualitySpecSerialNo extends HttpServlet {
 			bean.setQureid(qureid);
 			bean.setGenitemid(genitemid);
 			bean.setQupreid(qupreid);
-			bean.setInvsnid(invsnid);
+			//bean.setInvsnid(invsnid);
 			bean.setInvid(invid);
 			bean.setUsername(username);
 			bean.setStatus("active");
@@ -57,7 +57,7 @@ public class AddQualitySpecSerialNo extends HttpServlet {
 				return;
 			}
 			bean.setInvfaid(invoiceDetails.get(0).getInvfaid());
-			QualityCheckingBean result = service.addQualityCheckDetailsSerialNo(bean);
+			QualityCheckingBean result = service.addQualityCheckSpecDetailsSiNo(bean);
 			if (result == null) {
 				session.setAttribute("errorMessage", "Quality check could not be saved.");
 			} else {

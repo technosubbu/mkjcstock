@@ -4,6 +4,7 @@ import java.sql.Connection;
 import java.util.List;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+
 import com.mkjcstock.bean.qualtychck.QualityCheckingBean;
 import com.mkjcstock.dao.connection.DBConnection;
 import com.mkjcstock.dao.connection.Manager.transaction.TransactionManager;
@@ -91,6 +92,59 @@ public class QualityCheckService {
 		} finally {
 			endAndClose(con);
 		}
+	}
+	
+	public QualityCheckingBean addQualityCheckSpecDetailsSiNo(QualityCheckingBean bean) throws Exception {
+		if (bean == null) {
+			throw new IllegalArgumentException("Quality check details are required.");
+		}
+		Connection con = null;
+		try {
+			log.info("Quality check creation started");
+			con = db.getconnection();
+			TransactionManager.begin(con);
+			QualityCheckingBean existing = dao.getQualitySpecInvoiceDetailsSiNo(con, bean);
+			if (existing != null) {
+				throw new IllegalArgumentException(
+						"Already applied for defect product. Quality check ID: " + existing.getQcseid());
+			}
+			QualityCheckingBean result = dao.addQualityCheckSpecDetailsSiNo(con, bean);
+			if (result == null) {
+				throw new IllegalStateException("Failed to create the quality check record.");
+			}
+			TransactionManager.commit(con);
+			log.info("Quality check created successfully. qcid: {}", result.getQcseid());
+			return result;
+		} catch (Exception e) {
+			rollback(con);
+			log.error("Error creating quality check", e);
+			throw e;
+		} finally {
+			endAndClose(con);
+		}
+	}
+	
+	
+	public List<QualityCheckingBean> getGenItemQualityCheckDetails(QualityCheckingBean bb) {
+	    Connection con = null;
+	   try {
+	 	   log.info("Quality Check Service : Got Item Quality checking Details");
+	 	   if(bb==null) {
+	 		   throw new IllegalArgumentException("Got Item Quality checking details are empty");
+	 	    }
+	        con = db.getconnection();
+	        TransactionManager.begin(con);
+	        List<QualityCheckingBean> list =
+	        		dao.getGenItemQualityCheckDetails(con,bb);
+	        TransactionManager.commit(con);
+	        return list;
+	    } catch (Exception e) {
+	        TransactionManager.rollback(con);
+	        return null;
+	    } finally {
+	        TransactionManager.end(con);
+	        db.closeConnection(con);
+	    }
 	}
 	
 	private void rollback(Connection con){

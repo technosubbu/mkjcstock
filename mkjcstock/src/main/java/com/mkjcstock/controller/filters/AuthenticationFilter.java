@@ -40,6 +40,8 @@ public class AuthenticationFilter implements Filter {
         ALLOWED_PATHS.add("/LoginPage");
         ALLOWED_PATHS.add("/SignUpPage"); 
         ALLOWED_PATHS.add("/favicon.ico");
+        ALLOWED_PATHS.add("/mkjclibtrack.jsp");
+        ALLOWED_PATHS.add("/AllowedLibrary");
 
         // Action endpoints restricted strictly to 'admin' depcode
        // WRITE_PROTECTED_PATHS.add("/portal/UpdateAcademicFileHandler");

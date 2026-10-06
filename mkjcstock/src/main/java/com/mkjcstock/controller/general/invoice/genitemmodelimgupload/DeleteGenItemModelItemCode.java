@@ -23,8 +23,7 @@ public class DeleteGenItemModelItemCode extends HttpServlet {
             HttpServletRequest request,
             HttpServletResponse response)
             throws ServletException, IOException {
-        IncExpenSettngsService invoiceService =
-                new IncExpenSettngsService();
+        IncExpenSettngsService invoiceService = new IncExpenSettngsService();
         IncomExpendSettingsBean bean =
                 new IncomExpendSettingsBean();
         String itmmdlimgid =
@@ -37,15 +36,13 @@ public class DeleteGenItemModelItemCode extends HttpServlet {
                     "Delete item code request received. itmmdlimgid: {}",
                     itmmdlimgid
             );
-            String status =
-                    invoiceService.deleteGenItemModelItemCode(bean);
-            log.debug(
-                    "Delete item code result. itmmdlimgid: {}, status: {}",
+            String status = invoiceService.deleteGenItemModelItemCode(bean);
+            log.debug("Delete item code result. itmmdlimgid: {}, status: {}",
                     itmmdlimgid,
                     status
             );
             response.getWriter().write(status);
-        } catch (Exception e) {
+        	} catch (Exception e) {
             log.error(
                     "Unexpected error while deleting item code. itmmdlimgid: {}",
                     itmmdlimgid,

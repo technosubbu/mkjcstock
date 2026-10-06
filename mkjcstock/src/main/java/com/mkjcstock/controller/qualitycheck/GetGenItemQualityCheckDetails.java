@@ -7,14 +7,11 @@ import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import com.google.gson.Gson;
 import com.mkjcstock.bean.qualtychck.QualityCheckingBean;
 import com.mkjcstock.service.qualitychecking.QualityCheckService;
-
-
 
 @WebServlet("/GetGenItemQualityCheckDetails")
 public class GetGenItemQualityCheckDetails extends HttpServlet {

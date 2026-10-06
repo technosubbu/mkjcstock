@@ -175,8 +175,6 @@ return dd.getActiveDepartmentCount(bcb);
 
 public List<AcademicYearBean> getLibraryTrackList()
 {
-	
 	return bd.getLast10TagTracks();
-			
 }
 }

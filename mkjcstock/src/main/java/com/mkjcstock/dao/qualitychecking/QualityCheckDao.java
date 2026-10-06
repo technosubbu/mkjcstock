@@ -13,12 +13,12 @@ import org.apache.logging.log4j.Logger;
 
 import com.mkjcstock.bean.qualtychck.QualityCheckingBean;
 import com.mkjcstock.dao.connection.basedao.BaseDAO;
+import com.mkjcstock.utility.date.dateconversion.DateConverter;
 
 public class QualityCheckDao extends BaseDAO {
 	private static final Logger log = LogManager.getLogger(QualityCheckDao.class);
 
-	public QualityCheckingBean addQualityCheckDetails(Connection con, QualityCheckingBean bean)
-			throws SQLException {
+	public QualityCheckingBean addQualityCheckDetails(Connection con, QualityCheckingBean bean) throws SQLException {
 		String sql = "insert into qualitychecking(acadid,depid,qureid,genitemid,invid,"
 				+ "username,description,status,createdat,dfctprodcnt) values(?,?,?,?,?,?,?,?,now(),?)";
 		try (PreparedStatement ps = con.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
@@ -45,7 +45,7 @@ public class QualityCheckDao extends BaseDAO {
 			throw e;
 		}
 	}
-	
+
 	public QualityCheckingBean addQualityCheckDetailsSiNo(Connection con, QualityCheckingBean bean)
 			throws SQLException {
 		String sql = "insert into qualitycheckserino(acadid,depid,qureid,genitemid,invid,invfaid,invsnid,"
@@ -76,7 +76,7 @@ public class QualityCheckDao extends BaseDAO {
 			throw e;
 		}
 	}
-	
+
 	public QualityCheckingBean addQualityCheckSpecDetailsSiNo(Connection con, QualityCheckingBean bean)
 			throws SQLException {
 		String sql = "insert into qualitycheckspecserino(acadid,depid,qureid,genitemid,invid,invfaid,invpropsnid,"
@@ -88,7 +88,7 @@ public class QualityCheckDao extends BaseDAO {
 			ps.setString(4, bean.getGenitemid());
 			ps.setString(5, bean.getInvid());
 			ps.setString(6, bean.getInvfaid());
-			//ps.setString(7, bean.getInvsnid());
+			// ps.setString(7, bean.getInvsnid());
 			ps.setString(7, bean.getInvpropsnid());
 			ps.setString(8, bean.getDefectproduct());
 			ps.setString(9, bean.getUsername());
@@ -131,7 +131,7 @@ public class QualityCheckDao extends BaseDAO {
 				found.setQureid(rs.getString("qureid"));
 				found.setGenitemid(rs.getString("genitemid"));
 				found.setInvid(rs.getString("invid"));
-				//found.setInvsnid(rs.getString("invsnid"));
+				// found.setInvsnid(rs.getString("invsnid"));
 				found.setUsername(rs.getString("username"));
 				found.setDescription(rs.getString("description"));
 				found.setStatus(rs.getString("status"));
@@ -140,7 +140,7 @@ public class QualityCheckDao extends BaseDAO {
 			}
 		}
 	}
-	
+
 	public QualityCheckingBean getQualityCheckInvoiceDetailsSiNo(Connection con, QualityCheckingBean bean)
 			throws SQLException {
 		String sql = "select qcseid,acadid,invsnid,invfaid,depid,qureid,genitemid,invid,username,"
@@ -166,7 +166,7 @@ public class QualityCheckDao extends BaseDAO {
 				found.setGenitemid(rs.getString("genitemid"));
 				found.setInvid(rs.getString("invid"));
 				found.setInvsnid(rs.getString("invsnid"));
-				found.setInvfaid(rs.getString("invfaid"));				
+				found.setInvfaid(rs.getString("invfaid"));
 				found.setUsername(rs.getString("username"));
 				found.setDescription(rs.getString("description"));
 				found.setStatus(rs.getString("status"));
@@ -175,7 +175,7 @@ public class QualityCheckDao extends BaseDAO {
 			}
 		}
 	}
-	
+
 	public QualityCheckingBean getQualitySpecInvoiceDetailsSiNo(Connection con, QualityCheckingBean bean)
 			throws SQLException {
 		String sql = "select qcspseid,acadid,invfaid,depid,qureid,genitemid,invid,username,"
@@ -200,7 +200,7 @@ public class QualityCheckDao extends BaseDAO {
 				found.setQureid(rs.getString("qureid"));
 				found.setGenitemid(rs.getString("genitemid"));
 				found.setInvid(rs.getString("invid"));
-				found.setInvfaid(rs.getString("invfaid"));				
+				found.setInvfaid(rs.getString("invfaid"));
 				found.setUsername(rs.getString("username"));
 				found.setDescription(rs.getString("description"));
 				found.setStatus(rs.getString("status"));
@@ -210,8 +210,7 @@ public class QualityCheckDao extends BaseDAO {
 		}
 	}
 
-	public List<QualityCheckingBean> getInvfaidDetails(Connection con, QualityCheckingBean bean)
-			throws SQLException {
+	public List<QualityCheckingBean> getInvfaidDetails(Connection con, QualityCheckingBean bean) throws SQLException {
 		if (bean == null) {
 			throw new IllegalArgumentException("Quality check search details are required.");
 		}
@@ -247,138 +246,470 @@ public class QualityCheckDao extends BaseDAO {
 		}
 		return results;
 	}
-	
-	public List<QualityCheckingBean> getGenItemQualityCheckDetails(
-	        Connection con, QualityCheckingBean bb) {
 
-	    List<QualityCheckingBean> results = new ArrayList<>();
-	    List<String> conditions = new ArrayList<>();
-	    List<Object> parameters = new ArrayList<>();
+	public List<QualityCheckingBean> getGenItemQualityCheckDetails(Connection con, QualityCheckingBean bb) {
+		List<QualityCheckingBean> results = new ArrayList<>();
+		List<String> conditions = new ArrayList<>();
+		List<Object> parameters = new ArrayList<>();
+		StringBuilder sql = new StringBuilder("SELECT qc.qcid, qc.acadid, qc.depid, qc.qureid, "
+				+ "qc.genitemid, qc.invid, qc.dfctprodcnt, "
+				+ "qc.description AS qcdescription, qc.status AS qcstatus, "
+				+ "qc.username AS qcusername, qc.createdat AS qccreatedat, "
+				+ "id.vdrid, id.invfaid, id.rate, id.igst, id.hsnid, "
+				+ "id.quantity, id.unit, id.discount, id.totalamount, " + "id.gstrate, id.gstid, "
+				+ "gi.genitem, gi.photo, vdr.businessname, hd.hsncode, "
+				+ "gst.gstpercentage, vii.invdate, vii.invqty, " + "vii.grandtotamt, vii.invno, "
+				+ "vp.invitpropid, gp.propertyname, vp.propvalue " + "FROM qualitychecking AS qc "
+				+ "INNER JOIN invoicedetails AS id " + "ON id.invid = qc.invid AND id.genitemid = qc.genitemid "
+				+ "INNER JOIN genericitem AS gi ON gi.genitemid = qc.genitemid "
+				+ "INNER JOIN hsndetails AS hd ON hd.hsnid = id.hsnid "
+				+ "INNER JOIN gstdetails AS gst ON gst.gstid = id.gstid "
+				+ "INNER JOIN vendorprofile AS vdr ON vdr.vdrid = id.vdrid "
+				+ "LEFT JOIN vdrinvinfos AS vii ON vii.qureid = qc.qureid " + "LEFT JOIN vdrinvitemproperties AS vp "
+				+ "ON vp.invid = qc.invid AND vp.genitemid = qc.genitemid "
+				+ "LEFT JOIN genericitemproperties AS gp ON gp.gitpid = vp.gitpid");
+		if (bb != null) {
+			if (bb.getAcadid() != null && !bb.getAcadid().isEmpty()) {
+				conditions.add("qc.acadid = ?");
+				parameters.add(bb.getAcadid());
+			}
+			if (bb.getDepid() != null && !bb.getDepid().isEmpty()) {
+				conditions.add("qc.depid = ?");
+				parameters.add(bb.getDepid());
+			}
+			if (bb.getQureid() != null && !bb.getQureid().isEmpty()) {
+				conditions.add("qc.qureid = ?");
+				parameters.add(bb.getQureid());
+			}
+			if (bb.getInvid() != null && !bb.getInvid().isEmpty()) {
+				conditions.add("qc.invid = ?");
+				parameters.add(bb.getInvid());
+			}
+			if (bb.getGenitemid() != null && !bb.getGenitemid().isEmpty()) {
+				conditions.add("qc.genitemid = ?");
+				parameters.add(bb.getGenitemid());
+			}
+		}
+		if (!conditions.isEmpty()) {
+			sql.append(" WHERE ").append(String.join(" AND ", conditions));
+		}
+		sql.append(" ORDER BY qc.qcid DESC");
+		try (PreparedStatement ps = con.prepareStatement(sql.toString())) {
+			for (int i = 0; i < parameters.size(); i++) {
+				ps.setObject(i + 1, parameters.get(i));
+			}
+			try (ResultSet rs = ps.executeQuery()) {
+				while (rs.next()) {
+					QualityCheckingBean bean = new QualityCheckingBean();
+					bean.setQcid(rs.getString("qcid"));
+					bean.setAcadid(rs.getString("acadid"));
+					bean.setDepid(rs.getString("depid"));
+					bean.setQureid(rs.getString("qureid"));
+					bean.setGenitemid(rs.getString("genitemid"));
+					bean.setInvid(rs.getString("invid"));
+					bean.setDfctprodcnt(rs.getString("dfctprodcnt"));
+					bean.setQcdescription(rs.getString("qcdescription"));
+					bean.setQcstatus(rs.getString("qcstatus"));
+					bean.setQcusername(rs.getString("qcusername"));
+					bean.setQccreatedat(rs.getString("qccreatedat"));
+					// Related invoice and item details
+					bean.setVdrid(rs.getString("vdrid"));
+					bean.setInvfaid(rs.getString("invfaid"));
+					bean.setItemname(rs.getString("genitem"));
+					bean.setItemphoto(rs.getString("photo"));
+					bean.setBusinessname(rs.getString("businessname"));
+					bean.setInvrate(rs.getString("rate"));
+					bean.setIgstpercentage(rs.getString("igst"));
+					bean.setHsnid(rs.getString("hsnid"));
+					bean.setHsncode(rs.getString("hsncode"));
+					bean.setInvqty(rs.getString("quantity"));
+					bean.setInvunit(rs.getString("unit"));
+					bean.setInvdiscount(rs.getString("discount"));
+					bean.setTotalamount(rs.getString("totalamount"));
+					bean.setGstrate(rs.getString("gstrate"));
+					bean.setGstid(rs.getString("gstid"));
+					bean.setGstpercentage(rs.getString("gstpercentage"));
+					// Vendor invoice information
+					bean.setInvdate(rs.getString("invdate"));
 
-	    StringBuilder sql = new StringBuilder(
-	            "SELECT qc.qcid, qc.acadid, qc.depid, qc.qureid, "
-	          + "qc.genitemid, qc.invid, qc.dfctprodcnt, "
-	          + "qc.description AS qcdescription, qc.status AS qcstatus, "
-	          + "qc.username AS qcusername, qc.createdat AS qccreatedat, "
-	          + "id.vdrid, id.invfaid, id.rate, id.igst, id.hsnid, "
-	          + "id.quantity, id.unit, id.discount, id.totalamount, "
-	          + "id.gstrate, id.gstid, "
-	          + "gi.genitem, gi.photo, vdr.businessname, hd.hsncode, "
-	          + "gst.gstpercentage, vii.invdate, vii.invqty, "
-	          + "vii.grandtotamt, vii.invno, "
-	          + "vp.invitpropid, gp.propertyname, vp.propvalue "
-	          + "FROM qualitychecking AS qc "
-	          + "INNER JOIN invoicedetails AS id "
-	          + "ON id.invid = qc.invid AND id.genitemid = qc.genitemid "
-	          + "INNER JOIN genericitem AS gi ON gi.genitemid = qc.genitemid "
-	          + "INNER JOIN hsndetails AS hd ON hd.hsnid = id.hsnid "
-	          + "INNER JOIN gstdetails AS gst ON gst.gstid = id.gstid "
-	          + "INNER JOIN vendorprofile AS vdr ON vdr.vdrid = id.vdrid "
-	          + "LEFT JOIN vdrinvinfos AS vii ON vii.qureid = qc.qureid "
-	          + "LEFT JOIN vdrinvitemproperties AS vp "
-	          + "ON vp.invid = qc.invid AND vp.genitemid = qc.genitemid "
-	          + "LEFT JOIN genericitemproperties AS gp ON gp.gitpid = vp.gitpid");
+					bean.setInvoiceno(rs.getString("invno"));
+					bean.setInvgrdqty(rs.getString("invqty"));
+					bean.setInvgrdtotal(rs.getString("grandtotamt"));
 
-	    if (bb != null) {
-	        if (bb.getAcadid() != null && !bb.getAcadid().isEmpty()) {
-	            conditions.add("qc.acadid = ?");
-	            parameters.add(bb.getAcadid());
-	        }
-	        if (bb.getDepid() != null && !bb.getDepid().isEmpty()) {
-	            conditions.add("qc.depid = ?");
-	            parameters.add(bb.getDepid());
-	        }
-	        if (bb.getQureid() != null && !bb.getQureid().isEmpty()) {
-	            conditions.add("qc.qureid = ?");
-	            parameters.add(bb.getQureid());
-	        }
-	        if (bb.getInvid() != null && !bb.getInvid().isEmpty()) {
-	            conditions.add("qc.invid = ?");
-	            parameters.add(bb.getInvid());
-	        }
-	        if (bb.getGenitemid() != null && !bb.getGenitemid().isEmpty()) {
-	            conditions.add("qc.genitemid = ?");
-	            parameters.add(bb.getGenitemid());
-	        }
-	    }
+					// Item properties
+					bean.setInvitpropid(rs.getString("invitpropid"));
+					bean.setItempropertyname(rs.getString("propertyname"));
+					bean.setPropvalue(rs.getString("propvalue"));
 
-	    if (!conditions.isEmpty()) {
-	        sql.append(" WHERE ").append(String.join(" AND ", conditions));
-	    }
+					results.add(bean);
+				}
+			}
+		} catch (SQLException e) {
+			log.error("Error retrieving quality-checking details: " + e.getMessage(), e);
+		}
 
-	    sql.append(" ORDER BY qc.qcid DESC");
-
-	    try (PreparedStatement ps = con.prepareStatement(sql.toString())) {
-	        for (int i = 0; i < parameters.size(); i++) {
-	            ps.setObject(i + 1, parameters.get(i));
-	        }
-
-	        try (ResultSet rs = ps.executeQuery()) {
-	            while (rs.next()) {
-	            	QualityCheckingBean bean = new QualityCheckingBean();
-
-	                // Quality-check record
-	                bean.setQcid(rs.getString("qcid"));
-	                bean.setAcadid(rs.getString("acadid"));
-	                bean.setDepid(rs.getString("depid"));
-	                bean.setQureid(rs.getString("qureid"));
-	                bean.setGenitemid(rs.getString("genitemid"));
-	                bean.setInvid(rs.getString("invid"));
-	                bean.setDfctprodcnt(rs.getString("dfctprodcnt"));
-	                bean.setQcdescription(rs.getString("qcdescription"));
-	                bean.setQcstatus(rs.getString("qcstatus"));
-	                bean.setQcusername(rs.getString("qcusername"));
-	                bean.setQccreatedat(rs.getString("qccreatedat"));
-
-	                // Related invoice and item details
-	                bean.setVdrid(rs.getString("vdrid"));
-	                bean.setInvfaid(rs.getString("invfaid"));
-	                bean.setItemname(rs.getString("genitem"));
-	                bean.setItemphoto(rs.getString("photo"));
-	                bean.setBusinessname(rs.getString("businessname"));
-	                bean.setInvrate(rs.getString("rate"));
-	                bean.setIgstpercentage(rs.getString("igst"));
-	                bean.setHsnid(rs.getString("hsnid"));
-	                bean.setHsncode(rs.getString("hsncode"));
-	                bean.setInvqty(rs.getString("quantity"));
-	                bean.setInvunit(rs.getString("unit"));
-	                bean.setInvdiscount(rs.getString("discount"));
-	                bean.setTotalamount(rs.getString("totalamount"));
-	                bean.setGstrate(rs.getString("gstrate"));
-	                bean.setGstid(rs.getString("gstid"));
-	                bean.setGstpercentage(rs.getString("gstpercentage"));
-
-	                // Vendor invoice information
-	                bean.setInvdate(rs.getString("invdate"));
-	               
-	                bean.setInvoiceno(rs.getString("invno"));
-	                bean.setInvgrdqty(rs.getString("invqty"));
-	                bean.setInvgrdtotal(rs.getString("grandtotamt"));
-
-	                // Item properties
-	                bean.setInvitpropid(rs.getString("invitpropid"));
-	                bean.setItempropertyname(rs.getString("propertyname"));
-	                bean.setPropvalue(rs.getString("propvalue"));
-
-	                results.add(bean);
-	            }
-	        }
-	    } catch (SQLException e) {
-	        log.error("Error retrieving quality-checking details: "
-	                + e.getMessage(), e);
-	    }
-
-	    return results;
+		return results;
 	}
-	
+
+	public String updateQualtyCheckDeftProDetl(Connection con, QualityCheckingBean beanValue) {
+		PreparedStatement ps = null;
+		ResultSet rs = null;
+		String qcid = null;
+		String description = null;
+		String defectprod = null;
+		try {
+			if (beanValue == null) {
+				return "INVALID_REQUEST";
+			}
+			qcid = beanValue.getQcid();
+			description = beanValue.getDescription();
+			defectprod = beanValue.getDefectproduct();
+			log.debug("Starting quality checking Generic Item validation. qcid ", qcid);
+			String updateQuery = "update qualitychecking set dfctprodcnt = ?,description=? where qcid = ?";
+			ps = con.prepareStatement(updateQuery);
+			ps.setString(1, defectprod);
+			ps.setString(2, description);
+			ps.setString(3, qcid);
+			int count = ps.executeUpdate();
+			if (count > 0) {
+				log.info("Generic Item Quality Check has been updated successfully. qcid rows modified: {}", qcid,
+						count);
+				return "SUCCESS";
+			}
+			log.warn("No rows updated for qcid: {}", qcid);
+			return "FAILED_TO_UPDATE";
+		} catch (Exception e) {
+			log.error("Error while validating/updating Quality Check. qcid ", qcid, e);
+			return "SYSTEM_ERROR";
+		} finally {
+			close(rs);
+			close(ps);
+		}
+	}
+
+	public List<QualityCheckingBean> getQuaityControlItemwiseSerialNoDetl(Connection con, QualityCheckingBean bb) {
+		PreparedStatement ps = null;
+		ResultSet rs = null;
+		List<QualityCheckingBean> baseClasses = new ArrayList<>();
+		StringBuilder sqlBuilder = new StringBuilder("SELECT qcs.qcseid, qcs.acadid, qcs.depid,"
+				+ "qcs.qureid, qcs.genitemid, qcs.invid, qcs.invfaid, qcs.invsnid, "
+				+ "qcs.dfctprodcnt, qcs.description AS qc_description, "
+				+ "qcs.status AS qc_status, qcs.username AS qc_username, qcs.createdat AS qc_createdat, "
+				+ "id.vdrid, id.username, id.status, id.createdat, "
+				+ "id.rate, id.igst, id.hsnid, id.quantity, id.unit, "
+				+ "id.discount, id.totalamount, id.gstrate, id.gstid,gi.genitem, gi.photo, vdr.businessname, "
+				+ "hd.hsncode, gst.gstid, gst.gstpercentage, vii.invdate, vii.invqty, vii.grandtotamt, vii.invno, "
+				+ "sn.invsnid, sn.serialno, sn.description AS serial_desc FROM qualitycheckserino AS qcs "
+				+ "INNER JOIN invoicedetails AS id ON id.invid = qcs.invid AND id.qureid = qcs.qureid AND "
+				+ "id.genitemid = qcs.genitemid INNER JOIN genericitem AS gi ON gi.genitemid = qcs.genitemid "
+				+ "INNER JOIN hsndetails AS hd ON hd.hsnid = id.hsnid INNER JOIN gstdetails AS gst "
+				+ "ON gst.gstid = id.gstid INNER JOIN vendorprofile AS vdr "
+				+ "ON vdr.vdrid = id.vdrid LEFT JOIN vdrinvinfos AS vii "
+				+ "ON vii.qureid = qcs.qureid INNER JOIN invitemserialnos AS sn "
+				+ "ON sn.invsnid = qcs.invsnid AND sn.qureid = qcs.qureid AND sn.genitemid = qcs.genitemid");
+		List<String> conditions = new ArrayList<>();
+		List<Object> parameters = new ArrayList<>();
+		if (bb != null) {
+			if (bb.getAcadid() != null && !bb.getAcadid().isEmpty()) {
+				conditions.add("id.acadid = ?");
+				parameters.add(bb.getAcadid());
+			}
+			if (bb.getDepid() != null && !bb.getDepid().isEmpty()) {
+				conditions.add("id.depid = ?");
+				parameters.add(bb.getDepid());
+			}
+			if (bb.getQureid() != null && !bb.getQureid().isEmpty()) {
+				conditions.add("id.qureid = ?");
+				parameters.add(bb.getQureid());
+			}
+			if (bb.getVdrid() != null && !bb.getVdrid().isEmpty()) {
+				conditions.add("id.vdrid = ?");
+				parameters.add(bb.getVdrid());
+			}
+			if (bb.getInvfaid() != null && !bb.getInvfaid().isEmpty()) {
+				conditions.add("id.invfaid = ?");
+				parameters.add(bb.getInvfaid());
+			}
+			if (bb.getInvid() != null && !bb.getInvid().isEmpty()) {
+				conditions.add("id.invid = ?");
+				parameters.add(bb.getInvid());
+			}
+			if (bb.getGenitemid() != null && !bb.getGenitemid().isEmpty()) {
+				conditions.add("id.genitemid = ?");
+				parameters.add(bb.getGenitemid());
+			}
+		}
+		if (!conditions.isEmpty()) {
+			sqlBuilder.append(" WHERE ").append(String.join(" AND ", conditions));
+		}
+		try {
+			ps = con.prepareStatement(sqlBuilder.toString());
+			for (int i = 0; i < parameters.size(); i++) {
+				ps.setObject(i + 1, parameters.get(i));
+			}
+			rs = ps.executeQuery();
+			while (rs.next()) {
+				QualityCheckingBean currentBb = new QualityCheckingBean();
+				currentBb.setQcseid(rs.getString("qcs.qcseid"));
+				currentBb.setInvid(rs.getString("invid"));
+				currentBb.setQureid(rs.getString("qureid"));
+				currentBb.setGenitemid(rs.getString("genitemid"));
+				currentBb.setVdrid(rs.getString("vdrid"));
+				currentBb.setInvfaid(rs.getString("invfaid"));
+				currentBb.setUsername(rs.getString("username"));
+				currentBb.setStatus(rs.getString("status"));
+				currentBb.setCreatedat(rs.getString("createdat"));
+				currentBb.setItemname(rs.getString("genitem"));
+				currentBb.setItemphoto(rs.getString("photo"));
+				currentBb.setBusinessname(rs.getString("businessname"));
+				currentBb.setInvsnid(rs.getString("sn.invsnid"));
+				currentBb.setSerialno(rs.getString("sn.serialno"));
+				currentBb.setDescription(rs.getString("serial_desc"));
+				currentBb.setInvdate(rs.getString("invdate"));
+				String datevalue = currentBb.getInvdate();
+				if (datevalue != null) {
+					String formattedDate = DateConverter.convertDateFormat(datevalue);
+					currentBb.setInvdate(formattedDate);
+				}
+				currentBb.setInvoiceno(rs.getString("invno"));
+				currentBb.setInvgrdqty(rs.getString("invqty"));
+				currentBb.setInvgrdtotal(rs.getString("grandtotamt"));
+				currentBb.setInvrate(rs.getString("rate"));
+				currentBb.setIgstpercentage(rs.getString("igst"));
+				currentBb.setHsnid(rs.getString("hsnid"));
+				currentBb.setHsncode(rs.getString("hsncode"));
+				currentBb.setInvqty(rs.getString("quantity"));
+				currentBb.setInvunit(rs.getString("unit"));
+				currentBb.setInvdiscount(rs.getString("discount"));
+				currentBb.setTotalamount(rs.getString("totalamount"));
+				currentBb.setGstrate(rs.getString("gstrate"));
+				currentBb.setGstid(rs.getString("gstid"));
+				currentBb.setGstpercentage(rs.getString("gstpercentage"));
+				currentBb.setQcdescription(rs.getString("qc_description"));
+				currentBb.setDefectproduct(rs.getString("qcs.dfctprodcnt"));
+				baseClasses.add(currentBb);
+			}
+		} catch (SQLException e) {
+			log.error("Error retrieving Quality Check serial number details: " + e.getMessage());
+		} finally {
+			if (rs != null)
+				try {
+					rs.close();
+				} catch (SQLException ignored) {
+				}
+			if (ps != null)
+				try {
+					ps.close();
+				} catch (SQLException ignored) {
+				}
+		}
+		return baseClasses;
+	}
+
+	public String deleteGenItemSerialNoQC(Connection con, QualityCheckingBean beanValue) {
+		PreparedStatement ps = null;
+		ResultSet rs = null;
+		String qcseid = null;
+		try {
+			if (beanValue == null) {
+				return "INVALID_REQUEST";
+			}
+			qcseid = beanValue.getQcseid();
+			if (qcseid == null || qcseid.trim().isEmpty()) {
+				return "INVALID_REQUEST";
+			}
+			String deleteQuery = "delete from qualitycheckserino where qcseid = ?";
+			ps = con.prepareStatement(deleteQuery);
+			ps.setString(1, qcseid);
+			int count = ps.executeUpdate();
+			if (count > 0) {
+				log.info("Quality Check serial number details deleted successfully. qcseid ", qcseid, count);
+				return "SUCCESS";
+			}
+			log.warn("No rows modified while deleting Quality Check serial number. qcseid: {}", qcseid);
+			return "FAILED_TO_DELETE";
+		} catch (Exception e) {
+			log.error("Error while deleting Quality Check serial number. qcseid: {}", qcseid, e);
+			return "SYSTEM_ERROR";
+		} finally {
+			close(rs);
+			close(ps);
+		}
+	}
+
+	public String deleteGenItemSpecSerialNoQC(Connection con, QualityCheckingBean beanValue) {
+		PreparedStatement ps = null;
+		ResultSet rs = null;
+		String qcspseid = null;
+		try {
+			if (beanValue == null) {
+				return "INVALID_REQUEST";
+			}
+			qcspseid = beanValue.getQcspseid();
+			if (qcspseid == null || qcspseid.trim().isEmpty()) {
+				return "INVALID_REQUEST";
+			}
+			String deleteQuery = "delete from qualitycheckspecserino where qcspseid = ?";
+			ps = con.prepareStatement(deleteQuery);
+			ps.setString(1, qcspseid);
+			int count = ps.executeUpdate();
+			if (count > 0) {
+				log.info("Quality Check serial number (Specification) details deleted successfully. qcspseid ",
+						qcspseid, count);
+				return "SUCCESS";
+			}
+			log.warn("No rows modified while deleting Quality Check serial number (Specification). qcspseid: {}",
+					qcspseid);
+			return "FAILED_TO_DELETE";
+		} catch (Exception e) {
+			log.error("Error while deleting Quality Check serial number (Specification). qcspseid: {}", qcspseid, e);
+			return "SYSTEM_ERROR";
+		} finally {
+			close(rs);
+			close(ps);
+		}
+	}
+
+	public List<QualityCheckingBean> getQualtyCntlItmSpecSlNoDetl(Connection con, QualityCheckingBean bb) {
+		PreparedStatement ps = null;
+		ResultSet rs = null;
+		List<QualityCheckingBean> baseClasses = new ArrayList<>();
+		StringBuilder sqlBuilder = new StringBuilder("SELECT " + "qcs.qcspseid AS qcspseid, "
+				+ "qcs.acadid AS qc_acadid, " + "qcs.depid AS qc_depid, " + "qcs.qureid AS qc_qureid, "
+				+ "qcs.genitemid AS qc_genitemid, " + "qcs.invid AS qc_invid, " + "qcs.invfaid AS qc_invfaid, "
+				+ "qcs.invpropsnid AS qc_invpropsnid, " + "qcs.dfctprodcnt AS qc_dfctprodcnt, "
+				+ "qcs.description AS qc_description, " + "qcs.status AS qc_status, " + "qcs.username AS qc_username, "
+				+ "qcs.createdat AS qc_createdat, "
+				+ "id.vdrid AS vdrid, " + "id.username AS inv_username, " + "id.status AS inv_status, "
+				+ "id.createdat AS inv_createdat, " + "id.rate AS rate, " + "id.igst AS igst, " + "id.hsnid AS hsnid, "
+				+ "id.quantity AS quantity, " + "id.unit AS unit, " + "id.discount AS discount, "
+				+ "id.totalamount AS totalamount, " + "id.gstrate AS gstrate, " + "id.gstid AS gstid, "
+				+ "gi.genitem AS genitem, " + "gi.photo AS photo, "
+				+ "vdr.businessname AS businessname, "
+				+ "hd.hsncode AS hsncode, "
+				+ "gst.gstid AS gst_gstid, " + "gst.gstpercentage AS gstpercentage, "
+				+ "vii.invdate AS invdate, " + "vii.invqty AS invqty, " + "vii.grandtotamt AS grandtotamt, "
+				+ "vii.invno AS invno,sn.serialno, "
+				+ "sn.invpropsnid AS sn_invpropsnid "
+				+ "FROM qualitycheckspecserino AS qcs "
+				+ "INNER JOIN invoicedetails AS id " + "ON id.invid = qcs.invid " + "AND id.qureid = qcs.qureid "
+				+ "AND id.genitemid = qcs.genitemid "
+				+ "INNER JOIN genericitem AS gi " + "ON gi.genitemid = qcs.genitemid "
+				+ "INNER JOIN hsndetails AS hd " + "ON hd.hsnid = id.hsnid "
+				+ "INNER JOIN gstdetails AS gst " + "ON gst.gstid = id.gstid "
+				+ "INNER JOIN vendorprofile AS vdr " + "ON vdr.vdrid = id.vdrid "
+				+ "LEFT JOIN vdrinvinfos AS vii " + "ON vii.qureid = qcs.qureid " + "AND vii.invid = qcs.invid "
+				+ "INNER JOIN invitemspecserialnos AS sn " + "ON sn.invpropsnid = qcs.invpropsnid "
+				+ "AND sn.qureid = qcs.qureid " + "AND sn.invid = qcs.invid ");
+		List<String> conditions = new ArrayList<>();
+		List<Object> parameters = new ArrayList<>();
+		if (bb != null) {
+			if (bb.getAcadid() != null && !bb.getAcadid().isEmpty()) {
+				conditions.add("qcs.acadid = ?");
+				parameters.add(bb.getAcadid());
+			}
+			if (bb.getDepid() != null && !bb.getDepid().isEmpty()) {
+				conditions.add("qcs.depid = ?");
+				parameters.add(bb.getDepid());
+			}
+			if (bb.getQureid() != null && !bb.getQureid().isEmpty()) {
+				conditions.add("qcs.qureid = ?");
+				parameters.add(bb.getQureid());
+			}
+			if (bb.getVdrid() != null && !bb.getVdrid().isEmpty()) {
+				conditions.add("id.vdrid = ?");
+				parameters.add(bb.getVdrid());
+			}
+			if (bb.getInvfaid() != null && !bb.getInvfaid().isEmpty()) {
+				conditions.add("qcs.invfaid = ?");
+				parameters.add(bb.getInvfaid());
+			}
+			if (bb.getInvid() != null && !bb.getInvid().isEmpty()) {
+				conditions.add("qcs.invid = ?");
+				parameters.add(bb.getInvid());
+			}
+			if (bb.getGenitemid() != null && !bb.getGenitemid().isEmpty()) {
+				conditions.add("qcs.genitemid = ?");
+				parameters.add(bb.getGenitemid());
+			}
+			if (bb.getQcspseid() != null && !bb.getQcspseid().isEmpty()) {
+				conditions.add("qcs.qcspseid = ?");
+				parameters.add(bb.getQcspseid());
+			}
+		}
+		if (!conditions.isEmpty()) {
+			sqlBuilder.append(" WHERE ").append(String.join(" AND ", conditions));
+		}
+		try {
+			ps = con.prepareStatement(sqlBuilder.toString());
+			for (int i = 0; i < parameters.size(); i++) {
+				ps.setObject(i + 1, parameters.get(i));
+			}
+			rs = ps.executeQuery();
+			while (rs.next()) {
+				QualityCheckingBean currentBb = new QualityCheckingBean();
+				currentBb.setQcspseid(rs.getString("qcspseid"));
+				currentBb.setInvid(rs.getString("qc_invid"));
+				currentBb.setQureid(rs.getString("qc_qureid"));
+				currentBb.setGenitemid(rs.getString("qc_genitemid"));
+				currentBb.setVdrid(rs.getString("vdrid"));
+				currentBb.setInvfaid(rs.getString("qc_invfaid"));
+				currentBb.setUsername(rs.getString("qc_username"));
+				currentBb.setStatus(rs.getString("qc_status"));
+				currentBb.setCreatedat(rs.getString("qc_createdat"));
+				currentBb.setItemname(rs.getString("genitem"));
+				currentBb.setItemphoto(rs.getString("photo"));
+				currentBb.setBusinessname(rs.getString("businessname"));
+				currentBb.setInvpropsnid(rs.getString("sn_invpropsnid"));
+				currentBb.setInvdate(rs.getString("invdate"));
+				String datevalue = currentBb.getInvdate();
+				if (datevalue != null) {
+					String formattedDate = DateConverter.convertDateFormat(datevalue);
+					currentBb.setInvdate(formattedDate);
+					}
+				currentBb.setInvoiceno(rs.getString("invno"));
+				currentBb.setInvgrdqty(rs.getString("invqty"));
+				currentBb.setInvgrdtotal(rs.getString("grandtotamt"));
+				currentBb.setInvrate(rs.getString("rate"));
+				currentBb.setIgstpercentage(rs.getString("igst"));
+				currentBb.setHsnid(rs.getString("hsnid"));
+				currentBb.setHsncode(rs.getString("hsncode"));
+				currentBb.setInvqty(rs.getString("quantity"));
+				currentBb.setInvunit(rs.getString("unit"));
+				currentBb.setInvdiscount(rs.getString("discount"));
+				currentBb.setTotalamount(rs.getString("totalamount"));
+				currentBb.setGstrate(rs.getString("gstrate"));
+				currentBb.setGstid(rs.getString("gstid"));
+				currentBb.setGstpercentage(rs.getString("gstpercentage"));
+				currentBb.setQcdescription(rs.getString("qc_description"));
+				currentBb.setDefectproduct(rs.getString("qc_dfctprodcnt"));
+				currentBb.setSerialno(rs.getString("sn.serialno"));
+				baseClasses.add(currentBb);
+			}
+		} catch (SQLException e) {
+			log.error("Error retrieving Quality Check specification serial number details: " + e.getMessage(), e);
+		} finally {
+			if (rs != null) {
+				try {
+					rs.close();
+				} catch (SQLException ignored) {
+				}
+			}
+			if (ps != null) {
+				try {
+					ps.close();
+				} catch (SQLException ignored) {
+				}
+			}
+		}
+		return baseClasses;
+	}
+
 	private void addCondition(List<String> conditions, List<String> parameters, String column, String value) {
 		if (value != null && !value.trim().isEmpty()) {
 			conditions.add(column + " = ?");
 			parameters.add(value.trim());
 		}
 	}
-	
-	
-	
-	
+
 }

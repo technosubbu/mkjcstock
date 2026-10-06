@@ -612,16 +612,23 @@ rotate(
         <li class="nav-item" id="appviewrdelqc">
             <a href="#" class="nav-link">
                 <i class="far fa-circle nav-icon"></i>
-                <p>VEW AND DELETE QC</p>
+                <p>VIEW AND DELETE QC</p>
             </a>
         </li>
         
-        <li class="nav-item" id="mkjclibrary">
+        <li class="nav-item" id="reportqc">
+            <a href="#" class="nav-link">
+                <i class="far fa-circle nav-icon"></i>
+                <p>REPORT</p>
+            </a>
+        </li>
+        
+        <!-- <li class="nav-item" id="mkjclibrary">
         <a href="#" class="nav-link"> 
         <i class="far fa-circle nav-icon"></i>
 		<p>MKJC LIBRARY</p>
 		</a>
-		</li>
+		</li> -->
         
     </ul>
 </li>

@@ -8,7 +8,8 @@ import java.util.Properties;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
-import com.mysql.cj.jdbc.MysqlDataSource; // 🔥 Import this
+//import com.microsoft.sqlserver.jdbc.SQLServerDataSource;
+import com.mysql.cj.jdbc.MysqlDataSource; // for MySql
 import com.zaxxer.hikari.HikariConfig;
 import com.zaxxer.hikari.HikariDataSource;
 
@@ -39,15 +40,25 @@ public class DBConnection {
                 props.load(input);
             }
 
-            // 1. 🔥 Instantiate the MySQL DataSource directly using the local Web-App classloader
-            MysqlDataSource mysqlDS = new MysqlDataSource();
+           // 1.  Instantiate the MySQL DataSource directly using the local Web-App classloader
+           MysqlDataSource mysqlDS = new MysqlDataSource();
             mysqlDS.setURL(props.getProperty("db.url"));
             mysqlDS.setUser(props.getProperty("db.username"));
             mysqlDS.setPassword(props.getProperty("db.password"));
+         
+			
+			/*
+			 * SQLServerDataSource sqlServerDS = new SQLServerDataSource();
+			 * 
+			 * sqlServerDS.setURL(props.getProperty("db.url"));
+			 * sqlServerDS.setUser(props.getProperty("db.username"));
+			 * sqlServerDS.setPassword(props.getProperty("db.password"));
+			 */
+			 
 
             // 2. Configure Hikari using the instantiated DataSource instead of a driver string
             HikariConfig config = new HikariConfig();
-            config.setDataSource(mysqlDS); // 🔥 Passes the pre-loaded driver object directly to Hikari
+            config.setDataSource(mysqlDS); //  Passes the pre-loaded driver object directly to Hikari
 
             // Pool configuration settings
             config.setMaximumPoolSize(Integer.parseInt(props.getProperty("db.pool.maxSize")));

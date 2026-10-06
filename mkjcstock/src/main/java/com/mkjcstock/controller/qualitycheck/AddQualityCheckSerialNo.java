@@ -36,6 +36,7 @@ public class AddQualityCheckSerialNo extends HttpServlet {
 			String invid=requiredParameter(request, "ginvoiceno", "Select the proper generic item");
 			String invsnid=requiredParameter(request, "ginvsnid", "Refresh and try again");
 			String defectproduct="1";
+			String description="Description";
 		QualityCheckingBean bean = new QualityCheckingBean();
 			bean.setAcadid(acadid);
 			bean.setDepid(depid);
@@ -47,6 +48,7 @@ public class AddQualityCheckSerialNo extends HttpServlet {
 			bean.setUsername(username);
 			bean.setStatus("active");
 			bean.setDefectproduct(defectproduct);
+			bean.setDescription(description);
 		QualityCheckService service = new QualityCheckService();
 			List<QualityCheckingBean> invoiceDetails = service.getInvfaidDetails(bean);
 			if (invoiceDetails == null || invoiceDetails.isEmpty()) {

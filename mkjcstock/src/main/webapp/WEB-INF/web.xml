@@ -2778,5 +2778,82 @@
     	<servlet-name>AddQualitySpecSerialNo</servlet-name>
     	<url-pattern>/portal/AddQualitySpecSerialNo</url-pattern>
   	</servlet-mapping>
+  	
+  	<servlet>
+    	<description></description>
+    	<display-name>GetGenItemQualityCheckDetails</display-name>
+    	<servlet-name>GetGenItemQualityCheckDetails</servlet-name>
+    	<servlet-class>com.mkjcstock.controller.qualitycheck.GetGenItemQualityCheckDetails</servlet-class>
+ 	</servlet>
+  	<servlet-mapping>
+    	<servlet-name>GetGenItemQualityCheckDetails</servlet-name>
+    	<url-pattern>/portal/GetGenItemQualityCheckDetails</url-pattern>
+  	</servlet-mapping>
+  	  	
+  	<servlet>
+    	<description></description>
+    	<display-name>UpdatGenItemQualityCheck</display-name>
+    	<servlet-name>UpdatGenItemQualityCheck</servlet-name>
+    	<servlet-class>com.mkjcstock.controller.qualitycheck.UpdatGenItemQualityCheck</servlet-class>
+ 	</servlet>
+  	<servlet-mapping>
+    	<servlet-name>UpdatGenItemQualityCheck</servlet-name>
+    	<url-pattern>/portal/UpdatGenItemQualityCheck</url-pattern>
+  	</servlet-mapping>
+  	  	
+  	<servlet>
+    	<description></description>
+    	<display-name>GetGenItemQualityCheckSiNoDetails</display-name>
+    	<servlet-name>GetGenItemQualityCheckSiNoDetails</servlet-name>
+    	<servlet-class>com.mkjcstock.controller.qualitycheck.GetGenItemQualityCheckSiNoDetails</servlet-class>
+ 	</servlet>
+  	<servlet-mapping>
+    	<servlet-name>GetGenItemQualityCheckSiNoDetails</servlet-name>
+    	<url-pattern>/portal/GetGenItemQualityCheckSiNoDetails</url-pattern>
+  	</servlet-mapping>
+  	
+  	<servlet>
+    	<description></description>
+    	<display-name>DeleteGenItemSrlNoQC</display-name>
+    	<servlet-name>DeleteGenItemSrlNoQC</servlet-name>
+    	<servlet-class>com.mkjcstock.controller.qualitycheck.DeleteGenItemSrlNoQC</servlet-class>
+ 	</servlet>
+  	<servlet-mapping>
+    	<servlet-name>DeleteGenItemSrlNoQC</servlet-name>
+    	<url-pattern>/portal/DeleteGenItemSrlNoQC</url-pattern>
+  	</servlet-mapping>
+  	  	
+  	<servlet>
+    	<description></description>
+    	<display-name>AllowedLibrary</display-name>
+    	<servlet-name>AllowedLibrary</servlet-name>
+    	<servlet-class>com.mkjcstock.controller.library.AllowedLibrary</servlet-class>
+ 	</servlet>
+  	<servlet-mapping>
+    	<servlet-name>AllowedLibrary</servlet-name>
+    	<url-pattern>/portal/AllowedLibrary</url-pattern>
+  	</servlet-mapping>
+  	
+  	<servlet>
+    	<description></description>
+    	<display-name>DeleteGenItemSpecSrlNoQC</display-name>
+    	<servlet-name>DeleteGenItemSpecSrlNoQC</servlet-name>
+    	<servlet-class>com.mkjcstock.controller.qualitycheck.DeleteGenItemSpecSrlNoQC</servlet-class>
+ 	</servlet>
+  	<servlet-mapping>
+    	<servlet-name>DeleteGenItemSpecSrlNoQC</servlet-name>
+    	<url-pattern>/portal/DeleteGenItemSpecSrlNoQC</url-pattern>
+  	</servlet-mapping>
+  
+  <servlet>
+    	<description></description>
+    	<display-name>GetGenItemQualityCheckSpecSiNoDetails</display-name>
+    	<servlet-name>GetGenItemQualityCheckSpecSiNoDetails</servlet-name>
+    	<servlet-class>com.mkjcstock.controller.qualitycheck.GetGenItemQualityCheckSpecSiNoDetails</servlet-class>
+ 	</servlet>
+  	<servlet-mapping>
+    	<servlet-name>GetGenItemQualityCheckSpecSiNoDetails</servlet-name>
+    	<url-pattern>/portal/GetGenItemQualityCheckSpecSiNoDetails</url-pattern>
+  	</servlet-mapping>
   
 </web-app>

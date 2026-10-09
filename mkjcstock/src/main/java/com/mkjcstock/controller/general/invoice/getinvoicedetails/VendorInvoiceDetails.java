@@ -32,7 +32,7 @@ public class VendorInvoiceDetails extends HttpServlet {
 		InvoiceSerialNoBean bbean=new InvoiceSerialNoBean();
 		bbean.setQureid(qureid);
 		 List<InvoiceSerialNoBean> listvalue = service.getVendorInvoiceFileDetails(bbean);
-         String jsonOutput = gson.toJson(listvalue); // Convert list to JSON
+         String jsonOutput = gson.toJson(listvalue); 
          response.getWriter().write(jsonOutput);
          log.info("Successfully returned " + listvalue.size() + " stock user as JSON."); // Uncomment if using Log4j
         	}

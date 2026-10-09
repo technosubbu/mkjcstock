@@ -1,3 +1,5 @@
+<%@page import="com.mkjcstock.bean.general.accounts.vendorprofile.VendorProfileBean"%>
+<%@page import="com.mkjcstock.service.general.accounts.vendorprofile.VendorProfileService"%>
 <%@page
 	import="com.mkjcstock.bean.general.stocksettings.departments.DepartmentSettingsBean"%>
 <%@page
@@ -263,13 +265,11 @@ table {
 	</div>
 	<div class="row">
 		<div class="col-12">
-			<!--    <div class="col-md-6 mx-auto"> -->
 			<div class="card card-primary">
 				<div class="card-header">
 					<h3 class="card-title">Vendor Invoice Details</h3>
-					<!-- /.modal-content -->
 				</div>
-				<!-- /.card-header -->
+				
 				<div class="card-body table-responsive">
 					<form autocomplete="off">
 
@@ -341,6 +341,26 @@ table {
 											class="form-control getitemqcvwrdel" id="plgenitemva"
 											name="plgenitemva" required>
 											<option value="">Select Any One</option>
+										</select>
+									</div>
+								</div>
+								<div class="row">
+								<div class="col-6">
+								<label for="prllvendorlist">Vendor List</label> <select
+											class="form-control" id="prllvendorlist"
+											name="prllvendorlist" required>
+											<option value="">Select Any One</option>
+											<%VendorProfileService vdrService = new VendorProfileService();
+											VendorProfileBean vBean = new VendorProfileBean();
+											List<VendorProfileBean> vdrBean = vdrService.getFilterBasedBusinessNameList(vBean);
+											Iterator<VendorProfileBean> vdrItrBean = vdrBean.listIterator();
+											while (vdrItrBean.hasNext()) {
+												VendorProfileBean sbd = new VendorProfileBean();
+												sbd = (VendorProfileBean) vdrItrBean.next();%>
+											<option value="<%=sbd.getVdrid()%>">
+												<%=sbd.getBusinessname()%>
+											</option>
+											<% } %>
 										</select>
 									</div>
 								</div>
@@ -420,335 +440,88 @@ table {
 		</div>
 	</div>
 
-	<div class="row" id="invoiceqcdetails">
-		<div class="col-12">
-			<div class="card card-info">
-				<div class="card-header">
-					<div class="card-title">
-						<b>Defect Product Details (Individual Item)</b>
-					</div>
-				</div>
-
-				<div class="card-body">
-					<div class="row">
-						<div class="col-6">
-							<div class="form-group">
-								<label for="defprocnt">Defect Product Count</label> <input
-									class="form-control" type="number" name="defprocnt" min="0"
-									id="defprocnt" value="">
-							</div>
-						</div>
-						<div class="col-6">
-							<div class="form-group">
-								<label for="udescription">Description</label>
-								<textarea class="form-control" rows="3" id="udescription"
-									name="udescription" maxlength="299" required="">DESCRIPTION</textarea>
-							</div>
-						</div>
-					</div>
-				</div>
-
-				<div class="card-footer">
-					<input type="hidden" id="hiddenqcid" name="hiddenqcid" value="">
-					<div class="form-group">
-						<button type="button" title="Mark as Defect"
-							class="btn btn-sm btn-info" onclick="updateitemqltycheck()">
-							<i class="fas fa-edit"></i>&nbsp; Update
-						</button>
-					</div>
-				</div>
-			</div>
-		</div>
-	</div>
-
-	<div class="row" id="invoicealltheitem">
+	<div class="row">
 		<div class="col-12">
 			<div class="card card-default">
-				<div class="card-header">
-					<div class="card-title">
-						<b>Vendor Invoice's Informations (All the Items)</b>
+					<div class="card-header">
+						<b>Details of Defective Items</b>
 					</div>
-				</div>
-				<div class="card-body">
-
-					<div class="row">
-						<div class="col-12">
-							<div class="form-group">
-								<label class="font-weight-bold"><i>Pricing
-										Information</i></label>
-								<div class="card card-outline card-danger mb-0">
-									<div class="card-body p-2">
-										<div class="row">
-											<div class="table-responsive">
-												<table
-													class="table table-bordered table-hover table-striped mb-0">
-													<thead>
-														<tr>
-															<th width="5%">#</th>
-															<th width="30%">Item Description</th>
-															<th width="10%">HSN/SAC</th>
-															<th width="8%">Qty</th>
-															<th width="10%" class="text-right">Rate</th>
-															<th width="8%" class="text-center">IGST (%)</th>
-															<th width="8%" class="text-center">GST (%)</th>
-															<th width="12%" class="text-right">Total Amount</th>
-														</tr>
-													</thead>
-													<tbody id="tbodyid"></tbody>
-												</table>
-											</div>
-										</div>
-									</div>
-									<div class="card-footer">
-										<div class="form-group">
-											<button type="button" title="Mark as Defect"
-												class="btn btn-sm btn-info" onclick="addtoqcdefect()">
-												<i class="fas fa-edit"></i>&nbsp; Update
+						<div class="card-body">
+								<div class="row">
+										<div class="col-3">
+											<button type="button" class="btn btn-light"
+												id="downAcaYearExcelqcdtls">
+												<i class="fas fa-file-excel"></i>&nbsp; Academic Year wise
 											</button>
 										</div>
+										<div class="col-3">
+											<button type="button" class="btn btn-light"
+												id="downdepwiseexclqcdls">
+												<i class="fas fa-file-excel"></i>&nbsp;Department wise
+											</button>
+										</div>
+										<div class="col-3">
+											<button type="button" class="btn btn-light"
+												id="downqutenowiexclqcdls">
+												<i class="fas fa-file-excel"></i>&nbsp;Quotation No wise
+											</button>
+										</div>
+										<div class="col-3">
+											<div class="btn-group" role="group"
+												aria-label="Vendor wise Reports">
+												<button type="button" class="btn btn-light" id="downallvdrexclqcdls"><i class="fas fa-file-excel"></i>&nbsp;All the Invoices</button>
+																							
+											</div>
+										</div>
 									</div>
+									
+									
 								</div>
-							</div>
-						</div>
-					</div>
 
-					<div class="row">
-						<div class="form-group">
-							<label class="font-weight-bold"><i>Serial Number
-									Informations (Generic Items)</i></label>
-							<div class="card card-outline card-danger mb-0">
-								<div class="card-body p-2">
-									<div class="row">
-										<div class="table-responsive">
-											<table class="table table-bordered table-hover table-striped">
-												<thead>
-													<tr>
-														<th scope="col" width="5%">#</th>
-														<th scope="col" width="35%">Item Description</th>
-														<th scope="col" width="45%">Serial Nos.</th>
-														<!-- <th scope="col" width="15%" class="text-center">Action</th> -->
-													</tr>
-												</thead>
-												<tbody id="tbodyserialid"></tbody>
-											</table>
-										</div>
-									</div>
-								</div>
-								<div class="card-footer"></div>
 							</div>
 						</div>
-					</div>
-				</div>
-				<div class="row">
-					<div class="form-group">
-						<label class="font-weight-bold"><i>Serial Number
-								Informations (Generic Items Specifications)</i></label>
-						<div class="card card-outline card-danger mb-0">
-							<div class="card-body p-2">
-								<div class="row">
-									<div class="table-responsive">
-										<table class="table table-bordered table-hover table-striped">
-											<thead>
-												<tr>
-													<th scope="col" width="5%">#</th>
-													<th scope="col" width="35%">Item Description</th>
-													<th scope="col" width="45%">Serial Nos.</th>
-												</tr>
-											</thead>
-											<tbody id="tbodyspecserialid"></tbody>
-										</table>
-									</div>
-								</div>
-							</div>
-							<div class="card-footer"></div>
-						</div>
-					</div>
-				</div>
-
-				<div class="row">
-					<div class="col-12">
-						<div class="form-group">
-							<label class="font-weight-bold"><i>Invoice General
-									Details</i></label>
-							<div class="card card-outline card-danger mb-0">
-								<div class="card-body p-2">
-									<div class="row">
-										<div class="col-3">
-											<div class="form-group">
-												<label for="viinvnoo">Vendor Invoice No.</label> <input
-													class="form-control" type="text" name="viinvnoo" readonly
-													id="viinvnoo" value="">
-											</div>
-										</div>
-										<div class="col-3">
-											<div class="form-group">
-												<label for="viinvdateo">Vendor Invoice Date</label> <input
-													class="form-control" type="text" name="viinvdateo" readonly
-													id="viinvdateo" value="">
-											</div>
-										</div>
-										<div class="col-3">
-											<div class="form-group">
-												<label for="vigrdtotqtyo">Grand Total Quantity</label> <input
-													class="form-control" type="text" name="vigrdtotqtyo"
-													readonly id="vigrdtotqtyo" value="">
-											</div>
-										</div>
-										<div class="col-3">
-											<div class="form-group">
-												<label for="vigrdtotamto">Grand Total Amount</label> <input
-													class="form-control" type="text" name="vigrdtotamto"
-													readonly id="vigrdtotamto" value="">
-											</div>
-										</div>
-									</div>
-								</div>
-							</div>
-						</div>
-					</div>
-				</div>
-
-			</div>
-		</div>
 	</div>
-
-	<div class="row" id="invoiceindividualitem">
-		<div class="col-6">
-			<div class="form-group">
-				<label class="font-weight-bold"><i>Defected Product
-						Details (Individual Item - Serial No.)</i></label>
-				<div class="card card-outline card-info mb-0">
-					<div class="card-body p-0"
-						style="max-height: 300px; overflow-y: auto; overflow-x: hidden;">
-						<div class="table-responsive">
-							<table class="table table-sm table-striped table-hover mb-0"
-								id="serialNoTable">
-								<thead class="bg-light"
-									style="position: sticky; top: 0; z-index: 2;">
-									<tr>
-										<th style="width: 25%">Si. Nos.</th>
-										<th style="width: 60%">Serial no.</th>
-										<th style="width: 15%">Action</th>
-									</tr>
-								</thead>
-								<tbody id="genItemSrlNo">
-									<tr>
-										<td colspan="3" class="text-center text-muted p-3">
-											Select an item to view Serial Nos.</td>
-									</tr>
-								</tbody>
-							</table>
-						</div>
-					</div>
-				</div>
-			</div>
-		</div>
-
-		<div class="col-6">
-			<div class="form-group">
-				<label class="font-weight-bold"><i>Item Serial Nos.</i></label>
-				<div class="card card-outline card-info mb-0">
-					<div class="card-body p-0"
-						style="max-height: 300px; overflow-y: auto; overflow-x: hidden;">
-
-						<div class="table-responsive">
-							<table class="table table-sm table-striped table-hover mb-0"
-								id="serialNoTable">
-
-								<thead class="bg-light"
-									style="position: sticky; top: 0; z-index: 2;">
-									<tr>
-										<th style="width: 30%">Si. Nos.</th>
-										<th style="width: 70%">Value</th>
-										<!-- <th style="width: 15%">Action</th> -->
-									</tr>
-								</thead>
-
-								<tbody id="dynamicSerialnoBody">
-									<tr>
-										<td colspan="3" class="text-center text-muted p-3">
-											Select an item to view Serial Nos.</td>
-									</tr>
-								</tbody>
-							</table>
-						</div>
-					</div>
-				</div>
-			</div>
-		</div>
-	</div>
-
+	
 	<div class="row">
-	<div class="col-6">
-			<div class="form-group">
-				<label class="font-weight-bold"><i>Defected Product Details (Assembled Product - Specifications)</i></label>
-				<div class="card card-outline card-info mb-0">
-					<div class="card-body p-0"
-						style="max-height: 300px; overflow-y: auto; overflow-x: hidden;">
-						<div class="table-responsive">
-							<table class="table table-sm table-striped table-hover mb-0"
-								id="serialNoTable">
-								<thead class="bg-light"
-									style="position: sticky; top: 0; z-index: 2;">
-									<tr>
-										<th style="width: 25%">Si. Nos.</th>
-										<th style="width: 60%">Serial no.</th>
-										<th style="width: 15%">Action</th>
-									</tr>
-								</thead>
-								<tbody id="genItemSpecSrlNo">
-									<tr>
-									<td colspan="3" class="text-center text-muted p-3">
-											Select an item to view Serial Nos.</td>
-									</tr>
-								</tbody>
-							</table>
-						</div>
-					</div>
-				</div>
-			</div>
-		</div>
-		
-		<div class="col-6">
-			<div class="form-group">
-				<label class="font-weight-bold"><i>Item Specifications Serial Nos.</i></label>
-				<div class="card card-outline card-info mb-0">
+		<div class="col-12">
+			<div class="card card-default">
 					<div class="card-header">
-						<div class="form-group">
-							<label for="upgenitemedit">Generic Item Specification</label> <select
-								class="form-control updategenitemspecdetailqcvddel" id="upgenitemedit"
-								name="upgenitemedit">
-								<option value="">Select Any One</option>
-							</select>
-						</div>
+						<b>Details of Defective Items Serial No wise</b>
 					</div>
+						<div class="card-body">
+								<div class="row">
+										<div class="col-3">
+											<button type="button" class="btn btn-light"
+												id="downAcaYearExcelqcdtls">
+												<i class="fas fa-file-excel"></i>&nbsp; Academic Year wise
+											</button>
+										</div>
+										<div class="col-3">
+											<button type="button" class="btn btn-light"
+												id="downdepwiseexclqcdls">
+												<i class="fas fa-file-excel"></i>&nbsp;Department wise
+											</button>
+										</div>
+										<div class="col-3">
+											<button type="button" class="btn btn-light"
+												id="downqutenowiexclqcdls">
+												<i class="fas fa-file-excel"></i>&nbsp;Quotation No wise
+											</button>
+										</div>
+										<div class="col-3">
+											<div class="btn-group" role="group"
+												aria-label="Vendor wise Reports">
+												<button type="button" class="btn btn-light" id="downallvdrexclqcdls"><i class="fas fa-file-excel"></i>&nbsp;All the Invoices</button>
+																							
+											</div>
+										</div>
+									</div>
+									
+									
+								</div>
 
-					<div class="card-body p-0"
-						style="max-height: 300px; overflow-y: auto; overflow-x: hidden;">
-						<div class="table-responsive">
-							<table class="table table-sm table-striped table-hover mb-0"
-								id="specserialNoTable">
-								<thead class="bg-light"
-									style="position: sticky; top: 0; z-index: 2;">
-									<tr>
-										<th style="width: 20%">Si. Nos.</th>
-										<th style="width: 45%">Sepc.</th>
-										<th style="width: 35%">Value</th>
-										
-									</tr>
-								</thead>
-								<tbody id="dynamicspecSerialnoBody">
-									<tr>
-										<td colspan="4" class="text-center text-muted p-3">
-											Select an item to view Serial Nos.</td>
-									</tr>
-								</tbody>
-							</table>
+							</div>
 						</div>
-					</div>
-				</div>
-			</div>
-		</div>
 	</div>
 
 	<%

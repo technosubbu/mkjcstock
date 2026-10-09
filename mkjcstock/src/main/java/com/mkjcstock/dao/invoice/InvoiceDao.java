@@ -7,18 +7,14 @@ import java.sql.SQLException;
 import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.List;
-
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-
 import com.mkjcstock.bean.invoice.InvoiceBean;
 import com.mkjcstock.dao.connection.basedao.BaseDAO;
 import com.mkjcstock.utility.date.dateconversion.DateConverter;
 
 public class InvoiceDao extends BaseDAO  {
-
 	final static Logger log = LogManager.getLogger(InvoiceDao.class);
-
 	public InvoiceBean getInvoiceIncreNo(Connection con, InvoiceBean bb) {
 	    PreparedStatement ps = null;
 	    PreparedStatement ps1 = null;

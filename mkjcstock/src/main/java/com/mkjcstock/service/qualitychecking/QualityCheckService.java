@@ -6,6 +6,7 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
 import com.mkjcstock.bean.general.accounts.settings.IncomExpendSettingsBean;
+import com.mkjcstock.bean.invoice.InvoiceBean;
 import com.mkjcstock.bean.qualtychck.QualityCheckingBean;
 import com.mkjcstock.dao.connection.DBConnection;
 import com.mkjcstock.dao.connection.Manager.transaction.TransactionManager;
@@ -327,6 +328,43 @@ public class QualityCheckService {
 	        TransactionManager.begin(con);
 	        List<QualityCheckingBean> list =
 	        		dao.getQualtyCntlItmSpecSlNoDetl(con,bb); //pending on dao side
+	        TransactionManager.commit(con);
+	        return list;
+	    } catch (Exception e) {
+	        TransactionManager.rollback(con);
+	        return null;
+	    } finally {
+	        TransactionManager.end(con);
+	        db.closeConnection(con);
+	    }
+	}
+	
+	public List<QualityCheckingBean> getQualityCheckingReportDetails(QualityCheckingBean bb) {
+	    Connection con = null;
+	   try {
+	        con = db.getconnection();
+	        TransactionManager.begin(con);
+	        List<QualityCheckingBean> list =
+	        		dao.getQualityCheckingReportDetails(con,bb);
+	        TransactionManager.commit(con);
+	        return list;
+	    } catch (Exception e) {
+	        TransactionManager.rollback(con);
+	        return null;
+	    } finally {
+	        TransactionManager.end(con);
+	        db.closeConnection(con);
+	    }
+	}
+	
+	
+	public List<QualityCheckingBean> getQualityCheckingSerialNoDetails(QualityCheckingBean bb) {
+	    Connection con = null;
+	   try {
+	        con = db.getconnection();
+	        TransactionManager.begin(con);
+	        List<QualityCheckingBean> list =
+	        		dao.getQualityCheckingSerialNoDetails(con,bb);
 	        TransactionManager.commit(con);
 	        return list;
 	    } catch (Exception e) {

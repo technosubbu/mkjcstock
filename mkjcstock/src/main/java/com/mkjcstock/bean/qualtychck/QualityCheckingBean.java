@@ -5,7 +5,6 @@ public class QualityCheckingBean {
 private String qcid;
 private String qcseid;
 private String qcspseid;
-
 private String quoteno;
 private String genitemid;
 private String genericitemname;
@@ -67,7 +66,131 @@ private String qcdescription;
 private String qcstatus;
 private String qcusername;
 private String qccreatedat;
+private String quotationdate;
+private String quotationfilename;
+private String invoicedate;
+private String grdtotalamt;
+private String ownername;
+private String vendoraddress;
+private String vendoremailid;
+private String vendorgstno;
+private String vendorpancard;
+private String vendorcontactno;
+private String vendorcontactperson;
+private String contperconta;
+private String genitem;
+private String itemcode;
+private String quantity;
+private String unit;
+private String propertyname;
+private String vendordiscount;
+private String startdate;
+private String enddate;
+private String mkjcinvoiceno;
+private String itemproperties;
 
+public String getQuotationdate() {
+	return quotationdate;
+}
+public void setQuotationdate(String quotationdate) {
+	this.quotationdate = quotationdate;
+}
+public String getQuotationfilename() {
+	return quotationfilename;
+}
+public void setQuotationfilename(String quotationfilename) {
+	this.quotationfilename = quotationfilename;
+}
+public String getInvoicedate() {
+	return invoicedate;
+}
+public void setInvoicedate(String invoicedate) {
+	this.invoicedate = invoicedate;
+}
+public String getGrdtotalamt() {
+	return grdtotalamt;
+}
+public void setGrdtotalamt(String grdtotalamt) {
+	this.grdtotalamt = grdtotalamt;
+}
+public String getOwnername() {
+	return ownername;
+}
+public void setOwnername(String ownername) {
+	this.ownername = ownername;
+}
+public String getVendoraddress() {
+	return vendoraddress;
+}
+public void setVendoraddress(String vendoraddress) {
+	this.vendoraddress = vendoraddress;
+}
+public String getVendoremailid() {
+	return vendoremailid;
+}
+public void setVendoremailid(String vendoremailid) {
+	this.vendoremailid = vendoremailid;
+}
+public String getVendorgstno() {
+	return vendorgstno;
+}
+public void setVendorgstno(String vendorgstno) {
+	this.vendorgstno = vendorgstno;
+}
+public String getVendorpancard() {
+	return vendorpancard;
+}
+public void setVendorpancard(String vendorpancard) {
+	this.vendorpancard = vendorpancard;
+}
+public String getVendorcontactno() {
+	return vendorcontactno;
+}
+public void setVendorcontactno(String vendorcontactno) {
+	this.vendorcontactno = vendorcontactno;
+}
+public String getVendorcontactperson() {
+	return vendorcontactperson;
+}
+public void setVendorcontactperson(String vendorcontactperson) {
+	this.vendorcontactperson = vendorcontactperson;
+}
+public String getContperconta() {
+	return contperconta;
+}
+public void setContperconta(String contperconta) {
+	this.contperconta = contperconta;
+}
+public String getGenitem() {
+	return genitem;
+}
+public void setGenitem(String genitem) {
+	this.genitem = genitem;
+}
+public String getItemcode() {
+	return itemcode;
+}
+public void setItemcode(String itemcode) {
+	this.itemcode = itemcode;
+}
+public String getQuantity() {
+	return quantity;
+}
+public void setQuantity(String quantity) {
+	this.quantity = quantity;
+}
+public String getUnit() {
+	return unit;
+}
+public void setUnit(String unit) {
+	this.unit = unit;
+}
+public String getPropertyname() {
+	return propertyname;
+}
+public void setPropertyname(String propertyname) {
+	this.propertyname = propertyname;
+}
 public String getQcseid() {
 	return qcseid;
 }
@@ -451,6 +574,36 @@ public String getQccreatedat() {
 }
 public void setQccreatedat(String qccreatedat) {
 	this.qccreatedat = qccreatedat;
+}
+public String getVendordiscount() {
+	return vendordiscount;
+}
+public void setVendordiscount(String vendordiscount) {
+	this.vendordiscount = vendordiscount;
+}
+public String getStartdate() {
+	return startdate;
+}
+public void setStartdate(String startdate) {
+	this.startdate = startdate;
+}
+public String getEnddate() {
+	return enddate;
+}
+public void setEnddate(String enddate) {
+	this.enddate = enddate;
+}
+public String getMkjcinvoiceno() {
+	return mkjcinvoiceno;
+}
+public void setMkjcinvoiceno(String mkjcinvoiceno) {
+	this.mkjcinvoiceno = mkjcinvoiceno;
+}
+public String getItemproperties() {
+	return itemproperties;
+}
+public void setItemproperties(String itemproperties) {
+	this.itemproperties = itemproperties;
 }
 
 }

@@ -2855,5 +2855,16 @@
     	<servlet-name>GetGenItemQualityCheckSpecSiNoDetails</servlet-name>
     	<url-pattern>/portal/GetGenItemQualityCheckSpecSiNoDetails</url-pattern>
   	</servlet-mapping>
+  	  	
+  	<servlet>
+    	<description></description>
+    	<display-name>QualityControlReportExcel</display-name>
+    	<servlet-name>QualityControlReportExcel</servlet-name>
+    	<servlet-class>com.mkjcstock.export.excel.qualitycontrol.QualityControlReportExcel</servlet-class>
+ 	</servlet>
+  	<servlet-mapping>
+    	<servlet-name>QualityControlReportExcel</servlet-name>
+    	<url-pattern>/portal/QualityControlReportExcel</url-pattern>
+  	</servlet-mapping>
   
 </web-app>

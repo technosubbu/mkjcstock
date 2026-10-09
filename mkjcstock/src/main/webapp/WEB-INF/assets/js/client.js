@@ -22042,7 +22042,6 @@ $(document)
 
 		return false;
 	}
-
 	
 	$(document).ready(function() {
 		$(document).off("click", "#reportqc").on("click", "#reportqc", function(e) {
@@ -22062,6 +22061,186 @@ $(document)
 		});
 	});
 	
+	$(document)
+		.off('click', '#downAcaYearExcelqcdtls')
+		.on('click', '#downAcaYearExcelqcdtls', function(e) {
+			e.preventDefault();
+			let acadid = $('#pracayr').val();
+			// Null / Empty validation
+			if (acadid == null || acadid.trim() === "") {
+				alert("Please select Academic Year");
+				$('#pracayr').addClass('green-border');
+				return false;
+			}
+			$('#pracayr').removeClass('green-border');
+			/*if (depid == null || depid.trim() === "") {
+				alert("Please select Department");
+				return false;
+			}
+			if (qureid == null || qureid.trim() === "") {
+				alert("Please select Quotation Number");
+				return false;
+			}*/
+			let form = $('<form>', {
+				method: 'GET',
+				action: contextPath + '/portal/QualityControlReportExcel'
+			});
+			form.append($('<input>', {
+				type: 'hidden',
+				name: 'acadid',
+				value: acadid
+			}));
+			/*form.append($('<input>', {
+				type: 'hidden',
+				name: 'depid',
+				value: depid
+			}));
+			form.append($('<input>', {
+				type: 'hidden',
+				name: 'qureid',
+				value: qureid
+			}));*/
+			$('body').append(form);
+			form.submit();
+		});	
+			
+		$(document)
+			.off('click', '#downdepwiseexclqcdls')
+			.on('click', '#downdepwiseexclqcdls', function(e) {
+				e.preventDefault();
+				let acadid = $('#pracayr').val();
+				let depid = $('#prltgetdept').val();
+				// Null / Empty validation
+				if (acadid == null || acadid.trim() === "") {
+					alert("Please select appropriate Academic Year");
+					$('#pracayr').addClass('green-border');
+					return false;
+				}
+				if (depid == null || depid.trim() === "") {
+					alert("Please select appropriate Department");
+					$('#pracayr').removeClass('green-border');
+					$('#prltgetdept').addClass('green-border');
+					return false;
+				}
+				$('#pracayr').removeClass('green-border');
+				$('#prltgetdept').removeClass('green-border');
+				let form = $('<form>', {
+					method: 'GET',
+					action: contextPath + '/portal/QualityControlReportExcel'
+				});
+				form.append($('<input>', {
+					type: 'hidden',
+					name: 'acadid',
+					value: acadid
+				}));
+				form.append($('<input>', {
+					type: 'hidden',
+					name: 'depid',
+					value: depid
+				}));
+				/*form.append($('<input>', {
+					type: 'hidden',
+					name: 'qureid',
+					value: qureid
+				}));*/
+				$('body').append(form);
+				form.submit();
+			});
+	
+			$(document)
+				.off('click', '#downqutenowiexclqcdls')
+				.on('click', '#downqutenowiexclqcdls', function(e) {
+					e.preventDefault();
+					let acadid = $('#pracayr').val();
+					let depid = $('#prltgetdept').val();
+					let qureid = $('#pllqouteno').val();
+					// Null / Empty validation
+					if (acadid == null || acadid.trim() === "") {
+						alert("Please select appropriate Academic Year");
+						$('#pracayr').addClass('green-border');
+						return false;
+					}
+					if (depid == null || depid.trim() === "") {
+						alert("Please select appropriate Department");
+						$('#pracayr').removeClass('green-border');
+						$('#prltgetdept').addClass('green-border');
+						return false;
+					}
+					if (qureid == null || qureid.trim() === "") {
+						alert("Please select appropriate Department");
+						$('#pracayr').removeClass('green-border');
+						$('#prltgetdept').removeClass('green-border');
+						$('#pllqouteno').addClass('green-border');
+						return false;
+					}
+					$('#pracayr').removeClass('green-border');
+					$('#prltgetdept').removeClass('green-border');
+					$('#pllqouteno').removeClass('green-border');
+					let form = $('<form>', {
+						method: 'GET',
+						action: contextPath + '/portal/QualityControlReportExcel'
+					});
+					form.append($('<input>', {
+						type: 'hidden',
+						name: 'acadid',
+						value: acadid
+					}));
+					form.append($('<input>', {
+						type: 'hidden',
+						name: 'depid',
+						value: depid
+					}));
+					form.append($('<input>', {
+						type: 'hidden',
+						name: 'qureid',
+						value: qureid
+					}));
+					$('body').append(form);
+					form.submit();
+				});	
+					
+				$(document)
+					.off('click', '#downallvdrexclqcdls')
+					.on('click', '#downallvdrexclqcdls', function(e) {
+						e.preventDefault();
+						let vdrid = $('#prllvendorlist').val();
+						let acadid = $('#pracayr').val();
+						let depid = $('#prltgetdept').val();
+						let qureid = $('#pllqouteno').val();
+						if (vdrid == null || vdrid.trim() === "") {
+							alert("Please select appropriate Vendor");
+							$('#prllvendorlist').addClass('green-border');
+							return false;
+						}
+						$('#prllvendorlist').removeClass('green-border');
+						let form = $('<form>', {
+							method: 'GET',
+							action: contextPath + '/portal/QualityControlReportExcel'
+						});
+						form.append($('<input>', {
+							type: 'hidden',
+							name: 'acadid',
+							value: acadid
+						}));
+						form.append($('<input>', {
+							type: 'hidden',
+							name: 'depid',
+							value: depid
+						}));
+						form.append($('<input>', {
+							type: 'hidden',
+							name: 'qureid',
+							value: qureid
+						}));
+						form.append($('<input>', {
+							type: 'hidden',
+							name: 'vdrid',
+							value: vdrid
+						}));
+						$('body').append(form);
+						form.submit();
+					});
+				
 $(document).ready(function() {
 	$(document).off("click", "#villageortown").on("click", "#villageortown", function(e) {
 		//$("#villageortown").click(function(e){

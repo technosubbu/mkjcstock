@@ -26,7 +26,7 @@ public class VendorInvoiceInfoDao extends BaseDAO {
 		StringBuilder sqlBuilder = new StringBuilder(
 				"SELECT id.invid,id.qureid,id.genitemid,id.vdrid,id.invfaid,id.igst,id.rate,"
 						+ "id.hsnid,hd.hsncode,id.quantity,id.unit,id.discount,id.totalamount,id.gstrate,"
-						+ "id.username,id.description,id.status,id.createdat," + "gst.gstid,gst.gstpercentage,"
+						+ "id.username,id.description,id.status,id.createdat,gst.gstid,gst.gstpercentage,"
 						+ "gi.genitem,gi.photo,vdr.businessname,"
 						+ "GROUP_CONCAT(CONCAT(gp.propertyname, ': ', vp.propvalue) SEPARATOR ', ') AS item_properties "
 						+ "FROM invoicedetails AS id " + "INNER JOIN vdrinvitemproperties AS vp ON id.invid = vp.invid "

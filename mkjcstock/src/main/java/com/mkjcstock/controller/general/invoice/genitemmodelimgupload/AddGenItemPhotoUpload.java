@@ -3,7 +3,6 @@ package com.mkjcstock.controller.general.invoice.genitemmodelimgupload;
 import java.io.File;
 import java.io.IOException;
 import java.nio.file.Paths;
-
 import jakarta.servlet.RequestDispatcher;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.MultipartConfig;
@@ -13,36 +12,28 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 import jakarta.servlet.http.Part;
-
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-
 import com.mkjcstock.bean.general.accounts.settings.IncomExpendSettingsBean;
 import com.mkjcstock.service.general.accounts.settings.IncExpenSettngsService;
 
 @WebServlet("/AddGenItemPhotoUpload")
 @MultipartConfig
 public class AddGenItemPhotoUpload extends HttpServlet {
-
     private static final long serialVersionUID = 1L;
-
     private static final Logger log =
             LogManager.getLogger(AddGenItemPhotoUpload.class);
-
     private static final String UPLOAD_DIR =
             "/opt/stockerp/genitemmodelimg/";
     private static final String JSP_PATH =
             "/WEB-INF/portal/uploaditemmodelphotos.jsp";
-
     @Override
     protected void doPost(
             HttpServletRequest request,
             HttpServletResponse response)
             throws ServletException, IOException {
-
         RequestDispatcher dispatcher =
                 request.getRequestDispatcher(JSP_PATH);
-
         HttpSession session =
                 request.getSession(false);
         String username = "unknown";
@@ -51,27 +42,19 @@ public class AddGenItemPhotoUpload extends HttpServlet {
             username =
                     (String) session.getAttribute("username");
         }
-
         File saveFile = null;
-
         IncomExpendSettingsBean result = null;
-
         IncExpenSettngsService service =
                 new IncExpenSettngsService();
-
         try {
         	String acadid =
                     request.getParameter("acadid");
-
             String depid =
                     request.getParameter("depid");
-
             String qureid =
                     request.getParameter("qureid");
-
             String genitemid =
                     request.getParameter("genitemid");
-
             log.info(
                 "Generic Item Photo upload started. " +
                 "acadid={}, depid={}, qureid={}, " +
@@ -82,47 +65,38 @@ public class AddGenItemPhotoUpload extends HttpServlet {
                 genitemid,
                 username
             );
-
             if (acadid == null ||
                 acadid.trim().isEmpty()) {
-
                 log.warn(
                     "Academic Year missing. " +
                     "qureid={}, genitemid={}",
                     qureid,
                     genitemid
                 );
-
                 request.getSession().setAttribute(
                     "errorMessage",
                     "Academic Year missing."
                 );
-
                 dispatcher.forward(request, response);
                 return;
             }
             if (depid == null ||
                 depid.trim().isEmpty()) {
-
                 log.warn(
                     "Department details missing. " +
                     "qureid={}, genitemid={}",
                     qureid,
                     genitemid
                 );
-
                 request.getSession().setAttribute(
                     "errorMessage",
                     "Department details missing."
                 );
-
                 dispatcher.forward(request, response);
                 return;
             }
-
             if (qureid == null ||
                 qureid.trim().isEmpty()) {
-
                 log.warn(
                     "Quotation Number is Missing. " +
                     "acadid={}, depid={}, genitemid={}",

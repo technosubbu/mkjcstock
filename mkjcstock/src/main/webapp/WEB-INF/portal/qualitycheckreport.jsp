@@ -1,5 +1,7 @@
-<%@page import="com.mkjcstock.bean.general.accounts.vendorprofile.VendorProfileBean"%>
-<%@page import="com.mkjcstock.service.general.accounts.vendorprofile.VendorProfileService"%>
+<%@page
+	import="com.mkjcstock.bean.general.accounts.vendorprofile.VendorProfileBean"%>
+<%@page
+	import="com.mkjcstock.service.general.accounts.vendorprofile.VendorProfileService"%>
 <%@page
 	import="com.mkjcstock.bean.general.stocksettings.departments.DepartmentSettingsBean"%>
 <%@page
@@ -269,7 +271,7 @@ table {
 				<div class="card-header">
 					<h3 class="card-title">Vendor Invoice Details</h3>
 				</div>
-				
+
 				<div class="card-body table-responsive">
 					<form autocomplete="off">
 
@@ -345,22 +347,26 @@ table {
 									</div>
 								</div>
 								<div class="row">
-								<div class="col-6">
-								<label for="prllvendorlist">Vendor List</label> <select
+									<div class="col-6">
+										<label for="prllvendorlist">Vendor List</label> <select
 											class="form-control" id="prllvendorlist"
 											name="prllvendorlist" required>
 											<option value="">Select Any One</option>
-											<%VendorProfileService vdrService = new VendorProfileService();
+											<%
+											VendorProfileService vdrService = new VendorProfileService();
 											VendorProfileBean vBean = new VendorProfileBean();
 											List<VendorProfileBean> vdrBean = vdrService.getFilterBasedBusinessNameList(vBean);
 											Iterator<VendorProfileBean> vdrItrBean = vdrBean.listIterator();
 											while (vdrItrBean.hasNext()) {
 												VendorProfileBean sbd = new VendorProfileBean();
-												sbd = (VendorProfileBean) vdrItrBean.next();%>
+												sbd = (VendorProfileBean) vdrItrBean.next();
+											%>
 											<option value="<%=sbd.getVdrid()%>">
 												<%=sbd.getBusinessname()%>
 											</option>
-											<% } %>
+											<%
+											}
+											%>
 										</select>
 									</div>
 								</div>
@@ -443,85 +449,129 @@ table {
 	<div class="row">
 		<div class="col-12">
 			<div class="card card-default">
-					<div class="card-header">
-						<b>Details of Defective Items</b>
-					</div>
-						<div class="card-body">
-								<div class="row">
-										<div class="col-3">
-											<button type="button" class="btn btn-light"
-												id="downAcaYearExcelqcdtls">
-												<i class="fas fa-file-excel"></i>&nbsp; Academic Year wise
-											</button>
-										</div>
-										<div class="col-3">
-											<button type="button" class="btn btn-light"
-												id="downdepwiseexclqcdls">
-												<i class="fas fa-file-excel"></i>&nbsp;Department wise
-											</button>
-										</div>
-										<div class="col-3">
-											<button type="button" class="btn btn-light"
-												id="downqutenowiexclqcdls">
-												<i class="fas fa-file-excel"></i>&nbsp;Quotation No wise
-											</button>
-										</div>
-										<div class="col-3">
-											<div class="btn-group" role="group"
-												aria-label="Vendor wise Reports">
-												<button type="button" class="btn btn-light" id="downallvdrexclqcdls"><i class="fas fa-file-excel"></i>&nbsp;All the Invoices</button>
-																							
-											</div>
-										</div>
-									</div>
-									
-									
-								</div>
-
+				<div class="card-header">
+					<b>Details of Defective Items</b>
+				</div>
+				<div class="card-body">
+					<div class="row">
+						<div class="col-3">
+							<button type="button" class="btn btn-light"
+								id="downAcaYearExcelqcdtls">
+								<i class="fas fa-file-excel"></i>&nbsp; Academic Year wise
+							</button>
+						</div>
+						<div class="col-3">
+							<button type="button" class="btn btn-light"
+								id="downdepwiseexclqcdls">
+								<i class="fas fa-file-excel"></i>&nbsp;Department wise
+							</button>
+						</div>
+						<div class="col-3">
+							<button type="button" class="btn btn-light"
+								id="downqutenowiexclqcdls">
+								<i class="fas fa-file-excel"></i>&nbsp;Quotation No wise
+							</button>
+						</div>
+						<div class="col-3">
+							<div class="btn-group" role="group"
+								aria-label="Vendor wise Reports">
+								<button type="button" class="btn btn-light"
+									id="downallvdrexclqcdls">
+									<i class="fas fa-file-excel"></i>&nbsp;Vendor wise Report
+								</button>
 							</div>
 						</div>
+					</div>
+
+
+				</div>
+
+			</div>
+		</div>
+	</div>
+
+	<div class="row">
+		<div class="col-12">
+			<div class="card card-default">
+				<div class="card-header">
+					<b>Details of Defective Items Serial No wise</b>
+				</div>
+				<div class="card-body">
+					<div class="row">
+						<div class="col-3">
+							<button type="button" class="btn btn-light"
+								id="downAcaYearExcelqcsralnodtls">
+								<i class="fas fa-file-excel"></i>&nbsp; Academic Year wise
+							</button>
+						</div>
+						<div class="col-3">
+							<button type="button" class="btn btn-light"
+								id="downdepwiseexclqcserialnodls">
+								<i class="fas fa-file-excel"></i>&nbsp;Department wise
+							</button>
+						</div>
+						<div class="col-3">
+							<button type="button" class="btn btn-light"
+								id="downqutenowiexclqcsrlnodls">
+								<i class="fas fa-file-excel"></i>&nbsp;Quotation No wise
+							</button>
+						</div>
+						<div class="col-3">
+							<div class="btn-group" role="group"
+								aria-label="Vendor wise Reports">
+								<button type="button" class="btn btn-light"
+									id="downallvdrexclsrlnoqcdls">
+									<i class="fas fa-file-excel"></i>&nbsp;Vendor wise Report
+								</button>
+							</div>
+						</div>
+					</div>
+				</div>
+
+			</div>
+		</div>
 	</div>
 	
 	<div class="row">
 		<div class="col-12">
 			<div class="card card-default">
-					<div class="card-header">
-						<b>Details of Defective Items Serial No wise</b>
-					</div>
-						<div class="card-body">
-								<div class="row">
-										<div class="col-3">
-											<button type="button" class="btn btn-light"
-												id="downAcaYearExcelqcdtls">
-												<i class="fas fa-file-excel"></i>&nbsp; Academic Year wise
-											</button>
-										</div>
-										<div class="col-3">
-											<button type="button" class="btn btn-light"
-												id="downdepwiseexclqcdls">
-												<i class="fas fa-file-excel"></i>&nbsp;Department wise
-											</button>
-										</div>
-										<div class="col-3">
-											<button type="button" class="btn btn-light"
-												id="downqutenowiexclqcdls">
-												<i class="fas fa-file-excel"></i>&nbsp;Quotation No wise
-											</button>
-										</div>
-										<div class="col-3">
-											<div class="btn-group" role="group"
-												aria-label="Vendor wise Reports">
-												<button type="button" class="btn btn-light" id="downallvdrexclqcdls"><i class="fas fa-file-excel"></i>&nbsp;All the Invoices</button>
-																							
-											</div>
-										</div>
-									</div>
-									
-									
-								</div>
-
+				<div class="card-header">
+					<b>Details of Defective Items (ie., Assembled System)</b>
+				</div>
+				<div class="card-body">
+					<div class="row">
+						<div class="col-3">
+							<button type="button" class="btn btn-light"
+								id="downAcaYearExcelqcspecdtls">
+								<i class="fas fa-file-excel"></i>&nbsp; Academic Year wise
+							</button>
+						</div>
+						<div class="col-3">
+							<button type="button" class="btn btn-light"
+								id="downdepwiseexclqcspecdls">
+								<i class="fas fa-file-excel"></i>&nbsp;Department wise
+							</button>
+						</div>
+						<div class="col-3">
+							<button type="button" class="btn btn-light"
+								id="downqutenowiexclqcspecdls">
+								<i class="fas fa-file-excel"></i>&nbsp;Quotation No wise
+							</button>
+						</div>
+						<div class="col-3">
+							<div class="btn-group" role="group"
+								aria-label="Vendor wise Reports">
+								<button type="button" class="btn btn-light"
+									id="downallvdrexclspecqcdls">
+									<i class="fas fa-file-excel"></i>&nbsp;Vendor wise Report
+								</button>
 							</div>
 						</div>
+					</div>
+				</div>
+
+			</div>
+		</div>
 	</div>
 
 	<%

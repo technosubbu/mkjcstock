@@ -447,14 +447,42 @@ table {
 						</div>
 					</div>
 				</div>
-
 				<div class="card-footer">
 					<input type="hidden" id="hiddenqcid" name="hiddenqcid" value="">
-					<div class="form-group">
-						<button type="button" title="Mark as Defect"
-							class="btn btn-sm btn-info" onclick="updateitemqltycheck()">
-							<i class="fas fa-edit"></i>&nbsp; Update
-						</button>
+					<div class="row">
+						<div class="col-3">
+							<div class="form-group">
+								<button type="button" title="Mark as Defect"
+									class="btn btn-sm btn-info" onclick="updateitemqltycheck()">
+									<i class="fas fa-edit"></i>&nbsp; Update
+								</button>
+							</div>
+						</div>
+						<div class="col-3">
+							<div class="form-group">
+								<button type="button" title="Mark as Defect"
+									class="btn btn-sm btn-danger"
+									onclick="delqualitycheckentries()">
+									<i class="fas fa-edit"></i>&nbsp; Delete
+								</button>
+							</div>
+						</div>
+						<div class="col-3">
+							<div class="form-group">
+								<label for="qattachment">Attachment (PDF Only)<span>**</span></label>
+								<div class="input-group">
+									<input type="file" class="form-control pdf-only-inputqc"
+										id="qattachment" name="qattachment" accept=".pdf" required>
+								</div>
+							</div>
+						</div>
+						<div class="col-3">
+								<button type="button" title="Upload the PDF file"
+									class="btn btn-sm btn-info"
+									onclick="uplodqltychkimg()">
+									<i class="fas fa-edit"></i>&nbsp; Upload
+								</button>
+						</div>
 					</div>
 				</div>
 			</div>
@@ -497,14 +525,6 @@ table {
 													<tbody id="tbodyid"></tbody>
 												</table>
 											</div>
-										</div>
-									</div>
-									<div class="card-footer">
-										<div class="form-group">
-											<button type="button" title="Mark as Defect"
-												class="btn btn-sm btn-info" onclick="addtoqcdefect()">
-												<i class="fas fa-edit"></i>&nbsp; Update
-											</button>
 										</div>
 									</div>
 								</div>
@@ -679,9 +699,10 @@ table {
 	</div>
 
 	<div class="row">
-	<div class="col-6">
+		<div class="col-6">
 			<div class="form-group">
-				<label class="font-weight-bold"><i>Defected Product Details (Assembled Product - Specifications)</i></label>
+				<label class="font-weight-bold"><i>Defected Product
+						Details (Assembled Product - Specifications)</i></label>
 				<div class="card card-outline card-info mb-0">
 					<div class="card-body p-0"
 						style="max-height: 300px; overflow-y: auto; overflow-x: hidden;">
@@ -698,7 +719,7 @@ table {
 								</thead>
 								<tbody id="genItemSpecSrlNo">
 									<tr>
-									<td colspan="3" class="text-center text-muted p-3">
+										<td colspan="3" class="text-center text-muted p-3">
 											Select an item to view Serial Nos.</td>
 									</tr>
 								</tbody>
@@ -708,16 +729,17 @@ table {
 				</div>
 			</div>
 		</div>
-		
+
 		<div class="col-6">
 			<div class="form-group">
-				<label class="font-weight-bold"><i>Item Specifications Serial Nos.</i></label>
+				<label class="font-weight-bold"><i>Item Specifications
+						Serial Nos.</i></label>
 				<div class="card card-outline card-info mb-0">
 					<div class="card-header">
 						<div class="form-group">
 							<label for="upgenitemedit">Generic Item Specification</label> <select
-								class="form-control updategenitemspecdetailqcvddel" id="upgenitemedit"
-								name="upgenitemedit">
+								class="form-control updategenitemspecdetailqcvddel"
+								id="upgenitemedit" name="upgenitemedit">
 								<option value="">Select Any One</option>
 							</select>
 						</div>
@@ -734,7 +756,7 @@ table {
 										<th style="width: 20%">Si. Nos.</th>
 										<th style="width: 45%">Sepc.</th>
 										<th style="width: 35%">Value</th>
-										
+
 									</tr>
 								</thead>
 								<tbody id="dynamicspecSerialnoBody">

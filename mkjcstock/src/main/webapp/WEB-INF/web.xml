@@ -2814,6 +2814,17 @@
   	
   	<servlet>
     	<description></description>
+    	<display-name>DeleteGenItemQC</display-name>
+    	<servlet-name>DeleteGenItemQC</servlet-name>
+    	<servlet-class>com.mkjcstock.controller.qualitycheck.DeleteGenItemQC</servlet-class>
+ 	</servlet>
+  	<servlet-mapping>
+    	<servlet-name>DeleteGenItemQC</servlet-name>
+    	<url-pattern>/portal/DeleteGenItemQC</url-pattern>
+  	</servlet-mapping>
+  	  	
+  	<servlet>
+    	<description></description>
     	<display-name>DeleteGenItemSrlNoQC</display-name>
     	<servlet-name>DeleteGenItemSrlNoQC</servlet-name>
     	<servlet-class>com.mkjcstock.controller.qualitycheck.DeleteGenItemSrlNoQC</servlet-class>
@@ -2866,5 +2877,38 @@
     	<servlet-name>QualityControlReportExcel</servlet-name>
     	<url-pattern>/portal/QualityControlReportExcel</url-pattern>
   	</servlet-mapping>
-  
+    	
+  	<servlet>
+    	<description></description>
+    	<display-name>QualityControlSerialNoReportExcel</display-name>
+    	<servlet-name>QualityControlSerialNoReportExcel</servlet-name>
+    	<servlet-class>com.mkjcstock.export.excel.qualitycontrol.QualityControlSerialNoReportExcel</servlet-class>
+ 	</servlet>
+  	<servlet-mapping>
+    	<servlet-name>QualityControlSerialNoReportExcel</servlet-name>
+    	<url-pattern>/portal/QualityControlSerialNoReportExcel</url-pattern>
+  	</servlet-mapping>
+  	
+  	<servlet>
+    	<description></description>
+    	<display-name>QualityControlSpecificationReportExcel</display-name>
+    	<servlet-name>QualityControlSpecificationReportExcel</servlet-name>
+    	<servlet-class>com.mkjcstock.export.excel.qualitycontrol.QualityControlSpecificationReportExcel</servlet-class>
+ 	</servlet>
+  	<servlet-mapping>
+    	<servlet-name>QualityControlSpecificationReportExcel</servlet-name>
+    	<url-pattern>/portal/QualityControlSpecificationReportExcel</url-pattern>
+  	</servlet-mapping>
+  	
+  	<servlet>
+    	<description></description>
+    	<display-name>AddGenItemQCAttachUpload</display-name>
+    	<servlet-name>AddGenItemQCAttachUpload</servlet-name>
+    	<servlet-class>com.mkjcstock.export.excel.qualitycontrol.AddGenItemQCAttachUpload</servlet-class>
+ 	</servlet>
+  	<servlet-mapping>
+    	<servlet-name>AddGenItemQCAttachUpload</servlet-name>
+    	<url-pattern>/portal/AddGenItemQCAttachUpload</url-pattern>
+  	</servlet-mapping>
+  	
 </web-app>

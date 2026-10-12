@@ -357,7 +357,6 @@ public class QualityCheckService {
 	    }
 	}
 	
-	
 	public List<QualityCheckingBean> getQualityCheckingSerialNoDetails(QualityCheckingBean bb) {
 	    Connection con = null;
 	   try {
@@ -373,6 +372,66 @@ public class QualityCheckService {
 	    } finally {
 	        TransactionManager.end(con);
 	        db.closeConnection(con);
+	    }
+	}
+	
+	public List<QualityCheckingBean> getQualityCheckingSpecificationDetails(QualityCheckingBean bb) {
+	    Connection con = null;
+	   try {
+	        con = db.getconnection();
+	        TransactionManager.begin(con);
+	        List<QualityCheckingBean> list =
+	        		dao.getQualityCheckingSpecificationDetails(con,bb);
+	        TransactionManager.commit(con);
+	        return list;
+	    } catch (Exception e) {
+	        TransactionManager.rollback(con);
+	        return null;
+	    } finally {
+	        TransactionManager.end(con);
+	        db.closeConnection(con);
+	    }
+	}
+	
+	public String deleteGenItemQC(QualityCheckingBean bean) {
+	    Connection con = null;
+	    String qcid = (bean != null) ? bean.getQcid() : null;
+	    log.debug("Service starting Generic Item Quality check delete. qcid",qcid);
+	    try {
+	        con = db.getconnection();
+	        TransactionManager.begin(con);
+	        String status =dao.deleteGenItemQC(con, bean);
+	        if ("SUCCESS".equals(status)) {
+	            TransactionManager.commit(con);
+	            log.info("Generic Item Quality check delete committed successfully. qcid",qcid);
+	        } else {
+	            TransactionManager.rollback(con);
+	            log.warn("Generic Item Quality Check deletion rejected. Transaction rolled back. qcid",qcid);
+	        }
+	        return status;
+	    } catch (Exception e) {
+	        try {
+	            TransactionManager.rollback(con);
+	        } catch (Exception rollbackEx) {
+	            log.error("Rollback failed.",qcid,rollbackEx);
+	        }
+	        log.error("Critical error while deleting Generic Item Quality Check. qcid",qcid,e);
+	        return "SYSTEM_ERROR";
+	    } finally {
+	        try {
+	            TransactionManager.end(con);
+	        } catch (Exception ex) {
+	            log.error(
+	                    "Failed to finalize transaction. Qcid: {}",
+	                    qcid,
+	                    ex
+	            );
+	        }
+	        try {
+	            db.closeConnection(con);
+	        } catch (Exception ex) {
+	            log.error("Failed to close database connection. Qcid: {}",qcid,ex);
+	        }
 	    }
 	}
 	

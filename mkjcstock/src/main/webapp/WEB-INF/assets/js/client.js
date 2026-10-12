@@ -390,8 +390,23 @@ $('.pdf-only-input').on('change', function() {
 	this.setCustomValidity('');
 });
 
-
-
+//pdf file upload 5MB
+$(document).on('change', '.pdf-only-inputqc', function() {
+	const file = this.files && this.files[0];
+	if (!file) return;
+	const isPdf =
+		file.type === 'application/pdf' || /\.pdf$/i.test(file.name);
+	if (!isPdf) {
+		alert('Invalid file type! Only PDF files are allowed.');
+		this.value = '';
+		return;
+	}
+	if (file.size > 5 * 1024 * 1024) 
+		{
+		alert('File is too large! Maximum allowed size is 5 MB.');
+		this.value = '';
+		}
+});
 
 function loadStockData() {
 	$.ajax({
@@ -11645,7 +11660,6 @@ function addserialnos() {
 		"giqupreid": qupreid,
 		"rawSerialNos": serialnos.trim()  // Pass clean trimmed text string down stream
 	};
-
 	$.ajax({
 		type: "POST",
 		url: "portal/AddVdrInvSerialNos",
@@ -11710,7 +11724,6 @@ function addserialnosuser() {
 		alert("Please enter the Serial Numbers");
 		return false;
 	}
-
 	// --- CONSTRUCT THE JSON PAYLOAD REQUEST OBJECT ---
 	let requestData = {
 		"giacadid": acadid,
@@ -11720,7 +11733,6 @@ function addserialnosuser() {
 		"giqupreid": qupreid,
 		"rawSerialNos": serialnos.trim()  // Pass clean trimmed text string down stream
 	};
-
 	$.ajax({
 		type: "POST",
 		url: "portal/AddVdrInvSerialNosUser",
@@ -12635,14 +12647,14 @@ function loaditemserialnosqc(qureid, acadid, depid, qupreid, genitemid) {
 					var rowHtml =
 						'<tr class="serial-row" data-snid="' + snId + '">' +
 						'<td class="align-middle font-weight-bold text-muted">' + rowLabel + '</td>' +
-						'<td><input type="text" class="form-control form-control-sm serial-input-value" readonly value="' + serialVal + '" /></td>'+
+						'<td><input type="text" class="form-control form-control-sm serial-input-value" readonly value="' + serialVal + '" /></td>' +
 						'<td><button class="btn btn-info btn-sm btn-update-serial" onclick="addtoqcdefectserialno(this, \'' + snId + '\')">' +
 						'<i class="fas fa-bug"></i></button></td>' +
 						'</tr>';
-			$tbody.append(rowHtml);
+					$tbody.append(rowHtml);
 				});
 			} else {
-			$tbody.html('<tr><td colspan="3" class="text-center text-danger p-3">No serial numbers found for this item.</td></tr>');
+				$tbody.html('<tr><td colspan="3" class="text-center text-danger p-3">No serial numbers found for this item.</td></tr>');
 			}
 		},
 		error: function(xhr, status, error) {
@@ -21301,12 +21313,12 @@ function loaditemqcdetails(qureid, acadid, depid, qupreid, genitemid) {
 			$('#defprocnt, #udescription')
 				.val("")
 				.prop('readonly', true);
-				$('#hiddenqcid').val('');
+			$('#hiddenqcid').val('');
 			if (data && data.length > 0) {
 				$.each(data, function(index, item) {
 					var deftprdcnt = item.dfctprodcnt || '0';
 					var qcdes = item.qcdescription || 'Unknown Property';
-					var qcidval=item.qcid;
+					var qcidval = item.qcid;
 					$('#defprocnt, #udescription')
 						.val("")
 						.prop('readonly', false);
@@ -21321,7 +21333,7 @@ function loaditemqcdetails(qureid, acadid, depid, qupreid, genitemid) {
 				$('#udescription')
 					.val("Not Applied or Quality Check passed")
 					.prop('readonly', true);
-					$('#hiddenqcid').val('');
+				$('#hiddenqcid').val('');
 			}
 		},
 		error: function(xhr, status, error) {
@@ -21332,172 +21344,166 @@ function loaditemqcdetails(qureid, acadid, depid, qupreid, genitemid) {
 }
 
 function updateitemqltycheck() {
-    const hidqcid = $.trim($('#hiddenqcid').val() || '');
-    const deftproductValue = $('#defprocnt').val();
-    const udescription = $.trim($('#udescription').val() || '');
-    if (hidqcid === '') {
-        $(document).Toasts('create', {
-            class: 'bg-danger',
-            title: 'Invalid Selection',
-            autohide: true,
-            delay: 4000,
-            body: 'Please select a valid quality check item and try again.'
-        });
+	const hidqcid = $.trim($('#hiddenqcid').val() || '');
+	const deftproductValue = $('#defprocnt').val();
+	const udescription = $.trim($('#udescription').val() || '');
+	if (hidqcid === '') {
+		$(document).Toasts('create', {
+			class: 'bg-danger',
+			title: 'Invalid Selection',
+			autohide: true,
+			delay: 4000,
+			body: 'Please select a valid quality check item and try again.'
+		});
 
-        return false;
-    }
-    if (deftproductValue === undefined ||
-        deftproductValue === null ||
-        $.trim(String(deftproductValue)) === ''
-    ) {
-        $(document).Toasts('create', {
-            class: 'bg-danger',
-            title: 'Item Code Error',
-            autohide: true,
-            delay: 4000,
-            body: 'Unable to find Defect product count.'
-        });
+		return false;
+	}
+	if (deftproductValue === undefined ||
+		deftproductValue === null ||
+		$.trim(String(deftproductValue)) === ''
+	) {
+		$(document).Toasts('create', {
+			class: 'bg-danger',
+			title: 'Item Code Error',
+			autohide: true,
+			delay: 4000,
+			body: 'Unable to find Defect product count.'
+		});
 
-        return false;
-    }
+		return false;
+	}
 
-    const deftproduct = Number(deftproductValue);
+	const deftproduct = Number(deftproductValue);
 
-    if (!Number.isFinite(deftproduct) || deftproduct < 0) {
-        $(document).Toasts('create', {
-            class: 'bg-danger',
-            title: 'Invalid Count',
-            autohide: true,
-            delay: 4000,
-            body: 'Please enter a valid Defect product count.'
-        });
+	if (!Number.isFinite(deftproduct) || deftproduct < 0) {
+		$(document).Toasts('create', {
+			class: 'bg-danger',
+			title: 'Invalid Count',
+			autohide: true,
+			delay: 4000,
+			body: 'Please enter a valid Defect product count.'
+		});
 
-        return false;
-    }
+		return false;
+	}
 
-    if (udescription === '') {
-        $(document).Toasts('create', {
-            class: 'bg-warning',
-            title: 'Description',
-            autohide: true,
-            delay: 4000,
-            body: 'Please enter the description.'
-        });
-        $('#udescription').focus();
-        return false;
-    }
-    $.ajax({
-        type: 'POST',
-        url: 'portal/UpdatGenItemQualityCheck',
-        data: {
-            gethidqcid: hidqcid,
-            getdeftproduct: deftproduct,
-            getudescription: udescription
-        },
-        dataType: 'text',
-        success: function (response) {
-            response = $.trim(response || '');
-            if (response === 'SUCCESS') {
-                $(document).Toasts('create', {
-                    class: 'bg-success',
-                    title: 'Operation Successful',
-                    autohide: true,
-                    delay: 4000,
-                    body: 'Quality Check updated successfully.'
-                });
-                if (
-                    typeof $currentRow !== 'undefined' &&
-                    $currentRow &&
-                    $currentRow.length
-                ) {
-                    $currentRow.css('background-color', '#d4edda');
-                    setTimeout(function () {
-                        $currentRow.css('background-color', '');
-                    }, 1000);
-                }
-                return;
-            }
+	if (udescription === '') {
+		$(document).Toasts('create', {
+			class: 'bg-warning',
+			title: 'Description',
+			autohide: true,
+			delay: 4000,
+			body: 'Please enter the description.'
+		});
+		$('#udescription').focus();
+		return false;
+	}
+	$.ajax({
+		type: 'POST',
+		url: 'portal/UpdatGenItemQualityCheck',
+		data: {
+			gethidqcid: hidqcid,
+			getdeftproduct: deftproduct,
+			getudescription: udescription
+		},
+		dataType: 'text',
+		success: function(response) {
+			response = $.trim(response || '');
+			if (response === 'SUCCESS') {
+				$(document).Toasts('create', {
+					class: 'bg-success',
+					title: 'Operation Successful',
+					autohide: true,
+					delay: 4000,
+					body: 'Quality Check updated successfully.'
+				});
+				if (
+					typeof $currentRow !== 'undefined' &&
+					$currentRow &&
+					$currentRow.length
+				) {
+					$currentRow.css('background-color', '#d4edda');
+					setTimeout(function() {
+						$currentRow.css('background-color', '');
+					}, 1000);
+				}
+				return;
+			}
 
-            if (response === 'INVALID_REQUEST') {
+			if (response === 'INVALID_REQUEST') {
 
-                $(document).Toasts('create', {
-                    class: 'bg-warning',
-                    title: 'Invalid Details',
-                    autohide: true,
-                    delay: 5000,
-                    body: 'Generic Item Quality Check parameters are empty.'
-                });
+				$(document).Toasts('create', {
+					class: 'bg-warning',
+					title: 'Invalid Details',
+					autohide: true,
+					delay: 5000,
+					body: 'Generic Item Quality Check parameters are empty.'
+				});
 
-                return;
-            }
+				return;
+			}
+			if (response === 'SYSTEM_ERROR') {
+				$(document).Toasts('create', {
+					class: 'bg-danger',
+					title: 'System Error',
+					autohide: true,
+					delay: 5000,
+					body: 'A system error occurred while updating the Generic Item Quality Check.'
+				});
+				return;
+			}
 
-            // --------------------------------------------------
-            // SYSTEM ERROR
-            // --------------------------------------------------
-            if (response === 'SYSTEM_ERROR') {
-
-                $(document).Toasts('create', {
-                    class: 'bg-danger',
-                    title: 'System Error',
-                    autohide: true,
-                    delay: 5000,
-                    body: 'A system error occurred while updating the Generic Item Quality Check.'
-                });
-
-                return;
-            }
-
-            if (response === 'FAILED_TO_UPDATE') {
-                $(document).Toasts('create', {
-                    class: 'bg-danger',
-                    title: 'Update Failed',
-                    autohide: true,
-                    delay: 5000,
-                    body: 'The Generic Item Quality Check could not be updated.'
-                });
-                return;
-            }
-            if (response === '') {
-                $(document).Toasts('create', {
-                    class: 'bg-danger',
-                    title: 'Update Failed',
-                    autohide: true,
-                    delay: 5000,
-                    body: 'The server returned an empty response.'
-                });
-                return;
-            }
-            $(document).Toasts('create', {
-                class: 'bg-danger',
-                title: 'Update Failed',
-                autohide: true,
-                delay: 5000,
-                body: 'Unexpected response received: ' + response
-            });
-        },
-       error: function (xhr, status, error) {
-            let errorMessage =
-                'A network connection error occurred while updating the Generic Item Quality Check.';
-            if (xhr.status === 404) {
-                errorMessage = 'Update URL was not found. Please check the servlet URL.';
-            }
-            else if (xhr.status === 500) {
-                errorMessage = 'A server error occurred while updating the Generic Item Quality Check.';
-            }
-            $(document).Toasts('create', {
-                class: 'bg-danger',
-                title: 'Connection Error',
-                autohide: true,
-                delay: 5000,
-                body: errorMessage
-            });
-        },
-        complete: function () {
-            // Enable button again
-           // $updateButton.prop('disabled', false);
-        }
-    });
-    return false;
+			if (response === 'FAILED_TO_UPDATE') {
+				$(document).Toasts('create', {
+					class: 'bg-danger',
+					title: 'Update Failed',
+					autohide: true,
+					delay: 5000,
+					body: 'The Generic Item Quality Check could not be updated.'
+				});
+				return;
+			}
+			if (response === '') {
+				$(document).Toasts('create', {
+					class: 'bg-danger',
+					title: 'Update Failed',
+					autohide: true,
+					delay: 5000,
+					body: 'The server returned an empty response.'
+				});
+				return;
+			}
+			$(document).Toasts('create', {
+				class: 'bg-danger',
+				title: 'Update Failed',
+				autohide: true,
+				delay: 5000,
+				body: 'Unexpected response received: ' + response
+			});
+		},
+		error: function(xhr, status, error) {
+			let errorMessage =
+				'A network connection error occurred while updating the Generic Item Quality Check.';
+			if (xhr.status === 404) {
+				errorMessage = 'Update URL was not found. Please check the servlet URL.';
+			}
+			else if (xhr.status === 500) {
+				errorMessage = 'A server error occurred while updating the Generic Item Quality Check.';
+			}
+			$(document).Toasts('create', {
+				class: 'bg-danger',
+				title: 'Connection Error',
+				autohide: true,
+				delay: 5000,
+				body: errorMessage
+			});
+		},
+		complete: function() {
+			// Enable button again
+			// $updateButton.prop('disabled', false);
+		}
+	});
+	return false;
 }
 
 function loaditemqcsrlnodtls(qureid, acadid, depid, qupreid, genitemid) {
@@ -21549,9 +21555,7 @@ function loaditemqcsrlnodtls(qureid, acadid, depid, qupreid, genitemid) {
 }
 
 function delgenitemserlno(buttonElement, qcseid) {
-
 	if (!qcseid || String(qcseid).trim() === "") {
-
 		$(document).Toasts('create', {
 			class: 'bg-danger',
 			title: 'Invalid Selection',
@@ -21742,7 +21746,7 @@ function loaditemspecdetailsonlyvddelqc(qureid, acadid, depid, qupreid, genitemi
 			} else {
 				$.each(datavalue, function(index, item) {
 					let val = item.invoicepropertyvalue;
-					if(val == null || String(val).trim() === '') {
+					if (val == null || String(val).trim() === '') {
 						return;
 					}
 					val = String(val).trim();
@@ -21782,7 +21786,7 @@ $(document)
 		let genitemid = $('#plgenitemva').find(':selected').data('genitemid');
 		let qupreid = $('#plgenitemva').val();
 		let invitpropid = $('#upgenitemedit').find(':selected').data('invitpropid');
-		
+
 		if (acadid === 'null' || acadid === '' || acadid === null || acadid === '0') {
 			alert("Select appropriate Academic Year");
 			$('#pracayr').addClass('green-border');
@@ -21820,7 +21824,7 @@ $(document)
 		var $tbody = $("#dynamicspecSerialnoBody");
 		$tbody.html('<tr><td colspan="3" class="text-center p-3"><i class="fas fa-spinner fa-spin"></i> Loading serial numbers...</td></tr>');
 		$.ajax({
-			url: 'VdrInvcItemSpecSralNofrUpdat', 
+			url: 'VdrInvcItemSpecSralNofrUpdat',
 			type: 'GET',
 			data: {
 				getgtqureid: gtqureid,
@@ -21843,9 +21847,9 @@ $(document)
 							'<tr class="serial-row" data-invpropsnid="' + snId + '">' +
 							'    <td class="align-middle font-weight-bold text-muted text-sm">' + rowLabel + '</td>' +
 							'<td class="align-middle font-weight-bold text-muted text-sm">' + propval + '</td>' +
-							'<td>'+ serialVal +
+							'<td>' + serialVal +
 							'</td>' +
-							
+
 							'</tr>';
 						$tbody.append(rowHtml);
 
@@ -21861,149 +21865,808 @@ $(document)
 			}
 		});
 	});
-	
-	function loadgenitmspecdtls(qureid, acadid, depid, qupreid, genitemid) {
-		let aqureid = qureid;
-		let aacadid = acadid;
-		let adepid = depid;
-		let aqupreid = qupreid;
-		let agenitemid = genitemid;
-		var $tbody = $("#genItemSpecSrlNo");
-		$tbody.html('<tr><td colspan="3" class="text-center p-3"><i class="fas fa-spinner fa-spin"></i> Loading serial numbers...</td></tr>');
-		$.ajax({
-			url: 'GetGenItemQualityCheckSpecSiNoDetails',
-			type: 'GET',
-			data: {
-				getgtqureid: aqureid,
-				getacadid: aacadid,
-				getdepid: adepid,
-				getqupreid: aqupreid,
-				getgenitemid: agenitemid
-			},
-			dataType: 'json',
-			success: function(data) {
-				$tbody.empty();
-				if (data && data.length > 0) {
-					$.each(data, function(index, item) {
-						var snId = item.qcspseid || '';
-						var serialVal = item.serialno || '';
-						var rowLabel = 'Serial No ' + (index + 1);
-						var rowHtml =
-							'<tr class="serial-row" data-snid="' + snId + '">' +
-							'    <td class="align-middle font-weight-bold text-muted text-sm">' + rowLabel + '</td>' +
-							'    <td><input type="text" class="form-control form-control-sm serial-input-value" readonly value="' + serialVal + '" /></td><td>' +
-							'    <button class="btn btn-danger btn-sm btn-update-serial" onclick="delgenitemspecserlno(this, \'' + snId + '\')">' +
-							'            <i class="fas fa-times"></i>' +
-							'        </button>' +
-							'    </td>' +
-							'</tr>';
-						$tbody.append(rowHtml);
-					});
-				} else {
-					$tbody.html('<tr><td colspan="3" class="text-center text-danger p-3">No serial numbers found for this item.</td></tr>');
+
+function loadgenitmspecdtls(qureid, acadid, depid, qupreid, genitemid) {
+	let aqureid = qureid;
+	let aacadid = acadid;
+	let adepid = depid;
+	let aqupreid = qupreid;
+	let agenitemid = genitemid;
+	var $tbody = $("#genItemSpecSrlNo");
+	$tbody.html('<tr><td colspan="3" class="text-center p-3"><i class="fas fa-spinner fa-spin"></i> Loading serial numbers...</td></tr>');
+	$.ajax({
+		url: 'GetGenItemQualityCheckSpecSiNoDetails',
+		type: 'GET',
+		data: {
+			getgtqureid: aqureid,
+			getacadid: aacadid,
+			getdepid: adepid,
+			getqupreid: aqupreid,
+			getgenitemid: agenitemid
+		},
+		dataType: 'json',
+		success: function(data) {
+			$tbody.empty();
+			if (data && data.length > 0) {
+				$.each(data, function(index, item) {
+					var snId = item.qcspseid || '';
+					var serialVal = item.serialno || '';
+					var rowLabel = 'Serial No ' + (index + 1);
+					var rowHtml =
+						'<tr class="serial-row" data-snid="' + snId + '">' +
+						'    <td class="align-middle font-weight-bold text-muted text-sm">' + rowLabel + '</td>' +
+						'    <td><input type="text" class="form-control form-control-sm serial-input-value" readonly value="' + serialVal + '" /></td><td>' +
+						'    <button class="btn btn-danger btn-sm btn-update-serial" onclick="delgenitemspecserlno(this, \'' + snId + '\')">' +
+						'            <i class="fas fa-times"></i>' +
+						'        </button>' +
+						'    </td>' +
+						'</tr>';
+					$tbody.append(rowHtml);
+				});
+			} else {
+				$tbody.html('<tr><td colspan="3" class="text-center text-danger p-3">No serial numbers found for this item.</td></tr>');
+			}
+		},
+		error: function(xhr, status, error) {
+			console.error("AJAX Error: ", error);
+			$tbody.html('<tr><td colspan="3" class="text-center text-danger p-3"><i class="fas fa-exclamation-triangle"></i> Error loading serial numbers.</td></tr>');
+		}
+	});
+}
+
+function delgenitemspecserlno(buttonElement, qcseid) {
+	if (!qcseid || String(qcseid).trim() === "") {
+		$(document).Toasts('create', {
+			class: 'bg-danger',
+			title: 'Invalid Selection',
+			autohide: true,
+			delay: 4000,
+			body: 'Invalid Item Selection. Please refresh and try again.'
+		});
+		return false;
+	}
+	// Confirmation before deleting
+	if (!confirm("Are you sure you want to delete this Generic Item Serial No.?")) {
+		return false;
+	}
+
+	$.ajax({
+		type: "POST",
+		url: "portal/DeleteGenItemSpecSrlNoQC",
+		data: {
+			getqcspseid: qcseid
+		},
+		success: function(response) {
+
+			response = $.trim(response);
+
+			if (response === "SUCCESS") {
+
+				// Remove ONLY the clicked row
+				$(buttonElement).closest('tr').remove();
+
+				// Re-number remaining rows
+				$("#genItemSrlNo tr.serial-row").each(function(index) {
+					$(this).find("td:first").text("Serial No " + (index + 1));
+				});
+
+				$(document).Toasts('create', {
+					class: 'bg-success',
+					title: 'Operation Successful',
+					autohide: true,
+					delay: 4000,
+					body: 'Generic Item Serial No deleted successfully.'
+				});
+
+				// If no rows remain
+				if ($("#genItemSrlNo tr.serial-row").length === 0) {
+					$("#genItemSrlNo").html(
+						'<tr>' +
+						'<td colspan="3" class="text-center text-muted p-3">' +
+						'No serial numbers found for this item.' +
+						'</td>' +
+						'</tr>'
+					);
 				}
+			}
+
+			else if (response === "RECORD_NOT_FOUND") {
+
+				$(document).Toasts('create', {
+					class: 'bg-danger',
+					title: 'Record Not Found',
+					autohide: true,
+					delay: 5000,
+					body: 'The selected Serial No. record was not found.'
+				});
+
+			}
+
+			else if (response === "ITEM_CODE_EMPTY") {
+
+				$(document).Toasts('create', {
+					class: 'bg-warning',
+					title: 'Item Code Empty',
+					autohide: true,
+					delay: 4000,
+					body: 'The Item Code is already empty.'
+				});
+
+			}
+
+			else if (response === "FAILED_TO_DELETE") {
+
+				$(document).Toasts('create', {
+					class: 'bg-danger',
+					title: 'Delete Failed',
+					autohide: true,
+					delay: 5000,
+					body: 'The Serial No. could not be deleted.'
+				});
+
+			}
+
+			else if (response === "SYSTEM_ERROR") {
+
+				$(document).Toasts('create', {
+					class: 'bg-danger',
+					title: 'System Error',
+					autohide: true,
+					delay: 5000,
+					body: 'A system error occurred while deleting the Serial No.'
+				});
+
+			}
+
+			else {
+
+				$(document).Toasts('create', {
+					class: 'bg-danger',
+					title: 'Delete Failed',
+					autohide: true,
+					delay: 5000,
+					body: 'Unexpected response received: ' + response
+				});
+			}
+		},
+
+		error: function(xhr, status, error) {
+
+			console.error("Delete error:", error);
+
+			$(document).Toasts('create', {
+				class: 'bg-danger',
+				title: 'Connection Error',
+				autohide: true,
+				delay: 5000,
+				body: 'A network connection error occurred while deleting Serial No.'
+			});
+		}
+	});
+
+	return false;
+}
+
+$(document).ready(function() {
+	$(document).off("click", "#reportqc").on("click", "#reportqc", function(e) {
+		e.preventDefault();
+		$.ajax({
+			url: "portal/JSPFileHandler",
+			type: "GET",
+			data: { page: "qualitycheckreport" },
+			success: function(result) {
+				$(".content-wrapper").html(result);
 			},
 			error: function(xhr, status, error) {
-				console.error("AJAX Error: ", error);
-				$tbody.html('<tr><td colspan="3" class="text-center text-danger p-3"><i class="fas fa-exclamation-triangle"></i> Error loading serial numbers.</td></tr>');
+				console.error("Error loading page:", status, error, xhr.responseText);
+				alert("Error loading page.");
 			}
 		});
-	}
-	
-	function delgenitemspecserlno(buttonElement, qcseid) {
-		if (!qcseid || String(qcseid).trim() === "") {
+	});
+});
+
+$(document)
+	.off('click', '#downAcaYearExcelqcdtls')
+	.on('click', '#downAcaYearExcelqcdtls', function(e) {
+		e.preventDefault();
+		let acadid = $('#pracayr').val();
+		// Null / Empty validation
+		if (acadid == null || acadid.trim() === "") {
+			alert("Please select Academic Year");
+			$('#pracayr').addClass('green-border');
+			return false;
+		}
+		$('#pracayr').removeClass('green-border');
+		/*if (depid == null || depid.trim() === "") {
+			alert("Please select Department");
+			return false;
+		}
+		if (qureid == null || qureid.trim() === "") {
+			alert("Please select Quotation Number");
+			return false;
+		}*/
+		let form = $('<form>', {
+			method: 'GET',
+			action: contextPath + '/portal/QualityControlReportExcel'
+		});
+		form.append($('<input>', {
+			type: 'hidden',
+			name: 'acadid',
+			value: acadid
+		}));
+		/*form.append($('<input>', {
+			type: 'hidden',
+			name: 'depid',
+			value: depid
+		}));
+		form.append($('<input>', {
+			type: 'hidden',
+			name: 'qureid',
+			value: qureid
+		}));*/
+		$('body').append(form);
+		form.submit();
+	});
+
+$(document)
+	.off('click', '#downdepwiseexclqcdls')
+	.on('click', '#downdepwiseexclqcdls', function(e) {
+		e.preventDefault();
+		let acadid = $('#pracayr').val();
+		let depid = $('#prltgetdept').val();
+		// Null / Empty validation
+		if (acadid == null || acadid.trim() === "") {
+			alert("Please select appropriate Academic Year");
+			$('#pracayr').addClass('green-border');
+			return false;
+		}
+		if (depid == null || depid.trim() === "") {
+			alert("Please select appropriate Department");
+			$('#pracayr').removeClass('green-border');
+			$('#prltgetdept').addClass('green-border');
+			return false;
+		}
+		$('#pracayr').removeClass('green-border');
+		$('#prltgetdept').removeClass('green-border');
+		let form = $('<form>', {
+			method: 'GET',
+			action: contextPath + '/portal/QualityControlReportExcel'
+		});
+		form.append($('<input>', {
+			type: 'hidden',
+			name: 'acadid',
+			value: acadid
+		}));
+		form.append($('<input>', {
+			type: 'hidden',
+			name: 'depid',
+			value: depid
+		}));
+		/*form.append($('<input>', {
+			type: 'hidden',
+			name: 'qureid',
+			value: qureid
+		}));*/
+		$('body').append(form);
+		form.submit();
+	});
+
+$(document)
+	.off('click', '#downqutenowiexclqcdls')
+	.on('click', '#downqutenowiexclqcdls', function(e) {
+		e.preventDefault();
+		let acadid = $('#pracayr').val();
+		let depid = $('#prltgetdept').val();
+		let qureid = $('#pllqouteno').val();
+		// Null / Empty validation
+		if (acadid == null || acadid.trim() === "") {
+			alert("Please select appropriate Academic Year");
+			$('#pracayr').addClass('green-border');
+			return false;
+		}
+		if (depid == null || depid.trim() === "") {
+			alert("Please select appropriate Department");
+			$('#pracayr').removeClass('green-border');
+			$('#prltgetdept').addClass('green-border');
+			return false;
+		}
+		if (qureid == null || qureid.trim() === "") {
+			alert("Please select appropriate Department");
+			$('#pracayr').removeClass('green-border');
+			$('#prltgetdept').removeClass('green-border');
+			$('#pllqouteno').addClass('green-border');
+			return false;
+		}
+		$('#pracayr').removeClass('green-border');
+		$('#prltgetdept').removeClass('green-border');
+		$('#pllqouteno').removeClass('green-border');
+		let form = $('<form>', {
+			method: 'GET',
+			action: contextPath + '/portal/QualityControlReportExcel'
+		});
+		form.append($('<input>', {
+			type: 'hidden',
+			name: 'acadid',
+			value: acadid
+		}));
+		form.append($('<input>', {
+			type: 'hidden',
+			name: 'depid',
+			value: depid
+		}));
+		form.append($('<input>', {
+			type: 'hidden',
+			name: 'qureid',
+			value: qureid
+		}));
+		$('body').append(form);
+		form.submit();
+	});
+
+$(document)
+	.off('click', '#downallvdrexclqcdls')
+	.on('click', '#downallvdrexclqcdls', function(e) {
+		e.preventDefault();
+		let vdrid = $('#prllvendorlist').val();
+		let acadid = $('#pracayr').val();
+		let depid = $('#prltgetdept').val();
+		let qureid = $('#pllqouteno').val();
+		if (vdrid == null || vdrid.trim() === "") {
+			alert("Please select appropriate Vendor");
+			$('#prllvendorlist').addClass('green-border');
+			return false;
+		}
+		$('#prllvendorlist').removeClass('green-border');
+		let form = $('<form>', {
+			method: 'GET',
+			action: contextPath + '/portal/QualityControlReportExcel'
+		});
+		form.append($('<input>', {
+			type: 'hidden',
+			name: 'acadid',
+			value: acadid
+		}));
+		form.append($('<input>', {
+			type: 'hidden',
+			name: 'depid',
+			value: depid
+		}));
+		form.append($('<input>', {
+			type: 'hidden',
+			name: 'qureid',
+			value: qureid
+		}));
+		form.append($('<input>', {
+			type: 'hidden',
+			name: 'vdrid',
+			value: vdrid
+		}));
+		$('body').append(form);
+		form.submit();
+	});
+
+$(document)
+	.off('click', '#downAcaYearExcelqcsralnodtls')
+	.on('click', '#downAcaYearExcelqcsralnodtls', function(e) {
+		e.preventDefault();
+		let acadid = $('#pracayr').val();
+		// Null / Empty validation
+		if (acadid == null || acadid.trim() === "") {
+			alert("Please select Academic Year");
+			$('#pracayr').addClass('green-border');
+			return false;
+		}
+		$('#pracayr').removeClass('green-border');
+		/*if (depid == null || depid.trim() === "") {
+			alert("Please select Department");
+			return false;
+		}
+		if (qureid == null || qureid.trim() === "") {
+			alert("Please select Quotation Number");
+			return false;
+		}*/
+		let form = $('<form>', {
+			method: 'GET',
+			action: contextPath + '/portal/QualityControlSerialNoReportExcel'
+		});
+		form.append($('<input>', {
+			type: 'hidden',
+			name: 'acadid',
+			value: acadid
+		}));
+		/*form.append($('<input>', {
+			type: 'hidden',
+			name: 'depid',
+			value: depid
+		}));
+		form.append($('<input>', {
+			type: 'hidden',
+			name: 'qureid',
+			value: qureid
+		}));*/
+		$('body').append(form);
+		form.submit();
+	});
+
+$(document)
+	.off('click', '#downdepwiseexclqcserialnodls')
+	.on('click', '#downdepwiseexclqcserialnodls', function(e) {
+		e.preventDefault();
+		let acadid = $('#pracayr').val();
+		let depid = $('#prltgetdept').val();
+		// Null / Empty validation
+		if (acadid == null || acadid.trim() === "") {
+			alert("Please select appropriate Academic Year");
+			$('#pracayr').addClass('green-border');
+			return false;
+		}
+		if (depid == null || depid.trim() === "") {
+			alert("Please select appropriate Department");
+			$('#pracayr').removeClass('green-border');
+			$('#prltgetdept').addClass('green-border');
+			return false;
+		}
+		$('#pracayr').removeClass('green-border');
+		$('#prltgetdept').removeClass('green-border');
+		let form = $('<form>', {
+			method: 'GET',
+			action: contextPath + '/portal/QualityControlSerialNoReportExcel'
+		});
+		form.append($('<input>', {
+			type: 'hidden',
+			name: 'acadid',
+			value: acadid
+		}));
+		form.append($('<input>', {
+			type: 'hidden',
+			name: 'depid',
+			value: depid
+		}));
+		/*form.append($('<input>', {
+			type: 'hidden',
+			name: 'qureid',
+			value: qureid
+		}));*/
+		$('body').append(form);
+		form.submit();
+	});
+
+$(document)
+	.off('click', '#downqutenowiexclqcsrlnodls')
+	.on('click', '#downqutenowiexclqcsrlnodls', function(e) {
+		e.preventDefault();
+		let acadid = $('#pracayr').val();
+		let depid = $('#prltgetdept').val();
+		let qureid = $('#pllqouteno').val();
+		// Null / Empty validation
+		if (acadid == null || acadid.trim() === "") {
+			alert("Please select appropriate Academic Year");
+			$('#pracayr').addClass('green-border');
+			return false;
+		}
+		if (depid == null || depid.trim() === "") {
+			alert("Please select appropriate Department");
+			$('#pracayr').removeClass('green-border');
+			$('#prltgetdept').addClass('green-border');
+			return false;
+		}
+		if (qureid == null || qureid.trim() === "") {
+			alert("Please select appropriate Department");
+			$('#pracayr').removeClass('green-border');
+			$('#prltgetdept').removeClass('green-border');
+			$('#pllqouteno').addClass('green-border');
+			return false;
+		}
+		$('#pracayr').removeClass('green-border');
+		$('#prltgetdept').removeClass('green-border');
+		$('#pllqouteno').removeClass('green-border');
+		let form = $('<form>', {
+			method: 'GET',
+			action: contextPath + '/portal/QualityControlSerialNoReportExcel'
+		});
+		form.append($('<input>', {
+			type: 'hidden',
+			name: 'acadid',
+			value: acadid
+		}));
+		form.append($('<input>', {
+			type: 'hidden',
+			name: 'depid',
+			value: depid
+		}));
+		form.append($('<input>', {
+			type: 'hidden',
+			name: 'qureid',
+			value: qureid
+		}));
+		$('body').append(form);
+		form.submit();
+	});
+
+$(document)
+	.off('click', '#downallvdrexclsrlnoqcdls')
+	.on('click', '#downallvdrexclsrlnoqcdls', function(e) {
+		e.preventDefault();
+		let vdrid = $('#prllvendorlist').val();
+		let acadid = $('#pracayr').val();
+		let depid = $('#prltgetdept').val();
+		let qureid = $('#pllqouteno').val();
+		if (vdrid == null || vdrid.trim() === "") {
+			alert("Please select appropriate Vendor");
+			$('#prllvendorlist').addClass('green-border');
+			return false;
+		}
+		$('#prllvendorlist').removeClass('green-border');
+		let form = $('<form>', {
+			method: 'GET',
+			action: contextPath + '/portal/QualityControlSerialNoReportExcel'
+		});
+		form.append($('<input>', {
+			type: 'hidden',
+			name: 'acadid',
+			value: acadid
+		}));
+		form.append($('<input>', {
+			type: 'hidden',
+			name: 'depid',
+			value: depid
+		}));
+		form.append($('<input>', {
+			type: 'hidden',
+			name: 'qureid',
+			value: qureid
+		}));
+		form.append($('<input>', {
+			type: 'hidden',
+			name: 'vdrid',
+			value: vdrid
+		}));
+		$('body').append(form);
+		form.submit();
+	});
+
+$(document)
+	.off('click', '#downAcaYearExcelqcspecdtls')
+	.on('click', '#downAcaYearExcelqcspecdtls', function(e) {
+		e.preventDefault();
+		let acadid = $('#pracayr').val();
+		// Null / Empty validation
+		if (acadid == null || acadid.trim() === "") {
+			alert("Please select Academic Year");
+			$('#pracayr').addClass('green-border');
+			return false;
+		}
+		$('#pracayr').removeClass('green-border');
+		/*if (depid == null || depid.trim() === "") {
+			alert("Please select Department");
+			return false;
+		}
+		if (qureid == null || qureid.trim() === "") {
+			alert("Please select Quotation Number");
+			return false;
+		}*/
+		let form = $('<form>', {
+			method: 'GET',
+			action: contextPath + '/portal/QualityControlSpecificationReportExcel'
+		});
+		form.append($('<input>', {
+			type: 'hidden',
+			name: 'acadid',
+			value: acadid
+		}));
+		/*form.append($('<input>', {
+			type: 'hidden',
+			name: 'depid',
+			value: depid
+		}));
+		form.append($('<input>', {
+			type: 'hidden',
+			name: 'qureid',
+			value: qureid
+		}));*/
+		$('body').append(form);
+		form.submit();
+	});
+
+$(document)
+	.off('click', '#downdepwiseexclqcspecdls')
+	.on('click', '#downdepwiseexclqcspecdls', function(e) {
+		e.preventDefault();
+		let acadid = $('#pracayr').val();
+		let depid = $('#prltgetdept').val();
+		// Null / Empty validation
+		if (acadid == null || acadid.trim() === "") {
+			alert("Please select appropriate Academic Year");
+			$('#pracayr').addClass('green-border');
+			return false;
+		}
+		if (depid == null || depid.trim() === "") {
+			alert("Please select appropriate Department");
+			$('#pracayr').removeClass('green-border');
+			$('#prltgetdept').addClass('green-border');
+			return false;
+		}
+		$('#pracayr').removeClass('green-border');
+		$('#prltgetdept').removeClass('green-border');
+		let form = $('<form>', {
+			method: 'GET',
+			action: contextPath + '/portal/QualityControlSpecificationReportExcel'
+		});
+		form.append($('<input>', {
+			type: 'hidden',
+			name: 'acadid',
+			value: acadid
+		}));
+		form.append($('<input>', {
+			type: 'hidden',
+			name: 'depid',
+			value: depid
+		}));
+		/*form.append($('<input>', {
+			type: 'hidden',
+			name: 'qureid',
+			value: qureid
+		}));*/
+		$('body').append(form);
+		form.submit();
+	});
+
+$(document)
+	.off('click', '#downqutenowiexclqcspecdls')
+	.on('click', '#downqutenowiexclqcspecdls', function(e) {
+		e.preventDefault();
+		let acadid = $('#pracayr').val();
+		let depid = $('#prltgetdept').val();
+		let qureid = $('#pllqouteno').val();
+		// Null / Empty validation
+		if (acadid == null || acadid.trim() === "") {
+			alert("Please select appropriate Academic Year");
+			$('#pracayr').addClass('green-border');
+			return false;
+		}
+		if (depid == null || depid.trim() === "") {
+			alert("Please select appropriate Department");
+			$('#pracayr').removeClass('green-border');
+			$('#prltgetdept').addClass('green-border');
+			return false;
+		}
+		if (qureid == null || qureid.trim() === "") {
+			alert("Please select appropriate Department");
+			$('#pracayr').removeClass('green-border');
+			$('#prltgetdept').removeClass('green-border');
+			$('#pllqouteno').addClass('green-border');
+			return false;
+		}
+		$('#pracayr').removeClass('green-border');
+		$('#prltgetdept').removeClass('green-border');
+		$('#pllqouteno').removeClass('green-border');
+		let form = $('<form>', {
+			method: 'GET',
+			action: contextPath + '/portal/QualityControlSpecificationReportExcel'
+		});
+		form.append($('<input>', {
+			type: 'hidden',
+			name: 'acadid',
+			value: acadid
+		}));
+		form.append($('<input>', {
+			type: 'hidden',
+			name: 'depid',
+			value: depid
+		}));
+		form.append($('<input>', {
+			type: 'hidden',
+			name: 'qureid',
+			value: qureid
+		}));
+		$('body').append(form);
+		form.submit();
+	});
+
+$(document)
+	.off('click', '#downallvdrexclspecqcdls')
+	.on('click', '#downallvdrexclspecqcdls', function(e) {
+		e.preventDefault();
+		let vdrid = $('#prllvendorlist').val();
+		let acadid = $('#pracayr').val();
+		let depid = $('#prltgetdept').val();
+		let qureid = $('#pllqouteno').val();
+		if (vdrid == null || vdrid.trim() === "") {
+			alert("Please select appropriate Vendor");
+			$('#prllvendorlist').addClass('green-border');
+			return false;
+		}
+		$('#prllvendorlist').removeClass('green-border');
+		let form = $('<form>', {
+			method: 'GET',
+			action: contextPath + '/portal/QualityControlSpecificationReportExcel'
+		});
+		form.append($('<input>', {
+			type: 'hidden',
+			name: 'acadid',
+			value: acadid
+		}));
+		form.append($('<input>', {
+			type: 'hidden',
+			name: 'depid',
+			value: depid
+		}));
+		form.append($('<input>', {
+			type: 'hidden',
+			name: 'qureid',
+			value: qureid
+		}));
+		form.append($('<input>', {
+			type: 'hidden',
+			name: 'vdrid',
+			value: vdrid
+		}));
+		$('body').append(form);
+		form.submit();
+	});
+	//delete quality check
+	function delqualitycheckentries() {
+		let gqcid=$('#hiddenqcid').val();
+		if (!gqcid || String(gqcid).trim() === "") {
 			$(document).Toasts('create', {
 				class: 'bg-danger',
 				title: 'Invalid Selection',
 				autohide: true,
 				delay: 4000,
-				body: 'Invalid Item Selection. Please refresh and try again.'
+				body: 'Please refresh and try again (or) No defected product available.'
 			});
 			return false;
 		}
-		// Confirmation before deleting
-		if (!confirm("Are you sure you want to delete this Generic Item Serial No.?")) {
+		if (!confirm("Are you sure you want to delete this?")) {
 			return false;
 		}
-
 		$.ajax({
 			type: "POST",
-			url: "portal/DeleteGenItemSpecSrlNoQC",
+			url: "portal/DeleteGenItemQC",
 			data: {
-				getqcspseid: qcseid
+				getqcid: gqcid
 			},
 			success: function(response) {
-
 				response = $.trim(response);
-
 				if (response === "SUCCESS") {
-
 					// Remove ONLY the clicked row
-					$(buttonElement).closest('tr').remove();
-
-					// Re-number remaining rows
-					$("#genItemSrlNo tr.serial-row").each(function(index) {
-						$(this).find("td:first").text("Serial No " + (index + 1));
-					});
-
-					$(document).Toasts('create', {
+				$(document).Toasts('create', {
 						class: 'bg-success',
 						title: 'Operation Successful',
 						autohide: true,
 						delay: 4000,
-						body: 'Generic Item Serial No deleted successfully.'
+						body: 'Generic Item (Defect Item) deleted successfully.'
 					});
-
-					// If no rows remain
-					if ($("#genItemSrlNo tr.serial-row").length === 0) {
-						$("#genItemSrlNo").html(
-							'<tr>' +
-							'<td colspan="3" class="text-center text-muted p-3">' +
-							'No serial numbers found for this item.' +
-							'</td>' +
-							'</tr>'
-						);
-					}
+						
 				}
-
 				else if (response === "RECORD_NOT_FOUND") {
-
 					$(document).Toasts('create', {
 						class: 'bg-danger',
 						title: 'Record Not Found',
 						autohide: true,
 						delay: 5000,
-						body: 'The selected Serial No. record was not found.'
+						body: 'The selected record was not found.'
 					});
-
 				}
-
 				else if (response === "ITEM_CODE_EMPTY") {
-
 					$(document).Toasts('create', {
 						class: 'bg-warning',
 						title: 'Item Code Empty',
 						autohide: true,
 						delay: 4000,
-						body: 'The Item Code is already empty.'
+						body: 'The defected item is already empty.'
 					});
-
 				}
-
 				else if (response === "FAILED_TO_DELETE") {
-
 					$(document).Toasts('create', {
 						class: 'bg-danger',
 						title: 'Delete Failed',
 						autohide: true,
 						delay: 5000,
-						body: 'The Serial No. could not be deleted.'
+						body: 'The defected item could not be deleted.'
 					});
-
 				}
-
 				else if (response === "SYSTEM_ERROR") {
-
 					$(document).Toasts('create', {
 						class: 'bg-danger',
 						title: 'System Error',
@@ -22011,11 +22674,8 @@ $(document)
 						delay: 5000,
 						body: 'A system error occurred while deleting the Serial No.'
 					});
-
 				}
-
 				else {
-
 					$(document).Toasts('create', {
 						class: 'bg-danger',
 						title: 'Delete Failed',
@@ -22025,222 +22685,49 @@ $(document)
 					});
 				}
 			},
-
 			error: function(xhr, status, error) {
-
 				console.error("Delete error:", error);
-
 				$(document).Toasts('create', {
 					class: 'bg-danger',
 					title: 'Connection Error',
 					autohide: true,
 					delay: 5000,
-					body: 'A network connection error occurred while deleting Serial No.'
+					body: 'A network connection error occurred while deleting defected item.'
 				});
 			}
 		});
-
 		return false;
 	}
 	
-	$(document).ready(function() {
-		$(document).off("click", "#reportqc").on("click", "#reportqc", function(e) {
-			e.preventDefault();
-			$.ajax({
-				url: "portal/JSPFileHandler",
-				type: "GET",
-				data: { page: "qualitycheckreport" },
-				success: function(result) {
-					$(".content-wrapper").html(result);
-				},
-				error: function(xhr, status, error) {
-					console.error("Error loading page:", status, error, xhr.responseText);
-					alert("Error loading page.");
-				}
-			});
+	function uplodqltychkimg()
+	{
+	let qcid=$('#hiddenqcid').val();
+	var file = $("#qattachment")[0].files[0];
+	
+	if (!file) {
+		alert("Please select an PDF.");
+		return;
+			}
+		//var genitemid = $("#plgenitemva option:selected").data("genitemid");
+		var formData = new FormData();
+		formData.append("itemImage", file);
+		formData.append("getqcidv",qcid);
+		
+		$.ajax({
+			url: "AddGenItemQCAttachUpload",
+			type: "POST",
+			data: formData,
+			processData: false,
+			contentType: false,
+			success: function(response) {
+				$(".content-wrapper").html(response);
+			},
+			error: function() {
+				alert("Upload failed.");
+			}
 		});
-	});
+	}
 	
-	$(document)
-		.off('click', '#downAcaYearExcelqcdtls')
-		.on('click', '#downAcaYearExcelqcdtls', function(e) {
-			e.preventDefault();
-			let acadid = $('#pracayr').val();
-			// Null / Empty validation
-			if (acadid == null || acadid.trim() === "") {
-				alert("Please select Academic Year");
-				$('#pracayr').addClass('green-border');
-				return false;
-			}
-			$('#pracayr').removeClass('green-border');
-			/*if (depid == null || depid.trim() === "") {
-				alert("Please select Department");
-				return false;
-			}
-			if (qureid == null || qureid.trim() === "") {
-				alert("Please select Quotation Number");
-				return false;
-			}*/
-			let form = $('<form>', {
-				method: 'GET',
-				action: contextPath + '/portal/QualityControlReportExcel'
-			});
-			form.append($('<input>', {
-				type: 'hidden',
-				name: 'acadid',
-				value: acadid
-			}));
-			/*form.append($('<input>', {
-				type: 'hidden',
-				name: 'depid',
-				value: depid
-			}));
-			form.append($('<input>', {
-				type: 'hidden',
-				name: 'qureid',
-				value: qureid
-			}));*/
-			$('body').append(form);
-			form.submit();
-		});	
-			
-		$(document)
-			.off('click', '#downdepwiseexclqcdls')
-			.on('click', '#downdepwiseexclqcdls', function(e) {
-				e.preventDefault();
-				let acadid = $('#pracayr').val();
-				let depid = $('#prltgetdept').val();
-				// Null / Empty validation
-				if (acadid == null || acadid.trim() === "") {
-					alert("Please select appropriate Academic Year");
-					$('#pracayr').addClass('green-border');
-					return false;
-				}
-				if (depid == null || depid.trim() === "") {
-					alert("Please select appropriate Department");
-					$('#pracayr').removeClass('green-border');
-					$('#prltgetdept').addClass('green-border');
-					return false;
-				}
-				$('#pracayr').removeClass('green-border');
-				$('#prltgetdept').removeClass('green-border');
-				let form = $('<form>', {
-					method: 'GET',
-					action: contextPath + '/portal/QualityControlReportExcel'
-				});
-				form.append($('<input>', {
-					type: 'hidden',
-					name: 'acadid',
-					value: acadid
-				}));
-				form.append($('<input>', {
-					type: 'hidden',
-					name: 'depid',
-					value: depid
-				}));
-				/*form.append($('<input>', {
-					type: 'hidden',
-					name: 'qureid',
-					value: qureid
-				}));*/
-				$('body').append(form);
-				form.submit();
-			});
-	
-			$(document)
-				.off('click', '#downqutenowiexclqcdls')
-				.on('click', '#downqutenowiexclqcdls', function(e) {
-					e.preventDefault();
-					let acadid = $('#pracayr').val();
-					let depid = $('#prltgetdept').val();
-					let qureid = $('#pllqouteno').val();
-					// Null / Empty validation
-					if (acadid == null || acadid.trim() === "") {
-						alert("Please select appropriate Academic Year");
-						$('#pracayr').addClass('green-border');
-						return false;
-					}
-					if (depid == null || depid.trim() === "") {
-						alert("Please select appropriate Department");
-						$('#pracayr').removeClass('green-border');
-						$('#prltgetdept').addClass('green-border');
-						return false;
-					}
-					if (qureid == null || qureid.trim() === "") {
-						alert("Please select appropriate Department");
-						$('#pracayr').removeClass('green-border');
-						$('#prltgetdept').removeClass('green-border');
-						$('#pllqouteno').addClass('green-border');
-						return false;
-					}
-					$('#pracayr').removeClass('green-border');
-					$('#prltgetdept').removeClass('green-border');
-					$('#pllqouteno').removeClass('green-border');
-					let form = $('<form>', {
-						method: 'GET',
-						action: contextPath + '/portal/QualityControlReportExcel'
-					});
-					form.append($('<input>', {
-						type: 'hidden',
-						name: 'acadid',
-						value: acadid
-					}));
-					form.append($('<input>', {
-						type: 'hidden',
-						name: 'depid',
-						value: depid
-					}));
-					form.append($('<input>', {
-						type: 'hidden',
-						name: 'qureid',
-						value: qureid
-					}));
-					$('body').append(form);
-					form.submit();
-				});	
-					
-				$(document)
-					.off('click', '#downallvdrexclqcdls')
-					.on('click', '#downallvdrexclqcdls', function(e) {
-						e.preventDefault();
-						let vdrid = $('#prllvendorlist').val();
-						let acadid = $('#pracayr').val();
-						let depid = $('#prltgetdept').val();
-						let qureid = $('#pllqouteno').val();
-						if (vdrid == null || vdrid.trim() === "") {
-							alert("Please select appropriate Vendor");
-							$('#prllvendorlist').addClass('green-border');
-							return false;
-						}
-						$('#prllvendorlist').removeClass('green-border');
-						let form = $('<form>', {
-							method: 'GET',
-							action: contextPath + '/portal/QualityControlReportExcel'
-						});
-						form.append($('<input>', {
-							type: 'hidden',
-							name: 'acadid',
-							value: acadid
-						}));
-						form.append($('<input>', {
-							type: 'hidden',
-							name: 'depid',
-							value: depid
-						}));
-						form.append($('<input>', {
-							type: 'hidden',
-							name: 'qureid',
-							value: qureid
-						}));
-						form.append($('<input>', {
-							type: 'hidden',
-							name: 'vdrid',
-							value: vdrid
-						}));
-						$('body').append(form);
-						form.submit();
-					});
-				
 $(document).ready(function() {
 	$(document).off("click", "#villageortown").on("click", "#villageortown", function(e) {
 		//$("#villageortown").click(function(e){

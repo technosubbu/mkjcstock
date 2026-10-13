@@ -3,6 +3,7 @@ package com.mkjcstock.controller.qualitycheck;
 import java.io.File;
 import java.io.IOException;
 import java.nio.file.Paths;
+import java.util.Locale;
 import jakarta.servlet.RequestDispatcher;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.MultipartConfig;
@@ -32,340 +33,103 @@ public class AddGenItemQCAttachUpload extends HttpServlet {
             HttpServletRequest request,
             HttpServletResponse response)
             throws ServletException, IOException {
-        RequestDispatcher dispatcher =
-                request.getRequestDispatcher(JSP_PATH);
-        HttpSession session =
-                request.getSession(false);
+        RequestDispatcher dispatcher = request.getRequestDispatcher(JSP_PATH);
+        HttpSession session = request.getSession();
         String username = "unknown";
-        if (session != null &&
-            session.getAttribute("username") != null) {
-            username =
-                    (String) session.getAttribute("username");
+        Object sessionUsername = session.getAttribute("username");
+        if (sessionUsername instanceof String) {
+            username = (String) sessionUsername;
         }
-        File saveFile = null;
-        QualityCheckingBean result = null;
-        QualityCheckService service = new QualityCheckService();
+        File savedFile = null;
+        boolean databaseUpdated = false;
+        String qcid = request.getParameter("getqcidv");
+        String errorMessage = null;
         try {
-        	String qcid =
-                    request.getParameter("getqcidv");
-            
-            log.info(
-                "Generic Item Photo upload started. " +
-                "qcid={}",
-                qcid,
-               
-                username
-            );
-            if (qcid == null ||
-            		qcid.trim().isEmpty()) {
-                log.warn(
-                    "Details missing. " +
-                    "qcid={}",
-                    qcid
-                );
-                request.getSession().setAttribute(
-                    "errorMessage",
-                    "Academic Year missing."
-                );
-                dispatcher.forward(request, response);
-                return;
+            log.info("Defected item upload started. qcid={}, username={}",
+                    qcid, username);
+            if (qcid == null || qcid.trim().isEmpty()) {
+                throw new IllegalArgumentException(
+                        "First define which one is defect product or Refresh and try again.");
             }
-          
-            Part filePart =
-                    request.getPart("itemImage");
-
-            if (filePart == null ||
-                filePart.getSize() == 0) {
-
-                log.warn(
-                    "Generic Item Image file is missing. " +
-                    "qcid={}",
-                    qcid
-                );
-
-                request.getSession().setAttribute(
-                    "errorMessage",
-                    "Please attach Generic Item Image file."
-                );
-
-                dispatcher.forward(request, response);
-                return;
+            Part filePart = request.getPart("itemImage");
+            if (filePart == null || filePart.getSize() <= 0) {
+                throw new IllegalArgumentException(
+                        "Please attach a Generic Item file file.");
             }
-
-            String submittedFileName =
-                    Paths.get(filePart.getSubmittedFileName()
-                    ).getFileName().toString();
-            String extension = "";
-            int index =
-                    submittedFileName.lastIndexOf(".");
-            if (index > 0) {
-                extension =
-                        submittedFileName.substring(index);
+            String submittedFileName = filePart.getSubmittedFileName();
+            if (submittedFileName == null || submittedFileName.trim().isEmpty()) {
+                throw new IllegalArgumentException("The selected file has no valid filename");
             }
-            String fileName =
-                    "IMG"
-                    + qcid
-                    + "_"
-                    + System.currentTimeMillis()
-                    + extension;
-            File uploadFolder =
-                    new File(UPLOAD_DIR);
-            if (!uploadFolder.exists()) {
-                if (!uploadFolder.mkdirs()) {
-                    log.error(
-                        "Unable to create upload directory: {}",
-                        UPLOAD_DIR
-                    );
-                    request.getSession().setAttribute(
-                        "errorMessage",
-                        "Unable to create image upload directory."
-                    );
-                    dispatcher.forward(request, response);
-                    return;
-                }
+            // Keep only the extension; the stored name is generated by the server.
+            String baseName = Paths.get(
+                    submittedFileName.replace('\\', '/')).getFileName().toString();
+            int extensionIndex = baseName.lastIndexOf('.');
+            String extension = extensionIndex > 0
+                    ? baseName.substring(extensionIndex).toLowerCase(Locale.ROOT)
+                    : "";
+            //if (!extension.matches("\\.(jpg|jpeg|png|gif|webp)")) {
+            if (!".pdf".equals(extension)) {
+                throw new IllegalArgumentException(
+                      //  "Please upload a JPG, PNG, GIF, or WebP image.");
+                	    "Please upload a PDF file.");
             }
-            saveFile =
-                    new File(uploadFolder, fileName);
-            QualityCheckingBean bean =
-                    new QualityCheckingBean();
-
-            bean.setQcid(qcid);
+            String fileName = System.currentTimeMillis() + extension;
+            File uploadFolder = new File(UPLOAD_DIR);
+            if (!uploadFolder.exists() && !uploadFolder.mkdirs()) {
+                throw new IOException("Unable to create or upload directory created.");
+            }
+            if (!uploadFolder.isDirectory() || !uploadFolder.canWrite()) {
+                throw new IOException("File upload directory is not writable.");
+            }
+            savedFile = new File(uploadFolder, fileName);
+            // Save the physical file first. The database is untouched if this fails.
+            filePart.write(savedFile.getAbsolutePath());
+            if (!savedFile.isFile() || savedFile.length() == 0) {
+                throw new IOException("The uploaded file was not saved successfully.");
+            }
+            QualityCheckingBean bean = new QualityCheckingBean();
+            bean.setQcid(qcid.trim());
             bean.setFilename(fileName);
-            bean.setFilepath(saveFile.getAbsolutePath());
+            bean.setFilepath(savedFile.getAbsolutePath());
             bean.setUsername(username);
             bean.setStatus("submitted");
-
-           
-            result =
-                    service.createGenItmMdlImg(bean);
-
+            QualityCheckService service = new QualityCheckService();
+            QualityCheckingBean result = service.uploaddefectGenitem(bean);
             if (result == null) {
-
-                log.warn(
-                    "Generic Item Model Image database record " +
-                    "could not be created. " +
-                    "acadid={}, depid={}, qureid={}, " +
-                    "genitemid={}",
-                    qcid
-                );
-
-                request.getSession().setAttribute(
-                    "errorMessage",
-                    "Image exists or could not be saved."
-                );
-
-                dispatcher.forward(request, response);
-                return;
+            throw new Exception("The quality-check record was not updated with the file filename.");
             }
-
-            log.info(
-                "Generic Item Model Image database record " +
-                "created successfully. " +
-                "itmmdlimgid={}",
-                result.getItmmdlimgid()
-            );
-            try {
-
-                filePart.write(
-                    saveFile.getAbsolutePath()
-                );
-
-                log.info(
-                    "File uploaded successfully: {}",
-                    saveFile.getAbsolutePath()
-                );
-
-            } catch (Exception fileException) {
-
-                log.error(
-                    "Database record was created but image file " +
-                    "could not be saved. " +
-                    "itmmdlimgid={}, file={}",
-                    result.getItmmdlimgid(),
-                    saveFile.getAbsolutePath(),
-                    fileException
-                );
-                	try {
-
-                    boolean deleted =
-                            service.deleteGenItmMdlImg(
-                                result.getItmmdlimgid()
-                            );
-
-                    if (deleted) {
-
-                        log.info(
-                            "Database record deleted successfully " +
-                            "because image file upload failed. " +
-                            "itmmdlimgid={}",
-                            result.getItmmdlimgid()
-                        );
-
-                    } else {
-
-                        log.error(
-                            "Database record could not be deleted " +
-                            "after image upload failure. " +
-                            "itmmdlimgid={}",
-                            result.getItmmdlimgid()
-                        );
-                    }
-
-                } catch (Exception deleteException) {
-
-                    log.error(
-                        "Error deleting database record after " +
-                        "image upload failure. " +
-                        "itmmdlimgid={}",
-                        result.getItmmdlimgid(),
-                        deleteException
-                    );
-                }
-
-               if (saveFile.exists()) {
-
-                    try {
-
-                        if (saveFile.delete()) {
-
-                            log.info(
-                                "Partially created image file " +
-                                "deleted successfully: {}",
-                                saveFile.getAbsolutePath()
-                            );
-
-                        } else {
-
-                            log.warn(
-                                "Unable to delete partially " +
-                                "created image file: {}",
-                                saveFile.getAbsolutePath()
-                            );
-                        }
-
-                    } catch (Exception deleteFileException) {
-
-                        log.error(
-                            "Error deleting partially created " +
-                            "image file: {}",
-                            saveFile.getAbsolutePath(),
-                            deleteFileException
-                        );
-                    }
-                }
-
-                request.getSession().setAttribute(
-                    "errorMessage",
-                    "Image could not be uploaded. Database changes were reverted."
-                );
-
-                dispatcher.forward(request, response);
-                return;
+            databaseUpdated = true;
+            log.info("Defected item image uploaded and record updated. qcid={}",
+                    result.getQcid());
+            session.setAttribute("successMessage",
+                    "Defected Item File uploaded successfully.");
+        	} catch (IllegalArgumentException e) {
+            log.warn("Invalid defected item upload request. qcid={}: {}",
+                    qcid, e.getMessage());
+            if (!databaseUpdated) {
+                deleteSavedFile(savedFile);
             }
-
-            log.info(
-                "Generic Item Photo uploaded successfully. " +
-                "itmmdlimgid={}, acadid={}, depid={}, " +
-                "qureid={}, genitemid={}",
-                result.getItmmdlimgid(),
-                qcid
-            );
-
-            request.getSession().setAttribute(
-                "successMessage",
-                "Generic Item Photo uploaded successfully."
-            );
-
-            dispatcher.forward(request, response);
-
-        } catch (IllegalArgumentException e) {
-
-            log.warn(
-                "Argument Missing on price list data entered: "
-                + e.getMessage(),
-                e
-            );
-
-            request.getSession().setAttribute(
-                "errorMessage",
-                e.getMessage()
-            );
-
-            dispatcher.forward(request, response);
-
-        } catch (Exception e) {
-
-            log.error(
-                "An unexpected error occurred while adding " +
-                "Generic Item Photo"
-                + e.getMessage(),
-                e
-            );
-            if (result != null &&
-                result.getItmmdlimgid() != null &&
-                !result.getItmmdlimgid().trim().isEmpty()) {
-
-                try {
-
-                    log.warn(
-                        "Attempting to delete database record " +
-                        "after unexpected error. " +
-                        "itmmdlimgid={}",
-                        result.getItmmdlimgid()
-                    );
-
-                    service.deleteGenItmMdlImg(
-                        result.getItmmdlimgid()
-                    );
-
-                } catch (Exception deleteException) {
-
-                    log.error(
-                        "Unable to delete database record after " +
-                        "unexpected error. " +
-                        "itmmdlimgid={}",
-                        result.getItmmdlimgid(),
-                        deleteException
-                    );
-                }
+            errorMessage = e.getMessage();
+        	} catch (Exception e) {
+            log.error("Error while uploading defected item file. qcid={}",
+                    qcid, e);
+            if (!databaseUpdated) {
+                deleteSavedFile(savedFile);
             }
-            if (saveFile != null &&
-                saveFile.exists()) {
-
-                try {
-
-                    if (saveFile.delete()) {
-
-                        log.info(
-                            "Image file deleted after unexpected error: {}",
-                            saveFile.getAbsolutePath()
-                        );
-
-                    } else {
-
-                        log.warn(
-                            "Unable to delete image file after " +
-                            "unexpected error: {}",
-                            saveFile.getAbsolutePath()
-                        );
-                    }
-
-                } catch (Exception deleteFileException) {
-
-                    log.error(
-                        "Error deleting image file after " +
-                        "unexpected error",
-                        deleteFileException
-                    );
-                }
-            }
-
-            request.getSession().setAttribute(
-                "errorMessage",
-                "An unexpected error occurred. Please contact support."
-            );
-
-            dispatcher.forward(request, response);
-        }
-    }
+            errorMessage = databaseUpdated
+                    ? "The file was saved, but the response could not be completed."
+                    : "The file could not be uploaded and saved. Please try again.";
+        	}
+        	if (errorMessage != null) {
+            session.setAttribute("errorMessage", errorMessage);
+        	}
+        	dispatcher.forward(request, response);
+    	}
+    
+    	private void deleteSavedFile(File file) {
+    		if (file != null && file.exists() && !file.delete()) {
+    			log.warn("Unable to remove uploaded file during cleanup: {}",
+                file.getAbsolutePath());
+    			}
+    	}
 }

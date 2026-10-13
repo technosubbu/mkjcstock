@@ -7,11 +7,9 @@ import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import com.google.gson.Gson;
-
 import com.mkjcstock.bean.invoice.InvoiceSerialNoBean;
 import com.mkjcstock.service.invvdritemspeci.InvVdrItemSpeciService;
 
@@ -59,7 +57,9 @@ public class VdrInvcItemSpecSralNofrUpdat extends HttpServlet {
 			}
         }
 	}
-    protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-		doHead(request, response);
-	}
+    @Override
+    protected void doPost(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+        doGet(request, response);
+    }
 }

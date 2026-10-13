@@ -229,15 +229,14 @@ foreign key (spaceid) references spacesorareas(spaceid));
 
 //
 create table qualitychecking(qcid int primary key auto_increment, acadid int(3),depid int(3),qureid int(3),
-genitemid int(8),invid bigint(10),dfctprodcnt int(8),description varchar(300),status varchar(30),
-username varchar(100),createdat datetime,foreign key(acadid) references academicyear(acadid), 
-foreign key(depid) references departmenttype(depid),
-foreign key(qureid) references quotationregister(qureid),foreign key(genitemid) references genericitem(genitemid),
-foreign key(invid) references invoicedetails(invid));
+genitemid int(8),invid bigint(10),dfctprodcnt int(8),filename varchar(300),description varchar(300),
+status varchar(30),username varchar(100),createdat datetime,foreign key(acadid) references academicyear(acadid), 
+foreign key(depid) references departmenttype(depid),foreign key(qureid) references quotationregister(qureid),
+foreign key(genitemid) references genericitem(genitemid),foreign key(invid) references invoicedetails(invid));
 
 create table qualitycheckserino(qcseid int primary key auto_increment, acadid int(3),depid int(3),
 qureid int(3),genitemid int(8),invid bigint(10),invfaid int(8),invsnid bigint(10),dfctprodcnt int(8),
-description varchar(300),status varchar(30),username varchar(100),createdat datetime,
+filename varchar(300),description varchar(300),status varchar(30),username varchar(100),createdat datetime,
 foreign key(acadid) references academicyear(acadid),foreign key(depid) references departmenttype(depid),
 foreign key(qureid) references quotationregister(qureid),foreign key(genitemid) references genericitem(genitemid),
 foreign key(invid) references invoicedetails(invid),foreign key(invfaid) references invfileattach(invfaid),
@@ -245,7 +244,7 @@ foreign key(invsnid) references invitemserialnos(invsnid));
 
 create table qualitycheckspecserino(qcspseid int primary key auto_increment, acadid int(3),depid int(3),
 qureid int(3),genitemid int(8),invid bigint(10),invfaid int(8),invpropsnid bigint(10),dfctprodcnt int(8),
-description varchar(300),status varchar(30),username varchar(100),createdat datetime,
+filename varchar(300),description varchar(300),status varchar(30),username varchar(100),createdat datetime,
 foreign key(acadid) references academicyear(acadid),foreign key(depid) references departmenttype(depid),
 foreign key(qureid) references quotationregister(qureid),foreign key(genitemid) references genericitem(genitemid),
 foreign key(invid) references invoicedetails(invid),foreign key(invfaid) references invfileattach(invfaid),

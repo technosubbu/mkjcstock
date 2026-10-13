@@ -789,7 +789,7 @@ table {
 													</tr>
 												</thead>
 
-												<tbody id="dynamicSerialspecnoBody">
+												<tbody id="dynamicSerialnoBody">
 													<!-- jQuery will inject rows here dynamically -->
 													<tr>
 														<td colspan="3" class="text-center text-muted p-3">
@@ -808,16 +808,6 @@ table {
 								<div class="form-group">
 									<label class="font-weight-bold"><i>Item Specifications Serial Nos.</i></label>
 									<div class="card card-outline card-info mb-0">
-										<div class="card-header">
-											<div class="form-group">
-												<label for="upgenitemedit">Generic Item
-													Specification</label> <select
-													class="form-control updategenitemspecdetail"
-													id="upgenitemedit" name="upgenitemedit">
-													<option value="">Select Any One</option>
-												</select>
-											</div>
-										</div>
 										<div class="card-body p-0"
 											style="max-height: 300px; overflow-y: auto; overflow-x: hidden;">
 											<div class="table-responsive">

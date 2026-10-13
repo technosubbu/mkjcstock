@@ -435,6 +435,338 @@ public class QualityCheckService {
 	    }
 	}
 	
+	public QualityCheckingBean uploaddefectGenitem(
+			QualityCheckingBean bb) throws Exception {
+	    Connection con = null;
+	    try {
+	        log.info(
+	            "QualityCheckService : createGenItmMdlImg started"
+	        );
+	        if (bb == null) {
+	            throw new IllegalArgumentException(
+	                "Value is Empty Refresh and try again."
+	            );
+	        }
+	        if (bb.getQcid() == null ||
+	            bb.getQcid().trim().isEmpty()) {
+	            throw new IllegalArgumentException(
+	                "Value is Empty and Refresh and try again"
+	            );
+	        }
+	        con = db.getconnection();
+	        TransactionManager.begin(con);
+	        // --------------------------------------------------
+	        // 1. Check duplicate record
+	        // --------------------------------------------------
+	        boolean exists =
+	        		dao.isGenItemDefectFileExists(con, bb);
+	        if (exists) {
+	            throw new IllegalArgumentException(
+	                "File Already Attached."
+	            );
+	        }
+	        QualityCheckingBean result =
+	                dao.createGenItmDefectFileAttachment(con, bb);
+	        if (result == null) {
+	            throw new RuntimeException(
+	                "Failed to save Generic Item Model Image."
+	            );
+	        }
+	        TransactionManager.commit(con);
+	        log.info(
+	            "Defected File attachment added successfully : {}",
+	            result.getQcid()
+	        );
+	        return result;
+	    } catch (Exception e) {
+	        log.error("Exception in createGenItmDefectFileAttachment()",e);
+	        if (con != null) {
+	            try {
+	                TransactionManager.rollback(con);
+	            } catch (Exception rollbackException) {
+	                log.error("Error while rolling back transaction",rollbackException);
+	            }
+	        }
+	        throw e;
+	    } finally {
+	        if (con != null) {
+	            try {
+	                TransactionManager.end(con);
+	            } catch (Exception e) {
+	                log.error(
+	                    "Error while ending transaction",
+	                    e
+	                );
+	            }
+	            db.closeConnection(con);
+	        }
+	        log.info("QualityCheckService : createGenItmMdlImg completed");
+	    }
+	}
+	
+	public boolean deleteDefectRecordFilename(String qcid)
+	        throws Exception {
+	    Connection con = null;
+	    try {
+	        log.info(
+	            "QualityCheckService : deleteDefectRecordFilename started. " +
+	            "qcid={}",
+	            qcid
+	        );
+	        if (qcid == null ||
+	        		qcid.trim().isEmpty()) {
+	            throw new IllegalArgumentException(
+	                "Error or file Attachment Details is missing for delete the record in the Database"
+	            );
+	        }
+	        con = db.getconnection();
+	        TransactionManager.begin(con);
+	        boolean deleted =
+	                dao.deleteDefectRecordFilename(
+	                    con,
+	                    qcid
+	                );
+	        if (!deleted) {
+	            throw new RuntimeException(
+	                "Failed to delete Defected Item file attachment details."
+	            );
+	        }
+	        TransactionManager.commit(con);
+	        log.info(
+	            "Defected Item File attachment deleted successfully. " +
+	            "qcid={}",
+	            qcid
+	        );
+	        return true;
+	    } catch (Exception e) {
+	        log.error(
+	            "Exception in deleteDefectRecordFilename(). " +
+	            "qcid=" + qcid,
+	            e
+	        );
+	        if (con != null) {
+	            try {
+	                TransactionManager.rollback(con);
+	            } catch (Exception rollbackException) {
+	                log.error(
+	                    "Error while rolling back delete transaction",
+	                    rollbackException
+	                );
+	            }
+	        }
+	        throw e;
+	    } finally {
+	        if (con != null) {
+	            try {
+	                TransactionManager.end(con);
+	            } catch (Exception e) {
+	                log.error(
+	                    "Error while ending delete transaction",
+	                    e
+	                );
+	            }
+	            db.closeConnection(con);
+	        }
+	       log.info(
+	            "Quality Check Service : delete the record has been completed successfully"
+	        );
+	    }
+	}
+	
+	public QualityCheckingBean uploaddefectGenitemSpec(
+			QualityCheckingBean bb) throws Exception {
+	    Connection con = null;
+	    try {
+	        log.info(
+	            "QualityCheckService : createGenItmMdlImg started"
+	        );
+	        if (bb == null) {
+	            throw new IllegalArgumentException(
+	                "Value is Empty Refresh and try again."
+	            );
+	        }
+	        if (bb.getQcspseid() == null ||
+	            bb.getQcspseid().trim().isEmpty()) {
+	            throw new IllegalArgumentException(
+	                "Value is Empty and Refresh and try again"
+	            );
+	        }
+	        con = db.getconnection();
+	        TransactionManager.begin(con);
+	        // --------------------------------------------------
+	        // 1. Check duplicate record
+	        // --------------------------------------------------
+	        boolean exists =
+	        		dao.isGenItemSpecDefectFileExists(con, bb);
+	        if (exists) {
+	            throw new IllegalArgumentException(
+	                "File Already Attached."
+	            );
+	        }
+	        QualityCheckingBean result =
+	                dao.createGenItmSpecDefectFileAttachment(con, bb);
+	        if (result == null) {
+	            throw new RuntimeException(
+	                "Failed to save Generic Item Model Image."
+	            );
+	        }
+	        TransactionManager.commit(con);
+	        log.info(
+	            "Defected File attachment added successfully : {}",
+	            result.getQcspseid()
+	        );
+	        return result;
+	    } catch (Exception e) {
+	        log.error("Exception in createGenItmDefectFileAttachment()",e);
+	        if (con != null) {
+	            try {
+	                TransactionManager.rollback(con);
+	            } catch (Exception rollbackException) {
+	                log.error("Error while rolling back transaction",rollbackException);
+	            }
+	        }
+	        throw e;
+	    } finally {
+	        if (con != null) {
+	            try {
+	                TransactionManager.end(con);
+	            } catch (Exception e) {
+	                log.error(
+	                    "Error while ending transaction",
+	                    e
+	                );
+	            }
+	            db.closeConnection(con);
+	        }
+	        log.info("QualityCheckService : createGenItmMdlImg completed");
+	    }
+	}
+	
+	public QualityCheckingBean uploadDefectGenitemSpecSrlNo(
+			QualityCheckingBean bb) throws Exception {
+	    Connection con = null;
+	    try {
+	        log.info(
+	            "QualityCheckService : upload defect generic item serial no uploading has been started"
+	        );
+	        if (bb == null) {
+	            throw new IllegalArgumentException(
+	                "Value is Empty Refresh and try again."
+	            );
+	        }
+	        if (bb.getQcseid() == null ||
+	            bb.getQcseid().trim().isEmpty()) {
+	            throw new IllegalArgumentException("Value is Empty and Refresh and try again");
+	        }
+	        con = db.getconnection();
+	        TransactionManager.begin(con);
+	        // --------------------------------------------------
+	        // 1. Check duplicate record
+	        // --------------------------------------------------
+	        boolean exists =
+	        		dao.isGenItemSrlNoDefectFileExists(con, bb);
+	        if (exists) {
+	            throw new IllegalArgumentException(
+	                "File Already Attached."
+	            );
+	        }
+	        QualityCheckingBean result =
+	                dao.createGenItmSrlNoDefectFileAttachment(con, bb);
+	        if (result == null) {
+	            throw new RuntimeException("Failed to save Generic Item Serial Number file attachment.");
+	        }
+	        TransactionManager.commit(con);
+	        log.info("Defected File attachment Serial Number added successfully : {}",
+	            result.getQcseid()
+	        );
+	        return result;
+	    } catch (Exception e) {
+	        log.error("Exception in createGenItmSrlNoDefectFileAttachment()",e);
+	        if (con != null) {
+	            try {
+	                TransactionManager.rollback(con);
+	            	} catch (Exception rollbackException) {
+	                log.error("Error while rolling back transaction",rollbackException);
+	            }
+	        }
+	        throw e;
+	    } finally {
+	        if (con != null) {
+	            try {
+	                TransactionManager.end(con);
+	            } catch (Exception e) {
+	                log.error("Error while ending transaction",e);
+	            }
+	            db.closeConnection(con);
+	        }
+	        log.info("QualityCheckService : createGenItmSrlNoDefectFileAttachment completed");
+	    }
+	}
+	
+	public String getGenItemDefectFilename(String qcid) throws Exception {
+	    Connection con = null;
+
+	    try {
+	        con = db.getconnection();
+	        return dao.getGenItemDefectFilename(con, qcid);
+	    } finally {
+	        if (con != null) {
+	            db.closeConnection(con);
+	        }
+	    }
+	}
+
+	public QualityCheckingBean uploaddefectGenitemDetails(
+	        QualityCheckingBean bean) throws Exception {
+
+	    if (bean == null
+	            || bean.getQcid() == null
+	            || bean.getQcid().trim().isEmpty()
+	            || bean.getFilename() == null
+	            || bean.getFilename().trim().isEmpty()) {
+	        throw new IllegalArgumentException("Required upload information is missing.");
+	    }
+
+	    Connection con = null;
+	    boolean transactionStarted = false;
+
+	    try {
+	        con = db.getconnection();
+	        TransactionManager.begin(con);
+	        transactionStarted = true;
+
+	        boolean updated = dao.updateGenItemDefectFile(con, bean);
+	        if (!updated) {
+	            throw new Exception("Quality-check record was not updated.");
+	        }
+
+	        TransactionManager.commit(con);
+	        return bean;
+
+	    } catch (Exception e) {
+	        if (transactionStarted && con != null) {
+	            try {
+	                TransactionManager.rollback(con);
+	            } catch (Exception rollbackException) {
+	                log.error("Error while rolling back transaction", rollbackException);
+	            }
+	        }
+	        throw e;
+
+	    } finally {
+	        if (con != null) {
+	            if (transactionStarted) {
+	                try {
+	                    TransactionManager.end(con);
+	                } catch (Exception e) {
+	                    log.error("Error while ending transaction", e);
+	                }
+	            }
+	            db.closeConnection(con);
+	        }
+	    }
+	}
+	
 	private void rollback(Connection con){
 		if (con != null) {
 			try {

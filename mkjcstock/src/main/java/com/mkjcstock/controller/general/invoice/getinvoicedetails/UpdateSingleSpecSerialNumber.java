@@ -32,17 +32,14 @@ public class UpdateSingleSpecSerialNumber extends HttpServlet {
         log.debug("Controller received serial number update request. Parameters -> INVSNID: {}, SERIALNO: {}", invSnIdStr, serialNo);
         response.setContentType("text/plain");
         response.setCharacterEncoding("UTF-8");
-
         try {
            	bean.setInvpropsnid(invSnIdStr); // Handled as String inside bean, parsed to Long in DAO
             bean.setSerialno(serialNo);
-            
+     
             // Extract logged-in username context from application session
             String currentSessionUser = (String) session.getAttribute("session_username");
             bean.setUsername(currentSessionUser != null ? currentSessionUser : "SYSTEM_SERIAL_AJAX");
-
             log.trace("Serial number tracking attributes successfully bound to bean payload properties.");
-
             // Forward execution thread context downstream
             boolean updateSuccess = invoiceService.updateItemSpecSerialNumber(bean);
             

@@ -11,6 +11,7 @@ import java.util.List;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
+import com.mkjcstock.bean.general.accounts.settings.IncomExpendSettingsBean;
 import com.mkjcstock.bean.qualtychck.QualityCheckingBean;
 import com.mkjcstock.dao.connection.basedao.BaseDAO;
 import com.mkjcstock.utility.date.dateconversion.DateConverter;
@@ -1273,6 +1274,116 @@ public class QualityCheckDao extends BaseDAO {
 		}
 	}
 	
+	public boolean isGenItemDefectFileExists(Connection con, QualityCheckingBean bb) throws SQLException {
+	    String sql =
+	            "SELECT 1 " +
+	            "FROM qualitychecking " +
+	            "WHERE qcid = ? " +
+	            "AND filename IS NOT NULL " +
+	            "AND filename <> '' " +
+	            "LIMIT 1";
+	    try (PreparedStatement ps = con.prepareStatement(sql)) {
+	        ps.setString(1, bb.getQcid());
+	        try (ResultSet rs = ps.executeQuery()) {
+	            return rs.next();
+	        }
+	    }
+	}
+	
+	public QualityCheckingBean createGenItmDefectFileAttachment(
+	        Connection con, QualityCheckingBean bb) throws SQLException {
+	    String sql = "UPDATE qualitychecking SET filename = ? WHERE qcid = ?";
+	    try (PreparedStatement ps = con.prepareStatement(sql)) {
+	        ps.setString(1, bb.getFilename());
+	        ps.setString(2, bb.getQcid());
+	        int rows = ps.executeUpdate();
+	        return rows > 0 ? bb : null;
+	    }
+	}
+	
+	public boolean deleteDefectRecordFilename(Connection con, String qcid)
+	        throws SQLException {
+	    String sql = "UPDATE qualitychecking SET filename = NULL WHERE qcid = ?";
+	    try (PreparedStatement ps = con.prepareStatement(sql)) {
+	        ps.setString(1, qcid);
+	        return ps.executeUpdate() > 0;
+	    }
+	}
+	
+	// this is general item serial number details
+	public boolean isGenItemSrlNoDefectFileExists(Connection con, QualityCheckingBean bb) 
+				throws SQLException {
+		 String sql = "SELECT 1 FROM qualitycheckserino " +
+		            "WHERE qcseid = ? " +
+		            "AND filename IS NOT NULL " +
+		            "AND filename <> '' " +
+		            "LIMIT 1";
+		    try (PreparedStatement ps = con.prepareStatement(sql)) {
+		        ps.setString(1, bb.getQcseid());
+		        try (ResultSet rs = ps.executeQuery()) {
+		            return rs.next();
+		        	}
+		    	}
+			}
+		
+		public QualityCheckingBean createGenItmSrlNoDefectFileAttachment(Connection con, QualityCheckingBean bb) 
+				throws SQLException {
+		    String sql = "UPDATE qualitycheckserino SET filename = ? WHERE qcseid = ?";
+		    try (PreparedStatement ps = con.prepareStatement(sql)) {
+		        ps.setString(1, bb.getFilename());
+		        ps.setString(2, bb.getQcseid());
+		        int rows = ps.executeUpdate();
+		        return rows > 0 ? bb : null;
+		    	}
+			}
+		
+		public boolean deleteSrlNoDefectRecordFilename(Connection con, String qcseid)
+		        throws SQLException {
+		    String sql = "UPDATE qualitycheckserino SET filename = NULL WHERE qcseid = ?";
+		    try (PreparedStatement ps = con.prepareStatement(sql)) {
+		        ps.setString(1, qcseid);
+		        return ps.executeUpdate() > 0;
+		    	}
+			}
+	
+	//This below table generic item specification details menstion on the details here
+	
+	public boolean isGenItemSpecDefectFileExists(Connection con, QualityCheckingBean bb) throws SQLException {
+	    String sql =
+	            "SELECT 1 " +
+	            "FROM qualitycheckspecserino " +
+	            "WHERE qcspseid = ? " +
+	            "AND filename IS NOT NULL " +
+	            "AND filename <> '' " +
+	            "LIMIT 1";
+	    try (PreparedStatement ps = con.prepareStatement(sql)) {
+	        ps.setString(1, bb.getQcspseid());
+	        try (ResultSet rs = ps.executeQuery()) {
+	            return rs.next();
+	        }
+	    }
+	}
+	
+	public QualityCheckingBean createGenItmSpecDefectFileAttachment(
+	        Connection con, QualityCheckingBean bb) throws SQLException {
+	    String sql = "UPDATE qualitycheckspecserino SET filename = ? WHERE qcspseid = ?";
+	    try (PreparedStatement ps = con.prepareStatement(sql)) {
+	        ps.setString(1, bb.getFilename());
+	        ps.setString(2, bb.getQcspseid());
+	        int rows = ps.executeUpdate();
+	        return rows > 0 ? bb : null;
+	    }
+	}
+	
+	public boolean deleteSpecDefectRecordFilename(Connection con, String qcspseid)
+	        throws SQLException {
+	    String sql = "UPDATE qualitycheckspecserino SET filename = NULL WHERE qcspseid = ?";
+	    try (PreparedStatement ps = con.prepareStatement(sql)) {
+	        ps.setString(1, qcspseid);
+	        return ps.executeUpdate() > 0;
+	    }
+	}
+			
 	/*
 	 * private String getSerialNoByInvsnid(Connection con, String invsnid) { if
 	 * (invsnid == null || invsnid.trim().isEmpty()) { return null; }
@@ -1287,6 +1398,35 @@ public class QualityCheckDao extends BaseDAO {
 	 * log.error("Error retrieving serial number for invsnid " + invsnid, e); return
 	 * null; } }
 	 */
+	
+	public String getGenItemDefectFilename(Connection con, String qcid)
+	        throws SQLException {
+
+	    String sql = "SELECT filename FROM qualitychecking WHERE qcid = ?";
+
+	    try (PreparedStatement ps = con.prepareStatement(sql)) {
+	        ps.setString(1, qcid);
+
+	        try (ResultSet rs = ps.executeQuery()) {
+	            if (!rs.next()) {
+	                throw new SQLException("Quality-check record not found.");
+	            }
+	            return rs.getString("filename");
+	        }
+	    }
+	}
+	
+	public boolean updateGenItemDefectFile(
+	        Connection con, QualityCheckingBean bean) throws SQLException {
+
+	    String sql = "UPDATE qualitychecking SET filename = ? WHERE qcid = ?";
+
+	    try (PreparedStatement ps = con.prepareStatement(sql)) {
+	        ps.setString(1, bean.getFilename());
+	        ps.setString(2, bean.getQcid());
+	        return ps.executeUpdate() == 1;
+	    }
+	}
 	
 	private void addCondition(List<String> conditions, List<String> parameters, String column, String value) {
 		if (value != null && !value.trim().isEmpty()) {

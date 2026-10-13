@@ -2904,11 +2904,33 @@
     	<description></description>
     	<display-name>AddGenItemQCAttachUpload</display-name>
     	<servlet-name>AddGenItemQCAttachUpload</servlet-name>
-    	<servlet-class>com.mkjcstock.export.excel.qualitycontrol.AddGenItemQCAttachUpload</servlet-class>
+    	<servlet-class>com.mkjcstock.controller.qualitycheck.AddGenItemQCAttachUpload</servlet-class>
  	</servlet>
   	<servlet-mapping>
     	<servlet-name>AddGenItemQCAttachUpload</servlet-name>
     	<url-pattern>/portal/AddGenItemQCAttachUpload</url-pattern>
+  	</servlet-mapping>
+  	
+  	<servlet>
+    	<description></description>
+    	<display-name>AddGenItemQCSpecAttachUpload</display-name>
+    	<servlet-name>AddGenItemQCSpecAttachUpload</servlet-name>
+    	<servlet-class>com.mkjcstock.controller.qualitycheck.AddGenItemQCSpecAttachUpload</servlet-class>
+ 	</servlet>
+  	<servlet-mapping>
+    	<servlet-name>AddGenItemQCSpecAttachUpload</servlet-name>
+    	<url-pattern>/portal/AddGenItemQCSpecAttachUpload</url-pattern>
+  	</servlet-mapping>
+    	
+  	<servlet>
+    	<description></description>
+    	<display-name>AddGenItemQCSrlNoAttachUpload</display-name>
+    	<servlet-name>AddGenItemQCSrlNoAttachUpload</servlet-name>
+    	<servlet-class>com.mkjcstock.controller.qualitycheck.AddGenItemQCSrlNoAttachUpload</servlet-class>
+ 	</servlet>
+  	<servlet-mapping>
+    	<servlet-name>AddGenItemQCSrlNoAttachUpload</servlet-name>
+    	<url-pattern>/portal/AddGenItemQCSrlNoAttachUpload</url-pattern>
   	</servlet-mapping>
   	
 </web-app>

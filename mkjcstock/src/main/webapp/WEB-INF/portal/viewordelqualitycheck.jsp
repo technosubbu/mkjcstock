@@ -450,7 +450,7 @@ table {
 				<div class="card-footer">
 					<input type="hidden" id="hiddenqcid" name="hiddenqcid" value="">
 					<div class="row">
-						<div class="col-3">
+						<div class="col-2">
 							<div class="form-group">
 								<button type="button" title="Mark as Defect"
 									class="btn btn-sm btn-info" onclick="updateitemqltycheck()">
@@ -458,12 +458,12 @@ table {
 								</button>
 							</div>
 						</div>
-						<div class="col-3">
+						<div class="col-2">
 							<div class="form-group">
-								<button type="button" title="Mark as Defect"
+								<button type="button" title="Delete the defected item details"
 									class="btn btn-sm btn-danger"
 									onclick="delqualitycheckentries()">
-									<i class="fas fa-edit"></i>&nbsp; Delete
+									<i class="fas fa-times"></i>&nbsp; Delete
 								</button>
 							</div>
 						</div>
@@ -476,11 +476,19 @@ table {
 								</div>
 							</div>
 						</div>
-						<div class="col-3">
+						<div class="col-2">
 								<button type="button" title="Upload the PDF file"
-									class="btn btn-sm btn-info"
+									class="btn btn-sm btn-success"
 									onclick="uplodqltychkimg()">
 									<i class="fas fa-edit"></i>&nbsp; Upload
+								</button>
+						</div>
+						
+						<div class="col-3">
+								<button type="button" title="Change the PDF file"
+									class="btn btn-sm btn-info"
+									onclick="changeqltychkimg()">
+									<i class="fas fa-edit"></i>&nbsp; Change the attachment
 								</button>
 						</div>
 					</div>
@@ -646,12 +654,12 @@ table {
 								<thead class="bg-light"
 									style="position: sticky; top: 0; z-index: 2;">
 									<tr>
-										<th style="width: 25%">Si. Nos.</th>
-										<th style="width: 60%">Serial no.</th>
-										<th style="width: 15%">Action</th>
+										<th style="width: 10%">Si. Nos.</th>
+										<th style="width: 50%">Serial no.</th>
+										<th style="width: 40%">Action</th>
 									</tr>
 								</thead>
-								<tbody id="genItemSrlNo">
+								<tbody id="genItemSrlNo"> <!-- pending for file upload -->
 									<tr>
 										<td colspan="3" class="text-center text-muted p-3">
 											Select an item to view Serial Nos.</td>
@@ -712,9 +720,9 @@ table {
 								<thead class="bg-light"
 									style="position: sticky; top: 0; z-index: 2;">
 									<tr>
-										<th style="width: 25%">Si. Nos.</th>
-										<th style="width: 60%">Serial no.</th>
-										<th style="width: 15%">Action</th>
+										<th style="width: 13%">Si. Nos.</th>
+										<th style="width: 47%">Serial no.</th>
+										<th style="width: 40%">Action</th>
 									</tr>
 								</thead>
 								<tbody id="genItemSpecSrlNo">
@@ -734,7 +742,7 @@ table {
 			<div class="form-group">
 				<label class="font-weight-bold"><i>Item Specifications
 						Serial Nos.</i></label>
-				<div class="card card-outline card-info mb-0">
+					<div class="card card-outline card-info mb-0">
 					<div class="card-header">
 						<div class="form-group">
 							<label for="upgenitemedit">Generic Item Specification</label> <select
@@ -753,8 +761,8 @@ table {
 								<thead class="bg-light"
 									style="position: sticky; top: 0; z-index: 2;">
 									<tr>
-										<th style="width: 20%">Si. Nos.</th>
-										<th style="width: 45%">Sepc.</th>
+										<th style="width: 23%">Si. Nos.</th>
+										<th style="width: 42%">Sepc.</th>
 										<th style="width: 35%">Value</th>
 
 									</tr>

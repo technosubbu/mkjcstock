@@ -208,27 +208,16 @@ public class AddGenItemPhotoUpload extends HttpServlet {
                     new File(uploadFolder, fileName);
             IncomExpendSettingsBean bean =
                     new IncomExpendSettingsBean();
-
             bean.setAcadid(acadid);
             bean.setDepid(depid);
             bean.setQureid(qureid);
             bean.setGenitemid(genitemid);
-
             bean.setFilename(fileName);
-
-            bean.setFilepath(
-                    saveFile.getAbsolutePath()
-            );
-
+            bean.setFilepath(saveFile.getAbsolutePath());
             bean.setUsername(username);
             bean.setStatus("submitted");
-
-           
-            result =
-                    service.createGenItmMdlImg(bean);
-
+            result = service.createGenItmMdlImg(bean);
             if (result == null) {
-
                 log.warn(
                     "Generic Item Model Image database record " +
                     "could not be created. " +

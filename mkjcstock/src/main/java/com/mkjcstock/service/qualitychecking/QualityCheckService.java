@@ -718,7 +718,6 @@ public class QualityCheckService {
 
 	public QualityCheckingBean uploaddefectGenitemDetails(
 	        QualityCheckingBean bean) throws Exception {
-
 	    if (bean == null
 	            || bean.getQcid() == null
 	            || bean.getQcid().trim().isEmpty()
@@ -726,23 +725,18 @@ public class QualityCheckService {
 	            || bean.getFilename().trim().isEmpty()) {
 	        throw new IllegalArgumentException("Required upload information is missing.");
 	    }
-
 	    Connection con = null;
 	    boolean transactionStarted = false;
-
 	    try {
 	        con = db.getconnection();
 	        TransactionManager.begin(con);
 	        transactionStarted = true;
-
 	        boolean updated = dao.updateGenItemDefectFile(con, bean);
 	        if (!updated) {
 	            throw new Exception("Quality-check record was not updated.");
 	        }
-
 	        TransactionManager.commit(con);
 	        return bean;
-
 	    } catch (Exception e) {
 	        if (transactionStarted && con != null) {
 	            try {
@@ -767,6 +761,122 @@ public class QualityCheckService {
 	    }
 	}
 	
+	//serial no file update
+	public String getGenItemDefectSerialNoFilename(String qcseid) throws Exception {
+	    Connection con = null;
+
+	    try {
+	        con = db.getconnection();
+	        return dao.getGenItemDefectSrlNoFilename(con, qcseid);
+	    } finally {
+	        if (con != null) {
+	            db.closeConnection(con);
+	        }
+	    }
+	}
+
+	public QualityCheckingBean uploaddefectGenitemSrlNoDetails(
+	        QualityCheckingBean bean) throws Exception {
+	    if (bean == null
+	            || bean.getQcseid() == null
+	            || bean.getQcseid().trim().isEmpty()
+	            || bean.getFilename() == null
+	            || bean.getFilename().trim().isEmpty()) {
+	        throw new IllegalArgumentException("Required upload information is missing.");
+	    }
+	    Connection con = null;
+	    boolean transactionStarted = false;
+	    try {
+	        con = db.getconnection();
+	        TransactionManager.begin(con);
+	        transactionStarted = true;
+	        boolean updated = dao.updateGenItemDefectSrlNoFile(con, bean);
+	        if (!updated) {
+	            throw new Exception("Quality-check record was not updated.");
+	        }
+	        TransactionManager.commit(con);
+	        return bean;
+	    } catch (Exception e) {
+	        if (transactionStarted && con != null) {
+	            try {
+	                TransactionManager.rollback(con);
+	            } catch (Exception rollbackException) {
+	                log.error("Error while rolling back transaction", rollbackException);
+	            }
+	        }
+	        throw e;
+	    } finally {
+	        if (con != null) {
+	            if (transactionStarted) {
+	                try {
+	                    TransactionManager.end(con);
+	                } catch (Exception e) {
+	                    log.error("Error while ending transaction", e);
+	                }
+	            }
+	            db.closeConnection(con);
+	        }
+	    }
+	}
+	
+	//generic item Specification serial no Update the attachment
+	
+	public String getGenItemDefectSpecSerialNoFilename(String qcspseid) throws Exception {
+	    Connection con = null;
+	    try {
+	        con = db.getconnection();
+	        return dao.getGenItemDefectSpecSrlNoFilename(con, qcspseid);
+	    } finally {
+	        if (con != null) {
+	            db.closeConnection(con);
+	        }
+	    }
+	}
+
+	public QualityCheckingBean uploaddefectGenitemSpecSrlNoDetails(
+	        QualityCheckingBean bean) throws Exception {
+	    if (bean == null
+	            || bean.getQcspseid() == null
+	            || bean.getQcspseid().trim().isEmpty()
+	            || bean.getFilename() == null
+	            || bean.getFilename().trim().isEmpty()) {
+	        throw new IllegalArgumentException("Required upload information is missing.");
+	    }
+	    Connection con = null;
+	    boolean transactionStarted = false;
+	    try {
+	        con = db.getconnection();
+	        TransactionManager.begin(con);
+	        transactionStarted = true;
+	        boolean updated = dao.updateGenItemDefectSpecSrlNoFile(con, bean);
+	        if (!updated) {
+	            throw new Exception("Quality-check record was not updated.");
+	        }
+	        TransactionManager.commit(con);
+	        return bean;
+	    } catch (Exception e) {
+	        if (transactionStarted && con != null) {
+	            try {
+	                TransactionManager.rollback(con);
+	            } catch (Exception rollbackException) {
+	                log.error("Error while rolling back transaction", rollbackException);
+	            }
+	        }
+	        throw e;
+	    } finally {
+	        if (con != null) {
+	            if (transactionStarted) {
+	                try {
+	                    TransactionManager.end(con);
+	                } catch (Exception e) {
+	                    log.error("Error while ending transaction", e);
+	                }
+	            }
+	            db.closeConnection(con);
+	        }
+	    }
+	}
+		
 	private void rollback(Connection con){
 		if (con != null) {
 			try {

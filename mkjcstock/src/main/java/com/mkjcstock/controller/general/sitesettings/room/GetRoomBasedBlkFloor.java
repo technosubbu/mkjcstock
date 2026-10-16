@@ -19,41 +19,30 @@ import com.mkjcstock.service.general.sitesettings.room.RoomSettingsService;
 
 @WebServlet("/GetRoomBasedBlkFloor")
 public class GetRoomBasedBlkFloor extends HttpServlet {
-
     private static final long serialVersionUID = 1L;
-
     final static Logger log = LogManager.getLogger(GetRoomBasedBlkFloor.class);
     protected void doGet(HttpServletRequest request,
                          HttpServletResponse response)
             throws ServletException, IOException {
-    	
     	String bloid=request.getParameter("blockid");
     	String floorid=request.getParameter("floid");
-    	    	
         response.setContentType("application/json");
         response.setCharacterEncoding("UTF-8");
         response.setHeader("Cache-Control", "no-cache, no-store, must-revalidate");
         response.setHeader("Pragma", "no-cache");
         response.setDateHeader("Expires", 0);
-        
         RoomSettingsBean bean=new RoomSettingsBean();
         bean.setBloid(bloid);
         bean.setFloid(floorid);
-        
-        RoomSettingsService roomService =
-                new RoomSettingsService();
+        RoomSettingsService roomService = new RoomSettingsService();
         Gson gson = new Gson();
-
         try {
             List<RoomSettingsBean> list =
             		roomService.getRoomNumberList(bean);
-
             response.getWriter().write(gson.toJson(list));
             log.info("Returned " + list.size() + " Rooms list ");
-
         } catch (Exception e) {
             log.error("Error fetching Floor List", e);
-
             response.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
             response.getWriter().write(
                     gson.toJson(new ErrorResponse(
@@ -61,12 +50,10 @@ public class GetRoomBasedBlkFloor extends HttpServlet {
             );
         }
     }
-
     private static class ErrorResponse {
         String message;
         ErrorResponse(String message) {
             this.message = message;
         }
     }
-    
 }

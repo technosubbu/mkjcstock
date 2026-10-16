@@ -401,46 +401,45 @@ $(document).on('change', '.pdf-only-inputqc', function() {
 		this.value = '';
 		return;
 	}
-	if (file.size > 5 * 1024 * 1024) 
-		{
+	if (file.size > 5 * 1024 * 1024) {
 		alert('File is too large! Maximum allowed size is 5 MB.');
 		this.value = '';
-		}
+	}
 });
 
 //pdf file upload 5MB
-$(document).on('change', '.pdf-only-inputspecqc', function () {
-    const file = this.files && this.files[0];
-    if (!file) return;
+$(document).on('change', '.pdf-only-inputspecqc', function() {
+	const file = this.files && this.files[0];
+	if (!file) return;
 
-    const isPdf = file.type === 'application/pdf' || /\.pdf$/i.test(file.name);
+	const isPdf = file.type === 'application/pdf' || /\.pdf$/i.test(file.name);
 
-    if (!isPdf) {
-        alert('Invalid file type! Only PDF files are allowed.');
-        this.value = '';
-        return;
-    }
+	if (!isPdf) {
+		alert('Invalid file type! Only PDF files are allowed.');
+		this.value = '';
+		return;
+	}
 
-    if (file.size > 5 * 1024 * 1024) {
-        alert('File is too large! Maximum allowed size is 5 MB.');
-        this.value = '';
-    }
+	if (file.size > 5 * 1024 * 1024) {
+		alert('File is too large! Maximum allowed size is 5 MB.');
+		this.value = '';
+	}
 });
 
 //pdf file serial number upload 5MB
-$(document).on('change', '.pdf-only-inputsrlnoqc', function () {
-    const file = this.files && this.files[0];
-    if (!file) return;
-    const isPdf = file.type === 'application/pdf' || /\.pdf$/i.test(file.name);
-    if (!isPdf) {
-        alert('Invalid file type! Only PDF files are allowed.');
-        this.value = '';
-        return;
-    }
-    if (file.size > 5 * 1024 * 1024) {
-        alert('File is too large! Maximum allowed size is 5 MB.');
-        this.value = '';
-    }
+$(document).on('change', '.pdf-only-inputsrlnoqc', function() {
+	const file = this.files && this.files[0];
+	if (!file) return;
+	const isPdf = file.type === 'application/pdf' || /\.pdf$/i.test(file.name);
+	if (!isPdf) {
+		alert('Invalid file type! Only PDF files are allowed.');
+		this.value = '';
+		return;
+	}
+	if (file.size > 5 * 1024 * 1024) {
+		alert('File is too large! Maximum allowed size is 5 MB.');
+		this.value = '';
+	}
 });
 
 function loadStockData() {
@@ -1841,14 +1840,10 @@ function cabinsettings() {
 }
 
 $(function() {
-
-	// When Academic Year is changed
 	$(document).on('change', '.getroompurposebafloor', function() {
 		let statusvalue = "active";
-
 		const blockid = $('#blockname').val();
 		const floid = $('#floorname').val();
-		// Reset dependent dropdown
 		$('#roompurpose')
 			.empty()
 			.append('<option value="">Loading...</option>');
@@ -1856,7 +1851,6 @@ $(function() {
 		$('#cabinnumber').val('');
 		if (!blockid) return;
 		if (!floid) return;
-
 		// AJAX → fetch dependent data
 		$.ajax({
 			url: 'GetRoomBasedonPurpose',
@@ -1868,20 +1862,13 @@ $(function() {
 				statusvalue: statusvalue
 			},
 			success: function(data) {
-
 				const $class = $('#roompurpose');
 				$class.empty()
 					.append('<option value="">Select Purpose of room</option>');
-
 				$.each(data, function(_, cls) {
-					$class.append(
-						`<option value="${cls.rpid}">
-		                          
-		                               ${cls.roompurpose}
-		                            </option>`
-					);
+					$class.append(`<option value="${cls.rpid}">
+		                 ${cls.roompurpose}</option>`);
 				});
-
 			},
 			error: function(xhr, status, error) {
 				if (xhr.status === 403) {
@@ -21003,6 +20990,10 @@ $(document)
 				loadvdrinvoiceitempropserialno(qupreid);
 				loadvdrinvoicegeneralinformation(qupreid);
 				loadvdrinvoicefile(qupreid);
+				//for room allotment for item
+				loadroomdetails(qupreid);
+
+
 			},
 			error: function(xhr, status, error) {
 				//console.log(xhr.responseText);
@@ -21343,6 +21334,7 @@ function loaditemqcdetails(qureid, acadid, depid, qupreid, genitemid) {
 				.val("")
 				.prop('readonly', true);
 			$('#hiddenqcid').val('');
+			$('#viewInvoicePdf').attr('data-value', '');
 			if (data && data.length > 0) {
 				$.each(data, function(index, item) {
 					var deftprdcnt = item.dfctprodcnt || '0';
@@ -21354,6 +21346,7 @@ function loaditemqcdetails(qureid, acadid, depid, qupreid, genitemid) {
 					$('#defprocnt').val(deftprdcnt);
 					$('#udescription').val(qcdes);
 					$('#hiddenqcid').val(qcidval);
+					$('#viewInvoicePdf').attr('data-value', qcidval);
 				});
 			} else {
 				$('#defprocnt')
@@ -21363,6 +21356,7 @@ function loaditemqcdetails(qureid, acadid, depid, qupreid, genitemid) {
 					.val("Not Applied or Quality Check passed")
 					.prop('readonly', true);
 				$('#hiddenqcid').val('');
+				$('#viewInvoicePdf').attr('data-value', '');
 			}
 		},
 		error: function(xhr, status, error) {
@@ -21565,20 +21559,25 @@ function loaditemqcsrlnodtls(qureid, acadid, depid, qupreid, genitemid) {
 					var rowHtml =
 						'<tr class="serial-row" data-snid="' + snId + '">' +
 						'    <td class="align-middle font-weight-bold text-muted text-sm">' + rowLabel + '</td>' +
-						'    <td><input type="text" class="form-control form-control-sm serial-input-value" readonly value="' + serialVal + '" /></td>'+
+						'    <td><input type="text" class="form-control form-control-sm serial-input-value" readonly value="' + serialVal + '" /></td>' +
 						'<td><div class="form-group">' +
 						'<label for="' + fileId + '">Attach PDF</label>' +
 						'<input type="file" class="pdf-only-inputsrlnoqc" ' +
 						'id="' + fileId + '" name="qcsrlnoattachment" accept=".pdf" required>' +
-						'</div><button type="button" title="Upload the PDF file" ' +
-						'class="btn btn-success btn-sm"'+
+						'</div><div class="row"><button type="button" title="Upload the PDF file" ' +
+						'class="btn btn-success btn-sm"' +
 						'onclick="uplodqltychksrlnofile(\'' + snId + '\', \'' + fileId + '\')">' +
 						'<i class="fas fa-cloud-upload-alt"></i> Upload' +
-						'</button> ' +
+						'</button> &nbsp;&nbsp;&nbsp;' +
+						'<button type="button" title="Upload the PDF file" ' +
+						'class="btn btn-info btn-sm"' +
+						'onclick="changeqltychksrlnofile(\'' + snId + '\', \'' + fileId + '\')">' +
+						'<i class="fas fa-edit"></i> Change the Document</button> </div></div>' +
 						'<button class="btn btn-danger btn-sm btn-update-serial" onclick="delgenitemserlno(this, \'' + snId + '\')">' +
-						'            <i class="fas fa-times"></i>' +
-						'        </button>' +
-						'    </td>' +
+						'<i class="fas fa-times"></i>Delete' +
+						' </button><button type="button" class="viewattchfilesrlno-pdf-btn" id="viewInvoicePdf-' + snId + '" ' +
+						' data-value="' + snId + '">VIEW FILE</button></div>' +
+						' </td>' +
 						'</tr>';
 					$tbody.append(rowHtml);
 				});
@@ -21933,23 +21932,29 @@ function loadgenitmspecdtls(qureid, acadid, depid, qupreid, genitemid) {
 					var rowHtml =
 						'<tr class="serial-row" data-snid="' + snId + '">' +
 						'    <td class="align-middle font-weight-bold text-muted text-sm">' + rowLabel + '</td>' +
-						'    <td><input type="text" class="form-control form-control-sm serial-input-value" readonly value="' + serialVal + '" /></td>'+
+						'    <td><input type="text" class="form-control form-control-sm serial-input-value" readonly value="' + serialVal + '" /></td>' +
 						'<td>' +
 						'<div class="form-group">' +
 						'<label for="' + fileId + '">Attach PDF</label>' +
 						'<input type="file" class="pdf-only-inputspecqc" ' +
 						'id="' + fileId + '" name="qcspecattachment" accept=".pdf" required>' +
-						'</div>' +
+						'</div><div class="row">' +
 						'<button type="button" title="Upload the PDF file" ' +
-						'class="btn btn-success btn-sm"'+
+						'class="btn btn-success btn-sm"' +
 						'onclick="uplodqltychkspecfile(\'' + snId + '\', \'' + fileId + '\')">' +
 						'<i class="fas fa-cloud-upload-alt"></i> Upload' +
-						'</button> ' +
+						'</button> &nbsp; &nbsp; <button type="button" title="Change the Attachment" ' +
+						'class="btn btn-info btn-sm"' +
+						'onclick="changeqltychkspecfile(\'' + snId + '\', \'' + fileId + '\')">' +
+						'<i class="fas fa-cloud-upload-alt"></i> Change file' +
+						'</button></div>' +
 						'<button type="button" title="Remove serial number" ' +
 						'class="btn btn-danger btn-sm btn-update-serial" ' +
 						'onclick="delgenitemspecserlno(this, \'' + snId + '\')">' +
 						'<i class="fas fa-times"></i> Delete' +
-						'</button>' +
+						'</button><button type="button" class="viewattchfilespecsrlno-pdf-btn" ' +
+						'id="viewInvoicePdfSpec-' + snId + '" data-value="' + snId + '">' +
+						'VIEW FILE</button>' +
 						'</td>' +
 						'</tr>';
 					$tbody.append(rowHtml);
@@ -22638,252 +22643,719 @@ $(document)
 		$('body').append(form);
 		form.submit();
 	});
-	//delete quality check
-	function delqualitycheckentries() {
-		let gqcid=$('#hiddenqcid').val();
-		if (!gqcid || String(gqcid).trim() === "") {
-			$(document).Toasts('create', {
-				class: 'bg-danger',
-				title: 'Invalid Selection',
-				autohide: true,
-				delay: 4000,
-				body: 'Please refresh and try again (or) No defected product available.'
-			});
-			return false;
-		}
-		if (!confirm("Are you sure you want to delete this?")) {
-			return false;
-		}
-		$.ajax({
-			type: "POST",
-			url: "portal/DeleteGenItemQC",
-			data: {
-				getqcid: gqcid
-			},
-			success: function(response) {
-				response = $.trim(response);
-				if (response === "SUCCESS") {
-					// Remove ONLY the clicked row
-				$(document).Toasts('create', {
-						class: 'bg-success',
-						title: 'Operation Successful',
-						autohide: true,
-						delay: 4000,
-						body: 'Generic Item (Defect Item) deleted successfully.'
-					});
-						
-				}
-				else if (response === "RECORD_NOT_FOUND") {
-					$(document).Toasts('create', {
-						class: 'bg-danger',
-						title: 'Record Not Found',
-						autohide: true,
-						delay: 5000,
-						body: 'The selected record was not found.'
-					});
-				}
-				else if (response === "ITEM_CODE_EMPTY") {
-					$(document).Toasts('create', {
-						class: 'bg-warning',
-						title: 'Item Code Empty',
-						autohide: true,
-						delay: 4000,
-						body: 'The defected item is already empty.'
-					});
-				}
-				else if (response === "FAILED_TO_DELETE") {
-					$(document).Toasts('create', {
-						class: 'bg-danger',
-						title: 'Delete Failed',
-						autohide: true,
-						delay: 5000,
-						body: 'The defected item could not be deleted.'
-					});
-				}
-				else if (response === "SYSTEM_ERROR") {
-					$(document).Toasts('create', {
-						class: 'bg-danger',
-						title: 'System Error',
-						autohide: true,
-						delay: 5000,
-						body: 'A system error occurred while deleting the Serial No.'
-					});
-				}
-				else {
-					$(document).Toasts('create', {
-						class: 'bg-danger',
-						title: 'Delete Failed',
-						autohide: true,
-						delay: 5000,
-						body: 'Unexpected response received: ' + response
-					});
-				}
-			},
-			error: function(xhr, status, error) {
-				console.error("Delete error:", error);
-				$(document).Toasts('create', {
-					class: 'bg-danger',
-					title: 'Connection Error',
-					autohide: true,
-					delay: 5000,
-					body: 'A network connection error occurred while deleting defected item.'
-				});
-			}
+//delete quality check
+function delqualitycheckentries() {
+	let gqcid = $('#hiddenqcid').val();
+	if (!gqcid || String(gqcid).trim() === "") {
+		$(document).Toasts('create', {
+			class: 'bg-danger',
+			title: 'Invalid Selection',
+			autohide: true,
+			delay: 4000,
+			body: 'Please refresh and try again (or) No defected product available.'
 		});
 		return false;
 	}
-	
-	function uplodqltychkimg()
-	{
-	let qcid=$('#hiddenqcid').val();
+	if (!confirm("Are you sure you want to delete this?")) {
+		return false;
+	}
+	$.ajax({
+		type: "POST",
+		url: "portal/DeleteGenItemQC",
+		data: {
+			getqcid: gqcid
+		},
+		success: function(response) {
+			response = $.trim(response);
+			if (response === "SUCCESS") {
+				// Remove ONLY the clicked row
+				$(document).Toasts('create', {
+					class: 'bg-success',
+					title: 'Operation Successful',
+					autohide: true,
+					delay: 4000,
+					body: 'Generic Item (Defect Item) deleted successfully.'
+				});
+
+			}
+			else if (response === "RECORD_NOT_FOUND") {
+				$(document).Toasts('create', {
+					class: 'bg-danger',
+					title: 'Record Not Found',
+					autohide: true,
+					delay: 5000,
+					body: 'The selected record was not found.'
+				});
+			}
+			else if (response === "ITEM_CODE_EMPTY") {
+				$(document).Toasts('create', {
+					class: 'bg-warning',
+					title: 'Item Code Empty',
+					autohide: true,
+					delay: 4000,
+					body: 'The defected item is already empty.'
+				});
+			}
+			else if (response === "FAILED_TO_DELETE") {
+				$(document).Toasts('create', {
+					class: 'bg-danger',
+					title: 'Delete Failed',
+					autohide: true,
+					delay: 5000,
+					body: 'The defected item could not be deleted.'
+				});
+			}
+			else if (response === "SYSTEM_ERROR") {
+				$(document).Toasts('create', {
+					class: 'bg-danger',
+					title: 'System Error',
+					autohide: true,
+					delay: 5000,
+					body: 'A system error occurred while deleting the Serial No.'
+				});
+			}
+			else {
+				$(document).Toasts('create', {
+					class: 'bg-danger',
+					title: 'Delete Failed',
+					autohide: true,
+					delay: 5000,
+					body: 'Unexpected response received: ' + response
+				});
+			}
+		},
+		error: function(xhr, status, error) {
+			console.error("Delete error:", error);
+			$(document).Toasts('create', {
+				class: 'bg-danger',
+				title: 'Connection Error',
+				autohide: true,
+				delay: 5000,
+				body: 'A network connection error occurred while deleting defected item.'
+			});
+		}
+	});
+	return false;
+}
+
+function uplodqltychkimg() {
+	let qcid = $('#hiddenqcid').val();
 	var file = $("#qattachment")[0].files[0];
-	
+
 	if (!file) {
 		alert("Please select an PDF.");
 		return;
-			}
-		//var genitemid = $("#plgenitemva option:selected").data("genitemid");
-		var formData = new FormData();
-		formData.append("itemImage", file);
-		formData.append("getqcidv",qcid);
-		$.ajax({
-			url: "AddGenItemQCAttachUpload",
-			type: "POST",
-			data: formData,
-			processData: false,
-			contentType: false,
-			success: function(response) {
-				$(".content-wrapper").html(response);
-				$('html, body').animate({
+	}
+	//var genitemid = $("#plgenitemva option:selected").data("genitemid");
+	var formData = new FormData();
+	formData.append("itemImage", file);
+	formData.append("getqcidv", qcid);
+	$.ajax({
+		url: "AddGenItemQCAttachUpload",
+		type: "POST",
+		data: formData,
+		processData: false,
+		contentType: false,
+		success: function(response) {
+			$(".content-wrapper").html(response);
+			$('html, body').animate({
 				scrollTop: $('.content-wrapper').offset().top - 100
+			}, 400);
+		},
+		error: function() {
+			alert("Upload failed.");
+		}
+	});
+}
+
+function uplodqltychkspecfile(snId, fileId) {
+	const input = document.getElementById(fileId);
+	const file = input && input.files && input.files[0];
+	if (!file) {
+		alert("Please select a PDF.");
+		return;
+	}
+	const isPdf = file.type === "application/pdf" || /\.pdf$/i.test(file.name);
+	if (!isPdf) {
+		alert("Only PDF files are allowed.");
+		input.value = "";
+		return;
+	}
+	if (file.size > 5 * 1024 * 1024) {
+		alert("File is too large. Maximum allowed size is 5 MB.");
+		input.value = "";
+		return;
+	}
+	const formData = new FormData();
+	formData.append("itemImage", file);
+	formData.append("getqcspecidv", snId);
+	$.ajax({
+		url: "AddGenItemQCSpecAttachUpload",
+		type: "POST",
+		data: formData,
+		processData: false,
+		contentType: false,
+		success: function(response) {
+			$(".content-wrapper").html(response);
+			const $wrapper = $(".content-wrapper");
+			if ($wrapper.length) {
+				$("html, body").animate({
+					scrollTop: $wrapper.offset().top - 100
 				}, 400);
+			}
+		},
+		error: function() {
+			alert("Upload failed.");
+		}
+	});
+}
+
+function uplodqltychksrlnofile(snId, fileId) {
+	const input = document.getElementById(fileId);
+	const file = input && input.files && input.files[0];
+	if (!file) {
+		alert("Please select a PDF.");
+		return;
+	}
+	const isPdf = file.type === "application/pdf" || /\.pdf$/i.test(file.name);
+	if (!isPdf) {
+		alert("Only PDF files are allowed.");
+		input.value = "";
+		return;
+	}
+	if (file.size > 5 * 1024 * 1024) {
+		alert("File is too large. Maximum allowed size is 5 MB.");
+		input.value = "";
+		return;
+	}
+	const formData = new FormData();
+	formData.append("itemImage", file);
+	formData.append("getqcsrlnoidv", snId);
+	$.ajax({
+		url: "AddGenItemQCSrlNoAttachUpload",
+		type: "POST",
+		data: formData,
+		processData: false,
+		contentType: false,
+		success: function(response) {
+			$(".content-wrapper").html(response);
+			const $wrapper = $(".content-wrapper");
+			if ($wrapper.length) {
+				$("html, body").animate({
+					scrollTop: $wrapper.offset().top - 100
+				}, 400);
+			}
+		},
+		error: function() {
+			alert("Upload failed.");
+		}
+	});
+}
+
+function changeqltychkimg() {
+	let qcid = $('#hiddenqcid').val();
+	var file = $("#qattachment")[0].files[0];
+	if (!file) {
+		alert("Please select an PDF.");
+		return;
+	}
+	var formData = new FormData();
+	formData.append("itemImage", file);
+	formData.append("getqcidv", qcid);
+	$.ajax({
+		url: "UpdateGenItemQCAttachUpload",
+		type: "POST",
+		data: formData,
+		processData: false,
+		contentType: false,
+		success: function(response) {
+			$(".content-wrapper").html(response);
+			$('html, body').animate({
+				scrollTop: $('.content-wrapper').offset().top - 100
+			}, 400);
+		},
+		error: function() {
+			alert("Upload failed.");
+		}
+	});
+}
+
+function changeqltychksrlnofile(snId, fileId) {
+	const input = document.getElementById(fileId);
+	const file = input && input.files && input.files[0];
+	if (!file) {
+		alert("Please select a PDF.");
+		return;
+	}
+	const isPdf = file.type === "application/pdf" || /\.pdf$/i.test(file.name);
+	if (!isPdf) {
+		alert("Only PDF files are allowed.");
+		input.value = "";
+		return;
+	}
+	if (file.size > 5 * 1024 * 1024) {
+		alert("File is too large. Maximum allowed size is 5 MB.");
+		input.value = "";
+		return;
+	}
+	const formData = new FormData();
+	formData.append("itemImage", file);
+	formData.append("getqcsesrlnoid", snId);
+	$.ajax({
+		url: "UpdateGenItemQCSrlNoAttachUpload",
+		type: "POST",
+		data: formData,
+		processData: false,
+		contentType: false,
+		success: function(response) {
+			$(".content-wrapper").html(response);
+			const $wrapper = $(".content-wrapper");
+			if ($wrapper.length) {
+				$("html, body").animate({
+					scrollTop: $wrapper.offset().top - 100
+				}, 400);
+			}
+		},
+		error: function() {
+			alert("Upload failed.");
+		}
+	});
+}
+
+function changeqltychkspecfile(snId, fileId) {
+	const input = document.getElementById(fileId);
+	const file = input && input.files && input.files[0];
+	if (!file) {
+		alert("Please select a PDF.");
+		return;
+	}
+	const isPdf = file.type === "application/pdf" || /\.pdf$/i.test(file.name);
+	if (!isPdf) {
+		alert("Only PDF files are allowed.");
+		input.value = "";
+		return;
+	}
+	if (file.size > 5 * 1024 * 1024) {
+		alert("File is too large. Maximum allowed size is 5 MB.");
+		input.value = "";
+		return;
+	}
+	const formData = new FormData();
+	formData.append("itemImage", file);
+	formData.append("getupdateqcspecidv", snId);
+	$.ajax({
+		url: "UpdateGenItemQCSpecAttachUpload",
+		type: "POST",
+		data: formData,
+		processData: false,
+		contentType: false,
+		success: function(response) {
+			$(".content-wrapper").html(response);
+			const $wrapper = $(".content-wrapper");
+			if ($wrapper.length) {
+				$("html, body").animate({
+					scrollTop: $wrapper.offset().top - 100
+				}, 400);
+			}
+		},
+		error: function() {
+			alert("Upload failed.");
+		}
+	});
+}
+
+$(document).on("click", ".viewattchfile-pdf-btn", function(e) {
+	e.preventDefault();
+	var getfqcid = $('#viewInvoicePdf').attr('data-value');
+	var pdfUrl = contextPathValue
+		+ "/portal/QualityCheckFileDelivery"
+		+ "?getfqcidvalue=" + encodeURIComponent(getfqcid);
+	$("#pdfFrame").attr("src", pdfUrl);
+	$("#pdfModal").modal("show");
+});
+
+
+$(document).on("click", ".viewattchfilesrlno-pdf-btn", function(e) {
+	e.preventDefault();
+	var getfqcid = $(this).attr("data-value");
+	var pdfUrl = contextPathValue
+		+ "/portal/QualityCheckFileSrlNoDelivery"
+		+ "?getfqcidsrlnovalue=" + encodeURIComponent(getfqcid);
+	$("#pdfFrame").attr("src", pdfUrl);
+	$("#pdfModal").modal("show");
+});
+
+$(document).on("click", ".viewattchfilespecsrlno-pdf-btn", function(e) {
+	e.preventDefault();
+	var getfqcid = $(this).attr("data-value");
+	var pdfUrl = contextPathValue
+		+ "/portal/QualityCheckFileSpecSrlNoDelivery"
+		+ "?getfqcidspecsrlnovalue=" + encodeURIComponent(getfqcid);
+	$("#pdfFrame").attr("src", pdfUrl);
+	$("#pdfModal").modal("show");
+});
+
+$(document).ready(function() {
+	$(document).off("click", "#alotitemtoroom").on("click", "#alotitemtoroom", function(e) {
+		e.preventDefault();
+		$.ajax({
+			url: "portal/JSPFileHandler",
+			type: "GET",
+			data: { page: "allotitemtoroom" },
+			success: function(result) {
+				$(".content-wrapper").html(result);
 			},
-			error: function() {
-				alert("Upload failed.");
+			error: function(xhr, status, error) {
+				console.error("Error loading page:", status, error, xhr.responseText);
+				alert("Error loading page.");
 			}
 		});
-	}
-	
-	function uplodqltychkspecfile(snId, fileId) {
-	    const input = document.getElementById(fileId);
-	    const file = input && input.files && input.files[0];
-	    if (!file) {
-	        alert("Please select a PDF.");
-	        return;
-	    }
-	    const isPdf = file.type === "application/pdf" || /\.pdf$/i.test(file.name);
-	    if (!isPdf) {
-	        alert("Only PDF files are allowed.");
-	        input.value = "";
-	        return;
-	    }
-	    if (file.size > 5 * 1024 * 1024) {
-	        alert("File is too large. Maximum allowed size is 5 MB.");
-	        input.value = "";
-	        return;
-	    }
-	    const formData = new FormData();
-	    formData.append("itemImage", file);
-	    formData.append("getqcspecidv", snId);
-	    $.ajax({
-	        url: "AddGenItemQCSpecAttachUpload",
-	        type: "POST",
-	        data: formData,
-	        processData: false,
-	        contentType: false,
-	        success: function(response) {
-	            $(".content-wrapper").html(response);
-	            const $wrapper = $(".content-wrapper");
-	            if ($wrapper.length) {
-	                $("html, body").animate({
-	                    scrollTop: $wrapper.offset().top - 100
-	                }, 400);
-	            }
-	        },
-	        error: function() {
-	            alert("Upload failed.");
-	        }
-	    });
-	}
-	
-	function uplodqltychksrlnofile(snId, fileId) {
-		    const input = document.getElementById(fileId);
-		    const file = input && input.files && input.files[0];
-		    if (!file) {
-		        alert("Please select a PDF.");
-		        return;
-		    }
-		    const isPdf = file.type === "application/pdf" || /\.pdf$/i.test(file.name);
-		    if (!isPdf) {
-		        alert("Only PDF files are allowed.");
-		        input.value = "";
-		        return;
-		    }
-		    if (file.size > 5 * 1024 * 1024) {
-		        alert("File is too large. Maximum allowed size is 5 MB.");
-		        input.value = "";
-		        return;
-		    }
-		    const formData = new FormData();
-		    formData.append("itemImage", file);
-		    formData.append("getqcsrlnoidv", snId);
-		    $.ajax({
-		        url: "AddGenItemQCSrlNoAttachUpload",
-		        type: "POST",
-		        data: formData,
-		        processData: false,
-		        contentType: false,
-		        success: function(response) {
-		            $(".content-wrapper").html(response);
-		            const $wrapper = $(".content-wrapper");
-		            if ($wrapper.length) {
-		                $("html, body").animate({
-		                    scrollTop: $wrapper.offset().top - 100
-		                }, 400);
-		            }
-		        },
-		        error: function() {
-		            alert("Upload failed.");
-		        }
-		    });
+	});
+});
+
+
+$(document)
+	.off('change', '.getitemallot')
+	.on('change', '.getitemallot', function(e) {
+		e.preventDefault();
+		$('#invoiceindividualitem').show();
+		$('#invoicealltheitem').hide();
+		$('#invoiceqcdetails').show();
+		$('#hiddeninvid').val("");
+		let acadid = $('#pracayr').val();
+		let depid = $('#prltgetdept').val();
+		let gtqureid = $('#pllqouteno').val();
+		let genitemid = $('#plgenitemva').find(':selected').data('genitemid');
+		let qupreid = $('#plgenitemva').val();
+		if (acadid === 'null' || acadid === '' || acadid === null || acadid === '0') {
+			alert("Select appropriate Academic Year");
+			$('#pracayr').addClass('green-border');
+			return false;
 		}
-	
-		function changeqltychkimg()
-			{
-			let qcid=$('#hiddenqcid').val();
-			var file = $("#qattachment")[0].files[0];
-			
-			if (!file) {
-				alert("Please select an PDF.");
-				return;
-					}
-				//var genitemid = $("#plgenitemva option:selected").data("genitemid");
-				var formData = new FormData();
-				formData.append("itemImage", file);
-				formData.append("getqcidv",qcid);
-				$.ajax({
-					url: "UpdateGenItemQCAttachUpload",
-					type: "POST",
-					data: formData,
-					processData: false,
-					contentType: false,
-					success: function(response) {
-						$(".content-wrapper").html(response);
-						$('html, body').animate({
-						scrollTop: $('.content-wrapper').offset().top - 100
-						}, 400);
-					},
-					error: function() {
-						alert("Upload failed.");
-					}
-				});
+		else if (depid === 'null' || depid === '' || depid === null || depid === '0') {
+			$('#prltgetdept').addClass('green-border');
+			alert("Select appropriate Department");
+			return false;
+		}
+		else if (gtqureid === 'null' || gtqureid === '' || gtqureid === null || gtqureid === '0') {
+			$('#pllqouteno').addClass('green-border');
+			alert("Select appropriate quotation no details");
+			return false;
+		}
+		else if (genitemid === 'null' || genitemid === '' || genitemid === null || genitemid === '0') {
+			$('#plgenitemva').addClass('green-border');
+			alert("Select appropriate Generic Item Details");
+			return false;
+		}
+		else if (qupreid === 'null' || qupreid === '' || qupreid === null || qupreid === '0') {
+			$('#plgenitemva').addClass('green-border');
+			alert("Refresh and try again ");
+			return false;
+		}
+		$('#pracayr').removeClass('green-border');
+		$('#prltgetdept').removeClass('green-border');
+		$('#pllqouteno').removeClass('green-border');
+		$('#plgenitemva').removeClass('green-border');
+		$.ajax({
+			url: 'portal/VendorInvoiceIndiviItemDetails',
+			type: 'GET',
+			dataType: 'json',
+			data: {
+				getacadid: acadid,
+				getdepid: depid,
+				getgtqureid: gtqureid,
+				getgenitemid: genitemid,
+				getqupreid: qupreid
+			},
+			success: function(data) {
+				if (data && data.length > 0) {
+					$.each(data, function(i, obj) {
+						let formattedDate = 'N/A';
+						if (obj.invdate && obj.invdate !== 'N/A') {
+							let parts = obj.invdate.split('-');
+							formattedDate = `${parts[2]}-${parts[1]}-${parts[0]}`;
+						}
+						$('#hiddeninvid').val(obj.invid || '');
+						$('#vihsnsac').val(obj.hsncode || '');
+						$('#viqty').val(obj.invqty || '0');
+						$('#vidisc').val(obj.invdiscount || '0.00');
+						$('#viunit').val(obj.invunit || '');
+						$('#virate').val(obj.invrate || '0.00');
+						$('#vitotamt').val(obj.totalamount || '0.00');
+						$('#viigst').val(obj.igstpercentage || '0.00');
+						$('#vigst').val(obj.gstpercentage || '0');
+						var halfGst = obj.gstpercentage ? (parseFloat(obj.gstpercentage) / 2).toFixed(2) : '0.00';
+						$('#vicgst').val(halfGst);
+						$('#visgst').val(halfGst);
+						// Serial Numbers
+						// $('#viserialno').val(obj.serialno || 'No serial numbers tracked.');	
+						// Invoice General Header Details
+						$('#viinvno').val(obj.invoiceno || 'N/A');
+						$('#viinvdate').val(formattedDate || 'N/A');
+						$('#vigrdtotqty').val(obj.invgrdqty || 'N/A');
+						$('#vigrdtotamt').val(obj.invgrdtotal || 'N/A');
+					});
+				} else {
+					$('#hiddeninvid').val("");
+					alert("No details found for the selected individual item.");
+					// Reset fields
+					$('#vihsnsac, #viqty, #vidisc, #viunit, #virate, #vitotamt, #viigst, #vigst, #vicgst, #visgst, #viinvno, #viinvdate, #vigrdtotqty, #vigrdtotamt').val('');
+				}
+				loaditemallotdetails(gtqureid, acadid, depid, qupreid, genitemid);
+				//loaditemqcsrlnodtls(gtqureid, acadid, depid, qupreid, genitemid);
+				//loaditemserialnosqc(gtqureid, acadid, depid, qupreid, genitemid);
+				//loaditemspecdetailsonlyvddelqc(gtqureid, acadid, depid, qupreid, genitemid);
+				//loadgenitmspecdtls(gtqureid, acadid, depid, qupreid, genitemid);
+
+			},
+			error: function(xhr, status, error) {
+				alert("Failed to load Prepared Generic Item List");
 			}
-		
+		});
+	});
+
+function loaditemallotdetails(qureid, acadid, depid, qupreid, genitemid) {
+	let aqureid = qureid;
+	let aacadid = acadid;
+	let adepid = depid;
+	let aqupreid = qupreid;
+	let agenitemid = genitemid;
+	var $tbody = $("#dynamicPropertyBody");
+	$tbody.html('<tr><td colspan="3" class="text-center p-3"><i class="fas fa-spinner fa-spin"></i> Loading specifications...</td></tr>');
+	$.ajax({
+		url: 'GetGenItemQualityCheckDetails',
+		type: 'GET',
+		data: {
+			getgtqureid: aqureid,
+			getacadid: aacadid,
+			getdepid: adepid,
+			getqupreid: aqupreid,
+			getgenitemid: agenitemid
+		},
+		dataType: 'json',
+		success: function(data) {
+			$('#radefitem, #udescription')
+				.val("")
+				.prop('readonly', true);
+			$('#ratotitem').val();
+			$('#ratotitemunit').val();
+			if (data && data.length > 0) {
+				$.each(data, function(index, item) {
+					var deftprdcnt = item.dfctprodcnt || '0';
+					var qcdes = item.qcdescription || 'Unknown Property';
+					var qtyvalue = item.invqty || '';
+					var unitvalue = item.invunit || '';
+					$('#defprocnt, #udescription')
+						.val("")
+						.prop('readonly', false);
+					$('#radefitem').val(deftprdcnt);
+					$('#udescription').val(qcdes);
+					$('#ratotitem').val(qtyvalue);
+					$('#ratotitemunit').val(unitvalue);
+				});
+			} else {
+				$('#radefitem').val("0").prop('readonly', true);
+				$('#udescription')
+					.val("Not Applied or Quality Check passed")
+					.prop('readonly', true);
+				$('#ratotitem').val('');
+				$('#ratotitemunit').val('');
+			}
+		},
+		error: function(xhr, status, error) {
+			console.error("AJAX Error:", error);
+			$tbody.html('<tr><td colspan="3" class="text-center text-danger p-3">' +
+				'<i class="fas fa-exclamation-triangle"></i> Error loading specifications.</td></tr>');
+		}
+	});
+}
+
+
+function stockallocation(value) {
+	const total = Number($('#ratotitem').val());
+	const defected = Number($('#radefitem').val());
+	const $allocation = $('#racuralloc');
+	const allocation = Number(value);
+	const unit = $('#ratotitemunit').val().trim();
+	const stockValue = Number($('#stockvalue').val());
+	const rate = Number($('#ratevalue').val());
+	// Server values must be valid before calculating the maximum.
+	if (!Number.isFinite(total) || !Number.isFinite(defected)) {
+		$allocation.val('');
+		return false;
+	}
+	const maximum = total - defected;
+	// Reject negative values, invalid input, or allocations above the maximum.
+	if (
+		value === '' ||
+		!Number.isFinite(allocation) ||
+		allocation < 0 ||
+		allocation > maximum
+	) {
+		$allocation.val('');
+		$('#ntotamt').val('0');
+		return false;
+	}
+	// Calculate the amount using the stock unit.
+	if (!Number.isFinite(stockValue) || stockValue <= 0) {
+		$('#ntotamt').val('0');
+		return true;
+	}
+	let quantity = allocation * stockValue;
+	if (unit.toLowerCase() === 'gms') {
+		quantity = (allocation * stockValue) / 1000;
+	}
+	$('#ntotamt').val(
+		Number.isFinite(rate) && rate > 0
+			? quantity.toFixed(2)
+			: '0'
+	);
+	return true;
+}
+
+$(function() {
+	$(document).on('change', '.getroomdetails', function(e) {
+		e.preventDefault();
+		const bloid = $('#blockname').val();
+		const florid = $('#floorname').val();
+		$('#roomnumber')
+			.empty()
+			.append('<option value="">Loading...</option>');
+		if (!bloid) return;
+		if (!florid) return;
+		$.ajax({
+			url: 'portal/GetRoomBasedBlkFloor',
+			type: 'GET',
+			dataType: 'json',
+			data: {
+				blockid: bloid,
+				floid: florid
+			},
+			success: function(data) {
+				const $class = $('#roomnumber');
+				$class.empty()
+					.append('<option value="">Select Room</option>');
+				$.each(data, function(_, cls) {
+					$class.append(`<option value="${cls.romid}">
+		                            	${cls.roomnumber}</option>`);
+				});
+			},
+			error: function(xhr, status, error) {
+				if (xhr.status === 403) {
+					alert("Security Error: You are not authorized.");
+				} else {
+					alert("An unexpected error occurred. Please try again.");
+				}
+			}
+		});
+	});
+});
+
+function loadroomdetails(qupreid) {
+	let qureid = qupreid;
+	$('#nblock').val('');
+	$('#nfloor').val('');
+	$('#nroomn').val('');
+	$('#hidromid').val('');
+	if (!qureid) {
+		alert("Refresh and try again");
+		$('#pllqouteno').addClass('green-border');
+		return;
+	}
+	$('#pllqouteno').removeClass('green-border');
+	$.ajax({
+		url: 'portal/GetVdrBlockRoomDetails',
+		type: 'GET',
+		dataType: 'json',
+		data: { getqureid: qureid },
+		success: function(data) {
+			$.each(data, function(i, obj) {
+				let blockname = obj.blockname || 'NA';
+				let floornumber = obj.floornumber || 'NA';
+				let roomnumber = obj.roomnumber || 'NA';
+				let purposeofroomno = obj.purposeofroom || 'NA'
+				let romid = obj.romid || '';
+				$('#nblock').val(blockname);
+				$('#nfloor').val(floornumber);
+				$('#nroomn').val(roomnumber + " (" + purposeofroomno + ")");
+				$('#hidromid').val(romid);
+			});
+		},
+		error: function(xhr, status, error) {
+			alert("Failed to load details", +error);
+			$('#nblock').val('');
+			$('#nfloor').val('');
+			$('#nroomn').val('');
+			$('#hidromid').val('');
+		}
+	});
+}
+
+function addtoroomallocation() {
+	let acadid = $('#pracayr').val();
+	let depid = $('#prltgetdept').val();
+	let qureid = $('#pllqouteno').val();
+	let genitemid = $('#plgenitemva').find(':selected').data('genitemid');
+	let romid = $('#hidromid').val();
+	let mkjcinvoiceno=$('#imkjcinvno').val();
+	let allotedqty = $('#racuralloc').val();
+	let datevalue = $('#aldatevalue').val();
+	let description = $('#descdet').val();
+	var fd = new FormData();
+	function isEmpty(v) {
+		return v === undefined || v === null || v === '' || v === 'null' || Number(v) === 0;
+	}
+	const checks = [
+		{ val: acadid, id: '#pracayr', msg: 'Select the proper academic year' },
+		{ val: depid, id: '#prltgetdept', msg: 'Select the proper department' },
+		{ val: qureid, id: '#pllqouteno', msg: 'Select the proper quotaion number' },
+		{ val: genitemid, id: '#plgenitemva', msg: 'Select the proper generic item name' },
+		{ val: romid, id: '#hidromid', msg: 'Refresh and try again' },
+		{ val: mkjcinvoiceno, id: '#imkjcinvno', msg: 'MKJC Invoice No Missing or Refresh and try again'},
+		{ val: allotedqty, id: '#racuralloc', msg: 'Alloted Item' },
+		{ val: datevalue, id: '#aldatevalue', msg: 'Enter the Date Value' },
+		{ val: description, id: '#descdet', msg: 'Enter the description Details' }
+	];
+	for (const check of checks) {
+		if (isEmpty(check.val)) {
+			alert(check.msg);
+			const $el = $(check.id);
+			$el.addClass('green-border').focus();
+			return false;
+		}
+	}
+	// Append values to FormData
+	fd.append('gacadid', acadid);
+	fd.append('gdepid', depid);
+	fd.append('gqureid', qureid);
+	fd.append('ggenitemid', genitemid);
+	fd.append('groomid', romid);
+	fd.append('gallotedqty', allotedqty);
+	fd.append('gmkjcinvoiceno',mkjcinvoiceno);
+	fd.append('gdatevalue', datevalue);
+	fd.append('gdescription', description);
+	$('#pracayr,#prltgetdept,#qureid,#plgenitemva,#plgenitemva').removeClass('green-border');
+	$.ajax({
+		url: "portal/AddRoomAllocation",
+		data: fd,
+		type: "post",
+		processData: false,
+		contentType: false,
+		success: function(data) {
+			$(".content-wrapper").html(data);
+			$(window).scrollTop(0);
+		},
+		error: function(xhr, status, error) {
+			console.error("AJAX Error loading file:", error);
+			alert("Error loading file.");
+		}
+	});
+}
+
 $(document).ready(function() {
 	$(document).off("click", "#villageortown").on("click", "#villageortown", function(e) {
 		e.preventDefault(); // Prevent default link behavior
 		//e.stopPropagation();
-
 		$.ajax({
 			url: "portal/JSPFileHandler", // Target the new dispatcher servlet
 			type: "GET", // Use GET for simply loading the page

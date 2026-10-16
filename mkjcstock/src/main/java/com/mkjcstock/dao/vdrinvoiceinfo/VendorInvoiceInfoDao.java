@@ -35,7 +35,6 @@ public class VendorInvoiceInfoDao extends BaseDAO {
 						+ "INNER JOIN genericitem AS gi ON gi.genitemid = id.genitemid "
 						+ "INNER JOIN genericitemproperties AS gp ON gp.gitpid = vp.gitpid "
 						+ "INNER JOIN vendorprofile AS vdr ON id.vdrid = vdr.vdrid");
-
 		List<String> conditions = new ArrayList<>();
 		List<Object> parameters = new ArrayList<>();
 
@@ -118,7 +117,7 @@ public class VendorInvoiceInfoDao extends BaseDAO {
 		ResultSet rs = null;
 		List<InvoiceSerialNoBean> baseClasses = new ArrayList<>();
 		StringBuilder sqlBuilder = new StringBuilder("SELECT id.invid,id.qureid,id.genitemid,id.vdrid,id.invfaid,"
-				+ "id.username,id.description,id.status,id.createdat," + "gi.genitem,gi.photo,vdr.businessname,"
+				+ "id.username,id.description,id.status,id.createdat,gi.genitem,gi.photo,vdr.businessname,"
 				+ "GROUP_CONCAT(DISTINCT CONCAT(gp.propertyname, ': ', vp.propvalue) "
 				+ "ORDER BY gp.propertyname SEPARATOR ', ') AS item_properties," + "GROUP_CONCAT(DISTINCT isn.serialno "
 				+ "ORDER BY isn.serialno SEPARATOR ', ') AS serial_numbers " + "FROM invoicedetails AS id "
@@ -201,31 +200,19 @@ public class VendorInvoiceInfoDao extends BaseDAO {
 
 		PreparedStatement ps = null;
 		ResultSet rs = null;
-
 		List<InvoiceSerialNoBean> baseClasses = new ArrayList<>();
-
 		StringBuilder sqlBuilder = new StringBuilder("SELECT " + "id.invid, " + "id.qureid, " + "id.genitemid, "
 				+ "id.vdrid, " + "id.invfaid, " + "id.username, " + "id.description, " + "id.status, "
 				+ "id.createdat, "
-
 				+ "gi.genitem, " + "gi.photo, " + "vdr.businessname, "
-
 				+ "gp.propertyname, " + "vp.invitpropid, " + "vp.gitpid, " + "vp.qupripid, " + "vp.propvalue, "
-
 				+ "GROUP_CONCAT(DISTINCT isn.serialno " + "ORDER BY isn.serialno SEPARATOR ', ') AS serial_numbers "
-
 				+ "FROM invoicedetails AS id "
-
 				+ "INNER JOIN vdrinvitemproperties AS vp " + "ON vp.invid = id.invid "
-
 				+ "INNER JOIN genericitem AS gi " + "ON gi.genitemid = id.genitemid "
-
 				+ "INNER JOIN genericitemproperties AS gp " + "ON gp.gitpid = vp.gitpid "
-
 				+ "INNER JOIN vendorprofile AS vdr " + "ON vdr.vdrid = id.vdrid "
-
 				+ "INNER JOIN invitemspecserialnos AS isn " + "ON isn.invitpropid = vp.invitpropid "
-
 		);
 
 		List<String> conditions = new ArrayList<>();

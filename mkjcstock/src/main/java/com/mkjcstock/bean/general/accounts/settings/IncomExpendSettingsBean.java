@@ -49,6 +49,11 @@ public class IncomExpendSettingsBean
 	private String itspecinvid;
 	private String itmpropmdlimgid;
 	private String itemcode;
+	private String blockname;
+	private String floornumber;
+	private String roomnumber;
+	private String romid;
+	private String purposeofroom;
 			
 	public String getVehicletype() {
 		return vehicletype;
@@ -332,5 +337,34 @@ public class IncomExpendSettingsBean
 	public void setItemcode(String itemcode) {
 		this.itemcode = itemcode;
 	}
-	
+	public String getBlockname() {
+		return blockname;
+	}
+	public void setBlockname(String blockname) {
+		this.blockname = blockname;
+	}
+	public String getFloornumber() {
+		return floornumber;
+	}
+	public void setFloornumber(String floornumber) {
+		this.floornumber = floornumber;
+	}
+	public String getRoomnumber() {
+		return roomnumber;
+	}
+	public void setRoomnumber(String roomnumber) {
+		this.roomnumber = roomnumber;
+	}
+	public String getRomid() {
+		return romid;
+	}
+	public void setRomid(String romid) {
+		this.romid = romid;
+	}
+	public String getPurposeofroom() {
+		return purposeofroom;
+	}
+	public void setPurposeofroom(String purposeofroom) {
+		this.purposeofroom = purposeofroom;
+	}
 }

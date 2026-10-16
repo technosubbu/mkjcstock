@@ -332,7 +332,6 @@ public class QualityCheckDao extends BaseDAO {
 					bean.setGstpercentage(rs.getString("gstpercentage"));
 					// Vendor invoice information
 					bean.setInvdate(rs.getString("invdate"));
-
 					bean.setInvoiceno(rs.getString("invno"));
 					bean.setInvgrdqty(rs.getString("invqty"));
 					bean.setInvgrdtotal(rs.getString("grandtotamt"));
@@ -341,7 +340,6 @@ public class QualityCheckDao extends BaseDAO {
 					bean.setInvitpropid(rs.getString("invitpropid"));
 					bean.setItempropertyname(rs.getString("propertyname"));
 					bean.setPropvalue(rs.getString("propvalue"));
-
 					results.add(bean);
 				}
 			}
@@ -1176,16 +1174,13 @@ public class QualityCheckDao extends BaseDAO {
 	            currentBb.setUsername(rs.getString("qc_username"));
 	            currentBb.setStatus(rs.getString("qc_status"));
 	            currentBb.setCreatedat(rs.getString("qc_createdat"));
-
 	            currentBb.setItemname(rs.getString("genitem"));
 	            currentBb.setItemphoto(rs.getString("photo"));
 	            currentBb.setBusinessname(rs.getString("businessname"));
 	            currentBb.setVendorgstno(rs.getString("gstno"));
 	            currentBb.setVendorcontactperson(rs.getString("contactperson"));
-
 	            currentBb.setInvoiceno(rs.getString("invoiceno"));
 	            currentBb.setMkjcinvoiceno(rs.getString("mkjcinvoiceno"));
-
 	            currentBb.setInvdate(rs.getString("invdate"));
 	            if (currentBb.getInvdate() != null) {
 	                currentBb.setInvdate(
@@ -1193,12 +1188,10 @@ public class QualityCheckDao extends BaseDAO {
 	                );
 	                currentBb.setInvoicedate(currentBb.getInvdate());
 	            }
-
 	            currentBb.setQuotationno(rs.getString("quotationno"));
 	            currentBb.setQuotationdate(rs.getString("quotationdate"));
 	            currentBb.setAcademicyear(rs.getString("academicyear"));
 	            currentBb.setDepartmenttype(rs.getString("departmentname"));
-
 	            currentBb.setInvgrdqty(rs.getString("invqty"));
 	            currentBb.setInvgrdtotal(rs.getString("grandtotamt"));
 	            currentBb.setInvrate(rs.getString("rate"));
@@ -1210,16 +1203,13 @@ public class QualityCheckDao extends BaseDAO {
 	            currentBb.setTotalamount(rs.getString("totalamount"));
 	            currentBb.setGstrate(rs.getString("gstrate"));
 	            currentBb.setGstpercentage(rs.getString("gstpercentage"));
-
 	            currentBb.setPropertyname(rs.getString("propertyname"));
 	            currentBb.setPropvalue(rs.getString("propvalue"));
 	            currentBb.setItemproperties(rs.getString("item_properties"));
-
 	            currentBb.setQcdescription(rs.getString("qc_description"));
 	            currentBb.setDefectproduct(rs.getString("qc_dfctprodcnt"));
 	            currentBb.setSerialno(rs.getString("serialno"));
 	            currentBb.setGenericitemname(rs.getString("genitem"));
-
 	            baseClasses.add(currentBb);
 	        }
 	    } catch (SQLException e) {
@@ -1346,43 +1336,42 @@ public class QualityCheckDao extends BaseDAO {
 		    	}
 			}
 	
-	//This below table generic item specification details menstion on the details here
-	
-	public boolean isGenItemSpecDefectFileExists(Connection con, QualityCheckingBean bb) throws SQLException {
-	    String sql =
+		//This below table generic item specification details menstion on the details here
+		public boolean isGenItemSpecDefectFileExists(Connection con, QualityCheckingBean bb) throws SQLException {
+			String sql =
 	            "SELECT 1 " +
 	            "FROM qualitycheckspecserino " +
 	            "WHERE qcspseid = ? " +
 	            "AND filename IS NOT NULL " +
 	            "AND filename <> '' " +
 	            "LIMIT 1";
-	    try (PreparedStatement ps = con.prepareStatement(sql)) {
-	        ps.setString(1, bb.getQcspseid());
-	        try (ResultSet rs = ps.executeQuery()) {
-	            return rs.next();
-	        }
-	    }
-	}
+			try (PreparedStatement ps = con.prepareStatement(sql)) {
+				ps.setString(1, bb.getQcspseid());
+				try (ResultSet rs = ps.executeQuery()) {
+					return rs.next();
+	        		}
+	    		}
+			}
 	
-	public QualityCheckingBean createGenItmSpecDefectFileAttachment(
+		public QualityCheckingBean createGenItmSpecDefectFileAttachment(
 	        Connection con, QualityCheckingBean bb) throws SQLException {
-	    String sql = "UPDATE qualitycheckspecserino SET filename = ? WHERE qcspseid = ?";
-	    try (PreparedStatement ps = con.prepareStatement(sql)) {
+			String sql = "UPDATE qualitycheckspecserino SET filename = ? WHERE qcspseid = ?";
+			try (PreparedStatement ps = con.prepareStatement(sql)) {
 	        ps.setString(1, bb.getFilename());
 	        ps.setString(2, bb.getQcspseid());
 	        int rows = ps.executeUpdate();
 	        return rows > 0 ? bb : null;
-	    }
-	}
+	    	}
+		}
 	
-	public boolean deleteSpecDefectRecordFilename(Connection con, String qcspseid)
+		public boolean deleteSpecDefectRecordFilename(Connection con, String qcspseid)
 	        throws SQLException {
-	    String sql = "UPDATE qualitycheckspecserino SET filename = NULL WHERE qcspseid = ?";
-	    try (PreparedStatement ps = con.prepareStatement(sql)) {
+			String sql = "UPDATE qualitycheckspecserino SET filename = NULL WHERE qcspseid = ?";
+			try (PreparedStatement ps = con.prepareStatement(sql)) {
 	        ps.setString(1, qcspseid);
 	        return ps.executeUpdate() > 0;
-	    }
-	}
+			}
+		}
 			
 	/*
 	 * private String getSerialNoByInvsnid(Connection con, String invsnid) { if
@@ -1401,16 +1390,13 @@ public class QualityCheckDao extends BaseDAO {
 	
 	public String getGenItemDefectFilename(Connection con, String qcid)
 	        throws SQLException {
-
-	    String sql = "SELECT filename FROM qualitychecking WHERE qcid = ?";
-
+	    String sql = "select filename from qualitychecking where qcid = ?";
 	    try (PreparedStatement ps = con.prepareStatement(sql)) {
 	        ps.setString(1, qcid);
-
 	        try (ResultSet rs = ps.executeQuery()) {
 	            if (!rs.next()) {
 	                throw new SQLException("Quality-check record not found.");
-	            }
+	            	}
 	            return rs.getString("filename");
 	        }
 	    }
@@ -1418,9 +1404,7 @@ public class QualityCheckDao extends BaseDAO {
 	
 	public boolean updateGenItemDefectFile(
 	        Connection con, QualityCheckingBean bean) throws SQLException {
-
-	    String sql = "UPDATE qualitychecking SET filename = ? WHERE qcid = ?";
-
+	    String sql = "update qualitychecking set filename = ? where qcid = ?";
 	    try (PreparedStatement ps = con.prepareStatement(sql)) {
 	        ps.setString(1, bean.getFilename());
 	        ps.setString(2, bean.getQcid());
@@ -1428,6 +1412,53 @@ public class QualityCheckDao extends BaseDAO {
 	    }
 	}
 	
+	public String getGenItemDefectSrlNoFilename(Connection con, String qcseid)
+	        throws SQLException {
+	    String sql = "select filename from qualitycheckserino where qcseid = ?";
+	    try (PreparedStatement ps = con.prepareStatement(sql)) {
+	        ps.setString(1, qcseid);
+	        try (ResultSet rs = ps.executeQuery()) {
+	            if (!rs.next()) {
+	                throw new SQLException("Quality-check Serial Number file attachment record not found.");
+	            	}
+	            return rs.getString("filename");
+	        }
+	    }
+	}
+	
+	public boolean updateGenItemDefectSrlNoFile(Connection con, QualityCheckingBean bean) throws SQLException {
+	    String sql = "update qualitycheckserino set filename = ? where qcseid = ?";
+	    try (PreparedStatement ps = con.prepareStatement(sql)) {
+	        ps.setString(1, bean.getFilename());
+	        ps.setString(2, bean.getQcseid());
+	        return ps.executeUpdate() == 1;
+	    }
+	}
+	
+	//specification serial no wise document upload
+	public String getGenItemDefectSpecSrlNoFilename(Connection con, String qcspseid)
+	        throws SQLException {
+	    String sql = "select filename from qualitycheckspecserino where qcspseid = ?";
+	    try (PreparedStatement ps = con.prepareStatement(sql)) {
+	        ps.setString(1, qcspseid);
+	        try (ResultSet rs = ps.executeQuery()) {
+	            if (!rs.next()) {
+	                throw new SQLException("Quality-check Serial Number file attachment record not found.");
+	            	}
+	            return rs.getString("filename");
+	        }
+	    }
+	}
+	
+	public boolean updateGenItemDefectSpecSrlNoFile(Connection con, QualityCheckingBean bean) throws SQLException {
+	    String sql = "update qualitycheckspecserino set filename = ? where qcspseid = ?";
+	    try (PreparedStatement ps = con.prepareStatement(sql)) {
+	        ps.setString(1, bean.getFilename());
+	        ps.setString(2, bean.getQcspseid());
+	        return ps.executeUpdate() == 1;
+	    }
+	}
+		
 	private void addCondition(List<String> conditions, List<String> parameters, String column, String value) {
 		if (value != null && !value.trim().isEmpty()) {
 			conditions.add(column + " = ?");

@@ -88,6 +88,10 @@ private String startdate;
 private String enddate;
 private String mkjcinvoiceno;
 private String itemproperties;
+private String roomid;
+private String allottedqty;
+private String datevalue;
+private String roomnumber;
 
 public String getQuotationdate() {
 	return quotationdate;
@@ -605,5 +609,28 @@ public String getItemproperties() {
 public void setItemproperties(String itemproperties) {
 	this.itemproperties = itemproperties;
 }
-
+public String getRoomid() {
+	return roomid;
+}
+public void setRoomid(String roomid) {
+	this.roomid = roomid;
+}
+public String getAllottedqty() {
+	return allottedqty;
+}
+public void setAllottedqty(String allottedqty) {
+	this.allottedqty = allottedqty;
+}
+public String getDatevalue() {
+	return datevalue;
+}
+public void setDatevalue(String datevalue) {
+	this.datevalue = datevalue;
+}
+public String getRoomnumber() {
+	return roomnumber;
+}
+public void setRoomnumber(String roomnumber) {
+	this.roomnumber = roomnumber;
+}
 }

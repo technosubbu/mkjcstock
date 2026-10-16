@@ -438,6 +438,8 @@ public class IncExpenSettngsService {
 			db.closeConnection(con);
 		}
 	}
+	
+	
 
 	public IncomExpendSettingsBean createGenItmMdlImg(
 	        IncomExpendSettingsBean bb) throws Exception {
@@ -1547,5 +1549,20 @@ public class IncExpenSettngsService {
 	        }
 	    }
 	}
-	
+	public List<IncomExpendSettingsBean> getQuoteRoomDetails(IncomExpendSettingsBean bb) {
+		Connection con = null;
+		try {
+			con = db.getconnection();
+			TransactionManager.begin(con);
+			List<IncomExpendSettingsBean> list = oDao.getQuoteRoomDetails(con, bb);
+			TransactionManager.commit(con);
+			return list;
+		} catch (Exception e) {
+			TransactionManager.rollback(con);
+			return null;
+		} finally {
+			TransactionManager.end(con);
+			db.closeConnection(con);
+		}
+	}	
 }

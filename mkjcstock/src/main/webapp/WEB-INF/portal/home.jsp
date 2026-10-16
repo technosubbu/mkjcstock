@@ -622,20 +622,38 @@ rotate(
                 <p>REPORT</p>
             </a>
         </li>
-        
-        <!-- <li class="nav-item" id="mkjclibrary">
-        <a href="#" class="nav-link"> 
-        <i class="far fa-circle nav-icon"></i>
-		<p>MKJC LIBRARY</p>
-		</a>
-		</li> -->
-        
+                      
     </ul>
 </li>
 
 <li class="nav-item">
     <a href="#" class="nav-link"
-       style="background: #5b8c84; font-weight: bold; color: white;">
+       style="background:#5b8c84;font-weight:bold;color:white;">
+        <i class="fas fa-tachometer-alt nav-icon"></i>
+        <p>
+           ALLOCATION OF ROOMS FOR ITEMS<i class="right fas fa-angle-left"></i>
+        </p>
+    </a>
+
+    <ul class="nav nav-treeview">
+        <li class="nav-item" id="alotitemtoroom">
+            <a href="#" class="nav-link">
+                <i class="far fa-circle nav-icon"></i>
+                <p>ALLOCATION</p>
+            </a>
+        </li>
+        <li class="nav-item" id="reportqc">
+            <a href="#" class="nav-link">
+                <i class="far fa-circle nav-icon"></i>
+                <p>REPORT</p>
+            </a>
+        </li>
+    </ul>
+</li>
+
+<li class="nav-item">
+    <a href="#" class="nav-link"
+       style="background: #1e3934; font-weight: bold; color: white;">
         <i class="fas fa-tachometer-alt nav-icon"></i>
         <p>
             CALENDAR <i class="right fas fa-angle-left"></i>
@@ -676,7 +694,7 @@ rotate(
 
 <li class="nav-item">
     <a href="#" class="nav-link"
-       style="background: #1e3934; font-weight: bold; color: white;">
+       style="background: #5b8c84; font-weight: bold; color: white;">
         <i class="fas fa-tachometer-alt nav-icon"></i>
         <p>
             MKJC MAP <i class="right fas fa-angle-left"></i>

@@ -441,6 +441,8 @@ public class IncomdExpenSettings extends BaseDAO {
 		return deletionSuccessful;
 	}
 
+	
+
 	public List<IncomExpendSettingsBean> getVdrInvoiceDetails(Connection con, IncomExpendSettingsBean bb) {
 		PreparedStatement ps = null;
 		ResultSet rs = null;
@@ -504,7 +506,7 @@ public class IncomdExpenSettings extends BaseDAO {
 		}
 		return baseClasses;
 	}
-
+	
 	public IncomExpendSettingsBean getGenItemModelImageDetails(
 	        Connection con, IncomExpendSettingsBean bb) throws SQLException {
 
@@ -1730,5 +1732,46 @@ public List<IncomExpendSettingsBean> getGenItemSpecModelImagesList(Connection co
 	        close(ps);
 	    }
 	}
-	
+	public List<IncomExpendSettingsBean> getQuoteRoomDetails(Connection con, IncomExpendSettingsBean bb) {
+		PreparedStatement ps = null;
+		ResultSet rs = null;
+		List<IncomExpendSettingsBean> baseClasses = new ArrayList<>();
+		StringBuilder sqlBuilder = new StringBuilder("SELECT bl.blockname,fl.floorname,rl.roomnumber,"
+				+ "ql.romid,pr.roompurpose from quotationregister ql inner join purposeofroom pr on pr.rpid=ql.rpid "
+				+ "inner join room rl ON ql.romid = rl.romid inner join floor fl ON fl.floid = rl.floid "
+				+ "inner join block bl on bl.bloid=rl.bloid");
+		List<String> conditions = new ArrayList<>();
+		List<Object> parameters = new ArrayList<>();
+		if (bb != null) {
+			if (CommonUtils.hasValue(bb.getQureid())) {
+				conditions.add("ql.qureid = ?");
+				parameters.add(bb.getQureid());
+			}
+		}
+		if (!conditions.isEmpty()) {
+			sqlBuilder.append(" where ").append(String.join(" and ", conditions));
+		}
+		try {
+			ps = con.prepareStatement(sqlBuilder.toString());
+			for (int i = 0; i < parameters.size(); i++) {
+				ps.setObject(i + 1, parameters.get(i));
+			}
+			rs = ps.executeQuery();
+			while (rs.next()) {
+				IncomExpendSettingsBean currentBb = new IncomExpendSettingsBean();
+				currentBb.setBlockname(JdbcUtils.getString(rs, "bl.blockname"));
+				currentBb.setFloornumber(JdbcUtils.getString(rs, "fl.floorname"));
+				currentBb.setRoomnumber(JdbcUtils.getString(rs, "rl.roomnumber"));
+				currentBb.setRomid(JdbcUtils.getString(rs, "ql.romid"));
+				currentBb.setPurposeofroom(JdbcUtils.getString(rs, "pr.roompurpose"));
+				baseClasses.add(currentBb);
+			}
+		} catch (SQLException e) {
+			log.error("Error retrieving block wise room Details: " + e.getMessage());
+		} finally {
+			close(rs);
+			close(ps);
+		}
+		return baseClasses;
+	}	
 }

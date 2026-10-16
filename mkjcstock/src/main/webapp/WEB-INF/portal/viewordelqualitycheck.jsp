@@ -451,6 +451,10 @@ table {
 					<input type="hidden" id="hiddenqcid" name="hiddenqcid" value="">
 					<div class="row">
 						<div class="col-2">
+						<button type="button" class="viewattchfile-pdf-btn" id="viewInvoicePdf"
+							data-value="">VIEW FILE</button>
+						</div>
+						<div class="col-2">
 							<div class="form-group">
 								<button type="button" title="Mark as Defect"
 									class="btn btn-sm btn-info" onclick="updateitemqltycheck()">
@@ -458,6 +462,7 @@ table {
 								</button>
 							</div>
 						</div>
+											
 						<div class="col-2">
 							<div class="form-group">
 								<button type="button" title="Delete the defected item details"
@@ -467,7 +472,7 @@ table {
 								</button>
 							</div>
 						</div>
-						<div class="col-3">
+						<div class="col-2">
 							<div class="form-group">
 								<label for="qattachment">Attachment (PDF Only)<span>**</span></label>
 								<div class="input-group">
@@ -477,19 +482,17 @@ table {
 							</div>
 						</div>
 						<div class="col-2">
-								<button type="button" title="Upload the PDF file"
-									class="btn btn-sm btn-success"
-									onclick="uplodqltychkimg()">
-									<i class="fas fa-edit"></i>&nbsp; Upload
-								</button>
+							<button type="button" title="Upload the PDF file"
+								class="btn btn-sm btn-success" onclick="uplodqltychkimg()">
+								<i class="fas fa-cloud-upload-alt"></i>&nbsp; Upload
+							</button>
 						</div>
-						
-						<div class="col-3">
-								<button type="button" title="Change the PDF file"
-									class="btn btn-sm btn-info"
-									onclick="changeqltychkimg()">
-									<i class="fas fa-edit"></i>&nbsp; Change the attachment
-								</button>
+
+						<div class="col-2">
+							<button type="button" title="Change the PDF file"
+								class="btn btn-sm btn-info" onclick="changeqltychkimg()">
+								<i class="fas fa-edit"></i>&nbsp; Change Attachment
+							</button>
 						</div>
 					</div>
 				</div>
@@ -655,11 +658,12 @@ table {
 									style="position: sticky; top: 0; z-index: 2;">
 									<tr>
 										<th style="width: 10%">Si. Nos.</th>
-										<th style="width: 50%">Serial no.</th>
-										<th style="width: 40%">Action</th>
+										<th style="width: 40%">Serial no.</th>
+										<th style="width: 50%">Action</th>
 									</tr>
 								</thead>
-								<tbody id="genItemSrlNo"> <!-- pending for file upload -->
+								<tbody id="genItemSrlNo">
+									<!-- pending for file upload -->
 									<tr>
 										<td colspan="3" class="text-center text-muted p-3">
 											Select an item to view Serial Nos.</td>
@@ -742,7 +746,7 @@ table {
 			<div class="form-group">
 				<label class="font-weight-bold"><i>Item Specifications
 						Serial Nos.</i></label>
-					<div class="card card-outline card-info mb-0">
+				<div class="card card-outline card-info mb-0">
 					<div class="card-header">
 						<div class="form-group">
 							<label for="upgenitemedit">Generic Item Specification</label> <select
@@ -776,6 +780,33 @@ table {
 							</table>
 						</div>
 					</div>
+
+
+
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div class="modal fade" id="pdfModal" tabindex="-1" role="dialog">
+		<div class="modal-dialog modal-xl" role="document">
+			<div class="modal-content">
+
+				<div class="modal-header">
+					<h5 class="modal-title">File Attachment</h5>
+					<button type="button" class="close" data-dismiss="modal">
+						<span>&times;</span>
+					</button>
+				</div>
+
+				<div class="modal-body">
+					<iframe id="pdfFrame"
+						style="width: 100%; height: 600px; border: none;"> </iframe>
+				</div>
+
+				<div class="modal-footer">
+					<button type="button" class="btn btn-secondary"
+						data-dismiss="modal">Close</button>
 				</div>
 			</div>
 		</div>

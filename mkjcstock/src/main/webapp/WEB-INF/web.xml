@@ -2933,4 +2933,92 @@
     	<url-pattern>/portal/AddGenItemQCSrlNoAttachUpload</url-pattern>
   	</servlet-mapping>
   	
+  	<servlet>
+    	<description></description>
+    	<display-name>UpdateGenItemQCAttachUpload</display-name>
+    	<servlet-name>UpdateGenItemQCAttachUpload</servlet-name>
+    	<servlet-class>com.mkjcstock.controller.qualitycheck.UpdateGenItemQCAttachUpload</servlet-class>
+ 	</servlet>
+  	<servlet-mapping>
+    	<servlet-name>UpdateGenItemQCAttachUpload</servlet-name>
+    	<url-pattern>/portal/UpdateGenItemQCAttachUpload</url-pattern>
+  	</servlet-mapping>
+  	
+  	<servlet>
+    	<description></description>
+    	<display-name>UpdateGenItemQCSrlNoAttachUpload</display-name>
+    	<servlet-name>UpdateGenItemQCSrlNoAttachUpload</servlet-name>
+    	<servlet-class>com.mkjcstock.controller.qualitycheck.UpdateGenItemQCSrlNoAttachUpload</servlet-class>
+ 	</servlet>
+  	<servlet-mapping>
+    	<servlet-name>UpdateGenItemQCSrlNoAttachUpload</servlet-name>
+    	<url-pattern>/portal/UpdateGenItemQCSrlNoAttachUpload</url-pattern>
+  	</servlet-mapping>
+  	
+  	<servlet>
+    	<description></description>
+    	<display-name>UpdateGenItemQCSpecAttachUpload</display-name>
+    	<servlet-name>UpdateGenItemQCSpecAttachUpload</servlet-name>
+    	<servlet-class>com.mkjcstock.controller.qualitycheck.UpdateGenItemQCSpecAttachUpload</servlet-class>
+ 	</servlet>
+  	<servlet-mapping>
+    	<servlet-name>UpdateGenItemQCSpecAttachUpload</servlet-name>
+    	<url-pattern>/portal/UpdateGenItemQCSpecAttachUpload</url-pattern>
+  	</servlet-mapping>
+  	  	
+  	<servlet>
+    	<description></description>
+    	<display-name>QualityCheckFileDelivery</display-name>
+    	<servlet-name>QualityCheckFileDelivery</servlet-name>
+    	<servlet-class>com.mkjcstock.export.download.qualitycheck.QualityCheckFileDelivery</servlet-class>
+ 	</servlet>
+  	<servlet-mapping>
+    	<servlet-name>QualityCheckFileDelivery</servlet-name>
+    	<url-pattern>/portal/QualityCheckFileDelivery</url-pattern>
+  	</servlet-mapping>
+  	
+  	<servlet>
+    	<description></description>
+    	<display-name>QualityCheckFileSrlNoDelivery</display-name>
+    	<servlet-name>QualityCheckFileSrlNoDelivery</servlet-name>
+    	<servlet-class>com.mkjcstock.export.download.qualitycheck.QualityCheckFileSrlNoDelivery</servlet-class>
+ 	</servlet>
+  	<servlet-mapping>
+    	<servlet-name>QualityCheckFileSrlNoDelivery</servlet-name>
+    	<url-pattern>/portal/QualityCheckFileSrlNoDelivery</url-pattern>
+  	</servlet-mapping>
+  	
+  	<servlet>
+    	<description></description>
+    	<display-name>QualityCheckFileSpecSrlNoDelivery</display-name>
+    	<servlet-name>QualityCheckFileSpecSrlNoDelivery</servlet-name>
+    	<servlet-class>com.mkjcstock.export.download.qualitycheck.QualityCheckFileSpecSrlNoDelivery</servlet-class>
+ 	</servlet>
+  	<servlet-mapping>
+    	<servlet-name>QualityCheckFileSpecSrlNoDelivery</servlet-name>
+    	<url-pattern>/portal/QualityCheckFileSpecSrlNoDelivery</url-pattern>
+  	</servlet-mapping>
+  	
+  	<servlet>
+    	<description></description>
+    	<display-name>GetVdrBlockRoomDetails</display-name>
+    	<servlet-name>GetVdrBlockRoomDetails</servlet-name>
+    	<servlet-class>com.mkjcstock.controller.general.invoice.invexpense.GetVdrBlockRoomDetails</servlet-class>
+ 	</servlet>
+  	<servlet-mapping>
+    	<servlet-name>GetVdrBlockRoomDetails</servlet-name>
+    	<url-pattern>/portal/GetVdrBlockRoomDetails</url-pattern>
+  	</servlet-mapping>
+  	
+  	<servlet>
+    	<description></description>
+    	<display-name>AddRoomAllocation</display-name>
+    	<servlet-name>AddRoomAllocation</servlet-name>
+    	<servlet-class>com.mkjcstock.controller.roomallocation.AddRoomAllocation</servlet-class>
+ 	</servlet>
+  	<servlet-mapping>
+    	<servlet-name>AddRoomAllocation</servlet-name>
+    	<url-pattern>/portal/AddRoomAllocation</url-pattern>
+  	</servlet-mapping>
+  	
 </web-app>

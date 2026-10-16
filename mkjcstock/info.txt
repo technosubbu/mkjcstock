@@ -111,7 +111,7 @@ status varchar(100),foreign key(genitemid) references genericitem(genitemid));
 
 create table invoicedetails(invid bigint(10)primary key auto_increment not null, acadid int(3),
 depid int(3), qureid int(3),genitemid int(8),vdrid int(8),invfaid int(8),gstid int(8),igst double(19,2),
-rate double(19,2),hsnid int(8),quantity double(19,2),unit varchar(30),discount double(19,2),
+rate double(19,2),hsnid int(8),quantity double(19,2),remqty double(19,2),unit varchar(30),discount double(19,2),
 totalamount double(19,2),gstrate double(19,2),username varchar(100),description varchar(300),
 status varchar(30),createdat datetime,foreign key(acadid) references academicyear(acadid),
 foreign key(genitemid) references genericitem(genitemid),foreign key(depid) references departmenttype(depid),
@@ -191,11 +191,11 @@ foreign key(invid) references invoicedetails(invid),foreign key(qupripid) refere
 foreign key(invitpropid) references vdrinvitemproperties(invitpropid),
 foreign key(itspecinvid) references itemspecinvoicedetails(itspecinvid));
 
-create table scheduletype(schid int(3)primary key auto_increment,
+create table scheduletype(schid int(3)primary key auto_increment not null,
 typename varchar(300),description varchar(300),status varchar(30),
 createdat datetime);
 
-CREATE TABLE schedule_events (event_id INT(11) PRIMARY KEY AUTO_INCREMENT,schid INT(3),title VARCHAR(255),place varchar(250),
+CREATE TABLE schedule_events (event_id INT(11) PRIMARY KEY AUTO_INCREMENT not null,schid INT(3),title VARCHAR(255),place varchar(250),
 targetaudi varchar(255),startdate DATE,enddate date,starttime TIME,endtime TIME,description varchar(255),
 status VARCHAR(30),username varchar(100),createdat DATETIME,
 FOREIGN KEY (schid) REFERENCES scheduletype(schid) ON DELETE CASCADE);
@@ -207,17 +207,17 @@ createdat datetime,foreign key(acadid) references academicyear(acadid),foreign k
 foreign key(floid) references floor(floid), foreign key(rpid) references purposeofroom(rpid),
 foreign key(romid) references room(romid));
 
-create table spacesorareas(spaceid int primary key auto_increment,type varchar(300),description varchar(300),
+create table spacesorareas(spaceid int primary key auto_increment not null,type varchar(300),description varchar(300),
 status varchar(30),username varchar(100),createdat datetime);
 
-CREATE TABLE roomlayout(layoutid INT PRIMARY KEY AUTO_INCREMENT,romid INT NOT NULL,
+CREATE TABLE roomlayout(layoutid INT PRIMARY KEY AUTO_INCREMENT not null,romid INT NOT NULL,
 shapetype VARCHAR(20) NOT NULL,posx DECIMAL(10,2) DEFAULT 0,posy DECIMAL(10,2) DEFAULT 0,
 width DECIMAL(10,2) DEFAULT 0,height DECIMAL(10,2) DEFAULT 0,rotation DECIMAL(10,2) DEFAULT 0,
 points TEXT,fillcolor VARCHAR(20),strokecolor VARCHAR(20),labelx DECIMAL(10,2) DEFAULT 0,
 labely DECIMAL(10,2) DEFAULT 0,zindex INT DEFAULT 1,status VARCHAR(20) DEFAULT 'active',
 FOREIGN KEY (romid) REFERENCES room(romid));
 
-CREATE TABLE floorelement (elementid INT PRIMARY KEY AUTO_INCREMENT,acadid int(3),bloid int,floid INT NOT NULL,
+CREATE TABLE floorelement (elementid INT PRIMARY KEY AUTO_INCREMENT not null,acadid int(3),bloid int,floid INT NOT NULL,
 romid INT NULL,spaceid int,elementname VARCHAR(300),
 shapetype VARCHAR(20) NOT NULL,posx DECIMAL(10,2) DEFAULT 0,posy DECIMAL(10,2) DEFAULT 0,
 width DECIMAL(10,2) DEFAULT 0,height DECIMAL(10,2) DEFAULT 0,rotation DECIMAL(10,2) DEFAULT 0,
@@ -228,13 +228,16 @@ foreign key (floid) REFERENCES floor(floid),FOREIGN KEY (romid) REFERENCES room(
 foreign key (spaceid) references spacesorareas(spaceid));
 
 //
-create table qualitychecking(qcid int primary key auto_increment, acadid int(3),depid int(3),qureid int(3),
+
+alter table invoicedetails add remqty double(19,2) after quantity;
+
+create table qualitychecking(qcid int primary key auto_increment not null, acadid int(3),depid int(3),qureid int(3),
 genitemid int(8),invid bigint(10),dfctprodcnt int(8),filename varchar(300),description varchar(300),
 status varchar(30),username varchar(100),createdat datetime,foreign key(acadid) references academicyear(acadid), 
 foreign key(depid) references departmenttype(depid),foreign key(qureid) references quotationregister(qureid),
 foreign key(genitemid) references genericitem(genitemid),foreign key(invid) references invoicedetails(invid));
 
-create table qualitycheckserino(qcseid int primary key auto_increment, acadid int(3),depid int(3),
+create table qualitycheckserino(qcseid int primary key auto_increment not null, acadid int(3),depid int(3),
 qureid int(3),genitemid int(8),invid bigint(10),invfaid int(8),invsnid bigint(10),dfctprodcnt int(8),
 filename varchar(300),description varchar(300),status varchar(30),username varchar(100),createdat datetime,
 foreign key(acadid) references academicyear(acadid),foreign key(depid) references departmenttype(depid),
@@ -242,13 +245,20 @@ foreign key(qureid) references quotationregister(qureid),foreign key(genitemid) 
 foreign key(invid) references invoicedetails(invid),foreign key(invfaid) references invfileattach(invfaid),
 foreign key(invsnid) references invitemserialnos(invsnid));
 
-create table qualitycheckspecserino(qcspseid int primary key auto_increment, acadid int(3),depid int(3),
+create table qualitycheckspecserino(qcspseid int primary key auto_increment not null, acadid int(3),depid int(3),
 qureid int(3),genitemid int(8),invid bigint(10),invfaid int(8),invpropsnid bigint(10),dfctprodcnt int(8),
 filename varchar(300),description varchar(300),status varchar(30),username varchar(100),createdat datetime,
 foreign key(acadid) references academicyear(acadid),foreign key(depid) references departmenttype(depid),
 foreign key(qureid) references quotationregister(qureid),foreign key(genitemid) references genericitem(genitemid),
 foreign key(invid) references invoicedetails(invid),foreign key(invfaid) references invfileattach(invfaid),
 foreign key(invpropsnid) references invitemspecserialnos(invpropsnid));
+
+create table itemroomallocation(grialid int(8) primary key auto_increment not null,acadid int(3),depid int(3),qureid int(3),
+genitemid int(8),invid bigint(10),romid int(3), allotedqty varchar(30),datevalue date,description varchar(300),status varchar(100),
+username varchar(100),createdat datetime,foreign key(acadid) references academicyear(acadid), 
+foreign key(depid) references departmenttype(depid),foreign key(qureid) references quotationregister(qureid),
+foreign key(genitemid) references genericitem(genitemid),foreign key(invid) references invoicedetails(invid),
+FOREIGN KEY(romid) REFERENCES room(romid));
 
 //
 Bus transport
@@ -387,3 +397,5 @@ TOILET
 STAIRCASE
 ENTRANCE
 WALL
+
+String fileName = System.currentTimeMillis() + extension;

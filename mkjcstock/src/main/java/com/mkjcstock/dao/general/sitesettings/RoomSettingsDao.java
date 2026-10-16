@@ -98,7 +98,6 @@ public class RoomSettingsDao {
 	        		+ "join floor as f on r.floid=f.floid join block as b on f.bloid=b.bloid");
 	        List<String> conditions = new ArrayList<>();
 	        List<Object> parameters = new ArrayList<>();
-
 	        if (bb != null) {
 	            if (bb.getBloid() != null && !bb.getBloid().isEmpty()) {
 	                conditions.add("r.bloid = ?");
@@ -137,19 +136,18 @@ public class RoomSettingsDao {
 	                parameters.add(bb.getRomid());
 	            }
 	        	}
-
 	        	if (!conditions.isEmpty()) {
 	        		sqlBuilder.append(" where ").append(String.join(" and ", conditions));
-	        		System.out.println("Final SQL: " + sqlBuilder.toString());
-	        		System.out.println("Parameters: " + parameters);
+					/*
+					 * System.out.println("Final SQL: " + sqlBuilder.toString());
+					 * System.out.println("Parameters: " + parameters);
+					 */
 	        	}
-
 	        try (Connection cn = new DBConnection().getconnection();
 	             PreparedStatement s = cn.prepareStatement(sqlBuilder.toString())) {
-
 	            for (int i = 0; i < parameters.size(); i++) {
 	                s.setObject(i + 1, parameters.get(i));
-	            }
+	                }
 	            try (ResultSet rs = s.executeQuery()) {
 	                while (rs.next()) {
 	                	RoomSettingsBean currentBb = new RoomSettingsBean();
@@ -175,9 +173,8 @@ public class RoomSettingsDao {
 	        return baseClasses;
 	    	}
 		
-public List<RoomSettingsBean> getRoomNumberPurposelist(RoomSettingsBean bb) {
-			
-	        List<RoomSettingsBean> baseClasses = new ArrayList<>();
+		public List<RoomSettingsBean> getRoomNumberPurposelist(RoomSettingsBean bb) {
+			List<RoomSettingsBean> baseClasses = new ArrayList<>();
 	        StringBuilder sqlBuilder = new StringBuilder("select r.romid as roomid,r.bloid as bloid,r.roomnumber as roomnumber,"
 	        		+ "f.floid as floid,rp.roompurpose as purposeofroom,r.status as roomstatus,r.rpid as rpid,"
 	        		+ "b.blockname as blockname,f.floorname as floorname,f.floorcode as floorcode,"

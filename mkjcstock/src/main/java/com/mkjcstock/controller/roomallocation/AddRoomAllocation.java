@@ -21,13 +21,14 @@ import com.mkjcstock.service.roomallocation.RoomAllocationService;
 public class AddRoomAllocation extends HttpServlet {
 	private static final long serialVersionUID = 1L;
 	private static final Logger log = LogManager.getLogger(AddRoomAllocation.class);
-	private static final String JSP_PATH = "/WEB-INF/portal/applyqualitycheck.jsp";
+	private static final String JSP_PATH = "/WEB-INF/portal/allotitemtoroom.jsp";
+	String invfaid;
+	String invid;
 	@Override
 	protected void doPost(HttpServletRequest request, HttpServletResponse response)
 			throws ServletException, IOException {
 		RoomAllocationBean bean = new RoomAllocationBean();
 		RoomAllocationService service = new RoomAllocationService();
-		
 		RequestDispatcher dispatcher = request.getRequestDispatcher(JSP_PATH);
 		HttpSession session = request.getSession();
 		String username = session.getAttribute("username") instanceof String
@@ -43,6 +44,7 @@ public class AddRoomAllocation extends HttpServlet {
 			String datevalue=requiredParameter(request, "gdatevalue", "Select the proper invoice no.");
 			String defectproduct=requiredParameter(request, "gdefectproduct", "Enter the defect product count");
 			String description=requiredParameter(request, "gdescription", "Enter the description");
+			String status="active";
 			
 			bean.setAcadid(acadid);
 			bean.setDepid(depid);
@@ -54,14 +56,22 @@ public class AddRoomAllocation extends HttpServlet {
 			bean.setDefectproduct(defectproduct);
 			bean.setUsername(username);
 			bean.setDescription(description);
+			bean.setInvoiceno(ginvcno);
+			bean.setStatus(status);
 			
 			List<RoomAllocationBean> invidBean=service.getInvidDetails(bean);
-			
+			for (RoomAllocationBean item : invidBean) {
+			    invfaid=item.getInvfaid();
+			    invid=item.getInvid(); 
+			}
+			bean.setInvid(invid);
+			bean.setInvfaid(invfaid);
 			
 			RoomAllocationBean result = service.addRoomAllocationDetails(bean);
-			if (result == null) {
+			if (result == null){
 				session.setAttribute("errorMessage", "Room Allocation could not be saved.");
-				} else {
+				} 
+				else {
 				session.setAttribute("successMessage", "Room Allocation submitted successfully.");
 				}
 			} catch (IllegalArgumentException e) {
@@ -73,7 +83,8 @@ public class AddRoomAllocation extends HttpServlet {
 				}
 				dispatcher.forward(request, response);
 			}
-			private String requiredParameter(HttpServletRequest request, String name, String message) {
+			
+		private String requiredParameter(HttpServletRequest request, String name, String message) {
 					String value = request.getParameter(name);
 					if (value == null || value.trim().isEmpty()) {
 						throw new IllegalArgumentException(message);

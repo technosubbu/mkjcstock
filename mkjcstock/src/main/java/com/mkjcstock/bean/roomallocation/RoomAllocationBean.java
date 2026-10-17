@@ -92,6 +92,19 @@ private String roomid;
 private String allotedqty;
 private String datevalue;
 private String grialid;
+private String departmentname;
+private String remqty;
+private String roomnumber;
+private String roomstatus;
+private String roomdescription;
+private String bloid;
+private String blockname;
+private String blockalias;
+private String floid;
+private String floorname;
+private String flooralias;
+private String rpid;
+private String roompurpose;
 
 public String getQuotationdate() {
 	return quotationdate;
@@ -632,6 +645,84 @@ public String getGrialid() {
 }
 public void setGrialid(String grialid) {
 	this.grialid = grialid;
+}
+public String getDepartmentname() {
+	return departmentname;
+}
+public void setDepartmentname(String departmentname) {
+	this.departmentname = departmentname;
+}
+public String getRemqty() {
+	return remqty;
+}
+public void setRemqty(String remqty) {
+	this.remqty = remqty;
+}
+public String getRoomnumber() {
+	return roomnumber;
+}
+public void setRoomnumber(String roomnumber) {
+	this.roomnumber = roomnumber;
+}
+public String getRoomstatus() {
+	return roomstatus;
+}
+public void setRoomstatus(String roomstatus) {
+	this.roomstatus = roomstatus;
+}
+public String getRoomdescription() {
+	return roomdescription;
+}
+public void setRoomdescription(String roomdescription) {
+	this.roomdescription = roomdescription;
+}
+public String getBloid() {
+	return bloid;
+}
+public void setBloid(String bloid) {
+	this.bloid = bloid;
+}
+public String getBlockname() {
+	return blockname;
+}
+public void setBlockname(String blockname) {
+	this.blockname = blockname;
+}
+public String getBlockalias() {
+	return blockalias;
+}
+public void setBlockalias(String blockalias) {
+	this.blockalias = blockalias;
+}
+public String getFloid() {
+	return floid;
+}
+public void setFloid(String floid) {
+	this.floid = floid;
+}
+public String getFloorname() {
+	return floorname;
+}
+public void setFloorname(String floorname) {
+	this.floorname = floorname;
+}
+public String getFlooralias() {
+	return flooralias;
+}
+public void setFlooralias(String flooralias) {
+	this.flooralias = flooralias;
+}
+public String getRpid() {
+	return rpid;
+}
+public void setRpid(String rpid) {
+	this.rpid = rpid;
+}
+public String getRoompurpose() {
+	return roompurpose;
+}
+public void setRoompurpose(String roompurpose) {
+	this.roompurpose = roompurpose;
 }
 
 }

@@ -1,5 +1,6 @@
 package com.mkjcstock.dao.roomallocation;
 
+import java.math.BigDecimal;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -7,43 +8,81 @@ import java.sql.SQLException;
 import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.List;
-
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+
+import com.mkjcstock.bean.qualtychck.QualityCheckingBean;
 import com.mkjcstock.bean.roomallocation.RoomAllocationBean;
 import com.mkjcstock.dao.connection.basedao.BaseDAO;
+import com.mkjcstock.utility.date.dateconversion.DateConverter;
 
 public class RoomAllocationDao extends BaseDAO {
 	private static final Logger log = LogManager.getLogger(RoomAllocationDao.class);
-	public RoomAllocationBean addRoomAllocationDetails(Connection con, RoomAllocationBean bean) 
-			throws SQLException {
-		String sql = "insert into itemroomallocation(acadid,depid,qureid,genitemid,invid,romid,"
-				+ "allotedqty,datevalue,description,status,username,"
-				+ "createdat) values(?,?,?,?,?,?,?,?,?,?,?,now())";
-		try (PreparedStatement ps = con.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
-			ps.setString(1, bean.getAcadid());
-			ps.setString(2, bean.getDepid());
-			ps.setString(3, bean.getQureid());
-			ps.setString(4, bean.getGenitemid());
-			ps.setString(5, bean.getInvid());
-			ps.setString(6, bean.getRoomid());
-			ps.setString(7, bean.getAllotedqty());
-			ps.setString(8, bean.getDatevalue());
-			ps.setString(9, bean.getDescription());
-			ps.setString(10, bean.getStatus());
-			ps.setString(11, bean.getUsername());
-			if (ps.executeUpdate() == 0) {
-				return null;
+	/*
+	 * public RoomAllocationBean addRoomAllocationDetails(Connection con,
+	 * RoomAllocationBean bean) throws SQLException { String sql =
+	 * "insert into itemroomallocation(acadid,depid,qureid,genitemid,invid,romid," +
+	 * "allotedqty,datevalue,description,status,username," +
+	 * "createdat) values(?,?,?,?,?,?,?,?,?,?,?,now())"; try (PreparedStatement ps =
+	 * con.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) { ps.setString(1,
+	 * bean.getAcadid()); ps.setString(2, bean.getDepid()); ps.setString(3,
+	 * bean.getQureid()); ps.setString(4, bean.getGenitemid()); ps.setString(5,
+	 * bean.getInvid()); ps.setString(6, bean.getRoomid()); ps.setString(7,
+	 * bean.getAllotedqty()); ps.setString(8, bean.getDatevalue()); ps.setString(9,
+	 * bean.getDescription()); ps.setString(10, bean.getStatus()); ps.setString(11,
+	 * bean.getUsername()); if (ps.executeUpdate() == 0) { return null; } try
+	 * (ResultSet rs = ps.getGeneratedKeys()) { if (rs.next()) {
+	 * bean.setGrialid(rs.getString(1)); } } return bean; } catch (SQLException e) {
+	 * log.error("Error Inserting Room Allocation", e); throw e; } }
+	 */
+
+	public RoomAllocationBean addRoomAllocationDetails(Connection con, RoomAllocationBean bean) throws SQLException {
+		String updateSql = "UPDATE invoicedetails " + "SET remqty = COALESCE(remqty, quantity) - ? "
+				+ "WHERE invid = ? " + "AND COALESCE(remqty, quantity) >= ?";
+		String insertSql = "INSERT INTO itemroomallocation " + "(acadid, depid, qureid, genitemid, invid, romid, "
+				+ "allotedqty, datevalue, description, status, username, createdat) "
+				+ "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NOW())";
+		try {
+			BigDecimal qty = new BigDecimal(bean.getAllotedqty());
+			if (qty.signum() <= 0) {
+				throw new SQLException("Allocated quantity must be greater than zero");
 			}
-			try (ResultSet rs = ps.getGeneratedKeys()) {
-				if (rs.next()) {
-					bean.setGrialid(rs.getString(1));
+			try (PreparedStatement updatePs = con.prepareStatement(updateSql)) {
+				updatePs.setBigDecimal(1, qty);
+				updatePs.setString(2, bean.getInvid());
+				updatePs.setBigDecimal(3, qty);
+				if (updatePs.executeUpdate() != 1) {
+					throw new SQLException(
+							"Invoice detail not found or remaining quantity is insufficient. invid=" + bean.getInvid());
+				}
+			}
+			try (PreparedStatement insertPs = con.prepareStatement(insertSql, Statement.RETURN_GENERATED_KEYS)) {
+				insertPs.setString(1, bean.getAcadid());
+				insertPs.setString(2, bean.getDepid());
+				insertPs.setString(3, bean.getQureid());
+				insertPs.setString(4, bean.getGenitemid());
+				insertPs.setString(5, bean.getInvid());
+				insertPs.setString(6, bean.getRoomid());
+				insertPs.setBigDecimal(7, qty);
+				insertPs.setString(8, bean.getDatevalue());
+				insertPs.setString(9, bean.getDescription());
+				insertPs.setString(10, bean.getStatus());
+				insertPs.setString(11, bean.getUsername());
+				if (insertPs.executeUpdate() != 1) {
+					throw new SQLException("Room allocation insert failed");
+				}
+				try (ResultSet rs = insertPs.getGeneratedKeys()) {
+					if (rs.next()) {
+						bean.setGrialid(rs.getString(1));
+					}
 				}
 			}
 			return bean;
 		} catch (SQLException e) {
-			log.error("Error Inserting Room Allocation", e);
+			log.error("Error inserting room allocation or updating invoice details remqty", e);
 			throw e;
+		} catch (NumberFormatException e) {
+			throw new SQLException("Invalid allocated quantity: " + bean.getAllotedqty(), e);
 		}
 	}
 
@@ -120,6 +159,261 @@ public class RoomAllocationDao extends BaseDAO {
 				}
 		}
 		return baseClasses;
+	}
+
+	public List<RoomAllocationBean> getRoomAllocationDetails(Connection con, RoomAllocationBean bb) {
+
+		PreparedStatement ps = null;
+		ResultSet rs = null;
+		List<RoomAllocationBean> allocations = new ArrayList<>();
+		StringBuilder sql = new StringBuilder("SELECT " + "ira.grialid AS ira_grialid, "
+				+ "ip.itemproperties AS itemproperties, " + "ira.acadid AS ira_acadid, " + "ira.depid AS ira_depid, "
+				+ "ira.qureid AS ira_qureid, " + "ira.genitemid AS ira_genitemid, " + "ira.invid AS ira_invid, "
+				+ "ira.romid AS ira_romid, " + "ira.allotedqty AS ira_allotedqty, " + "ira.datevalue AS ira_datevalue, "
+				+ "ira.description AS ira_description, " + "ira.status AS ira_status, "
+				+ "ira.username AS ira_username, " + "ira.createdat AS ira_createdat, "
+				+ "img.itemcodes AS itemcodes, img.filenames AS filenames, "
+				+ "ay.academicyear AS academicyear, " + "dt.departmentname AS departmentname, "
+				+ "qr.quotationno AS quotationno, " + "gi.genitem AS genitem, " + "gi.photo AS photo, "
+				+ "id.vdrid AS vdrid, " + "id.rate AS rate, " + "id.igst AS igst, " + "id.hsnid AS hsnid, "
+				+ "id.quantity AS quantity, " + "id.unit AS unit, " + "id.discount AS discount, "
+				+ "id.totalamount AS totalamount, " + "id.gstrate AS gstrate, " + "id.gstid AS gstid, "
+				+ "vdr.businessname AS businessname, " + "r.roomnumber AS roomnumber, " + "r.status AS roomstatus, "
+				+ "r.description AS roomdescription, " + "b.bloid AS bloid, " + "b.blockname AS blockname, "
+				+ "b.alias AS blockalias, " + "f.floid AS floid, " + "f.floorname AS floorname, "
+				+ "f.alias AS flooralias, " + "rp.rpid AS rpid, " + "rp.roompurpose AS roompurpose "
+				+ "FROM itemroomallocation AS ira " + "LEFT JOIN academicyear AS ay ON ay.acadid = ira.acadid "
+				+ "LEFT JOIN departmenttype AS dt ON dt.depid = ira.depid "
+				+ "LEFT JOIN quotationregister AS qr ON qr.qureid = ira.qureid "
+				+ "LEFT JOIN genericitem AS gi ON gi.genitemid = ira.genitemid " + "LEFT JOIN invoicedetails AS id "
+				+ "ON id.invid = ira.invid " + "AND id.qureid = ira.qureid " + "AND id.genitemid = ira.genitemid "
+				+ "LEFT JOIN ( "
+				+ "    SELECT acadid, depid, qureid, genitemid, invid, "
+				+ "           GROUP_CONCAT(DISTINCT itemcode ORDER BY itmmdlimgid "
+				+ "               SEPARATOR ', ') AS itemcodes, "
+				+ "           GROUP_CONCAT(filename ORDER BY itmmdlimgid "
+				+ "               SEPARATOR ', ') AS filenames "
+				+ "    FROM genitemmodelimages "
+				+ "    GROUP BY acadid, depid, qureid, genitemid, invid "
+				+ ") AS img "
+				+ "ON img.acadid = ira.acadid "
+				+ "AND img.depid = ira.depid "
+				+ "AND img.qureid = ira.qureid "
+				+ "AND img.genitemid = ira.genitemid "
+				+ "AND img.invid = ira.invid "
+				
+				+ "LEFT JOIN ( " + "    SELECT vip.invid, vip.qureid, vip.genitemid, " + "           GROUP_CONCAT("
+				+ "               CONCAT(gip.propertyname, ': ', vip.propvalue) "
+				+ "               ORDER BY vip.gitpid SEPARATOR ', '" + "           ) AS itemproperties "
+				+ "    FROM vdrinvitemproperties AS vip " + "    LEFT JOIN genericitemproperties AS gip "
+				+ "        ON gip.gitpid = vip.gitpid " + "    GROUP BY vip.invid, vip.qureid, vip.genitemid "
+				+ ") AS ip " + "ON ip.invid = ira.invid " + "AND ip.qureid = ira.qureid "
+				+ "AND ip.genitemid = ira.genitemid " + "LEFT JOIN vendorprofile AS vdr ON vdr.vdrid = id.vdrid "
+				+ "LEFT JOIN room AS r ON r.romid = ira.romid " + "LEFT JOIN block AS b ON b.bloid = r.bloid "
+				+ "LEFT JOIN floor AS f ON f.floid = r.floid " + "LEFT JOIN purposeofroom AS rp ON rp.rpid = r.rpid ");
+
+		List<String> conditions = new ArrayList<>();
+		List<Object> parameters = new ArrayList<>();
+
+		if (bb != null) {
+			if (bb.getAcadid() != null && !bb.getAcadid().isEmpty()) {
+				conditions.add("ira.acadid = ?");
+				parameters.add(bb.getAcadid());
+			}
+			if (bb.getDepid() != null && !bb.getDepid().isEmpty()) {
+				conditions.add("ira.depid = ?");
+				parameters.add(bb.getDepid());
+			}
+			if (bb.getQureid() != null && !bb.getQureid().isEmpty()) {
+				conditions.add("ira.qureid = ?");
+				parameters.add(bb.getQureid());
+			}
+			if (bb.getGenitemid() != null && !bb.getGenitemid().isEmpty()) {
+				conditions.add("ira.genitemid = ?");
+				parameters.add(bb.getGenitemid());
+			}
+			if (bb.getInvid() != null && !bb.getInvid().isEmpty()) {
+				conditions.add("ira.invid = ?");
+				parameters.add(bb.getInvid());
+			}
+			if (bb.getRoomid() != null && !bb.getRoomid().isEmpty()) {
+				conditions.add("ira.romid = ?");
+				parameters.add(bb.getRoomid());
+			}
+			if (bb.getGrialid() != null && !bb.getGrialid().isEmpty()) {
+				conditions.add("ira.grialid = ?");
+				parameters.add(bb.getGrialid());
+			}
+		}
+
+		if (!conditions.isEmpty()) {
+			sql.append(" WHERE ").append(String.join(" AND ", conditions));
+		}
+
+		try {
+			ps = con.prepareStatement(sql.toString());
+
+			for (int i = 0; i < parameters.size(); i++) {
+				ps.setObject(i + 1, parameters.get(i));
+			}
+
+			rs = ps.executeQuery();
+
+			while (rs.next()) {
+				RoomAllocationBean current = new RoomAllocationBean();
+				current.setGrialid(rs.getString("ira_grialid"));
+				current.setAcadid(rs.getString("ira_acadid"));
+				current.setDepid(rs.getString("ira_depid"));
+				current.setQureid(rs.getString("ira_qureid"));
+				current.setGenitemid(rs.getString("ira_genitemid"));
+				current.setInvid(rs.getString("ira_invid"));
+				current.setRoomid(rs.getString("ira_romid"));
+				current.setAllotedqty(rs.getString("ira_allotedqty"));
+				String allocationDate = rs.getString("ira_datevalue");
+				if (allocationDate != null) {
+					current.setDatevalue(DateConverter.convertDateFormat(allocationDate));
+				}
+				current.setDescription(rs.getString("ira_description"));
+				current.setStatus(rs.getString("ira_status"));
+				current.setUsername(rs.getString("ira_username"));
+				current.setCreatedat(rs.getString("ira_createdat"));
+				current.setAcademicyear(rs.getString("academicyear"));
+				current.setDepartmentname(rs.getString("departmentname"));
+				current.setQuotationno(rs.getString("quotationno"));
+				current.setItemname(rs.getString("genitem"));
+				current.setItemphoto(rs.getString("photo"));
+				current.setVdrid(rs.getString("vdrid"));
+				current.setBusinessname(rs.getString("businessname"));
+				current.setInvrate(rs.getString("rate"));
+				current.setIgstpercentage(rs.getString("igst"));
+				current.setHsnid(rs.getString("hsnid"));
+				current.setInvqty(rs.getString("quantity"));
+				current.setInvunit(rs.getString("unit"));
+				current.setInvdiscount(rs.getString("discount"));
+				current.setTotalamount(rs.getString("totalamount"));
+				current.setGstrate(rs.getString("gstrate"));
+				current.setGstid(rs.getString("gstid"));
+				current.setRoomnumber(rs.getString("roomnumber"));
+				current.setRoomstatus(rs.getString("roomstatus"));
+				current.setRoomdescription(rs.getString("roomdescription"));
+				current.setBloid(rs.getString("bloid"));
+				current.setBlockname(rs.getString("blockname"));
+				current.setBlockalias(rs.getString("blockalias"));
+				current.setFloid(rs.getString("floid"));
+				current.setFloorname(rs.getString("floorname"));
+				current.setFlooralias(rs.getString("flooralias"));
+				current.setRpid(rs.getString("rpid"));
+				current.setRoompurpose(rs.getString("roompurpose"));
+				current.setItemproperties(rs.getString("itemproperties"));
+				current.setItemcode(rs.getString("itemcodes"));
+				current.setFilename(rs.getString("filenames"));
+				allocations.add(current);
+			}
+		} catch (SQLException e) {
+			log.error("Error retrieving item room allocation details: " + e.getMessage(), e);
+		} finally {
+			if (rs != null) {
+				try {
+					rs.close();
+				} catch (SQLException ignored) {
+				}
+			}
+			if (ps != null) {
+				try {
+					ps.close();
+				} catch (SQLException ignored) {
+				}
+			}
+		}
+
+		return allocations;
+	}
+	
+	public String deleteAllottedItem(
+	        Connection con, RoomAllocationBean beanValue) {
+	    if (beanValue == null
+	            || beanValue.getGrialid() == null
+	            || beanValue.getGrialid().trim().isEmpty()) {
+	        return "INVALID_REQUEST";
+	    }
+	    String grialid = beanValue.getGrialid().trim();
+	    boolean originalAutoCommit = true;
+	    try {
+	        originalAutoCommit = con.getAutoCommit();
+	        con.setAutoCommit(false);
+	        String selectSql =
+	            "SELECT invid, qureid, genitemid, allotedqty "
+	          + "FROM itemroomallocation "
+	          + "WHERE grialid = ? FOR UPDATE";
+	        long invid;
+	        int qureid;
+	        int genitemid;
+	        BigDecimal allotedqty;
+	        try (PreparedStatement selectPs = con.prepareStatement(selectSql)) {
+	            selectPs.setString(1, grialid);
+	            try (ResultSet rs = selectPs.executeQuery()) {
+	                if (!rs.next()) {
+	                    con.rollback();
+	                    return "FAILED_TO_DELETE";
+	                }
+	                invid = rs.getLong("invid");
+	                qureid = rs.getInt("qureid");
+	                genitemid = rs.getInt("genitemid");
+	                String qty = rs.getString("allotedqty");
+	                if (qty == null || qty.trim().isEmpty()) {
+	                    con.rollback();
+	                    return "INVALID_ALLOTTED_QTY";
+	                }
+	                allotedqty = new java.math.BigDecimal(qty.trim());
+	            }
+	        }
+	        String deleteSql ="DELETE FROM itemroomallocation WHERE grialid = ?";
+	        try (PreparedStatement deletePs = con.prepareStatement(deleteSql)) {
+	            deletePs.setString(1, grialid);
+	            if (deletePs.executeUpdate() == 0) {
+	                con.rollback();
+	                return "FAILED_TO_DELETE";
+	            }
+	        }
+	        String updateSql = "UPDATE invoicedetails "
+	          + "SET remqty = COALESCE(remqty, quantity) + ? "
+	          + "WHERE invid = ? AND qureid = ? AND genitemid = ?";
+	        try (PreparedStatement updatePs = con.prepareStatement(updateSql)) {
+	            updatePs.setBigDecimal(1, allotedqty);
+	            updatePs.setLong(2, invid);
+	            updatePs.setInt(3, qureid);
+	            updatePs.setInt(4, genitemid);
+	            if (updatePs.executeUpdate() == 0) {
+	                con.rollback();
+	                return "INVOICE_NOT_FOUND";
+	            }
+	        }
+	        con.commit();
+	        log.info("Item allocation deleted and invoice remaining quantity restored. grialid: {}", grialid);
+	        return "SUCCESS";
+	    } catch (NumberFormatException e) {
+	        rollbackQuietly(con);
+	        log.error("Invalid allotedqty for allocation grialid: {}", grialid, e);
+	        return "INVALID_ALLOTTED_QTY";
+	    } catch (Exception e) {
+	        rollbackQuietly(con);
+	        log.error("Error deleting allocation and restoring invoice quantity. grialid: {}", grialid, e);
+	        return "SYSTEM_ERROR";
+	    } finally {
+	        try {
+	            con.setAutoCommit(originalAutoCommit);
+	        } catch (SQLException e) {
+	            log.error("Could not restore connection auto-commit state", e);
+	        }
+	    }
+	}
+
+	private void rollbackQuietly(Connection con) {
+	    try {
+	        con.rollback();
+	    } catch (SQLException e) {
+	        log.error("Rollback failed", e);
+	    }
 	}
 
 }

@@ -256,7 +256,7 @@ public class QualityCheckDao extends BaseDAO {
 				+ "qc.genitemid, qc.invid, qc.dfctprodcnt, "
 				+ "qc.description AS qcdescription, qc.status AS qcstatus, "
 				+ "qc.username AS qcusername, qc.createdat AS qccreatedat, "
-				+ "id.vdrid, id.invfaid, id.rate, id.igst, id.hsnid, "
+				+ "id.vdrid, id.invfaid, id.rate, id.igst, id.hsnid,id.remqty, "
 				+ "id.quantity, id.unit, id.discount, id.totalamount, " + "id.gstrate, id.gstid, "
 				+ "gi.genitem, gi.photo, vdr.businessname, hd.hsncode, "
 				+ "gst.gstpercentage, vii.invdate, vii.invqty, " + "vii.grandtotamt, vii.invno, "
@@ -335,7 +335,7 @@ public class QualityCheckDao extends BaseDAO {
 					bean.setInvoiceno(rs.getString("invno"));
 					bean.setInvgrdqty(rs.getString("invqty"));
 					bean.setInvgrdtotal(rs.getString("grandtotamt"));
-
+					bean.setRemainingcount(rs.getString("id.remqty"));
 					// Item properties
 					bean.setInvitpropid(rs.getString("invitpropid"));
 					bean.setItempropertyname(rs.getString("propertyname"));

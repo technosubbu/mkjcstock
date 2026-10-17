@@ -14,9 +14,7 @@
  <link rel="stylesheet" href="assets/css/dataTables.bootstrap4.min.css">
  <link rel="stylesheet" href="assets/css/responsive.bootstrap4.min.css">
  <link rel="stylesheet" href="assets/css/sansuriya.css">
-
 </head>
-
 <body>
 <%
     if((session.getAttribute("username"))!=null)

@@ -150,9 +150,9 @@ foreign key(invfaid) references invfileattach(invfaid),foreign key(inexid) refer
 create table genitemmodelimages(itmmdlimgid int(8)primary key auto_increment not null, acadid int(3),depid int(3),
 qureid int(3),genitemid int(8),gitpid int(4),prosid int(8),invid bigint(10),filename varchar(100),itemcode varchar(30),
 description varchar(300),status varchar(100),username varchar(100),createdat datetime,
-foreign key(acadid) references academicyear(acadid), foreign key(depid) references departmenttype(depid),
+foreign key(acadid) references academicyear(acadid),foreign key(depid) references departmenttype(depid),
 foreign key(qureid) references quotationregister(qureid),foreign key(genitemid) references genericitem(genitemid),
-foreign key(gitpid) references genericitemproperties(gitpid), foreign key(prosid) references propertysetup(prosid),
+foreign key(gitpid) references genericitemproperties(gitpid),foreign key(prosid) references propertysetup(prosid),
 foreign key(invid) references invoicedetails(invid));
 
 create table invitemwarterms(invwaid int(8)primary key auto_increment not null,acadid int(3),depid int(3),

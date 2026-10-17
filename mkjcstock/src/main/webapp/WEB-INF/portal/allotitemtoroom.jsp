@@ -258,6 +258,14 @@ table {
 					<h3 class="card-title">
 						<b>ALLOCATION OF ROOMS FOR ITEMS</b>
 					</h3>
+					<div class="card-tools">
+						<div class="col" id="adddept">
+							<button type="button" class="btn btn-default"
+								onclick="updateallocation()">
+								<i class="fa fa-id-badge" aria-hidden="true"></i> &nbsp; <b>Update Allocation</b>
+							</button>
+						</div>
+					</div>
 				</div>
 			</div>
 		</div>
@@ -325,7 +333,6 @@ table {
 											</select>
 										</div>
 									</div>
-
 									<div class="col-3">
 										<div class="form-group">
 											<label for="pllqouteno">Quotation No.</label> <select
@@ -462,11 +469,10 @@ table {
 					<h4 class="text-info">
 						<span><b>for Already Allotted(Based on the Requirement)</b></span>
 					</h4>
-
 					<div class="row">
 						<div class="col-2">
 							<div class="form-group">
-								<label for="ratotitem">Total Item Quantity</label> <input
+								<label for="ratotitem">Total Quantity</label> <input
 									class="form-control" type="number" name="ratotitem" min="0"
 									readonly id="ratotitem" value="">
 							</div>
@@ -478,13 +484,23 @@ table {
 									name="ratotitemunit" readonly value="">
 							</div>
 						</div>
+
 						<div class="col-2">
 							<div class="form-group">
-								<label for="radefitem">Defected Item Count</label> <input
+								<label for="radefitem">Defected Count</label> <input
 									class="form-control" type="number" id="radefitem"
 									name="radefitem" min="0" readonly value="">
 							</div>
 						</div>
+
+						<div class="col-2">
+							<div class="form-group">
+								<label for="raremitem">Remaining Count</label> <input
+									class="form-control" type="number" id="raremitem"
+									name="raremitem" min="0" readonly value="">
+							</div>
+						</div>
+
 						<div class="col-2">
 							<div class="form-group">
 								<label for="racuralloc">Current Allocation</label> <input
@@ -503,7 +519,7 @@ table {
 						</div>
 						<div class="col-1">
 							<div class="form-group">
-								<label for="allocate"></label> <input type="button"
+								<label for="allocate"></label><input type="button"
 									class="form-control btn btn-primary" value="Allocate"
 									id="allocate" name="allocate" onclick="addtoroomallocation()">
 							</div>

@@ -92,6 +92,7 @@ private String roomid;
 private String allottedqty;
 private String datevalue;
 private String roomnumber;
+private String remainingcount;
 
 public String getQuotationdate() {
 	return quotationdate;
@@ -633,4 +634,11 @@ public String getRoomnumber() {
 public void setRoomnumber(String roomnumber) {
 	this.roomnumber = roomnumber;
 }
+public String getRemainingcount() {
+	return remainingcount;
+}
+public void setRemainingcount(String remainingcount) {
+	this.remainingcount = remainingcount;
+}
+
 }

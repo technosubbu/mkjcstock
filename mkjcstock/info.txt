@@ -171,8 +171,7 @@ foreign key(invitpropid) references vdrinvitemproperties(invitpropid));
 
 create table itemspecinvoicedetails(itspecinvid bigint(10)primary key auto_increment not null, acadid int(3),
 depid int(3), qureid int(3),invid bigint(10),genitemid int(8),gitpid int(4),qupripid int(8),invitpropid bigint(10),
-vdrid int(8),invfaid int(8),igst double(19,2),
-rate double(19,2),quantity double(19,2),unit varchar(30),discount double(19,2),
+vdrid int(8),invfaid int(8),igst double(19,2),rate double(19,2),quantity double(19,2),unit varchar(30),discount double(19,2),
 totalamount double(19,2),gstrate double(19,2),username varchar(100),description varchar(300),
 status varchar(30),createdat datetime,foreign key(acadid) references academicyear(acadid),
 foreign key(genitemid) references genericitem(genitemid),foreign key(depid) references departmenttype(depid),
@@ -195,7 +194,7 @@ create table scheduletype(schid int(3)primary key auto_increment not null,
 typename varchar(300),description varchar(300),status varchar(30),
 createdat datetime);
 
-CREATE TABLE schedule_events (event_id INT(11) PRIMARY KEY AUTO_INCREMENT not null,schid INT(3),title VARCHAR(255),place varchar(250),
+CREATE TABLE schedule_events(event_id INT(11) PRIMARY KEY AUTO_INCREMENT not null,schid INT(3),title VARCHAR(255),place varchar(250),
 targetaudi varchar(255),startdate DATE,enddate date,starttime TIME,endtime TIME,description varchar(255),
 status VARCHAR(30),username varchar(100),createdat DATETIME,
 FOREIGN KEY (schid) REFERENCES scheduletype(schid) ON DELETE CASCADE);
@@ -258,6 +257,15 @@ genitemid int(8),invid bigint(10),romid int(3), allotedqty varchar(30),datevalue
 username varchar(100),createdat datetime,foreign key(acadid) references academicyear(acadid), 
 foreign key(depid) references departmenttype(depid),foreign key(qureid) references quotationregister(qureid),
 foreign key(genitemid) references genericitem(genitemid),foreign key(invid) references invoicedetails(invid),
+FOREIGN KEY(romid) REFERENCES room(romid));
+
+create table allotromsrlnos(arsnid int(8) primary key auto_increment not null,acadid int(3),depid int(3),qureid int(3),
+genitemid int(8),invid bigint(10),invfaid int(8),invsnid bigint(10),romid int(3), utilisedcount varchar(5),
+username varchar(100),description varchar(300),status varchar(100),
+createdat datetime,foreign key(acadid) references academicyear(acadid), 
+foreign key(depid) references departmenttype(depid),foreign key(qureid) references quotationregister(qureid),
+foreign key(genitemid) references genericitem(genitemid),foreign key(invid) references invoicedetails(invid),
+foreign key(invfaid) references invfileattach(invfaid),foreign key(invsnid) references invitemserialnos(invsnid),
 FOREIGN KEY(romid) REFERENCES room(romid));
 
 //

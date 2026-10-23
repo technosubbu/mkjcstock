@@ -1,5 +1,6 @@
 <%@page import="java.util.Map"%>
-<%@page import="com.mkjcstock.service.quotation.quotationregister.QuotationRegisterService"%>
+<%@page
+	import="com.mkjcstock.service.quotation.quotationregister.QuotationRegisterService"%>
 <%@page
 	import="com.mkjcstock.bean.general.academicyear.AcademicYearBean"%>
 <%@page
@@ -113,13 +114,27 @@ keyframes lds-dual-ring { 0% {
 }
 
 100
+
+
 %
 {
 transform
+
+
 :
-rotate(
+
+
+rotate
+(
+
+
 360deg
-);
+
+
+)
+;
+
+
 }
 }
 
@@ -168,8 +183,8 @@ rotate(
 	font-family: system-ui, -apple-system, sans-serif;
 	margin: 0;
 	color: #495057;
-    font-size: 20px;
-    font-weight: 500;
+	font-size: 20px;
+	font-weight: 500;
 }
 
 @
@@ -177,13 +192,27 @@ keyframes spin-kf { 0% {
 	transform: rotate(0deg);
 }
 100
+
+
 %
 {
 transform
+
+
 :
-rotate(
+
+
+rotate
+(
+
+
 360deg
-);
+
+
+)
+;
+
+
 }
 }
 </style>
@@ -348,30 +377,26 @@ rotate(
             </ul>
               </li>  -->
 
-<li class="nav-item">
-    <a href="#" class="nav-link"
-       style="background: #1e3934; font-weight: bold; color: white;">
-        <i class="fas fa-tachometer-alt nav-icon"></i>
-        <p>
-            DASHBOARD <i class="right fas fa-angle-left"></i>
-        </p>
-    </a>
+						<li class="nav-item"><a href="#" class="nav-link"
+							style="background: #1e3934; font-weight: bold; color: white;">
+								<i class="fas fa-tachometer-alt nav-icon"></i>
+								<p>
+									DASHBOARD <i class="right fas fa-angle-left"></i>
+								</p>
+						</a>
 
-    <ul class="nav nav-treeview">
-        <li class="nav-item" id="dashbordpag">
-            <a href="#" class="nav-link">
-                <i class="far fa-circle nav-icon"></i>
-                <p>GENERAL</p>
-            </a>
-        </li>
+							<ul class="nav nav-treeview">
+								<li class="nav-item" id="dashbordpag"><a href="#"
+									class="nav-link"> <i class="far fa-circle nav-icon"></i>
+										<p>GENERAL</p>
+								</a></li>
 
-         </ul>
-	</li>
-	<li class="nav-item"><a href="#" class="nav-link"
-			style="background: #5b8c84; font-weight: bold; color: white;">
-				<i class="fas fa-wrench nav-icon"></i>
-							<p>
-							SETTINGS <i class="fas fa-angle-left right "></i>
+							</ul></li>
+						<li class="nav-item"><a href="#" class="nav-link"
+							style="background: #5b8c84; font-weight: bold; color: white;">
+								<i class="fas fa-wrench nav-icon"></i>
+								<p>
+									SETTINGS <i class="fas fa-angle-left right "></i>
 									<!-- <span class="right badge badge-danger">New</span> -->
 								</p>
 						</a>
@@ -383,7 +408,7 @@ rotate(
 										<p>
 											BASE <i class="nav-icon fas fa-angle-left right"></i>
 										</p>
-										</a>
+								</a>
 
 									<ul class="nav nav-treeview">
 										<li class="nav-item" id="academicyear"><a href="#"
@@ -395,18 +420,17 @@ rotate(
 												<p>SITE SETTINGS</p>
 										</a></li>
 									</ul>
-							 </ul>
+							</ul>
 
 							<ul class="nav nav-treeview">
-								<li class="nav-item">
-								<a href="#" class="nav-link"
+								<li class="nav-item"><a href="#" class="nav-link"
 									style="background: #5d5c61; font-weight: bold; color: white;">
 										<i class="fas fa-users nav-icon"></i>
 										<p>
 											STOCK SETTINGS <i class="nav-icon fas fa-angle-left right"></i>
 										</p>
 								</a>
-								<ul class="nav nav-treeview">
+									<ul class="nav nav-treeview">
 										<li class="nav-item" id="department"><a href="#"
 											class="nav-link"> <i class="far fa-circle nav-icon"></i>
 												<p>DEPARTMENTS</p>
@@ -417,7 +441,7 @@ rotate(
 												<p>USER PROFILE</p>
 										</a></li>
 									</ul>
-							</ul> 
+							</ul>
 
 							<ul class="nav nav-treeview">
 								<li class="nav-item"><a href="#" class="nav-link"> <i
@@ -441,14 +465,13 @@ rotate(
 							</ul>
 
 							<ul class="nav nav-treeview">
-								<li class="nav-item">
-								<a href="#" class="nav-link"> <i
+								<li class="nav-item"><a href="#" class="nav-link"> <i
 										class="fas fa-hand-holding-usd nav-icon"></i>
 										<p>
 											ACCOUNTS SETTINGS <i class="nav-icon fas fa-angle-left right"></i>
 										</p>
 								</a>
-						<ul class="nav nav-treeview">
+									<ul class="nav nav-treeview">
 										<li class="nav-item" id="vendorprofile"><a href="#"
 											class="nav-link"> <i class="far fa-circle nav-icon"></i>
 												<p>VENDOR PROFILES</p></a></li>
@@ -456,36 +479,35 @@ rotate(
 										<li class="nav-item" id="expensecate"><a href="#"
 											class="nav-link"> <i class="far fa-circle nav-icon"></i>
 												<p>INCOME / EXPENDITURE CATEGORY</p></a></li>
-									</ul></ul>
-				</li>
-								
-						<%QuotationRegisterService quoteregservice1=new QuotationRegisterService();
-    							Map<String, Long> statusCounts1 =
-        						quoteregservice1.getQuotationStatusCounts();
-    							long submittedCount1 = statusCounts1.getOrDefault("submitted", 0L);
-    							long requestedCount1 = statusCounts1.getOrDefault("request", 0L);
-    							long rejectedCount1  = statusCounts1.getOrDefault("rejected", 0L);
-    							long approvedCount1  = statusCounts1.getOrDefault("approved", 0L);
-								%>
-						
-						<li class="nav-item">
-						<a href="#" class="nav-link"
+									</ul>
+							</ul></li>
+
+						<%
+						QuotationRegisterService quoteregservice1 = new QuotationRegisterService();
+						Map<String, Long> statusCounts1 = quoteregservice1.getQuotationStatusCounts();
+						long submittedCount1 = statusCounts1.getOrDefault("submitted", 0L);
+						long requestedCount1 = statusCounts1.getOrDefault("request", 0L);
+						long rejectedCount1 = statusCounts1.getOrDefault("rejected", 0L);
+						long approvedCount1 = statusCounts1.getOrDefault("approved", 0L);
+						%>
+
+						<li class="nav-item"><a href="#" class="nav-link"
 							style="background: #1e3934; font-weight: bold; color: white;">
 								<i class="fas fa-tachometer-alt nav-icon"></i>
 								<p>
 									QUOTATION <i class="right fas fa-angle-left"></i>
-								</p>
-								<span title="Requested Quotaiton Count" class="badge rounded-pill bg-info fs-6"  style="font-size: 14px;">
-  								<%=requestedCount1 %>
-  								</span>
-								<span title="Approved Quotaiton Count" class="badge rounded-pill bg-success fs-6" style="font-size: 14px;">
-  								<%=approvedCount1 %>
-								</span>
-								<span title="Rejected Quotaiton Count" class="badge rounded-pill bg-danger"  style="font-size: 14px;">
-  								<%=rejectedCount1 %>
-  								</span>
+								</p> <span title="Requested Quotaiton Count"
+								class="badge rounded-pill bg-info fs-6" style="font-size: 14px;">
+									<%=requestedCount1%>
+							</span> <span title="Approved Quotaiton Count"
+								class="badge rounded-pill bg-success fs-6"
+								style="font-size: 14px;"> <%=approvedCount1%>
+							</span> <span title="Rejected Quotaiton Count"
+								class="badge rounded-pill bg-danger" style="font-size: 14px;">
+									<%=rejectedCount1%>
+							</span>
 						</a>
-						<ul class="nav nav-treeview">
+							<ul class="nav nav-treeview">
 								<li class="nav-item" id="quoteregister"><a href="#"
 									class="nav-link"> <i class="far fa-circle nav-icon"></i>
 										<p>REQUIREMENT</p>
@@ -494,34 +516,33 @@ rotate(
 								<li class="nav-item" id="quoteprep"><a href="#"
 									class="nav-link"> <i class="far fa-circle nav-icon"></i>
 										<p>QUOTATION PREPARATIONS</p>
-								</a>
-								</li>
-								
-								<%QuotationRegisterService quoteregservice=new QuotationRegisterService();
-    							Map<String, Long> statusCounts =
-        						quoteregservice.getQuotationStatusCounts();
-    							long submittedCount = statusCounts.getOrDefault("submitted", 0L);
-    							long requestedCount = statusCounts.getOrDefault("request", 0L);
-    							long rejectedCount  = statusCounts.getOrDefault("rejected", 0L);
-    							long approvedCount  = statusCounts.getOrDefault("approved", 0L);
+								</a></li>
+
+								<%
+								QuotationRegisterService quoteregservice = new QuotationRegisterService();
+								Map<String, Long> statusCounts = quoteregservice.getQuotationStatusCounts();
+								long submittedCount = statusCounts.getOrDefault("submitted", 0L);
+								long requestedCount = statusCounts.getOrDefault("request", 0L);
+								long rejectedCount = statusCounts.getOrDefault("rejected", 0L);
+								long approvedCount = statusCounts.getOrDefault("approved", 0L);
 								%>
-								<li class="nav-item" id="requestedquotation" style="background: #1e3934; border: 1px solid #fff; border-radius: 6px;">
-								<a href="#" class="nav-link"> 
-								<i class="far fa-circle nav-icon"></i>
-								<p>REQUESTED</p>
-								<%-- <span title="Sumitted Quotaiton Count" class="badge rounded-pill bg-primary fs-6"  style="font-size: 14px;">
+								<li class="nav-item" id="requestedquotation"
+									style="background: #1e3934; border: 1px solid #fff; border-radius: 6px;">
+									<a href="#" class="nav-link"> <i
+										class="far fa-circle nav-icon"></i>
+										<p>REQUESTED</p> <%-- <span title="Sumitted Quotaiton Count" class="badge rounded-pill bg-primary fs-6"  style="font-size: 14px;">
   								<%=submittedCount %>
-  								</span> --%>
-  								<span title="Requested Quotaiton Count" class="badge rounded-pill bg-info fs-6"  style="font-size: 14px;">
-  								<%=requestedCount %>
-  								</span>
-								<span title="Approved Quotaiton Count" class="badge rounded-pill bg-success fs-6" style="font-size: 14px;">
-  								<%=approvedCount %>
-								</span>
-								<span title="Rejected Quotaiton Count" class="badge rounded-pill bg-danger"  style="font-size: 14px;">
-  								<%=rejectedCount %>
-  								</span>
-  								</a>
+  								</span> --%> <span title="Requested Quotaiton Count"
+										class="badge rounded-pill bg-info fs-6"
+										style="font-size: 14px;"> <%=requestedCount%>
+									</span> <span title="Approved Quotaiton Count"
+										class="badge rounded-pill bg-success fs-6"
+										style="font-size: 14px;"> <%=approvedCount%>
+									</span> <span title="Rejected Quotaiton Count"
+										class="badge rounded-pill bg-danger" style="font-size: 14px;">
+											<%=rejectedCount%>
+									</span>
+								</a>
 								</li>
 
 								<li class="nav-item" id="pricelistprep"><a href="#"
@@ -535,202 +556,184 @@ rotate(
 								</a></li>
 							</ul></li>
 
-<li class="nav-item">
-    <a href="#" class="nav-link"
-       style="background: #5b8c84; font-weight: bold; color: white;">
-        <i class="fas fa-tachometer-alt nav-icon"></i>
-        <p>
-            INVOICE <i class="right fas fa-angle-left"></i>
-        </p>
-    </a>
+						<li class="nav-item"><a href="#" class="nav-link"
+							style="background: #5b8c84; font-weight: bold; color: white;">
+								<i class="fas fa-tachometer-alt nav-icon"></i>
+								<p>
+									INVOICE <i class="right fas fa-angle-left"></i>
+								</p>
+						</a>
 
-    <ul class="nav nav-treeview">
-        <li class="nav-item" id="invoicuplod">
-            <a href="#" class="nav-link">
-                <i class="far fa-circle nav-icon"></i>
-                <p>UPLOAD INVOICE</p>
-            </a>
-        </li>
-        <li class="nav-item" id="itemcodeupdate">
-            <a href="#" class="nav-link">
-                <i class="far fa-circle nav-icon"></i>
-                <p>ADD GENERAL ITEM CODE – DIFFERENT MODELS </p>
-            </a>
-        </li>
-        <li class="nav-item" id="itemcodespec">
-            <a href="#" class="nav-link">
-                <i class="far fa-circle nav-icon"></i>
-                <p>ADD GENERAL ITEM SPEC. CODE - DIFFERENT MODELS</p>
-            </a>
-        </li>
-        <li class="nav-item">
-            <a href="#" class="nav-link"
-               style="background: #557a95; font-weight: bold; color: #F5F5F5;">
-                <i class="fas fa-hand-holding-usd nav-icon"></i>
-                <p>REPORT
-                    <i class="nav-icon fas fa-angle-left right"></i>
-                </p>
-            </a>
+							<ul class="nav nav-treeview">
+								<li class="nav-item" id="invoicuplod"><a href="#"
+									class="nav-link"> <i class="far fa-circle nav-icon"></i>
+										<p>UPLOAD INVOICE</p>
+								</a></li>
+								<li class="nav-item" id="itemcodeupdate"><a href="#"
+									class="nav-link"> <i class="far fa-circle nav-icon"></i>
+										<p>ADD GENERAL ITEM CODE – DIFFERENT MODELS</p>
+								</a></li>
+								<li class="nav-item" id="itemcodespec"><a href="#"
+									class="nav-link"> <i class="far fa-circle nav-icon"></i>
+										<p>ADD GENERAL ITEM SPEC. CODE - DIFFERENT MODELS</p>
+								</a></li>
+								<li class="nav-item"><a href="#" class="nav-link"
+									style="background: #557a95; font-weight: bold; color: #F5F5F5;">
+										<i class="fas fa-hand-holding-usd nav-icon"></i>
+										<p>
+											REPORT <i class="nav-icon fas fa-angle-left right"></i>
+										</p>
+								</a>
 
-            <ul class="nav nav-treeview">
-                <!-- Invoice Report -->
-                <li class="nav-item" id="invoicereport">
-                    <a href="#" class="nav-link">
-                        <i class="far fa-circle nav-icon"></i>
-                        <p>Invoice Summary</p>
-                    </a>
-                </li>
-                <!-- Site Settings -->
-                <li class="nav-item" id="datewiseinvoicereport">
-                    <a href="#" class="nav-link">
-                        <i class="far fa-circle nav-icon"></i>
-                        <p>Date Wise</p>
-                    </a>
-                </li>
-            </ul>
-        </li>
-    </ul>
-</li>
+									<ul class="nav nav-treeview">
+										<!-- Invoice Report -->
+										<li class="nav-item" id="invoicereport"><a href="#"
+											class="nav-link"> <i class="far fa-circle nav-icon"></i>
+												<p>Invoice Summary</p>
+										</a></li>
+										<!-- Site Settings -->
+										<li class="nav-item" id="datewiseinvoicereport"><a
+											href="#" class="nav-link"> <i
+												class="far fa-circle nav-icon"></i>
+												<p>Date Wise</p>
+										</a></li>
+									</ul></li>
+							</ul></li>
 
-<li class="nav-item">
-    <a href="#" class="nav-link"
-       style="background: #1e3934; font-weight: bold; color: white;">
-        <i class="fas fa-tachometer-alt nav-icon"></i>
-        <p>
-            QUALITY CHECK <i class="right fas fa-angle-left"></i>
-        </p>
-    </a>
+						<li class="nav-item"><a href="#" class="nav-link"
+							style="background: #1e3934; font-weight: bold; color: white;">
+								<i class="fas fa-tachometer-alt nav-icon"></i>
+								<p>
+									QUALITY CHECK <i class="right fas fa-angle-left"></i>
+								</p>
+						</a>
 
-    <ul class="nav nav-treeview">
-        <li class="nav-item" id="applyqc">
-            <a href="#" class="nav-link">
-                <i class="far fa-circle nav-icon"></i>
-                <p>APPLY QUALITY CHECK</p>
-            </a>
-        </li>
-        
-        <li class="nav-item" id="appviewrdelqc">
-            <a href="#" class="nav-link">
-                <i class="far fa-circle nav-icon"></i>
-                <p>VIEW AND DELETE QC</p>
-            </a>
-        </li>
-        
-        <li class="nav-item" id="reportqc">
-            <a href="#" class="nav-link">
-                <i class="far fa-circle nav-icon"></i>
-                <p>REPORT</p>
-            </a>
-        </li>
-                      
-    </ul>
-</li>
+							<ul class="nav nav-treeview">
+								<li class="nav-item" id="applyqc"><a href="#"
+									class="nav-link"> <i class="far fa-circle nav-icon"></i>
+										<p>MARK AS DEFECTED</p>
+								</a></li>
 
-<li class="nav-item">
-    <a href="#" class="nav-link"
-       style="background:#5b8c84;font-weight:bold;color:white;">
-        <i class="fas fa-tachometer-alt nav-icon"></i>
-        <p>
-           ALLOCATION OF ROOMS FOR ITEMS<i class="right fas fa-angle-left"></i>
-        </p>
-    </a>
+								<li class="nav-item" id="appviewrdelqc"><a href="#"
+									class="nav-link"> <i class="far fa-circle nav-icon"></i>
+										<p>VIEW AND DELETE QC</p>
+								</a></li>
 
-    <ul class="nav nav-treeview">
-        <li class="nav-item" id="alotitemtoroom">
-            <a href="#" class="nav-link">
-                <i class="far fa-circle nav-icon"></i>
-                <p>ALLOCATION</p>
-            </a>
-        </li>
-        <li class="nav-item" id="reportqc">
-            <a href="#" class="nav-link">
-                <i class="far fa-circle nav-icon"></i>
-                <p>REPORT</p>
-            </a>
-        </li>
-    </ul>
-</li>
+								<li class="nav-item" id="reportqc"><a href="#"
+									class="nav-link"> <i class="far fa-circle nav-icon"></i>
+										<p>REPORT</p>
+								</a></li>
 
-<li class="nav-item">
-    <a href="#" class="nav-link"
-       style="background: #1e3934; font-weight: bold; color: white;">
-        <i class="fas fa-tachometer-alt nav-icon"></i>
-        <p>
-            CALENDAR <i class="right fas fa-angle-left"></i>
-        </p>
-    </a>
+							</ul></li>
 
-    <ul class="nav nav-treeview">
-       <li class="nav-item">
-            <a href="#" class="nav-link"
-               style="background: #557a95; font-weight: bold; color: #F5F5F5;">
-                <i class="fas fa-hand-holding-usd nav-icon"></i>
-                <p>
-                    Schedule Manager
-                    <i class="nav-icon fas fa-angle-left right"></i>
-                </p>
-            </a>
+						<li class="nav-item"><a href="#" class="nav-link"
+							style="background: #5b8c84; font-weight: bold; color: white;">
+								<i class="fas fa-tachometer-alt nav-icon"></i>
+								<p>
+									ALLOCATION OF ROOMS FOR ITEMS<i class="right fas fa-angle-left"></i>
+								</p>
+						</a>
 
-            <ul class="nav nav-treeview">
-                
-                <li class="nav-item" id="scheduletype">
-                    <a href="#" class="nav-link">
-                        <i class="far fa-circle nav-icon"></i>
-                        <p>Schedule Type</p>
-                    </a>
-                </li>
-                
-                <li class="nav-item" id="scheduleevents">
-                    <a href="#" class="nav-link">
-                        <i class="far fa-circle nav-icon"></i>
-                        <p>Schedule Events</p>
-                    </a>
-                </li>
-                
-            </ul>
-        </li>
-    </ul>
-</li>
+							<ul class="nav nav-treeview">
+								<li class="nav-item"><a href="#" class="nav-link"> <i
+										class="fas fa-hand-holding-usd nav-icon"></i>
+										<p>
+											GENERAL <i class="nav-icon fas fa-angle-left right"></i>
+										</p>
+								</a>
+									<ul class="nav nav-treeview">
+										<li class="nav-item" id="alotitemtoroom"><a href="#"
+											class="nav-link"> <i class="far fa-circle nav-icon"></i>
+												<p>ALLOCATION</p>
+										</a></li>
+										<li class="nav-item" id="reportqc1"><a href="#"
+											class="nav-link"> <i class="far fa-circle nav-icon"></i>
+												<p>REPORT</p>
+										</a></li>
+									</ul>
+							</ul>
 
-<li class="nav-item">
-    <a href="#" class="nav-link"
-       style="background: #5b8c84; font-weight: bold; color: white;">
-        <i class="fas fa-tachometer-alt nav-icon"></i>
-        <p>
-            MKJC MAP <i class="right fas fa-angle-left"></i>
-        </p>
-    </a>
+							<ul class="nav nav-treeview">
+								<li class="nav-item">
+								<a href="#" class="nav-link"> 
+								<i class="fas fa-hand-holding-usd nav-icon"></i>
+								<p>ASSEMBLED ITEM<i class="nav-icon fas fa-angle-left right"></i></p>
+								</a>
+									<ul class="nav nav-treeview">
+										<li class="nav-item" id="specalotitemtoroom"><a href="#"
+											class="nav-link"> <i class="far fa-circle nav-icon"></i>
+												<p>ALLOCATION</p>
+										</a></li>
+										<li class="nav-item" id="reportqc2"><a href="#"
+											class="nav-link"> <i class="far fa-circle nav-icon"></i>
+												<p>REPORT</p>
+										</a></li>
+									</ul>
+							</ul>
+							</li>
 
-    <ul class="nav nav-treeview">
-       <li class="nav-item">
-            <a href="#" class="nav-link"
-               style="background: #557a95; font-weight: bold; color: #F5F5F5;">
-                <i class="fas fa-hand-holding-usd nav-icon"></i>
-                <p>
-                    Map Manager
-                    <i class="nav-icon fas fa-angle-left right"></i>
-                </p>
-            </a>
+						<li class="nav-item"><a href="#" class="nav-link"
+							style="background: #1e3934; font-weight: bold; color: white;">
+								<i class="fas fa-tachometer-alt nav-icon"></i>
+								<p>
+									CALENDAR <i class="right fas fa-angle-left"></i>
+								</p>
+						</a>
 
-            <ul class="nav nav-treeview">
-                 <li class="nav-item" id="roomlayout">
-                    <a href="#" class="nav-link">
-                        <i class="far fa-circle nav-icon"></i>
-                        <p>Add Map Data</p>
-                    </a>
-                </li>
-                
-                <li class="nav-item" id="viewmapdetails">
-                    <a href="#" class="nav-link">
-                        <i class="far fa-circle nav-icon"></i>
-                        <p>View Map</p>
-                    </a>
-                </li>
-                                   
-            </ul>
-        </li>
-    </ul>
-</li>
+							<ul class="nav nav-treeview">
+								<li class="nav-item"><a href="#" class="nav-link"
+									style="background: #557a95; font-weight: bold; color: #F5F5F5;">
+										<i class="fas fa-hand-holding-usd nav-icon"></i>
+										<p>
+											Schedule Manager <i class="nav-icon fas fa-angle-left right"></i>
+										</p>
+								</a>
+
+									<ul class="nav nav-treeview">
+
+										<li class="nav-item" id="scheduletype"><a href="#"
+											class="nav-link"> <i class="far fa-circle nav-icon"></i>
+												<p>Schedule Type</p>
+										</a></li>
+
+										<li class="nav-item" id="scheduleevents"><a href="#"
+											class="nav-link"> <i class="far fa-circle nav-icon"></i>
+												<p>Schedule Events</p>
+										</a></li>
+
+									</ul></li>
+							</ul></li>
+
+						<li class="nav-item"><a href="#" class="nav-link"
+							style="background: #5b8c84; font-weight: bold; color: white;">
+								<i class="fas fa-tachometer-alt nav-icon"></i>
+								<p>
+									MKJC MAP <i class="right fas fa-angle-left"></i>
+								</p>
+						</a>
+
+							<ul class="nav nav-treeview">
+								<li class="nav-item"><a href="#" class="nav-link"
+									style="background: #557a95; font-weight: bold; color: #F5F5F5;">
+										<i class="fas fa-hand-holding-usd nav-icon"></i>
+										<p>
+											Map Manager <i class="nav-icon fas fa-angle-left right"></i>
+										</p>
+								</a>
+
+									<ul class="nav nav-treeview">
+										<li class="nav-item" id="roomlayout"><a href="#"
+											class="nav-link"> <i class="far fa-circle nav-icon"></i>
+												<p>Add Map Data</p>
+										</a></li>
+
+										<li class="nav-item" id="viewmapdetails"><a href="#"
+											class="nav-link"> <i class="far fa-circle nav-icon"></i>
+												<p>View Map</p>
+										</a></li>
+
+									</ul></li>
+							</ul></li>
 					</ul>
 				</nav>
 				<!-- /.sidebar-menu -->
@@ -749,15 +752,14 @@ rotate(
 							<h1 class="m-0">Dashboard</h1>
 						</div>
 					</div>
+				</div>
 			</div>
-			</div>
-			<section class="content">
-			</section>
+			<section class="content"></section>
 			<!-- /.content -->
 			<div id="global-loader" class="loader-overlay">
 				<div class="spinner-box">
-					<i class="fa fa-spinner fa-spin" style="font-size: 42px;
-    color: #007bff;"></i> 
+					<i class="fa fa-spinner fa-spin"
+						style="font-size: 42px; color: #007bff;"></i>
 					<p class="loading-text">Loading please wait...</p>
 				</div>
 			</div>
@@ -775,8 +777,7 @@ rotate(
 	<!-- ./wrapper -->
 
 	<!-- jQuery -->
-	<script
-		src="<%=request.getContextPath()%>/assets/js/jquery/jquery.js"></script>
+	<script src="<%=request.getContextPath()%>/assets/js/jquery/jquery.js"></script>
 	<script
 		src="<%=request.getContextPath()%>/assets/js/jquery/jquery.min.js"></script>
 	<!-- jQuery UI 1.11.4 -->
@@ -815,16 +816,18 @@ rotate(
 	<script
 		src="<%=request.getContextPath()%>/assets/js/jquery-validation/additional-methods.js"
 		type="text/javascript"></script>
-<script src="<%=request.getContextPath()%>/assets/js/form-validation.js"
+	<script
+		src="<%=request.getContextPath()%>/assets/js/form-validation.js"
 		type="text/javascript"></script>
-<script src="<%=request.getContextPath()%>/assets/js/map/d3.min.js"></script>
+	<script src="<%=request.getContextPath()%>/assets/js/map/d3.min.js"></script>
 
-<script>
-    var contextPath = "<%=request.getContextPath()%>";
-</script>
+	<script>
+    var contextPath = "<%=request.getContextPath()%>
+		";
+	</script>
 
-<script src="<%=request.getContextPath()%>/assets/js/client.js"></script>
-<script src="<%=request.getContextPath()%>/assets/js/map/floor-map.js"></script>
+	<script src="<%=request.getContextPath()%>/assets/js/client.js"></script>
+	<script src="<%=request.getContextPath()%>/assets/js/map/floor-map.js"></script>
 
 </body>
 

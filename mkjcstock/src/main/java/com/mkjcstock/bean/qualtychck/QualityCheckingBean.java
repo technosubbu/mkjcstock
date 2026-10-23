@@ -93,6 +93,7 @@ private String allottedqty;
 private String datevalue;
 private String roomnumber;
 private String remainingcount;
+private String itemmodelimage;
 
 public String getQuotationdate() {
 	return quotationdate;
@@ -640,5 +641,10 @@ public String getRemainingcount() {
 public void setRemainingcount(String remainingcount) {
 	this.remainingcount = remainingcount;
 }
-
+public String getItemmodelimage() {
+	return itemmodelimage;
+}
+public void setItemmodelimage(String itemmodelimage) {
+	this.itemmodelimage = itemmodelimage;
+}
 }

@@ -3021,4 +3021,26 @@
     	<url-pattern>/portal/AddRoomAllocation</url-pattern>
   	</servlet-mapping>
   	
+  	<servlet>
+    	<description></description>
+    	<display-name>DeleteRoomAllocation</display-name>
+    	<servlet-name>DeleteRoomAllocation</servlet-name>
+    	<servlet-class>com.mkjcstock.controller.roomallocation.DeleteRoomAllocation</servlet-class>
+ 	</servlet>
+  	<servlet-mapping>
+    	<servlet-name>DeleteRoomAllocation</servlet-name>
+    	<url-pattern>/portal/DeleteRoomAllocation</url-pattern>
+  	</servlet-mapping>
+  	  	
+  	<servlet>
+    	<description></description>
+    	<display-name>AddRoomAllocationSerialNo</display-name>
+    	<servlet-name>AddRoomAllocationSerialNo</servlet-name>
+    	<servlet-class>com.mkjcstock.controller.roomallocation.AddRoomAllocationSerialNo</servlet-class>
+ 	</servlet>
+  	<servlet-mapping>
+    	<servlet-name>AddRoomAllocationSerialNo</servlet-name>
+    	<url-pattern>/portal/AddRoomAllocationSerialNo</url-pattern>
+  	</servlet-mapping>
+  	
 </web-app>

@@ -261,7 +261,7 @@ table {
 					<h3 class="card-title">
 						<b>UPDATE THE ALLOTTED ITEMS DETAILS</b>
 					</h3>
-					<div class="card-tools">
+					<!-- <div class="card-tools">
 						<div class="col" id="adddept">
 							<button type="button" class="btn btn-default"
 								onclick="updateallocation()">
@@ -269,7 +269,7 @@ table {
 									Allocation</b>
 							</button>
 						</div>
-					</div>
+					</div> -->
 				</div>
 			</div>
 		</div>
@@ -451,7 +451,7 @@ table {
 								<th width="7%">Action</th>
 							</tr>
 						</thead>
-						<tbody>
+						<tbody id="roomAllocationRows">
 							<%!int x = 1;%>
 							<% int count = 0; %>
 							<%RoomAllocationService ss = new RoomAllocationService();
@@ -462,11 +462,11 @@ table {
 								if (count % 2 == 0) {
 								RoomAllocationBean sb = (RoomAllocationBean) itr.next();
 							%>
-							<tr><td><%=x%>.<%x++;%></td>
-								<td><%=sb.getFilename() %></td>
+							<tr class="room-allocation-row"><td><%=x%>.<%x++;%></td>
+								<td><img src="<%=sb.getFilename()%>" alt="Item Image" class="img-thumbnail" 
+										 style="max-height: 50px; min-width: 50px; object-fit: cover;"></td>
 								<td title="(<%=sb.getBlockname()%> -- <%=sb.getFloorname()%>)">
-									<%=sb.getRoomnumber()%> (<%=sb.getRoompurpose()%>)
-								</td>
+									<%=sb.getRoomnumber()%> (<%=sb.getRoompurpose()%>)</td>
 								<td><%=sb.getDatevalue()%></td>
 								<td><%=sb.getItemproperties() %></td>
 								<td><span><%=sb.getItemcode()%></span></td>

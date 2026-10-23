@@ -252,7 +252,7 @@ table {
 			<div class="card">
 				<div class="card-header">
 					<h3 class="card-title">
-						<b>View or Delete Quality Check</b>
+						<b>View or Delete (DEFECTED ITEM DETAILS)</b>
 					</h3>
 
 				</div>

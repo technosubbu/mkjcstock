@@ -11,7 +11,6 @@ import java.util.List;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
-import com.mkjcstock.bean.qualtychck.QualityCheckingBean;
 import com.mkjcstock.bean.roomallocation.RoomAllocationBean;
 import com.mkjcstock.dao.connection.basedao.BaseDAO;
 import com.mkjcstock.utility.date.dateconversion.DateConverter;
@@ -35,11 +34,10 @@ public class RoomAllocationDao extends BaseDAO {
 	 * bean.setGrialid(rs.getString(1)); } } return bean; } catch (SQLException e) {
 	 * log.error("Error Inserting Room Allocation", e); throw e; } }
 	 */
-
 	public RoomAllocationBean addRoomAllocationDetails(Connection con, RoomAllocationBean bean) throws SQLException {
-		String updateSql = "UPDATE invoicedetails " + "SET remqty = COALESCE(remqty, quantity) - ? "
-				+ "WHERE invid = ? " + "AND COALESCE(remqty, quantity) >= ?";
-		String insertSql = "INSERT INTO itemroomallocation " + "(acadid, depid, qureid, genitemid, invid, romid, "
+		String updateSql = "UPDATE invoicedetails SET remqty = COALESCE(remqty, quantity) - ? "
+				+ "WHERE invid = ? AND COALESCE(remqty, quantity) >= ?";
+		String insertSql = "INSERT INTO itemroomallocation (acadid, depid, qureid, genitemid, invid, romid, "
 				+ "allotedqty, datevalue, description, status, username, createdat) "
 				+ "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NOW())";
 		try {
@@ -162,7 +160,6 @@ public class RoomAllocationDao extends BaseDAO {
 	}
 
 	public List<RoomAllocationBean> getRoomAllocationDetails(Connection con, RoomAllocationBean bb) {
-
 		PreparedStatement ps = null;
 		ResultSet rs = null;
 		List<RoomAllocationBean> allocations = new ArrayList<>();
@@ -174,35 +171,30 @@ public class RoomAllocationDao extends BaseDAO {
 				+ "ira.username AS ira_username, " + "ira.createdat AS ira_createdat, "
 				+ "img.itemcodes AS itemcodes, img.filenames AS filenames, "
 				+ "ay.academicyear AS academicyear, " + "dt.departmentname AS departmentname, "
-				+ "qr.quotationno AS quotationno, " + "gi.genitem AS genitem, " + "gi.photo AS photo, "
-				+ "id.vdrid AS vdrid, " + "id.rate AS rate, " + "id.igst AS igst, " + "id.hsnid AS hsnid, "
-				+ "id.quantity AS quantity, " + "id.unit AS unit, " + "id.discount AS discount, "
-				+ "id.totalamount AS totalamount, " + "id.gstrate AS gstrate, " + "id.gstid AS gstid, "
-				+ "vdr.businessname AS businessname, " + "r.roomnumber AS roomnumber, " + "r.status AS roomstatus, "
-				+ "r.description AS roomdescription, " + "b.bloid AS bloid, " + "b.blockname AS blockname, "
-				+ "b.alias AS blockalias, " + "f.floid AS floid, " + "f.floorname AS floorname, "
-				+ "f.alias AS flooralias, " + "rp.rpid AS rpid, " + "rp.roompurpose AS roompurpose "
-				+ "FROM itemroomallocation AS ira " + "LEFT JOIN academicyear AS ay ON ay.acadid = ira.acadid "
+				+ "qr.quotationno AS quotationno, gi.genitem AS genitem, gi.photo AS photo, "
+				+ "id.vdrid AS vdrid, id.rate AS rate, id.igst AS igst, id.hsnid AS hsnid, "
+				+ "id.quantity AS quantity, id.unit AS unit, id.discount AS discount, "
+				+ "id.totalamount AS totalamount, id.gstrate AS gstrate, " + "id.gstid AS gstid, "
+				+ "vdr.businessname AS businessname, r.roomnumber AS roomnumber, " + "r.status AS roomstatus, "
+				+ "r.description AS roomdescription, b.bloid AS bloid, " + "b.blockname AS blockname, "
+				+ "b.alias AS blockalias, f.floid AS floid, f.floorname AS floorname, "
+				+ "f.alias AS flooralias, rp.rpid AS rpid, " + "rp.roompurpose AS roompurpose "
+				+ "FROM itemroomallocation AS ira LEFT JOIN academicyear AS ay ON ay.acadid = ira.acadid "
 				+ "LEFT JOIN departmenttype AS dt ON dt.depid = ira.depid "
 				+ "LEFT JOIN quotationregister AS qr ON qr.qureid = ira.qureid "
-				+ "LEFT JOIN genericitem AS gi ON gi.genitemid = ira.genitemid " + "LEFT JOIN invoicedetails AS id "
-				+ "ON id.invid = ira.invid " + "AND id.qureid = ira.qureid " + "AND id.genitemid = ira.genitemid "
-				+ "LEFT JOIN ( "
-				+ "    SELECT acadid, depid, qureid, genitemid, invid, "
+				+ "LEFT JOIN genericitem AS gi ON gi.genitemid = ira.genitemid LEFT JOIN invoicedetails AS id "
+				+ "ON id.invid = ira.invid AND id.qureid = ira.qureid AND id.genitemid = ira.genitemid "
+				+ "LEFT JOIN (SELECT acadid, depid, qureid, genitemid, invid, "
 				+ "           GROUP_CONCAT(DISTINCT itemcode ORDER BY itmmdlimgid "
 				+ "               SEPARATOR ', ') AS itemcodes, "
 				+ "           GROUP_CONCAT(filename ORDER BY itmmdlimgid "
 				+ "               SEPARATOR ', ') AS filenames "
 				+ "    FROM genitemmodelimages "
-				+ "    GROUP BY acadid, depid, qureid, genitemid, invid "
-				+ ") AS img "
-				+ "ON img.acadid = ira.acadid "
-				+ "AND img.depid = ira.depid "
-				+ "AND img.qureid = ira.qureid "
-				+ "AND img.genitemid = ira.genitemid "
+				+ "    GROUP BY acadid, depid, qureid, genitemid, invid) AS img "
+				+ "ON img.acadid = ira.acadid AND img.depid = ira.depid "
+				+ "AND img.qureid = ira.qureid AND img.genitemid = ira.genitemid "
 				+ "AND img.invid = ira.invid "
-				
-				+ "LEFT JOIN ( " + "    SELECT vip.invid, vip.qureid, vip.genitemid, " + "           GROUP_CONCAT("
+				+ "LEFT JOIN (SELECT vip.invid, vip.qureid, vip.genitemid, GROUP_CONCAT("
 				+ "               CONCAT(gip.propertyname, ': ', vip.propvalue) "
 				+ "               ORDER BY vip.gitpid SEPARATOR ', '" + "           ) AS itemproperties "
 				+ "    FROM vdrinvitemproperties AS vip " + "    LEFT JOIN genericitemproperties AS gip "
@@ -211,10 +203,8 @@ public class RoomAllocationDao extends BaseDAO {
 				+ "AND ip.genitemid = ira.genitemid " + "LEFT JOIN vendorprofile AS vdr ON vdr.vdrid = id.vdrid "
 				+ "LEFT JOIN room AS r ON r.romid = ira.romid " + "LEFT JOIN block AS b ON b.bloid = r.bloid "
 				+ "LEFT JOIN floor AS f ON f.floid = r.floid " + "LEFT JOIN purposeofroom AS rp ON rp.rpid = r.rpid ");
-
 		List<String> conditions = new ArrayList<>();
 		List<Object> parameters = new ArrayList<>();
-
 		if (bb != null) {
 			if (bb.getAcadid() != null && !bb.getAcadid().isEmpty()) {
 				conditions.add("ira.acadid = ?");
@@ -224,7 +214,7 @@ public class RoomAllocationDao extends BaseDAO {
 				conditions.add("ira.depid = ?");
 				parameters.add(bb.getDepid());
 			}
-			if (bb.getQureid() != null && !bb.getQureid().isEmpty()) {
+			if (bb.getQureid() != null && !bb.getQureid().isEmpty()){
 				conditions.add("ira.qureid = ?");
 				parameters.add(bb.getQureid());
 			}
@@ -245,20 +235,15 @@ public class RoomAllocationDao extends BaseDAO {
 				parameters.add(bb.getGrialid());
 			}
 		}
-
 		if (!conditions.isEmpty()) {
 			sql.append(" WHERE ").append(String.join(" AND ", conditions));
 		}
-
 		try {
 			ps = con.prepareStatement(sql.toString());
-
 			for (int i = 0; i < parameters.size(); i++) {
 				ps.setObject(i + 1, parameters.get(i));
 			}
-
 			rs = ps.executeQuery();
-
 			while (rs.next()) {
 				RoomAllocationBean current = new RoomAllocationBean();
 				current.setGrialid(rs.getString("ira_grialid"));
@@ -325,12 +310,10 @@ public class RoomAllocationDao extends BaseDAO {
 				}
 			}
 		}
-
 		return allocations;
 	}
 	
-	public String deleteAllottedItem(
-	        Connection con, RoomAllocationBean beanValue) {
+	public String deleteAllottedItem(Connection con, RoomAllocationBean beanValue) {
 	    if (beanValue == null
 	            || beanValue.getGrialid() == null
 	            || beanValue.getGrialid().trim().isEmpty()) {
@@ -406,6 +389,53 @@ public class RoomAllocationDao extends BaseDAO {
 	            log.error("Could not restore connection auto-commit state", e);
 	        }
 	    }
+	}
+	
+	public RoomAllocationBean getSerialnoDetailsAlreadyAlloted(Connection con, RoomAllocationBean bean)
+			throws SQLException {
+		String sql = "select arsnid from allotromsrlnos where invsnid=?";
+		try (PreparedStatement ps = con.prepareStatement(sql)) {
+			ps.setString(1, bean.getInvsnid());
+			try (ResultSet rs = ps.executeQuery()) {
+				if (!rs.next()){
+					return null;
+				}
+				RoomAllocationBean found = new RoomAllocationBean();
+				found.setArsnid(rs.getString("arsnid"));
+				return found;
+			}
+		}
+	}
+	
+	public RoomAllocationBean allotSerialnoDtltoRoom(Connection con, RoomAllocationBean bean)
+			throws SQLException {
+		String sql = "insert into allotromsrlnos(acadid,depid,qureid,genitemid,invid,invfaid,invsnid,romid,utilisedcount,"
+				+ "username,description,status,createdat) values(?,?,?,?,?,?,?,?,?,?,?,?,now())";
+		try (PreparedStatement ps = con.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
+			ps.setString(1, bean.getAcadid());
+			ps.setString(2, bean.getDepid());
+			ps.setString(3, bean.getQureid());
+			ps.setString(4, bean.getGenitemid());
+			ps.setString(5, bean.getInvid());
+			ps.setString(6, bean.getInvfaid());
+			ps.setString(7, bean.getInvsnid());
+			ps.setString(8, bean.getRoomid());
+			ps.setString(9, bean.getUtilisedcount());
+			ps.setString(10, bean.getUsername());
+			ps.setString(11, bean.getDescription());
+			ps.setString(12, bean.getStatus());
+			if (ps.executeUpdate() == 0) {
+				return null; }
+			try (ResultSet rs = ps.getGeneratedKeys()) {
+				if (rs.next()) {
+					bean.setArsnid(rs.getString(1));
+				}
+			}
+			return bean;
+		} catch (SQLException e) {
+			log.error("Error inserting serial number for room allottment", e);
+			throw e;
+		}
 	}
 
 	private void rollbackQuietly(Connection con) {

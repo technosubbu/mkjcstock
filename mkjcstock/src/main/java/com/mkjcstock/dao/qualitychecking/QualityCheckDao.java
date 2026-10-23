@@ -11,7 +11,6 @@ import java.util.List;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
-import com.mkjcstock.bean.general.accounts.settings.IncomExpendSettingsBean;
 import com.mkjcstock.bean.qualtychck.QualityCheckingBean;
 import com.mkjcstock.dao.connection.basedao.BaseDAO;
 import com.mkjcstock.utility.date.dateconversion.DateConverter;
@@ -256,19 +255,22 @@ public class QualityCheckDao extends BaseDAO {
 				+ "qc.genitemid, qc.invid, qc.dfctprodcnt, "
 				+ "qc.description AS qcdescription, qc.status AS qcstatus, "
 				+ "qc.username AS qcusername, qc.createdat AS qccreatedat, "
+				+ "gmi.itmmdlimgid, gmi.filename AS modelimagefilename,gmi.itemcode, "
 				+ "id.vdrid, id.invfaid, id.rate, id.igst, id.hsnid,id.remqty, "
-				+ "id.quantity, id.unit, id.discount, id.totalamount, " + "id.gstrate, id.gstid, "
+				+ "id.quantity, id.unit, id.discount, id.totalamount, id.gstrate, id.gstid, "
 				+ "gi.genitem, gi.photo, vdr.businessname, hd.hsncode, "
-				+ "gst.gstpercentage, vii.invdate, vii.invqty, " + "vii.grandtotamt, vii.invno, "
-				+ "vp.invitpropid, gp.propertyname, vp.propvalue " + "FROM qualitychecking AS qc "
-				+ "INNER JOIN invoicedetails AS id " + "ON id.invid = qc.invid AND id.genitemid = qc.genitemid "
+				+ "gst.gstpercentage, vii.invdate, vii.invqty, vii.grandtotamt, vii.invno, "
+				+ "vp.invitpropid, gp.propertyname, vp.propvalue FROM qualitychecking AS qc "
+				+ "INNER JOIN invoicedetails AS id ON id.invid = qc.invid AND id.genitemid = qc.genitemid "
 				+ "INNER JOIN genericitem AS gi ON gi.genitemid = qc.genitemid "
 				+ "INNER JOIN hsndetails AS hd ON hd.hsnid = id.hsnid "
 				+ "INNER JOIN gstdetails AS gst ON gst.gstid = id.gstid "
 				+ "INNER JOIN vendorprofile AS vdr ON vdr.vdrid = id.vdrid "
-				+ "LEFT JOIN vdrinvinfos AS vii ON vii.qureid = qc.qureid " + "LEFT JOIN vdrinvitemproperties AS vp "
+				+ "LEFT JOIN vdrinvinfos AS vii ON vii.qureid = qc.qureid LEFT JOIN vdrinvitemproperties AS vp "
 				+ "ON vp.invid = qc.invid AND vp.genitemid = qc.genitemid "
-				+ "LEFT JOIN genericitemproperties AS gp ON gp.gitpid = vp.gitpid");
+				+ "LEFT JOIN genericitemproperties AS gp ON gp.gitpid = vp.gitpid "
+				+ "LEFT JOIN genitemmodelimages AS gmi "
+				+ "ON gmi.genitemid = qc.genitemid AND gmi.invid = qc.invid ");
 		if (bb != null) {
 			if (bb.getAcadid() != null && !bb.getAcadid().isEmpty()) {
 				conditions.add("qc.acadid = ?");
@@ -340,6 +342,8 @@ public class QualityCheckDao extends BaseDAO {
 					bean.setInvitpropid(rs.getString("invitpropid"));
 					bean.setItempropertyname(rs.getString("propertyname"));
 					bean.setPropvalue(rs.getString("propvalue"));
+					bean.setItemmodelimage(rs.getString("modelimagefilename"));
+					bean.setItemcode(rs.getString("gmi.itemcode"));
 					results.add(bean);
 				}
 			}

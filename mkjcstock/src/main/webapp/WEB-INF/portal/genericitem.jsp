@@ -269,9 +269,8 @@ if (getdelmessage !=null) {
               </div>
               
             <div id="updateacademicyear-modal" class="modal fade" data-backdrop="false" tabindex="-1" aria-hidden="true">
-                      
-        <div class="modal-dialog">
-          <div class="modal-content">
+        	<div class="modal-dialog">
+          	<div class="modal-content">
             <form class="updatedepartment" name="updatedepartment" method="post" action="">
                 <div class="modal-header">
               <h4 class="modal-title">Update Generic Item Name Information</h4> 

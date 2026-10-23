@@ -5,8 +5,6 @@ import java.util.List;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
-
-import com.mkjcstock.bean.invoice.InvoiceBean;
 import com.mkjcstock.bean.qualtychck.QualityCheckingBean;
 import com.mkjcstock.bean.roomallocation.RoomAllocationBean;
 import com.mkjcstock.dao.connection.DBConnection;
@@ -87,6 +85,76 @@ public class RoomAllocationService {
 	    }
 	}
 	
+	public String deleteAllottedItem(RoomAllocationBean bean) {
+	    Connection con = null;
+	    String grialid = (bean != null)
+	                    ? bean.getGrialid()
+	                    : null;
+	    log.debug("Service starting Room Allocation. grialid: {}",grialid);
+	    try {
+	        con = db.getconnection();
+	        TransactionManager.begin(con);
+	        String status =dao.deleteAllottedItem(con, bean);
+	        if ("SUCCESS".equals(status)) {
+	            TransactionManager.commit(con);
+	            log.info("Generic Item Room Allocation delete committed successfully. grialid: {}",grialid);
+	        } else {
+	            TransactionManager.rollback(con);
+	            log.warn("Generic Item Room Allocation deletion rejected. Transaction rolled back. grialid: {}",grialid);
+	        }
+	        return status;
+	    } catch (Exception e) {
+	        try {
+	            TransactionManager.rollback(con);
+	        } catch (Exception rollbackEx) {
+	            log.error("Rollback failed. grialid: {}",grialid,rollbackEx);
+	        }
+	        log.error("Critical error while deleting Generic Item Room Allocation. grialid: {}",grialid,e);
+	        return "SYSTEM_ERROR";
+	    } finally {
+	        try {
+	            TransactionManager.end(con);
+	        } catch (Exception ex) {
+	            log.error("Failed to finalize transaction. grialid: {}",grialid,ex);
+	        }
+	        try {
+	            db.closeConnection(con);
+	        } catch (Exception ex) {
+	            log.error("Failed to close database connection. grialid:{}",grialid,ex);
+	        }
+	    }
+	}
+	
+	public RoomAllocationBean allotSerialnoDtltoRoom(RoomAllocationBean bean) throws Exception {
+		if (bean == null) {
+			throw new IllegalArgumentException("Allotted serial number details are required.");
+		}
+		Connection con = null;
+		try {
+			log.info("Serial number allotted has been started");
+			con = db.getconnection();
+			TransactionManager.begin(con);
+			RoomAllocationBean existing = dao.getSerialnoDetailsAlreadyAlloted(con, bean);
+			if (existing != null) {
+				throw new IllegalArgumentException("Already Utilised this serial number: " + existing.getArsnid());
+			}
+			System.out.println("not allotted any of the room");
+			RoomAllocationBean result = dao.allotSerialnoDtltoRoom(con, bean);
+			if (result == null) {
+				throw new IllegalStateException("Failed to allotted serial number record.");
+			}
+			TransactionManager.commit(con);
+			log.info("This serial number allotted successfully on the room. arsnid: {}", result.getArsnid());
+			return result;
+		} catch (Exception e) {
+			rollback(con);
+			log.error("Error creating quality check", e);
+			throw e;
+		} finally {
+			endAndClose(con);
+		}
+	}
+	
 	private void rollback(Connection con){
 		if (con != null) {
 			try {
@@ -102,7 +170,7 @@ public class RoomAllocationService {
 			try {
 				TransactionManager.end(con);
 			} catch (Exception endError) {
-				log.error("Error ending quality check transaction", endError);
+				log.error("Error ending Room Allocation transaction", endError);
 			} finally {
 				db.closeConnection(con);
 			}

@@ -262,7 +262,8 @@ table {
 						<div class="col" id="adddept">
 							<button type="button" class="btn btn-default"
 								onclick="updateallocation()">
-								<i class="fa fa-id-badge" aria-hidden="true"></i> &nbsp; <b>Update Allocation</b>
+								<i class="fa fa-id-badge" aria-hidden="true"></i> &nbsp; <b>Update
+									Allocation</b>
 							</button>
 						</div>
 					</div>
@@ -420,6 +421,9 @@ table {
 									readonly id="ivdrtotqty" value="">
 							</div>
 						</div>
+						
+						<input type="hidden" id="hiddeninviddetails" name="hiddeninviddetails" value=""/>
+						
 					</div>
 				</div>
 			</div>
@@ -431,106 +435,188 @@ table {
 			<div class="card card-info">
 				<div class="card-header">
 					<div class="card-title">
-						<b>Previously quoted room</b>
+						<b>Details</b>
 					</div>
 				</div>
 				<div class="card-body">
 					<div class="row">
-						<div class="col-3">
-							<div class="form-group">
-								<label for="aldatevalue">Date Value</label> <input
-									class="form-control" type="date" id="aldatevalue"
-									name="aldatevalue" value="" />
+						<div class="col-5">
+							<div class="card">
+								<div class="card-header">
+									<div class="card-title">
+										<b>Requirement Based Site Details</b>
+									</div>
+								</div>
+								<div class="card-body">
+									<div class="col-12">
+										<div class="form-group">
+											<label for="nblock">Block</label> <input class="form-control"
+												type="text" name="nblock" id="nblock" readonly value="">
+										</div>
+									</div>
+									<div class="row">
+										<div class="col-6">
+											<div class="form-group">
+												<label for="nfloor">Floor Number</label> <input
+													class="form-control" type="text" name="nfloor" readonly
+													id="nfloor" value="">
+											</div>
+										</div>
+										<div class="col-6">
+											<div class="form-group">
+												<label for="nroomn">Room Number (Purpose)</label> <input
+													class="form-control" type="text" name="nroomn" readonly
+													id="nroomn" value="">
+											</div>
+										</div>
+									</div>
+									<div class="row">
+										<div class="col-3" id="exist-img">
+
+											<%--<div class="form-group">
+											 <img src=${pageContext.request.contextPath}/GenericItemImageDelivery?file=<%=cb.getPhoto() %>
+                     						id=<%=cb.getGenitemid()%> alt="Photo Not Available" title="Generic Item Photo" 
+                     						width="100px" height="100px">  
+										</div>--%>
+										</div>
+										<div class="col-5" id="model-img"></div>
+										<div class="col-4" id="model-code">
+											<div class="form-group">
+												<label for="nitemcode">Item Code</label> <input
+													class="form-control" type="text" name="nitemcode" readonly
+													id="nitemcode" value="" style="color: red;">
+											</div>
+										</div>
+
+									</div>
+
+									<input type="hidden" id="hidromid" name="hidromid" value="" />
+								</div>
+							</div>
+
+						</div>
+						<div class="col-7">
+							<div class="card">
+								<div class="card-header">
+									<div class="card-title">
+										<b>Stock Details by Selected Item</b>
+									</div>
+								</div>
+								<div class="card-body">
+									<div class="row">
+										<div class="col-3">
+											<div class="form-group">
+												<label for="ratotitem">Total</label> <input
+													class="form-control" type="number" name="ratotitem" min="0"
+													readonly id="ratotitem" value="">
+											</div>
+										</div>
+										<div class="col-3">
+											<div class="form-group">
+												<label for="ratotitemunit">Unit</label> <input
+													class="form-control" type="text" id="ratotitemunit"
+													name="ratotitemunit" readonly value="">
+											</div>
+										</div>
+										<div class="col-3">
+											<div class="form-group">
+												<label for="radefitem">Defected</label> <input
+													class="form-control" type="number" id="radefitem"
+													name="radefitem" min="0" readonly value="">
+											</div>
+										</div>
+										<div class="col-3">
+											<div class="form-group">
+												<label for="raremitem">Remaining</label> <input
+													class="form-control" type="number" id="raremitem"
+													name="raremitem" min="0" readonly value="">
+											</div>
+										</div>
+									</div>
+									<div class="row">
+										<div class="col-3">
+											<div class="form-group">
+												<label for="aldatevalue">Date Value</label> <input
+													class="form-control" type="date" id="aldatevalue"
+													name="aldatevalue" value="" />
+											</div>
+										</div>
+										<div class="col-3">
+											<div class="form-group">
+												<label for="racuralloc">Current Allocation</label> <input
+													class="form-control" type="number" id="racuralloc"
+													name="racuralloc" min="0" value=""
+													onkeyup="stockallocation(this.value)">
+											</div>
+										</div>
+										<div class="col-6">
+											<div class="form-group">
+												<label for="descdet">Description</label>
+												<textarea class="form-control" rows="4" id="descdet"
+													name="descdet" placeholder="Enter the description details"
+													maxlength="299" required="">DESCRIPTION</textarea>
+											</div>
+										</div>
+
+									</div>
+									<div class="card-footer justify-content-between">
+										<input type="submit" class="btn btn-success ml-8"
+											value="Allocate" onclick="addtoroomallocation()">
+									</div>
+								</div>
 							</div>
 						</div>
-						<div class="col-3">
-							<div class="form-group">
-								<label for="nblock">Block</label> <input class="form-control"
-									type="text" name="nblock" id="nblock" readonly value="">
-							</div>
-						</div>
-						<div class="col-3">
-							<div class="form-group">
-								<label for="nfloor">Floor Number</label> <input
-									class="form-control" type="text" name="nfloor" readonly
-									id="nfloor" value="">
-							</div>
-						</div>
-						<div class="col-3">
-							<div class="form-group">
-								<label for="nroomn">Room Number</label> <input
-									class="form-control" type="text" name="nroomn" readonly
-									id="nroomn" value="">
-							</div>
-						</div>
-						<input type="hidden" id="hidromid" name="hidromid" value="" />
+						<hr>
 					</div>
-					<hr>
-					<h4 class="text-info">
-						<span><b>for Already Allotted(Based on the Requirement)</b></span>
-					</h4>
-					<div class="row">
-						<div class="col-2">
-							<div class="form-group">
-								<label for="ratotitem">Total Quantity</label> <input
-									class="form-control" type="number" name="ratotitem" min="0"
-									readonly id="ratotitem" value="">
-							</div>
-						</div>
-						<div class="col-1">
-							<div class="form-group">
-								<label for="ratotitemunit">Unit</label> <input
-									class="form-control" type="text" id="ratotitemunit"
-									name="ratotitemunit" readonly value="">
-							</div>
-						</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<div class="row">
+		<div class="col-6">
+			<div class="form-group">
+				<label class="font-weight-bold">Item Serial Nos. 
+				<i class="fas fa-info-circle text-light" style="cursor: pointer;" 
+				title="Which serial number was allotted to the item in that specific room? (or) You can allot the same room and different room on the below the condition"></i> </label>
+				<div class="card card-outline card-info mb-0">
+					<div class="card-body p-0"
+						style="max-height: 300px; overflow-y: auto; overflow-x: hidden;">
+						<div class="table-responsive">
+							<table class="table table-sm table-striped table-hover mb-0"
+								id="serialNoTable">
 
-						<div class="col-2">
-							<div class="form-group">
-								<label for="radefitem">Defected Count</label> <input
-									class="form-control" type="number" id="radefitem"
-									name="radefitem" min="0" readonly value="">
-							</div>
-						</div>
+								<thead class="bg-light"
+									style="position: sticky; top: 0; z-index: 2;">
+									<tr>
+										<th style="width: 20%">Si. Nos.</th>
+										<th style="width: 45%">Value</th>
+										<th style="width: 35%">Action</th>
+									</tr>
+								</thead>
 
-						<div class="col-2">
-							<div class="form-group">
-								<label for="raremitem">Remaining Count</label> <input
-									class="form-control" type="number" id="raremitem"
-									name="raremitem" min="0" readonly value="">
-							</div>
-						</div>
-
-						<div class="col-2">
-							<div class="form-group">
-								<label for="racuralloc">Current Allocation</label> <input
-									class="form-control" type="number" id="racuralloc"
-									name="racuralloc" min="0" value=""
-									onkeyup="stockallocation(this.value)">
-							</div>
-						</div>
-						<div class="col-3">
-							<div class="form-group">
-								<label for="descdet">Description</label>
-								<textarea class="form-control" rows="4" id="descdet"
-									name="descdet" placeholder="Enter the description details"
-									maxlength="299" required="">DESCRIPTION</textarea>
-							</div>
-						</div>
-						<div class="col-1">
-							<div class="form-group">
-								<label for="allocate"></label><input type="button"
-									class="form-control btn btn-primary" value="Allocate"
-									id="allocate" name="allocate" onclick="addtoroomallocation()">
-							</div>
+								<tbody id="dynamicSerialnoBody">
+									<!-- jQuery will inject rows here dynamically -->
+									<tr>
+										<td colspan="3" class="text-center text-muted p-3">
+											Select an item to view Serial Nos.</td>
+									</tr>
+								</tbody>
+							</table>
 						</div>
 					</div>
-					<hr>
-					<h4 class="text-info">
-						<span><b>To be Allotted</b></span>
-					</h4>
+				</div>
+			</div>
+		</div>
+
+
+		<div class="col-6">
+			<div class="card card-info">
+				<div class="card-header">
+					<div class="card-title">To be Allotted on different room</div>
+				</div>
+				<div class="card-body">
 					<div class="row">
-						<div class="col-3">
+						<div class="col-12">
 							<div class="form-group">
 								<label for="blockname">BLOCK NAME</label> <select
 									class="form-control getfloorbafloor" id="blockname"
@@ -550,7 +636,9 @@ table {
 								</select>
 							</div>
 						</div>
-						<div class="col-3">
+					</div>
+					<div class="row">
+						<div class="col-4">
 							<div class="form-group">
 								<label for="floorname">FLOOR NAME</label> <select
 									class="form-control getroomdetails" id="floorname"
@@ -559,38 +647,31 @@ table {
 								</select>
 							</div>
 						</div>
-						<div class="col-2">
+						<div class="col-8">
 							<div class="form-group">
-								<label for="roomnumber">Room Number</label> <select
+								<label for="roomnumber">Room Number & (Purpose)</label> <select
 									class="form-control" id="roomnumber" name="roomnumber">
 									<option value="">Select Any One</option>
 								</select>
 							</div>
 						</div>
-						<div class="col-2">
-							<div class="form-group">
-								<input type="button" class="form-control btn btn-primary"
-									value="Allocate" id="allocatenew" name="allocatenew"
-									onclick="clicktoallot()">
-							</div>
-						</div>
 					</div>
+				</div>
+
+				<div class="card-footer justify-content-between">
+					<input type="submit" class="btn btn-primary ml-8" value="Allocate"
+						onclick="clicktoallot()">
 				</div>
 			</div>
 		</div>
 	</div>
 
-	<div class="row"></div>
-
 	<%
 	} else {
-
 	HttpSession session1 = request.getSession();
 	session1.removeAttribute("username");
-
 	session1.invalidate();
 	response.sendRedirect(request.getContextPath() + "/index.html");
-
 	}
 	%>
 

@@ -252,7 +252,7 @@ table {
 			<div class="card">
 				<div class="card-header">
 					<h3 class="card-title">
-						<b>Apply Quality Check</b>
+						<b>MARK AS DEFECTED</b>
 					</h3>
 					
 				</div>

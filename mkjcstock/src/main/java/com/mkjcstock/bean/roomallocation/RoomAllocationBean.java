@@ -2,7 +2,9 @@ package com.mkjcstock.bean.roomallocation;
 
 public class RoomAllocationBean {
 
+
 private String qcid;
+private String arsnid;
 private String qcseid;
 private String qcspseid;
 private String quoteno;
@@ -105,6 +107,8 @@ private String floorname;
 private String flooralias;
 private String rpid;
 private String roompurpose;
+private String romid;
+private String utilisedcount;
 
 public String getQuotationdate() {
 	return quotationdate;
@@ -724,5 +728,22 @@ public String getRoompurpose() {
 public void setRoompurpose(String roompurpose) {
 	this.roompurpose = roompurpose;
 }
-
+public String getRomid() {
+	return romid;
+}
+public void setRomid(String romid) {
+	this.romid = romid;
+}
+public String getUtilisedcount() {
+	return utilisedcount;
+}
+public void setUtilisedcount(String utilisedcount) {
+	this.utilisedcount = utilisedcount;
+}
+public String getArsnid() {
+	return arsnid;
+}
+public void setArsnid(String arsnid) {
+	this.arsnid = arsnid;
+}
 }

@@ -3042,5 +3042,27 @@
     	<servlet-name>AddRoomAllocationSerialNo</servlet-name>
     	<url-pattern>/portal/AddRoomAllocationSerialNo</url-pattern>
   	</servlet-mapping>
+  	 	
+  	<servlet>
+    	<description></description>
+    	<display-name>VdrInvcItemSpecAmountDtlsAllot</display-name>
+    	<servlet-name>VdrInvcItemSpecAmountDtlsAllot</servlet-name>
+    	<servlet-class>com.mkjcstock.controller.roomallocation.VdrInvcItemSpecAmountDtlsAllot</servlet-class>
+ 	</servlet>
+  	<servlet-mapping>
+    	<servlet-name>VdrInvcItemSpecAmountDtlsAllot</servlet-name>
+    	<url-pattern>/portal/VdrInvcItemSpecAmountDtlsAllot</url-pattern>
+  	</servlet-mapping>
+  	
+  	<servlet>
+    	<description></description>
+    	<display-name>GetDefectProdUtilProdCountonSpecItem</display-name>
+    	<servlet-name>GetDefectProdUtilProdCountonSpecItem</servlet-name>
+    	<servlet-class>com.mkjcstock.controller.roomallocation.GetDefectProdUtilProdCountonSpecItem</servlet-class>
+ 	</servlet>
+  	<servlet-mapping>
+    	<servlet-name>GetDefectProdUtilProdCountonSpecItem</servlet-name>
+    	<url-pattern>/portal/GetDefectProdUtilProdCountonSpecItem</url-pattern>
+  	</servlet-mapping>
   	
 </web-app>

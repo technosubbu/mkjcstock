@@ -109,6 +109,23 @@ private String rpid;
 private String roompurpose;
 private String romid;
 private String utilisedcount;
+private String specVendorId;
+private String specIgst;
+private String specRate;
+private String specQuantity;
+private String specUnit;
+private String specDiscount;
+private String specTotalAmount;
+private String specGstRate;
+private String specUsername;
+private String specDescription;
+private String specStatus;
+private String specCreatedAt;
+
+private String propertyName;
+private String invoicePropertyValue;
+private String quotationPropertyValue;
+private String defprodcount;
 
 public String getQuotationdate() {
 	return quotationdate;
@@ -745,5 +762,101 @@ public String getArsnid() {
 }
 public void setArsnid(String arsnid) {
 	this.arsnid = arsnid;
+}
+public String getSpecVendorId() {
+	return specVendorId;
+}
+public void setSpecVendorId(String specVendorId) {
+	this.specVendorId = specVendorId;
+}
+public String getSpecIgst() {
+	return specIgst;
+}
+public void setSpecIgst(String specIgst) {
+	this.specIgst = specIgst;
+}
+public String getSpecRate() {
+	return specRate;
+}
+public void setSpecRate(String specRate) {
+	this.specRate = specRate;
+}
+public String getSpecQuantity() {
+	return specQuantity;
+}
+public void setSpecQuantity(String specQuantity) {
+	this.specQuantity = specQuantity;
+}
+public String getSpecUnit() {
+	return specUnit;
+}
+public void setSpecUnit(String specUnit) {
+	this.specUnit = specUnit;
+}
+public String getSpecDiscount() {
+	return specDiscount;
+}
+public void setSpecDiscount(String specDiscount) {
+	this.specDiscount = specDiscount;
+}
+public String getSpecTotalAmount() {
+	return specTotalAmount;
+}
+public void setSpecTotalAmount(String specTotalAmount) {
+	this.specTotalAmount = specTotalAmount;
+}
+public String getSpecGstRate() {
+	return specGstRate;
+}
+public void setSpecGstRate(String specGstRate) {
+	this.specGstRate = specGstRate;
+}
+public String getSpecUsername() {
+	return specUsername;
+}
+public void setSpecUsername(String specUsername) {
+	this.specUsername = specUsername;
+}
+public String getSpecDescription() {
+	return specDescription;
+}
+public void setSpecDescription(String specDescription) {
+	this.specDescription = specDescription;
+}
+public String getSpecStatus() {
+	return specStatus;
+}
+public void setSpecStatus(String specStatus) {
+	this.specStatus = specStatus;
+}
+public String getSpecCreatedAt() {
+	return specCreatedAt;
+}
+public void setSpecCreatedAt(String specCreatedAt) {
+	this.specCreatedAt = specCreatedAt;
+}
+public String getPropertyName() {
+	return propertyName;
+}
+public void setPropertyName(String propertyName) {
+	this.propertyName = propertyName;
+}
+public String getInvoicePropertyValue() {
+	return invoicePropertyValue;
+}
+public void setInvoicePropertyValue(String invoicePropertyValue) {
+	this.invoicePropertyValue = invoicePropertyValue;
+}
+public String getQuotationPropertyValue() {
+	return quotationPropertyValue;
+}
+public void setQuotationPropertyValue(String quotationPropertyValue) {
+	this.quotationPropertyValue = quotationPropertyValue;
+}
+public String getDefprodcount() {
+	return defprodcount;
+}
+public void setDefprodcount(String defprodcount) {
+	this.defprodcount = defprodcount;
 }
 }

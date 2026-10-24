@@ -1136,21 +1136,16 @@ public class VendorInvoiceInfoDao extends BaseDAO {
 
 	public List<InvoiceSerialNoBean> getInvoiceItemSpecPriceDetails(
 	        Connection con, InvoiceSerialNoBean bb) {
-
 	    PreparedStatement ps = null;
 	    ResultSet rs = null;
-
 	    List<InvoiceSerialNoBean> baseClasses = new ArrayList<>();
-
 	    StringBuilder sqlBuilder = new StringBuilder("select itspecinvid,acadid,depid,"
 	    		+ "qureid,invid,genitemid,gitpid,qupripid,"
 	            + "invitpropid,vdrid,invfaid,igst,rate,quantity,unit,discount,totalamount,"
 	            + "gstrate,username,description,status,createdat from itemspecinvoicedetails");
 	    List<String> conditions = new ArrayList<>();
 	    List<Object> parameters = new ArrayList<>();
-
 	    if (bb != null) {
-
 	        if (bb.getAcadid() != null && !bb.getAcadid().isEmpty()) {
 	            conditions.add("acadid = ?");
 	            parameters.add(bb.getAcadid());
@@ -1254,7 +1249,8 @@ public class VendorInvoiceInfoDao extends BaseDAO {
 	    }
 	    return baseClasses;
 	}
-
+	
+	
 	public boolean updateInvoicePriceDetails(Connection con, InvoiceSerialNoBean beanValue) {
 		PreparedStatement psInvoice = null;
 		PreparedStatement psGst = null;

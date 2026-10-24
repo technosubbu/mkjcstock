@@ -11,6 +11,7 @@ import java.util.List;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
+import com.mkjcstock.bean.invoice.InvoiceSerialNoBean;
 import com.mkjcstock.bean.roomallocation.RoomAllocationBean;
 import com.mkjcstock.dao.connection.basedao.BaseDAO;
 import com.mkjcstock.utility.date.dateconversion.DateConverter;
@@ -438,6 +439,417 @@ public class RoomAllocationDao extends BaseDAO {
 		}
 	}
 
+	public List<RoomAllocationBean> getInvcGenItmSpecDtls(Connection con, RoomAllocationBean bb) {
+	    PreparedStatement ps = null;
+	    ResultSet rs = null;
+	    List<RoomAllocationBean> baseClasses = new ArrayList<>();
+	    StringBuilder sqlBuilder = new StringBuilder(
+	        "SELECT "
+	        + "q.qcspseid,q.invfaid,q.invpropsnid,q.dfctprodcnt,q.filename, "
+
+	        // Academic year
+	        + "a.academicyear AS academicYearName, "
+
+	        // Department
+	        + "d.departmentname AS departmentName, "
+	        + "d.depcode AS departmentCode, "
+
+	        // Generic item
+	        + "g.genitem AS genericItemName, "
+	        + "g.photo AS genericItemPhoto, "
+	        + "g.itemcode AS genericItemCode, "
+
+	        // Quotation
+	        + "qr.filename AS quotationFilename, "
+	        + "qr.quotationno AS quotationNumber, "
+	        + "qr.datevalue AS quotationDate, "
+	        + "qr.totalamount AS quotationTotalAmount, "
+
+	        // Invoice attachment
+	        + "ifa.invoiceno AS invoiceNumber, "
+	        + "ifa.filename AS invoiceFilename, "
+	        + "ifa.vdrid AS invoiceVendorId, "
+
+	        // Invoice details
+	        + "id.gstid, id.igst AS invoiceIgst, "
+	        + "id.rate AS invoiceRate, "
+	        + "id.hsnid, id.quantity AS invoiceQuantity, "
+	        + "id.remqty AS invoiceRemainingQuantity, "
+	        + "id.unit AS invoiceUnit, "
+	        + "id.discount AS invoiceDiscount, "
+	        + "id.totalamount AS invoiceTotalAmount, "
+	        + "id.gstrate AS invoiceGstRate, "
+
+	        // Specification serial number
+	        + "iss.serialno AS specificationSerialNo, "
+	        + "iss.gitpid AS serialPropertyId, "
+	        + "iss.qupripid AS serialQuotationPropertyId, "
+	        + "iss.invitpropid AS serialInvoicePropertyId, "
+
+	        // Invoice specification details
+	        + "isd.itspecinvid, "
+	        + "isd.gitpid AS specGitpid, "
+	        + "isd.qupripid AS specQupripid, "
+	        + "isd.invitpropid AS specInvitpropid, "
+	        + "isd.vdrid AS specVendorId, "
+	        + "isd.igst AS specIgst, "
+	        + "isd.rate AS specRate, "
+	        + "isd.quantity AS specQuantity, "
+	        + "isd.unit AS specUnit, "
+	        + "isd.discount AS specDiscount, "
+	        + "isd.totalamount AS specTotalAmount, "
+	        + "isd.gstrate AS specGstRate, "
+	        + "isd.username AS specUsername, "
+	        + "isd.description AS specDescription, "
+	        + "isd.status AS specStatus, "
+	        + "isd.createdat AS specCreatedAt, "
+
+	        // Generic item property
+	        + "gp.propertyname AS propertyName, "
+
+	        // Invoice item property values
+	        + "vip.propvalue AS invoicePropertyValue, "
+
+	        // Quotation property values
+	        + "qpp.propvalue AS quotationPropertyValue "
+
+	        + "FROM qualitycheckspecserino q "
+
+	        + "LEFT JOIN academicyear a "
+	        + "ON q.acadid = a.acadid "
+
+	        + "LEFT JOIN departmenttype d "
+	        + "ON q.depid = d.depid "
+
+	        + "LEFT JOIN genericitem g "
+	        + "ON q.genitemid = g.genitemid "
+
+	        + "LEFT JOIN quotationregister qr "
+	        + "ON q.qureid = qr.qureid "
+
+	        + "LEFT JOIN invfileattach ifa "
+	        + "ON q.invfaid = ifa.invfaid "
+
+	        + "LEFT JOIN invoicedetails id "
+	        + "ON q.invid = id.invid "
+
+	        + "LEFT JOIN invitemspecserialnos iss "
+	        + "ON q.invpropsnid = iss.invpropsnid "
+
+	        + "LEFT JOIN itemspecinvoicedetails isd "
+	        + "ON q.acadid = isd.acadid "
+	        + "AND q.depid = isd.depid "
+	        + "AND q.qureid = isd.qureid "
+	        + "AND q.genitemid = isd.genitemid "
+	        + "AND q.invid = isd.invid "
+	        + "AND q.invfaid = isd.invfaid "
+	        + "AND iss.invitpropid = isd.invitpropid "
+	        + "LEFT JOIN genericitemproperties gp "
+	        + "ON iss.gitpid = gp.gitpid "
+	        + "LEFT JOIN vdrinvitemproperties vip "
+	        + "ON iss.invitpropid = vip.invitpropid "
+	        + "LEFT JOIN quoteprepitemprop qpp "
+	        + "ON iss.qupripid = qpp.qupripid "
+	    );
+	    List<String> conditions = new ArrayList<>();
+	    List<Object> parameters = new ArrayList<>();
+	    if (bb != null) {
+	        if (bb.getAcadid() != null && !bb.getAcadid().isEmpty()) {
+	            conditions.add("q.acadid = ?");
+	            parameters.add(bb.getAcadid());
+	        }
+	        if (bb.getDepid() != null && !bb.getDepid().isEmpty()) {
+	            conditions.add("q.depid = ?");
+	            parameters.add(bb.getDepid());
+	        }
+	        if (bb.getQureid() != null && !bb.getQureid().isEmpty()) {
+	            conditions.add("q.qureid = ?");
+	            parameters.add(bb.getQureid());
+	        }
+	        if (bb.getInvid() != null && !bb.getInvid().isEmpty()) {
+	            conditions.add("q.invid = ?");
+	            parameters.add(bb.getInvid());
+	        }
+	        if (bb.getGenitemid() != null && !bb.getGenitemid().isEmpty()) {
+	            conditions.add("q.genitemid = ?");
+	            parameters.add(bb.getGenitemid());
+	        }
+	        if (bb.getInvfaid() != null && !bb.getInvfaid().isEmpty()) {
+	            conditions.add("q.invfaid = ?");
+	            parameters.add(bb.getInvfaid());
+	        }
+	        if (bb.getInvpropsnid() != null && !bb.getInvpropsnid().isEmpty()) {
+	            conditions.add("q.invpropsnid = ?");
+	            parameters.add(bb.getInvpropsnid());
+	        }
+	    }
+	    if (!conditions.isEmpty()) {
+	        sqlBuilder.append(" WHERE ")
+	                  .append(String.join(" AND ", conditions));
+	    }
+
+	    try {
+	        ps = con.prepareStatement(sqlBuilder.toString());
+
+	        for (int i = 0; i < parameters.size(); i++) {
+	            ps.setObject(i + 1, parameters.get(i));
+	        }
+
+	        rs = ps.executeQuery();
+
+	        while (rs.next()) {
+	        	RoomAllocationBean currentBb = new RoomAllocationBean();
+
+	            // Main table: qualitycheckspecserino
+	            currentBb.setQcspseid(rs.getString("qcspseid"));
+	           // currentBb.setAcadid(rs.getString("acadid"));
+	           //  currentBb.setDepid(rs.getString("depid"));
+	          //  currentBb.setQureid(rs.getString("qureid"));
+	           // currentBb.setGenitemid(rs.getString("genitemid"));
+	            //currentBb.setInvid(rs.getString("invid"));
+	           // currentBb.setInvfaid(rs.getString("invfaid"));
+	            currentBb.setInvpropsnid(rs.getString("invpropsnid"));
+	            currentBb.setDfctprodcnt(rs.getString("dfctprodcnt"));
+	            currentBb.setFilename(rs.getString("filename"));
+	            //currentBb.setDescription(rs.getString("description"));
+	          //  currentBb.setStatus(rs.getString("status"));
+	           // currentBb.setUsername(rs.getString("username"));
+	          //  currentBb.setCreatedat(rs.getString("createdat"));
+
+	            // Academic year and department
+	            currentBb.setAcademicyear(rs.getString("academicYearName"));
+	            currentBb.setDepartmentname(rs.getString("departmentName"));
+	            currentBb.setDepcode(rs.getString("departmentCode"));
+
+	            // Generic item
+	            currentBb.setGenericitemname(rs.getString("genericItemName"));
+	            currentBb.setItemphoto(rs.getString("genericItemPhoto"));
+	            //currentBb.setGenericItemCode(rs.getString("genericItemCode"));
+
+	            // Quotation
+	           // currentBb.setQuotationFilename(rs.getString("quotationFilename"));
+	            //currentBb.setQuotationNumber(rs.getString("quotationNumber"));
+	          //  currentBb.setQuotationDate(rs.getString("quotationDate"));
+	           // currentBb.setQuotationTotalAmount(rs.getString("quotationTotalAmount"));
+
+	            // Invoice attachment
+	          //  currentBb.setInvoiceNumber(rs.getString("invoiceNumber"));
+	           // currentBb.setInvoiceFilename(rs.getString("invoiceFilename"));
+	         //   currentBb.setInvoiceVendorId(rs.getString("invoiceVendorId"));
+
+	            // Invoice details
+	            currentBb.setGstid(rs.getString("gstid"));
+	            currentBb.setIgst(rs.getString("invoiceIgst"));
+	            currentBb.setRate(rs.getString("invoiceRate"));
+	            currentBb.setHsnid(rs.getString("hsnid"));
+	            currentBb.setInvqty(rs.getString("invoiceQuantity"));
+	            currentBb.setRemqty(rs.getString("invoiceRemainingQuantity"));
+	            currentBb.setInvunit(rs.getString("invoiceUnit"));
+	            currentBb.setInvdiscount(rs.getString("invoiceDiscount"));
+	            currentBb.setTotalamount(rs.getString("invoiceTotalAmount"));
+	            currentBb.setGstrate(rs.getString("invoiceGstRate"));
+
+	            // Specification serial number
+	            currentBb.setSerialno(rs.getString("specificationSerialNo"));
+
+	            // Invoice specification details
+	            currentBb.setItspecinvid(rs.getString("itspecinvid"));
+	            currentBb.setGitpid(rs.getString("specGitpid"));
+	            currentBb.setQupripid(rs.getString("specQupripid"));
+	            currentBb.setInvitpropid(rs.getString("specInvitpropid"));
+	            currentBb.setSpecVendorId(rs.getString("specVendorId"));
+	            currentBb.setSpecIgst(rs.getString("specIgst"));
+	            currentBb.setSpecRate(rs.getString("specRate"));
+	            currentBb.setSpecQuantity(rs.getString("specQuantity"));
+	            currentBb.setSpecUnit(rs.getString("specUnit"));
+	            currentBb.setSpecDiscount(rs.getString("specDiscount"));
+	            currentBb.setSpecTotalAmount(rs.getString("specTotalAmount"));
+	            currentBb.setSpecGstRate(rs.getString("specGstRate"));
+	            currentBb.setSpecUsername(rs.getString("specUsername"));
+	            currentBb.setSpecDescription(rs.getString("specDescription"));
+	            currentBb.setSpecStatus(rs.getString("specStatus"));
+	            currentBb.setSpecCreatedAt(rs.getString("specCreatedAt"));
+
+	            // Property details
+	            currentBb.setPropertyName(rs.getString("propertyName"));
+	            currentBb.setInvoicePropertyValue(rs.getString("invoicePropertyValue"));
+	            currentBb.setQuotationPropertyValue(rs.getString("quotationPropertyValue"));
+
+	            baseClasses.add(currentBb);
+	        }
+
+	    } catch (SQLException e) {
+	        log.error("Error retrieving quality check specification details: "
+	                + e.getMessage(), e);
+	    } finally {
+	        if (rs != null) {
+	            try {
+	                rs.close();
+	            } catch (SQLException ignored) {
+	            }
+	        }
+
+	        if (ps != null) {
+	            try {
+	                ps.close();
+	            } catch (SQLException ignored) {
+	            }
+	        }
+	    }
+
+	    return baseClasses;
+	}
+	/*
+	SELECT
+    a.*,
+    COALESCE(q.dfctprodcnt, 0) AS dfctprodcnt
+FROM allotspecromsrlnos AS a
+LEFT JOIN qualitycheckspecserino AS q
+    ON q.invpropsnid = a.invpropsnid
+   AND q.acadid      = a.acadid
+   AND q.depid       = a.depid
+   AND q.qureid      = a.qureid
+   AND q.genitemid   = a.genitemid
+WHERE a.acadid     = ?
+  AND a.depid      = ?
+  AND a.qureid     = ?
+  AND a.genitemid  = ?
+  AND a.invitpropid = ?;
+	*/
+	
+	/*
+	SELECT
+    a.*,
+    COUNT(DISTINCT q.qcspseid) AS dfctprodcnt,
+    COUNT(DISTINCT CASE
+        WHEN a.utilisedcount IS NOT NULL AND a.utilisedcount <> ''
+        THEN a.aspsrlid
+    END) AS utilisedcount
+FROM allotspecromsrlnos AS a
+LEFT JOIN qualitycheckspecserino AS q
+    ON q.invpropsnid = a.invpropsnid
+   AND q.acadid      = a.acadid
+   AND q.depid       = a.depid
+   AND q.qureid      = a.qureid
+   AND q.genitemid   = a.genitemid
+WHERE a.acadid      = ?
+  AND a.depid       = ?
+  AND a.qureid      = ?
+  AND a.genitemid   = ?
+  AND a.invitpropid = ?
+GROUP BY a.aspsrlid;*/
+	
+	public List<RoomAllocationBean> getInvcGenItmSpecCountDtls(
+	        Connection con, RoomAllocationBean bb) {
+
+	    List<RoomAllocationBean> baseClasses = new ArrayList<>();
+	    String defectCount = "0";
+	    String utilisedCount = "0";
+
+	    List<String> defectConditions = new ArrayList<>();
+	    List<Object> defectParameters = new ArrayList<>();
+
+	    List<String> allocationConditions = new ArrayList<>();
+	    List<Object> allocationParameters = new ArrayList<>();
+
+	    if (bb != null) {
+	        if (bb.getAcadid() != null && !bb.getAcadid().isEmpty()) {
+	            defectConditions.add("q.acadid = ?");
+	            defectParameters.add(bb.getAcadid());
+	            allocationConditions.add("a.acadid = ?");
+	            allocationParameters.add(bb.getAcadid());
+	        }
+	        if (bb.getDepid() != null && !bb.getDepid().isEmpty()) {
+	            defectConditions.add("q.depid = ?");
+	            defectParameters.add(bb.getDepid());
+	            allocationConditions.add("a.depid = ?");
+	            allocationParameters.add(bb.getDepid());
+	        }
+	        if (bb.getQureid() != null && !bb.getQureid().isEmpty()) {
+	            defectConditions.add("q.qureid = ?");
+	            defectParameters.add(bb.getQureid());
+	            allocationConditions.add("a.qureid = ?");
+	            allocationParameters.add(bb.getQureid());
+	        }
+	        if (bb.getInvid() != null && !bb.getInvid().isEmpty()) {
+	            defectConditions.add("q.invid = ?");
+	            defectParameters.add(bb.getInvid());
+	            allocationConditions.add("a.invid = ?");
+	            allocationParameters.add(bb.getInvid());
+	        }
+	        if (bb.getGenitemid() != null && !bb.getGenitemid().isEmpty()) {
+	            defectConditions.add("q.genitemid = ?");
+	            defectParameters.add(bb.getGenitemid());
+	            allocationConditions.add("a.genitemid = ?");
+	            allocationParameters.add(bb.getGenitemid());
+	        }
+	        if (bb.getInvfaid() != null && !bb.getInvfaid().isEmpty()) {
+	            defectConditions.add("q.invfaid = ?");
+	            defectParameters.add(bb.getInvfaid());
+	            allocationConditions.add("a.invfaid = ?");
+	            allocationParameters.add(bb.getInvfaid());
+	        }
+	        if (bb.getInvpropsnid() != null && !bb.getInvpropsnid().isEmpty()) {
+	            defectConditions.add("q.invpropsnid = ?");
+	            defectParameters.add(bb.getInvpropsnid());
+	            allocationConditions.add("a.invpropsnid = ?");
+	            allocationParameters.add(bb.getInvpropsnid());
+	        }
+	        if (bb.getInvitpropid() != null && !bb.getInvitpropid().isEmpty()) {
+	            defectConditions.add("iss.invitpropid = ?");
+	            defectParameters.add(bb.getInvitpropid());
+	            allocationConditions.add("iss.invitpropid = ?");
+	            allocationParameters.add(bb.getInvitpropid());
+	        }
+	    }
+	    String defectSql =
+	    	    "SELECT COALESCE(COUNT(DISTINCT q.qcspseid), 0) AS dfctprodcnt " +
+	    	    "FROM qualitycheckspecserino q " +
+	    	    "INNER JOIN invitemspecserialnos iss ON iss.invpropsnid = q.invpropsnid " +
+	    	    (defectConditions.isEmpty() ? "" :
+	    	        "WHERE " + String.join(" AND ", defectConditions));
+    	String utilisedSql =
+	    	    "SELECT COALESCE(COUNT(DISTINCT a.aspsrlid), 0) AS utilisedcount " +
+	    	    "FROM allotspecromsrlnos a " +
+	    	    "INNER JOIN invitemspecserialnos iss ON iss.invpropsnid = a.invpropsnid " +
+	    	    (allocationConditions.isEmpty() ? "" :
+	    	        "WHERE " + String.join(" AND ", allocationConditions) + " AND ") +
+	    	    "a.utilisedcount IS NOT NULL AND a.utilisedcount <> ''";
+
+	    try (PreparedStatement defectPs = con.prepareStatement(defectSql)) {
+	        for (int i = 0; i < defectParameters.size(); i++) {
+	            defectPs.setObject(i + 1, defectParameters.get(i));
+	        }
+        try (ResultSet rs = defectPs.executeQuery()) {
+	            if (rs.next()) {
+	                defectCount = rs.getString("dfctprodcnt");
+	            }
+	        }
+	        try (PreparedStatement utilisedPs = con.prepareStatement(utilisedSql)) {
+	            for (int i = 0; i < allocationParameters.size(); i++) {
+	                utilisedPs.setObject(i + 1, allocationParameters.get(i));
+	            }
+            try (ResultSet rs = utilisedPs.executeQuery()) {
+	                if (rs.next()) {
+	                    utilisedCount = rs.getString("utilisedcount");
+	                }
+	            }
+	        }
+	        RoomAllocationBean result = new RoomAllocationBean();
+	        result.setDefprodcount(defectCount);
+	        result.setUtilisedcount(utilisedCount);
+	        
+	        System.out.println("Defected product count is: "+defectCount);
+	        System.out.println("Utilised product count is: "+utilisedCount);
+	        baseClasses.add(result);
+	    } catch (SQLException e) {
+	        log.error("Error retrieving inventory specification counts: "
+	                + e.getMessage(), e);
+	    }
+	    return baseClasses;
+	}
+
+	
 	private void rollbackQuietly(Connection con) {
 	    try {
 	        con.rollback();

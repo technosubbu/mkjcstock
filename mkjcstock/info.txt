@@ -268,6 +268,15 @@ foreign key(genitemid) references genericitem(genitemid),foreign key(invid) refe
 foreign key(invfaid) references invfileattach(invfaid),foreign key(invsnid) references invitemserialnos(invsnid),
 FOREIGN KEY(romid) REFERENCES room(romid));
 
+create table allotspecromsrlnos(aspsrlid int(8) primary key auto_increment not null, acadid int(3), depid int(3),qureid int(3),
+genitemid int(8),invid bigint(10),invfaid int(8),invsnid bigint(10),romid int(3),itspecinvid bigint(10),invpropsnid bigint(10),
+utilisedcount varchar(5),username varchar(100), description varchar(300),status varchar(100), createdat datetime, 
+foreign key(acadid) references academicyear(acadid), foreign key(depid) references departmenttype(depid),
+foreign key(qureid) references quotationregister(qureid),foreign key(genitemid) references genericitem(genitemid),
+foreign key(invid) references invoicedetails(invid),foreign key(invfaid) references invfileattach(invfaid),
+foreign key(invsnid) references invitemserialnos(invsnid),FOREIGN KEY(romid) REFERENCES room(romid),
+foreign key(itspecinvid) references itemspecinvoicedetails(itspecinvid),foreign key(invpropsnid) references invitemspecserialnos(invpropsnid));
+
 //
 Bus transport
 

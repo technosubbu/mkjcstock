@@ -5,11 +5,10 @@ import java.util.List;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
-import com.mkjcstock.bean.qualtychck.QualityCheckingBean;
-import com.mkjcstock.bean.roomallocation.RoomAllocationBean;
 import com.mkjcstock.dao.connection.DBConnection;
 import com.mkjcstock.dao.connection.Manager.transaction.TransactionManager;
 import com.mkjcstock.dao.roomallocation.RoomAllocationDao;
+import com.mkjcstock.bean.roomallocation.RoomAllocationBean;
 
 public class RoomAllocationService {
 	private static final Logger log = LogManager.getLogger(RoomAllocationService.class);
@@ -138,7 +137,6 @@ public class RoomAllocationService {
 			if (existing != null) {
 				throw new IllegalArgumentException("Already Utilised this serial number: " + existing.getArsnid());
 			}
-			System.out.println("not allotted any of the room");
 			RoomAllocationBean result = dao.allotSerialnoDtltoRoom(con, bean);
 			if (result == null) {
 				throw new IllegalStateException("Failed to allotted serial number record.");
@@ -153,6 +151,49 @@ public class RoomAllocationService {
 		} finally {
 			endAndClose(con);
 		}
+	}
+	
+	public List<RoomAllocationBean> getInvcGenItmSpecDtls(RoomAllocationBean bb) {
+	    Connection con = null;
+	   try {
+	 	   log.info("RoomAllocationService : Got Room allocation details");
+	 	   if(bb==null) {
+	 		   throw new IllegalArgumentException("Vendor Invoice's Item Specification details is empty");
+	 	    }
+	        con = db.getconnection();
+	        TransactionManager.begin(con);
+	        List<RoomAllocationBean> list =
+	        		dao.getInvcGenItmSpecDtls(con,bb);
+	        TransactionManager.commit(con);
+	        return list;
+	    } catch (Exception e) {
+	        TransactionManager.rollback(con);
+	        return null;
+	    } finally {
+	        TransactionManager.end(con);
+	        db.closeConnection(con);
+	    }
+	}
+		
+	public List<RoomAllocationBean> getInvcGenItmSpecCountDtls(RoomAllocationBean bb) {
+	    Connection con = null;
+	   try {
+	 	   log.info("RoomAllocationService : Got Room allocation details");
+	 	   if(bb==null) {
+	 		   throw new IllegalArgumentException("Vendor Invoice's Item Specification details is empty");
+	 	    }
+	        con = db.getconnection();
+	        TransactionManager.begin(con);
+	        List<RoomAllocationBean> list = dao.getInvcGenItmSpecCountDtls(con,bb);
+	        TransactionManager.commit(con);
+	        return list;
+	    } catch (Exception e) {
+	        TransactionManager.rollback(con);
+	        return null;
+	    } finally {
+	        TransactionManager.end(con);
+	        db.closeConnection(con);
+	    }
 	}
 	
 	private void rollback(Connection con){

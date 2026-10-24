@@ -29,18 +29,16 @@ public class VdrInvcItemSpecAmountDetails extends HttpServlet {
         response.setCharacterEncoding("UTF-8");
         InvVdrItemSpeciService service=new InvVdrItemSpeciService();
         Gson gson = new Gson();
-        
         try {
-        
-		String acadid=request.getParameter("getacadid");
+        String acadid=request.getParameter("getacadid");
 		String depid=request.getParameter("getdepid");
 		String qureid=request.getParameter("getqureid");
 		String genitemid=request.getParameter("getgenitemid");
 		String gitpid=request.getParameter("getgitpid");
 		String qupripid=request.getParameter("getqupripid");
 		String getinvitpropid=request.getParameter("getinvitpropid");
+		String getinvid=request.getParameter("getinvidvalue");
 		
-						
 		InvoiceSerialNoBean bbean=new InvoiceSerialNoBean();
 		
 		bbean.setAcadid(acadid);
@@ -50,6 +48,7 @@ public class VdrInvcItemSpecAmountDetails extends HttpServlet {
 		bbean.setGitpid(gitpid);
 		bbean.setQupripid(qupripid);
 		bbean.setInvitpropid(getinvitpropid);
+		bbean.setInvid(getinvid);
 		
 		List<InvoiceSerialNoBean> listvalue = service.getInvoiceItemSpecPriceDetails(bbean);
         String jsonOutput = gson.toJson(listvalue); 

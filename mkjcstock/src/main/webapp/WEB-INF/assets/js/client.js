@@ -16762,43 +16762,36 @@ function loadvdrgenitemspecdetails() {
 	let gitpid = $('#upgenitemedit').val();
 	let qupripid = $('#upgenitemedit').find(':selected').data('qupripid');
 	let invitpropid = $('#upgenitemedit').find(':selected').data('invitpropid');
-
 	if (acadid === 'null' || acadid === '' || acadid === null) {
 		$('#pracayr').addClass('green-border').focus();
 		alert("Select the appropriate academic year...!");
 		return false;
 	}
-
 	else if (depid === 'null' || depid === '' || depid === null) {
 		$('#prltgetdept').addClass('green-border').focus();
 		alert("Select the appropriate Department...!");
 		return false;
 	}
-
 	else if (qureid === 'null' || qureid === '' || qureid === null) {
 		$('#pllqouteno').addClass('green-border').focus();
 		alert("Select the appropriate Quotation...!");
 		return false;
 	}
-
 	else if (genitemid === 'null' || genitemid === '' || genitemid === null) {
 		$('#plgenitemva').addClass('green-border').focus();
 		alert("Select the appropriate Generic Item...!");
 		return false;
 	}
-
 	else if (gitpid === 'null' || gitpid === '' || gitpid === null) {
 		$('#upgenitemedit').addClass('green-border').focus();
 		alert("Select the appropriate Generic Item Specification...!");
 		return false;
 	}
-
 	if (qupripid === 'null' || qupripid === '' || qupripid === null) {
 		$('#upgenitemedit').addClass('green-border').focus();
 		alert("Select the appropriate Generic Item Specification or Refresh the page and try again...!");
 		return false;
 	}
-
 	else if (invitpropid === 'null' || invitpropid === '' || invitpropid === null) {
 		$('#upgenitemedit').addClass('green-border').focus();
 		alert("Select the appropriate Generic Item Specification or Refresh the page and try again...!");
@@ -16842,7 +16835,6 @@ function loadvdrgenitemspecdetails() {
 					.prop('readonly', false)
 					.val('')
 					.prop('readonly', true);
-
 			}
 		});
 	}
@@ -23072,6 +23064,107 @@ $(document)
 					$('#vihsnsac, #viqty, #vidisc, #viunit, #virate, #vitotamt, #viigst, #vigst, #vicgst, #visgst, #viinvno, #viinvdate, #vigrdtotqty, #vigrdtotamt').val('');
 				}
 				loaditemallotdetails(gtqureid, acadid, depid, qupreid, genitemid);
+				loaditemserialnosallot(gtqureid, acadid, depid, qupreid, genitemid);
+				//loaditemspecdetailsonlyvddelqc(gtqureid, acadid, depid, qupreid, genitemid);
+				//loadgenitmspecdtls(gtqureid, acadid, depid, qupreid, genitemid);
+			},
+			error: function(xhr, status, error) {
+				alert("Failed to load Prepared Generic Item List");
+			}
+		});
+	});
+
+$(document)
+	.off('change', '.specgetitemallot')
+	.on('change', '.specgetitemallot', function(e) {
+		e.preventDefault();
+		$('#invoiceindividualitem').show();
+		$('#invoicealltheitem').hide();
+		$('#invoiceqcdetails').show();
+		$('#hiddeninvid').val("");
+		$('#hiddeninviddetails').val("");
+		let acadid = $('#pracayr').val();
+		let depid = $('#prltgetdept').val();
+		let gtqureid = $('#pllqouteno').val();
+		let genitemid = $('#plgenitemva').find(':selected').data('genitemid');
+		let qupreid = $('#plgenitemva').val();
+		if (acadid === 'null' || acadid === '' || acadid === null || acadid === '0') {
+			alert("Select appropriate Academic Year");
+			$('#pracayr').addClass('green-border');
+			return false;
+		}
+		else if (depid === 'null' || depid === '' || depid === null || depid === '0') {
+			$('#prltgetdept').addClass('green-border');
+			alert("Select appropriate Department");
+			return false;
+		}
+		else if (gtqureid === 'null' || gtqureid === '' || gtqureid === null || gtqureid === '0') {
+			$('#pllqouteno').addClass('green-border');
+			alert("Select appropriate quotation no details");
+			return false;
+		}
+		else if (genitemid === 'null' || genitemid === '' || genitemid === null || genitemid === '0') {
+			$('#plgenitemva').addClass('green-border');
+			alert("Select appropriate Generic Item Details");
+			return false;
+		}
+		else if (qupreid === 'null' || qupreid === '' || qupreid === null || qupreid === '0') {
+			$('#plgenitemva').addClass('green-border');
+			alert("Refresh and try again ");
+			return false;
+		}
+		$('#pracayr').removeClass('green-border');
+		$('#prltgetdept').removeClass('green-border');
+		$('#pllqouteno').removeClass('green-border');
+		$('#plgenitemva').removeClass('green-border');
+		$.ajax({
+			url: 'portal/VendorInvoiceIndiviItemDetails',
+			type: 'GET',
+			dataType: 'json',
+			data: {
+				getacadid: acadid,
+				getdepid: depid,
+				getgtqureid: gtqureid,
+				getgenitemid: genitemid,
+				getqupreid: qupreid
+			},
+			success: function(data) {
+				if (data && data.length > 0) {
+					$.each(data, function(i, obj) {
+						let formattedDate = 'N/A';
+						if (obj.invdate && obj.invdate !== 'N/A') {
+							let parts = obj.invdate.split('-');
+							formattedDate = `${parts[2]}-${parts[1]}-${parts[0]}`;
+						}
+						$('#hiddeninvid').val(obj.invid || '');
+						$('#hiddeninviddetails').val(obj.invid || '');
+						$('#vihsnsac').val(obj.hsncode || '');
+						$('#viqty').val(obj.invqty || '0');
+						$('#vidisc').val(obj.invdiscount || '0.00');
+						$('#viunit').val(obj.invunit || '');
+						$('#virate').val(obj.invrate || '0.00');
+						$('#vitotamt').val(obj.totalamount || '0.00');
+						$('#viigst').val(obj.igstpercentage || '0.00');
+						$('#vigst').val(obj.gstpercentage || '0');
+						var halfGst = obj.gstpercentage ? (parseFloat(obj.gstpercentage) / 2).toFixed(2) : '0.00';
+						$('#vicgst').val(halfGst);
+						$('#visgst').val(halfGst);
+						// Serial Numbers
+						// $('#viserialno').val(obj.serialno || 'No serial numbers tracked.');	
+						// Invoice General Header Details
+						$('#viinvno').val(obj.invoiceno || 'N/A');
+						$('#viinvdate').val(formattedDate || 'N/A');
+						$('#vigrdtotqty').val(obj.invgrdqty || 'N/A');
+						$('#vigrdtotamt').val(obj.invgrdtotal || 'N/A');
+					});
+				} else {
+					$('#hiddeninvid').val("");
+					$('#hiddeninviddetails').val('');
+					alert("No details found for the selected individual item.");
+					// Reset fields
+					$('#vihsnsac, #viqty, #vidisc, #viunit, #virate, #vitotamt, #viigst, #vigst, #vicgst, #visgst, #viinvno, #viinvdate, #vigrdtotqty, #vigrdtotamt').val('');
+				}
+				loaditemallotdetails(gtqureid, acadid, depid, qupreid, genitemid);
 				//loaditemserialnosallot(gtqureid, acadid, depid, qupreid, genitemid);
 				loaditemspecdetailsonlyvddelqc(gtqureid, acadid, depid, qupreid, genitemid);
 				//loadgenitmspecdtls(gtqureid, acadid, depid, qupreid, genitemid);
@@ -23115,34 +23208,34 @@ function loaditemallotdetails(qureid, acadid, depid, qupreid, genitemid) {
 					var qcdes = item.qcdescription || 'Unknown Property';
 					var qtyvalue = item.invqty || '';
 					var unitvalue = item.invunit || '';
-					var remcountdet=item.remainingcount || '';
-					var nitmmdlimg=item.itemmodelimage || '';
-					var itmcode=item.itemcode || 'No Code';
+					var remcountdet = item.remainingcount || '';
+					var nitmmdlimg = item.itemmodelimage || '';
+					var itmcode = item.itemcode || 'No Code';
 					var itmphotonew = item.itemphoto || '';
-					
+
 					let photo = itmphotonew
-					    ? `GenericItemImageDelivery?file=${encodeURIComponent(itmphotonew)}`
-					    : '';
+						? `GenericItemImageDelivery?file=${encodeURIComponent(itmphotonew)}`
+						: '';
 					let genitemphoto = `${photo
-					    ? `<label >Generic Item Image</label>
+						? `<label >Generic Item Image</label>
 						<img src="${photo}"
 					            class="item-photo"
 					            style="width:80px; height:80px; border-radius:5px;"
 					            alt="Item photo">`
-					    : `<span>No Photo</span>`}`;
+						: `<span>No Photo</span>`}`;
 
 					$('#exist-img').html(genitemphoto);
-					
-					let itmmdlimg=nitmmdlimg
-					? `GenericItemModelImageDelivery?file=${encodeURIComponent(nitmmdlimg)}`
-										    : '';
+
+					let itmmdlimg = nitmmdlimg
+						? `GenericItemModelImageDelivery?file=${encodeURIComponent(nitmmdlimg)}`
+						: '';
 					let itmmdlimgnew = `${itmmdlimg
-					    ? `<label>Model Image</label>
+						? `<label>Model Image</label>
 								<img src="${itmmdlimg}"
 					            class="item-photo"
 					            style="width:150px; height:100px; border-radius:5px;"
 					            alt="Item photo">`
-						    : `<label>Item Type Image</label>
+						: `<label>Item Type Image</label>
 								<span>No Photo Available</span>`}`;
 
 					$('#model-img').html(itmmdlimgnew);
@@ -23183,7 +23276,7 @@ function loaditemserialnosallot(qureid, acadid, depid, qupreid, genitemid) {
 	let agenitemid = genitemid;
 	var $tbody = $("#dynamicSerialnoBody");
 	// Displays loading spinner across the modified 3-column layout
-	$tbody.html('<tr><td colspan="3" class="text-center p-3">'+
+	$tbody.html('<tr><td colspan="3" class="text-center p-3">' +
 		'<i class="fas fa-spinner fa-spin"></i> Loading serial numbers...</td></tr>');
 	$.ajax({
 		url: 'portal/VdrInvcItemSralNofrUpdat',
@@ -23208,7 +23301,7 @@ function loaditemserialnosallot(qureid, acadid, depid, qupreid, genitemid) {
 						'<td class="align-middle font-weight-bold text-muted">' + rowLabel + '</td>' +
 						'<td><input type="text" class="form-control form-control-sm serial-input-value" readonly value="' + serialVal + '" /></td>' +
 						'<td><button class="btn btn-info btn-sm btn-update-serial" onclick="addtoallotallotserialno(this, \'' + snId + '\')">' +
-						'<i class="fa fa-ticket"></i>same room</button> &nbsp;'+
+						'<i class="fa fa-ticket"></i>same room</button> &nbsp;' +
 						'<button class="btn btn-primary btn-sm btn-update-serial" onclick="addtoallotallotsrlnodifroom(this, \'' + snId + '\')">' +
 						'<i class="fa fa-ticket"></i>Diff. room</button></td>' +
 						'</tr>';
@@ -23226,52 +23319,52 @@ function loaditemserialnosallot(qureid, acadid, depid, qupreid, genitemid) {
 }
 
 function stockallocation(value) {
-    const remaining = Number($('#raremitem').val());
-    const defected = Number($('#radefitem').val());
-    const $allocation = $('#racuralloc');
-    const allocation = Number(value);
+	const remaining = Number($('#raremitem').val());
+	const defected = Number($('#radefitem').val());
+	const $allocation = $('#racuralloc');
+	const allocation = Number(value);
 
-    const unit = ($('#ratotitemunit').val() || '').trim();
-    const stockValue = Number($('#stockvalue').val());
-    const rate = Number($('#ratevalue').val());
+	const unit = ($('#ratotitemunit').val() || '').trim();
+	const stockValue = Number($('#stockvalue').val());
+	const rate = Number($('#ratevalue').val());
 
-    if (
-        !Number.isFinite(remaining) ||
-        !Number.isFinite(defected) ||
-        remaining < 0 ||
-        defected < 0
-    ) {
-        $allocation.val('');
-        $('#ntotamt').val('0');
-        return false;
-    }
+	if (
+		!Number.isFinite(remaining) ||
+		!Number.isFinite(defected) ||
+		remaining < 0 ||
+		defected < 0
+	) {
+		$allocation.val('');
+		$('#ntotamt').val('0');
+		return false;
+	}
 
-    const maximum = remaining - defected;
+	const maximum = remaining - defected;
 
-    if (
-        value === '' ||
-        !Number.isFinite(allocation) ||
-        allocation <= 0 ||
-        allocation > maximum
-    ) {
-        $allocation.val('');
-        $('#ntotamt').val('0');
-        return false;
-    }
+	if (
+		value === '' ||
+		!Number.isFinite(allocation) ||
+		allocation <= 0 ||
+		allocation > maximum
+	) {
+		$allocation.val('');
+		$('#ntotamt').val('0');
+		return false;
+	}
 
-    if (!Number.isFinite(stockValue) || stockValue <= 0) {
-        $('#ntotamt').val('0');
-        return true;
-    }
+	if (!Number.isFinite(stockValue) || stockValue <= 0) {
+		$('#ntotamt').val('0');
+		return true;
+	}
 
-    let quantity = allocation * stockValue;
-    if (unit.toLowerCase() === 'gms') {
-        quantity /= 1000;
-    }
-    $('#ntotamt').val(
-        Number.isFinite(rate) && rate > 0 ? quantity.toFixed(2) : '0'
-    );
-    return true;
+	let quantity = allocation * stockValue;
+	if (unit.toLowerCase() === 'gms') {
+		quantity /= 1000;
+	}
+	$('#ntotamt').val(
+		Number.isFinite(rate) && rate > 0 ? quantity.toFixed(2) : '0'
+	);
+	return true;
 }
 
 $(function() {
@@ -23358,8 +23451,8 @@ function addtoroomallocation() {
 	let qureid = $('#pllqouteno').val();
 	let genitemid = $('#plgenitemva').find(':selected').data('genitemid');
 	let romid = $('#hidromid').val();
-	let mkjcinvoiceno=$('#imkjcinvno').val();
-	let defectproduct=$('#radefitem').val();
+	let mkjcinvoiceno = $('#imkjcinvno').val();
+	let defectproduct = $('#radefitem').val();
 	let allotedqty = $('#racuralloc').val();
 	let datevalue = $('#aldatevalue').val();
 	let description = $('#descdet').val();
@@ -23372,9 +23465,9 @@ function addtoroomallocation() {
 		{ val: depid, id: '#prltgetdept', msg: 'Select the proper department' },
 		{ val: qureid, id: '#pllqouteno', msg: 'Select the proper quotaion number' },
 		{ val: genitemid, id: '#plgenitemva', msg: 'Select the proper generic item name' },
-		{ val: defectproduct, id:'#defectproduct', msg:'Defect Item details is not available or refresh and try again'},
+		{ val: defectproduct, id: '#defectproduct', msg: 'Defect Item details is not available or refresh and try again' },
 		{ val: romid, id: '#hidromid', msg: 'Refresh and try again' },
-		{ val: mkjcinvoiceno, id: '#imkjcinvno', msg: 'MKJC Invoice No Missing or Refresh and try again'},
+		{ val: mkjcinvoiceno, id: '#imkjcinvno', msg: 'MKJC Invoice No Missing or Refresh and try again' },
 		{ val: allotedqty, id: '#racuralloc', msg: 'Alloted Item' },
 		{ val: datevalue, id: '#aldatevalue', msg: 'Enter the Date Value' },
 		{ val: description, id: '#descdet', msg: 'Enter the description Details' }
@@ -23394,10 +23487,10 @@ function addtoroomallocation() {
 	fd.append('ggenitemid', genitemid);
 	fd.append('groomid', romid);
 	fd.append('gallotedqty', allotedqty);
-	fd.append('gmkjcinvoiceno',mkjcinvoiceno);
+	fd.append('gmkjcinvoiceno', mkjcinvoiceno);
 	fd.append('gdatevalue', datevalue);
 	fd.append('gdescription', description);
-	fd.append('gdefectproduct',defectproduct);
+	fd.append('gdefectproduct', defectproduct);
 	$('#pracayr,#prltgetdept,#qureid,#plgenitemva,#plgenitemva').removeClass('green-border');
 	$.ajax({
 		url: "portal/AddRoomAllocation",
@@ -23422,8 +23515,8 @@ function clicktoallot() {
 	let qureid = $('#pllqouteno').val();
 	let genitemid = $('#plgenitemva').find(':selected').data('genitemid');
 	let romid = $('#roomnumber').val();
-	let mkjcinvoiceno=$('#imkjcinvno').val();
-	let defectproduct=$('#radefitem').val();
+	let mkjcinvoiceno = $('#imkjcinvno').val();
+	let defectproduct = $('#radefitem').val();
 	let allotedqty = $('#racuralloc').val();
 	let datevalue = $('#aldatevalue').val();
 	let description = $('#descdet').val();
@@ -23436,9 +23529,9 @@ function clicktoallot() {
 		{ val: depid, id: '#prltgetdept', msg: 'Select the proper department' },
 		{ val: qureid, id: '#pllqouteno', msg: 'Select the proper quotaion number' },
 		{ val: genitemid, id: '#plgenitemva', msg: 'Select the proper generic item name' },
-		{ val: defectproduct, id:'#defectproduct', msg:'Defect Item details is not available or refresh and try again'},
+		{ val: defectproduct, id: '#defectproduct', msg: 'Defect Item details is not available or refresh and try again' },
 		{ val: romid, id: '#hidromid', msg: 'Refresh and try again' },
-		{ val: mkjcinvoiceno, id: '#imkjcinvno', msg: 'MKJC Invoice No Missing or Refresh and try again'},
+		{ val: mkjcinvoiceno, id: '#imkjcinvno', msg: 'MKJC Invoice No Missing or Refresh and try again' },
 		{ val: allotedqty, id: '#racuralloc', msg: 'Alloted Item' },
 		{ val: datevalue, id: '#aldatevalue', msg: 'Enter the Date Value' },
 		{ val: description, id: '#descdet', msg: 'Enter the description Details' }
@@ -23458,10 +23551,10 @@ function clicktoallot() {
 	fd.append('ggenitemid', genitemid);
 	fd.append('groomid', romid);
 	fd.append('gallotedqty', allotedqty);
-	fd.append('gmkjcinvoiceno',mkjcinvoiceno);
+	fd.append('gmkjcinvoiceno', mkjcinvoiceno);
 	fd.append('gdatevalue', datevalue);
 	fd.append('gdescription', description);
-	fd.append('gdefectproduct',defectproduct);
+	fd.append('gdefectproduct', defectproduct);
 	$('#pracayr,#prltgetdept,#qureid,#plgenitemva,#plgenitemva').removeClass('green-border');
 	$.ajax({
 		url: "portal/AddRoomAllocation",
@@ -23501,84 +23594,84 @@ function updateallocation() {
 }
 
 function delallottitm(grialid) {
-    grialid = String(grialid || "").trim();
+	grialid = String(grialid || "").trim();
 
-    if (!grialid) {
-        showDeleteToast("bg-danger", "Invalid", "Invalid allocation ID. Please refresh and try again.");
-        return false;
-    }
+	if (!grialid) {
+		showDeleteToast("bg-danger", "Invalid", "Invalid allocation ID. Please refresh and try again.");
+		return false;
+	}
 
-    if (!confirm("Are you sure you want to delete this room allocation?")) {
-        return false;
-    }
+	if (!confirm("Are you sure you want to delete this room allocation?")) {
+		return false;
+	}
 
-    const $button = $("#roomAllocationRows button").filter(function () {
-        return this.id === grialid;
-    });
-    const $row = $button.closest("tr.room-allocation-row");
+	const $button = $("#roomAllocationRows button").filter(function() {
+		return this.id === grialid;
+	});
+	const $row = $button.closest("tr.room-allocation-row");
 
-    if (!$button.length || !$row.length) {
-        showDeleteToast("bg-danger", "Not Found", "The selected room allocation is not on this page. Please refresh and try again.");
-        return false;
-    }
-    $button.prop("disabled", true);
-    $.ajax({
-        type: "POST",
-        url: "portal/DeleteRoomAllocation",
-        data: { getgrialid: grialid },
+	if (!$button.length || !$row.length) {
+		showDeleteToast("bg-danger", "Not Found", "The selected room allocation is not on this page. Please refresh and try again.");
+		return false;
+	}
+	$button.prop("disabled", true);
+	$.ajax({
+		type: "POST",
+		url: "portal/DeleteRoomAllocation",
+		data: { getgrialid: grialid },
 
-        success: function (response) {
-            response = $.trim(response || "");
+		success: function(response) {
+			response = $.trim(response || "");
 
-            if (response === "SUCCESS") {
-                $row.remove();
+			if (response === "SUCCESS") {
+				$row.remove();
 
-                const $rows = $("#roomAllocationRows tr.room-allocation-row");
-                $rows.each(function (index) {
-                    $(this).find("td:first").text((index + 1) + ".");
-                });
+				const $rows = $("#roomAllocationRows tr.room-allocation-row");
+				$rows.each(function(index) {
+					$(this).find("td:first").text((index + 1) + ".");
+				});
 
-                if ($rows.length === 0) {
-                    $("#roomAllocationRows").html(
-                        '<tr class="empty">' +
-                            '<td colspan="8" class="text-center text-muted p-3">No Records Found</td>' +
-                        '</tr>'
-                    );
-                }
-                showDeleteToast("bg-success", "Operation Successful", "Room allocation deleted successfully.");
-            } else if (response === "RECORD_NOT_FOUND") {
-                showDeleteToast("bg-danger", "Record Not Found", "The selected room allocation was not found.");
-                $button.prop("disabled", false);
-            } else if (response === "FAILED_TO_DELETE") {
-                showDeleteToast("bg-danger", "Delete Failed", "The room allocation could not be deleted.");
-                $button.prop("disabled", false);
-            } else if (response === "SYSTEM_ERROR") {
-                showDeleteToast("bg-danger", "System Error", "A system error occurred while deleting the room allocation.");
-                $button.prop("disabled", false);
-            } else {
-                showDeleteToast("bg-danger", "Delete Failed", "Unexpected response received: " + response);
-                $button.prop("disabled", false);
-            }
-        },
+				if ($rows.length === 0) {
+					$("#roomAllocationRows").html(
+						'<tr class="empty">' +
+						'<td colspan="8" class="text-center text-muted p-3">No Records Found</td>' +
+						'</tr>'
+					);
+				}
+				showDeleteToast("bg-success", "Operation Successful", "Room allocation deleted successfully.");
+			} else if (response === "RECORD_NOT_FOUND") {
+				showDeleteToast("bg-danger", "Record Not Found", "The selected room allocation was not found.");
+				$button.prop("disabled", false);
+			} else if (response === "FAILED_TO_DELETE") {
+				showDeleteToast("bg-danger", "Delete Failed", "The room allocation could not be deleted.");
+				$button.prop("disabled", false);
+			} else if (response === "SYSTEM_ERROR") {
+				showDeleteToast("bg-danger", "System Error", "A system error occurred while deleting the room allocation.");
+				$button.prop("disabled", false);
+			} else {
+				showDeleteToast("bg-danger", "Delete Failed", "Unexpected response received: " + response);
+				$button.prop("disabled", false);
+			}
+		},
 
-        error: function (xhr, status, error) {
-            console.error("Delete error:", error);
-            showDeleteToast("bg-danger", "Connection Error", "A network connection error occurred while deleting the room allocation.");
-            $button.prop("disabled", false);
-        }
-    });
+		error: function(xhr, status, error) {
+			console.error("Delete error:", error);
+			showDeleteToast("bg-danger", "Connection Error", "A network connection error occurred while deleting the room allocation.");
+			$button.prop("disabled", false);
+		}
+	});
 
-    return false;
+	return false;
 }
 
-function showDeleteToast(toastClass,title,message){
-    $(document).Toasts("create", {
-        class: toastClass,
-        title: title,
-        autohide: true,
-        delay: 4000,
-        body: message
-    });
+function showDeleteToast(toastClass, title, message) {
+	$(document).Toasts("create", {
+		class: toastClass,
+		title: title,
+		autohide: true,
+		delay: 4000,
+		body: message
+	});
 }
 
 function addtoallotallotserialno(buttonele, invsnid) {
@@ -23590,7 +23683,7 @@ function addtoallotallotserialno(buttonele, invsnid) {
 	let invoiceno = $('#hiddeninviddetails').val();
 	let romid = $('#hidromid').val();
 	let getinvsnid = invsnid;
-	
+
 	var fd = new FormData();
 	function isEmpty(v) {
 		return v === undefined || v === null || v === '' || v === 'null' || Number(v) === 0;
@@ -23620,7 +23713,7 @@ function addtoallotallotserialno(buttonele, invsnid) {
 	fd.append('gqupreid', qupreid);
 	fd.append('ginvoiceno', invoiceno);
 	fd.append('ginvsnid', invsnid);
-	fd.append('gromid',romid);
+	fd.append('gromid', romid);
 	$('#pracayr,#prltgetdept,#qureid,#plgenitemva,#plgenitemva').removeClass('green-border');
 	$.ajax({
 		url: "portal/AddRoomAllocationSerialNo",
@@ -23648,7 +23741,7 @@ function addtoallotallotsrlnodifroom(buttonele, invsnid) {
 	let invoiceno = $('#hiddeninviddetails').val();
 	let romid = $('#roomnumber').val();
 	let getinvsnid = invsnid;
-	
+
 	var fd = new FormData();
 	function isEmpty(v) {
 		return v === undefined || v === null || v === '' || v === 'null' || Number(v) === 0;
@@ -23678,7 +23771,7 @@ function addtoallotallotsrlnodifroom(buttonele, invsnid) {
 	fd.append('gqupreid', qupreid);
 	fd.append('ginvoiceno', invoiceno);
 	fd.append('ginvsnid', invsnid);
-	fd.append('gromid',romid);
+	fd.append('gromid', romid);
 	$('#pracayr,#prltgetdept,#qureid,#plgenitemva,#plgenitemva').removeClass('green-border');
 	$.ajax({
 		url: "portal/AddRoomAllocationSerialNo",
@@ -23799,6 +23892,293 @@ function loaditemspecdetailsonlyvddelqc(qureid, acadid, depid, qupreid, genitemi
 			}
 		}
 	});
+}
+
+$(document)
+    .off('change', '.getgenitmspecallotdetls')
+    .on('change', '.getgenitmspecallotdetls', function(e) {
+        e.preventDefault();
+        let acadid = $('#pracayr').val();
+        let depid = $('#prltgetdept').val();
+        let gtqureid = $('#pllqouteno').val();
+        let genitemid = $('#plgenitemva').find(':selected').data('genitemid');
+        let qupreid = $('#plgenitemva').val();
+        let invitpropid = $('#upgenitemedit').find(':selected').data('invitpropid');
+		let invid = $('#hiddeninviddetails').val();
+
+        if (!acadid || acadid === 'null' || acadid === '0') {
+            alert("Select appropriate Academic Year");
+            $('#pracayr').addClass('green-border');
+            return;
+        }
+
+        if (!depid || depid === 'null' || depid === '0') {
+            alert("Select appropriate Department");
+            $('#prltgetdept').addClass('green-border');
+            return;
+        }
+
+        if (!gtqureid || gtqureid === 'null' || gtqureid === '0') {
+            alert("Select appropriate quotation no details");
+            $('#pllqouteno').addClass('green-border');
+            return;
+        }
+
+        if (!genitemid || genitemid === 'null' || genitemid === '0') {
+            alert("Select appropriate Generic Item Details");
+            $('#plgenitemva').addClass('green-border');
+            return;
+        }
+
+        if (!qupreid || qupreid === 'null' || qupreid === '0') {
+            $('#plgenitemva').addClass('green-border');
+            alert("Refresh and try again");
+            return;
+        }
+
+        if (!invitpropid || invitpropid === 'null' || invitpropid === '0') {
+            $('#upgenitemedit').addClass('green-border');
+            alert("Refresh and try again");
+            return;
+        }
+
+        if (!invid || invid === 'null' || invid === '0') {
+            alert("Refresh and try again (or) invoice not received.");
+            return;
+        }
+
+        $('#pracayr, #prltgetdept, #pllqouteno, #plgenitemva, #upgenitemedit')
+            .removeClass('green-border');
+
+        console.log("Selected values:", {
+            acadid: acadid,
+            depid: depid,
+            gtqureid: gtqureid,
+            genitemid: genitemid,
+            qupreid: qupreid,
+            invitpropid: invitpropid,
+            invid: invid
+        });
+
+        var $tbody = $("#dynamicspecSerialnoBody");
+
+        $tbody.html(
+            '<tr><td colspan="3" class="text-center p-3">' +
+            '<i class="fas fa-spinner fa-spin"></i> Loading serial numbers...' +
+            '</td></tr>'
+        );
+
+        $.ajax({
+            url: 'portal/VdrInvcItemSpecSralNofrUpdat',
+            type: 'GET',
+            dataType: 'json',
+            data: {
+                getgtqureid: gtqureid,
+                getacadid: acadid,
+                getdepid: depid,
+                getqupreid: qupreid,
+                getgenitemid: genitemid,
+                getinvitpropid: invitpropid
+            },
+
+            success: function(data) {
+
+                $tbody.empty();
+
+                if (data && data.length > 0) {
+
+                    $.each(data, function(index, item) {
+
+                        var snId = item.invpropsnid || '';
+                        var propval = item.propvalue || '';
+                        var serialVal = item.serialno || '';
+                        var rowLabel = 'Serial No ' + (index + 1);
+
+                        var rowHtml =
+                            '<tr class="serial-row" data-invpropsnid="' + snId + '">' +
+                            '<td class="align-middle font-weight-bold text-muted text-sm">' +
+                            rowLabel + '</td>' +
+                            '<td class="align-middle font-weight-bold text-muted text-sm">' +
+                            propval + '</td>' +
+                            '<td>' + serialVal + '</td>' +
+                            '</tr>';
+
+                        $tbody.append(rowHtml);
+                    });
+
+                } else {
+
+                    $tbody.html(
+                        '<tr><td colspan="3" class="text-center text-danger p-3">' +
+                        'No serial numbers found for this item specification.' +
+                        '</td></tr>'
+                    );
+                }
+				loadspecgenitmamtdtls();
+				loaddeftdutliproddtls(acadid,depid,gtqureid,genitemid,invitpropid,invid);
+            },
+
+            error: function(xhr, status, error) {
+
+                console.error("Serial number AJAX error:", error);
+                console.error("Response:", xhr.responseText);
+
+                $tbody.html(
+                    '<tr><td colspan="3" class="text-center text-danger p-3">' +
+                    'Error loading serial numbers.' +
+                    '</td></tr>'
+                );
+            }
+        });
+    });
+
+
+function loadspecgenitmamtdtls() {
+	$('#spratotitem').val("");
+	$('#spratotitemunit').val("");
+	
+	$('#spaldatevalue').val("");
+	$('#spracuralloc').val("");
+	$('#spdescdet').val("");
+
+	let acadid = $('#pracayr').val();
+	let depid = $('#prltgetdept').val();
+	let qureid = $('#pllqouteno').val();
+	let genitemid = $('#plgenitemva').find(':selected').data('genitemid');
+	let gitpid = $('#upgenitemedit').val();
+	let qupripid = $('#upgenitemedit').find(':selected').data('qupripid');
+	let invitpropid = $('#upgenitemedit').find(':selected').data('invitpropid');
+	let invid = $('#hiddeninviddetails').val();
+
+	if (acadid === 'null' || acadid === '' || acadid === null) {
+		$('#pracayr').addClass('green-border').focus();
+		alert("Select the appropriate academic year...!");
+		return false;
+	}
+	else if (depid === 'null' || depid === '' || depid === null) {
+		$('#prltgetdept').addClass('green-border').focus();
+		alert("Select the appropriate Department...!");
+		return false;
+	}
+	else if (qureid === 'null' || qureid === '' || qureid === null) {
+		$('#pllqouteno').addClass('green-border').focus();
+		alert("Select the appropriate Quotation...!");
+		return false;
+	}
+	else if (genitemid === 'null' || genitemid === '' || genitemid === null) {
+		$('#plgenitemva').addClass('green-border').focus();
+		alert("Select the appropriate Generic Item...!");
+		return false;
+	}
+	else if (gitpid === 'null' || gitpid === '' || gitpid === null) {
+		$('#upgenitemedit').addClass('green-border').focus();
+		alert("Select the appropriate Generic Item Specification...!");
+		return false;
+	}
+	if (qupripid === 'null' || qupripid === '' || qupripid === null) {
+		$('#upgenitemedit').addClass('green-border').focus();
+		alert("Select the appropriate Generic Item Specification or Refresh the page and try again...!");
+		return false;
+	}
+	else if (invitpropid === 'null' || invitpropid === '' || invitpropid === null) {
+		$('#upgenitemedit').addClass('green-border').focus();
+		alert("Select the appropriate Generic Item Specification or Refresh the page and try again...!");
+		return false;
+	}
+
+	else if (invid === 'null' || invid === '' || invid === null) {
+		alert("Refresh the page and try again...! (or) Invoice not entered.");
+		return false;
+	}
+	else {
+		$('#pracayr').removeClass('green-border');
+		$('#prltgetdept').removeClass('green-border');
+		$('#pllqouteno').removeClass('green-border');
+		$('#plgenitemva').removeClass('green-border');
+		$('#upgenitemedit').removeClass('green-border');
+		$.ajax({
+			url: 'portal/VdrInvcItemSpecAmountDtlsAllot',
+			type: 'GET',
+			dataType: 'json',
+			data: {
+				getacadid: acadid,
+				getdepid: depid,
+				getqureid: qureid,
+				getgenitemid: genitemid,
+				getgitpid: gitpid,
+				getqupripid: qupripid,
+				getinvitpropid: invitpropid,
+				getinvidvalue: invid
+			},
+			success: function(data) {
+				$.each(data, function(i, obj) {
+					$('#spratotitem').val(obj.specQuantity);
+					$('#spratotitemunit').val(obj.specUnit);
+					$('#spaldatevalue').val("");
+					$('#spracuralloc').val("");
+					$('#spdescdet').val("");
+				});
+			},
+			error: function(xhr, status, error) {
+				//console.log(xhr.responseText);
+				alert("Failed to load the details");
+				$('#ivdrqty, #ivdrunit, #ivdrdis, #ivdrrate, #ivdrgst, #ivdrigst, #igetvdrtotamt')
+					.prop('readonly', false)
+					.val('')
+					.prop('readonly', true);
+			}
+		});
+	}
+}
+
+function loaddeftdutliproddtls(acadid, depid, gtqureid, genitemid, invitpropid, invid) {
+    $.ajax({
+        url: 'portal/GetDefectProdUtilProdCountonSpecItem',
+        type: 'GET',
+        dataType: 'json',
+        cache: false,
+    data: {
+        getacadid: acadid,
+        getdepid: depid,
+        getqureid: gtqureid,
+        getgenitemid: genitemid,
+        getinvitpropid: invitpropid,
+        getinvidvalue: invid
+    },
+    success: function(data) {
+	       var defectCount = "0";
+           var utilisedCount = "0";
+        if (Array.isArray(data) && data.length > 0 && data[0]) {
+            if (data[0].defprodcount != null &&
+                data[0].defprodcount !== "") {
+                defectCount = data[0].defprodcount;
+            }
+            if (data[0].utilisedcount != null &&
+                data[0].utilisedcount !== "") {
+                utilisedCount = data[0].utilisedcount;
+            }
+        }
+        $("#spradefitem").val(defectCount);
+        $("#sputilacount").val(utilisedCount);
+		updateRemaining();
+		},
+    error: function(xhr, status, error) {
+        console.error("Count AJAX error:", error);
+        console.error("Response:", xhr.responseText);
+        $("#spradefitem").val("0");
+        $("#sputilacount").val("0");
+    }
+});
+}
+
+function updateRemaining() {
+    var total = parseFloat($("#spratotitem").val()) || 0;
+    var defected = parseFloat($("#spradefitem").val()) || 0;
+    var utilised = parseFloat($("#sputilacount").val()) || 0;
+
+    var remaining = total - defected - utilised;
+
+    $("#spraremitem").val(Math.max(0, remaining));
 }
 
 $(document).ready(function() {

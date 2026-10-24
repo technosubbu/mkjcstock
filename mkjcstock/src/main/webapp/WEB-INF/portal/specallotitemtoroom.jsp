@@ -342,7 +342,7 @@ table {
 									</div>
 									<div class="col-3">
 										<label for="plgenitemva">Generic Item Name</label> <select
-											class="form-control getitemallot" id="plgenitemva"
+											class="form-control specgetitemallot" id="plgenitemva"
 											name="plgenitemva" required>
 											<option value="">Select Any One</option>
 										</select>
@@ -504,7 +504,7 @@ table {
 
 									<div class="form-group">
 										<label for="upgenitemedit">Generic Item Specification</label>
-										<select class="form-control updategenitemspecdetailqcvddel"
+										<select class="form-control getgenitmspecallotdetls"
 											id="upgenitemedit" name="upgenitemedit">
 											<option value="">Select Any One</option>
 										</select>
@@ -513,54 +513,61 @@ table {
 									<div class="row">
 										<div class="col-3">
 											<div class="form-group">
-												<label for="ratotitem">Total</label> <input
-													class="form-control" type="number" name="ratotitem" min="0"
-													readonly id="ratotitem" value="">
+												<label for="spratotitem">Total</label> <input
+													class="form-control" type="number" name="spratotitem" min="0"
+													readonly id="spratotitem" value="">
+											</div>
+										</div>
+										<div class="col-2">
+											<div class="form-group">
+												<label for="spratotitemunit">Unit</label> <input
+													class="form-control" type="text" id="spratotitemunit"
+													name="spratotitemunit" readonly value="">
+											</div>
+										</div>
+										<div class="col-2">
+											<div class="form-group">
+												<label for="spradefitem">Defected</label> <input
+													class="form-control" type="text" id="spradefitem"
+													name="spradefitem" readonly value="">
+											</div>
+										</div>
+										<div class="col-2">
+											<div class="form-group">
+												<label for="sputilacount">Utilised</label> <input
+													class="form-control" type="text" id="sputilacount"
+													name="sputilacount" readonly value="">
 											</div>
 										</div>
 										<div class="col-3">
 											<div class="form-group">
-												<label for="ratotitemunit">Unit</label> <input
-													class="form-control" type="text" id="ratotitemunit"
-													name="ratotitemunit" readonly value="">
-											</div>
-										</div>
-										<div class="col-3">
-											<div class="form-group">
-												<label for="radefitem">Defected</label> <input
-													class="form-control" type="number" id="radefitem"
-													name="radefitem" min="0" readonly value="">
-											</div>
-										</div>
-										<div class="col-3">
-											<div class="form-group">
-												<label for="raremitem">Remaining</label> <input
-													class="form-control" type="number" id="raremitem"
-													name="raremitem" min="0" readonly value="">
+												<label for="spraremitem">Remaining</label> <input
+													class="form-control" type="text" id="spraremitem"
+													name="spraremitem" readonly value="">
 											</div>
 										</div>
 									</div>
 									<div class="row">
 										<div class="col-3">
 											<div class="form-group">
-												<label for="aldatevalue">Date Value</label> <input
-													class="form-control" type="date" id="aldatevalue"
-													name="aldatevalue" value="" />
+												<label for="spaldatevalue">Date Value</label> <input
+													class="form-control" type="date" id="spaldatevalue"
+													name="spaldatevalue" value="" />
 											</div>
 										</div>
 										<div class="col-3">
 											<div class="form-group">
-												<label for="racuralloc">Current Allocation</label> <input
-													class="form-control" type="number" id="racuralloc"
-													name="racuralloc" min="0" value=""
-													onkeyup="stockallocation(this.value)">
+												<label for="spracuralloc">Current Allocation</label> <input
+													class="form-control" type="number" id="spracuralloc"
+													name="spracuralloc" min="0" value=""
+													onkeyup="stockallocation1(this.value)">
 											</div>
 										</div>
 										<div class="col-6">
 											<div class="form-group">
-												<label for="descdet">Description</label>
-												<textarea class="form-control" rows="4" id="descdet"
-													name="descdet" placeholder="Enter the description details"
+												<label for="spdescdet">Description</label>
+												<textarea class="form-control" rows="4" id="spdescdet"
+													name="spdescdet" placeholder="Enter the description details"
 													maxlength="299" required="">DESCRIPTION</textarea>
 											</div>
 										</div>
@@ -602,7 +609,7 @@ table {
 									</tr>
 								</thead>
 
-								<tbody id="dynamicSerialnoBody">
+								<tbody id="dynamicspecSerialnoBody">
 									<!-- jQuery will inject rows here dynamically -->
 									<tr>
 										<td colspan="3" class="text-center text-muted p-3">

@@ -34,14 +34,6 @@ public class GetDefectProdUtilProdCountonSpecItem extends HttpServlet {
 		String genitemid=request.getParameter("getgenitemid");
 		String getinvitpropid=request.getParameter("getinvitpropid");
 		String getinvid=request.getParameter("getinvidvalue");
-		
-		System.out.println("acadid: " + acadid);
-		System.out.println("depid: " + depid);
-		System.out.println("qureid: " + qureid);
-		System.out.println("genitemid: " + genitemid);
-		System.out.println("getinvitpropid: " + getinvitpropid);
-		System.out.println("getinvid: " + getinvid);
-		
 		RoomAllocationBean bbean=new RoomAllocationBean();
 		bbean.setAcadid(acadid);
 		bbean.setDepid(depid);
@@ -65,8 +57,8 @@ public class GetDefectProdUtilProdCountonSpecItem extends HttpServlet {
 			}
         }
 	}
-    
-    protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+    protected void doPost(HttpServletRequest request, HttpServletResponse response) 
+    		throws ServletException, IOException {
 		doHead(request, response);
 	}
 }

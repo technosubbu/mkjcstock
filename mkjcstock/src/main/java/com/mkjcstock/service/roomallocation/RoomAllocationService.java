@@ -196,6 +196,54 @@ public class RoomAllocationService {
 	    }
 	}
 	
+	public RoomAllocationBean addSpecificationRoomAllocationDetails(RoomAllocationBean bean)
+								throws Exception {
+		if (bean == null) {
+			throw new IllegalArgumentException("Details are required.");
+		}
+		Connection con = null;
+		try {
+			log.info("Generic Item (Assembled system) Room Allocation started");
+			con = db.getconnection();
+			TransactionManager.begin(con);
+			RoomAllocationBean result = dao.addSpecificationRoomAllocationDetails(con, bean);
+			if (result == null) {
+				throw new IllegalStateException("Failed to create the Generic Item (Assembled Computer) room allotment record");
+			}
+			TransactionManager.commit(con);
+			log.info("Generic Item (Assembled Computer) created successfully. aspsrlid: {}", result.getAspsrlid());
+			return result;
+		} catch (Exception e) {
+			rollback(con);
+			log.error("Error creating Generic Item (Assembled Computer)", e);
+			throw e;
+		} finally {
+			endAndClose(con);
+		}
+	}
+	
+	public List<RoomAllocationBean> getItemSpecInvoiceIdDetails(RoomAllocationBean bb) {
+	    Connection con = null;
+	   try {
+	 	   log.info("Room Allocation generic item assembled system Service Details");
+	 	   if(bb==null) {
+	 		   throw new IllegalArgumentException("Got Room Allocation generic item assembled system details are empty");
+	 	    }
+	        con = db.getconnection();
+	        TransactionManager.begin(con);
+	        List<RoomAllocationBean> list =
+	        		dao.getItemSpecInvoiceIdDetails(con,bb); //pending on dao side
+	        TransactionManager.commit(con);
+	        return list;
+	    } catch (Exception e) {
+	        TransactionManager.rollback(con);
+	        return null;
+	    } finally {
+	        TransactionManager.end(con);
+	        db.closeConnection(con);
+	    }
+	}
+	
 	private void rollback(Connection con){
 		if (con != null) {
 			try {

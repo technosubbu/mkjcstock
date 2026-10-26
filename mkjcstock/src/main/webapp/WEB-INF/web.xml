@@ -3021,6 +3021,8 @@
     	<url-pattern>/portal/AddRoomAllocation</url-pattern>
   	</servlet-mapping>
   	
+  	
+  	
   	<servlet>
     	<description></description>
     	<display-name>DeleteRoomAllocation</display-name>
@@ -3063,6 +3065,28 @@
   	<servlet-mapping>
     	<servlet-name>GetDefectProdUtilProdCountonSpecItem</servlet-name>
     	<url-pattern>/portal/GetDefectProdUtilProdCountonSpecItem</url-pattern>
+  	</servlet-mapping>
+  	  	
+  	<servlet>
+    	<description></description>
+    	<display-name>AddSpecGenItemRoomAllocation</display-name>
+    	<servlet-name>AddSpecGenItemRoomAllocation</servlet-name>
+    	<servlet-class>com.mkjcstock.controller.roomallocation.AddSpecGenItemRoomAllocation</servlet-class>
+ 	</servlet>
+  	<servlet-mapping>
+    	<servlet-name>AddSpecGenItemRoomAllocation</servlet-name>
+    	<url-pattern>/portal/AddSpecGenItemRoomAllocation</url-pattern>
+  	</servlet-mapping>
+  	  	
+  	<servlet>
+    	<description></description>
+    	<display-name>AddRoomAllocationSpecSerialNo</display-name>
+    	<servlet-name>AddRoomAllocationSpecSerialNo</servlet-name>
+    	<servlet-class>com.mkjcstock.controller.roomallocation.AddRoomAllocationSpecSerialNo</servlet-class>
+ 	</servlet>
+  	<servlet-mapping>
+    	<servlet-name>AddRoomAllocationSpecSerialNo</servlet-name>
+    	<url-pattern>/portal/AddRoomAllocationSpecSerialNo</url-pattern>
   	</servlet-mapping>
   	
 </web-app>

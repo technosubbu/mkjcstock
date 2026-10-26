@@ -512,38 +512,32 @@ table {
 
 									<div class="row">
 										<div class="col-3">
+										<input type="hidden" id="hiditspecinvid" name="hiditspecinvid" value=""/>
 											<div class="form-group">
 												<label for="spratotitem">Total</label> <input
 													class="form-control" type="number" name="spratotitem" min="0"
 													readonly id="spratotitem" value="">
 											</div>
 										</div>
-										<div class="col-2">
+										<div class="col-3">
 											<div class="form-group">
 												<label for="spratotitemunit">Unit</label> <input
 													class="form-control" type="text" id="spratotitemunit"
 													name="spratotitemunit" readonly value="">
 											</div>
 										</div>
-										<div class="col-2">
+										<div class="col-3">
 											<div class="form-group">
 												<label for="spradefitem">Defected</label> <input
 													class="form-control" type="text" id="spradefitem"
 													name="spradefitem" readonly value="">
 											</div>
 										</div>
-										<div class="col-2">
+										<div class="col-3">
 											<div class="form-group">
 												<label for="sputilacount">Utilised</label> <input
 													class="form-control" type="text" id="sputilacount"
 													name="sputilacount" readonly value="">
-											</div>
-										</div>
-										<div class="col-3">
-											<div class="form-group">
-												<label for="spraremitem">Remaining</label> <input
-													class="form-control" type="text" id="spraremitem"
-													name="spraremitem" readonly value="">
 											</div>
 										</div>
 									</div>
@@ -560,7 +554,7 @@ table {
 												<label for="spracuralloc">Current Allocation</label> <input
 													class="form-control" type="number" id="spracuralloc"
 													name="spracuralloc" min="0" value=""
-													onkeyup="stockallocation1(this.value)">
+													onkeyup="specstockallocation(this.value)">
 											</div>
 										</div>
 										<div class="col-6">
@@ -575,7 +569,7 @@ table {
 									</div>
 									<div class="card-footer justify-content-between">
 										<input type="submit" class="btn btn-success ml-8"
-											value="Allocate" onclick="addtoroomallocation()">
+											value="Allocate" onclick="addspectoroomallocation()">
 									</div>
 								</div>
 							</div>
@@ -603,9 +597,10 @@ table {
 								<thead class="bg-light"
 									style="position: sticky; top: 0; z-index: 2;">
 									<tr>
-										<th style="width: 20%">Si. Nos.</th>
-										<th style="width: 45%">Value</th>
-										<th style="width: 35%">Action</th>
+										<th style="width: 10%">Si. Nos.</th>
+										<th style="width: 40%">Value</th>
+										<th style="width: 25%">Nos.</th>
+										<th style="width: 25%">Allot Room.</th>
 									</tr>
 								</thead>
 

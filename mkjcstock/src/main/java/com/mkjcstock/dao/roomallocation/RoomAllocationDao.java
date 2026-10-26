@@ -11,7 +11,6 @@ import java.util.List;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
-import com.mkjcstock.bean.invoice.InvoiceSerialNoBean;
 import com.mkjcstock.bean.roomallocation.RoomAllocationBean;
 import com.mkjcstock.dao.connection.basedao.BaseDAO;
 import com.mkjcstock.utility.date.dateconversion.DateConverter;
@@ -699,45 +698,7 @@ public class RoomAllocationDao extends BaseDAO {
 
 	    return baseClasses;
 	}
-	/*
-	SELECT
-    a.*,
-    COALESCE(q.dfctprodcnt, 0) AS dfctprodcnt
-FROM allotspecromsrlnos AS a
-LEFT JOIN qualitycheckspecserino AS q
-    ON q.invpropsnid = a.invpropsnid
-   AND q.acadid      = a.acadid
-   AND q.depid       = a.depid
-   AND q.qureid      = a.qureid
-   AND q.genitemid   = a.genitemid
-WHERE a.acadid     = ?
-  AND a.depid      = ?
-  AND a.qureid     = ?
-  AND a.genitemid  = ?
-  AND a.invitpropid = ?;
-	*/
 	
-	/*
-	SELECT
-    a.*,
-    COUNT(DISTINCT q.qcspseid) AS dfctprodcnt,
-    COUNT(DISTINCT CASE
-        WHEN a.utilisedcount IS NOT NULL AND a.utilisedcount <> ''
-        THEN a.aspsrlid
-    END) AS utilisedcount
-FROM allotspecromsrlnos AS a
-LEFT JOIN qualitycheckspecserino AS q
-    ON q.invpropsnid = a.invpropsnid
-   AND q.acadid      = a.acadid
-   AND q.depid       = a.depid
-   AND q.qureid      = a.qureid
-   AND q.genitemid   = a.genitemid
-WHERE a.acadid      = ?
-  AND a.depid       = ?
-  AND a.qureid      = ?
-  AND a.genitemid   = ?
-  AND a.invitpropid = ?
-GROUP BY a.aspsrlid;*/
 	
 	public List<RoomAllocationBean> getInvcGenItmSpecCountDtls(
 	        Connection con, RoomAllocationBean bb) {
@@ -756,73 +717,93 @@ GROUP BY a.aspsrlid;*/
 	        if (bb.getAcadid() != null && !bb.getAcadid().isEmpty()) {
 	            defectConditions.add("q.acadid = ?");
 	            defectParameters.add(bb.getAcadid());
+
 	            allocationConditions.add("a.acadid = ?");
 	            allocationParameters.add(bb.getAcadid());
 	        }
+
 	        if (bb.getDepid() != null && !bb.getDepid().isEmpty()) {
 	            defectConditions.add("q.depid = ?");
 	            defectParameters.add(bb.getDepid());
+
 	            allocationConditions.add("a.depid = ?");
 	            allocationParameters.add(bb.getDepid());
 	        }
+
 	        if (bb.getQureid() != null && !bb.getQureid().isEmpty()) {
 	            defectConditions.add("q.qureid = ?");
 	            defectParameters.add(bb.getQureid());
+
 	            allocationConditions.add("a.qureid = ?");
 	            allocationParameters.add(bb.getQureid());
 	        }
+
 	        if (bb.getInvid() != null && !bb.getInvid().isEmpty()) {
 	            defectConditions.add("q.invid = ?");
 	            defectParameters.add(bb.getInvid());
+
 	            allocationConditions.add("a.invid = ?");
 	            allocationParameters.add(bb.getInvid());
 	        }
+
 	        if (bb.getGenitemid() != null && !bb.getGenitemid().isEmpty()) {
 	            defectConditions.add("q.genitemid = ?");
 	            defectParameters.add(bb.getGenitemid());
+
 	            allocationConditions.add("a.genitemid = ?");
 	            allocationParameters.add(bb.getGenitemid());
 	        }
+
 	        if (bb.getInvfaid() != null && !bb.getInvfaid().isEmpty()) {
 	            defectConditions.add("q.invfaid = ?");
 	            defectParameters.add(bb.getInvfaid());
+
 	            allocationConditions.add("a.invfaid = ?");
 	            allocationParameters.add(bb.getInvfaid());
 	        }
-	        if (bb.getInvpropsnid() != null && !bb.getInvpropsnid().isEmpty()) {
-	            defectConditions.add("q.invpropsnid = ?");
-	            defectParameters.add(bb.getInvpropsnid());
-	            allocationConditions.add("a.invpropsnid = ?");
-	            allocationParameters.add(bb.getInvpropsnid());
-	        }
+
 	        if (bb.getInvitpropid() != null && !bb.getInvitpropid().isEmpty()) {
 	            defectConditions.add("iss.invitpropid = ?");
 	            defectParameters.add(bb.getInvitpropid());
+
 	            allocationConditions.add("iss.invitpropid = ?");
 	            allocationParameters.add(bb.getInvitpropid());
 	        }
 	    }
-	    String defectSql =
-	    	    "SELECT COALESCE(COUNT(DISTINCT q.qcspseid), 0) AS dfctprodcnt " +
-	    	    "FROM qualitycheckspecserino q " +
-	    	    "INNER JOIN invitemspecserialnos iss ON iss.invpropsnid = q.invpropsnid " +
-	    	    (defectConditions.isEmpty() ? "" :
-	    	        "WHERE " + String.join(" AND ", defectConditions));
-    	String utilisedSql =
-	    	    "SELECT COALESCE(COUNT(DISTINCT a.aspsrlid), 0) AS utilisedcount " +
-	    	    "FROM allotspecromsrlnos a " +
-	    	    "INNER JOIN invitemspecserialnos iss ON iss.invpropsnid = a.invpropsnid " +
-	    	    (allocationConditions.isEmpty() ? "" :
-	    	        "WHERE " + String.join(" AND ", allocationConditions) + " AND ") +
-	    	    "a.utilisedcount IS NOT NULL AND a.utilisedcount <> ''";
 
-	    try (PreparedStatement defectPs = con.prepareStatement(defectSql)) {
-	        for (int i = 0; i < defectParameters.size(); i++) {
-	            defectPs.setObject(i + 1, defectParameters.get(i));
-	        }
-        try (ResultSet rs = defectPs.executeQuery()) {
-	            if (rs.next()) {
-	                defectCount = rs.getString("dfctprodcnt");
+	    String defectSql =
+	            "SELECT COALESCE(COUNT(DISTINCT q.qcspseid), 0) AS dfctprodcnt " +
+	            "FROM qualitycheckspecserino q " +
+	            "INNER JOIN invitemspecserialnos iss " +
+	            "ON iss.invpropsnid = q.invpropsnid " +
+	            (defectConditions.isEmpty()
+	                    ? ""
+	                    : "WHERE " + String.join(" AND ", defectConditions));
+
+	    List<String> utilisedConditions = new ArrayList<>(allocationConditions);
+	    utilisedConditions.add("a.allotedqty IS NOT NULL");
+	    utilisedConditions.add("a.allotedqty <> ''");
+	    String utilisedSql =
+	            "SELECT COALESCE(COUNT(DISTINCT a.aspsrlid), 0) AS utilisedcount " +
+	            "FROM allotspecromsrlnos a " +
+	            "INNER JOIN itemspecinvoicedetails d " +
+	            "ON d.itspecinvid = a.itspecinvid " +
+	            "INNER JOIN invitemspecserialnos iss ON " +
+	            "iss.invid = d.invid AND " +
+	            "iss.qureid = d.qureid AND " +
+	            "iss.gitpid = d.gitpid AND " +
+	            "iss.qupripid = d.qupripid AND " +
+	            "iss.invitpropid = d.invitpropid " +
+	            "WHERE " + String.join(" AND ", utilisedConditions);
+	    try {
+	        try (PreparedStatement defectPs = con.prepareStatement(defectSql)) {
+	            for (int i = 0; i < defectParameters.size(); i++) {
+	                defectPs.setObject(i + 1, defectParameters.get(i));
+	            }
+            try (ResultSet rs = defectPs.executeQuery()) {
+	                if (rs.next()) {
+	                    defectCount = rs.getString("dfctprodcnt");
+	                }
 	            }
 	        }
 	        try (PreparedStatement utilisedPs = con.prepareStatement(utilisedSql)) {
@@ -838,17 +819,129 @@ GROUP BY a.aspsrlid;*/
 	        RoomAllocationBean result = new RoomAllocationBean();
 	        result.setDefprodcount(defectCount);
 	        result.setUtilisedcount(utilisedCount);
-	        
-	        System.out.println("Defected product count is: "+defectCount);
-	        System.out.println("Utilised product count is: "+utilisedCount);
 	        baseClasses.add(result);
 	    } catch (SQLException e) {
-	        log.error("Error retrieving inventory specification counts: "
-	                + e.getMessage(), e);
+	        log.error("Error retrieving inventory specification counts", e);
 	    }
 	    return baseClasses;
 	}
 
+	public RoomAllocationBean addSpecificationRoomAllocationDetails(Connection con, RoomAllocationBean bean) throws SQLException {
+		String updateSql = "UPDATE itemspecinvoicedetails SET remqty = COALESCE(remqty, quantity) - ? "
+				+ "WHERE itspecinvid = ? AND COALESCE(remqty, quantity) >= ?";
+		String insertSql = "INSERT INTO allotspecromsrlnos (acadid, depid, qureid, genitemid, invid, invfaid, "
+				+ "romid, itspecinvid, allotedqty, datevalue, description, status, username, createdat) "
+				+ "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NOW())";
+		try {
+			BigDecimal qty = new BigDecimal(bean.getAllotedqty());
+			if (qty.signum() <= 0) {
+				throw new SQLException("Allocated quantity must be greater than zero");
+			}
+			try (PreparedStatement updatePs = con.prepareStatement(updateSql)) {
+				updatePs.setBigDecimal(1, qty);
+				updatePs.setString(2, bean.getItspecinvid());
+				updatePs.setBigDecimal(3, qty);
+				if (updatePs.executeUpdate() != 1) {
+					throw new SQLException(
+							"Invoice detail not found or remaining quantity is insufficient. invid=" + bean.getItspecinvid());
+				}
+			}
+			try (PreparedStatement insertPs = con.prepareStatement(insertSql, Statement.RETURN_GENERATED_KEYS)) {
+				insertPs.setString(1, bean.getAcadid());
+				insertPs.setString(2, bean.getDepid());
+				insertPs.setString(3, bean.getQureid());
+				insertPs.setString(4, bean.getGenitemid());
+				insertPs.setString(5, bean.getInvid());
+				insertPs.setString(6, bean.getInvfaid());
+				insertPs.setString(7, bean.getRoomid());
+				insertPs.setString(8, bean.getItspecinvid());
+				insertPs.setBigDecimal(9, qty);
+				insertPs.setString(10, bean.getDatevalue());
+				insertPs.setString(11, bean.getDescription());
+				insertPs.setString(12, bean.getStatus());
+				insertPs.setString(13, bean.getUsername());
+				if (insertPs.executeUpdate() != 1) {
+					throw new SQLException("Room allocation insert failed");
+				}
+				try (ResultSet rs = insertPs.getGeneratedKeys()) {
+					if (rs.next()) {
+						bean.setGrialid(rs.getString(1));
+					}
+				}
+			}
+			return bean;
+		} catch (SQLException e) {
+			log.error("Error inserting room allocation or updating invoice details remqty", e);
+			throw e;
+		} catch (NumberFormatException e) {
+			throw new SQLException("Invalid allocated quantity: " + bean.getAllotedqty(), e);
+		}
+	}
+	
+	public List<RoomAllocationBean> getItemSpecInvoiceIdDetails(Connection con, RoomAllocationBean bb) {
+		PreparedStatement ps = null;
+		ResultSet rs = null;
+		List<RoomAllocationBean> baseClasses = new ArrayList<>();
+		StringBuilder sqlBuilder = new StringBuilder("select itspecinvid from itemspecinvoicedetails");
+		List<String> conditions = new ArrayList<>();
+		List<Object> parameters = new ArrayList<>();
+		if (bb != null) {
+			if (bb.getAcadid() != null && !bb.getAcadid().isEmpty()) {
+				conditions.add("acadid = ?");
+				parameters.add(bb.getAcadid());
+			}
+			if (bb.getDepid() != null && !bb.getDepid().isEmpty()) {
+				conditions.add("depid = ?");
+				parameters.add(bb.getDepid());
+			}
+			if (bb.getQureid() != null && !bb.getQureid().isEmpty()) {
+				conditions.add("qureid = ?");
+				parameters.add(bb.getQureid());
+			}
+			if (bb.getGenitemid() != null && !bb.getGenitemid().isEmpty()) {
+				conditions.add("genitemid = ?");
+				parameters.add(bb.getGenitemid());
+			}
+			if (bb.getInvid() != null && !bb.getInvid().isEmpty()) {
+				conditions.add("invid = ?");
+				parameters.add(bb.getInvid());
+			}
+			if (bb.getInvpropid() != null && !bb.getInvpropid().isEmpty()) {
+				conditions.add("invitpropid= ?");
+				parameters.add(bb.getInvpropid());
+			}
+		}
+		if (!conditions.isEmpty()) {
+			sqlBuilder.append(" WHERE ").append(String.join(" AND ", conditions));
+		}
+		try {
+			ps = con.prepareStatement(sqlBuilder.toString());
+			for (int i = 0; i < parameters.size(); i++) {
+				ps.setObject(i + 1, parameters.get(i));
+			}
+			rs = ps.executeQuery();
+			while (rs.next()) {
+				RoomAllocationBean currentBb = new RoomAllocationBean();
+				currentBb.setItspecinvid(rs.getString("itspecinvid"));
+				System.out.println("The selected itspecinvid is: "+currentBb.getItspecinvid());
+				baseClasses.add(currentBb);
+			}
+		} catch (SQLException e) {
+			log.error("Error retrieving Generic Item Specification Room Allocation details: " + e.getMessage());
+		} finally {
+			if (rs != null)
+				try {
+					rs.close();
+				} catch (SQLException ignored) {
+				}
+			if (ps != null)
+				try {
+					ps.close();
+				} catch (SQLException ignored) {
+				}
+		}
+		return baseClasses;
+	}
 	
 	private void rollbackQuietly(Connection con) {
 	    try {

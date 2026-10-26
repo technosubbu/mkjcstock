@@ -121,11 +121,12 @@ private String specUsername;
 private String specDescription;
 private String specStatus;
 private String specCreatedAt;
-
 private String propertyName;
 private String invoicePropertyValue;
 private String quotationPropertyValue;
 private String defprodcount;
+private String aspsrlid;
+private String invpropid;
 
 public String getQuotationdate() {
 	return quotationdate;
@@ -859,4 +860,17 @@ public String getDefprodcount() {
 public void setDefprodcount(String defprodcount) {
 	this.defprodcount = defprodcount;
 }
+public String getAspsrlid() {
+	return aspsrlid;
+}
+public void setAspsrlid(String aspsrlid) {
+	this.aspsrlid = aspsrlid;
+}
+public String getInvpropid() {
+	return invpropid;
+}
+public void setInvpropid(String invpropid) {
+	this.invpropid = invpropid;
+}
+
 }

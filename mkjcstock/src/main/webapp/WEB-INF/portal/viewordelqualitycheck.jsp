@@ -766,7 +766,7 @@ table {
 									style="position: sticky; top: 0; z-index: 2;">
 									<tr>
 										<th style="width: 23%">Si. Nos.</th>
-										<th style="width: 42%">Sepc.</th>
+										<th style="width: 42%">Spec.</th>
 										<th style="width: 35%">Value</th>
 
 									</tr>

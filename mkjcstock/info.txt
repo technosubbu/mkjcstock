@@ -171,8 +171,8 @@ foreign key(invitpropid) references vdrinvitemproperties(invitpropid));
 
 create table itemspecinvoicedetails(itspecinvid bigint(10)primary key auto_increment not null, acadid int(3),
 depid int(3), qureid int(3),invid bigint(10),genitemid int(8),gitpid int(4),qupripid int(8),invitpropid bigint(10),
-vdrid int(8),invfaid int(8),igst double(19,2),rate double(19,2),quantity double(19,2),unit varchar(30),discount double(19,2),
-totalamount double(19,2),gstrate double(19,2),username varchar(100),description varchar(300),
+vdrid int(8),invfaid int(8),igst double(19,2),rate double(19,2),quantity double(19,2),remqty double(19,2),unit varchar(30),
+discount double(19,2),totalamount double(19,2),gstrate double(19,2),username varchar(100),description varchar(300),
 status varchar(30),createdat datetime,foreign key(acadid) references academicyear(acadid),
 foreign key(genitemid) references genericitem(genitemid),foreign key(depid) references departmenttype(depid),
 foreign key(qureid) references quotationregister(qureid),foreign key(vdrid) references vendorprofile(vdrid),
@@ -226,9 +226,12 @@ foreign key (acadid) references academicyear(acadid),foreign key(bloid) referenc
 foreign key (floid) REFERENCES floor(floid),FOREIGN KEY (romid) REFERENCES room(romid),
 foreign key (spaceid) references spacesorareas(spaceid));
 
+
 //
 
 alter table invoicedetails add remqty double(19,2) after quantity;
+alter table itemspecinvoicedetails add remqty double(19,2) after quantity;
+
 
 create table qualitychecking(qcid int primary key auto_increment not null, acadid int(3),depid int(3),qureid int(3),
 genitemid int(8),invid bigint(10),dfctprodcnt int(8),filename varchar(300),description varchar(300),
@@ -269,13 +272,22 @@ foreign key(invfaid) references invfileattach(invfaid),foreign key(invsnid) refe
 FOREIGN KEY(romid) REFERENCES room(romid));
 
 create table allotspecromsrlnos(aspsrlid int(8) primary key auto_increment not null, acadid int(3), depid int(3),qureid int(3),
-genitemid int(8),invid bigint(10),invfaid int(8),invsnid bigint(10),romid int(3),itspecinvid bigint(10),invpropsnid bigint(10),
+genitemid int(8),invid bigint(10),invfaid int(8),romid int(3),itspecinvid bigint(10),
+allotedqty varchar(5),datevalue date,username varchar(100), description varchar(300),status varchar(100), createdat datetime, 
+foreign key(acadid) references academicyear(acadid), foreign key(depid) references departmenttype(depid),
+foreign key(qureid) references quotationregister(qureid),foreign key(genitemid) references genericitem(genitemid),
+foreign key(invid) references invoicedetails(invid),foreign key(invfaid) references invfileattach(invfaid),
+FOREIGN KEY(romid) REFERENCES room(romid),foreign key(itspecinvid) references itemspecinvoicedetails(itspecinvid));
+
+create table allotgenitemspecromsrlnos(agenitmspsrlid int(8) primary key auto_increment not null, acadid int(3), depid int(3),qureid int(3),
+genitemid int(8),invid bigint(10),invfaid int(8),romid int(3),itspecinvid bigint(10),invpropsnid bigint(10),
 utilisedcount varchar(5),username varchar(100), description varchar(300),status varchar(100), createdat datetime, 
 foreign key(acadid) references academicyear(acadid), foreign key(depid) references departmenttype(depid),
 foreign key(qureid) references quotationregister(qureid),foreign key(genitemid) references genericitem(genitemid),
 foreign key(invid) references invoicedetails(invid),foreign key(invfaid) references invfileattach(invfaid),
-foreign key(invsnid) references invitemserialnos(invsnid),FOREIGN KEY(romid) REFERENCES room(romid),
-foreign key(itspecinvid) references itemspecinvoicedetails(itspecinvid),foreign key(invpropsnid) references invitemspecserialnos(invpropsnid));
+foreign key(romid) references room(romid),foreign key(itspecinvid) references itemspecinvoicedetails(itspecinvid),
+foreign key(invpropsnid) references invitemspecserialnos(invpropsnid));
+
 
 //
 Bus transport

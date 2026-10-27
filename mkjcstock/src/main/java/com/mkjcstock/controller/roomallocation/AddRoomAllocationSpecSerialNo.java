@@ -38,28 +38,30 @@ public class AddRoomAllocationSpecSerialNo extends HttpServlet {
 			String invid=requiredParameter(request, "ginvoiceno", "Select the proper generic item");
 			String invpropsnid=requiredParameter(request, "ginvpropsnid", "Refresh and try again");
 			String romid=requiredParameter(request,"gromid","Refresh and try again");
+			String itspecinvid=requiredParameter(request,"gitspecinvid","Refresh and try again");
 			String utilisedcount="1";
 			String description="Description";
 			RoomAllocationBean bean = new RoomAllocationBean();
 			RoomAllocationService raService=new RoomAllocationService();
-			bean.setAcadid(acadid);
-			bean.setDepid(depid);
-			bean.setQureid(qureid);
-			bean.setGenitemid(genitemid);
-			bean.setQupreid(qupreid);
-			bean.setInvpropsnid(invpropsnid);
-			bean.setInvid(invid);
-			bean.setRoomid(romid);
-			bean.setUsername(username);
-			bean.setStatus("active");
-			bean.setUtilisedcount(utilisedcount);
-			bean.setDescription(description);
+				bean.setAcadid(acadid);
+				bean.setDepid(depid);
+				bean.setQureid(qureid);
+				bean.setGenitemid(genitemid);
+				bean.setQupreid(qupreid);
+				bean.setInvpropsnid(invpropsnid);
+				bean.setInvid(invid);
+				bean.setRoomid(romid);
+				bean.setUsername(username);
+				bean.setStatus("active");
+				bean.setUtilisedcount(utilisedcount);
+				bean.setDescription(description);
+				bean.setItspecinvid(itspecinvid);
 			QualityCheckingBean qcBean=new QualityCheckingBean();
-			qcBean.setAcadid(bean.getAcadid());
-			qcBean.setDepid(bean.getDepid());
-			qcBean.setQureid(bean.getQureid());
-			qcBean.setGenitemid(bean.getGenitemid());
-			qcBean.setInvid(bean.getInvid());
+				qcBean.setAcadid(bean.getAcadid());
+				qcBean.setDepid(bean.getDepid());
+				qcBean.setQureid(bean.getQureid());
+				qcBean.setGenitemid(bean.getGenitemid());
+				qcBean.setInvid(bean.getInvid());
 			QualityCheckService qcService = new QualityCheckService();
 			List<QualityCheckingBean> invoiceDetails = qcService.getInvfaidDetails(qcBean);
 			if (invoiceDetails == null || invoiceDetails.isEmpty()) {
@@ -69,7 +71,7 @@ public class AddRoomAllocationSpecSerialNo extends HttpServlet {
 				return;
 				}
 			bean.setInvfaid(invoiceDetails.get(0).getInvfaid());
-			RoomAllocationBean result = raService.allotSerialnoDtltoRoom(bean);
+			RoomAllocationBean result = raService.allotSpecSerialnoDtltoRoom(bean);
 			if (result == null){
 				session.setAttribute("errorMessage", "Particular serial number's item not been allotted on concern room.");
 			} else {

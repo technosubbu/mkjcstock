@@ -2,7 +2,6 @@ package com.mkjcstock.bean.roomallocation;
 
 public class RoomAllocationBean {
 
-
 private String qcid;
 private String arsnid;
 private String qcseid;
@@ -127,6 +126,8 @@ private String quotationPropertyValue;
 private String defprodcount;
 private String aspsrlid;
 private String invpropid;
+private String agenitmspsrlid;
+private String itmmodelphoto;
 
 public String getQuotationdate() {
 	return quotationdate;
@@ -872,5 +873,16 @@ public String getInvpropid() {
 public void setInvpropid(String invpropid) {
 	this.invpropid = invpropid;
 }
-
+public String getAgenitmspsrlid() {
+	return agenitmspsrlid;
+}
+public void setAgenitmspsrlid(String agenitmspsrlid) {
+	this.agenitmspsrlid = agenitmspsrlid;
+}
+public String getItmmodelphoto() {
+	return itmmodelphoto;
+}
+public void setItmmodelphoto(String itmmodelphoto) {
+	this.itmmodelphoto = itmmodelphoto;
+}
 }

@@ -133,10 +133,23 @@ public class RoomAllocationService {
 			log.info("Serial number allotted has been started");
 			con = db.getconnection();
 			TransactionManager.begin(con);
-			RoomAllocationBean existing = dao.getSerialnoDetailsAlreadyAlloted(con, bean);
+			RoomAllocationBean existing =
+			        dao.getSerialnoDetailsAlreadyAlloted(con, bean);
+
 			if (existing != null) {
-				throw new IllegalArgumentException("Already Utilised this serial number: " + existing.getArsnid());
+			    throw new IllegalArgumentException(
+			        "Already utilized this serial number: " + existing.getArsnid());
 			}
+
+			int limit = dao.getSerialAllocationLimit(con, bean);
+			int allotted = dao.countSerialsAllottedToRoom(con, bean);
+
+			if (allotted >= limit) {
+			    throw new IllegalArgumentException(
+			        "Room allocation limit reached. Allowed: " + limit
+			        + ", already allotted: " + allotted);
+			}
+
 			RoomAllocationBean result = dao.allotSerialnoDtltoRoom(con, bean);
 			if (result == null) {
 				throw new IllegalStateException("Failed to allotted serial number record.");
@@ -233,6 +246,91 @@ public class RoomAllocationService {
 	        TransactionManager.begin(con);
 	        List<RoomAllocationBean> list =
 	        		dao.getItemSpecInvoiceIdDetails(con,bb); //pending on dao side
+	        TransactionManager.commit(con);
+	        return list;
+	    } catch (Exception e) {
+	        TransactionManager.rollback(con);
+	        return null;
+	    } finally {
+	        TransactionManager.end(con);
+	        db.closeConnection(con);
+	    }
+	}
+	
+	public RoomAllocationBean allotSpecSerialnoDtltoRoom(RoomAllocationBean bean) throws Exception {
+		if (bean == null) {
+			throw new IllegalArgumentException("Allotted serial number details are required.");
+		}
+		Connection con = null;
+		try {
+			log.info("Serial number allotted has been started");
+			con = db.getconnection();
+			TransactionManager.begin(con);
+			RoomAllocationBean existing =
+			        dao.getSpecSerialnoDetailsAlreadyAlloted(con, bean);
+
+			if (existing != null) {
+			    throw new IllegalArgumentException(
+			        "This serial number is already allotted: " + existing.getAgenitmspsrlid());
+			}
+			int limit = dao.getSpecSerialAllocationLimit(con, bean);
+			int allotted = dao.countSpecSerialsAllotted(con, bean);
+			
+			if (allotted >= limit) {
+			    throw new IllegalArgumentException(
+			        "Room allocation limit reached. Allowed: " + limit
+			        + ", already allotted: " + allotted);
+			}
+			
+			RoomAllocationBean result = dao.allotSpecSerialnoDtltoRoom(con, bean);
+			if (result == null) {
+				throw new IllegalStateException("Failed to allotted serial number record.");
+			}
+			TransactionManager.commit(con);
+			log.info("This serial number allotted successfully on the room. arsnid: {}", result.getAgenitmspsrlid());
+			return result;
+		} catch (Exception e) {
+			rollback(con);
+			log.error("Error creating quality check", e);
+			throw e;
+		} finally {
+			endAndClose(con);
+		}
+	}
+	
+	public List<RoomAllocationBean> getSpecItmImgdCodeDtls(RoomAllocationBean bb) {
+	    Connection con = null;
+	   try {
+	 	   log.info("Room Allocation generic item assembled system Service Details");
+	 	   if(bb==null) {
+	 		   throw new IllegalArgumentException("Got Room Allocation generic item assembled system details are empty");
+	 	    }
+	        con = db.getconnection();
+	        TransactionManager.begin(con);
+	        List<RoomAllocationBean> list =
+	        		dao.getSpecItmImgdCodeDtls(con,bb);
+	        TransactionManager.commit(con);
+	        return list;
+	    } catch (Exception e) {
+	        TransactionManager.rollback(con);
+	        return null;
+	    } finally {
+	        TransactionManager.end(con);
+	        db.closeConnection(con);
+	    }
+	}
+	
+	public List<RoomAllocationBean> getSpecItemRoomAllocationDetails(RoomAllocationBean bb) {
+	    Connection con = null;
+	   try {
+	 	   log.info("Room Allocation Service Details");
+	 	   if(bb==null) {
+	 		   throw new IllegalArgumentException("Got Room Allocation details are empty");
+	 	    }
+	        con = db.getconnection();
+	        TransactionManager.begin(con);
+	        List<RoomAllocationBean> list =
+	        		dao.getSpecItemRoomAllocationDetails(con,bb); //pending on dao side
 	        TransactionManager.commit(con);
 	        return list;
 	    } catch (Exception e) {

@@ -690,17 +690,16 @@ rotate
 								</a>
 
 									<ul class="nav nav-treeview">
-
 										<li class="nav-item" id="scheduletype"><a href="#"
 											class="nav-link"> <i class="far fa-circle nav-icon"></i>
 												<p>Schedule Type</p>
-										</a></li>
-
+										</a>
+										</li>
 										<li class="nav-item" id="scheduleevents"><a href="#"
 											class="nav-link"> <i class="far fa-circle nav-icon"></i>
 												<p>Schedule Events</p>
-										</a></li>
-
+										</a>
+										</li>
 									</ul></li>
 							</ul></li>
 
@@ -820,12 +819,7 @@ rotate
 		src="<%=request.getContextPath()%>/assets/js/form-validation.js"
 		type="text/javascript"></script>
 	<script src="<%=request.getContextPath()%>/assets/js/map/d3.min.js"></script>
-
-	<script>
-    var contextPath = "<%=request.getContextPath()%>
-		";
-	</script>
-
+	<script>var contextPath="<%=request.getContextPath()%>";</script>
 	<script src="<%=request.getContextPath()%>/assets/js/client.js"></script>
 	<script src="<%=request.getContextPath()%>/assets/js/map/floor-map.js"></script>
 

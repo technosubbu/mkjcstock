@@ -25,6 +25,7 @@ public class AddSpecGenItemRoomAllocation extends HttpServlet {
 	String invfaid;
 	String invid;
 	String itspecinvid;
+	
 	@Override
 	protected void doPost(HttpServletRequest request, HttpServletResponse response)
 			throws ServletException, IOException {
@@ -50,8 +51,7 @@ public class AddSpecGenItemRoomAllocation extends HttpServlet {
 			String qupripid=requiredParameter(request,"gqupripid","Refresh and try again");
 			String ggitpid=requiredParameter(request,"ggitpid","Refresh and try again");
 			String status="active";
-			System.out.println("allotted quantity is "+alotqty);
-			
+						
 			bean.setAcadid(acadid);
 			bean.setDepid(depid);
 			bean.setQureid(qureid);
@@ -71,7 +71,7 @@ public class AddSpecGenItemRoomAllocation extends HttpServlet {
 			List<RoomAllocationBean> invidBean=service.getInvidDetails(bean);
 			for (RoomAllocationBean item : invidBean) {
 			    invfaid=item.getInvfaid();
-			    System.out.println("This is controller and the invfaid is "+invfaid);
+			   
 			    //invid=item.getInvid(); 
 			}
 			//bean.setInvid(invid);
@@ -79,7 +79,7 @@ public class AddSpecGenItemRoomAllocation extends HttpServlet {
 			List<RoomAllocationBean> itmSpecInvidBean=service.getItemSpecInvoiceIdDetails(bean);
 			for (RoomAllocationBean item2 : itmSpecInvidBean) {
 				itspecinvid=item2.getItspecinvid();;
-				System.out.println("This is controller and the itspecinvid is "+itspecinvid);
+				
 			}
 			bean.setItspecinvid(itspecinvid);
 			RoomAllocationBean result = service.addSpecificationRoomAllocationDetails(bean);

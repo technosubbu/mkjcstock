@@ -261,7 +261,7 @@ table {
 					<div class="card-tools">
 						<div class="col" id="adddept">
 							<button type="button" class="btn btn-default"
-								onclick="updateallocation()">
+								onclick="updatespecallocation()">
 								<i class="fa fa-id-badge" aria-hidden="true"></i> &nbsp; <b>Update
 									Allocation</b>
 							</button>
@@ -500,8 +500,8 @@ table {
 										<b>Stock Details by Selected Item</b>
 									</div>
 								</div>
-								<div class="card-body">
-
+							<div class="card-body">
+								<input type="hidden" id="hiddenitspecinvid" name="hiddenitspecinvid" value=""/>
 									<div class="form-group">
 										<label for="upgenitemedit">Generic Item Specification</label>
 										<select class="form-control getgenitmspecallotdetls"
@@ -512,7 +512,6 @@ table {
 
 									<div class="row">
 										<div class="col-3">
-										<input type="hidden" id="hiditspecinvid" name="hiditspecinvid" value=""/>
 											<div class="form-group">
 												<label for="spratotitem">Total</label> <input
 													class="form-control" type="number" name="spratotitem" min="0"
@@ -670,7 +669,7 @@ table {
 
 				<div class="card-footer justify-content-between">
 					<input type="submit" class="btn btn-primary ml-8" value="Allocate"
-						onclick="clicktoallot()">
+						onclick="clickspectoallot()">
 				</div>
 			</div>
 		</div>

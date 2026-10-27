@@ -17293,9 +17293,7 @@ function loaditemspecmodelimage(qureid, acadid, depid) {
 			$.each(data, function(i, obj) {
 				let displayBrand = (obj.brandvalue) ? `${obj.brandvalue}` : 'N/A';
 				let imageUrl = `GenericItemSpecModelImageDelivery?file=${encodeURIComponent(obj.filename)}`;
-				rows += `
-	                    <tr>
-	                        <td>${i + 1}</td>
+				rows += `<tr><td>${i + 1}</td>
 	                        <td><img src="${imageUrl}" alt="Item Image" class="img-thumbnail" style="max-height: 50px; min-width: 50px; object-fit: cover;">
 	                        </td>
 	                        <td>${obj.genitemname}</td>
@@ -17304,9 +17302,7 @@ function loaditemspecmodelimage(qureid, acadid, depid) {
 	                                    id="${obj.itmpropmdlimgid}"
 										onclick="delitmspecmdl(this.id)"> 
 									<i class="fas fa-trash"></i> Delete
-	                            </button>
-	                        </td>
-	                    </tr>`;
+	                            </button></td></tr>`;
 			});
 
 			if (rows === "") {
@@ -22965,7 +22961,7 @@ $(document).ready(function() {
 			success: function(result) {
 				$(".content-wrapper").html(result);
 			},
-			error: function(xhr, status, error){
+			error: function(xhr, status, error) {
 				console.error("Error loading page:", status, error, xhr.responseText);
 				alert("Error loading page.");
 			}
@@ -23149,9 +23145,6 @@ $(document)
 						var halfGst = obj.gstpercentage ? (parseFloat(obj.gstpercentage) / 2).toFixed(2) : '0.00';
 						$('#vicgst').val(halfGst);
 						$('#visgst').val(halfGst);
-						// Serial Numbers
-						// $('#viserialno').val(obj.serialno || 'No serial numbers tracked.');	
-						// Invoice General Header Details
 						$('#viinvno').val(obj.invoiceno || 'N/A');
 						$('#viinvdate').val(formattedDate || 'N/A');
 						$('#vigrdtotqty').val(obj.invgrdqty || 'N/A');
@@ -23164,7 +23157,7 @@ $(document)
 					// Reset fields
 					$('#vihsnsac, #viqty, #vidisc, #viunit, #virate, #vitotamt, #viigst, #vigst, #vicgst, #visgst, #viinvno, #viinvdate, #vigrdtotqty, #vigrdtotamt').val('');
 				}
-				loaditemallotdetails(gtqureid, acadid, depid, qupreid, genitemid);
+				//loadspecitemallotdetails(gtqureid, acadid, depid, qupreid, genitemid);
 				//loaditemserialnosallot(gtqureid, acadid, depid, qupreid, genitemid);
 				loaditemspecdetailsonlyvddelqc(gtqureid, acadid, depid, qupreid, genitemid);
 				//loadgenitmspecdtls(gtqureid, acadid, depid, qupreid, genitemid);
@@ -23175,6 +23168,8 @@ $(document)
 		});
 	});
 
+	
+	
 function loaditemallotdetails(qureid, acadid, depid, qupreid, genitemid) {
 	let aqureid = qureid;
 	let aacadid = acadid;
@@ -23741,7 +23736,6 @@ function addtoallotallotsrlnodifroom(buttonele, invsnid) {
 	let invoiceno = $('#hiddeninviddetails').val();
 	let romid = $('#roomnumber').val();
 	let getinvsnid = invsnid;
-
 	var fd = new FormData();
 	function isEmpty(v) {
 		return v === undefined || v === null || v === '' || v === 'null' || Number(v) === 0;
@@ -23895,144 +23889,138 @@ function loaditemspecdetailsonlyvddelqc(qureid, acadid, depid, qupreid, genitemi
 }
 
 $(document)
-    .off('change', '.getgenitmspecallotdetls')
-    .on('change', '.getgenitmspecallotdetls', function(e) {
-        e.preventDefault();
-        let acadid = $('#pracayr').val();
-        let depid = $('#prltgetdept').val();
-        let gtqureid = $('#pllqouteno').val();
-        let genitemid = $('#plgenitemva').find(':selected').data('genitemid');
-        let qupreid = $('#plgenitemva').val();
-        let invitpropid = $('#upgenitemedit').find(':selected').data('invitpropid');
+	.off('change', '.getgenitmspecallotdetls')
+	.on('change', '.getgenitmspecallotdetls', function(e) {
+		e.preventDefault();
+		let acadid = $('#pracayr').val();
+		let depid = $('#prltgetdept').val();
+		let gtqureid = $('#pllqouteno').val();
+		let genitemid = $('#plgenitemva').find(':selected').data('genitemid');
+		let qupreid = $('#plgenitemva').val();
+		let invitpropid = $('#upgenitemedit').find(':selected').data('invitpropid');
 		let invid = $('#hiddeninviddetails').val();
+		let itspecinvid=$('#hiddenitspecinvid').val();
+		
+		if (!acadid || acadid === 'null' || acadid === '0') {
+			alert("Select appropriate Academic Year");
+			$('#pracayr').addClass('green-border');
+			return;
+		}
+		if (!depid || depid === 'null' || depid === '0') {
+			alert("Select appropriate Department");
+			$('#prltgetdept').addClass('green-border');
+			return;
+		}
+		if (!gtqureid || gtqureid === 'null' || gtqureid === '0') {
+			alert("Select appropriate quotation no details");
+			$('#pllqouteno').addClass('green-border');
+			return;
+		}
+		if (!genitemid || genitemid === 'null' || genitemid === '0') {
+			alert("Select appropriate Generic Item Details");
+			$('#plgenitemva').addClass('green-border');
+			return;
+		}
+		if (!qupreid || qupreid === 'null' || qupreid === '0') {
+			$('#plgenitemva').addClass('green-border');
+			alert("Refresh and try again");
+			return;
+		}
+		if (!invitpropid || invitpropid === 'null' || invitpropid === '0') {
+			$('#upgenitemedit').addClass('green-border');
+			alert("Refresh and try again");
+			return;
+		}
+		if (!invid || invid === 'null' || invid === '0') {
+			alert("Refresh and try again (or) invoice not received.");
+			return;
+		}
+		$('#pracayr, #prltgetdept, #pllqouteno, #plgenitemva, #upgenitemedit')
+			.removeClass('green-border');
 
-        if (!acadid || acadid === 'null' || acadid === '0') {
-            alert("Select appropriate Academic Year");
-            $('#pracayr').addClass('green-border');
-            return;
-        }
+		console.log("Selected values:", {
+			acadid: acadid,
+			depid: depid,
+			gtqureid: gtqureid,
+			genitemid: genitemid,
+			qupreid: qupreid,
+			invitpropid: invitpropid,
+			invid: invid
+		});
 
-        if (!depid || depid === 'null' || depid === '0') {
-            alert("Select appropriate Department");
-            $('#prltgetdept').addClass('green-border');
-            return;
-        }
+		var $tbody = $("#dynamicspecSerialnoBody");
 
-        if (!gtqureid || gtqureid === 'null' || gtqureid === '0') {
-            alert("Select appropriate quotation no details");
-            $('#pllqouteno').addClass('green-border');
-            return;
-        }
+		$tbody.html(
+			'<tr><td colspan="3" class="text-center p-3">' +
+			'<i class="fas fa-spinner fa-spin"></i> Loading serial numbers...' +
+			'</td></tr>'
+		);
 
-        if (!genitemid || genitemid === 'null' || genitemid === '0') {
-            alert("Select appropriate Generic Item Details");
-            $('#plgenitemva').addClass('green-border');
-            return;
-        }
+		$.ajax({
+			url: 'portal/VdrInvcItemSpecSralNofrUpdat',
+			type: 'GET',
+			dataType: 'json',
+			data: {
+				getgtqureid: gtqureid,
+				getacadid: acadid,
+				getdepid: depid,
+				getqupreid: qupreid,
+				getgenitemid: genitemid,
+				getinvitpropid: invitpropid
+			},
 
-        if (!qupreid || qupreid === 'null' || qupreid === '0') {
-            $('#plgenitemva').addClass('green-border');
-            alert("Refresh and try again");
-            return;
-        }
+			success: function(data) {
+				$tbody.empty();
+				if (data && data.length > 0) {
+					$.each(data, function(index, item) {
+						var snId = item.invpropsnid || '';
+						var propval = item.propvalue || '';
+						var serialVal = item.serialno || '';
+						var rowLabel = (index + 1);
 
-        if (!invitpropid || invitpropid === 'null' || invitpropid === '0') {
-            $('#upgenitemedit').addClass('green-border');
-            alert("Refresh and try again");
-            return;
-        }
-
-        if (!invid || invid === 'null' || invid === '0') {
-            alert("Refresh and try again (or) invoice not received.");
-            return;
-        }
-
-        $('#pracayr, #prltgetdept, #pllqouteno, #plgenitemva, #upgenitemedit')
-            .removeClass('green-border');
-
-        console.log("Selected values:", {
-            acadid: acadid,
-            depid: depid,
-            gtqureid: gtqureid,
-            genitemid: genitemid,
-            qupreid: qupreid,
-            invitpropid: invitpropid,
-            invid: invid
-        });
-
-        var $tbody = $("#dynamicspecSerialnoBody");
-
-        $tbody.html(
-            '<tr><td colspan="3" class="text-center p-3">' +
-            '<i class="fas fa-spinner fa-spin"></i> Loading serial numbers...' +
-            '</td></tr>'
-        );
-
-        $.ajax({
-            url: 'portal/VdrInvcItemSpecSralNofrUpdat',
-            type: 'GET',
-            dataType: 'json',
-            data: {
-                getgtqureid: gtqureid,
-                getacadid: acadid,
-                getdepid: depid,
-                getqupreid: qupreid,
-                getgenitemid: genitemid,
-                getinvitpropid: invitpropid
-            },
-
-            success: function(data) {
-                $tbody.empty();
-                if (data && data.length > 0) {
-                    $.each(data, function(index, item) {
-                        var snId = item.invpropsnid || '';
-                        var propval = item.propvalue || '';
-                        var serialVal = item.serialno || '';
-                        var rowLabel = (index + 1);
-
-                        var rowHtml =
-                            '<tr class="serial-row" data-invpropsnid="' + snId + '">' +
-                            '<td class="align-middle font-weight-bold text-muted text-sm">' +
-                            rowLabel + '</td>' +
-                            '<td class="align-middle font-weight-bold text-muted text-sm">' +
-                            propval + '</td>' +
-                            '<td>' + serialVal + '</td>' +
+						var rowHtml =
+							'<tr class="serial-row" data-invpropsnid="' + snId + '">' +
+							'<td class="align-middle font-weight-bold text-muted text-sm">' +
+							rowLabel + '</td>' +
+							'<td class="align-middle font-weight-bold text-muted text-sm">' +
+							propval + '</td>' +
+							'<td>' + serialVal + '</td>' +
 							'<td><button class="btn btn-info btn-sm btn-update-serial" onclick="addtoallotallotspecserialno(this, \'' + snId + '\')">' +
-								'<i class="fa fa-ticket"></i>same</button> &nbsp;' +
-								'<button class="btn btn-primary btn-sm btn-update-serial" onclick="addtoallotallotsrlnodifroom(this, \'' + snId + '\')">' +
-								'<i class="fa fa-ticket"></i>Different</button></td>' +
-                            '</tr>';
+							'<i class="fa fa-ticket"></i>same</button> &nbsp;' +
+							'<button class="btn btn-primary btn-sm btn-update-serial" onclick="addtospecallotsrlnodifroom(this, \'' + snId + '\')">' +
+							'<i class="fa fa-ticket"></i>Different</button></td>' +
+							'</tr>';
 
-                        $tbody.append(rowHtml);
-                    });
+						$tbody.append(rowHtml);
+					});
 
-                } else {
+				} else {
 
-                    $tbody.html(
-                        '<tr><td colspan="3" class="text-center text-danger p-3">' +
-                        'No serial numbers found for this item specification.' +
-                        '</td></tr>'
-                    );
-                }
+					$tbody.html(
+						'<tr><td colspan="3" class="text-center text-danger p-3">' +
+						'No serial numbers found for this item specification.' +
+						'</td></tr>'
+					);
+				}
 				loadspecgenitmamtdtls();
-				loaddeftdutliproddtls(acadid,depid,gtqureid,genitemid,invitpropid,invid);
-				loaditemspecvalues(acadid,depid,gtqureid,genitemid,invitpropid,invid);
+				loaddeftdutliproddtls(acadid, depid, gtqureid, genitemid, invitpropid, invid);
+				loaditemspecvalues(acadid, depid, gtqureid, genitemid, invitpropid, invid);
 				
-            },
+			},
 
-            error: function(xhr, status, error) {
+			error: function(xhr, status, error) {
 
-                console.error("Serial number AJAX error:", error);
-                console.error("Response:", xhr.responseText);
+				console.error("Serial number AJAX error:", error);
+				console.error("Response:", xhr.responseText);
 
-                $tbody.html(
-                    '<tr><td colspan="3" class="text-center text-danger p-3">' +
-                    'Error loading serial numbers.' +
-                    '</td></tr>'
-                );
-            }
-        });
-    });
+				$tbody.html(
+					'<tr><td colspan="3" class="text-center text-danger p-3">' +
+					'Error loading serial numbers.' +
+					'</td></tr>'
+				);
+			}
+		});
+	});
 
 
 function loadspecgenitmamtdtls() {
@@ -24133,127 +24121,183 @@ function loadspecgenitmamtdtls() {
 }
 
 function loaddeftdutliproddtls(acadid, depid, gtqureid, genitemid, invitpropid, invid) {
-    $.ajax({
-        url: 'portal/GetDefectProdUtilProdCountonSpecItem',
-        type: 'GET',
-        dataType: 'json',
-        cache: false,
-    data: {
-        getacadid: acadid,
-        getdepid: depid,
-        getqureid: gtqureid,
-        getgenitemid: genitemid,
-        getinvitpropid: invitpropid,
-        getinvidvalue: invid
-    },
-    success: function(data) {
-	       var defectCount = "0";
-           var utilisedCount = "0";
-        if (Array.isArray(data) && data.length > 0 && data[0]) {
-            if (data[0].defprodcount != null &&
-                data[0].defprodcount !== "") {
-                defectCount = data[0].defprodcount;
-            }
-            if (data[0].utilisedcount != null &&
-                data[0].utilisedcount !== "") {
-                utilisedCount = data[0].utilisedcount;
-            }
-        }
-        $("#spradefitem").val(defectCount);
-        $("#sputilacount").val(utilisedCount);
-		updateRemaining();
+	$.ajax({
+		url: 'portal/GetDefectProdUtilProdCountonSpecItem',
+		type: 'GET',
+		dataType: 'json',
+		cache: false,
+		data: {
+			getacadid: acadid,
+			getdepid: depid,
+			getqureid: gtqureid,
+			getgenitemid: genitemid,
+			getinvitpropid: invitpropid,
+			getinvidvalue: invid
 		},
-    error: function(xhr, status, error) {
-        console.error("Count AJAX error:", error);
-        console.error("Response:", xhr.responseText);
-        $("#spradefitem").val("0");
-        }
-});
+		success: function(data) {
+			var defectCount = "0";
+			var utilisedCount = "0";
+			if (Array.isArray(data) && data.length > 0 && data[0]) {
+				if (data[0].defprodcount != null &&
+					data[0].defprodcount !== "") {
+					defectCount = data[0].defprodcount;
+				}
+				if (data[0].utilisedcount != null &&
+					data[0].utilisedcount !== "") {
+					utilisedCount = data[0].utilisedcount;
+				}
+			}
+			$("#spradefitem").val(defectCount);
+			$("#sputilacount").val(utilisedCount);
+			updateRemaining();
+		},
+		error: function(xhr, status, error) {
+			console.error("Count AJAX error:", error);
+			console.error("Response:", xhr.responseText);
+			$("#spradefitem").val("0");
+		}
+	});
 }
 
 function loaditemspecvalues(acadid, depid, gtqureid, genitemid, invitpropid, invid) {
-    $.ajax({
-        url: 'portal/GetDefectProdUtilProdCountonSpecItem',
-        type: 'GET',
-        dataType: 'json',
-        cache: false,
-    data: {
-        getacadid: acadid,
-        getdepid: depid,
-        getqureid: gtqureid,
-        getgenitemid: genitemid,
-        getinvitpropid: invitpropid,
-        getinvidvalue: invid
-    },
-    success: function(data) {
-	       var defectCount = "0";
-           var utilisedCount = "0";
-        if (Array.isArray(data) && data.length > 0 && data[0]) {
-            if (data[0].defprodcount != null &&
-                data[0].defprodcount !== "") {
-                defectCount = data[0].defprodcount;
-            }
-            if (data[0].utilisedcount != null &&
-                data[0].utilisedcount !== "") {
-                utilisedCount = data[0].utilisedcount;
-            }
-        }
-        $("#spradefitem").val(defectCount);
-        $("#sputilacount").val(utilisedCount);
-		updateRemaining();
+	$('#hiddenitspecinvid').val('');
+	$.ajax({
+		url: 'portal/GetItsSpecInvidDetails',
+		type: 'GET',
+		dataType: 'json',
+		cache: false,
+		data: {
+			getacadid: acadid,
+			getdepid: depid,
+			getqureid: gtqureid,
+			getgenitemid: genitemid,
+			getinvitpropid: invitpropid,
+			getinvidvalue: invid
 		},
-    error: function(xhr, status, error) {
-        console.error("Count AJAX error:", error);
-        console.error("Response:", xhr.responseText);
-        $("#spradefitem").val("0");
-        }
-});
+		success: function(data) {
+			var itspecinvid =
+				Array.isArray(data) && data.length > 0
+					? data[0].itspecinvid || ''
+					: '';
+			$('#hiddenitspecinvid').val(itspecinvid);
+			
+			loadspecitemallotdetails(itspecinvid);
+		},
+		error: function(xhr, status, error) {
+			console.error("Count AJAX error:", error);
+			$('#hiddenitspecinvid').val("");
+		}
+	});
 }
 
+function loadspecitemallotdetails(itspecinvid) {
+		let getitspecinvid = itspecinvid;
+		alert('Selected value is '+getitspecinvid);
+		
+		var $tbody = $("#dynamicPropertyBody");
+		$tbody.html('<tr><td colspan="3" class="text-center p-3"><i class="fas fa-spinner fa-spin"></i> Loading specifications...</td></tr>');
+		$.ajax({
+			url: 'SpecItemDetailsImgdCode',
+			type: 'GET',
+			data: {
+				gitspecinvid:getitspecinvid
+			},
+			dataType: 'json',
+			success: function(data) {
+				$('#radefitem, #udescription')
+					.val("")
+					.prop('readonly', true);
+				
+				if (data && data.length > 0) {
+					$.each(data, function(index, item) {
+						
+						var nitmmdlimg = item.itmmodelphoto || '';
+						var itmcode = item.itemcode || 'No Code';
+						var itmphotonew = item.itemphoto || '';
+						let photo = itmphotonew
+							? `GenericItemImageDelivery?file=${encodeURIComponent(itmphotonew)}`
+							: '';
+						let genitemphoto = `${photo
+							? `<label >Generic Item Image</label>
+							<img src="${photo}"
+						            class="item-photo"
+						            style="width:80px; height:80px; border-radius:5px;"
+						            alt="Item photo">`
+							: `<span>No Photo</span>`}`;
+						$('#exist-img').html(genitemphoto);
+						let itmmdlimg = nitmmdlimg
+							? `GenericItemSpecModelImageDelivery?file=${encodeURIComponent(nitmmdlimg)}`
+							: '';
+						let itmmdlimgnew = `${itmmdlimg
+							? `<label>Model Image</label>
+									<img src="${itmmdlimg}"
+						            class="item-photo"
+						            style="width:150px; height:100px; border-radius:5px;"
+						            alt="Item photo">`
+							: `<label>Item Type Image</label>
+									<span>No Photo Available</span>`}`;
+
+						$('#model-img').html(itmmdlimgnew);
+						$('#nitemcode').val(itmcode);
+						
+					});
+				} else {
+					
+					$('#nitemcode').val('');
+				}
+			},
+			error: function(xhr, status, error) {
+				console.error("AJAX Error:", error);
+				$tbody.html('<tr><td colspan="3" class="text-center text-danger p-3">' +
+					'<i class="fas fa-exclamation-triangle"></i> Error loading specifications.</td></tr>');
+			}
+		});
+	}
+
 function updateRemaining() {
-    var total = parseFloat($("#spratotitem").val()) || 0;
-    var defected = parseFloat($("#spradefitem").val()) || 0;
-    var utilised = parseFloat($("#sputilacount").val()) || 0;
-    var remaining = total - defected - utilised;
-    $("#spraremitem").val(Math.max(0, remaining));
+	var total = parseFloat($("#spratotitem").val()) || 0;
+	var defected = parseFloat($("#spradefitem").val()) || 0;
+	var utilised = parseFloat($("#sputilacount").val()) || 0;
+	var remaining = total - defected - utilised;
+	$("#spraremitem").val(Math.max(0, remaining));
 }
 
 function specstockallocation(value) {
-    const total = Number($('#spratotitem').val());
-    const defected = Number($('#spradefitem').val());
-    const allocation = Number(value);
-	const utilised= Number($('#sputilacount').val());
-    //const $allocation = $('#sputilacount');
-    // Check for empty or invalid values
-    if (
-        $('#spratotitem').val() === '' ||
-        $('#spradefitem').val() === '' ||
-		$('#sputilacount').val()===''||
-        !Number.isFinite(total) ||
-        !Number.isFinite(defected) ||
-		!Number.isFinite(utilised)||
-        total < 0 ||
-        defected < 0||utilised<0
-    ) {
-       // $allocation.val('');
-        $('#ntotamt').val('0');
-        return false;
-    }
-    // Calculate available quantity
-    const available = total - defected-utilised;
-    // Allow allocation only if it is <= available quantity
-    if (
-        value === '' ||
-        !Number.isFinite(allocation) ||
-        allocation <= 0 ||
-        allocation > available
-    ) {
-        $('#ntotamt').val('0');
-        alert('Allocation cannot exceed the available quantity: ' + available);
+	const total = Number($('#spratotitem').val());
+	const defected = Number($('#spradefitem').val());
+	const allocation = Number(value);
+	const utilised = Number($('#sputilacount').val());
+	//const $allocation = $('#sputilacount');
+	// Check for empty or invalid values
+	if (
+		$('#spratotitem').val() === '' ||
+		$('#spradefitem').val() === '' ||
+		$('#sputilacount').val() === '' ||
+		!Number.isFinite(total) ||
+		!Number.isFinite(defected) ||
+		!Number.isFinite(utilised) ||
+		total < 0 ||
+		defected < 0 || utilised < 0
+	) {
+		// $allocation.val('');
+		$('#ntotamt').val('0');
+		return false;
+	}
+	// Calculate available quantity
+	const available = total - defected - utilised;
+	// Allow allocation only if it is <= available quantity
+	if (
+		value === '' ||
+		!Number.isFinite(allocation) ||
+		allocation <= 0 ||
+		allocation > available
+	) {
+		$('#ntotamt').val('0');
+		alert('Allocation cannot exceed the available quantity: ' + available);
 		$('#spracuralloc').val('');
-        return false;
-    }
-    return true;
+		return false;
+	}
+	return true;
 }
 
 function addspectoroomallocation() {
@@ -24263,21 +24307,18 @@ function addspectoroomallocation() {
 	let genitemid = $('#plgenitemva').find(':selected').data('genitemid');
 	let romid = $('#hidromid').val();
 	let mkjcinvoiceno = $('#imkjcinvno').val();
-	let invidvalue=$('#hiddeninviddetails').val();
+	let invidvalue = $('#hiddeninviddetails').val();
 	let defectproduct = $('#spradefitem').val();
 	let allotedqty = $('#spracuralloc').val();
 	let datevalue = $('#spaldatevalue').val();
 	let description = $('#spdescdet').val();
 	let invitpropid = $('#upgenitemedit').find(':selected').data('invitpropid');
-	let qupripid=$('#upgenitemedit').find(':selected').data('qupripid');
-	let gitpid=$('#upgenitemedit').val();
+	let qupripid = $('#upgenitemedit').find(':selected').data('qupripid');
+	let gitpid = $('#upgenitemedit').val();
 	$('#pracayr,#prltgetdept,#pllqouteno,#plgenitemva,#hidromid,#imkjcinvno,#spracuralloc,#spaldatevalue,#spdescdet,#hiddeninviddetails,#upgenitemedit').removeClass('green-border');
-	if(defectproduct === null || defectproduct==='' || defectproduct==='null' ||defectproduct ===undefined)
-		{
-			alert('Defect Item details is not available (or) Refresh and try again ' + allotedqty)
+	if (defectproduct === null || defectproduct === '' || defectproduct === 'null' || defectproduct === undefined) {
+		alert('Defect Item details is not available (or) Refresh and try again ' + allotedqty)
 	}
-		
-	
 	var fd = new FormData();
 	function isEmpty(v) {
 		return v === undefined || v === null || v === '' || v === 'null' || Number(v) === 0;
@@ -24292,11 +24333,11 @@ function addspectoroomallocation() {
 		{ val: allotedqty, id: '#spracuralloc', msg: 'Alloted Item pending' },
 		{ val: datevalue, id: '#spaldatevalue', msg: 'Enter the Date Value' },
 		{ val: description, id: '#spdescdet', msg: 'Enter the description Details' },
-		{ val: invidvalue, id:'#hiddeninviddetails', msg: 'Refresh and try again'},
-		{ val: invitpropid, id:'#upgenitemedit',msg: "Select which do you need alloat"},
-		{ val: qupripid, id:'#upgenitemedit',msg: "Select which do you need alloat"},
-		{ val: gitpid, id:'#upgenitemedit',msg: "Select which do you need alloat"},
-		];
+		{ val: invidvalue, id: '#hiddeninviddetails', msg: 'Refresh and try again' },
+		{ val: invitpropid, id: '#upgenitemedit', msg: "Select which do you need alloat" },
+		{ val: qupripid, id: '#upgenitemedit', msg: "Select which do you need alloat" },
+		{ val: gitpid, id: '#upgenitemedit', msg: "Select which do you need alloat" },
+	];
 	for (const check of checks) {
 		if (isEmpty(check.val)) {
 			alert(check.msg);
@@ -24316,11 +24357,11 @@ function addspectoroomallocation() {
 	fd.append('gdatevalue', datevalue);
 	fd.append('gdescription', description);
 	fd.append('gdefectproduct', defectproduct);
-	fd.append('ginvidvalue',invidvalue);
-	fd.append('ginvitpropid',invitpropid);
-	fd.append('gqupripid',qupripid);
-	fd.append('ggitpid',gitpid);
-	
+	fd.append('ginvidvalue', invidvalue);
+	fd.append('ginvitpropid', invitpropid);
+	fd.append('gqupripid', qupripid);
+	fd.append('ggitpid', gitpid);
+
 	$.ajax({
 		url: "portal/AddSpecGenItemRoomAllocation",
 		data: fd,
@@ -24345,20 +24386,23 @@ function addtoallotallotspecserialno(buttonele, invpropsnid) {
 	let qupreid = $('#plgenitemva').val();
 	let genitemid = $('#plgenitemva').find(':selected').data('genitemid');
 	let invoiceno = $('#hiddeninviddetails').val();
+	let itspecinvid = $('#hiddenitspecinvid').val();
 	let romid = $('#hidromid').val();
-	let getinvpropsnid= invpropsnid;
+	let getinvpropsnid = invpropsnid;
 	var fd = new FormData();
 	function isEmpty(v) {
 		return v === undefined || v === null || v === '' || v === 'null' || Number(v) === 0;
 	}
 	const checks = [{ val: acadid, id: '#pracayr', msg: 'Select the proper academic year' },
-		{ val: depid, id: '#prltgetdept', msg: 'Select the proper department' },
-		{ val: qureid, id: '#qureid', msg: 'Select the proper quotaion number' },
-		{ val: genitemid, id: '#plgenitemva', msg: 'Select the proper generic item name' },
-		{ val: qupreid, id: '#plgenitemva', msg: 'Select the proper generic item' },
-		{ val: invoiceno, id: '#hiddeninvid', msg: 'Refresh and try again (invoice no. missing)' },
-		{ val: getinvpropsnid, id: '#di', msg: 'Refresh and try again or invoice serial no. missing' },
-		{ val: romid, id: '#di', msg: 'Refresh and try again or Room number missing' }];
+	{ val: depid, id: '#prltgetdept', msg: 'Select the proper department' },
+	{ val: qureid, id: '#qureid', msg: 'Select the proper quotaion number' },
+	{ val: genitemid, id: '#plgenitemva', msg: 'Select the proper generic item name' },
+	{ val: qupreid, id: '#plgenitemva', msg: 'Select the proper generic item' },
+	{ val: invoiceno, id: '#hiddeninvid', msg: 'Refresh and try again (invoice no. missing)' },
+	{ val: getinvpropsnid, id: '#di', msg: 'Refresh and try again or invoice serial no. missing' },
+	{ val: romid, id: '#di', msg: 'Refresh and try again or Room number missing' },
+	{ val: itspecinvid, id: '#di', msg: 'Refresh and try again or individual Item Spec. not available' },
+	];
 	for (const check of checks) {
 		if (isEmpty(check.val)) {
 			alert(check.msg);
@@ -24375,6 +24419,7 @@ function addtoallotallotspecserialno(buttonele, invpropsnid) {
 	fd.append('ginvoiceno', invoiceno);
 	fd.append('ginvpropsnid', getinvpropsnid);
 	fd.append('gromid', romid);
+	fd.append('gitspecinvid', itspecinvid);
 	$('#pracayr,#prltgetdept,#qureid,#plgenitemva,#plgenitemva').removeClass('green-border');
 	$.ajax({
 		url: "portal/AddRoomAllocationSpecSerialNo",
@@ -24389,6 +24434,161 @@ function addtoallotallotspecserialno(buttonele, invpropsnid) {
 		error: function(xhr, status, error) {
 			console.error("AJAX Error loading file:", error);
 			alert("Error loading file.");
+		}
+	});
+}
+
+function addtospecallotsrlnodifroom(buttonele, invpropsnid) {
+	let acadid = $('#pracayr').val();
+	let depid = $('#prltgetdept').val();
+	let qureid = $('#pllqouteno').val();
+	let qupreid = $('#plgenitemva').val();
+	let genitemid = $('#plgenitemva').find(':selected').data('genitemid');
+	let invoiceno = $('#hiddeninviddetails').val();
+	let itspecinvid = $('#hiddenitspecinvid').val();
+	let romid = $('#roomnumber').val();
+	let getinvpropsnid = invpropsnid;
+	var fd = new FormData();
+	function isEmpty(v) {
+		return v === undefined || v === null || v === '' || v === 'null' || Number(v) === 0;
+	}
+	const checks = [{ val: acadid, id: '#pracayr', msg: 'Select the proper academic year' },
+	{ val: depid, id: '#prltgetdept', msg: 'Select the proper department' },
+	{ val: qureid, id: '#qureid', msg: 'Select the proper quotaion number' },
+	{ val: genitemid, id: '#plgenitemva', msg: 'Select the proper generic item name' },
+	{ val: qupreid, id: '#plgenitemva', msg: 'Select the proper generic item' },
+	{ val: invoiceno, id: '#hiddeninvid', msg: 'Refresh and try again (invoice no. missing)' },
+	{ val: getinvpropsnid, id: '#di', msg: 'Refresh and try again or invoice serial no. missing' },
+	{ val: romid, id: '#roomnumber', msg: 'Refresh and try again or Room number missing' },
+	{ val: itspecinvid, id: '#di', msg: 'Refresh and try again or individual Item Spec. not available' }];
+	for (const check of checks) {
+		if (isEmpty(check.val)) {
+			alert(check.msg);
+			const $el = $(check.id);
+			$el.addClass('green-border').focus();
+			return false;
+		}
+	}
+	fd.append('gacadid', acadid);
+	fd.append('gdepid', depid);
+	fd.append('gqureid', qureid);
+	fd.append('ggenitemid', genitemid);
+	fd.append('gqupreid', qupreid);
+	fd.append('ginvoiceno', invoiceno);
+	fd.append('ginvpropsnid', getinvpropsnid);
+	fd.append('gromid', romid);
+	fd.append('gitspecinvid', itspecinvid);
+	$('#pracayr,#prltgetdept,#qureid,#plgenitemva').removeClass('green-border');
+	$.ajax({
+		url: "portal/AddRoomAllocationSpecSerialNo",
+		data: fd,
+		type: "post",
+		processData: false,
+		contentType: false,
+		success: function(data) {
+			$(".content-wrapper").html(data);
+			$(window).scrollTop(0);
+		},
+		error: function(xhr, status, error) {
+			console.error("AJAX Error loading file:", error);
+			alert("Error loading file.");
+		}
+	});
+}
+
+function clickspectoallot() {
+		let acadid = $('#pracayr').val();
+		let depid = $('#prltgetdept').val();
+		let qureid = $('#pllqouteno').val();
+		let genitemid = $('#plgenitemva').find(':selected').data('genitemid');
+		let romid = $('#roomnumber').val();
+		let mkjcinvoiceno = $('#imkjcinvno').val();
+		let invidvalue = $('#hiddeninviddetails').val();
+		let defectproduct = $('#spradefitem').val();
+		let allotedqty = $('#spracuralloc').val();
+		let datevalue = $('#spaldatevalue').val();
+		let description = $('#spdescdet').val();
+		let invitpropid = $('#upgenitemedit').find(':selected').data('invitpropid');
+		let qupripid = $('#upgenitemedit').find(':selected').data('qupripid');
+		let gitpid = $('#upgenitemedit').val();
+		$('#pracayr,#prltgetdept,#pllqouteno,#plgenitemva,#hidromid,#imkjcinvno,#spracuralloc,#spaldatevalue,#spdescdet,#hiddeninviddetails,#upgenitemedit').removeClass('green-border');
+		if (defectproduct === null || defectproduct === '' || defectproduct === 'null' || defectproduct === undefined) {
+			alert('Defect Item details is not available (or) Refresh and try again ' + allotedqty)
+		}
+		var fd = new FormData();
+		function isEmpty(v) {
+			return v === undefined || v === null || v === '' || v === 'null' || Number(v) === 0;
+		}
+		const checks = [
+			{ val: acadid, id: '#pracayr', msg: 'Select the proper academic year' },
+			{ val: depid, id: '#prltgetdept', msg: 'Select the proper department' },
+			{ val: qureid, id: '#pllqouteno', msg: 'Select the proper quotaion number' },
+			{ val: genitemid, id: '#plgenitemva', msg: 'Select the proper generic item name' },
+			{ val: romid, id: '#roomnumber', msg: 'Room not selected' },
+			{ val: mkjcinvoiceno, id: '#imkjcinvno', msg: 'MKJC Invoice No Missing or Refresh and try again' },
+			{ val: allotedqty, id: '#spracuralloc', msg: 'Alloted Item pending' },
+			{ val: datevalue, id: '#spaldatevalue', msg: 'Enter the Date Value' },
+			{ val: description, id: '#spdescdet', msg: 'Enter the description Details' },
+			{ val: invidvalue, id: '#hiddeninviddetails', msg: 'Refresh and try again' },
+			{ val: invitpropid, id: '#upgenitemedit', msg: "Select which do you need alloat" },
+			{ val: qupripid, id: '#upgenitemedit', msg: "Select which do you need alloat" },
+			{ val: gitpid, id: '#upgenitemedit', msg: "Select which do you need alloat" }];
+		for (const check of checks) {
+			if (isEmpty(check.val)) {
+				alert(check.msg);
+				const $el = $(check.id);
+				$el.addClass('green-border').focus();
+				return false;
+			}
+		}
+		// Append values to FormData
+		fd.append('gacadid', acadid);
+		fd.append('gdepid', depid);
+		fd.append('gqureid', qureid);
+		fd.append('ggenitemid', genitemid);
+		fd.append('groomid', romid);
+		fd.append('gallotedqty', allotedqty);
+		fd.append('gmkjcinvoiceno', mkjcinvoiceno);
+		fd.append('gdatevalue', datevalue);
+		fd.append('gdescription', description);
+		fd.append('gdefectproduct', defectproduct);
+		fd.append('ginvidvalue', invidvalue);
+		fd.append('ginvitpropid', invitpropid);
+		fd.append('gqupripid', qupripid);
+		fd.append('ggitpid', gitpid);
+		$.ajax({
+			url: "portal/AddSpecGenItemRoomAllocation",
+			data: fd,
+			type: "post",
+			processData: false,
+			contentType: false,
+			success: function(data) {
+				$(".content-wrapper").html(data);
+				$(window).scrollTop(0);
+			},
+			error: function(xhr, status, error) {
+				console.error("AJAX Error loading file:", error);
+				alert("Error loading file.");
+			}
+		});
+}
+
+function updatespecallocation() {
+	$.ajax({
+		url: "portal/UpdateAcademicFileHandler",
+		type: "POST",
+		data: {
+			page: "updatespecalloteditem",
+		},
+		success: function(result) {
+			$(".content-wrapper").html(result);
+		},
+		error: function(xhr, status, error) {
+			if (xhr.status === 403) {
+				alert("Security Error: You are not authorized.");
+			} else {
+				alert("An unexpected error occurred. Please try again.");
+			}
 		}
 	});
 }

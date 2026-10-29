@@ -259,7 +259,8 @@ table {
 			<div class="card">
 				<div class="card-header">
 					<h3 class="card-title">
-						<b>UPDATE THE ALLOTTED ITEMS DETAILS</b>
+						<b>UPDATE THE ALLOTTED ITEMS DETAILS (CUSTOM - BUILD GENERIC
+							ITEM)</b>
 					</h3>
 					<!-- <div class="card-tools">
 						<div class="col" id="adddept">
@@ -432,7 +433,7 @@ table {
 			<div class="card card-info">
 				<div class="card-header">
 					<div class="card-title">
-						<b>Allotted Room Details</b>
+						<b>Allotted Room Details(Custom Build Generic Item only)</b>
 					</div>
 				</div>
 				<div class="card-body">
@@ -453,39 +454,54 @@ table {
 						</thead>
 						<tbody id="roomAllocationRows">
 							<%!int x = 1;%>
-							<% int count = 0; %>
-							<%RoomAllocationService ss = new RoomAllocationService();
+							<%
+							int count = 0;
+							%>
+							<%
+							RoomAllocationService ss = new RoomAllocationService();
 							RoomAllocationBean rab = new RoomAllocationBean();
 							List<RoomAllocationBean> l = ss.getSpecItemRoomAllocationDetails(rab);
 							Iterator<RoomAllocationBean> itr = l.listIterator();
 							while (itr.hasNext()) {
 								if (count % 2 == 0) {
-								RoomAllocationBean sb = (RoomAllocationBean) itr.next();
+									RoomAllocationBean sb = (RoomAllocationBean) itr.next();
 							%>
-							<tr class="room-allocation-row"><td><%=x%>.<%x++;%></td>
-								<td><img src="<%=sb.getFilename()%>" alt="Item Image" class="img-thumbnail" 
-										 style="max-height: 50px; min-width: 50px; object-fit: cover;"></td>
+							<tr class="room-allocation-row">
+								<td><%=x%>.<%x++;%></td>
+				<td><img src=${pageContext.request.contextPath}/GenericItemSpecModelImageDelivery?file=<%=sb.getFilename()%> alt="Item Image" class="img-thumbnail"
+									style="max-height: 50px; min-width: 50px; object-fit: cover;">
+								</td>
+
 								<td title="(<%=sb.getBlockname()%> -- <%=sb.getFloorname()%>)">
-									<%=sb.getRoomnumber()%> (<%=sb.getRoompurpose()%>)</td>
+									<%=sb.getRoomnumber()%> (<%=sb.getRoompurpose()%>)
+								</td>
 								<td><%=sb.getDatevalue()%></td>
-								<td><%=sb.getItemproperties() %></td>
+								<td><%=sb.getItemproperties()%></td>
 								<td><span><%=sb.getItemcode()%></span></td>
 								<td><%=sb.getAllotedqty()%> (<%=sb.getInvunit()%>)</td>
 								<td><button class="btn btn-warning"
-										id="<%=sb.getAspsrlid()%>" onclick="delallottitm(this.id)">
+										id="<%=sb.getAspsrlid()%>" onclick="delspecallottitm(this.id)">
 										<i class="fas fa-times"></i> delete
-									</button>
-								</td>
+									</button></td>
 							</tr>
-							<% }count++; %>
-							<% } %>
-							<% 	if (count == 0) { %>
+							<%
+							}
+							count++;
+							%>
+							<%
+							}
+							%>
+							<%
+							if (count == 0) {
+							%>
 							<tr class="empty">
-							<td>No Records Found</td>
+								<td>No Records Found</td>
 							</tr>
 							<%}%>
 						</tbody>
-						<% 	x = 1;	%>
+						<%
+						x = 1;
+						%>
 					</table>
 				</div>
 			</div>
@@ -501,7 +517,8 @@ table {
 	session1.invalidate();
 	response.sendRedirect(request.getContextPath() + "/index.html");
 
-	}%>
+	}
+	%>
 
 </body>
 <script

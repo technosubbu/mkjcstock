@@ -131,8 +131,7 @@ table {
 	<%
 	if ((session.getAttribute("username")) != null) {
 	%>
-	<%
-	String user = (String) session.getAttribute("username");
+	<%String user = (String) session.getAttribute("username");
 	/* out.println(user); */
 	String userName = null;
 	String sessionID = null;
@@ -144,8 +143,7 @@ table {
 			if (cookie.getName().equals("JSESSIONID"))
 		sessionID = cookie.getValue();
 		}
-	}
-	%>
+	}%>
 
 	<%
 	String datevalue = (String) (request.getAttribute("udatevalue") != null
@@ -262,8 +260,7 @@ table {
 						<div class="col" id="adddept">
 							<button type="button" class="btn btn-default"
 								onclick="updateallocation()">
-								<i class="fa fa-id-badge" aria-hidden="true"></i> &nbsp; <b>Update
-									Allocation</b>
+								<i class="fa fa-id-badge" aria-hidden="true"></i> &nbsp; <b>Update Allocation</b>
 							</button>
 						</div>
 					</div>

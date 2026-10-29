@@ -342,6 +342,48 @@ public class RoomAllocationService {
 	    }
 	}
 	
+	public String deleteSpecAllottedItem(RoomAllocationBean bean) {
+	    Connection con = null;
+	    String aspsrlid = (bean != null)
+	                    ? bean.getAspsrlid()
+	                    : null;
+	    log.debug("Service starting Room Allocation. grialid: {}",aspsrlid);
+	    try {
+	        con = db.getconnection();
+	        TransactionManager.begin(con);
+	        String status =dao.deleteSpecAllottedItem(con, bean);
+	        if ("SUCCESS".equals(status)) {
+	            TransactionManager.commit(con);
+	            log.info("Custom Generic Item (Generic Item) Room Allocation delete "
+	            		+ "committed successfully. aspsrlid: {}",aspsrlid);
+	        } else {
+	            TransactionManager.rollback(con);
+	            log.warn("Custom Generic Item (Generic Item) Room Allocation deletion rejected. "
+	            		+ "Transaction rolled back. aspsrlid: {}",aspsrlid);
+	        }
+	        return status;
+	    } catch (Exception e) {
+	        try {
+	            TransactionManager.rollback(con);
+	        } catch (Exception rollbackEx) {
+	            log.error("Rollback failed. aspsrlid: {}",aspsrlid,rollbackEx);
+	        }
+	        log.error("Critical error while deleting Generic Item Room Allocation. aspsrlid: {}",aspsrlid,e);
+	        return "SYSTEM_ERROR";
+	    } finally {
+	        try {
+	            TransactionManager.end(con);
+	        } catch (Exception ex) {
+	            log.error("Failed to finalize transaction. aspsrlid: {}",aspsrlid,ex);
+	        }
+	        try {
+	            db.closeConnection(con);
+	        } catch (Exception ex) {
+	            log.error("Failed to close database connection. aspsrlid:{}",aspsrlid,ex);
+	        }
+	    }
+	}
+	
 	private void rollback(Connection con){
 		if (con != null) {
 			try {

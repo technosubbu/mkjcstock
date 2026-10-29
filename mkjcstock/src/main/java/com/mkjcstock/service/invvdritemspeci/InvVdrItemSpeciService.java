@@ -409,6 +409,29 @@ public List<InvoiceSerialNoBean> getVendorInvoiceItemSpecwiseSerialNoDetlUpdate(
     }
 }
 
+public List<InvoiceSerialNoBean> getVendorInvoiceItemSpecwiseSerialwoDeftProd(InvoiceSerialNoBean bb) {
+    Connection con = null;
+   try {
+ 	   log.info("InvVdrItemSpeciService : "
+ 	   		+ "Got Vendor Invoice's Details");
+ 	   if(bb==null) {
+ 		   throw new IllegalArgumentException("Vendor Invoice's General details is empty");
+ 	    }
+        con = db.getconnection();
+        TransactionManager.begin(con);
+        List<InvoiceSerialNoBean> list =
+        		oDao.getVendorInvoiceItemSpecwiseSerialwoDeftProd(con,bb);
+        TransactionManager.commit(con);
+        return list;
+    } catch (Exception e) {
+        TransactionManager.rollback(con);
+        return null;
+    } finally {
+        TransactionManager.end(con);
+        db.closeConnection(con);
+    }
+}
+
 public boolean updateInvoicePriceDetails(InvoiceSerialNoBean bean) {
     Connection con = null;
     
@@ -790,6 +813,29 @@ public boolean updateGenItemSpecDetails(InvoiceSerialNoBean bean) {
         } catch (Exception ex) {
             log.error("Failed to close database connection for INVID: {}", invId, ex);
         }
+    }
+}
+
+public List<InvoiceSerialNoBean> getInvoiceItemSerialNumberwithoutDefectProducts(InvoiceSerialNoBean bb) {
+    Connection con = null;
+   try {
+ 	   log.info("InvVdrItemSpeciService : "
+ 	   		+ "Got Vendor Invoice's Details");
+ 	   if(bb==null) {
+ 		   throw new IllegalArgumentException("Vendor Invoice's General details is empty");
+ 	    }
+        con = db.getconnection();
+        TransactionManager.begin(con);
+        List<InvoiceSerialNoBean> list =
+        		oDao.getInvoiceItemSerialNumberwithoutDefectProducts(con,bb);
+        TransactionManager.commit(con);
+        return list;
+    } catch (Exception e) {
+        TransactionManager.rollback(con);
+        return null;
+    } finally {
+        TransactionManager.end(con);
+        db.closeConnection(con);
     }
 }
 

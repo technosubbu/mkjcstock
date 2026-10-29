@@ -256,14 +256,14 @@ table {
 			<div class="card">
 				<div class="card-header">
 					<h3 class="card-title">
-						<b>ALLOCATION OF ROOMS FOR ITEM (for assembled items)</b>
+						<b>ALLOCATION OF ROOMS FOR ITEM (for Custom Build Items)</b>
 					</h3>
 					<div class="card-tools">
 						<div class="col" id="adddept">
 							<button type="button" class="btn btn-default"
 								onclick="updatespecallocation()">
-								<i class="fa fa-id-badge" aria-hidden="true"></i> &nbsp; <b>Update
-									Allocation</b>
+								<i class="fa fa-id-badge" aria-hidden="true"></i> &nbsp; 
+								<b>Update Allocation</b>
 							</button>
 						</div>
 					</div>
@@ -583,7 +583,7 @@ table {
 		<div class="col-6">
 			<div class="form-group">
 				<label class="font-weight-bold">Item Serial Nos. <i
-					class="fas fa-info-circle text-light" style="cursor: pointer;"
+					class="fa fa-info-circle text-light" style="cursor: pointer;"
 					title="Which serial number was allotted to the item in that specific room? (or) You can allot the same room and different room on the below the condition"></i>
 				</label>
 				<div class="card card-outline card-info mb-0">

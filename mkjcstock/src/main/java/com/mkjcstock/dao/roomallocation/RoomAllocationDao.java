@@ -696,18 +696,20 @@ public class RoomAllocationDao extends BaseDAO {
 
 	    return baseClasses;
 	}
-	
-	
+		
 	public List<RoomAllocationBean> getInvcGenItmSpecCountDtls(
 	        Connection con, RoomAllocationBean bb) {
 
 	    List<RoomAllocationBean> baseClasses = new ArrayList<>();
 	    String defectCount = "0";
 	    String utilisedCount = "0";
+
 	    List<String> defectConditions = new ArrayList<>();
 	    List<Object> defectParameters = new ArrayList<>();
+
 	    List<String> allocationConditions = new ArrayList<>();
 	    List<Object> allocationParameters = new ArrayList<>();
+
 	    if (bb != null) {
 	        if (bb.getAcadid() != null && !bb.getAcadid().isEmpty()) {
 	            defectConditions.add("q.acadid = ?");
@@ -716,45 +718,46 @@ public class RoomAllocationDao extends BaseDAO {
 	            allocationConditions.add("a.acadid = ?");
 	            allocationParameters.add(bb.getAcadid());
 	        }
+
 	        if (bb.getDepid() != null && !bb.getDepid().isEmpty()) {
 	            defectConditions.add("q.depid = ?");
 	            defectParameters.add(bb.getDepid());
-
 	            allocationConditions.add("a.depid = ?");
 	            allocationParameters.add(bb.getDepid());
 	        }
 	        if (bb.getQureid() != null && !bb.getQureid().isEmpty()) {
 	            defectConditions.add("q.qureid = ?");
 	            defectParameters.add(bb.getQureid());
+
 	            allocationConditions.add("a.qureid = ?");
 	            allocationParameters.add(bb.getQureid());
 	        }
 	        if (bb.getInvid() != null && !bb.getInvid().isEmpty()) {
 	            defectConditions.add("q.invid = ?");
 	            defectParameters.add(bb.getInvid());
+
 	            allocationConditions.add("a.invid = ?");
 	            allocationParameters.add(bb.getInvid());
 	        }
 	        if (bb.getGenitemid() != null && !bb.getGenitemid().isEmpty()) {
 	            defectConditions.add("q.genitemid = ?");
 	            defectParameters.add(bb.getGenitemid());
+
 	            allocationConditions.add("a.genitemid = ?");
 	            allocationParameters.add(bb.getGenitemid());
 	        }
 	        if (bb.getInvfaid() != null && !bb.getInvfaid().isEmpty()) {
 	            defectConditions.add("q.invfaid = ?");
 	            defectParameters.add(bb.getInvfaid());
+
 	            allocationConditions.add("a.invfaid = ?");
 	            allocationParameters.add(bb.getInvfaid());
 	        }
 	        if (bb.getInvitpropid() != null && !bb.getInvitpropid().isEmpty()) {
 	            defectConditions.add("iss.invitpropid = ?");
 	            defectParameters.add(bb.getInvitpropid());
-	            allocationConditions.add("iss.invitpropid = ?");
-	            allocationParameters.add(bb.getInvitpropid());
 	        }
 	    }
-
 	    String defectSql =
 	            "SELECT COALESCE(COUNT(DISTINCT q.qcspseid), 0) AS dfctprodcnt " +
 	            "FROM qualitycheckspecserino q " +
@@ -763,41 +766,52 @@ public class RoomAllocationDao extends BaseDAO {
 	            (defectConditions.isEmpty()
 	                    ? ""
 	                    : "WHERE " + String.join(" AND ", defectConditions));
-
 	    List<String> utilisedConditions = new ArrayList<>(allocationConditions);
 	    utilisedConditions.add("a.allotedqty IS NOT NULL");
 	    utilisedConditions.add("a.allotedqty <> ''");
+	    boolean filterByInvitpropid =
+	            bb != null
+	            && bb.getInvitpropid() != null
+	            && !bb.getInvitpropid().isEmpty();
 	    String utilisedSql =
-	            "SELECT COALESCE(COUNT(DISTINCT a.aspsrlid), 0) AS utilisedcount " +
+	            "SELECT COALESCE(SUM(a.allotedqty), 0) AS utilisedcount " +
 	            "FROM allotspecromsrlnos a " +
-	            "INNER JOIN itemspecinvoicedetails d " +
-	            "ON d.itspecinvid = a.itspecinvid " +
-	            "INNER JOIN invitemspecserialnos iss ON " +
-	            "iss.invid = d.invid AND " +
-	            "iss.qureid = d.qureid AND " +
-	            "iss.gitpid = d.gitpid AND " +
-	            "iss.qupripid = d.qupripid AND " +
-	            "iss.invitpropid = d.invitpropid " +
-	            "WHERE " + String.join(" AND ", utilisedConditions);
+	            "JOIN itemspecinvoicedetails d " +
+	            "  ON d.itspecinvid = a.itspecinvid " +
+	            "WHERE " + String.join(" AND ", utilisedConditions) +
+	            " AND EXISTS (SELECT 1 " +
+	            "  FROM invitemspecserialnos iss " +
+	            "  WHERE iss.invid = d.invid " +
+	            "    AND iss.qureid = d.qureid " +
+	            "    AND iss.gitpid = d.gitpid " +
+	            "    AND iss.qupripid = d.qupripid " +
+	            "    AND iss.invitpropid = d.invitpropid " +
+	            (filterByInvitpropid ? " AND iss.invitpropid = ? " : "") +
+	            ")";
 	    try {
 	        try (PreparedStatement defectPs = con.prepareStatement(defectSql)) {
 	            for (int i = 0; i < defectParameters.size(); i++) {
 	                defectPs.setObject(i + 1, defectParameters.get(i));
 	            }
-            try (ResultSet rs = defectPs.executeQuery()) {
+	            try (ResultSet rs = defectPs.executeQuery()) {
 	                if (rs.next()) {
 	                    defectCount = rs.getString("dfctprodcnt");
 	                }
 	            }
 	        }
 	        try (PreparedStatement utilisedPs = con.prepareStatement(utilisedSql)) {
-	            for (int i = 0; i < allocationParameters.size(); i++) {
-	                utilisedPs.setObject(i + 1, allocationParameters.get(i));
+	            int parameterIndex = 1;
+	            for (Object parameter : allocationParameters) {
+	                utilisedPs.setObject(parameterIndex++, parameter);
 	            }
-            try (ResultSet rs = utilisedPs.executeQuery()) {
+	            if (filterByInvitpropid) {
+	                utilisedPs.setObject(parameterIndex, bb.getInvitpropid());
+	            }
+	            try (ResultSet rs = utilisedPs.executeQuery()) {
 	                if (rs.next()) {
-	                    utilisedCount = rs.getString("utilisedcount");
-	                }
+	                    utilisedCount =
+	                            Long.toString(rs.getLong("utilisedcount"));
+	                    }
 	            }
 	        }
 	        RoomAllocationBean result = new RoomAllocationBean();
@@ -1113,14 +1127,11 @@ public class RoomAllocationDao extends BaseDAO {
 
 	public List<RoomAllocationBean> getSpecItemRoomAllocationDetails(
 	        Connection con, RoomAllocationBean bb) {
-
 	    PreparedStatement ps = null;
 	    ResultSet rs = null;
 	    List<RoomAllocationBean> allocations = new ArrayList<>();
-
 	    StringBuilder sql = new StringBuilder(
-	            "SELECT "
-	            + "ira.aspsrlid AS aspsrlid, "
+	            "SELECT ira.aspsrlid AS aspsrlid, "
 	            + "ira.acadid AS ira_acadid, "
 	            + "ira.depid AS ira_depid, "
 	            + "ira.qureid AS ira_qureid, "
@@ -1143,7 +1154,6 @@ public class RoomAllocationDao extends BaseDAO {
 	            + "qr.quotationno AS quotationno, "
 	            + "gi.genitem AS genitem, "
 	            + "gi.photo AS photo, "
-
 	            + "isi.vdrid AS vdrid, "
 	            + "isi.rate AS rate, "
 	            + "isi.igst AS igst, "
@@ -1155,7 +1165,6 @@ public class RoomAllocationDao extends BaseDAO {
 	            + "isi.gstrate AS gstrate, "
 	            + "id.gstid AS gstid, "
 	            + "vdr.businessname AS businessname, "
-
 	            + "r.roomnumber AS roomnumber, "
 	            + "r.status AS roomstatus, "
 	            + "r.description AS roomdescription, "
@@ -1167,7 +1176,6 @@ public class RoomAllocationDao extends BaseDAO {
 	            + "f.alias AS flooralias, "
 	            + "rp.rpid AS rpid, "
 	            + "rp.roompurpose AS roompurpose "
-
 	            + "FROM allotspecromsrlnos AS ira "
 	            + "LEFT JOIN academicyear AS ay "
 	            + "ON ay.acadid = ira.acadid "
@@ -1177,20 +1185,16 @@ public class RoomAllocationDao extends BaseDAO {
 	            + "ON qr.qureid = ira.qureid "
 	            + "LEFT JOIN genericitem AS gi "
 	            + "ON gi.genitemid = ira.genitemid "
-
 	            + "LEFT JOIN invoicedetails AS id "
 	            + "ON id.invid = ira.invid "
 	            + "AND id.qureid = ira.qureid "
 	            + "AND id.genitemid = ira.genitemid "
-
 	            + "LEFT JOIN itemspecinvoicedetails AS isi "
 	            + "ON isi.itspecinvid = ira.itspecinvid "
-
 	            + "LEFT JOIN vdrinvitemproperties AS vip "
 	            + "ON vip.invitpropid = isi.invitpropid "
 	            + "LEFT JOIN genericitemproperties AS gip "
 	            + "ON gip.gitpid = isi.gitpid "
-
 	            + "LEFT JOIN ("
 	            + "    SELECT itspecinvid, "
 	            + "           GROUP_CONCAT(DISTINCT itemcode "
@@ -1201,7 +1205,6 @@ public class RoomAllocationDao extends BaseDAO {
 	            + "    GROUP BY itspecinvid"
 	            + ") AS img "
 	            + "ON img.itspecinvid = ira.itspecinvid "
-
 	            + "LEFT JOIN vendorprofile AS vdr "
 	            + "ON vdr.vdrid = isi.vdrid "
 	            + "LEFT JOIN room AS r "
@@ -1213,61 +1216,48 @@ public class RoomAllocationDao extends BaseDAO {
 	            + "LEFT JOIN purposeofroom AS rp "
 	            + "ON rp.rpid = r.rpid "
 	    );
-
 	    List<String> conditions = new ArrayList<>();
 	    List<Object> parameters = new ArrayList<>();
-
 	    if (bb != null) {
 	        if (bb.getAcadid() != null && !bb.getAcadid().isEmpty()) {
 	            conditions.add("ira.acadid = ?");
 	            parameters.add(bb.getAcadid());
 	        }
-
 	        if (bb.getDepid() != null && !bb.getDepid().isEmpty()) {
 	            conditions.add("ira.depid = ?");
 	            parameters.add(bb.getDepid());
 	        }
-
 	        if (bb.getQureid() != null && !bb.getQureid().isEmpty()) {
 	            conditions.add("ira.qureid = ?");
 	            parameters.add(bb.getQureid());
 	        }
-
 	        if (bb.getGenitemid() != null && !bb.getGenitemid().isEmpty()) {
 	            conditions.add("ira.genitemid = ?");
 	            parameters.add(bb.getGenitemid());
 	        }
-
 	        if (bb.getInvid() != null && !bb.getInvid().isEmpty()) {
 	            conditions.add("ira.invid = ?");
 	            parameters.add(bb.getInvid());
 	        }
-
 	        if (bb.getRoomid() != null && !bb.getRoomid().isEmpty()) {
 	            conditions.add("ira.romid = ?");
 	            parameters.add(bb.getRoomid());
 	        }
-
 	        // The existing bean property grialid is used for the table's aspsrlid.
 	        if (bb.getGrialid() != null && !bb.getGrialid().isEmpty()) {
 	            conditions.add("ira.aspsrlid = ?");
 	            parameters.add(bb.getGrialid());
 	        }
 	    }
-
 	    if (!conditions.isEmpty()) {
 	        sql.append(" WHERE ").append(String.join(" AND ", conditions));
 	    }
-
 	    try {
 	        ps = con.prepareStatement(sql.toString());
-
 	        for (int i = 0; i < parameters.size(); i++) {
 	            ps.setObject(i + 1, parameters.get(i));
 	        }
-
 	        rs = ps.executeQuery();
-
 	        while (rs.next()) {
 	            RoomAllocationBean current = new RoomAllocationBean();
 	            // Maps allotspecromsrlnos.aspsrlid to the existing bean property grialid.
@@ -1279,24 +1269,19 @@ public class RoomAllocationDao extends BaseDAO {
 	            current.setInvid(rs.getString("ira_invid"));
 	            current.setRoomid(rs.getString("ira_romid"));
 	            current.setAllotedqty(rs.getString("ira_allotedqty"));
-
 	            String allocationDate = rs.getString("ira_datevalue");
 	            if (allocationDate != null) {
-	                current.setDatevalue(
-	                        DateConverter.convertDateFormat(allocationDate));
+	                current.setDatevalue(DateConverter.convertDateFormat(allocationDate));
 	            }
-
 	            current.setDescription(rs.getString("ira_description"));
 	            current.setStatus(rs.getString("ira_status"));
 	            current.setUsername(rs.getString("ira_username"));
 	            current.setCreatedat(rs.getString("ira_createdat"));
-
 	            current.setAcademicyear(rs.getString("academicyear"));
 	            current.setDepartmentname(rs.getString("departmentname"));
 	            current.setQuotationno(rs.getString("quotationno"));
 	            current.setItemname(rs.getString("genitem"));
 	            current.setItemphoto(rs.getString("photo"));
-
 	            current.setVdrid(rs.getString("vdrid"));
 	            current.setBusinessname(rs.getString("businessname"));
 	            current.setInvrate(rs.getString("rate"));
@@ -1308,7 +1293,6 @@ public class RoomAllocationDao extends BaseDAO {
 	            current.setTotalamount(rs.getString("totalamount"));
 	            current.setGstrate(rs.getString("gstrate"));
 	            current.setGstid(rs.getString("gstid"));
-
 	            current.setRoomnumber(rs.getString("roomnumber"));
 	            current.setRoomstatus(rs.getString("roomstatus"));
 	            current.setRoomdescription(rs.getString("roomdescription"));
@@ -1320,35 +1304,29 @@ public class RoomAllocationDao extends BaseDAO {
 	            current.setFlooralias(rs.getString("flooralias"));
 	            current.setRpid(rs.getString("rpid"));
 	            current.setRoompurpose(rs.getString("roompurpose"));
-
 	            current.setItemproperties(rs.getString("itemproperties"));
 	            current.setItemcode(rs.getString("itemcodes"));
 	            current.setFilename(rs.getString("filenames"));
-
 	            allocations.add(current);
 	        }
 	    } catch (SQLException e) {
-	        log.error(
-	                "Error retrieving spec item room allocation details: "
-	                        + e.getMessage(),
-	                e
-	        );
+	        log.error("Error retrieving spec item room allocation details: "+ e.getMessage(),e);
 	    } finally {
 	        if (rs != null) {
 	            try {
 	                rs.close();
-	            } catch (SQLException ignored) {
+	            } catch (SQLException ignored1) {
+	            	log.info("ignored error 1"+ignored1);
 	            }
 	        }
-
 	        if (ps != null) {
 	            try {
 	                ps.close();
-	            } catch (SQLException ignored) {
+	            } catch (SQLException ignored2) {
+	            	log.info("ignored error 2"+ignored2);
 	            }
 	        }
 	    }
-
 	    return allocations;
 	}
 	
@@ -1368,6 +1346,87 @@ public class RoomAllocationDao extends BaseDAO {
 	        	}
 	    	}
 		}
+	
+	public String deleteSpecAllottedItem(Connection con, RoomAllocationBean beanValue) {
+	    if (beanValue == null
+	            || beanValue.getAspsrlid() == null
+	            || beanValue.getAspsrlid().trim().isEmpty()) {
+	        return "INVALID_REQUEST";
+	    }
+	    String aspsrlid = beanValue.getAspsrlid().trim();
+	    boolean originalAutoCommit = true;
+	    try {
+	        originalAutoCommit = con.getAutoCommit();
+	        con.setAutoCommit(false);
+	        String selectSql =
+	            "SELECT invid, qureid, genitemid,itspecinvid, allotedqty "
+	          + "FROM allotspecromsrlnos "
+	          + "WHERE aspsrlid = ? FOR UPDATE";
+	        int qureid;
+	        int genitemid;
+	        String itspecinvid;
+	        BigDecimal allotedqty;
+	        try (PreparedStatement selectPs = con.prepareStatement(selectSql)) {
+	            selectPs.setString(1, aspsrlid);
+	            try (ResultSet rs = selectPs.executeQuery()) {
+	                if (!rs.next()) {
+	                    con.rollback();
+	                    return "FAILED_TO_DELETE";
+	                }
+	               // invid = rs.getLong("invid");
+	                qureid = rs.getInt("qureid");
+	                genitemid = rs.getInt("genitemid");
+	                itspecinvid=rs.getString("itspecinvid");
+	                String qty = rs.getString("allotedqty");
+	                if (qty == null || qty.trim().isEmpty()) {
+	                    con.rollback();
+	                    return "INVALID_ALLOTTED_QTY";
+	                }
+	                allotedqty = new BigDecimal(qty.trim());
+	            }
+	        }
+	        String deleteSql ="DELETE FROM allotspecromsrlnos WHERE aspsrlid = ?";
+	        try (PreparedStatement deletePs = con.prepareStatement(deleteSql)) {
+	            deletePs.setString(1, aspsrlid);
+	            if (deletePs.executeUpdate() == 0) {
+	                con.rollback();
+	                return "FAILED_TO_DELETE";
+	            }
+	        }
+	        String updateSql = "UPDATE itemspecinvoicedetails "
+	          + "SET remqty = COALESCE(remqty, quantity) + ? "
+	          + "WHERE itspecinvid = ? AND qureid = ? AND genitemid = ?";
+	        try (PreparedStatement updatePs = con.prepareStatement(updateSql)) {
+	            updatePs.setBigDecimal(1, allotedqty);
+	            updatePs.setString(2, itspecinvid);
+	            updatePs.setInt(3, qureid);
+	            updatePs.setInt(4, genitemid);
+	            if (updatePs.executeUpdate() == 0) {
+	                con.rollback();
+	                return "INVOICE_NOT_FOUND";
+	            }
+	        }
+	        con.commit();
+	        log.info("Item allocation (Custom Build Generic Item) deleted and invoice remaining "
+	        		+ "quantity restored. aspsrlid: {}", aspsrlid);
+	        return "SUCCESS";
+	    } catch (NumberFormatException e) {
+	        rollbackQuietly(con);
+	        log.error("Invalid allotedqty for allocation aspsrlid: {}", aspsrlid, e);
+	        return "INVALID_ALLOTTED_QTY";
+	    } catch (Exception e) {
+	        rollbackQuietly(con);
+	        log.error("Error deleting allocation (Custom Build Generic Item) and restoring "
+	        		+ "invoice quantity. aspsrlid: {}", aspsrlid, e);
+	        return "SYSTEM_ERROR";
+	    } finally {
+	        try {
+	            con.setAutoCommit(originalAutoCommit);
+	        } catch (SQLException e) {
+	            log.error("Could not restore connection auto-commit state", e);
+	        }
+	    }
+	}
 	
 	private void rollbackQuietly(Connection con) {
 	    try {

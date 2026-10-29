@@ -23060,7 +23060,7 @@ $(document)
 					$('#vihsnsac, #viqty, #vidisc, #viunit, #virate, #vitotamt, #viigst, #vigst, #vicgst, #visgst, #viinvno, #viinvdate, #vigrdtotqty, #vigrdtotamt').val('');
 				}
 				loaditemallotdetails(gtqureid, acadid, depid, qupreid, genitemid);
-				loaditemserialnosallot(gtqureid, acadid, depid, qupreid, genitemid);
+				loaditemserialnosallotwidefect(gtqureid, acadid, depid, qupreid, genitemid);
 				//loaditemspecdetailsonlyvddelqc(gtqureid, acadid, depid, qupreid, genitemid);
 				//loadgenitmspecdtls(gtqureid, acadid, depid, qupreid, genitemid);
 			},
@@ -23167,8 +23167,6 @@ $(document)
 			}
 		});
 	});
-
-	
 	
 function loaditemallotdetails(qureid, acadid, depid, qupreid, genitemid) {
 	let aqureid = qureid;
@@ -23259,6 +23257,56 @@ function loaditemallotdetails(qureid, acadid, depid, qupreid, genitemid) {
 			console.error("AJAX Error:", error);
 			$tbody.html('<tr><td colspan="3" class="text-center text-danger p-3">' +
 				'<i class="fas fa-exclamation-triangle"></i> Error loading specifications.</td></tr>');
+		}
+	});
+}
+
+function loaditemserialnosallotwidefect(qureid, acadid, depid, qupreid, genitemid) {
+	let aqureid = qureid;
+	let aacadid = acadid;
+	let adepid = depid;
+	let aqupreid = qupreid;
+	let agenitemid = genitemid;
+	var $tbody = $("#dynamicSerialnoBody");
+	// Displays loading spinner across the modified 3-column layout
+	$tbody.html('<tr><td colspan="3" class="text-center p-3">' +
+		'<i class="fas fa-spinner fa-spin"></i> Loading serial numbers...</td></tr>');
+	$.ajax({
+		url: 'portal/VdrInvcItemSralNoExceptSerialNo',
+		type: 'GET',
+		data: {
+			getgtqureid: aqureid,
+			getacadid: aacadid,
+			getdepid: adepid,
+			getqupreid: aqupreid,
+			getgenitemid: agenitemid
+		},
+		dataType: 'json',
+		success: function(data) {
+			$tbody.empty();
+			if (data && data.length > 0) {
+				$.each(data, function(index, item) {
+					var snId = item.invsnid || '';
+					var serialVal = item.serialno || '';
+					var rowLabel = 'Serial No ' + (index + 1);
+					var rowHtml =
+						'<tr class="serial-row" data-snid="' + snId + '">' +
+						'<td class="align-middle font-weight-bold text-muted">' + rowLabel + '</td>' +
+						'<td><input type="text" class="form-control form-control-sm serial-input-value" readonly value="' + serialVal + '" /></td>' +
+						'<td><button class="btn btn-info btn-sm btn-update-serial" onclick="addtoallotallotserialno(this, \'' + snId + '\')">' +
+						'<i class="fa fa-ticket"></i>same room</button> &nbsp;' +
+						'<button class="btn btn-primary btn-sm btn-update-serial" onclick="addtoallotallotsrlnodifroom(this, \'' + snId + '\')">' +
+						'<i class="fa fa-ticket"></i>Diff. room</button></td>' +
+						'</tr>';
+					$tbody.append(rowHtml);
+				});
+			} else {
+				$tbody.html('<tr><td colspan="3" class="text-center text-danger p-3">No serial numbers found for this item.</td></tr>');
+			}
+		},
+		error: function(xhr, status, error) {
+			console.error("AJAX Error: ", error);
+			$tbody.html('<tr><td colspan="3" class="text-center text-danger p-3"><i class="fas fa-exclamation-triangle"></i> Error loading serial numbers.</td></tr>');
 		}
 	});
 }
@@ -23590,16 +23638,13 @@ function updateallocation() {
 
 function delallottitm(grialid) {
 	grialid = String(grialid || "").trim();
-
 	if (!grialid) {
 		showDeleteToast("bg-danger", "Invalid", "Invalid allocation ID. Please refresh and try again.");
 		return false;
 	}
-
 	if (!confirm("Are you sure you want to delete this room allocation?")) {
 		return false;
 	}
-
 	const $button = $("#roomAllocationRows button").filter(function() {
 		return this.id === grialid;
 	});
@@ -23648,14 +23693,74 @@ function delallottitm(grialid) {
 				$button.prop("disabled", false);
 			}
 		},
-
 		error: function(xhr, status, error) {
 			console.error("Delete error:", error);
 			showDeleteToast("bg-danger", "Connection Error", "A network connection error occurred while deleting the room allocation.");
 			$button.prop("disabled", false);
 		}
 	});
+	return false;
+}
 
+function delspecallottitm(aspsrlid) {
+	aspsrlid = String(aspsrlid || "").trim();
+	if (!aspsrlid) {
+		showDeleteToast("bg-danger", "Invalid", "Invalid allocation ID. Please refresh and try again.");
+		return false;
+	}
+	if (!confirm("Are you sure you want to delete this room allocation?")) {
+		return false;
+	}
+	const $button = $("#roomAllocationRows button").filter(function() {
+		return this.id === aspsrlid;
+	});
+	const $row = $button.closest("tr.room-allocation-row");
+	if (!$button.length || !$row.length) {
+		showDeleteToast("bg-danger", "Not Found", "The selected room allocation is not on this page. Please refresh and try again.");
+		return false;
+	}
+	$button.prop("disabled", true);
+	$.ajax({
+		type: "POST",
+		url: "portal/DeleteSpecRoomAllocation",
+		data: { getaspsrlid: aspsrlid },
+		success: function(response) {
+			response = $.trim(response || "");
+			if (response === "SUCCESS") {
+				$row.remove();
+				const $rows = $("#roomAllocationRows tr.room-allocation-row");
+				$rows.each(function(index) {
+					$(this).find("td:first").text((index + 1) + ".");
+				});
+				if ($rows.length === 0) {
+					$("#roomAllocationRows").html(
+						'<tr class="empty">' +
+						'<td colspan="8" class="text-center text-muted p-3">No Records Found</td>' +
+						'</tr>'
+					);
+				}
+				showDeleteToast("bg-success", "Operation Successful", "Room allocation (Custom Build Generic Item) deleted successfully.");
+			} else if (response === "RECORD_NOT_FOUND") {
+				showDeleteToast("bg-danger", "Record Not Found", "The selected room allocation (Custom Build Generic Item) was not found.");
+				$button.prop("disabled", false);
+			} else if (response === "FAILED_TO_DELETE") {
+				showDeleteToast("bg-danger", "Delete Failed", "The room allocation (Custom Build Generic Item) could not be deleted.");
+				$button.prop("disabled", false);
+			} else if (response === "SYSTEM_ERROR") {
+				showDeleteToast("bg-danger", "System Error", "A system error (Custom Build Generic Item) "+
+				" occurred while deleting the room allocation.");
+				$button.prop("disabled", false);
+			} else {
+				showDeleteToast("bg-danger", "Delete Failed", "Unexpected response received: " + response);
+				$button.prop("disabled", false);
+			}
+		},
+		error: function(xhr, status, error) {
+			console.error("Delete error:", error);
+			showDeleteToast("bg-danger", "Connection Error", "A network connection error occurred while deleting the room allocation.");
+			$button.prop("disabled", false);
+		}
+	});
 	return false;
 }
 
@@ -23938,16 +24043,6 @@ $(document)
 		$('#pracayr, #prltgetdept, #pllqouteno, #plgenitemva, #upgenitemedit')
 			.removeClass('green-border');
 
-		console.log("Selected values:", {
-			acadid: acadid,
-			depid: depid,
-			gtqureid: gtqureid,
-			genitemid: genitemid,
-			qupreid: qupreid,
-			invitpropid: invitpropid,
-			invid: invid
-		});
-
 		var $tbody = $("#dynamicspecSerialnoBody");
 
 		$tbody.html(
@@ -23955,9 +24050,8 @@ $(document)
 			'<i class="fas fa-spinner fa-spin"></i> Loading serial numbers...' +
 			'</td></tr>'
 		);
-
 		$.ajax({
-			url: 'portal/VdrInvcItemSpecSralNofrUpdat',
+			url: 'portal/VdrInvcItemSpecSralNoExctDefectProd',
 			type: 'GET',
 			dataType: 'json',
 			data: {
@@ -23968,7 +24062,6 @@ $(document)
 				getgenitemid: genitemid,
 				getinvitpropid: invitpropid
 			},
-
 			success: function(data) {
 				$tbody.empty();
 				if (data && data.length > 0) {
@@ -23977,7 +24070,6 @@ $(document)
 						var propval = item.propvalue || '';
 						var serialVal = item.serialno || '';
 						var rowLabel = (index + 1);
-
 						var rowHtml =
 							'<tr class="serial-row" data-invpropsnid="' + snId + '">' +
 							'<td class="align-middle font-weight-bold text-muted text-sm">' +
@@ -23990,12 +24082,9 @@ $(document)
 							'<button class="btn btn-primary btn-sm btn-update-serial" onclick="addtospecallotsrlnodifroom(this, \'' + snId + '\')">' +
 							'<i class="fa fa-ticket"></i>Different</button></td>' +
 							'</tr>';
-
 						$tbody.append(rowHtml);
 					});
-
 				} else {
-
 					$tbody.html(
 						'<tr><td colspan="3" class="text-center text-danger p-3">' +
 						'No serial numbers found for this item specification.' +
@@ -24005,14 +24094,10 @@ $(document)
 				loadspecgenitmamtdtls();
 				loaddeftdutliproddtls(acadid, depid, gtqureid, genitemid, invitpropid, invid);
 				loaditemspecvalues(acadid, depid, gtqureid, genitemid, invitpropid, invid);
-				
 			},
-
 			error: function(xhr, status, error) {
-
 				console.error("Serial number AJAX error:", error);
 				console.error("Response:", xhr.responseText);
-
 				$tbody.html(
 					'<tr><td colspan="3" class="text-center text-danger p-3">' +
 					'Error loading serial numbers.' +
@@ -24192,8 +24277,6 @@ function loaditemspecvalues(acadid, depid, gtqureid, genitemid, invitpropid, inv
 
 function loadspecitemallotdetails(itspecinvid) {
 		let getitspecinvid = itspecinvid;
-		alert('Selected value is '+getitspecinvid);
-		
 		var $tbody = $("#dynamicPropertyBody");
 		$tbody.html('<tr><td colspan="3" class="text-center p-3"><i class="fas fa-spinner fa-spin"></i> Loading specifications...</td></tr>');
 		$.ajax({
@@ -24207,10 +24290,8 @@ function loadspecitemallotdetails(itspecinvid) {
 				$('#radefitem, #udescription')
 					.val("")
 					.prop('readonly', true);
-				
 				if (data && data.length > 0) {
 					$.each(data, function(index, item) {
-						
 						var nitmmdlimg = item.itmmodelphoto || '';
 						var itmcode = item.itemcode || 'No Code';
 						var itmphotonew = item.itemphoto || '';
@@ -24236,20 +24317,17 @@ function loadspecitemallotdetails(itspecinvid) {
 						            alt="Item photo">`
 							: `<label>Item Type Image</label>
 									<span>No Photo Available</span>`}`;
-
 						$('#model-img').html(itmmdlimgnew);
 						$('#nitemcode').val(itmcode);
-						
 					});
 				} else {
-					
 					$('#nitemcode').val('');
 				}
 			},
 			error: function(xhr, status, error) {
 				console.error("AJAX Error:", error);
 				$tbody.html('<tr><td colspan="3" class="text-center text-danger p-3">' +
-					'<i class="fas fa-exclamation-triangle"></i> Error loading specifications.</td></tr>');
+				'<i class="fas fa-exclamation-triangle"></i> Error loading specifications.</td></tr>');
 			}
 		});
 	}

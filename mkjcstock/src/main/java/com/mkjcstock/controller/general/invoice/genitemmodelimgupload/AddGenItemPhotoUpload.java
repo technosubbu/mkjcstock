@@ -158,9 +158,7 @@ public class AddGenItemPhotoUpload extends HttpServlet {
                 dispatcher.forward(request, response);
                 return;
             }
-
-            String submittedFileName =
-                    Paths.get(
+            String submittedFileName =Paths.get(
                         filePart.getSubmittedFileName()
                     ).getFileName().toString();
 

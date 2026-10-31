@@ -600,30 +600,24 @@ rotate
 									</ul></li>
 							</ul></li>
 
-						<li class="nav-item"><a href="#" class="nav-link"
-							style="background: #1e3934; font-weight: bold; color: white;">
-								<i class="fas fa-tachometer-alt nav-icon"></i>
-								<p>
-									QUALITY CHECK <i class="right fas fa-angle-left"></i>
-								</p>
-						</a>
-
+						<li class="nav-item">
+								<a href="#" class="nav-link"
+									style="background: #1e3934; font-weight: bold; color: white;">
+									<i class="fas fa-tachometer-alt nav-icon"></i>
+									<p> QUALITY CHECK <i class="right fas fa-angle-left"></i> </p>
+								</a>
 							<ul class="nav nav-treeview">
 								<li class="nav-item" id="applyqc"><a href="#"
 									class="nav-link"> <i class="far fa-circle nav-icon"></i>
-										<p>MARK AS DEFECTED</p>
-								</a></li>
-
+										<p>MARK AS DEFECTED</p></a></li>
 								<li class="nav-item" id="appviewrdelqc"><a href="#"
 									class="nav-link"> <i class="far fa-circle nav-icon"></i>
-										<p>VIEW AND DELETE QC</p>
+										<p>UPLOAD, MODIFY, DELETE</p>
 								</a></li>
-
 								<li class="nav-item" id="reportqc"><a href="#"
 									class="nav-link"> <i class="far fa-circle nav-icon"></i>
 										<p>REPORT</p>
 								</a></li>
-
 							</ul></li>
 
 						<li class="nav-item"><a href="#" class="nav-link"

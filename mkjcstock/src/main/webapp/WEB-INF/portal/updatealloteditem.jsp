@@ -1,23 +1,15 @@
 <%@page import="com.mkjcstock.bean.roomallocation.RoomAllocationBean"%>
-<%@page
-	import="com.mkjcstock.service.roomallocation.RoomAllocationService"%>
-<%@page
-	import="com.mkjcstock.bean.general.sitesettings.block.BlockSettingsBean"%>
-<%@page
-	import="com.mkjcstock.service.general.sitesettings.block.BlockSettingsService"%>
-<%@page
-	import="com.mkjcstock.bean.general.stocksettings.departments.DepartmentSettingsBean"%>
-<%@page
-	import="com.mkjcstock.service.general.stocksettings.departments.DepartmentSettingsService"%>
-<%@page
-	import="com.mkjcstock.bean.general.academicyear.AcademicYearBean"%>
-<%@page
-	import="com.mkjcstock.service.general.academicyear.AcademicYearService"%>
+<%@page import="com.mkjcstock.service.roomallocation.RoomAllocationService"%>
+<%@page import="com.mkjcstock.bean.general.sitesettings.block.BlockSettingsBean"%>
+<%@page import="com.mkjcstock.service.general.sitesettings.block.BlockSettingsService"%>
+<%@page import="com.mkjcstock.bean.general.stocksettings.departments.DepartmentSettingsBean"%>
+<%@page import="com.mkjcstock.service.general.stocksettings.departments.DepartmentSettingsService"%>
+<%@page import="com.mkjcstock.bean.general.academicyear.AcademicYearBean"%>
+<%@page import="com.mkjcstock.service.general.academicyear.AcademicYearService"%>
 <%@page import="com.google.gson.Gson"%>
 <%@page import="java.util.List"%>
 <%@page import="java.util.HashMap"%>
 <%@page import="java.util.Iterator"%>
-
 <%@ page language="java" contentType="text/html; charset=ISO-8859-1"
 	pageEncoding="ISO-8859-1"%>
 <!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
@@ -261,15 +253,13 @@ table {
 					<h3 class="card-title">
 						<b>UPDATE THE ALLOTTED ITEMS DETAILS</b>
 					</h3>
-					<!-- <div class="card-tools">
-						<div class="col" id="adddept">
-							<button type="button" class="btn btn-default"
-								onclick="updateallocation()">
-								<i class="fa fa-id-badge" aria-hidden="true"></i> &nbsp; <b>Update
-									Allocation</b>
+					<div class="card-tools">
+						<div class="col">
+							<button type="button" class="btn btn-dark" id="alotitemtoroom">
+								<i class="fa fa-id-badge" aria-hidden="true"></i>&nbsp;<b>Back</b>
 							</button>
 						</div>
-					</div> -->
+					</div>
 				</div>
 			</div>
 		</div>
@@ -277,7 +267,7 @@ table {
 	</div>
 	<div class="row">
 		<div class="col-12">
-			<!--    <div class="col-md-6 mx-auto"> -->
+			<!--<div class="col-md-6 mx-auto">-->
 			<div class="card card-info">
 				<div class="card-header">
 					<h3 class="card-title">Vendor Invoice Details</h3>
@@ -452,12 +442,9 @@ table {
 							</tr>
 						</thead>
 						<tbody id="roomAllocationRows">
-							<%!int x = 1;%>
-							<%
-							int count = 0;
-							%>
-							<%
-							RoomAllocationService ss = new RoomAllocationService();
+							<%-- <%!int x = 1;%>
+							<%int count = 0;%>
+							<%RoomAllocationService ss = new RoomAllocationService();
 							RoomAllocationBean rab = new RoomAllocationBean();
 							List<RoomAllocationBean> l = ss.getRoomAllocationDetails(rab);
 							Iterator<RoomAllocationBean> itr = l.listIterator();
@@ -465,29 +452,24 @@ table {
 								if (count % 2 == 0) {
 									RoomAllocationBean sb = (RoomAllocationBean) itr.next();
 							%>
-							<tr class="room-allocation-row">
-								<td><%=x%>.<%x++;%></td>
-								<%-- let photo = filename ? `GenericItemSpecModelImageDelivery?file=${encodeURIComponent(filename)}` : ''; --%>
-
-							<td><img src=${pageContext.request.contextPath}/GenericItemModelImageDelivery?file=<%=sb.getFilename() %> 
+					<tr class="room-allocation-row">
+						<td><%=x%>.<%x++;%></td>
+						<td><img src=${pageContext.request.contextPath}/GenericItemModelImageDelivery?file=<%=sb.getFilename() %> 
 										alt="Item Image" class="img-thumbnail"
 									style="max-height: 50px; min-width: 50px; object-fit: cover;">
 									</td>
-									
-							
-									
-								<td title="(<%=sb.getBlockname()%> -- <%=sb.getFloorname()%>)">
+						<td title="(<%=sb.getBlockname()%> -- <%=sb.getFloorname()%>)">
 									<%=sb.getRoomnumber()%> (<%=sb.getRoompurpose()%>)
-								</td>
-								<td><%=sb.getDatevalue()%></td>
-								<td><%=sb.getItemproperties()%></td>
-								<td><span><%=sb.getItemcode()%></span></td>
-								<td><%=sb.getAllotedqty()%> (<%=sb.getInvunit()%>)</td>
-								<td><button class="btn btn-warning"
-										id="<%=sb.getGrialid()%>" onclick="delallottitm(this.id)">
-										<i class="fas fa-times"></i> delete
-									</button></td>
-							</tr>
+						</td>
+						<td><%=sb.getDatevalue()%></td>
+						<td><%=sb.getItemproperties()%></td>
+						<td><span><%=sb.getItemcode()%></span></td>
+						<td><%=sb.getAllotedqty()%> (<%=sb.getInvunit()%>)</td>
+						<td><button class="btn btn-warning"
+								id="<%=sb.getGrialid()%>" onclick="delallottitm(this.id)">
+							<i class="fas fa-times"></i> delete
+							</button></td>
+					</tr>
 							<%
 							}
 							count++;
@@ -501,11 +483,9 @@ table {
 							<tr class="empty">
 								<td>No Records Found</td>
 							</tr>
-							<%}%>
+							<%}%> --%>
 						</tbody>
-						<%
-						x = 1;
-						%>
+						<%-- <%	x = 1;	%> --%>
 					</table>
 				</div>
 			</div>

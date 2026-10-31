@@ -1,20 +1,13 @@
-<%@page
-	import="com.mkjcstock.bean.general.sitesettings.block.BlockSettingsBean"%>
-<%@page
-	import="com.mkjcstock.service.general.sitesettings.block.BlockSettingsService"%>
-<%@page
-	import="com.mkjcstock.bean.general.stocksettings.departments.DepartmentSettingsBean"%>
-<%@page
-	import="com.mkjcstock.service.general.stocksettings.departments.DepartmentSettingsService"%>
-<%@page
-	import="com.mkjcstock.bean.general.academicyear.AcademicYearBean"%>
-<%@page
-	import="com.mkjcstock.service.general.academicyear.AcademicYearService"%>
+<%@page import="com.mkjcstock.bean.general.sitesettings.block.BlockSettingsBean"%>
+<%@page import="com.mkjcstock.service.general.sitesettings.block.BlockSettingsService"%>
+<%@page import="com.mkjcstock.bean.general.stocksettings.departments.DepartmentSettingsBean"%>
+<%@page import="com.mkjcstock.service.general.stocksettings.departments.DepartmentSettingsService"%>
+<%@page import="com.mkjcstock.bean.general.academicyear.AcademicYearBean"%>
+<%@page import="com.mkjcstock.service.general.academicyear.AcademicYearService"%>
 <%@page import="com.google.gson.Gson"%>
 <%@page import="java.util.List"%>
 <%@page import="java.util.HashMap"%>
 <%@page import="java.util.Iterator"%>
-
 <%@ page language="java" contentType="text/html; charset=ISO-8859-1"
 	pageEncoding="ISO-8859-1"%>
 <!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">

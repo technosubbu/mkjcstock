@@ -262,15 +262,13 @@ table {
 						<b>UPDATE THE ALLOTTED ITEMS DETAILS (CUSTOM - BUILD GENERIC
 							ITEM)</b>
 					</h3>
-					<!-- <div class="card-tools">
-						<div class="col" id="adddept">
-							<button type="button" class="btn btn-default"
-								onclick="updateallocation()">
-								<i class="fa fa-id-badge" aria-hidden="true"></i> &nbsp; <b>Update
-									Allocation</b>
+					<div class="card-tools">
+						<div class="col">
+							<button type="button" class="btn btn-dark" id="specalotitemtoroom">
+								<i class="fa fa-id-badge" aria-hidden="true"></i>&nbsp;<b>Back</b>
 							</button>
 						</div>
-					</div> -->
+					</div>
 				</div>
 			</div>
 		</div>
@@ -347,7 +345,7 @@ table {
 									</div>
 									<div class="col-3">
 										<label for="plgenitemva">Generic Item Name</label> <select
-											class="form-control getitemallot" id="plgenitemva"
+											class="form-control specgetitemallot" id="plgenitemva"
 											name="plgenitemva" required>
 											<option value="">Select Any One</option>
 										</select>
@@ -452,8 +450,8 @@ table {
 								<th width="7%">Action</th>
 							</tr>
 						</thead>
-						<tbody id="roomAllocationRows">
-							<%!int x = 1;%>
+						<tbody id="specitmromAlotRows">
+							<%-- <%!int x = 1;%>
 							<%
 							int count = 0;
 							%>
@@ -484,24 +482,17 @@ table {
 										<i class="fas fa-times"></i> delete
 									</button></td>
 							</tr>
-							<%
-							}
-							count++;
-							%>
-							<%
-							}
-							%>
-							<%
-							if (count == 0) {
-							%>
+							<%	}	count++;	%>
+							<%	}	%>
+							<%	if (count == 0) {	%>
 							<tr class="empty">
 								<td>No Records Found</td>
 							</tr>
-							<%}%>
+							<%}%> --%>
 						</tbody>
-						<%
+						<%-- <%
 						x = 1;
-						%>
+						%> --%>
 					</table>
 				</div>
 			</div>

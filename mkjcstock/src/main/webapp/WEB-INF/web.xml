@@ -3,10 +3,8 @@
   <display-name>mkjcstock</display-name>
   <welcome-file-list>
     <welcome-file>index.html</welcome-file>
-    
-  </welcome-file-list>
-  
- 	<error-page>
+      </welcome-file-list>
+   	<error-page>
         <error-code>500</error-code>
         <location>/errorProcessor</location>
     </error-page>
@@ -3128,6 +3126,36 @@
   	<servlet-mapping>
     	<servlet-name>DeleteSpecRoomAllocation</servlet-name>
     	<url-pattern>/portal/DeleteSpecRoomAllocation</url-pattern>
+  	</servlet-mapping>
+  	<servlet>
+    	<description></description>
+    	<display-name>GetGenItemRoomAllocationDetails</display-name>
+    	<servlet-name>GetGenItemRoomAllocationDetails</servlet-name>
+    	<servlet-class>com.mkjcstock.controller.roomallocation.GetGenItemRoomAllocationDetails</servlet-class>
+ 	</servlet>
+  	<servlet-mapping>
+    	<servlet-name>GetGenItemRoomAllocationDetails</servlet-name>
+    	<url-pattern>/portal/GetGenItemRoomAllocationDetails</url-pattern>
+  	</servlet-mapping>
+  	<servlet>
+    	<description></description>
+    	<display-name>GetGenItemSpecDtlsRomAllocDtls</display-name>
+    	<servlet-name>GetGenItemSpecDtlsRomAllocDtls</servlet-name>
+    	<servlet-class>com.mkjcstock.controller.roomallocation.GetGenItemSpecDtlsRomAllocDtls</servlet-class>
+ 	</servlet>
+  	<servlet-mapping>
+    	<servlet-name>GetGenItemSpecDtlsRomAllocDtls</servlet-name>
+    	<url-pattern>/portal/GetGenItemSpecDtlsRomAllocDtls</url-pattern>
+  	</servlet-mapping>
+  	<servlet>
+    	<description></description>
+    	<display-name>GenericItemSpecModelImageDelivery</display-name>
+    	<servlet-name>GenericItemSpecModelImageDelivery</servlet-name>
+    	<servlet-class>com.mkjcstock.utility.imagehandler.itemspecmodelimages.GenericItemSpecModelImageDelivery</servlet-class>
+ 	</servlet>
+  	<servlet-mapping>
+    	<servlet-name>GenericItemSpecModelImageDelivery</servlet-name>
+    	<url-pattern>/portal/GenericItemSpecModelImageDelivery</url-pattern>
   	</servlet-mapping>
   	 	
 </web-app>

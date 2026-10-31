@@ -527,7 +527,6 @@ table {
 						</div>
 					</div>
 				</div>
-
 			</div>
 		</div>
 	</div>
@@ -536,7 +535,7 @@ table {
 		<div class="col-12">
 			<div class="card card-default">
 				<div class="card-header">
-					<b>Details of Defective Items (ie., Assembled System)</b>
+					<b>Details of Defective Items (ie., Custom Build - Generic Item)</b>
 				</div>
 				<div class="card-body">
 					<div class="row">
@@ -569,7 +568,6 @@ table {
 						</div>
 					</div>
 				</div>
-
 			</div>
 		</div>
 	</div>

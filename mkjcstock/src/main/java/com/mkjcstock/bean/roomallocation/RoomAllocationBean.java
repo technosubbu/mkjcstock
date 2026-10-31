@@ -128,6 +128,7 @@ private String aspsrlid;
 private String invpropid;
 private String agenitmspsrlid;
 private String itmmodelphoto;
+private String specfilename;
 
 public String getQuotationdate() {
 	return quotationdate;
@@ -884,5 +885,11 @@ public String getItmmodelphoto() {
 }
 public void setItmmodelphoto(String itmmodelphoto) {
 	this.itmmodelphoto = itmmodelphoto;
+}
+public String getSpecfilename() {
+	return specfilename;
+}
+public void setSpecfilename(String specfilename) {
+	this.specfilename = specfilename;
 }
 }

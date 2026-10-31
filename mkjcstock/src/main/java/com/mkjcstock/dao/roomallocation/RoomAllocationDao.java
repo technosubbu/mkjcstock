@@ -699,26 +699,20 @@ public class RoomAllocationDao extends BaseDAO {
 		
 	public List<RoomAllocationBean> getInvcGenItmSpecCountDtls(
 	        Connection con, RoomAllocationBean bb) {
-
 	    List<RoomAllocationBean> baseClasses = new ArrayList<>();
 	    String defectCount = "0";
 	    String utilisedCount = "0";
-
 	    List<String> defectConditions = new ArrayList<>();
 	    List<Object> defectParameters = new ArrayList<>();
-
 	    List<String> allocationConditions = new ArrayList<>();
 	    List<Object> allocationParameters = new ArrayList<>();
-
 	    if (bb != null) {
 	        if (bb.getAcadid() != null && !bb.getAcadid().isEmpty()) {
 	            defectConditions.add("q.acadid = ?");
 	            defectParameters.add(bb.getAcadid());
-
 	            allocationConditions.add("a.acadid = ?");
 	            allocationParameters.add(bb.getAcadid());
 	        }
-
 	        if (bb.getDepid() != null && !bb.getDepid().isEmpty()) {
 	            defectConditions.add("q.depid = ?");
 	            defectParameters.add(bb.getDepid());
@@ -728,28 +722,24 @@ public class RoomAllocationDao extends BaseDAO {
 	        if (bb.getQureid() != null && !bb.getQureid().isEmpty()) {
 	            defectConditions.add("q.qureid = ?");
 	            defectParameters.add(bb.getQureid());
-
 	            allocationConditions.add("a.qureid = ?");
 	            allocationParameters.add(bb.getQureid());
 	        }
 	        if (bb.getInvid() != null && !bb.getInvid().isEmpty()) {
 	            defectConditions.add("q.invid = ?");
 	            defectParameters.add(bb.getInvid());
-
 	            allocationConditions.add("a.invid = ?");
 	            allocationParameters.add(bb.getInvid());
 	        }
 	        if (bb.getGenitemid() != null && !bb.getGenitemid().isEmpty()) {
 	            defectConditions.add("q.genitemid = ?");
 	            defectParameters.add(bb.getGenitemid());
-
 	            allocationConditions.add("a.genitemid = ?");
 	            allocationParameters.add(bb.getGenitemid());
 	        }
 	        if (bb.getInvfaid() != null && !bb.getInvfaid().isEmpty()) {
 	            defectConditions.add("q.invfaid = ?");
 	            defectParameters.add(bb.getInvfaid());
-
 	            allocationConditions.add("a.invfaid = ?");
 	            allocationParameters.add(bb.getInvfaid());
 	        }
@@ -809,8 +799,7 @@ public class RoomAllocationDao extends BaseDAO {
 	            }
 	            try (ResultSet rs = utilisedPs.executeQuery()) {
 	                if (rs.next()) {
-	                    utilisedCount =
-	                            Long.toString(rs.getLong("utilisedcount"));
+	                    utilisedCount = Long.toString(rs.getLong("utilisedcount"));
 	                    }
 	            }
 	        }
@@ -945,8 +934,7 @@ public class RoomAllocationDao extends BaseDAO {
 	        throws SQLException {
 	    String sql = "SELECT allotedqty FROM allotspecromsrlnos "+
 	        "WHERE acadid = ? AND depid = ? AND qureid = ? AND genitemid = ? " +
-	          " AND invid = ? AND romid = ? AND itspecinvid = ? "+
-	        " FOR UPDATE";
+	          " AND invid = ? AND romid = ? AND itspecinvid = ? FOR UPDATE";
 	    int limit = 0;
 	    try (PreparedStatement ps = con.prepareStatement(sql)) {
 	        ps.setString(1, bean.getAcadid());
@@ -965,7 +953,6 @@ public class RoomAllocationDao extends BaseDAO {
 	            }
 	        }
 	    }
-
 	    return limit;
 	}
 
@@ -1031,7 +1018,7 @@ public class RoomAllocationDao extends BaseDAO {
 					}
 				}
 				return bean;
-		} catch (SQLException e) {
+			} catch (SQLException e) {
 			log.error("Error inserting serial number for room allottment", e);
 			throw e;
 		}
@@ -1306,7 +1293,8 @@ public class RoomAllocationDao extends BaseDAO {
 	            current.setRoompurpose(rs.getString("roompurpose"));
 	            current.setItemproperties(rs.getString("itemproperties"));
 	            current.setItemcode(rs.getString("itemcodes"));
-	            current.setFilename(rs.getString("filenames"));
+	            current.setSpecfilename(rs.getString("filenames"));
+	            System.out.println("File name details for specification image is "+current.getSpecfilename());
 	            allocations.add(current);
 	        }
 	    } catch (SQLException e) {

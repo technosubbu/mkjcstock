@@ -23061,6 +23061,7 @@ $(document)
 				}
 				loaditemallotdetails(gtqureid, acadid, depid, qupreid, genitemid);
 				loaditemserialnosallotwidefect(gtqureid, acadid, depid, qupreid, genitemid);
+				loadroomallocdetails(gtqureid, acadid, depid, qupreid, genitemid);
 				//loaditemspecdetailsonlyvddelqc(gtqureid, acadid, depid, qupreid, genitemid);
 				//loadgenitmspecdtls(gtqureid, acadid, depid, qupreid, genitemid);
 			},
@@ -23069,6 +23070,49 @@ $(document)
 			}
 		});
 	});
+	
+	function loadroomallocdetails(qureid,acadid, depid, qupreid, genitemid) {
+		let filename="";
+		$.ajax({
+			url: 'portal/GetGenItemRoomAllocationDetails',
+			type: 'GET',
+			dataType: 'json',
+			data: {
+				getqureid: qureid,
+				getacadid: acadid,
+				getdepid: depid,
+				getgenitemid: genitemid
+			},
+			success: function(data) {
+				let rows = "";
+				$.each(data, function(i, obj) {
+					let photo = filename ? `GenericItemModelImageDelivery?file=${encodeURIComponent(filename)}` : '';
+					rows += `<tr>
+				<td>${i + 1}</td>
+			 	<td>${photo ? `<img src="${photo}" 
+							class="img-thumbnail"
+							style="width:150px; height:150px; border-radius:5px;"
+							alt="item photo" style="max-height: 50px; min-width: 50px; 
+							object-fit: cover;">`:`<span>No Photo Available</span>`
+					 }</td>
+				<td title="(${obj.blockname} -- ${obj.floorname})">${obj.roomnumber} (${obj.roompurpose})</td>
+				<td>${obj.datevalue}</td>
+				<td>${obj.itemproperties}</td>
+				<td>${obj.itemcode || 'Not Assigned'}</td>
+				<td>${obj.allotedqty} (${obj.invunit})</td>
+				<td><button class="btn btn-warning"
+					       id="${obj.grialid}"
+					       onclick="delallottitm(this.id)"> 
+					       <i class="fas fa-times"></i> Delete
+					       </button></td></tr>`;
+				});
+				if (rows === "") {
+					rows = `<tr><td colspan="8" class="text-center">No Records Found</td></tr>`;
+				}
+				$("#roomAllocationRows").html(rows);
+			},
+			});
+		}
 
 $(document)
 	.off('change', '.specgetitemallot')
@@ -23157,16 +23201,57 @@ $(document)
 					// Reset fields
 					$('#vihsnsac, #viqty, #vidisc, #viunit, #virate, #vitotamt, #viigst, #vigst, #vicgst, #visgst, #viinvno, #viinvdate, #vigrdtotqty, #vigrdtotamt').val('');
 				}
-				//loadspecitemallotdetails(gtqureid, acadid, depid, qupreid, genitemid);
-				//loaditemserialnosallot(gtqureid, acadid, depid, qupreid, genitemid);
 				loaditemspecdetailsonlyvddelqc(gtqureid, acadid, depid, qupreid, genitemid);
-				//loadgenitmspecdtls(gtqureid, acadid, depid, qupreid, genitemid);
+				loaditemspecroomallocdetails(gtqureid,acadid, depid, qupreid, genitemid)
+				
 			},
 			error: function(xhr, status, error) {
 				alert("Failed to load Prepared Generic Item List");
 			}
 		});
 	});
+	
+	function loaditemspecroomallocdetails(qureid,acadid, depid, qupreid, genitemid) {
+				$.ajax({
+				url: 'portal/GetGenItemSpecDtlsRomAllocDtls',
+				type: 'GET',
+				dataType: 'json',
+				data: {
+					getqureid: qureid,
+					getacadid: acadid,
+					getdepid: depid,
+					getgenitemid: genitemid
+				},
+				success: function(data) {
+					let rows = "";
+					$.each(data, function(i, obj) {
+						const specfilename = obj.specfilename; // use the actual response field
+						let photo = specfilename ? `GenericItemSpecModelImageDelivery?file=${encodeURIComponent(specfilename)}` : '';
+					rows += `<tr><td>${i + 1}</td>
+				 	<td>${photo ? `<img src="${photo}" 
+								class="img-thumbnail"
+								style="border-radius:5px;"
+								alt="item photo" style="max-height: 50px; min-width: 50px; 
+								object-fit: cover;">`:`<span>No Photo Available</span>`
+						 }</td>
+					<td title="(${obj.blockname} -- ${obj.floorname})">${obj.roomnumber} (${obj.roompurpose})</td>
+					<td>${obj.datevalue}</td>
+					<td>${obj.itemproperties}</td>
+					<td>${obj.itemcode || 'Not Assigned'}</td>
+					<td>${obj.allotedqty} (${obj.invunit})</td>
+					<td><button class="btn btn-warning"
+						  id="${obj.aspsrlid}"
+						  onclick="delspecallottitm(this.id)"> 
+						  <i class="fas fa-times"></i> Delete
+						  </button></td></tr>`;
+						  });
+					if (rows === "") {
+						rows = `<tr><td colspan="8" class="text-center">No Records Found</td></tr>`;
+					}
+					$("#specitmromAlotRows").html(rows);
+					},
+				});
+			}
 	
 function loaditemallotdetails(qureid, acadid, depid, qupreid, genitemid) {
 	let aqureid = qureid;
@@ -23205,7 +23290,6 @@ function loaditemallotdetails(qureid, acadid, depid, qupreid, genitemid) {
 					var nitmmdlimg = item.itemmodelimage || '';
 					var itmcode = item.itemcode || 'No Code';
 					var itmphotonew = item.itemphoto || '';
-
 					let photo = itmphotonew
 						? `GenericItemImageDelivery?file=${encodeURIComponent(itmphotonew)}`
 						: '';
@@ -23218,7 +23302,6 @@ function loaditemallotdetails(qureid, acadid, depid, qupreid, genitemid) {
 						: `<span>No Photo</span>`}`;
 
 					$('#exist-img').html(genitemphoto);
-
 					let itmmdlimg = nitmmdlimg
 						? `GenericItemModelImageDelivery?file=${encodeURIComponent(nitmmdlimg)}`
 						: '';

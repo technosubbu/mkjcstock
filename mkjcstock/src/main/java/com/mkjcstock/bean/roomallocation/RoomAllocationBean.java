@@ -80,7 +80,7 @@ private String vendorcontactno;
 private String vendorcontactperson;
 private String contperconta;
 private String genitem;
-private String itemcode;
+private String genitemcode;
 private String quantity;
 private String unit;
 private String propertyname;
@@ -129,6 +129,12 @@ private String invpropid;
 private String agenitmspsrlid;
 private String itmmodelphoto;
 private String specfilename;
+private String vendorinvoicedate;
+private String vendorinvoicenumber;
+private String instituteinvoicenumber;
+private String allocationcount;
+private String genitemmodelcode;
+private String itemcode;
 
 public String getQuotationdate() {
 	return quotationdate;
@@ -208,12 +214,7 @@ public String getGenitem() {
 public void setGenitem(String genitem) {
 	this.genitem = genitem;
 }
-public String getItemcode() {
-	return itemcode;
-}
-public void setItemcode(String itemcode) {
-	this.itemcode = itemcode;
-}
+
 public String getQuantity() {
 	return quantity;
 }
@@ -892,4 +893,47 @@ public String getSpecfilename() {
 public void setSpecfilename(String specfilename) {
 	this.specfilename = specfilename;
 }
+public String getVendorinvoicedate() {
+	return vendorinvoicedate;
+}
+public void setVendorinvoicedate(String vendorinvoicedate) {
+	this.vendorinvoicedate = vendorinvoicedate;
+}
+public String getVendorinvoicenumber() {
+	return vendorinvoicenumber;
+}
+public void setVendorinvoicenumber(String vendorinvoicenumber) {
+	this.vendorinvoicenumber = vendorinvoicenumber;
+}
+public String getInstituteinvoicenumber() {
+	return instituteinvoicenumber;
+}
+public void setInstituteinvoicenumber(String instituteinvoicenumber) {
+	this.instituteinvoicenumber = instituteinvoicenumber;
+}
+public String getAllocationcount() {
+	return allocationcount;
+}
+public void setAllocationcount(String allocationcount) {
+	this.allocationcount = allocationcount;
+}
+public String getGenitemcode() {
+	return genitemcode;
+}
+public void setGenitemcode(String genitemcode) {
+	this.genitemcode = genitemcode;
+}
+public String getGenitemmodelcode() {
+	return genitemmodelcode;
+}
+public void setGenitemmodelcode(String genitemmodelcode) {
+	this.genitemmodelcode = genitemmodelcode;
+}
+public String getItemcode() {
+	return itemcode;
+}
+public void setItemcode(String itemcode) {
+	this.itemcode = itemcode;
+}
+
 }

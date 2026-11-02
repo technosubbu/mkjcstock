@@ -1,23 +1,15 @@
 <%@page import="com.mkjcstock.bean.roomallocation.RoomAllocationBean"%>
-<%@page
-	import="com.mkjcstock.service.roomallocation.RoomAllocationService"%>
-<%@page
-	import="com.mkjcstock.bean.general.sitesettings.block.BlockSettingsBean"%>
-<%@page
-	import="com.mkjcstock.service.general.sitesettings.block.BlockSettingsService"%>
-<%@page
-	import="com.mkjcstock.bean.general.stocksettings.departments.DepartmentSettingsBean"%>
-<%@page
-	import="com.mkjcstock.service.general.stocksettings.departments.DepartmentSettingsService"%>
-<%@page
-	import="com.mkjcstock.bean.general.academicyear.AcademicYearBean"%>
-<%@page
-	import="com.mkjcstock.service.general.academicyear.AcademicYearService"%>
+<%@page import="com.mkjcstock.service.roomallocation.RoomAllocationService"%>
+<%@page import="com.mkjcstock.bean.general.sitesettings.block.BlockSettingsBean"%>
+<%@page import="com.mkjcstock.service.general.sitesettings.block.BlockSettingsService"%>
+<%@page import="com.mkjcstock.bean.general.stocksettings.departments.DepartmentSettingsBean"%>
+<%@page import="com.mkjcstock.service.general.stocksettings.departments.DepartmentSettingsService"%>
+<%@page import="com.mkjcstock.bean.general.academicyear.AcademicYearBean"%>
+<%@page import="com.mkjcstock.service.general.academicyear.AcademicYearService"%>
 <%@page import="com.google.gson.Gson"%>
 <%@page import="java.util.List"%>
 <%@page import="java.util.HashMap"%>
 <%@page import="java.util.Iterator"%>
-
 <%@ page language="java" contentType="text/html; charset=ISO-8859-1"
 	pageEncoding="ISO-8859-1"%>
 <!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
@@ -129,13 +121,9 @@ table {
 }
 </style>
 </head>
-
 <body>
-	<%
-	if ((session.getAttribute("username")) != null) {
-	%>
-	<%
-	String user = (String) session.getAttribute("username");
+	<%if ((session.getAttribute("username")) != null) {%>
+	<%String user = (String) session.getAttribute("username");
 	/* out.println(user); */
 	String userName = null;
 	String sessionID = null;
@@ -147,11 +135,9 @@ table {
 			if (cookie.getName().equals("JSESSIONID"))
 		sessionID = cookie.getValue();
 		}
-	}
-	%>
+	}%>
 
-	<%
-	String datevalue = (String) (request.getAttribute("udatevalue") != null
+	<%String datevalue = (String) (request.getAttribute("udatevalue") != null
 			? request.getAttribute("udatevalue")
 			: request.getSession().getAttribute("default_datevalue"));
 	String ucusdetails = (String) (request.getAttribute("ucusdetails") != null
@@ -203,12 +189,9 @@ table {
 	if (getdelmessage != null) {
 		delmessage = getdelmessage;
 		session.removeAttribute("delmessage");
-	}
-	%>
+	}%>
 
-	<%
-	if (message != "") {
-	%>
+	<%	if (message != "") {	%>
 
 	<div class="alert alert-success" id="success-alert">
 		<button type="button" class="close" data-dismiss="alert">x</button>

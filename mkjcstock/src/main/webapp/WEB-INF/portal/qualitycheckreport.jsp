@@ -256,7 +256,7 @@ table {
 			<div class="card">
 				<div class="card-header">
 					<h3 class="card-title">
-						<b>View or Delete Quality Check</b>
+						<b>Quality Check - Report</b>
 					</h3>
 
 				</div>
@@ -381,11 +381,6 @@ table {
 	<div class="row">
 		<div class="col-12">
 			<div class="card card-default">
-				<div class="card-header">
-					<div class="card-title">
-						<b>Vendor Invoice's Details</b>
-					</div>
-				</div>
 				<div class="card-body">
 					<div class="row">
 						<div class="col-3">

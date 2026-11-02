@@ -3157,5 +3157,38 @@
     	<servlet-name>GenericItemSpecModelImageDelivery</servlet-name>
     	<url-pattern>/portal/GenericItemSpecModelImageDelivery</url-pattern>
   	</servlet-mapping>
+  	
+  	<servlet>
+    	<description></description>
+    	<display-name>RoomAllocationReportExcel</display-name>
+    	<servlet-name>RoomAllocationReportExcel</servlet-name>
+    	<servlet-class>com.mkjcstock.export.excel.roomallocation.RoomAllocationReportExcel</servlet-class>
+ 	</servlet>
+  	<servlet-mapping>
+    	<servlet-name>RoomAllocationReportExcel</servlet-name>
+    	<url-pattern>/portal/RoomAllocationReportExcel</url-pattern>
+  	</servlet-mapping>
+  	
+  	<servlet>
+    	<description></description>
+    	<display-name>RoomAllocationSerialNoReportExcel</display-name>
+    	<servlet-name>RoomAllocationSerialNoReportExcel</servlet-name>
+    	<servlet-class>com.mkjcstock.export.excel.roomallocation.RoomAllocationSerialNoReportExcel</servlet-class>
+ 	</servlet>
+  	<servlet-mapping>
+    	<servlet-name>RoomAllocationSerialNoReportExcel</servlet-name>
+    	<url-pattern>/portal/RoomAllocationSerialNoReportExcel</url-pattern>
+  	</servlet-mapping>
+  	 	
+  	<servlet>
+    	<description></description>
+    	<display-name>RoomAllocationSpecDetlsReportExcel</display-name>
+    	<servlet-name>RoomAllocationSpecDetlsReportExcel</servlet-name>
+    	<servlet-class>com.mkjcstock.export.excel.roomallocation.RoomAllocationSpecDetlsReportExcel</servlet-class>
+ 	</servlet>
+  	<servlet-mapping>
+    	<servlet-name>RoomAllocationSpecDetlsReportExcel</servlet-name>
+    	<url-pattern>/portal/RoomAllocationSpecDetlsReportExcel</url-pattern>
+  	</servlet-mapping>
   	 	
 </web-app>

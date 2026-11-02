@@ -640,7 +640,7 @@ rotate
 											class="nav-link"> <i class="far fa-circle nav-icon"></i>
 												<p>ALLOCATION</p>
 										</a></li>
-										<li class="nav-item" id="reportqc1"><a href="#"
+										<li class="nav-item" id="allotroomreport"><a href="#"
 											class="nav-link"> <i class="far fa-circle nav-icon"></i>
 												<p>REPORT</p>
 										</a></li>
@@ -658,7 +658,7 @@ rotate
 											class="nav-link"> <i class="far fa-circle nav-icon"></i>
 												<p>ALLOCATION</p>
 										</a></li>
-										<li class="nav-item" id="reportqc2"><a href="#"
+										<li class="nav-item" id="specallotroomreport"><a href="#"
 											class="nav-link"> <i class="far fa-circle nav-icon"></i>
 												<p>REPORT</p>
 										</a></li>
@@ -709,11 +709,8 @@ rotate
 								<li class="nav-item"><a href="#" class="nav-link"
 									style="background: #557a95; font-weight: bold; color: #F5F5F5;">
 										<i class="fas fa-hand-holding-usd nav-icon"></i>
-										<p>
-											Map Manager <i class="nav-icon fas fa-angle-left right"></i>
-										</p>
-								</a>
-
+										<p>Map Manager <i class="nav-icon fas fa-angle-left right"></i>
+										</p></a>
 									<ul class="nav nav-treeview">
 										<li class="nav-item" id="roomlayout"><a href="#"
 											class="nav-link"> <i class="far fa-circle nav-icon"></i>

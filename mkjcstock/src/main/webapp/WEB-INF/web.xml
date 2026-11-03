@@ -3190,5 +3190,16 @@
     	<servlet-name>RoomAllocationSpecDetlsReportExcel</servlet-name>
     	<url-pattern>/portal/RoomAllocationSpecDetlsReportExcel</url-pattern>
   	</servlet-mapping>
+  	
+  	<servlet>
+    	<description></description>
+    	<display-name>RoomAllocationSpecSerialNoDetlsReportExcel</display-name>
+    	<servlet-name>RoomAllocationSpecSerialNoDetlsReportExcel</servlet-name>
+    	<servlet-class>com.mkjcstock.export.excel.roomallocation.RoomAllocationSpecSerialNoDetlsReportExcel</servlet-class>
+ 	</servlet>
+  	<servlet-mapping>
+    	<servlet-name>RoomAllocationSpecSerialNoDetlsReportExcel</servlet-name>
+    	<url-pattern>/portal/RoomAllocationSpecSerialNoDetlsReportExcel</url-pattern>
+  	</servlet-mapping>
   	 	
 </web-app>

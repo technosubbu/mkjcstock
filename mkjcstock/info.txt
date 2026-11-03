@@ -286,12 +286,12 @@ foreign key(romid) references room(romid),foreign key(itspecinvid) references it
 foreign key(invpropsnid) references invitemspecserialnos(invpropsnid));
 
 create table roomshifting(rsftid int(8)primary key auto_increment not null,acadid int(3), depid int(3),
-qureid int(3),genitemid int(8),invid bigint(10),grialid int(8),fromromid int(3),torommid int(3),datevalue date, 
-description varchar(500),status varchar(30),createdat datetime,foreign key(acadid) references academicyear(acadid), 
-foreign key(depid) references departmenttype(depid),foreign key(qureid) references quotationregister(qureid),
-foreign key(genitemid) references genericitem(genitemid),foreign key(invid) references invoicedetails(invid),
-foreign key(fromromid) references room(romid),foreign key(torommid) references room(romid),
-foreign key(grialid) references itemroomallocation(grialid)); 
+qureid int(3),genitemid int(8),invid bigint(10),grialid int(8),fromromid int(3),toromid int(3),datevalue date,
+filename varchar(300),description varchar(500),status varchar(30),createdat datetime,
+foreign key(acadid) references academicyear(acadid),foreign key(depid) references departmenttype(depid),
+foreign key(qureid) references quotationregister(qureid),foreign key(genitemid) references genericitem(genitemid),
+foreign key(invid) references invoicedetails(invid), foreign key(fromromid) references room(romid),
+foreign key(toromid) references room(romid),foreign key(grialid) references itemroomallocation(grialid)); 
 
 //
 Bus transport

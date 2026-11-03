@@ -25090,68 +25090,341 @@ $(document)
 		form.submit();
 	});
 
-	
-	
-		$(document).ready(function() {
-			$(document).off("click", "#specallotroomreport").on("click", "#specallotroomreport", function(e) {
-				e.preventDefault();
-				$.ajax({
-					url: "portal/JSPFileHandler",
-					type: "GET",
-					data: { page: "roomallocationcustomitemreport" },
-					success: function(result) {
-						$(".content-wrapper").html(result);
-					},
-					error: function(xhr, status, error) {
-						console.error("Error loading page:", status, error, xhr.responseText);
-						alert("Error loading page.");
-					}
-				});
-			});
+$(document).ready(function() {
+	$(document).off("click", "#specallotroomreport").on("click", "#specallotroomreport", function(e) {
+		e.preventDefault();
+		$.ajax({
+			url: "portal/JSPFileHandler",
+			type: "GET",
+			data: { page: "roomallocationcustomitemreport" },
+			success: function(result) {
+				$(".content-wrapper").html(result);
+			},
+			error: function(xhr, status, error) {
+				console.error("Error loading page:", status, error, xhr.responseText);
+				alert("Error loading page.");
+			}
 		});
-		
+	});
+});
+
+$(document)
+	.off('click', '#downAcaYearExcelromalotspecdtls')
+	.on('click', '#downAcaYearExcelromalotspecdtls', function(e) {
+		e.preventDefault();
+		let acadid = $('#pracayr').val();
+		// Null / Empty validation
+		if (acadid == null || acadid.trim() === "") {
+			alert("Please select Academic Year");
+			$('#pracayr').addClass('green-border');
+			return false;
+		}
+		$('#pracayr').removeClass('green-border');
+		/*if (depid == null || depid.trim() === "") {
+			alert("Please select Department");
+			return false;
+		}
+		if (qureid == null || qureid.trim() === "") {
+			alert("Please select Quotation Number");
+			return false;
+		}*/
+		let form = $('<form>', {
+			method: 'GET',
+			action: contextPath + '/portal/RoomAllocationSpecDetlsReportExcel'
+		});
+		form.append($('<input>', {
+			type: 'hidden',
+			name: 'acadid',
+			value: acadid
+		}));
+		/*form.append($('<input>', {
+			type: 'hidden',
+			name: 'depid',
+			value: depid
+		}));
+		form.append($('<input>', {
+			type: 'hidden',
+			name: 'qureid',
+			value: qureid
+		}));*/
+		$('body').append(form);
+		form.submit();
+	});
+
+$(document)
+	.off('click', '#downdepwiseexclromalotspecitmspecdls')
+	.on('click', '#downdepwiseexclromalotspecitmspecdls', function(e) {
+		e.preventDefault();
+		let acadid = $('#pracayr').val();
+		let depid = $('#prltgetdept').val();
+		// Null / Empty validation
+		if (acadid == null || acadid.trim() === "") {
+			alert("Please select appropriate Academic Year");
+			$('#pracayr').addClass('green-border');
+			return false;
+		}
+		if (depid == null || depid.trim() === "") {
+			alert("Please select appropriate Department");
+			$('#pracayr').removeClass('green-border');
+			$('#prltgetdept').addClass('green-border');
+			return false;
+		}
+		$('#pracayr').removeClass('green-border');
+		$('#prltgetdept').removeClass('green-border');
+		let form = $('<form>', {
+			method: 'GET',
+			action: contextPath + '/portal/RoomAllocationSpecDetlsReportExcel'
+		});
+		form.append($('<input>', {
+			type: 'hidden',
+			name: 'acadid',
+			value: acadid
+		}));
+		form.append($('<input>', {
+			type: 'hidden',
+			name: 'depid',
+			value: depid
+		}));
+		/*form.append($('<input>', {
+			type: 'hidden',
+			name: 'qureid',
+			value: qureid
+		}));*/
+		$('body').append(form);
+		form.submit();
+	});
+
+$(document)
+	.off('click', '#downqutenowiexclromalotspecdls')
+	.on('click', '#downqutenowiexclromalotspecdls', function(e) {
+		e.preventDefault();
+		let acadid = $('#pracayr').val();
+		let depid = $('#prltgetdept').val();
+		let qureid = $('#pllqouteno').val();
+		// Null / Empty validation
+		if (acadid == null || acadid.trim() === "") {
+			alert("Please select appropriate Academic Year");
+			$('#pracayr').addClass('green-border');
+			return false;
+		}
+		if (depid == null || depid.trim() === "") {
+			alert("Please select appropriate Department");
+			$('#pracayr').removeClass('green-border');
+			$('#prltgetdept').addClass('green-border');
+			return false;
+		}
+		if (qureid == null || qureid.trim() === "") {
+			alert("Please select appropriate Department");
+			$('#pracayr').removeClass('green-border');
+			$('#prltgetdept').removeClass('green-border');
+			$('#pllqouteno').addClass('green-border');
+			return false;
+		}
+		$('#pracayr').removeClass('green-border');
+		$('#prltgetdept').removeClass('green-border');
+		$('#pllqouteno').removeClass('green-border');
+		let form = $('<form>', {
+			method: 'GET',
+			action: contextPath + '/portal/RoomAllocationSpecDetlsReportExcel'
+		});
+		form.append($('<input>', {
+			type: 'hidden',
+			name: 'acadid',
+			value: acadid
+		}));
+		form.append($('<input>', {
+			type: 'hidden',
+			name: 'depid',
+			value: depid
+		}));
+		form.append($('<input>', {
+			type: 'hidden',
+			name: 'qureid',
+			value: qureid
+		}));
+		$('body').append(form);
+		form.submit();
+	});
+
+$(document)
+	.off('click', '#downallvdrexclspecitmromallotdls')
+	.on('click', '#downallvdrexclspecitmromallotdls', function(e) {
+		e.preventDefault();
+		let vdrid = $('#prllvendorlist').val();
+		let acadid = $('#pracayr').val();
+		let depid = $('#prltgetdept').val();
+		let qureid = $('#pllqouteno').val();
+		if (vdrid == null || vdrid.trim() === "") {
+			alert("Please select appropriate Vendor");
+			$('#prllvendorlist').addClass('green-border');
+			return false;
+		}
+		$('#prllvendorlist').removeClass('green-border');
+		let form = $('<form>', {
+			method: 'GET',
+			action: contextPath + '/portal/RoomAllocationSpecDetlsReportExcel'
+		});
+		form.append($('<input>', {
+			type: 'hidden',
+			name: 'acadid',
+			value: acadid
+		}));
+		form.append($('<input>', {
+			type: 'hidden',
+			name: 'depid',
+			value: depid
+		}));
+		form.append($('<input>', {
+			type: 'hidden',
+			name: 'qureid',
+			value: qureid
+		}));
+		form.append($('<input>', {
+			type: 'hidden',
+			name: 'vdrid',
+			value: vdrid
+		}));
+		$('body').append(form);
+		form.submit();
+	});
+
+$(document)
+	.off('click', '#downAcaYearExcelspecromalotsralnodtls')
+	.on('click', '#downAcaYearExcelspecromalotsralnodtls', function(e) {
+		e.preventDefault();
+		let acadid = $('#pracayr').val();
+		// Null / Empty validation
+		if (acadid == null || acadid.trim() === "") {
+			alert("Please select Academic Year");
+			$('#pracayr').addClass('green-border');
+			return false;
+		}
+		$('#pracayr').removeClass('green-border');
+		/*if (depid == null || depid.trim() === "") {
+			alert("Please select Department");
+			return false;
+		}
+		if (qureid == null || qureid.trim() === "") {
+			alert("Please select Quotation Number");
+			return false;
+		}*/
+		let form = $('<form>', {
+			method: 'GET',
+			action: contextPath + '/portal/RoomAllocationSpecSerialNoDetlsReportExcel'
+		});
+		form.append($('<input>', {
+			type: 'hidden',
+			name: 'acadid',
+			value: acadid
+		}));
+		/*form.append($('<input>', {
+			type: 'hidden',
+			name: 'depid',
+			value: depid
+		}));
+		form.append($('<input>', {
+			type: 'hidden',
+			name: 'qureid',
+			value: qureid
+		}));*/
+		$('body').append(form);
+		form.submit();
+	});
+
+	$(document)
+		.off('click', '#downdepwiseexclspecromallotserialnodls')
+		.on('click', '#downdepwiseexclspecromallotserialnodls', function(e) {
+			e.preventDefault();
+			let acadid = $('#pracayr').val();
+			let depid = $('#prltgetdept').val();
+			// Null / Empty validation
+			if (acadid == null || acadid.trim() === "") {
+				alert("Please select appropriate Academic Year");
+				$('#pracayr').addClass('green-border');
+				return false;
+			}
+			if (depid == null || depid.trim() === "") {
+				alert("Please select appropriate Department");
+				$('#pracayr').removeClass('green-border');
+				$('#prltgetdept').addClass('green-border');
+				return false;
+			}
+			$('#pracayr').removeClass('green-border');
+			$('#prltgetdept').removeClass('green-border');
+			let form = $('<form>', {
+				method: 'GET',
+				action: contextPath + '/portal/RoomAllocationSpecSerialNoDetlsReportExcel'
+			});
+			form.append($('<input>', {
+				type: 'hidden',
+				name: 'acadid',
+				value: acadid
+			}));
+			form.append($('<input>', {
+				type: 'hidden',
+				name: 'depid',
+				value: depid
+			}));
+			/*form.append($('<input>', {
+				type: 'hidden',
+				name: 'qureid',
+				value: qureid
+			}));*/
+			$('body').append(form);
+			form.submit();
+		});
+	
 		$(document)
-				.off('click', '#downAcaYearExcelromalotspecdtls')
-				.on('click', '#downAcaYearExcelromalotspecdtls', function(e) {
-					e.preventDefault();
-					let acadid = $('#pracayr').val();
-					// Null / Empty validation
-					if (acadid == null || acadid.trim() === "") {
-						alert("Please select Academic Year");
-						$('#pracayr').addClass('green-border');
-						return false;
-					}
+			.off('click', '#downqutenowispecexclromalotsrlnodls')
+			.on('click', '#downqutenowispecexclromalotsrlnodls', function(e) {
+				e.preventDefault();
+				let acadid = $('#pracayr').val();
+				let depid = $('#prltgetdept').val();
+				let qureid = $('#pllqouteno').val();
+				// Null / Empty validation
+				if (acadid == null || acadid.trim() === "") {
+					alert("Please select appropriate Academic Year");
+					$('#pracayr').addClass('green-border');
+					return false;
+				}
+				if (depid == null || depid.trim() === "") {
+					alert("Please select appropriate Department");
 					$('#pracayr').removeClass('green-border');
-					/*if (depid == null || depid.trim() === "") {
-						alert("Please select Department");
-						return false;
-					}
-					if (qureid == null || qureid.trim() === "") {
-						alert("Please select Quotation Number");
-						return false;
-					}*/
-					let form = $('<form>', {
-						method: 'GET',
-						action: contextPath + '/portal/RoomAllocationSpecDetlsReportExcel'
-					});
-					form.append($('<input>', {
-						type: 'hidden',
-						name: 'acadid',
-						value: acadid
-					}));
-					/*form.append($('<input>', {
-						type: 'hidden',
-						name: 'depid',
-						value: depid
-					}));
-					form.append($('<input>', {
-						type: 'hidden',
-						name: 'qureid',
-						value: qureid
-					}));*/
-					$('body').append(form);
-					form.submit();
+					$('#prltgetdept').addClass('green-border');
+					return false;
+				}
+				if (qureid == null || qureid.trim() === "") {
+					alert("Please select appropriate Department");
+					$('#pracayr').removeClass('green-border');
+					$('#prltgetdept').removeClass('green-border');
+					$('#pllqouteno').addClass('green-border');
+					return false;
+				}
+				$('#pracayr').removeClass('green-border');
+				$('#prltgetdept').removeClass('green-border');
+				$('#pllqouteno').removeClass('green-border');
+				let form = $('<form>', {
+					method: 'GET',
+					action: contextPath + '/portal/RoomAllocationSpecSerialNoDetlsReportExcel'
 				});
+				form.append($('<input>', {
+					type: 'hidden',
+					name: 'acadid',
+					value: acadid
+				}));
+				form.append($('<input>', {
+					type: 'hidden',
+					name: 'depid',
+					value: depid
+				}));
+				form.append($('<input>', {
+					type: 'hidden',
+					name: 'qureid',
+					value: qureid
+				}));
+				$('body').append(form);
+				form.submit();
+			});
 		
 $(document).ready(function() {
 	$(document).off("click", "#villageortown").on("click", "#villageortown", function(e) {

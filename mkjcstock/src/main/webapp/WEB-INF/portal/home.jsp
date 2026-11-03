@@ -530,9 +530,11 @@ rotate
 									style="background: #1e3934; border: 1px solid #fff; border-radius: 6px;">
 									<a href="#" class="nav-link"> <i
 										class="far fa-circle nav-icon"></i>
-										<p>REQUESTED</p> <%-- <span title="Sumitted Quotaiton Count" class="badge rounded-pill bg-primary fs-6"  style="font-size: 14px;">
-  								<%=submittedCount %>
-  								</span> --%> <span title="Requested Quotaiton Count"
+										<p>REQUESTED</p> 
+						<%-- <span title="Sumitted Quotaiton Count" class="badge rounded-pill bg-primary fs-6"  style="font-size: 14px;">
+  							<%=submittedCount %>
+  							</span> --%> 
+  							<span title="Requested Quotaiton Count"
 										class="badge rounded-pill bg-info fs-6"
 										style="font-size: 14px;"> <%=requestedCount%>
 									</span> <span title="Approved Quotaiton Count"

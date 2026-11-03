@@ -1,15 +1,22 @@
 package com.mkjcstock.export.excel.roomallocation;
 
+import java.io.File;
 import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.Date;
 import java.util.List;
 import org.apache.poi.ss.usermodel.BorderStyle;
 import org.apache.poi.ss.usermodel.Cell;
 import org.apache.poi.ss.usermodel.CellStyle;
+import org.apache.poi.ss.usermodel.ClientAnchor;
 import org.apache.poi.ss.usermodel.CreationHelper;
+import org.apache.poi.ss.usermodel.Drawing;
 import org.apache.poi.ss.usermodel.FillPatternType;
 import org.apache.poi.ss.usermodel.HorizontalAlignment;
 import org.apache.poi.ss.usermodel.IndexedColors;
+import org.apache.poi.ss.usermodel.Workbook;
 import org.apache.poi.ss.util.CellRangeAddress;
 import org.apache.poi.xssf.usermodel.XSSFCell;
 import org.apache.poi.xssf.usermodel.XSSFCellStyle;
@@ -141,19 +148,24 @@ public class RoomAllocationSerialNoReportExcel extends HttpServlet {
             headerRow.createCell(4).setCellValue("Block Name");
             headerRow.createCell(5).setCellValue("Floor Number");
             headerRow.createCell(6).setCellValue("Room Number (Room Purpose)");
-            headerRow.createCell(7).setCellValue("Generic Item");
-            headerRow.createCell(8).setCellValue("Properties");
-            headerRow.createCell(9).setCellValue("Item Code");
-            headerRow.createCell(10).setCellValue("Model Item Code");
-            headerRow.createCell(11).setCellValue("Vendor Name");
-            headerRow.createCell(12).setCellValue("Invoice Date");
-            headerRow.createCell(13).setCellValue("MKJC Invoice Number");
-            headerRow.createCell(14).setCellValue("Vendor Invoice Number");
-            headerRow.createCell(15).setCellValue("Serial Number");
-            headerRow.createCell(16).setCellValue("Allotted by");
-            headerRow.createCell(17).setCellValue("Created At");
             
-            for (int c = 1; c <= 17; c++) {
+            headerRow.createCell(7).setCellValue("Photo");
+            headerRow.getCell(7).setCellStyle(headerStyle);
+            sheet.setColumnWidth(7, 18 * 256);
+            
+            headerRow.createCell(8).setCellValue("Generic Item");
+            headerRow.createCell(9).setCellValue("Properties");
+            headerRow.createCell(10).setCellValue("Item Code");
+            headerRow.createCell(11).setCellValue("Model Item Code");
+            headerRow.createCell(12).setCellValue("Vendor Name");
+            headerRow.createCell(13).setCellValue("Invoice Date");
+            headerRow.createCell(14).setCellValue("MKJC Invoice Number");
+            headerRow.createCell(15).setCellValue("Vendor Invoice Number");
+            headerRow.createCell(16).setCellValue("Serial Number");
+            headerRow.createCell(17).setCellValue("Allotted by");
+            headerRow.createCell(18).setCellValue("Created At");
+            
+            for (int c = 1; c <= 18; c++) {
                 headerRow.getCell(c).setCellStyle(headerStyle);
             }
             // ===== Service Call =====
@@ -165,6 +177,7 @@ public class RoomAllocationSerialNoReportExcel extends HttpServlet {
                 throw new IOException("DB Error: " + e.getMessage(), e);
             }
             int slNo = 1;
+            Drawing<?> drawing = sheet.createDrawingPatriarch();
             for (RoomAllocationBean bean : list) {
                 XSSFRow row = sheet.createRow(rowNum++);
                 XSSFCell cell1 = row.createCell(1);
@@ -191,49 +204,73 @@ public class RoomAllocationSerialNoReportExcel extends HttpServlet {
                 cell6.setCellValue(bean.getRoomnumber()+"("+bean.getRoompurpose()+")");
                 cell6.setCellStyle(normalStyle);
                 
-                XSSFCell cell7 = row.createCell(7);
-                cell7.setCellValue(bean.getGenericitemname());
-                cell7.setCellStyle(normalStyle);
-                
+                //photo starts here 
+                row.setHeightInPoints(60);
+                String specfilename = bean.getFilename(); // Use the actual getter name in your bean
+                if (specfilename != null && !specfilename.isBlank()
+                        && !specfilename.contains("..")
+                        && !specfilename.contains("/")
+                        && !specfilename.contains("\\")) {
+                    Path imagePath = Paths.get(
+                            File.separator, "opt", "stockerp", "genitemmodelimg", specfilename);
+                    if (Files.isRegularFile(imagePath)) {
+                        byte[] imageBytes = Files.readAllBytes(imagePath);
+                        int pictureType = specfilename.toLowerCase().endsWith(".png")
+                                ? Workbook.PICTURE_TYPE_PNG
+                                : Workbook.PICTURE_TYPE_JPEG;
+                        int pictureIndex = workbook.addPicture(imageBytes, pictureType);
+                        ClientAnchor anchor = workbook.getCreationHelper().createClientAnchor();
+                        anchor.setCol1(7);
+                        anchor.setCol2(8);
+                        anchor.setRow1(row.getRowNum());
+                        anchor.setRow2(row.getRowNum() + 1);
+                        drawing.createPicture(anchor, pictureIndex);
+                    }
+                }
+                //photo ends here
                 XSSFCell cell8 = row.createCell(8);
-                cell8.setCellValue(bean.getItemproperties());
+                cell8.setCellValue(bean.getGenericitemname());
                 cell8.setCellStyle(normalStyle);
                 
                 XSSFCell cell9 = row.createCell(9);
-                cell9.setCellValue(bean.getGenitemcode());
+                cell9.setCellValue(bean.getItemproperties());
                 cell9.setCellStyle(normalStyle);
-                                
+                
                 XSSFCell cell10 = row.createCell(10);
-                cell10.setCellValue(bean.getGenitemmodelcode());
+                cell10.setCellValue(bean.getGenitemcode());
                 cell10.setCellStyle(normalStyle);
                                 
                 XSSFCell cell11 = row.createCell(11);
-                cell11.setCellValue(bean.getBusinessname());
+                cell11.setCellValue(bean.getGenitemmodelcode());
                 cell11.setCellStyle(normalStyle);
-                
+                                
                 XSSFCell cell12 = row.createCell(12);
-                cell12.setCellValue(bean.getInvoicedate());
+                cell12.setCellValue(bean.getBusinessname());
                 cell12.setCellStyle(normalStyle);
                 
                 XSSFCell cell13 = row.createCell(13);
-                cell13.setCellValue(bean.getInstituteinvoicenumber());
+                cell13.setCellValue(bean.getInvoicedate());
                 cell13.setCellStyle(normalStyle);
                 
                 XSSFCell cell14 = row.createCell(14);
-                cell14.setCellValue(bean.getVendorinvoicenumber());
+                cell14.setCellValue(bean.getInstituteinvoicenumber());
                 cell14.setCellStyle(normalStyle);
                 
                 XSSFCell cell15 = row.createCell(15);
-                cell15.setCellValue(bean.getSerialno());
+                cell15.setCellValue(bean.getVendorinvoicenumber());
                 cell15.setCellStyle(normalStyle);
                 
-                XSSFCell cell20 = row.createCell(16);
-                cell20.setCellValue(bean.getUsername());
-                cell20.setCellStyle(normalStyle);
+                XSSFCell cell16 = row.createCell(16);
+                cell16.setCellValue(bean.getSerialno());
+                cell16.setCellStyle(normalStyle);
                 
-                XSSFCell cell21 = row.createCell(17);
-                cell21.setCellValue(bean.getCreatedat());
-                cell21.setCellStyle(normalStyle);
+                XSSFCell cell17 = row.createCell(17);
+                cell17.setCellValue(bean.getUsername());
+                cell17.setCellStyle(normalStyle);
+                
+                XSSFCell cell18 = row.createCell(18);
+                cell18.setCellValue(bean.getCreatedat());
+                cell18.setCellStyle(normalStyle);
             }
             // Freeze header
             sheet.createFreezePane(1, 7);

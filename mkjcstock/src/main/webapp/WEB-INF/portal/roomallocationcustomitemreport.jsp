@@ -450,13 +450,13 @@ table {
 						</div>
 						<div class="col-3">
 							<button type="button" class="btn btn-light"
-								id="downdepwiseexclqcspecdls">
+								id="downdepwiseexclromalotspecitmspecdls">
 								<i class="fas fa-file-excel"></i>&nbsp;Department wise
 							</button>
 						</div>
 						<div class="col-3">
 							<button type="button" class="btn btn-light"
-								id="downqutenowiexclqcspecdls">
+								id="downqutenowiexclromalotspecdls">
 								<i class="fas fa-file-excel"></i>&nbsp;Quotation No wise
 							</button>
 						</div>
@@ -464,10 +464,42 @@ table {
 							<div class="btn-group" role="group"
 								aria-label="Vendor wise Reports">
 								<button type="button" class="btn btn-light"
-									id="downallvdrexclspecqcdls">
+									id="downallvdrexclspecitmromallotdls">
 									<i class="fas fa-file-excel"></i>&nbsp;Vendor wise Report
 								</button>
 							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	
+	<div class="row">
+		<div class="col-12">
+			<div class="card card-default">
+				<div class="card-header">
+					<b>Details of Custom Building - Item with Serial No</b>
+				</div>
+				<div class="card-body">
+					<div class="row">
+						<div class="col-3">
+							<button type="button" class="btn btn-light"
+								id="downAcaYearExcelspecromalotsralnodtls">
+								<i class="fas fa-file-excel"></i>&nbsp; Academic Year wise
+							</button>
+						</div>
+						<div class="col-3">
+							<button type="button" class="btn btn-light"
+								id="downdepwiseexclspecromallotserialnodls">
+								<i class="fas fa-file-excel"></i>&nbsp;Department wise
+							</button>
+						</div>
+						<div class="col-3">
+							<button type="button" class="btn btn-light"
+								id="downqutenowispecexclromalotsrlnodls">
+								<i class="fas fa-file-excel"></i>&nbsp;Quotation No wise
+							</button>
 						</div>
 					</div>
 				</div>

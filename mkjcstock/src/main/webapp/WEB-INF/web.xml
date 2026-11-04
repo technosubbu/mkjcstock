@@ -2886,7 +2886,6 @@
     	<servlet-name>GetGenItemQualityCheckSpecSiNoDetails</servlet-name>
     	<url-pattern>/portal/GetGenItemQualityCheckSpecSiNoDetails</url-pattern>
   	</servlet-mapping>
-  	  	
   	<servlet>
     	<description></description>
     	<display-name>QualityControlReportExcel</display-name>
@@ -2897,8 +2896,7 @@
     	<servlet-name>QualityControlReportExcel</servlet-name>
     	<url-pattern>/portal/QualityControlReportExcel</url-pattern>
   	</servlet-mapping>
-    	
-  	<servlet>
+    <servlet>
     	<description></description>
     	<display-name>QualityControlSerialNoReportExcel</display-name>
     	<servlet-name>QualityControlSerialNoReportExcel</servlet-name>
@@ -2908,7 +2906,6 @@
     	<servlet-name>QualityControlSerialNoReportExcel</servlet-name>
     	<url-pattern>/portal/QualityControlSerialNoReportExcel</url-pattern>
   	</servlet-mapping>
-  	
   	<servlet>
     	<description></description>
     	<display-name>QualityControlSpecificationReportExcel</display-name>
@@ -2919,7 +2916,6 @@
     	<servlet-name>QualityControlSpecificationReportExcel</servlet-name>
     	<url-pattern>/portal/QualityControlSpecificationReportExcel</url-pattern>
   	</servlet-mapping>
-  	
   	<servlet>
     	<description></description>
     	<display-name>AddGenItemQCAttachUpload</display-name>
@@ -2930,7 +2926,6 @@
     	<servlet-name>AddGenItemQCAttachUpload</servlet-name>
     	<url-pattern>/portal/AddGenItemQCAttachUpload</url-pattern>
   	</servlet-mapping>
-  	
   	<servlet>
     	<description></description>
     	<display-name>AddGenItemQCSpecAttachUpload</display-name>
@@ -2941,8 +2936,7 @@
     	<servlet-name>AddGenItemQCSpecAttachUpload</servlet-name>
     	<url-pattern>/portal/AddGenItemQCSpecAttachUpload</url-pattern>
   	</servlet-mapping>
-    	
-  	<servlet>
+   	<servlet>
     	<description></description>
     	<display-name>AddGenItemQCSrlNoAttachUpload</display-name>
     	<servlet-name>AddGenItemQCSrlNoAttachUpload</servlet-name>
@@ -2952,7 +2946,6 @@
     	<servlet-name>AddGenItemQCSrlNoAttachUpload</servlet-name>
     	<url-pattern>/portal/AddGenItemQCSrlNoAttachUpload</url-pattern>
   	</servlet-mapping>
-  	
   	<servlet>
     	<description></description>
     	<display-name>UpdateGenItemQCAttachUpload</display-name>
@@ -2963,7 +2956,6 @@
     	<servlet-name>UpdateGenItemQCAttachUpload</servlet-name>
     	<url-pattern>/portal/UpdateGenItemQCAttachUpload</url-pattern>
   	</servlet-mapping>
-  	
   	<servlet>
     	<description></description>
     	<display-name>UpdateGenItemQCSrlNoAttachUpload</display-name>
@@ -3168,7 +3160,6 @@
     	<servlet-name>RoomAllocationReportExcel</servlet-name>
     	<url-pattern>/portal/RoomAllocationReportExcel</url-pattern>
   	</servlet-mapping>
-  	
   	<servlet>
     	<description></description>
     	<display-name>RoomAllocationSerialNoReportExcel</display-name>
@@ -3179,7 +3170,6 @@
     	<servlet-name>RoomAllocationSerialNoReportExcel</servlet-name>
     	<url-pattern>/portal/RoomAllocationSerialNoReportExcel</url-pattern>
   	</servlet-mapping>
-  	 	
   	<servlet>
     	<description></description>
     	<display-name>RoomAllocationSpecDetlsReportExcel</display-name>
@@ -3190,7 +3180,6 @@
     	<servlet-name>RoomAllocationSpecDetlsReportExcel</servlet-name>
     	<url-pattern>/portal/RoomAllocationSpecDetlsReportExcel</url-pattern>
   	</servlet-mapping>
-  	
   	<servlet>
     	<description></description>
     	<display-name>RoomAllocationSpecSerialNoDetlsReportExcel</display-name>
@@ -3201,5 +3190,14 @@
     	<servlet-name>RoomAllocationSpecSerialNoDetlsReportExcel</servlet-name>
     	<url-pattern>/portal/RoomAllocationSpecSerialNoDetlsReportExcel</url-pattern>
   	</servlet-mapping>
-  	 	
+  	<servlet>
+    	<description></description>
+    	<display-name>GetItemDetailsRoomAllotted</display-name>
+    	<servlet-name>GetItemDetailsRoomAllotted</servlet-name>
+    	<servlet-class>com.mkjcstock.controller.roomshifting.GetItemDetailsRoomAllotted</servlet-class>
+ 	</servlet>
+  	<servlet-mapping>
+    	<servlet-name>GetItemDetailsRoomAllotted</servlet-name>
+    	<url-pattern>/portal/GetItemDetailsRoomAllotted</url-pattern>
+  	</servlet-mapping>
 </web-app>

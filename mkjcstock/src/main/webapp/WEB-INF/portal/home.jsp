@@ -116,25 +116,37 @@ keyframes lds-dual-ring { 0% {
 100
 
 
+
+
 %
 {
 transform
 
 
+
+
 :
 
 
+
+
 rotate
+
+
 (
+
+
 
 
 360deg
 
 
+
+
 )
+
+
 ;
-
-
 }
 }
 
@@ -194,25 +206,37 @@ keyframes spin-kf { 0% {
 100
 
 
+
+
 %
 {
 transform
 
 
+
+
 :
 
 
+
+
 rotate
+
+
 (
+
+
 
 
 360deg
 
 
+
+
 )
+
+
 ;
-
-
 }
 }
 </style>
@@ -530,11 +554,9 @@ rotate
 									style="background: #1e3934; border: 1px solid #fff; border-radius: 6px;">
 									<a href="#" class="nav-link"> <i
 										class="far fa-circle nav-icon"></i>
-										<p>REQUESTED</p> 
-						<%-- <span title="Sumitted Quotaiton Count" class="badge rounded-pill bg-primary fs-6"  style="font-size: 14px;">
+										<p>REQUESTED</p> <%-- <span title="Sumitted Quotaiton Count" class="badge rounded-pill bg-primary fs-6"  style="font-size: 14px;">
   							<%=submittedCount %>
-  							</span> --%> 
-  							<span title="Requested Quotaiton Count"
+  							</span> --%> <span title="Requested Quotaiton Count"
 										class="badge rounded-pill bg-info fs-6"
 										style="font-size: 14px;"> <%=requestedCount%>
 									</span> <span title="Approved Quotaiton Count"
@@ -602,12 +624,13 @@ rotate
 									</ul></li>
 							</ul></li>
 
-						<li class="nav-item">
-								<a href="#" class="nav-link"
-									style="background: #1e3934; font-weight: bold; color: white;">
-									<i class="fas fa-tachometer-alt nav-icon"></i>
-									<p> QUALITY CHECK <i class="right fas fa-angle-left"></i> </p>
-								</a>
+						<li class="nav-item"><a href="#" class="nav-link"
+							style="background: #1e3934; font-weight: bold; color: white;">
+								<i class="fas fa-tachometer-alt nav-icon"></i>
+								<p>
+									QUALITY CHECK <i class="right fas fa-angle-left"></i>
+								</p>
+						</a>
 							<ul class="nav nav-treeview">
 								<li class="nav-item" id="applyqc"><a href="#"
 									class="nav-link"> <i class="far fa-circle nav-icon"></i>
@@ -650,10 +673,11 @@ rotate
 							</ul>
 
 							<ul class="nav nav-treeview">
-								<li class="nav-item">
-								<a href="#" class="nav-link"> 
-								<i class="fas fa-hand-holding-usd nav-icon"></i>
-								<p>CUSTOM BUILD ITEM<i class="nav-icon fas fa-angle-left right"></i></p>
+								<li class="nav-item"><a href="#" class="nav-link"> <i
+										class="fas fa-hand-holding-usd nav-icon"></i>
+										<p>
+											CUSTOM BUILD ITEM<i class="nav-icon fas fa-angle-left right"></i>
+										</p>
 								</a>
 									<ul class="nav nav-treeview">
 										<li class="nav-item" id="specalotitemtoroom"><a href="#"
@@ -665,8 +689,28 @@ rotate
 												<p>REPORT</p>
 										</a></li>
 									</ul>
-							</ul>
-							</li>
+							</ul></li>
+
+							<li class="nav-item">
+								<a href="#" class="nav-link"
+								style="background: #1e3934; font-weight: bold; color: white;">
+								<i class="fas fa-tachometer-alt nav-icon"></i>
+								<p>ROOM SHIFTING <i class="right fas fa-angle-left"></i></p>
+								</a>
+							<ul class="nav nav-treeview">
+								<li class="nav-item" id="roomshift"><a href="#"
+									class="nav-link"> <i class="far fa-circle nav-icon"></i>
+										<p>ITEM ROOM SHIFTING</p></a></li>
+								<li class="nav-item" id="appviewrdelqc"><a href="#"
+									class="nav-link"> <i class="far fa-circle nav-icon"></i>
+										<p>UPLOAD, MODIFY, DELETE</p>
+								</a></li>
+								<li class="nav-item" id="reportqc"><a href="#"
+									class="nav-link"> <i class="far fa-circle nav-icon"></i>
+										<p>REPORT</p>
+								</a></li>
+							</ul></li>
+
 
 						<li class="nav-item"><a href="#" class="nav-link"
 							style="background: #1e3934; font-weight: bold; color: white;">
@@ -689,13 +733,11 @@ rotate
 										<li class="nav-item" id="scheduletype"><a href="#"
 											class="nav-link"> <i class="far fa-circle nav-icon"></i>
 												<p>Schedule Type</p>
-										</a>
-										</li>
+										</a></li>
 										<li class="nav-item" id="scheduleevents"><a href="#"
 											class="nav-link"> <i class="far fa-circle nav-icon"></i>
 												<p>Schedule Events</p>
-										</a>
-										</li>
+										</a></li>
 									</ul></li>
 							</ul></li>
 
@@ -711,8 +753,10 @@ rotate
 								<li class="nav-item"><a href="#" class="nav-link"
 									style="background: #557a95; font-weight: bold; color: #F5F5F5;">
 										<i class="fas fa-hand-holding-usd nav-icon"></i>
-										<p>Map Manager <i class="nav-icon fas fa-angle-left right"></i>
-										</p></a>
+										<p>
+											Map Manager <i class="nav-icon fas fa-angle-left right"></i>
+										</p>
+								</a>
 									<ul class="nav nav-treeview">
 										<li class="nav-item" id="roomlayout"><a href="#"
 											class="nav-link"> <i class="far fa-circle nav-icon"></i>
@@ -812,7 +856,9 @@ rotate
 		src="<%=request.getContextPath()%>/assets/js/form-validation.js"
 		type="text/javascript"></script>
 	<script src="<%=request.getContextPath()%>/assets/js/map/d3.min.js"></script>
-	<script>var contextPath="<%=request.getContextPath()%>";</script>
+	<script>var contextPath="<%=request.getContextPath()%>
+		";
+	</script>
 	<script src="<%=request.getContextPath()%>/assets/js/client.js"></script>
 	<script src="<%=request.getContextPath()%>/assets/js/map/floor-map.js"></script>
 

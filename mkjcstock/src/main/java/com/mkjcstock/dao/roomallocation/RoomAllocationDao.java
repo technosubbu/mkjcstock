@@ -162,10 +162,10 @@ public class RoomAllocationDao extends BaseDAO {
 		PreparedStatement ps = null;
 		ResultSet rs = null;
 		List<RoomAllocationBean> allocations = new ArrayList<>();
-		StringBuilder sql = new StringBuilder("SELECT " + "ira.grialid AS ira_grialid,dt.departmentname,gi.genitem, "
-				+ "ip.itemproperties AS itemproperties, " + "ira.acadid AS ira_acadid, " + "ira.depid AS ira_depid, "
-				+ "ira.qureid AS ira_qureid, " + "ira.genitemid AS ira_genitemid, " + "ira.invid AS ira_invid, "
-				+ "ira.romid AS ira_romid, " + "ira.allotedqty AS ira_allotedqty,ira.datevalue AS ira_datevalue, "
+		StringBuilder sql = new StringBuilder("SELECT ira.grialid AS ira_grialid,dt.departmentname,gi.genitem, "
+				+ "ip.itemproperties AS itemproperties, ira.acadid AS ira_acadid, ira.depid AS ira_depid, "
+				+ "ira.qureid AS ira_qureid, ira.genitemid AS ira_genitemid, ira.invid AS ira_invid, "
+				+ "ira.romid AS ira_romid, ira.allotedqty AS ira_allotedqty,ira.datevalue AS ira_datevalue, "
 				+ "ira.description AS ira_description, " + "ira.status AS ira_status, "
 				+ "ira.username AS ira_username, " + "ira.createdat AS ira_createdat, "
 				+ "img.itemcodes AS itemcodes, img.filenames AS filenames, "
@@ -204,7 +204,7 @@ public class RoomAllocationDao extends BaseDAO {
 				+ "LEFT JOIN room AS r ON r.romid = ira.romid " + "LEFT JOIN block AS b ON b.bloid = r.bloid "
 				+ "LEFT JOIN floor AS f ON f.floid = r.floid " + "LEFT JOIN purposeofroom AS rp ON rp.rpid = r.rpid "
 				+"LEFT JOIN vdrinvinfos as vidt on vidt.invid=id.invid "
-				+ "left join invfileattach as ifa on ifa.qureid=qr.qureid ");
+				+ "left join invfileattach as ifa on ifa.qureid=qr.qureid");
 		List<String> conditions = new ArrayList<>();
 		List<Object> parameters = new ArrayList<>();
 		if (bb != null) {
@@ -240,6 +240,11 @@ public class RoomAllocationDao extends BaseDAO {
 				conditions.add("vdrid = ?");
 				parameters.add(bb.getVdrid());
 			}
+			if (bb.getStatus()!= null && !bb.getStatus().isEmpty()) {
+				conditions.add("ira.status = ?");
+				parameters.add(bb.getStatus());
+			}
+			
 		}
 		if (!conditions.isEmpty()) {
 			sql.append(" WHERE ").append(String.join(" AND ", conditions));

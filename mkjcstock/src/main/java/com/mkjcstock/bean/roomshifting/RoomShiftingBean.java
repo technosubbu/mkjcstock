@@ -138,6 +138,7 @@ private String instituteinvoicenumber;
 private String allocationcount;
 private String genitemmodelcode;
 private String itemcode;
+private String shiftcount;
 
 public String getQuotationdate() {
 	return quotationdate;
@@ -956,4 +957,11 @@ public String getToromid() {
 public void setToromid(String toromid) {
 	this.toromid = toromid;
 }
+public String getShiftcount() {
+	return shiftcount;
+}
+public void setShiftcount(String shiftcount) {
+	this.shiftcount = shiftcount;
+}
+
 }

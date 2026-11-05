@@ -156,22 +156,7 @@ table {
 	String ucusdetailsname = (String) (request.getAttribute("ucusdetailsname") != null
 			? request.getAttribute("ucusdetailsname")
 			: request.getSession().getAttribute("default_custname"));
-	String gstbillno = (String) (request.getAttribute("gstbillno") != null
-			? request.getAttribute("gstbillno")
-			: request.getSession().getAttribute("default_billno"));
-	String cgst = (String) (request.getAttribute("cgst") != null
-			? request.getAttribute("cgst")
-			: request.getSession().getAttribute("default_cgst"));
-	String sgst = (String) (request.getAttribute("sgst") != null
-			? request.getAttribute("sgst")
-			: request.getSession().getAttribute("default_sgst"));
 
-	String getdatevalue = (datevalue == null) ? "not set" : datevalue;
-	String getucusdetails = (ucusdetails == null) ? "not set" : ucusdetails;
-	String getucusdetailsname = (ucusdetailsname == null) ? "not set" : ucusdetailsname;
-	String getgstbillno = (gstbillno == null) ? "not set" : gstbillno;
-	String getcgst = (cgst == null) ? "not set" : cgst;
-	String getsgst = (sgst == null) ? "not set" : sgst;
 	String message = "";
 	String errormessage = "";
 	String umessage = "";
@@ -381,8 +366,8 @@ table {
 					<div class="modal-body" id="updatedeptmodalbodycontent"></div>
 					<div class="modal-footer justify-content-between">
 						<button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
-						<input type="button" class="btn btn-primary" value="Update"
-							onclick="getupdquoteno()">
+						<input type="button" class="btn btn-success" value="Shift"
+							onclick="shifttoanotherroom()">
 					</div>
 				</form>
 			</div>

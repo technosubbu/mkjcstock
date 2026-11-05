@@ -166,19 +166,20 @@ public class RoomAllocationDao extends BaseDAO {
 				+ "ip.itemproperties AS itemproperties, ira.acadid AS ira_acadid, ira.depid AS ira_depid, "
 				+ "ira.qureid AS ira_qureid, ira.genitemid AS ira_genitemid, ira.invid AS ira_invid, "
 				+ "ira.romid AS ira_romid, ira.allotedqty AS ira_allotedqty,ira.datevalue AS ira_datevalue, "
-				+ "ira.description AS ira_description, " + "ira.status AS ira_status, "
-				+ "ira.username AS ira_username, " + "ira.createdat AS ira_createdat, "
+				+ "ira.description AS ira_description, ira.status AS ira_status, "
+				+ "ira.username AS ira_username, ira.createdat AS ira_createdat, "
 				+ "img.itemcodes AS itemcodes, img.filenames AS filenames, "
-				+ "ay.academicyear AS academicyear, " + "dt.departmentname AS departmentname, "
+				+ "ay.academicyear AS academicyear, dt.departmentname AS departmentname, "
 				+ "qr.quotationno AS quotationno, gi.genitem AS genitem, gi.photo AS photo,gi.itemcode, "
 				+ "id.vdrid AS vdrid, id.rate AS rate, id.igst AS igst, id.hsnid AS hsnid, "
 				+ "id.quantity AS quantity, id.unit AS unit, id.discount AS discount, "
-				+ "id.totalamount AS totalamount, id.gstrate AS gstrate, " + "id.gstid AS gstid, "
+				+ "id.totalamount AS totalamount, id.gstrate AS gstrate, id.gstid AS gstid, "
 				+ "vdr.businessname AS businessname, r.roomnumber AS roomnumber, " + "r.status AS roomstatus, "
-				+ "r.description AS roomdescription, b.bloid AS bloid, " + "b.blockname AS blockname, "
+				+ "r.description AS roomdescription, b.bloid AS bloid, b.blockname AS blockname, "
 				+ "b.alias AS blockalias, f.floid AS floid, f.floorname AS floorname, "
-				+ "f.alias AS flooralias, rp.rpid AS rpid, " + "rp.roompurpose AS roompurpose,vidt.invdate as vendorinvoicedate, "
-				+ "vidt.invno as vendorinvoicenumber,ifa.invoiceno as instinvno,vidt.invdate as vendorinvoicedate FROM itemroomallocation AS ira "
+				+ "f.alias AS flooralias, rp.rpid AS rpid, rp.roompurpose AS roompurpose,vidt.invdate as vendorinvoicedate, "
+				+ "vidt.invno as vendorinvoicenumber,ifa.invoiceno as instinvno,"
+				+ "vidt.invdate as vendorinvoicedate FROM itemroomallocation AS ira "
 				+ "LEFT JOIN academicyear AS ay ON ay.acadid = ira.acadid "
 				+ "LEFT JOIN departmenttype AS dt ON dt.depid = ira.depid "
 				+ "LEFT JOIN quotationregister AS qr ON qr.qureid = ira.qureid "
@@ -195,14 +196,14 @@ public class RoomAllocationDao extends BaseDAO {
 				+ "AND img.qureid = ira.qureid AND img.genitemid = ira.genitemid "
 				+ "AND img.invid = ira.invid "
 				+ "LEFT JOIN (SELECT vip.invid, vip.qureid, vip.genitemid, GROUP_CONCAT("
-				+ "               CONCAT(gip.propertyname, ': ', vip.propvalue) "
-				+ "               ORDER BY vip.gitpid SEPARATOR ', '" + "           ) AS itemproperties "
-				+ "    FROM vdrinvitemproperties AS vip " + "    LEFT JOIN genericitemproperties AS gip "
-				+ "        ON gip.gitpid = vip.gitpid " + "    GROUP BY vip.invid, vip.qureid, vip.genitemid "
-				+ ") AS ip ON ip.invid = ira.invid " + "AND ip.qureid = ira.qureid "
-				+ "AND ip.genitemid = ira.genitemid " + "LEFT JOIN vendorprofile AS vdr ON vdr.vdrid = id.vdrid "
-				+ "LEFT JOIN room AS r ON r.romid = ira.romid " + "LEFT JOIN block AS b ON b.bloid = r.bloid "
-				+ "LEFT JOIN floor AS f ON f.floid = r.floid " + "LEFT JOIN purposeofroom AS rp ON rp.rpid = r.rpid "
+				+ " CONCAT(gip.propertyname, ': ', vip.propvalue) "
+				+ " ORDER BY vip.gitpid SEPARATOR ', ') AS itemproperties "
+				+ "    FROM vdrinvitemproperties AS vip LEFT JOIN genericitemproperties AS gip "
+				+ "        ON gip.gitpid = vip.gitpid GROUP BY vip.invid, vip.qureid, vip.genitemid "
+				+ ") AS ip ON ip.invid = ira.invid AND ip.qureid = ira.qureid "
+				+ "AND ip.genitemid = ira.genitemid LEFT JOIN vendorprofile AS vdr ON vdr.vdrid = id.vdrid "
+				+ "LEFT JOIN room AS r ON r.romid = ira.romid LEFT JOIN block AS b ON b.bloid = r.bloid "
+				+ "LEFT JOIN floor AS f ON f.floid = r.floid LEFT JOIN purposeofroom AS rp ON rp.rpid = r.rpid "
 				+"LEFT JOIN vdrinvinfos as vidt on vidt.invid=id.invid "
 				+ "left join invfileattach as ifa on ifa.qureid=qr.qureid");
 		List<String> conditions = new ArrayList<>();
@@ -244,11 +245,10 @@ public class RoomAllocationDao extends BaseDAO {
 				conditions.add("ira.status = ?");
 				parameters.add(bb.getStatus());
 			}
-			
 		}
-		if (!conditions.isEmpty()) {
-			sql.append(" WHERE ").append(String.join(" AND ", conditions));
-		}
+			if (!conditions.isEmpty()) {
+				sql.append(" WHERE ").append(String.join(" AND ", conditions));
+			}
 		try {
 			ps = con.prepareStatement(sql.toString());
 			for (int i = 0; i < parameters.size(); i++) {
@@ -266,12 +266,10 @@ public class RoomAllocationDao extends BaseDAO {
 				current.setRoomid(rs.getString("ira_romid"));
 				current.setDepartmentname(rs.getString("dt.departmentname"));
 				current.setAllotedqty(rs.getString("ira_allotedqty"));
-				
 				String allocationDate = rs.getString("ira_datevalue");
 				if (allocationDate != null) {
 					current.setDatevalue(DateConverter.convertDateFormat(allocationDate));
 				}
-				
 				current.setDescription(rs.getString("ira_description"));
 				current.setStatus(rs.getString("ira_status"));
 				current.setUsername(rs.getString("ira_username"));
@@ -693,10 +691,8 @@ public class RoomAllocationDao extends BaseDAO {
 	            currentBb.setPropertyName(rs.getString("propertyName"));
 	            currentBb.setInvoicePropertyValue(rs.getString("invoicePropertyValue"));
 	            currentBb.setQuotationPropertyValue(rs.getString("quotationPropertyValue"));
-
 	            baseClasses.add(currentBb);
 	        }
-
 	    } catch (SQLException e) {
 	        log.error("Error retrieving quality check specification details: "
 	                + e.getMessage(), e);
@@ -707,7 +703,6 @@ public class RoomAllocationDao extends BaseDAO {
 	            } catch (SQLException ignored) {
 	            }
 	        }
-
 	        if (ps != null) {
 	            try {
 	                ps.close();
@@ -715,7 +710,6 @@ public class RoomAllocationDao extends BaseDAO {
 	            }
 	        }
 	    }
-
 	    return baseClasses;
 	}
 		
@@ -1471,7 +1465,6 @@ public class RoomAllocationDao extends BaseDAO {
 	    	    "vidt.invdate AS vendorinvoicedate, " +
 	    	    "vidt.invno AS vendorinvoiceno, " +
 	    	    "ifa.invoiceno AS mkjcinvoicenumber, "+
-	    	    
 	    	    "gi.genitem AS genericitemname, gi.itemcode AS genitemcode, " +
 	    	    "ip.itemproperties AS itemproperties, img.itemcodes AS modelitemcodes, " +
 	    	    "img.filenames AS modelitemfilenames, "+

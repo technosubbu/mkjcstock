@@ -1,16 +1,14 @@
 <%@page import="com.mkjcstock.bean.general.sitesettings.block.BlockSettingsBean"%>
 <%@page import="com.mkjcstock.service.general.sitesettings.block.BlockSettingsService"%>
 <%@page import="com.mkjcstock.bean.roomallocation.RoomAllocationBean"%>
-<%@page
-	import="com.mkjcstock.service.roomallocation.RoomAllocationService"%>
+<%@page import="com.mkjcstock.service.roomallocation.RoomAllocationService"%>
 <%@page import="java.util.Iterator"%>
 <%@page import="java.util.List"%>
-
 <%@ page language="java" contentType="text/html; charset=ISO-8859-1"
 	pageEncoding="ISO-8859-1"%>
-
-<%
-String acadIdParam = (String) request.getAttribute("upacaid");
+<%String acadIdParam = (String) request.getAttribute("upacaid");
+String hidroomidvalue = request.getParameter("ugroomidgetavlue");
+System.out.println("room = "+ hidroomidvalue +";the get value is "+ request.getParameter("ugroomidgetavlue"));
 String currentAcayear = "";
 String currentDescription = "";
 String currentStatus = "";
@@ -25,11 +23,66 @@ if (acadIdParam != null && !acadIdParam.isEmpty()) {
 		List<RoomAllocationBean> ll = quoteNoService.getRoomAllocationDetails(getBean);
 		Iterator<RoomAllocationBean> itr1 = ll.listIterator();
 		while (itr1.hasNext()) {
-	RoomAllocationBean cb = (RoomAllocationBean) itr1.next();
-%>
-<div class="modal-body" id="actualModalFormContent">
-	<input type="hidden" name="udepid" id="udepid" value="<%=acadIdParam%>"/>
-	<div class="row">
+	RoomAllocationBean cb = (RoomAllocationBean) itr1.next();%>
+	<div class="modal-body" id="actualModalFormContent">
+		<input type="hidden" name="udepid" id="udepid" value="<%=acadIdParam%>"/>
+		<input type="hidden" name="ugromidvalue" id="ugromidvalue" value="<%=hidroomidvalue%>"/>
+		<div class="row">
+		<div class="col-4">
+			<div class="form-group">
+				<label for="itmname">Item Name</label> 
+				<input class="form-control" type="text" id="itmname" name="itmname" readonly value="<%=cb.getGenericitemname()%>"/>
+			</div>
+		</div>
+		<div class="col-6">
+		<div class="form-group">
+		<label for="itmproperties">Item Properties</label>
+		<textarea id="itmproperties" name="itmproperties" class="form-control" disabled="disabled" rows="5"><%=cb.getItemproperties()%></textarea>
+		</div>
+		</div>
+		<div class="col-2">
+			<div class="form-group">
+				<label for="itmcode">Item code</label> 
+				<input class="form-control" type="text" id="itmcode" name="itmcode" readonly value="<%=cb.getGenitemmodelcode()%>"/>
+			</div>
+		</div>
+		</div>
+		</div>
+		
+		<div class="row">
+		<div class="col-4">
+		<div class="form-group">
+			<label for="alotrom">Total Item Alloted</label><small>(for This Room)</small>
+			<input class="form-control" type="text" id="alotrom" name="alotrom" readonly 
+			value="<%=cb.getAllotedqty()%>--(<%=cb.getUnit()%>)"/>
+		</div>
+		</div>
+		<div class="col-2">
+		<div class="form-group">
+			<label for="shftrom">Quantity to shift</label> 
+			<input class="form-control" type="text" id="shftrom" 
+			name="shftrom" onkeyup="calcqtysft(this.value)" value=""/>
+		</div>
+		</div>
+		<div class="col-3">
+		<div class="form-group">
+		<label for="ustatus">Status</label> <input type="text"
+			class="form-control" id="ustatus" name="ustatus" readonly
+			value="<%=cb.getStatus()%>">
+		</div>
+		</div>
+		<div class="col-3">
+		<div class="form-group">
+		<label for="udatevalue">Date Value</label> <input type="date"
+			class="form-control" id="udatevalue" name="udatevalue"
+			value="">
+		</div>
+		</div>
+		</div>
+		
+		<div class="card">
+		<div class="card-body">
+		<div class="row">
 		<div class="col-4">
 			<div class="form-group">
 				<label for="blockname1">BLOCK NAME</label> <select
@@ -68,46 +121,9 @@ if (acadIdParam != null && !acadIdParam.isEmpty()) {
 			</div>
 		</div>
 		</div>
-		<div class="row">
-		<div class="col-4">
-			<div class="form-group">
-				<label for="itmname">Item Name</label> 
-				<input class="form-control" type="text" id="itmname" name="itmname" readonly value=""/>
-			</div>
-		</div>
-		<div class="col-6">
-			<div class="form-group">
-				<label for="itmproperties">Item Properties</label> 
-				<input class="form-control" type="text" id="itmproperties" name="itmproperties" readonly value=""/>
-			</div>
-		</div>
-		<div class="col-2">
-			<div class="form-group">
-				<label for="itmcode">Item code</label> 
-				<input class="form-control" type="text" id="itmcode" name="itmcode" readonly value=""/>
-			</div>
 		</div>
 		</div>
-		<div class="row">
-		<div class="col-4">
-		<div class="form-group">
-			<label for="alotrom">Total Item Alloted</label><small>(for This Room)</small>
-			<input class="form-control" type="text" id="alotrom" name="alotrom" readonly value=""/>
-		</div>
-		</div>
-		<div class="col-4">
-		<div class="form-group">
-			<label for="shftrom">Quantity to shift</label> 
-			<input class="form-control" type="text" id="shftrom" name="shftrom" value=""/>
-		</div>
-		</div>
-		<div class="form-group">
-		<label for="ustatus">Status</label> <input type="text"
-			class="form-control" id="ustatus" name="ustatus" readonly
-			value="">
-		</div>
-		</div>
-</div>
+	
 <%
 }
 } catch (Exception e) {

@@ -10,7 +10,6 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import com.mkjcstock.bean.roomallocation.RoomAllocationBean;
 import com.mkjcstock.service.roomallocation.RoomAllocationService;
-
 @WebServlet("/DeleteSpecRoomAllocation")
 public class DeleteSpecRoomAllocation extends HttpServlet {
     private static final long serialVersionUID = 1L;

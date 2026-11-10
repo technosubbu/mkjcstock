@@ -23127,24 +23127,26 @@ function loadroomallocdetails(qureid, acadid, depid, qupreid, genitemid) {
 			let rows = "";
 			$.each(data, function(i, obj) {
 				let photo = filename ? `GenericItemModelImageDelivery?file=${encodeURIComponent(filename)}` : '';
-				rows += `<tr>
-				<td>${i + 1}</td>
-			 	<td>${photo ? `<img src="${photo}" 
-							class="img-thumbnail"
-							style="width:150px; height:150px; border-radius:5px;"
-							alt="item photo" style="max-height: 50px; min-width: 50px; 
-							object-fit: cover;">`: `<span>No Photo Available</span>`
-					}</td>
-				<td title="(${obj.blockname} -- ${obj.floorname})">${obj.roomnumber} (${obj.roompurpose})</td>
-				<td>${obj.datevalue}</td>
-				<td>${obj.itemproperties}</td>
-				<td>${obj.itemcode || 'Not Assigned'}</td>
-				<td>${obj.allotedqty} (${obj.invunit})</td>
-				<td><button class="btn btn-warning"
-					       id="${obj.grialid}"
-					       onclick="delallottitm(this.id)"> 
-					       <i class="fas fa-times"></i> Delete
-					       </button></td></tr>`;
+				rows += `<tr class="room-allocation-row">
+					<td>${i + 1}</td>
+					<td>${photo ? `<img src="${photo}"
+						class="img-thumbnail"
+						style="width:150px; height:150px; border-radius:5px; object-fit:cover;"
+						alt="item photo">` : `<span>No Photo Available</span>`}
+					</td>
+					<td title="(${obj.blockname} -- ${obj.floorname})">${obj.roomnumber} (${obj.roompurpose})</td>
+					<td>${obj.datevalue}</td>
+					<td>${obj.itemproperties}</td>
+					<td>${obj.itemcode || "Not Assigned"}</td>
+					<td>${obj.allotedqty} (${obj.invunit})</td>
+					<td>
+						<button class="btn btn-warning"
+							id="${obj.grialid}"
+							onclick="return delallottitm(this.id)">
+							<i class="fas fa-times"></i> Delete
+						</button>
+					</td>
+				</tr>`;
 			});
 			if (rows === "") {
 				rows = `<tr><td colspan="8" class="text-center">No Records Found</td></tr>`;
@@ -23267,23 +23269,25 @@ function loaditemspecroomallocdetails(qureid, acadid, depid, qupreid, genitemid)
 			$.each(data, function(i, obj) {
 				const specfilename = obj.specfilename; // use the actual response field
 				let photo = specfilename ? `GenericItemSpecModelImageDelivery?file=${encodeURIComponent(specfilename)}` : '';
-				rows += `<tr><td>${i + 1}</td>
-				 	<td>${photo ? `<img src="${photo}" 
-								class="img-thumbnail"
-								style="border-radius:5px;"
-								alt="item photo" style="max-height: 50px; min-width: 50px; 
-								object-fit: cover;">`: `<span>No Photo Available</span>`
-					}</td>
+				rows += `<tr class="room-allocation-row">
+					<td>${i + 1}</td>
+					<td>${photo
+						? `<img src="${photo}" class="img-thumbnail" style="border-radius:5px; object-fit:cover;" alt="item photo">`
+						: `<span>No Photo Available</span>`}
+					</td>
 					<td title="(${obj.blockname} -- ${obj.floorname})">${obj.roomnumber} (${obj.roompurpose})</td>
 					<td>${obj.datevalue}</td>
 					<td>${obj.itemproperties}</td>
-					<td>${obj.itemcode || 'Not Assigned'}</td>
+					<td>${obj.itemcode || "Not Assigned"}</td>
 					<td>${obj.allotedqty} (${obj.invunit})</td>
-					<td><button class="btn btn-warning"
-						  id="${obj.aspsrlid}"
-						  onclick="delspecallottitm(this.id)"> 
-						  <i class="fas fa-times"></i> Delete
-						  </button></td></tr>`;
+					<td>
+						<button class="btn btn-warning"
+							id="${obj.aspsrlid}"
+							onclick="return delspecallottitm(this.id)">
+							<i class="fas fa-times"></i> Delete
+						</button>
+					</td>
+				</tr>`;
 			});
 			if (rows === "") {
 				rows = `<tr><td colspan="8" class="text-center">No Records Found</td></tr>`;
@@ -23791,63 +23795,110 @@ function updateallocation() {
 
 function delallottitm(grialid) {
 	grialid = String(grialid || "").trim();
+
 	if (!grialid) {
-		showDeleteToast("bg-danger", "Invalid", "Invalid allocation ID. Please refresh and try again.");
+		showDeleteToast(
+			"bg-danger",
+			"Invalid",
+			"Invalid allocation ID. Please refresh and try again."
+		);
 		return false;
 	}
+
 	if (!confirm("Are you sure you want to delete this room allocation?")) {
 		return false;
 	}
+
 	const $button = $("#roomAllocationRows button").filter(function() {
-		return this.id === grialid;
+		return String(this.id).trim() === grialid;
 	});
 	const $row = $button.closest("tr.room-allocation-row");
 
 	if (!$button.length || !$row.length) {
-		showDeleteToast("bg-danger", "Not Found", "The selected room allocation is not on this page. Please refresh and try again.");
+		showDeleteToast(
+			"bg-danger",
+			"Not Found",
+			"The selected room allocation is not on this page. Please refresh and try again."
+		);
 		return false;
 	}
+
 	$button.prop("disabled", true);
+
 	$.ajax({
 		type: "POST",
 		url: "portal/DeleteRoomAllocation",
 		data: { getgrialid: grialid },
+
 		success: function(response) {
 			response = $.trim(response || "");
+
 			if (response === "SUCCESS") {
 				$row.remove();
+
 				const $rows = $("#roomAllocationRows tr.room-allocation-row");
+
 				$rows.each(function(index) {
 					$(this).find("td:first").text((index + 1) + ".");
 				});
+
 				if ($rows.length === 0) {
 					$("#roomAllocationRows").html(
 						'<tr class="empty">' +
-						'<td colspan="8" class="text-center text-muted p-3">No Records Found</td>' +
+							'<td colspan="8" class="text-center text-muted p-3">No Records Found</td>' +
 						'</tr>'
 					);
 				}
-				showDeleteToast("bg-success", "Operation Successful", "Room allocation deleted successfully.");
+
+				showDeleteToast(
+					"bg-success",
+					"Operation Successful",
+					"Room allocation deleted successfully."
+				);
 			} else if (response === "RECORD_NOT_FOUND") {
-				showDeleteToast("bg-danger", "Record Not Found", "The selected room allocation was not found.");
+				showDeleteToast(
+					"bg-danger",
+					"Record Not Found",
+					"The selected room allocation was not found."
+				);
 				$button.prop("disabled", false);
 			} else if (response === "FAILED_TO_DELETE") {
-				showDeleteToast("bg-danger", "Delete Failed", "The room allocation could not be deleted.");
+				showDeleteToast(
+					"bg-danger",
+					"Delete Failed",
+					"The room allocation could not be deleted."
+				);
 				$button.prop("disabled", false);
 			} else if (response === "SYSTEM_ERROR") {
-				showDeleteToast("bg-danger", "System Error", "A system error occurred while deleting the room allocation.");
+				showDeleteToast(
+					"bg-danger",
+					"System Error",
+					"A system error occurred while deleting the room allocation."
+				);
 				$button.prop("disabled", false);
 			} else {
-				showDeleteToast("bg-danger", "Delete Failed", "Unexpected response received: " + response);
+				showDeleteToast(
+					"bg-danger",
+					"Delete Failed",
+					"Unexpected response received: " + response
+				);
 				$button.prop("disabled", false);
 			}
 		},
+
 		error: function(xhr, status, error) {
 			console.error("Delete error:", error);
-			showDeleteToast("bg-danger", "Connection Error", "A network connection error occurred while deleting the room allocation.");
+
+			showDeleteToast(
+				"bg-danger",
+				"Connection Error",
+				"A network connection error occurred while deleting the room allocation."
+			);
+
 			$button.prop("disabled", false);
 		}
 	});
+
 	return false;
 }
 
@@ -23860,8 +23911,8 @@ function delspecallottitm(aspsrlid) {
 	if (!confirm("Are you sure you want to delete this room allocation?")) {
 		return false;
 	}
-	const $button = $("#roomAllocationRows button").filter(function() {
-		return this.id === aspsrlid;
+	const $button = $("#specitmromAlotRows button").filter(function() {
+		return String(this.id).trim() === aspsrlid;
 	});
 	const $row = $button.closest("tr.room-allocation-row");
 	if (!$button.length || !$row.length) {
@@ -25523,7 +25574,7 @@ $(document)
 
 function loaddroomdetails(blockid, floorid, roomid, status) {
 	$.ajax({
-		url: 'portal/GetItemDetailsRoomAllotted',
+		url: 'portal/GetItemDetailsRoomAllottedCriteriaApplied',
 		type: 'GET',
 		dataType: 'json',
 		data: {
@@ -25542,15 +25593,23 @@ function loaddroomdetails(blockid, floorid, roomid, status) {
 				table.row.add([i + 1, photo ? '<img src="' + photo + '" class="img-thumbnail" ' +
 					'style="width:50px;height:50px;object-fit:cover;" alt="item photo">'
 					: 'No Photo Available',
-				(obj.roomnumber || '') + ' (' + (obj.roompurpose || '') + ')',
+					'<span title="Block name - ' + (obj.blockname || 'No details available') +
+					    ', Floor number is - ' + (obj.floorname || 'No details available') + '">' +
+					    (obj.roomnumber || '') + ' (' + (obj.roompurpose || '') + ')' +
+					'</span>',
 				obj.genericitemname || '',
 				obj.itemproperties || '',
 				obj.itemcode || 'Not Assigned',
-				(obj.allotedqty || '') + ' (' + (obj.invunit || '') + ')',
+				(obj.allotedqty || 'Not Alloted') + ' (' + (obj.unit || '') + ')',
+				(obj.shiftqty || 'Not Shifted') + ' (' + (obj.unit || '') + ')',
 				'<button type="button" class="btn btn-primary" data-toggle="modal" data-target="#updateroomshifting-modal"' +
 				'id="' + obj.grialid + '" ' +
 				'onclick="shiftitmtoroom(this.id)">' +
-				'<i class="fas fa-exchange-alt"></i>&nbsp; Shift</button>']);
+				'<i class="fas fa-exchange-alt"></i>&nbsp; Shift</button>',
+				'<button type="button" class="btn btn-info" data-toggle="modal" data-target="#updateroomshiftagain-modal"' +
+								'id="' + obj.rsftid + '" ' +
+								'onclick="shiftagaincontent(this.id)">' +
+				'<i class="fas fa-exchange-alt"></i>&nbsp; Shift Again</button>']);
 			});
 			table.draw();
 		},
@@ -25621,14 +25680,14 @@ function shifttoanotherroom() {
 	{ val: bloid, id: '#blockname1', msg: 'Select the block' },
 	{ val: floid, id: '#floorname1', msg: 'Select the Floor' },
 	{ val: newromid, id: '#roomnumber1', msg: 'Select the Room' }];
-	for (const check of checks){
-			if (isEmpty(check.val)){
-				alert(check.msg);
-				const $el = $(check.id);
-				$el.addClass('green-border').focus();
-				return false;
-				}
+		for (const check of checks){
+		  if (isEmpty(check.val)){
+			alert(check.msg);
+			const $el = $(check.id);
+			$el.addClass('green-border').focus();
+			return false;
 			}
+		}
 	fd.append('ggetgrialid', getgrialid);
 	fd.append('ggromid', oldromid);
 	fd.append('ggshftcount', shftcount);
@@ -25636,18 +25695,65 @@ function shifttoanotherroom() {
 	fd.append('ggnewromid', newromid);
 	$('#udepid,#ugromid,#shftrom,#udatevalue,#roomnumber1,#blockname1,#floorname1').removeClass('green-border');
 	$.ajax({
-		url: "portal/AddRoomShifting",
-		data: fd,
-		type: "post",
-		processData: false,
-		contentType: false,
+	    url: "portal/AddRoomShifting",
+	    data: fd,
+	    type: "post",
+	    processData: false,
+	    contentType: false,
+	    dataType: "text",
+	    success: function(response) {
+	        response = $.trim(response || "");
+	        if (response === "SUCCESS") {
+				$("#updateroomshifting-modal").modal("hide");
+	            showDeleteToast(
+	                "bg-success",
+	                "Operation Successful",
+	                "Room shifting submitted successfully."
+	            );
+	        } else {
+				$("#updateroomshifting-modal").modal("hide");
+	            showDeleteToast(
+	                "bg-danger",
+	                "Could Not Save",
+	                response || "Could not save the room shift. Please try again."
+	            );
+	        }
+	    },
+		error: function(xhr, status, error) {
+			$("#updateroomshifting-modal").modal("hide");
+		    console.error("Room shift request failed:", status, error);
+		    const message = $.trim(xhr.responseText || "");
+		    showDeleteToast(
+		        "bg-danger",
+		        "Could Not Save",
+		        message || "The room shift request could not be completed. Please try again."
+		    );
+		}
+	});
+}
+
+function shiftagaincontent(value) {
+	let roomid = $('#roomnumber').val();
+	var depid = value;
+	$.ajax({
+		url: "portal/UpdateAcademicFileHandler",
+		type: "POST",
+		data: {
+			page: "itemshiftagain",
+			upacaid: depid,
+			ugroomidgetavlue: roomid
+		},
 		success: function(data) {
-		    $(".content-wrapper").html(data);
-		    $(window).scrollTop(0);
+			$("#updateshiftagain").html(data);
+			//initializeStatusFieldBehavior();
+			$('#updateroomshiftagain-modal').modal('show');
 		},
 		error: function(xhr, status, error) {
-		    console.error("Room shift request failed:", status, error);
-		    alert("The request could not be completed. Please try again.");
+			if (xhr.status === 403) {
+				alert("Security Error: You are not authorized.");
+			} else {
+				alert("An unexpected error occurred. Please try again.");
+			}
 		}
 	});
 }

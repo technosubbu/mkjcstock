@@ -1,7 +1,6 @@
 package com.mkjcstock.bean.roomallocation;
 
 public class RoomAllocationBean {
-
 private String qcid;
 private String arsnid;
 private String qcseid;
@@ -135,6 +134,20 @@ private String instituteinvoicenumber;
 private String allocationcount;
 private String genitemmodelcode;
 private String itemcode;
+private String rsftid;
+private String fromromid;
+private String toromid;
+private String shiftqty;
+private String fromroomid;
+private String fromroomnumber;
+private String toroomid;
+private String toroomnumber;
+private String fromblockname;
+private String fromfloorname;
+private String fromroompurpose;
+private String toblockname;
+private String tofloorname;
+private String toroompurpose;
 
 public String getQuotationdate() {
 	return quotationdate;
@@ -934,6 +947,90 @@ public String getItemcode() {
 }
 public void setItemcode(String itemcode) {
 	this.itemcode = itemcode;
+}
+public String getRsftid() {
+	return rsftid;
+}
+public void setRsftid(String rsftid) {
+	this.rsftid = rsftid;
+}
+public String getFromromid() {
+	return fromromid;
+}
+public void setFromromid(String fromromid) {
+	this.fromromid = fromromid;
+}
+public String getToromid() {
+	return toromid;
+}
+public void setToromid(String toromid) {
+	this.toromid = toromid;
+}
+public String getShiftqty() {
+	return shiftqty;
+}
+public void setShiftqty(String shiftqty) {
+	this.shiftqty = shiftqty;
+}
+public String getFromroomid() {
+	return fromroomid;
+}
+public void setFromroomid(String fromroomid) {
+	this.fromroomid = fromroomid;
+}
+public String getFromroomnumber() {
+	return fromroomnumber;
+}
+public void setFromroomnumber(String fromroomnumber) {
+	this.fromroomnumber = fromroomnumber;
+}
+public String getToroomid() {
+	return toroomid;
+}
+public void setToroomid(String toroomid) {
+	this.toroomid = toroomid;
+}
+public String getToroomnumber() {
+	return toroomnumber;
+}
+public void setToroomnumber(String toroomnumber) {
+	this.toroomnumber = toroomnumber;
+}
+public String getFromblockname() {
+	return fromblockname;
+}
+public void setFromblockname(String fromblockname) {
+	this.fromblockname = fromblockname;
+}
+public String getFromfloorname() {
+	return fromfloorname;
+}
+public void setFromfloorname(String fromfloorname) {
+	this.fromfloorname = fromfloorname;
+}
+public String getFromroompurpose() {
+	return fromroompurpose;
+}
+public void setFromroompurpose(String fromroompurpose) {
+	this.fromroompurpose = fromroompurpose;
+}
+public String getToblockname() {
+	return toblockname;
+}
+public void setToblockname(String toblockname) {
+	this.toblockname = toblockname;
+}
+public String getTofloorname() {
+	return tofloorname;
+}
+public void setTofloorname(String tofloorname) {
+	this.tofloorname = tofloorname;
+}
+public String getToroompurpose() {
+	return toroompurpose;
+}
+public void setToroompurpose(String toroompurpose) {
+	this.toroompurpose = toroompurpose;
 }
 
 }

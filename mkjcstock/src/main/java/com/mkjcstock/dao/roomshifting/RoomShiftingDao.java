@@ -74,15 +74,14 @@ public class RoomShiftingDao extends BaseDAO {
 		return baseClasses;
 	}
 	
-	public RoomShiftingBean addRoomShiftingDetails(
-	        Connection con, RoomShiftingBean bean) throws SQLException {
+	public RoomShiftingBean addRoomShiftingDetails(Connection con, RoomShiftingBean bean) throws SQLException {
 	    String updateSql =
 	        "UPDATE itemroomallocation " +
 	        "SET shiftqty = CAST(COALESCE(NULLIF(shiftqty, ''), '0') AS DECIMAL(12,2)) + ? " +
 	        "WHERE grialid = ? AND CAST(allotedqty AS DECIMAL(12,2)) > " +
-	        "    CAST(COALESCE(NULLIF(shiftqty, ''), '0') AS DECIMAL(12,2)) " +
+	        " CAST(COALESCE(NULLIF(shiftqty, ''), '0') AS DECIMAL(12,2)) " +
 	        "AND CAST(COALESCE(NULLIF(shiftqty, ''), '0') AS DECIMAL(12,2)) + ? " +
-	        "    <= CAST(allotedqty AS DECIMAL(12,2))";
+	        " <= CAST(allotedqty AS DECIMAL(12,2))";
 	    String insertSql =
 	        "INSERT INTO roomshifting " +
 	        "(acadid, depid, qureid, genitemid, invid, grialid, " +
@@ -91,9 +90,9 @@ public class RoomShiftingDao extends BaseDAO {
 	        "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NOW(),?)";
 	    BigDecimal requestedQty;
 	    try {
-	        requestedQty = new BigDecimal(bean.getAllotedqty());
+	        requestedQty = new BigDecimal(bean.getShiftcount());
 	    } catch (NumberFormatException | NullPointerException e) {
-	        throw new SQLException("Invalid quantity to shift: " + bean.getAllotedqty(), e);
+	        throw new SQLException("Invalid quantity to shift: " + bean.getShiftcount(), e);
 	    }
 	    if (requestedQty.signum() <= 0) {
 	        throw new SQLException("Quantity to shift must be greater than zero");
@@ -107,7 +106,7 @@ public class RoomShiftingDao extends BaseDAO {
 	            updatePs.setBigDecimal(3, requestedQty);
 	            if (updatePs.executeUpdate() != 1) {
 	                throw new SQLException(
-	                    "Allocation not found, already fully shifted, or requested quantity exceeds the remaining allocation. " +
+	                "Allocation not found, already fully shifted, or requested quantity exceeds the remaining allocation. " +
 	                    "grialid=" + bean.getGrialid());
 	            }
 	        }
@@ -126,7 +125,6 @@ public class RoomShiftingDao extends BaseDAO {
 	            insertPs.setString(11, bean.getDescription());
 	            insertPs.setString(12, bean.getUsername());
 	            insertPs.setString(13, bean.getStatus());
-	            System.out.println("shifting count is "+bean.getShiftcount());
 	            insertPs.setString(14, bean.getShiftcount());
 	            if (insertPs.executeUpdate() != 1) {
 	                throw new SQLException("Room shifting insert failed");
@@ -146,8 +144,7 @@ public class RoomShiftingDao extends BaseDAO {
 	        con.setAutoCommit(originalAutoCommit);
 	    }
 	}
-	
-	
+		
 	public List<RoomAllocationBean> getRoomAllocationDetails(Connection con, RoomAllocationBean bb) {
 		PreparedStatement ps = null;
 		ResultSet rs = null;

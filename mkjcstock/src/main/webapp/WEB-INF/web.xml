@@ -3200,7 +3200,6 @@
     	<servlet-name>GetItemDetailsRoomAllotted</servlet-name>
     	<url-pattern>/portal/GetItemDetailsRoomAllotted</url-pattern>
   	</servlet-mapping>
-  	
   	<servlet>
     	<description></description>
     	<display-name>AddRoomShifting</display-name>
@@ -3211,5 +3210,15 @@
     	<servlet-name>AddRoomShifting</servlet-name>
     	<url-pattern>/portal/AddRoomShifting</url-pattern>
   	</servlet-mapping>
-  	
+  	  	
+  	<servlet>
+    	<description></description>
+    	<display-name>GetItemDetailsRoomAllottedCriteriaApplied</display-name>
+    	<servlet-name>GetItemDetailsRoomAllottedCriteriaApplied</servlet-name>
+    	<servlet-class>com.mkjcstock.controller.roomshifting.GetItemDetailsRoomAllottedCriteriaApplied</servlet-class>
+ 	</servlet>
+  	<servlet-mapping>
+    	<servlet-name>GetItemDetailsRoomAllottedCriteriaApplied</servlet-name>
+    	<url-pattern>/portal/GetItemDetailsRoomAllottedCriteriaApplied</url-pattern>
+  	</servlet-mapping>
 </web-app>

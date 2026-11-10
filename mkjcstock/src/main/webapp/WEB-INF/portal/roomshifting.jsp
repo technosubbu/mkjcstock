@@ -275,8 +275,7 @@ table {
 												class="form-control getfloorbafloor" id="blockname"
 												name="blockname">
 												<option value="">Select Any One</option>
-												<%
-												BlockSettingsService service = new BlockSettingsService();
+												<%BlockSettingsService service = new BlockSettingsService();
 												BlockSettingsBean bean = new BlockSettingsBean();
 												List<BlockSettingsBean> listBean = service.getFilterBasedBlockNameList(bean);
 												Iterator<BlockSettingsBean> acairb = listBean.listIterator();
@@ -334,16 +333,17 @@ table {
 							<th width="10%">Photo</th>
 							<th width="12%">Room Number</th>
 							<th width="10%">Item Name</th>
-							<th width="39%">Item Properties</th>
+							<th width="30%">Item Properties</th>
 							<th width="7%">Item Code</th>
-							<th width="10%">Allotted (Unit)</th>
-							<th width="7%">Action</th>
+							<th width="5%">Allot</th>
+							<th width="5%">Shift</th>
+							<th width="7%">do shift</th>
+							<th width="7%">shift again</th>
 						</tr>
 						</thead>
 						<tbody id="roomAllocationRows">
-							
+					
 						</tbody>
-						
 					</table>
 				</div>
 			</div>
@@ -367,6 +367,30 @@ table {
 					<div class="modal-footer justify-content-between">
 						<button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
 						<input type="button" class="btn btn-success" value="Shift"
+							onclick="shifttoanotherroom()">
+					</div>
+				</form>
+			</div>
+		</div>
+	</div>
+	
+	<div id="updateroomshiftagain-modal" class="modal fade"
+		data-backdrop="false" tabindex="-1" aria-hidden="true">
+		<div class="modal-dialog modal-lg">
+			<div class="modal-content">
+				<form class="updatedepartment" name="updatedepartment" method="post"
+					action="">
+					<div class="modal-header">
+						<h4 class="modal-title">Room Shifting</h4>
+						<button type="button" class="close" data-dismiss="modal"
+							aria-label="Close">
+							<span aria-hidden="true">&times;</span>
+						</button>
+					</div>
+					<div class="modal-body" id="updateshiftagain"></div>
+					<div class="modal-footer justify-content-between">
+						<button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+						<input type="button" class="btn btn-success" value="Shift Again"
 							onclick="shifttoanotherroom()">
 					</div>
 				</form>

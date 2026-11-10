@@ -52,7 +52,7 @@ if (acadIdParam != null && !acadIdParam.isEmpty()) {
 		<div class="row">
 		<div class="col-4">
 		<div class="form-group">
-			<label for="alotrom">Total Item Alloted</label><small>(for This Room)</small>
+			<label for="alotrom">Total Item Allotted</label><small>(for This Room)</small>
 			<input class="form-control" type="text" id="alotrom" name="alotrom" readonly 
 			value="<%=cb.getAllotedqty()%>--(<%=cb.getUnit()%>)"/>
 		</div>

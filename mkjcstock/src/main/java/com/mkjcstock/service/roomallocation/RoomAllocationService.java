@@ -428,6 +428,50 @@ public class RoomAllocationService {
 	    }
 	}
 	
+	public List<RoomAllocationBean> getRoomAllocationCriteriaAppliedDetails(RoomAllocationBean bb) {
+	    Connection con = null;
+	   try {
+	 	   log.info("Room Allocation Service Details");
+	 	   if(bb==null) {
+	 		   throw new IllegalArgumentException("Got Room Allocation details are empty");
+	 	    }
+	        con = db.getconnection();
+	        TransactionManager.begin(con);
+	        List<RoomAllocationBean> list =
+	        		dao.getRoomAllocationCriteriaAppliedDetails(con,bb); //pending on dao side
+	        TransactionManager.commit(con);
+	        return list;
+	    } catch (Exception e) {
+	        TransactionManager.rollback(con);
+	        return null;
+	    } finally {
+	        TransactionManager.end(con);
+	        db.closeConnection(con);
+	    }
+	}
+	
+	public List<RoomAllocationBean> getRoomItemShiftAgain(RoomAllocationBean bb) {
+	    Connection con = null;
+	   try {
+	 	   log.info("Room Allocation Service Details");
+	 	   if(bb==null) {
+	 		   throw new IllegalArgumentException("Got Room Allocation details are empty");
+	 	    }
+	        con = db.getconnection();
+	        TransactionManager.begin(con);
+	        List<RoomAllocationBean> list =
+	        		dao.getRoomItemShiftAgain(con,bb); //pending on dao side
+	        TransactionManager.commit(con);
+	        return list;
+	    } catch (Exception e) {
+	        TransactionManager.rollback(con);
+	        return null;
+	    } finally {
+	        TransactionManager.end(con);
+	        db.closeConnection(con);
+	    }
+	}
+	
 	private void rollback(Connection con){
 		if (con != null) {
 			try {

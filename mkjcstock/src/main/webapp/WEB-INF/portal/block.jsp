@@ -137,13 +137,13 @@ if (getdelmessage !=null) {
                   </button>
 </div>
 </div>
-<div class="card-tools">
+<!-- <div class="card-tools">
 <div class="col" id="adddept">
     <button type="button" class="btn btn-secondary" onclick="cabinsettings()">
                     <i class="fas fa-plus"></i> Cabin
                   </button>
 </div>
-</div>
+</div> -->
       
 </div>
           </div>

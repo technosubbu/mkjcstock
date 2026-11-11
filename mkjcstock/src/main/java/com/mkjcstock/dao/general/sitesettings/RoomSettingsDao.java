@@ -90,12 +90,23 @@ public class RoomSettingsDao {
 		public List<RoomSettingsBean> getAllRoomNumberlist(RoomSettingsBean bb) {
 			
 	        List<RoomSettingsBean> baseClasses = new ArrayList<>();
-	        StringBuilder sqlBuilder = new StringBuilder("select r.romid as roomid,r.bloid as bloid,r.roomnumber as roomnumber,"
+	      /*  StringBuilder sqlBuilder = new StringBuilder("select r.romid as roomid,r.bloid as bloid,r.roomnumber as roomnumber,"
 	        		+ "r.floid as floid,rp.roompurpose as purposeofroom,r.status as roomstatus,r.rpid as rpid,"
 	        		+ "b.blockname as blockname,f.floorname as floorname,f.floorcode as floorcode,"
 	        		+ "f.alias as alias,b.blockcode as blockcode,f.description as description,r.status as status"
 	        		+ " from room as r join purposeofroom as rp on rp.rpid=r.rpid "
-	        		+ "join floor as f on r.floid=f.floid join block as b on f.bloid=b.bloid");
+	        		+ "join floor as f on r.floid=f.floid join block as b on f.bloid=b.bloid");*/
+	        
+	        StringBuilder sqlBuilder = new StringBuilder("SELECT r.romid AS roomid, " +
+	        			"r.bloid AS bloid,r.roomnumber AS roomnumber,b.blockcode as blockcode, " +
+	        			"r.floid AS floid,rp.roompurpose AS purposeofroom, " +
+	        			"r.status AS roomstatus,r.rpid AS rpid, " +
+	        			"b.blockname AS blockname,f.floorname AS floorname, " +
+	        			"f.floorcode AS floorcode, f.alias AS alias, " +
+	        			"f.description AS description,r.status AS status " +
+	        			"FROM room AS r LEFT JOIN purposeofroom AS rp ON rp.rpid = r.rpid " +
+	        			"LEFT JOIN floor AS f ON r.floid = f.floid " +
+	        			"LEFT JOIN block AS b ON f.bloid = b.bloid");
 	        List<String> conditions = new ArrayList<>();
 	        List<Object> parameters = new ArrayList<>();
 	        if (bb != null) {

@@ -630,7 +630,7 @@ rotate
 								<p>
 									QUALITY CHECK <i class="right fas fa-angle-left"></i>
 								</p>
-						</a>
+									</a>
 							<ul class="nav nav-treeview">
 								<li class="nav-item" id="applyqc"><a href="#"
 									class="nav-link"> <i class="far fa-circle nav-icon"></i>
@@ -649,28 +649,27 @@ rotate
 							style="background: #5b8c84; font-weight: bold; color: white;">
 								<i class="fas fa-tachometer-alt nav-icon"></i>
 								<p>
-									ALLOCATION OF ROOMS FOR ITEMS<i class="right fas fa-angle-left"></i>
+									ALLOT ITEMS TO ROOMS<i class="right fas fa-angle-left"></i>
 								</p>
-						</a>
-
-							<ul class="nav nav-treeview">
-								<li class="nav-item"><a href="#" class="nav-link"> <i
-										class="fas fa-hand-holding-usd nav-icon"></i>
-										<p>
-											GENERAL <i class="nav-icon fas fa-angle-left right"></i>
-										</p>
 								</a>
+									<ul class="nav nav-treeview">
+										<li class="nav-item"><a href="#" class="nav-link"> 
+										<i class="fas fa-hand-holding-usd nav-icon"></i>
+											<p>
+												GENERAL <i class="nav-icon fas fa-angle-left right"></i>
+											</p>
+										</a>
 									<ul class="nav nav-treeview">
 										<li class="nav-item" id="alotitemtoroom"><a href="#"
 											class="nav-link"> <i class="far fa-circle nav-icon"></i>
-												<p>ALLOCATION</p>
+												<p>ALLOT</p>
 										</a></li>
 										<li class="nav-item" id="allotroomreport"><a href="#"
 											class="nav-link"> <i class="far fa-circle nav-icon"></i>
 												<p>REPORT</p>
 										</a></li>
 									</ul>
-							</ul>
+									</ul>
 
 							<ul class="nav nav-treeview">
 								<li class="nav-item"><a href="#" class="nav-link"> <i
@@ -682,7 +681,7 @@ rotate
 									<ul class="nav nav-treeview">
 										<li class="nav-item" id="specalotitemtoroom"><a href="#"
 											class="nav-link"> <i class="far fa-circle nav-icon"></i>
-												<p>ALLOCATION</p>
+												<p>ALLOT</p>
 										</a></li>
 										<li class="nav-item" id="specallotroomreport"><a href="#"
 											class="nav-link"> <i class="far fa-circle nav-icon"></i>
@@ -697,19 +696,31 @@ rotate
 								<i class="fas fa-tachometer-alt nav-icon"></i>
 								<p>ROOM SHIFTING <i class="right fas fa-angle-left"></i></p>
 								</a>
-							<ul class="nav nav-treeview">
-								<li class="nav-item" id="roomshift"><a href="#"
-									class="nav-link"> <i class="far fa-circle nav-icon"></i>
-										<p>ITEM ROOM SHIFTING</p></a></li>
-								<li class="nav-item" id="appviewrdelqc"><a href="#"
-									class="nav-link"> <i class="far fa-circle nav-icon"></i>
-										<p>UPLOAD, MODIFY, DELETE</p>
-								</a></li>
-								<li class="nav-item" id="reportqc"><a href="#"
-									class="nav-link"> <i class="far fa-circle nav-icon"></i>
-										<p>REPORT</p>
-								</a></li>
-							</ul></li>
+								
+								<ul class="nav nav-treeview">
+										<li class="nav-item"><a href="#" class="nav-link"> 
+										<i class="fas fa-hand-holding-usd nav-icon"></i>
+											<p>
+												GENERAL <i class="nav-icon fas fa-angle-left right"></i>
+											</p>
+										</a>
+									<ul class="nav nav-treeview">
+										<li class="nav-item" id="roomshift"><a href="#"
+											class="nav-link"> <i class="far fa-circle nav-icon"></i>
+										<p>ROOM SHIFTING (Without Serial No.)</p></a>
+										</li>
+										
+										<li class="nav-item" id="roomshiftwithsrlno"><a href="#"
+											class="nav-link"> <i class="far fa-circle nav-icon"></i>
+										<p>ROOM SHIFTING (With Serial No.)</p></a>
+										</li>
+																			
+									</ul>
+									</ul>
+									
+								
+								
+							</li>
 
 
 						<li class="nav-item"><a href="#" class="nav-link"

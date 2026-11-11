@@ -145,6 +145,204 @@ public class RoomShiftingDao extends BaseDAO {
 	    }
 	}
 		
+	public List<RoomShiftingBean> getRsftidBasedDetails(Connection con, RoomShiftingBean bb) {
+		PreparedStatement ps = null;
+		ResultSet rs = null;
+		List<RoomShiftingBean> baseClasses = new ArrayList<>();
+		StringBuilder sqlBuilder = new StringBuilder("select rsftid,acadid,depid,qureid,genitemid,invid,grialid, " +
+			    "fromromid,toromid,shiftqty,datevalue,filename,description,username,"+
+			    "status,createdat from roomshifting");
+		List<String> conditions = new ArrayList<>();
+		List<Object> parameters = new ArrayList<>();
+		if (bb != null && bb.getRsftid() != null && !bb.getRsftid().isEmpty()) {
+		    conditions.add("rsftid = ?");
+		    parameters.add(bb.getRsftid());
+		}
+		if (!conditions.isEmpty()) {
+		    sqlBuilder.append(" WHERE ").append(String.join(" AND ", conditions));
+		}
+		try {
+			ps = con.prepareStatement(sqlBuilder.toString());
+			for (int i = 0; i < parameters.size(); i++) {
+				ps.setObject(i + 1, parameters.get(i));
+			}
+			rs = ps.executeQuery();
+			while (rs.next()) {
+			RoomShiftingBean currentBb = new RoomShiftingBean();
+				currentBb.setRsftid(rs.getString("rsftid"));
+				currentBb.setAcadid(rs.getString("acadid"));
+				currentBb.setDepid(rs.getString("depid"));
+				currentBb.setQureid(rs.getString("qureid"));
+				currentBb.setGenitem(rs.getString("genitemid"));
+				currentBb.setInvid(rs.getString("invid"));
+				currentBb.setGrialid(rs.getString("grialid"));
+				currentBb.setFromromid(rs.getString("fromromid"));
+				currentBb.setToromid(rs.getString("toromid"));
+				currentBb.setShiftcount(rs.getString("shiftqty"));
+				currentBb.setDatevalue(rs.getString("datevalue"));
+				currentBb.setFilename(rs.getString("filename"));
+				currentBb.setDescription(rs.getString("description"));
+				currentBb.setStatus(rs.getString("status"));
+				currentBb.setUsername(rs.getString("username"));
+				currentBb.setCreatedat(rs.getString("createdat"));
+				baseClasses.add(currentBb);
+			}
+		} catch (SQLException e) {
+			log.error("Error retrieving Room Allocation details: " + e.getMessage());
+		} finally {
+			if (rs != null)
+				try {
+					rs.close();
+				} catch (SQLException ignored) {
+				}
+			if (ps != null)
+				try {
+					ps.close();
+				} catch (SQLException ignored) {
+				}
+		}
+		return baseClasses;
+	}
+	
+	public RoomShiftingBean addRoomShiftingAgainDetails(
+	        Connection con, RoomShiftingBean request) throws SQLException {
+
+	    final String selectSql =
+	        "SELECT rsftid, acadid, depid, qureid, genitemid, invid, grialid, " +
+	        "fromromid, toromid, shiftqty, filename, description " +
+	        "FROM roomshifting " +
+	        "WHERE rsftid = ? AND status = 'current' " +
+	        "FOR UPDATE";
+
+	    final String reduceOldSql =
+	        "UPDATE roomshifting " +
+	        "SET shiftqty = ? " +
+	        "WHERE rsftid = ? AND status = 'current'";
+
+	    final String shiftOldSql =
+	        "UPDATE roomshifting " +
+	        "SET status = 'shifted' " +
+	        "WHERE rsftid = ? AND status = 'current'";
+
+	    final String insertSql =
+	        "INSERT INTO roomshifting " +
+	        "(acadid, depid, qureid, genitemid, invid, grialid, " +
+	        "fromromid, toromid, shiftqty, datevalue, filename, description, " +
+	        "username, status, createdat) " +
+	        "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'current', NOW())";
+
+	    BigDecimal requestedQty;
+	    try {
+	        requestedQty = new BigDecimal(request.getShiftcount());
+	    } catch (NumberFormatException | NullPointerException e) {
+	        throw new SQLException("Invalid quantity to shift.", e);
+	    }
+
+	    if (requestedQty.signum() <= 0) {
+	        throw new SQLException("Quantity to shift must be greater than zero.");
+	    }
+
+	    RoomShiftingBean old = new RoomShiftingBean();
+
+	    // Lock and read the source row so concurrent requests cannot shift
+	    // the same remaining quantity.
+	    try (PreparedStatement ps = con.prepareStatement(selectSql)) {
+	        ps.setString(1, request.getRsftid());
+
+	        try (ResultSet rs = ps.executeQuery()) {
+	            if (!rs.next()) {
+	                throw new SQLException(
+	                    "Current room shifting record was not found.");
+	            }
+
+	            old.setRsftid(rs.getString("rsftid"));
+	            old.setAcadid(rs.getString("acadid"));
+	            old.setDepid(rs.getString("depid"));
+	            old.setQureid(rs.getString("qureid"));
+	            old.setGenitem(rs.getString("genitemid"));
+	            old.setInvid(rs.getString("invid"));
+	            old.setGrialid(rs.getString("grialid"));
+	            old.setFromromid(rs.getString("fromromid"));
+	            old.setToromid(rs.getString("toromid"));
+	            old.setFilename(rs.getString("filename"));
+	            old.setDescription(rs.getString("description"));
+	            old.setShiftcount(rs.getString("shiftqty"));
+	        }
+	    }
+
+	    BigDecimal availableQty;
+	    try {
+	        availableQty = new BigDecimal(old.getShiftcount());
+	    } catch (NumberFormatException | NullPointerException e) {
+	        throw new SQLException(
+	            "The current record has an invalid shift quantity.", e);
+	    }
+
+	    if (availableQty.signum() <= 0 || requestedQty.compareTo(availableQty) > 0) {
+	        throw new SQLException(
+	            "Quantity to shift exceeds the quantity on the current record.");
+	    }
+
+	    boolean fullShift = requestedQty.compareTo(availableQty) == 0;
+
+	    if (fullShift) {
+	        try (PreparedStatement ps = con.prepareStatement(shiftOldSql)) {
+	            ps.setString(1, old.getRsftid());
+	            if (ps.executeUpdate() != 1) {
+	                throw new SQLException(
+	                    "Could not mark the old room shifting record as shifted.");
+	            }
+	        }
+	    } else {
+	        BigDecimal remainingQty = availableQty.subtract(requestedQty);
+
+	        try (PreparedStatement ps = con.prepareStatement(reduceOldSql)) {
+	            ps.setBigDecimal(1, remainingQty);
+	            ps.setString(2, old.getRsftid());
+	            if (ps.executeUpdate() != 1) {
+	                throw new SQLException(
+	                    "Could not reduce the quantity on the old record.");
+	            }
+	        }
+	    }
+
+	    try (PreparedStatement ps = con.prepareStatement(
+	            insertSql, Statement.RETURN_GENERATED_KEYS)) {
+	        ps.setString(1, old.getAcadid());
+	        ps.setString(2, old.getDepid());
+	        ps.setString(3, old.getQureid());
+	        ps.setString(4, old.getGenitem());
+	        ps.setString(5, old.getInvid());
+	        ps.setString(6, old.getGrialid());
+
+	        // The shifted item starts from the old row's destination.
+	        ps.setString(7, old.getToromid());
+	        ps.setString(8, request.getToromid());
+
+	        ps.setBigDecimal(9, requestedQty);
+	        ps.setString(10, request.getDatevalue());
+	        ps.setString(11, old.getFilename());
+	        ps.setString(12, request.getDescription() == null
+	                ? old.getDescription()
+	                : request.getDescription());
+	        ps.setString(13, request.getUsername());
+
+	        if (ps.executeUpdate() != 1) {
+	            throw new SQLException("Room shifting insert failed.");
+	        }
+
+	        try (ResultSet keys = ps.getGeneratedKeys()) {
+	            if (keys.next()) {
+	                request.setRsftid(keys.getString(1));
+	            }
+	        }
+	    }
+
+	    request.setShiftcount(requestedQty.toPlainString());
+	    request.setStatus("current");
+	    return request;
+	}
+	
 	public List<RoomAllocationBean> getRoomAllocationDetails(Connection con, RoomAllocationBean bb) {
 		PreparedStatement ps = null;
 		ResultSet rs = null;

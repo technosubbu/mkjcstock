@@ -25,8 +25,8 @@ if (acadIdParam != null && !acadIdParam.isEmpty()) {
 		while (itr1.hasNext()) {
 	RoomAllocationBean cb = (RoomAllocationBean) itr1.next();%>
 	<div class="modal-body" id="actualModalFormContent">
-		<input type="hidden" name="udepid" id="udepid" value="<%=acadIdParam%>"/>
-		<input type="hidden" name="ugromidvalue" id="ugromidvalue" value="<%=hidroomidvalue%>"/>
+		<input type="hidden" name="udepidvalue" id="udepidvalue" value="<%=acadIdParam%>"/>
+		<input type="hidden" name="usromidvalue" id="usromidvalue" value="<%=hidroomidvalue%>"/>
 		<div class="row">
 		<div class="col-4">
 			<div class="form-group">
@@ -52,29 +52,29 @@ if (acadIdParam != null && !acadIdParam.isEmpty()) {
 		<div class="row">
 		<div class="col-4">
 		<div class="form-group">
-			<label for="alotrom">Total Item Allotted</label><small>(for This Room)</small>
-			<input class="form-control" type="text" id="alotrom" name="alotrom" readonly 
-			value="<%=cb.getAllotedqty()%>--(<%=cb.getUnit()%>)"/>
+			<label for="saalotrom">Item Shifted</label><small>(for This Room)</small>
+			<input class="form-control" type="text" id="saalotrom" name="saalotrom" readonly 
+			value="<%=cb.getShiftqty()%>--(<%=cb.getUnit()%>)"/>
 		</div>
 		</div>
 		<div class="col-2">
 		<div class="form-group">
-			<label for="shftrom">Quantity to shift</label> 
-			<input class="form-control" type="text" id="shftrom" 
-			name="shftrom" onkeyup="calcqtysft(this.value)" value=""/>
+			<label for="shftaginrom">Quantity to shift</label> 
+			<input class="form-control" type="text" id="shftaginrom" 
+			name="shftaginrom" onkeyup="shagcalcqtysft(this.value)" value=""/>
 		</div>
 		</div>
 		<div class="col-3">
 		<div class="form-group">
-		<label for="ustatus">Status</label> <input type="text"
-			class="form-control" id="ustatus" name="ustatus" readonly
+		<label for="usastatus">Status</label> <input type="text"
+			class="form-control" id="usastatus" name="usastatus" readonly
 			value="<%=cb.getStatus()%>">
 		</div>
 		</div>
 		<div class="col-3">
 		<div class="form-group">
-		<label for="udatevalue">Date Value</label> <input type="date"
-			class="form-control" id="udatevalue" name="udatevalue"
+		<label for="usadatevalue">Date Value</label> <input type="date"
+			class="form-control" id="usadatevalue" name="usadatevalue"
 			value="">
 		</div>
 		</div>
@@ -83,8 +83,8 @@ if (acadIdParam != null && !acadIdParam.isEmpty()) {
 		<div class="row">
 		<div class="col-12">
 		<div class="form-group">
-		<label for="fromroom">Origin Room</label>
-		<input type="text" class="form-control" id="fromroom" name="fromroom" readonly
+		<label for="safromroom">Origin Room</label>
+		<input type="text" class="form-control" id="safromroom" name="safromroom" readonly
 		value="<%=cb.getFromblockname()%> - <%=cb.getFromfloorname()%> - Room Number (<%=cb.getFromroomnumber()%>) - (<%=cb.getFromroompurpose()%>)">
 		</div>
 		</div>
@@ -93,8 +93,8 @@ if (acadIdParam != null && !acadIdParam.isEmpty()) {
 		<div class="row">
 		<div class="col-12">
 		<div class="form-group">
-		<label for="toroom">Current Room</label>
-		<input type="text" class="form-control" id="toroom" name="toroom" readonly
+		<label for="satoroom">Current Room</label>
+		<input type="text" class="form-control" id="satoroom" name="satoroom" readonly
 		value="<%=cb.getToblockname()%> - <%=cb.getTofloorname()%> - Room Number (<%=cb.getToroomnumber()%>) - (<%=cb.getToroompurpose()%>)">
 		</div>
 		</div>
@@ -105,9 +105,9 @@ if (acadIdParam != null && !acadIdParam.isEmpty()) {
 		<div class="row">
 		<div class="col-4">
 			<div class="form-group">
-				<label for="blockname1">BLOCK NAME</label> <select
-					class="form-control getfloorbafloor1" id="blockname1"
-					name="blockname1">
+				<label for="sablockname1">BLOCK NAME</label> <select
+					class="form-control sagetfloorbafloor1" id="sablockname1"
+					name="sablockname1">
 					<option value="">Select Any One</option>
 					<%
 					BlockSettingsService service = new BlockSettingsService();
@@ -125,17 +125,17 @@ if (acadIdParam != null && !acadIdParam.isEmpty()) {
 		</div>
 		<div class="col-3">
 			<div class="form-group">
-				<label for="floorname1">FLOOR NAME</label> <select
-					class="form-control getroomdetails1" id="floorname1" name="floorname1">
+				<label for="safloorname1">FLOOR NAME</label> <select
+					class="form-control sagetroomdetails1" id="safloorname1" name="safloorname1">
 					<option value="">Select Any One</option>
 				</select>
 			</div>
 		</div>
 		<div class="col-4">
 			<div class="form-group">
-				<label for="roomnumber1">Room Number &amp; (Purpose)</label> 
-				<select	class="form-control getalloteditmdtls" id="roomnumber1"
-					name="roomnumber1">
+				<label for="saroomnumber1">Room Number &amp; (Purpose)</label> 
+				<select	class="form-control getalloteditmdtls" id="saroomnumber1"
+					name="saroomnumber1">
 					<option value="">Select Any One</option>
 				</select>
 			</div>

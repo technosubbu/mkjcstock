@@ -242,15 +242,7 @@ table {
 					<h3 class="card-title">
 						<b>ROOM SHIFTING</b>
 					</h3>
-					<div class="card-tools">
-						<div class="col" id="adddept">
-							<button type="button" class="btn btn-default"
-								onclick="updateallocation()">
-								<i class="fa fa-id-badge" aria-hidden="true"></i> &nbsp; <b>Update
-									Allocation</b>
-							</button>
-						</div>
-					</div>
+					
 				</div>
 			</div>
 		</div>
@@ -331,7 +323,7 @@ table {
 						<tr>
 							<th width="5%">SI. NO.</th>
 							<th width="10%">Photo</th>
-							<th width="12%">Room Number</th>
+							<th width="12%">Origin Room</th>
 							<th width="10%">Item Name</th>
 							<th width="30%">Item Properties</th>
 							<th width="7%">Item Code</th>
@@ -391,7 +383,7 @@ table {
 					<div class="modal-footer justify-content-between">
 						<button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
 						<input type="button" class="btn btn-success" value="Shift Again"
-							onclick="shifttoanotherroom()">
+							onclick="shiftagainitmtoroom()">
 					</div>
 				</form>
 			</div>
@@ -421,5 +413,4 @@ table {
 <script>
 	var contextPathValue = "${pageContext.request.contextPath}";
 </script>
-
 </html>

@@ -3210,8 +3210,7 @@
     	<servlet-name>AddRoomShifting</servlet-name>
     	<url-pattern>/portal/AddRoomShifting</url-pattern>
   	</servlet-mapping>
-  	  	
-  	<servlet>
+ 	<servlet>
     	<description></description>
     	<display-name>GetItemDetailsRoomAllottedCriteriaApplied</display-name>
     	<servlet-name>GetItemDetailsRoomAllottedCriteriaApplied</servlet-name>
@@ -3220,5 +3219,26 @@
   	<servlet-mapping>
     	<servlet-name>GetItemDetailsRoomAllottedCriteriaApplied</servlet-name>
     	<url-pattern>/portal/GetItemDetailsRoomAllottedCriteriaApplied</url-pattern>
+  	</servlet-mapping>
+  	<servlet>
+    	<description></description>
+    	<display-name>AddRoomShiftAgain</display-name>
+    	<servlet-name>AddRoomShiftAgain</servlet-name>
+    	<servlet-class>com.mkjcstock.controller.roomshifting.AddRoomShiftAgain</servlet-class>
+ 	</servlet>
+  	<servlet-mapping>
+    	<servlet-name>AddRoomShiftAgain</servlet-name>
+    	<url-pattern>/portal/AddRoomShiftAgain</url-pattern>
+  	</servlet-mapping>
+  	
+  	<servlet>
+    	<description></description>
+    	<display-name>GetItemDtlswSrlNoCriteriaApplied</display-name>
+    	<servlet-name>GetItemDtlswSrlNoCriteriaApplied</servlet-name>
+    	<servlet-class>com.mkjcstock.controller.roomshifting.GetItemDtlswSrlNoCriteriaApplied</servlet-class>
+ 	</servlet>
+  	<servlet-mapping>
+    	<servlet-name>GetItemDtlswSrlNoCriteriaApplied</servlet-name>
+    	<url-pattern>/portal/GetItemDtlswSrlNoCriteriaApplied</url-pattern>
   	</servlet-mapping>
 </web-app>

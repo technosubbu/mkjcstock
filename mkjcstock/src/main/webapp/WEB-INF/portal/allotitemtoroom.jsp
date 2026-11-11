@@ -247,13 +247,13 @@ table {
 			<div class="card">
 				<div class="card-header">
 					<h3 class="card-title">
-						<b>ALLOCATION OF ROOMS FOR ITEMS</b>
+						<b>ASSIGNING ITEMS TO ROOMS</b>
 					</h3>
 					<div class="card-tools">
 						<div class="col" id="adddept">
 							<button type="button" class="btn btn-default"
 								onclick="updateallocation()">
-								<i class="fa fa-id-badge" aria-hidden="true"></i> &nbsp; <b>Update Allocation</b>
+								<i class="fa fa-id-badge" aria-hidden="true"></i> &nbsp; <b>Edit Details</b>
 							</button>
 						</div>
 					</div>
@@ -551,7 +551,7 @@ table {
 									</div>
 									<div class="card-footer justify-content-between">
 										<input type="submit" class="btn btn-success ml-8"
-											value="Allocate" onclick="addtoroomallocation()">
+											value="Allot" onclick="addtoroomallocation()">
 									</div>
 								</div>
 							</div>
@@ -649,7 +649,7 @@ table {
 				</div>
 
 				<div class="card-footer justify-content-between">
-					<input type="submit" class="btn btn-primary ml-8" value="Allocate"
+					<input type="submit" class="btn btn-primary ml-8" value="Allot to Different Room"
 						onclick="clicktoallot()">
 				</div>
 			</div>

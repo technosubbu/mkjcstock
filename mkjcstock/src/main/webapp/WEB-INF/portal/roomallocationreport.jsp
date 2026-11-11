@@ -249,7 +249,7 @@ table {
 			<div class="card">
 				<div class="card-header">
 					<h3 class="card-title">
-						<b>Room Allocation - Report</b>
+						<b>ROOM-WISE ITEM ALLOCATION REPORT</b>
 					</h3>
 
 				</div>

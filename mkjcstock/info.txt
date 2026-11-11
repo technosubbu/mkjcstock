@@ -260,7 +260,7 @@ foreign key(genitemid) references genericitem(genitemid),foreign key(invid) refe
 FOREIGN KEY(romid) REFERENCES room(romid));
 
 create table allotromsrlnos(arsnid int(8) primary key auto_increment not null,acadid int(3),depid int(3),qureid int(3),
-genitemid int(8),invid bigint(10),invfaid int(8),invsnid bigint(10),romid int(3), utilisedcount varchar(5),
+genitemid int(8),invid bigint(10),invfaid int(8),invsnid bigint(10),romid int(3), utilisedcount varchar(5),shiftqty varchar(30),
 username varchar(100),description varchar(300),status varchar(100),
 createdat datetime,foreign key(acadid) references academicyear(acadid), 
 foreign key(depid) references departmenttype(depid),foreign key(qureid) references quotationregister(qureid),
@@ -292,6 +292,14 @@ foreign key(acadid) references academicyear(acadid),foreign key(depid) reference
 foreign key(qureid) references quotationregister(qureid),foreign key(genitemid) references genericitem(genitemid),
 foreign key(invid) references invoicedetails(invid), foreign key(fromromid) references room(romid),
 foreign key(toromid) references room(romid),foreign key(grialid) references itemroomallocation(grialid)); 
+
+create table roomshiftingsrlno(rsfsrnoid int(8)primary key auto_increment not null,acadid int(3),depid int(3),
+qureid int(3),invid bigint(10),invsnid bigint(10),arsnid int(8),fromromid int(3),toromid int(3),
+shiftqty varchar(30),datevalue date,filename varchar(300),description varchar(500),username varchar(100),status varchar(30),
+createdat datetime,foreign key(acadid) references academicyear(acadid),foreign key(depid) references departmenttype(depid),
+foreign key(qureid) references quotationregister(qureid),foreign key(invid) references invoicedetails(invid), 
+foreign key(invsnid) references invitemserialnos(invsnid),foreign key(fromromid) references room(romid),
+foreign key(toromid) references room(romid),foreign key(arsnid) references allotromsrlnos(arsnid));
 
 //
 Bus transport

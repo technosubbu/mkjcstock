@@ -249,11 +249,9 @@ table {
 			<div class="card">
 				<div class="card-header">
 					<h3 class="card-title">
-						<b>Room Allocation - Report</b>
+						<b>ROOM-WISE ITEM ALLOCATION REPORT</b>
 					</h3>
-
 				</div>
-
 			</div>
 		</div>
 
@@ -264,10 +262,8 @@ table {
 				<div class="card-header">
 					<h3 class="card-title">Vendor Invoice Details</h3>
 				</div>
-
 				<div class="card-body table-responsive">
 					<form autocomplete="off">
-
 						<div class="card col-12">
 							<div class="card-body">
 								<div class="row">
@@ -276,24 +272,19 @@ table {
 											<label for="pracayr">Academic Year<span>**</span></label> <select
 												class="form-control" id="pracayr" name="pracayr">
 												<option value="">Select Any One</option>
-												<%
-												AcademicYearService acaYearService = new AcademicYearService();
+												<%AcademicYearService acaYearService = new AcademicYearService();
 												AcademicYearBean rbean = new AcademicYearBean();
 												String activestatus = "active";
 												List<AcademicYearBean> rlistBean = acaYearService.getStatusBasedAcademicYearList(activestatus);
 												Iterator<AcademicYearBean> racairb = rlistBean.listIterator();
 												while (racairb.hasNext()) {
 													AcademicYearBean sbd = new AcademicYearBean();
-													sbd = (AcademicYearBean) racairb.next();
-												%>
+													sbd = (AcademicYearBean) racairb.next();%>
 												<option value="<%=sbd.getAcadid()%>"><%=sbd.getAcademicyear()%></option>
-												<%
-												}
-												%>
+												<% } %>
 											</select>
 										</div>
 									</div>
-
 									<div class="col-4">
 										<div class="form-group">
 											<label for="prltgetdept">Departments</label> <select
@@ -313,15 +304,11 @@ table {
 													<%=sbd.getDepcode()%> --
 													<%=sbd.getDepartmentname()%>
 												</option>
-												<%
-												}
-												%>
+												<%	}	%>
 											</select>
 										</div>
 									</div>
-
 									<div class="col-3">
-										<!-- getquotbasitemname -->
 										<div class="form-group">
 											<label for="pllqouteno">Quotation No.</label> <select
 												class="form-control getquotbasinvdetaqc" id="pllqouteno"

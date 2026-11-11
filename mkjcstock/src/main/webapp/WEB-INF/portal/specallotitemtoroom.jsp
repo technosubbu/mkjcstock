@@ -21,7 +21,7 @@
 <html>
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
-<title>Allocation of Item for Room</title>
+<title>ASSIGNING ITEMS TO ROOMS</title>
 <link rel="stylesheet" href="assets/css/dataTables.bootstrap4.min.css">
 <link rel="stylesheet" href="assets/css/responsive.bootstrap4.min.css">
 <link rel="stylesheet" href="assets/css/sansuriya.css">
@@ -256,14 +256,14 @@ table {
 			<div class="card">
 				<div class="card-header">
 					<h3 class="card-title">
-						<b>ALLOCATION OF ROOMS FOR ITEM (for Custom Build Items)</b>
+						<b>ASSIGNING ITEMS TO ROOMS (for Custom Build Items)</b>
 					</h3>
 					<div class="card-tools">
 						<div class="col" id="adddept">
 							<button type="button" class="btn btn-default"
 								onclick="updatespecallocation()">
 								<i class="fa fa-id-badge" aria-hidden="true"></i> &nbsp; 
-								<b>Update Allocation</b>
+								<b>Edit</b>
 							</button>
 						</div>
 					</div>
@@ -550,7 +550,7 @@ table {
 										</div>
 										<div class="col-3">
 											<div class="form-group">
-												<label for="spracuralloc">Current Allocation</label> <input
+												<label for="spracuralloc">Allotted Details</label> <input
 													class="form-control" type="number" id="spracuralloc"
 													name="spracuralloc" min="0" value=""
 													onkeyup="specstockallocation(this.value)">
@@ -568,7 +568,7 @@ table {
 									</div>
 									<div class="card-footer justify-content-between">
 										<input type="submit" class="btn btn-success ml-8"
-											value="Allocate" onclick="addspectoroomallocation()">
+											value="Allot" onclick="addspectoroomallocation()">
 									</div>
 								</div>
 							</div>
@@ -668,7 +668,7 @@ table {
 				</div>
 
 				<div class="card-footer justify-content-between">
-					<input type="submit" class="btn btn-primary ml-8" value="Allocate"
+					<input type="submit" class="btn btn-primary ml-8" value="Allot to Different Room"
 						onclick="clickspectoallot()">
 				</div>
 			</div>

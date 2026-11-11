@@ -63,6 +63,57 @@ public class RoomShiftingService {
 		}
 	}
 		
+	public List<RoomShiftingBean> getRsftidBasedDetails(RoomShiftingBean bb) {
+	    Connection con = null;
+	   try {
+	 	   log.info("Room Shifting Service Details");
+	 	   if(bb==null) {
+	 		   throw new IllegalArgumentException("Got Room Shifting details are empty");
+	 	    }
+	        con = db.getconnection();
+	        TransactionManager.begin(con);
+	        List<RoomShiftingBean> list =
+	        		dao.getRsftidBasedDetails(con,bb);
+	        TransactionManager.commit(con);
+	        return list;
+	    	} catch (Exception e) {
+	        TransactionManager.rollback(con);
+	        return null;
+	    	} finally {
+	        TransactionManager.end(con);
+	        db.closeConnection(con);
+	    }
+	}
+	
+	public RoomShiftingBean addRoomShiftingAgainDetails(RoomShiftingBean bean)
+	        throws Exception {
+	    if (bean == null) {
+	        throw new IllegalArgumentException("Details are required.");
+	    }
+
+	    Connection con = null;
+	    try {
+	        con = db.getconnection();
+	        TransactionManager.begin(con);
+
+	        RoomShiftingBean result = dao.addRoomShiftingAgainDetails(con, bean);
+	        if (result == null) {
+	            throw new IllegalStateException(
+	                    "Failed to create the room shifting record.");
+	        }
+
+	        TransactionManager.commit(con);
+	        return result;
+	    } catch (Exception e) {
+	        TransactionManager.rollback(con);
+	        log.error("Error creating room shifting record", e);
+	        throw e;
+	    } finally {
+	        TransactionManager.end(con);
+	        db.closeConnection(con);
+	    }
+	}
+	
 	public List<RoomAllocationBean> getRoomAllocationDetails(RoomAllocationBean bb) {
 	    Connection con = null;
 	   try {

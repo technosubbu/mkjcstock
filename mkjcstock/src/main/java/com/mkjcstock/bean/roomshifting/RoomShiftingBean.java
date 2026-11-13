@@ -3,6 +3,7 @@ package com.mkjcstock.bean.roomshifting;
 public class RoomShiftingBean {
 	
 private String rsftid;
+private String rsfsrnoid;
 private String fromromid;
 private String toromid;
 private String qcid;
@@ -963,5 +964,10 @@ public String getShiftcount() {
 public void setShiftcount(String shiftcount) {
 	this.shiftcount = shiftcount;
 }
-
+public String getRsfsrnoid() {
+	return rsfsrnoid;
+}
+public void setRsfsrnoid(String rsfsrnoid) {
+	this.rsfsrnoid = rsfsrnoid;
+}
 }

@@ -718,9 +718,26 @@ rotate
 									</ul>
 									</ul>
 									
-								
-								
-							</li>
+								<ul class="nav nav-treeview">
+										<li class="nav-item"><a href="#" class="nav-link"> 
+										<i class="fas fa-hand-holding-usd nav-icon"></i>
+											<p>
+												Custom - Generic Item <i class="nav-icon fas fa-angle-left right"></i>
+											</p>
+										</a>
+									<ul class="nav nav-treeview">
+										<li class="nav-item" id="roomshiftspec"><a href="#"
+											class="nav-link"> <i class="far fa-circle nav-icon"></i>
+										<p>ROOM SHIFTING (Without Serial No.)</p></a>
+										</li>
+										
+										<li class="nav-item" id="roomshiftwithsrlno"><a href="#"
+											class="nav-link"> <i class="far fa-circle nav-icon"></i>
+										<p>ROOM SHIFTING (With Serial No.)</p></a>
+										</li>
+									</ul>
+								</ul>
+										</li>
 
 
 						<li class="nav-item"><a href="#" class="nav-link"

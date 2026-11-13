@@ -125,13 +125,9 @@ table {
 }
 </style>
 </head>
-
 <body>
-	<%
-	if ((session.getAttribute("username")) != null) {
-	%>
-	<%
-	String user = (String) session.getAttribute("username");
+	<% if ((session.getAttribute("username")) != null) { %>
+	<%	String user = (String) session.getAttribute("username");
 	/* out.println(user); */
 	String userName = null;
 	String sessionID = null;
@@ -216,9 +212,7 @@ table {
 		<strong>Info! </strong>
 		<%=umessage%>
 	</div>
-	<%
-	}
-	%>
+	<% } %>
 
 	<%
 	if (delmessage != "") {
@@ -238,11 +232,9 @@ table {
 					<h3 class="card-title">
 						<b>ROOM SHIFTING</b>
 					</h3>
-					
 				</div>
 			</div>
 		</div>
-
 	</div>
 	<div class="row">
 		<div class="col-12">
@@ -293,7 +285,6 @@ table {
 											</select>
 										</div>
 									</div>
-
 								</div>
 							</div>
 						</div>
@@ -302,8 +293,7 @@ table {
 			</div>
 		</div>
 	</div>
-
-<div class="row" id="invoiceqcdetails">
+	<div class="row" id="invoiceqcdetails">
 		<div class="col-12">
 			<div class="card card-info">
 				<div class="card-header">
@@ -330,14 +320,12 @@ table {
 						</tr>
 						</thead>
 						<tbody id="roomAllocationRows">
-					
 						</tbody>
 					</table>
 				</div>
 			</div>
 		</div>
 	</div>
-			
 	<div id="updateroomsrlnoshifting-modal" class="modal fade"
 		data-backdrop="false" tabindex="-1" aria-hidden="true">
 		<div class="modal-dialog modal-lg">
@@ -355,14 +343,13 @@ table {
 					<div class="modal-footer justify-content-between">
 						<button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
 						<input type="button" class="btn btn-success" value="Shift"
-							onclick="shifttoanotherroom()">
+							onclick="shifttosrlnoanotherroom()">
 					</div>
 				</form>
 			</div>
 		</div>
 	</div>
-	
-	<div id="updateroomshiftagain-modal" class="modal fade"
+	<div id="updateroomsrlnoshiftagain-modal" class="modal fade"
 		data-backdrop="false" tabindex="-1" aria-hidden="true">
 		<div class="modal-dialog modal-lg">
 			<div class="modal-content">
@@ -379,13 +366,12 @@ table {
 					<div class="modal-footer justify-content-between">
 						<button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
 						<input type="button" class="btn btn-success" value="Shift Again"
-							onclick="shiftagainitmtoroom()">
+							onclick="shiftsrlnoagainitmtoroom()">
 					</div>
 				</form>
 			</div>
 		</div>
 	</div>
-			
 	<% } else {
 	HttpSession session1 = request.getSession();
 	session1.removeAttribute("username");
@@ -403,7 +389,6 @@ table {
 	type="text/javascript"></script>
 <script src="<%=request.getContextPath()%>/assets/js/jquery-validation/additional-methods.js"
 	type="text/javascript"></script>
-
 <script src="<%=request.getContextPath()%>/assets/js/client.js"
 	type="text/javascript"></script>
 <script>

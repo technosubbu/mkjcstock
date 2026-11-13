@@ -6,7 +6,7 @@
 <%@page import="java.util.List"%>
 <%@ page language="java" contentType="text/html; charset=ISO-8859-1"
 	pageEncoding="ISO-8859-1"%>
-<%String acadIdParam = (String) request.getAttribute("upacaid");
+<%String acadIdParam = (String)request.getAttribute("upacaid");
 String hidroomidvalue = request.getParameter("ugroomidgetavlue");
 System.out.println("room = "+ hidroomidvalue +";the get value is "+ request.getParameter("ugroomidgetavlue"));
 String currentAcayear = "";
@@ -19,19 +19,19 @@ if (acadIdParam != null && !acadIdParam.isEmpty()) {
 		String arsnid = acadIdParam;
 		RoomAllocationService quoteNoService = new RoomAllocationService();
 		RoomAllocationBean getBean = new RoomAllocationBean();
-		getBean.setGrialid(grialid);
-		List<RoomAllocationBean> ll = quoteNoService.getRoomAllocationDetails(getBean);
+		getBean.setArsnid(arsnid);
+		List<RoomAllocationBean> ll = quoteNoService.getRoomSrlNoAllocationDetails(getBean);
 		Iterator<RoomAllocationBean> itr1 = ll.listIterator();
 		while (itr1.hasNext()) {
-	RoomAllocationBean cb = (RoomAllocationBean) itr1.next();%>
-	<div class="modal-body" id="actualModalFormContent">
+		RoomAllocationBean cb = (RoomAllocationBean) itr1.next();%>
+		<div class="modal-body" id="actualModalFormContent">
 		<input type="hidden" name="udepid" id="udepid" value="<%=acadIdParam%>"/>
 		<input type="hidden" name="ugromidvalue" id="ugromidvalue" value="<%=hidroomidvalue%>"/>
 		<div class="row">
 		<div class="col-4">
 			<div class="form-group">
-				<label for="itmname">Item Name</label> 
-				<input class="form-control" type="text" id="itmname" name="itmname" readonly value="<%=cb.getGenericitemname()%>"/>
+				<label for="itmname">Serial Number (Item Name)</label> 
+				<input class="form-control" type="text" id="itmname" name="itmname" readonly value="<%=cb.getSerialno()%> ( <%=cb.getGenericitemname()%>)"/>
 			</div>
 		</div>
 		<div class="col-6">
@@ -48,7 +48,6 @@ if (acadIdParam != null && !acadIdParam.isEmpty()) {
 		</div>
 		</div>
 		</div>
-		
 		<div class="row">
 		<div class="col-4">
 		<div class="form-group">
@@ -79,7 +78,6 @@ if (acadIdParam != null && !acadIdParam.isEmpty()) {
 		</div>
 		</div>
 		</div>
-		
 		<div class="card">
 		<div class="card-body">
 		<div class="row">

@@ -269,8 +269,8 @@ foreign key(invfaid) references invfileattach(invfaid),foreign key(invsnid) refe
 FOREIGN KEY(romid) REFERENCES room(romid));
 
 create table allotspecromsrlnos(aspsrlid int(8) primary key auto_increment not null, acadid int(3), depid int(3),qureid int(3),
-genitemid int(8),invid bigint(10),invfaid int(8),romid int(3),itspecinvid bigint(10),
-allotedqty varchar(5),datevalue date,username varchar(100), description varchar(300),status varchar(100), createdat datetime, 
+genitemid int(8),invid bigint(10),invfaid int(8),romid int(3),itspecinvid bigint(10),allotedqty varchar(5),shiftqty varchar(30), 
+datevalue date,username varchar(100), description varchar(300),status varchar(100), createdat datetime, 
 foreign key(acadid) references academicyear(acadid), foreign key(depid) references departmenttype(depid),
 foreign key(qureid) references quotationregister(qureid),foreign key(genitemid) references genericitem(genitemid),
 foreign key(invid) references invoicedetails(invid),foreign key(invfaid) references invfileattach(invfaid),

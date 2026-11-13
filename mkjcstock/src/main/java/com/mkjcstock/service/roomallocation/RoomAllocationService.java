@@ -494,6 +494,72 @@ public class RoomAllocationService {
 	    }
 	}
 	
+	public List<RoomAllocationBean> getRoomSrlNoAllocationDetails(RoomAllocationBean bb) {
+	    Connection con = null;
+	   try {
+	 	   log.info("Room Allocation Service Details");
+	 	   if(bb==null) {
+	 		   throw new IllegalArgumentException("Got Room Allocation details are empty");
+	 	    }
+	        con = db.getconnection();
+	        TransactionManager.begin(con);
+	        List<RoomAllocationBean> list =
+	        		dao.getRoomSrlNoAllocationDetails(con,bb); //pending on dao side
+	        TransactionManager.commit(con);
+	        return list;
+	    } catch (Exception e) {
+	        TransactionManager.rollback(con);
+	        return null;
+	    } finally {
+	        TransactionManager.end(con);
+	        db.closeConnection(con);
+	    }
+	}
+	
+	public List<RoomAllocationBean> getRoomSrlnoItemShiftAgain(RoomAllocationBean bb) {
+	    Connection con = null;
+	   try {
+	 	   log.info("Room Allocation Service Details");
+	 	   if(bb==null) {
+	 		   throw new IllegalArgumentException("Got Room Allocation details are empty");
+	 	    }
+	        con = db.getconnection();
+	        TransactionManager.begin(con);
+	        List<RoomAllocationBean> list =
+	        		dao.getRoomSrlnoItemShiftAgain(con,bb); //pending on dao side
+	        TransactionManager.commit(con);
+	        return list;
+	    } catch (Exception e) {
+	        TransactionManager.rollback(con);
+	        return null;
+	    } finally {
+	        TransactionManager.end(con);
+	        db.closeConnection(con);
+	    }
+	}
+	
+	public List<RoomAllocationBean> getRoomSpecAllocationCriteriaAppliedDetails(RoomAllocationBean bb) {
+	    Connection con = null;
+	   try {
+	 	   log.info("Room Allocation Service Details");
+	 	   if(bb==null) {
+	 		   throw new IllegalArgumentException("Got Room Allocation details are empty");
+	 	    }
+	        con = db.getconnection();
+	        TransactionManager.begin(con);
+	        List<RoomAllocationBean> list =
+	        		dao.getRoomSpecAllocationCriteriaAppliedDetails(con,bb); //pending on dao side
+	        TransactionManager.commit(con);
+	        return list;
+	    } catch (Exception e) {
+	        TransactionManager.rollback(con);
+	        return null;
+	    } finally {
+	        TransactionManager.end(con);
+	        db.closeConnection(con);
+	    }
+	}
+	
 	private void rollback(Connection con){
 		if (con != null) {
 			try {

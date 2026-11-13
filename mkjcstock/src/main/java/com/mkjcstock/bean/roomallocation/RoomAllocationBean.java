@@ -148,6 +148,7 @@ private String fromroompurpose;
 private String toblockname;
 private String tofloorname;
 private String toroompurpose;
+private String rsfsrnoid;
 
 public String getQuotationdate() {
 	return quotationdate;
@@ -1032,5 +1033,10 @@ public String getToroompurpose() {
 public void setToroompurpose(String toroompurpose) {
 	this.toroompurpose = toroompurpose;
 }
-
+public String getRsfsrnoid() {
+	return rsfsrnoid;
+}
+public void setRsfsrnoid(String rsfsrnoid) {
+	this.rsfsrnoid = rsfsrnoid;
+}
 }

@@ -149,6 +149,7 @@ private String toblockname;
 private String tofloorname;
 private String toroompurpose;
 private String rsfsrnoid;
+private String sitrsid;
 
 public String getQuotationdate() {
 	return quotationdate;
@@ -1039,4 +1040,11 @@ public String getRsfsrnoid() {
 public void setRsfsrnoid(String rsfsrnoid) {
 	this.rsfsrnoid = rsfsrnoid;
 }
+public String getSitrsid() {
+	return sitrsid;
+}
+public void setSitrsid(String sitrsid) {
+	this.sitrsid = sitrsid;
+}
+
 }

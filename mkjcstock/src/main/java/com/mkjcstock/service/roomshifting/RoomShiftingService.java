@@ -38,7 +38,7 @@ public class RoomShiftingService {
 	    }
 	}
 		
-	public RoomShiftingBean addRoomShiftingDetails(RoomShiftingBean bean) throws Exception {
+	public RoomShiftingBean addRoomSpecShiftingDetails(RoomShiftingBean bean) throws Exception {
 		if (bean == null) {
 			throw new IllegalArgumentException("Details are required.");
 		}
@@ -47,12 +47,12 @@ public class RoomShiftingService {
 			log.info("Room Allocation started");
 			con = db.getconnection();
 			TransactionManager.begin(con);
-			RoomShiftingBean result = dao.addRoomShiftingDetails(con, bean);
+			RoomShiftingBean result = dao.addRoomSpecShiftingDetails(con, bean);
 			if (result == null) {
 				throw new IllegalStateException("Failed to create the room shifting record");
 			}
 			TransactionManager.commit(con);
-			log.info("Room shifting successfully. grialid: {}", result.getGrialid());
+			log.info("Room shifting successfully. aspsrlid: {}", result.getAspsrlid());
 			return result;
 		} catch (Exception e) {
 			rollback(con);
@@ -208,6 +208,53 @@ public class RoomShiftingService {
 	        TransactionManager.end(con);
 	        db.closeConnection(con);
 	    }
+	}
+	
+	public List<RoomShiftingBean> getAspsrlidBasedDetails(RoomShiftingBean bb) {
+	    Connection con = null;
+	   try {
+	 	   log.info("Room Shifting Service Details");
+	 	   if(bb==null) {
+	 		   throw new IllegalArgumentException("Got Room Shifting details are empty");
+	 	    }
+	        con = db.getconnection();
+	        TransactionManager.begin(con);
+	        List<RoomShiftingBean> list =
+	        		dao.getAspsrlidBasedDetails(con,bb); //pending on dao side
+	        TransactionManager.commit(con);
+	        return list;
+	    } catch (Exception e) {
+	        TransactionManager.rollback(con);
+	        return null;
+	    } finally {
+	        TransactionManager.end(con);
+	        db.closeConnection(con);
+	    }
+	}
+	
+	public RoomShiftingBean addRoomShiftingDetails(RoomShiftingBean bean) throws Exception {
+		if (bean == null) {
+			throw new IllegalArgumentException("Details are required.");
+		}
+		Connection con = null;
+		try {
+			log.info("Room Allocation started");
+			con = db.getconnection();
+			TransactionManager.begin(con);
+			RoomShiftingBean result = dao.addRoomShiftingDetails(con, bean);
+			if (result == null) {
+				throw new IllegalStateException("Failed to create the room shifting record");
+			}
+			TransactionManager.commit(con);
+			log.info("Room shifting successfully. grialid: {}", result.getGrialid());
+			return result;
+		} catch (Exception e) {
+			rollback(con);
+			log.error("Error creating Room shifting", e);
+			throw e;
+		} finally {
+			endAndClose(con);
+		}
 	}
 	
 	public List<RoomAllocationBean> getRoomAllocationDetails(RoomAllocationBean bb) {

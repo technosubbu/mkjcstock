@@ -3191,17 +3191,17 @@ public class RoomAllocationDao extends BaseDAO {
 	        Connection con, RoomAllocationBean bb) {
 	    List<RoomAllocationBean> results = new ArrayList<>();
 	    results.addAll(getSpecAllocationRows(con, bb));
-	    //results.addAll(getCurrentShiftRows(con, bb));
+	    results.addAll(getSpecCustomItemCurrentShiftRows(con, bb));
 	    return results;
 	}
 	
 	private List<RoomAllocationBean> getSpecAllocationRows(
 	        Connection con, RoomAllocationBean bb) {
-	StringBuilder sql = new StringBuilder(
-	        "SELECT ira.aspsrlid, ira.acadid, ira.depid, ira.qureid, " +
+			StringBuilder sql = new StringBuilder(
+	        "SELECT ira.aspsrlid as aspsrlid, ira.acadid, ira.depid, ira.qureid, " +
 	        "ira.genitemid, ira.invid,ira.invfaid, ira.romid,ira.itspecinvid, ira.allotedqty, ira.shiftqty, " +
 	        "ira.datevalue, ira.description, ira.status, ira.username, ira.createdat, " +
-	        "id.unit AS units, f.floorname, b.blockname, ay.academicyear, " +
+	        "id.unit AS units,isid.invitpropid,f.floorname, b.blockname, ay.academicyear, " +
 	        "dt.departmentname, qr.quotationno, gi.genitem, gi.itemcode AS genitemcode, " +
 	        "r.roomnumber, rp.roompurpose, ip.itemproperties " +
 	        "FROM allotspecromsrlnos ira " +
@@ -3230,9 +3230,368 @@ public class RoomAllocationDao extends BaseDAO {
 	    );
 
 	    List<Object> parameters = new ArrayList<>();
-	    appendAllocationFilters(sql, parameters, bb);
+	    appendSpecAllocationFilters(sql, parameters, bb);
+	    return executeSpecAllocationQuery(con, sql.toString(), parameters, "ALLOCATION");
+	}
+	
+	private void appendSpecAllocationFilters(
+	        StringBuilder sql,
+	        List<Object> parameters,
+	        RoomAllocationBean bb) {
+	    if (bb == null) {
+	        return;
+	    }
+	    if (bb.getAcadid() != null && !bb.getAcadid().isEmpty()) {
+	        sql.append(" AND ira.acadid = ?");
+	        parameters.add(bb.getAcadid());
+	    }
+	    if (bb.getDepid() != null && !bb.getDepid().isEmpty()) {
+	        sql.append(" AND ira.depid = ?");
+	        parameters.add(bb.getDepid());
+	    }
+	    if (bb.getQureid() != null && !bb.getQureid().isEmpty()) {
+	        sql.append(" AND ira.qureid = ?");
+	        parameters.add(bb.getQureid());
+	    }
+	    if (bb.getGenitemid() != null && !bb.getGenitemid().isEmpty()) {
+	        sql.append(" AND ira.genitemid = ?");
+	        parameters.add(bb.getGenitemid());
+	    }
+	    if (bb.getInvid() != null && !bb.getInvid().isEmpty()) {
+	        sql.append(" AND ira.invid = ?");
+	        parameters.add(bb.getInvid());
+	    }
+	    if (bb.getRomid() != null && !bb.getRomid().isEmpty()) {
+	        sql.append(" AND ira.romid = ?");
+	        parameters.add(bb.getRomid());
+	    }
+	    if (bb.getAspsrlid() != null && !bb.getAspsrlid().isEmpty()) {
+	        sql.append(" AND ira.aspsrlid = ?");
+	        parameters.add(bb.getAspsrlid());
+	    }
+	    if (bb.getStatus() != null && !bb.getStatus().isEmpty()) {
+	        sql.append(" AND ira.status = ?");
+	        parameters.add(bb.getStatus());
+	    }
+	}
+	
+	private List<RoomAllocationBean> executeSpecAllocationQuery(Connection con,
+	        String sql,List<Object> parameters,String rowType) {
+	    List<RoomAllocationBean> result = new ArrayList<>();
+	    try (PreparedStatement ps = con.prepareStatement(sql)) {
+	        for (int i = 0; i < parameters.size(); i++) {
+	            ps.setObject(i + 1, parameters.get(i));
+	        }
+	        try (ResultSet rs = ps.executeQuery()) {
+	            while (rs.next()) {
+	                RoomAllocationBean item = new RoomAllocationBean();
+	                item.setAspsrlid(rs.getString("aspsrlid"));
+	                item.setAcadid(rs.getString("acadid"));
+	                item.setDepid(rs.getString("depid"));
+	                item.setQureid(rs.getString("qureid"));
+	                item.setGenitemid(rs.getString("genitemid"));
+	                item.setInvid(rs.getString("invid"));
+	                item.setRomid(rs.getString("romid"));
+	                item.setAllotedqty(rs.getString("allotedqty"));
+	                item.setDescription(rs.getString("description"));
+	                item.setStatus(rs.getString("status"));
+	                item.setUsername(rs.getString("username"));
+	                item.setCreatedat(rs.getString("createdat"));
+	                item.setUnit(rs.getString("units"));
+	                item.setFloorname(rs.getString("floorname"));
+	                item.setBlockname(rs.getString("blockname"));
+	                item.setAcademicyear(rs.getString("academicyear"));
+	                item.setDepartmentname(rs.getString("departmentname"));
+	                item.setQuotationno(rs.getString("quotationno"));
+	                item.setGenericitemname(rs.getString("genitem"));
+	                item.setGenitemcode(rs.getString("genitemcode"));
+	                item.setRoomnumber(rs.getString("roomnumber"));
+	                item.setRoompurpose(rs.getString("roompurpose"));
+	                item.setItemproperties(rs.getString("itemproperties"));
+	                item.setShiftqty(rs.getString("shiftqty"));
+	                /*String dateValue = rs.getString("datevalue");
+	                if (dateValue != null) {
+	                    item.setDatevalue(DateConverter.convertDateFormat(dateValue));
+	                }*/
+	                result.add(item);
+	            }
+	        }
+	    } catch (SQLException e) {
+	        log.error("Error retrieving allocation rows", e);
+	    }
 
-	    return executeAllocationQuery(con, sql.toString(), parameters, "ALLOCATION");
+	    return result;
+	}
+	
+	public List<RoomAllocationBean> getSpecRoomAllocationDetails(Connection con, RoomAllocationBean bb) {
+		PreparedStatement ps = null;
+		ResultSet rs = null;
+		List<RoomAllocationBean> allocations = new ArrayList<>();
+		StringBuilder sql = new StringBuilder("SELECT ira.aspsrlid AS ira_aspsrlid,dt.departmentname,gi.genitem, "
+				+ "ip.itemproperties AS itemproperties, ira.acadid AS ira_acadid,ira.depid AS ira_depid,ira.itspecinvid, "
+				+ "ira.qureid AS ira_qureid, ira.genitemid AS ira_genitemid, ira.invid AS ira_invid, "
+				+ "ira.romid AS ira_romid, ira.allotedqty AS ira_allotedqty,ira.shiftqty as ira_shiftqty,ira.datevalue AS ira_datevalue, "
+				+ "ira.description AS ira_description, ira.status AS ira_status, "
+				+ "ira.username AS ira_username, ira.createdat AS ira_createdat, "
+				+ "img.itemcodes AS itemcodes, img.filenames AS filenames, "
+				+ "ay.academicyear AS academicyear, dt.departmentname AS departmentname, "
+				+ "qr.quotationno AS quotationno, gi.genitem AS genitem, gi.photo AS photo,gi.itemcode, "
+				+ "id.vdrid AS vdrid, id.rate AS rate, id.igst AS igst, id.hsnid AS hsnid, "
+				+ "id.quantity AS quantity, id.unit AS unit, id.discount AS discount, "
+				+ "id.totalamount AS totalamount, id.gstrate AS gstrate, id.gstid AS gstid, "
+				+ "vdr.businessname AS businessname, r.roomnumber AS roomnumber, " + "r.status AS roomstatus, "
+				+ "r.description AS roomdescription, b.bloid AS bloid, b.blockname AS blockname, "
+				+ "b.alias AS blockalias, f.floid AS floid, f.floorname AS floorname, "
+				+ "f.alias AS flooralias, rp.rpid AS rpid, rp.roompurpose AS roompurpose,vidt.invdate as vendorinvoicedate, "
+				+ "vidt.invno as vendorinvoicenumber,ifa.invoiceno as instinvno,"
+				+ "vidt.invdate as vendorinvoicedate from allotspecromsrlnos AS ira "
+				+ "LEFT JOIN academicyear AS ay ON ay.acadid = ira.acadid "
+				+ "LEFT JOIN departmenttype AS dt ON dt.depid = ira.depid "
+				+ "LEFT JOIN quotationregister AS qr ON qr.qureid = ira.qureid "
+				+ "LEFT JOIN genericitem AS gi ON gi.genitemid = ira.genitemid LEFT JOIN invoicedetails AS id "
+				+ "ON id.invid = ira.invid AND id.qureid = ira.qureid AND id.genitemid = ira.genitemid "
+				+ "LEFT JOIN (SELECT acadid, depid, qureid, genitemid, invid, "
+				+ "           GROUP_CONCAT(DISTINCT itemcode ORDER BY itmmdlimgid "
+				+ "               SEPARATOR ', ') AS itemcodes, "
+				+ "           GROUP_CONCAT(filename ORDER BY itmmdlimgid "
+				+ "               SEPARATOR ', ') AS filenames "
+				+ "    FROM genitemmodelimages "
+				+ "    GROUP BY acadid, depid, qureid, genitemid, invid) AS img "
+				+ "ON img.acadid = ira.acadid AND img.depid = ira.depid "
+				+ "AND img.qureid = ira.qureid AND img.genitemid = ira.genitemid "
+				+ "AND img.invid = ira.invid "
+				+ "LEFT JOIN (SELECT vip.invid, vip.qureid, vip.genitemid, GROUP_CONCAT("
+				+ " CONCAT(gip.propertyname, ': ', vip.propvalue) "
+				+ " ORDER BY vip.gitpid SEPARATOR ', ') AS itemproperties "
+				+ "    FROM vdrinvitemproperties AS vip LEFT JOIN genericitemproperties AS gip "
+				+ "        ON gip.gitpid = vip.gitpid GROUP BY vip.invid, vip.qureid, vip.genitemid "
+				+ ") AS ip ON ip.invid = ira.invid AND ip.qureid = ira.qureid "
+				+ "AND ip.genitemid = ira.genitemid LEFT JOIN vendorprofile AS vdr ON vdr.vdrid = id.vdrid "
+				+ "LEFT JOIN room AS r ON r.romid = ira.romid LEFT JOIN block AS b ON b.bloid = r.bloid "
+				+ "LEFT JOIN floor AS f ON f.floid = r.floid LEFT JOIN purposeofroom AS rp ON rp.rpid = r.rpid "
+				+"LEFT JOIN vdrinvinfos as vidt on vidt.invid=id.invid "
+				+ "left join invfileattach as ifa on ifa.qureid=qr.qureid");
+		
+		List<String> conditions = new ArrayList<>();
+		List<Object> parameters = new ArrayList<>();
+		if (bb != null) {
+			if (bb.getAcadid() != null && !bb.getAcadid().isEmpty()) {
+				conditions.add("ira.acadid = ?");
+				parameters.add(bb.getAcadid());
+			}
+			if (bb.getDepid() != null && !bb.getDepid().isEmpty()) {
+				conditions.add("ira.depid = ?");
+				parameters.add(bb.getDepid());
+			}
+			if (bb.getQureid() != null && !bb.getQureid().isEmpty()){
+				conditions.add("ira.qureid = ?");
+				parameters.add(bb.getQureid());
+			}
+			if (bb.getGenitemid() != null && !bb.getGenitemid().isEmpty()) {
+				conditions.add("ira.genitemid = ?");
+				parameters.add(bb.getGenitemid());
+			}
+			if (bb.getInvid() != null && !bb.getInvid().isEmpty()) {
+				conditions.add("ira.invid = ?");
+				parameters.add(bb.getInvid());
+			}
+			if (bb.getRoomid() != null && !bb.getRoomid().isEmpty()) {
+				conditions.add("ira.romid = ?");
+				parameters.add(bb.getRoomid());
+			}
+			if (bb.getAspsrlid() != null && !bb.getAspsrlid().isEmpty()) {
+				conditions.add("ira.aspsrlid = ?");
+				parameters.add(bb.getAspsrlid());
+			}
+			if (bb.getVdrid() != null && !bb.getVdrid().isEmpty()) {
+				conditions.add("vdrid = ?");
+				parameters.add(bb.getVdrid());
+			}
+			if (bb.getStatus()!= null && !bb.getStatus().isEmpty()) {
+				conditions.add("ira.status = ?");
+				parameters.add(bb.getStatus());
+			}
+		}
+			if (!conditions.isEmpty()) {
+				sql.append(" WHERE ").append(String.join(" AND ", conditions));
+			}
+		try {
+			ps = con.prepareStatement(sql.toString());
+			for (int i = 0; i < parameters.size(); i++) {
+				ps.setObject(i + 1, parameters.get(i));
+			}
+			rs = ps.executeQuery();
+			while (rs.next()) {
+				RoomAllocationBean current = new RoomAllocationBean();
+				current.setAspsrlid(rs.getString("ira_aspsrlid"));
+				current.setAcadid(rs.getString("ira_acadid"));
+				current.setDepid(rs.getString("ira_depid"));
+				current.setQureid(rs.getString("ira_qureid"));
+				current.setGenitemid(rs.getString("ira_genitemid"));
+				current.setInvid(rs.getString("ira_invid"));
+				current.setRoomid(rs.getString("ira_romid"));
+				current.setDepartmentname(rs.getString("dt.departmentname"));
+				current.setAllotedqty(rs.getString("ira_allotedqty"));
+				String allocationDate = rs.getString("ira_datevalue");
+				if (allocationDate != null) {
+					current.setDatevalue(DateConverter.convertDateFormat(allocationDate));
+				}
+				current.setDescription(rs.getString("ira_description"));
+				current.setStatus(rs.getString("ira_status"));
+				current.setUsername(rs.getString("ira_username"));
+				current.setCreatedat(rs.getString("ira_createdat"));
+				current.setAcademicyear(rs.getString("academicyear"));
+				current.setDepartmentname(rs.getString("departmentname"));
+				current.setQuotationno(rs.getString("quotationno"));
+				current.setItemname(rs.getString("genitem"));
+				current.setItemphoto(rs.getString("photo"));
+				current.setVdrid(rs.getString("vdrid"));
+				current.setBusinessname(rs.getString("businessname"));
+				current.setInvrate(rs.getString("rate"));
+				current.setIgstpercentage(rs.getString("igst"));
+				current.setHsnid(rs.getString("hsnid"));
+				current.setInvqty(rs.getString("quantity"));
+				current.setInvunit(rs.getString("unit"));
+				current.setInvdiscount(rs.getString("discount"));
+				current.setTotalamount(rs.getString("totalamount"));
+				current.setGstrate(rs.getString("gstrate"));
+				current.setGstid(rs.getString("gstid"));
+				current.setRoomnumber(rs.getString("roomnumber"));
+				current.setRoomstatus(rs.getString("roomstatus"));
+				current.setRoomdescription(rs.getString("roomdescription"));
+				current.setBloid(rs.getString("bloid"));
+				current.setBlockname(rs.getString("blockname"));
+				current.setBlockalias(rs.getString("blockalias"));
+				current.setFloid(rs.getString("floid"));
+				current.setFloorname(rs.getString("floorname"));
+				current.setFlooralias(rs.getString("flooralias"));
+				current.setRpid(rs.getString("rpid"));
+				current.setRoompurpose(rs.getString("roompurpose"));
+				current.setItemproperties(rs.getString("itemproperties"));
+				current.setGenitemmodelcode(rs.getString("itemcodes"));
+				current.setFilename(rs.getString("filenames"));
+				current.setVendorinvoicenumber(rs.getString("vendorinvoicenumber"));
+				current.setInstituteinvoicenumber(rs.getString("instinvno"));
+				current.setInvoicedate(rs.getString("vendorinvoicedate"));
+				current.setGenericitemname(rs.getString("gi.genitem"));
+				current.setQuantity(rs.getString("quantity"));
+				current.setUnit(rs.getString("unit"));
+				current.setGenitemcode(rs.getString("gi.itemcode"));
+				allocations.add(current);
+			}
+		} catch (SQLException e) {
+			log.error("Error retrieving item room allocation details: " + e.getMessage(), e);
+		} finally {
+			if (rs != null) {
+				try {
+					rs.close();
+				} catch (SQLException ignored) {
+				}
+			}
+			if (ps != null) {
+				try {
+					ps.close();
+				} catch (SQLException ignored) {
+				}
+			}
+		}
+		return allocations;
+	}
+	
+	private List<RoomAllocationBean> getSpecCustomItemCurrentShiftRows(
+	        Connection con, RoomAllocationBean bb) {
+    StringBuilder sql = new StringBuilder(
+	        "SELECT rs.sitrsid,rs.aspsrlid,rs.acadid,rs.depid,rs.qureid,rs.genitemid,rs.invid, "
+	       // + "ira.acadid, ira.depid, ira.qureid, " +
+	       // "ira.genitemid, ira.invid, "
+	        + "rs.fromromid AS romid,rs.itspecinvid, "
+	       // + "ira.allotedqty,ira.shiftqty AS allocationshiftqty, "
+	        + "rs.shiftqty AS roomshiftqty, " +
+	        "rs.fromromid, rs.toromid, rs.datevalue AS shiftdate, " +
+	        "rs.description AS shiftdescription, rs.status, " +
+	        "id.unit AS units, f.floorname, b.blockname, ay.academicyear, " +
+	        "dt.departmentname, qr.quotationno, gi.genitem, " +
+	        "gi.itemcode AS genitemcode, r.roomnumber, rp.roompurpose, " +
+	        "ip.itemproperties " +
+	        "FROM specitemroomshifting rs " +
+	        //"left JOIN itemroomallocation ira ON ira.grialid = rs.grialid " +
+	        "LEFT JOIN academicyear ay ON ay.acadid = rs.acadid " +
+	        "LEFT JOIN departmenttype dt ON dt.depid = rs.depid " +
+	        "LEFT JOIN quotationregister qr ON qr.qureid = rs.qureid " +
+	        "LEFT JOIN genericitem gi ON gi.genitemid = rs.genitemid " +
+	        "LEFT JOIN invoicedetails id ON id.invid = rs.invid " +
+	        "LEFT JOIN room r ON r.romid = rs.fromromid " +
+	        "LEFT JOIN purposeofroom rp ON rp.rpid = r.rpid " +
+	        "LEFT JOIN block b ON b.bloid = r.bloid " +
+	        "LEFT JOIN floor f ON f.floid = r.floid " +
+	        "LEFT JOIN (SELECT vip.invid, vip.qureid, vip.genitemid, " +
+	        "  GROUP_CONCAT(CONCAT(gip.propertyname, ': ', vip.propvalue) " +
+	        "  ORDER BY vip.gitpid SEPARATOR ', ') AS itemproperties " +
+	        "  FROM vdrinvitemproperties vip " +
+	        "  LEFT JOIN genericitemproperties gip ON gip.gitpid = vip.gitpid " +
+	        "  GROUP BY vip.invid, vip.qureid, vip.genitemid " +
+	        ") ip ON ip.invid = rs.invid AND ip.qureid = rs.qureid " +
+	        "AND ip.genitemid = rs.genitemid " +
+    		"WHERE rs.status = 'current' and rs.toromid=?");
+	    List<Object> parameters = new ArrayList<>();
+	    parameters.add(bb.getRomid());
+	    appendShiftFilters(sql, parameters, bb);
+	    return executeSpecShiftQuery(con, sql.toString(), parameters, "SHIFT");
+	}
+	
+	private List<RoomAllocationBean> executeSpecShiftQuery(
+	        Connection con,
+	        String sql,
+	        List<Object> parameters,
+	        String rowType) {
+	    List<RoomAllocationBean> result = new ArrayList<>();
+	    try (PreparedStatement ps = con.prepareStatement(sql)) {
+	        for (int i = 0; i < parameters.size(); i++) {
+	            ps.setObject(i + 1, parameters.get(i));
+	        }
+	        try (ResultSet rs = ps.executeQuery()) {
+	            while (rs.next()) {
+	                RoomAllocationBean item = new RoomAllocationBean();
+	                // Master allocation fields
+	               // item.setGrialid(rs.getString("grialid"));
+	                item.setSitrsid(rs.getString("sitrsid"));
+	                item.setAcadid(rs.getString("acadid"));
+	                item.setDepid(rs.getString("depid"));
+	                item.setQureid(rs.getString("qureid"));
+	                item.setGenitemid(rs.getString("genitemid"));
+	                item.setInvid(rs.getString("invid"));
+	                item.setRomid(rs.getString("romid"));
+	               // item.setAllotedqty(rs.getString("allotedqty"));
+	                item.setGenericitemname(rs.getString("genitem"));
+	                item.setUnit(rs.getString("units"));
+	                item.setFloorname(rs.getString("floorname"));
+	                item.setBlockname(rs.getString("blockname"));
+	                item.setAcademicyear(rs.getString("academicyear"));
+	                item.setDepartmentname(rs.getString("departmentname"));
+	                item.setQuotationno(rs.getString("quotationno"));
+	                item.setGenitemcode(rs.getString("genitemcode"));
+	                item.setRoomnumber(rs.getString("roomnumber"));
+	                item.setRoompurpose(rs.getString("roompurpose"));
+	                item.setItemproperties(rs.getString("itemproperties"));
+	                // Current room shift fields
+	                // item.setAspsrlid(rs.getString("aspsrlid"));
+	                item.setFromromid(rs.getString("fromromid"));
+	                item.setToromid(rs.getString("toromid"));
+	                item.setShiftqty(rs.getString("roomshiftqty"));
+	                item.setStatus(rs.getString("status"));
+	                item.setDescription(rs.getString("shiftdescription"));
+	                String shiftDate = rs.getString("shiftdate");
+	                if (shiftDate != null) {
+	                    item.setDatevalue(DateConverter.convertDateFormat(shiftDate));
+	                }
+	                result.add(item);
+	            }
+	        }
+	    } catch (SQLException e) {
+	        log.error("Error retrieving current room shift rows", e);
+	    }
+
+	    return result;
 	}
 	
 	private void rollbackQuietly(Connection con) {

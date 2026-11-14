@@ -3270,4 +3270,14 @@
     	<servlet-name>GetItemDetlsSpecRoomAllotCriteriaApplied</servlet-name>
     	<url-pattern>/portal/GetItemDetlsSpecRoomAllotCriteriaApplied</url-pattern>
   	</servlet-mapping>
+  	<servlet>
+    	<description></description>
+    	<display-name>AddSpecRoomShifting</display-name>
+    	<servlet-name>AddSpecRoomShifting</servlet-name>
+    	<servlet-class>com.mkjcstock.controller.roomshifting.AddSpecRoomShifting</servlet-class>
+ 	</servlet>
+  	<servlet-mapping>
+    	<servlet-name>AddSpecRoomShifting</servlet-name>
+    	<url-pattern>/portal/AddSpecRoomShifting</url-pattern>
+  	</servlet-mapping>
 </web-app>

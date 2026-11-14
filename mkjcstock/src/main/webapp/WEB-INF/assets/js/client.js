@@ -26251,11 +26251,11 @@ $(document)
 					(obj.allotedqty || 'Not Applicable') + ' (' + (obj.unit || '') + ')',
 					(obj.shiftqty || 'Not Shifted') + ' (' + (obj.unit || '') + ')',
 					'<button type="button" class="btn btn-primary" data-toggle="modal" data-target="#updateroomshifting-modal"' +
-					'id="' + obj.grialid + '" ' +
-					'onclick="shiftitmtoroom(this.id)">' +
+					'id="' + obj.aspsrlid + '" ' +
+					'onclick="shiftspecitmtoroom(this.id)">' +
 					'<i class="fas fa-exchange-alt"></i>&nbsp; Shift</button>',
 					'<button type="button" class="btn btn-info" data-toggle="modal" data-target="#updateroomshiftagain-modal"' +
-									'id="' + obj.rsftid + '" ' +
+									'id="' + obj.sitrsid + '" ' +
 									'onclick="shiftagaincontent(this.id)">' +
 					'<i class="fas fa-exchange-alt"></i>&nbsp; Shift Again</button>']);
 				});
@@ -26264,6 +26264,104 @@ $(document)
 			error: function(xhr, status, error) {
 				console.error('Could not load room allocation rows:', status, error);
 				console.error(xhr.responseText);
+			}
+		});
+	}
+	
+	function shiftspecitmtoroom(value) {
+		let roomid = $('#roomnumber').val();
+		console.log(roomid+" :the room id value");
+		var depid = value;
+		$.ajax({
+			url: "portal/UpdateAcademicFileHandler",
+			type: "POST",
+			data: {
+				page: "updatespecroomshifting",
+				upacaid: depid,
+				ugroomidgetavlue: roomid
+			},
+			success: function(data) {
+				$("#updatedeptmodalbodycontent").html(data);
+				//initializeStatusFieldBehavior();
+				$('#updateroomshifting-modal').modal('show');
+			},
+			error: function(xhr, status, error) {
+				if (xhr.status === 403) {
+					alert("Security Error: You are not authorized.");
+				} else {
+					alert("An unexpected error occurred. Please try again.");
+				}
+			}
+		});
+	}
+	
+	function shiftspectoanotherroom() {
+		let getaspsrlid = $('#udepid').val();
+		let oldromid = $('#ugromidvalue').val();
+		let shftcount = $('#shftrom').val();
+		let datevalue = $('#udatevalue').val();
+		let bloid = $('#blockname1').val();
+		let floid = $('#floorname1').val();
+		let newromid = $('#roomnumber1').val();
+		var fd = new FormData();
+		function isEmpty(v) {
+			return v === undefined || v === null || v === '' || v === 'null' || Number(v) === 0;
+		}
+		const checks = [{ val: getaspsrlid, id: '#udepid', msg: 'Refresh and try again' },
+		{ val: oldromid, id: '#ugromid', msg: 'Refresh and try again or old room details' },
+		{ val: shftcount, id: '#shftrom', msg: 'Enter the quantity' },
+		{ val: datevalue, id: '#udatevalue', msg: 'Enter the Date Value' },
+		{ val: bloid, id: '#blockname1', msg: 'Select the block' },
+		{ val: floid, id: '#floorname1', msg: 'Select the Floor' },
+		{ val: newromid, id: '#roomnumber1', msg: 'Select the Room' }];
+			for (const check of checks){
+			  if (isEmpty(check.val)){
+				alert(check.msg);
+				const $el = $(check.id);
+				$el.addClass('green-border').focus();
+				return false;
+				}
+			}
+		fd.append('ggetaspsrlid', getaspsrlid);
+		fd.append('ggromid', oldromid);
+		fd.append('ggshftcount', shftcount);
+		fd.append('ggdatevalue', datevalue);
+		fd.append('ggnewromid', newromid);
+		$('#udepid,#ugromid,#shftrom,#udatevalue,#roomnumber1,#blockname1,#floorname1').removeClass('green-border');
+		$.ajax({
+		    url: "portal/AddSpecRoomShifting",
+		    data: fd,
+		    type: "post",
+		    processData: false,
+		    contentType: false,
+		    dataType: "text",
+		    success: function(response) {
+		        response = $.trim(response || "");
+		        if (response === "SUCCESS") {
+					$("#updateroomshifting-modal").modal("hide");
+		            showDeleteToast(
+		                "bg-success",
+		                "Operation Successful",
+		                "Room shifting submitted successfully."
+		            );
+		        } else {
+					$("#updateroomshifting-modal").modal("hide");
+		            showDeleteToast(
+		                "bg-danger",
+		                "Could Not Save",
+		                response || "Could not save the room shift. Please try again."
+		            );
+		        }
+		    },
+			error: function(xhr, status, error) {
+				$("#updateroomshifting-modal").modal("hide");
+			    console.error("Room shift request failed:", status, error);
+			    const message = $.trim(xhr.responseText || "");
+			    showDeleteToast(
+			        "bg-danger",
+			        "Could Not Save",
+			        message || "The room shift request could not be completed. Please try again."
+			    );
 			}
 		});
 	}

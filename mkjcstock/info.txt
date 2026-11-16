@@ -310,6 +310,13 @@ foreign key(invid) references invoicedetails(invid), foreign key(fromromid) refe
 foreign key(itspecinvid) references itemspecinvoicedetails(itspecinvid),
 foreign key(toromid) references room(romid),foreign key(aspsrlid) references allotspecromsrlnos(aspsrlid)); 
 
+
+// for canteen
+
+create table canteenitemtype(itemid int(3)primary key auto_increment not null,itemcode varchar(30),itemname varchar(300),
+filename varchar(100),description varchar(300),status varchar(30),
+createdat datetime);
+
 //
 Bus transport
 

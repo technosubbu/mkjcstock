@@ -41,7 +41,6 @@ public class LoginPage extends HttpServlet {
 
         AuthTable authTableRecord = um.getAuthList(); 
         int authIdValue = 0;
-        
         if (authTableRecord != null && authTableRecord.getAuthid() != null) {
             try {
                 authIdValue = Integer.parseInt(authTableRecord.getAuthid());
@@ -71,9 +70,7 @@ public class LoginPage extends HttpServlet {
         lb.setUsername(user);
         lb.setPassword(hashedPassword);
         lb.setType(type);
-
         LoginBean authenticatedUser = um.getUserDetail(lb);
-        
         if (authenticatedUser == null) {
            	// 1. Get or create a session to hold the error temporarily
             HttpSession session = request.getSession(true);
@@ -105,9 +102,7 @@ public class LoginPage extends HttpServlet {
         //session.setAttribute("USER_PRINCIPAL", authenticatedUser);
         session.setAttribute("depcode", depCode);
         session.setAttribute("username", authenticatedUser.getUsername());
-        
         session.setAttribute("user_agent", request.getHeader("User-Agent")); 
-        
         session.setMaxInactiveInterval(30 * 60); // 30 minutes default
 
         // Secure Cookie Allocation
@@ -150,6 +145,7 @@ public class LoginPage extends HttpServlet {
                 "/WEB-INF/portal/computerhardwareuser.jsp";
                 
             case "CALE"-> "/WEB-INF/portal/calendaruser.jsp"; 
+            case "CANT" -> "/WEB-INF/portal/canteenuser.jsp"; 
 
             default -> "REDIRECT_TO_INDEX"; 
         }; 

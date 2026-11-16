@@ -3260,7 +3260,7 @@
     	<servlet-name>AddSrlNoRoomShiftAgain</servlet-name>
     	<url-pattern>/portal/AddSrlNoRoomShiftAgain</url-pattern>
   	</servlet-mapping>
-  	  	<servlet>
+  	<servlet>
     	<description></description>
     	<display-name>GetItemDetlsSpecRoomAllotCriteriaApplied</display-name>
     	<servlet-name>GetItemDetlsSpecRoomAllotCriteriaApplied</servlet-name>
@@ -3280,4 +3280,15 @@
     	<servlet-name>AddSpecRoomShifting</servlet-name>
     	<url-pattern>/portal/AddSpecRoomShifting</url-pattern>
   	</servlet-mapping>
+  	<servlet>
+    	<description></description>
+    	<display-name>AddCanteenItemType</display-name>
+    	<servlet-name>AddCanteenItemType</servlet-name>
+    	<servlet-class>com.mkjcstock.controller.canteen.AddCanteenItemType</servlet-class>
+ 	</servlet>
+  	<servlet-mapping>
+    	<servlet-name>AddCanteenItemType</servlet-name>
+    	<url-pattern>/portal/AddCanteenItemType</url-pattern>
+  	</servlet-mapping>
+  	
 </web-app>

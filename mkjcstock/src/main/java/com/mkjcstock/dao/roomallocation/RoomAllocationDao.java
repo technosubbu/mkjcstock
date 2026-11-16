@@ -3499,7 +3499,7 @@ public class RoomAllocationDao extends BaseDAO {
 	}
 	
 	private List<RoomAllocationBean> getSpecCustomItemCurrentShiftRows(
-	        Connection con, RoomAllocationBean bb) {
+	Connection con, RoomAllocationBean bb) {
     StringBuilder sql = new StringBuilder(
 	        "SELECT rs.sitrsid,rs.aspsrlid,rs.acadid,rs.depid,rs.qureid,rs.genitemid,rs.invid, "
 	       // + "ira.acadid, ira.depid, ira.qureid, " +

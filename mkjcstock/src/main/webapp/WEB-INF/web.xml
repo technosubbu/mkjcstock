@@ -3290,5 +3290,35 @@
     	<servlet-name>AddCanteenItemType</servlet-name>
     	<url-pattern>/portal/AddCanteenItemType</url-pattern>
   	</servlet-mapping>
+  	<servlet>
+    	<description></description>
+    	<display-name>UpdateCanteenItemType</display-name>
+    	<servlet-name>UpdateCanteenItemType</servlet-name>
+    	<servlet-class>com.mkjcstock.controller.canteen.UpdateCanteenItemType</servlet-class>
+ 	</servlet>
+  	<servlet-mapping>
+    	<servlet-name>UpdateCanteenItemType</servlet-name>
+    	<url-pattern>/portal/UpdateCanteenItemType</url-pattern>
+  	</servlet-mapping>
+  	<servlet>
+    	<description></description>
+    	<display-name>DeleteCanteenItemTypeDetls</display-name>
+    	<servlet-name>DeleteCanteenItemTypeDetls</servlet-name>
+    	<servlet-class>com.mkjcstock.controller.canteen.DeleteCanteenItemTypeDetls</servlet-class>
+ 	</servlet>
+  	<servlet-mapping>
+    	<servlet-name>DeleteCanteenItemTypeDetls</servlet-name>
+    	<url-pattern>/portal/DeleteCanteenItemTypeDetls</url-pattern>
+  	</servlet-mapping>
   	
+  	<servlet>
+    	<description></description>
+    	<display-name>GenerateCanteenItemReport</display-name>
+    	<servlet-name>GenerateCanteenItemReport</servlet-name>
+    	<servlet-class>com.mkjcstock.export.pdf.stocksettings.canteenitem.GenerateCanteenItemReport</servlet-class>
+ 	</servlet>
+  	<servlet-mapping>
+    	<servlet-name>GenerateCanteenItemReport</servlet-name>
+    	<url-pattern>/portal/GenerateCanteenItemReport</url-pattern>
+  	</servlet-mapping>
 </web-app>

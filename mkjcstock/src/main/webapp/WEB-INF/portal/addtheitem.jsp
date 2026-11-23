@@ -139,6 +139,15 @@
 							</button>
 						</div>
 					</div>
+					<div class="card-tools">
+					<div class="col">
+    				<button type="button" class="btn btn-light" onclick="downcanitemreport()">
+                    <i class="fas fa-file-pdf"></i> 
+                  PDF
+       </button>
+</div>
+</div>
+					
 					</div>
 			</div>
 		</div>
@@ -216,11 +225,11 @@
 						<td>
 						<button class="btn btn-info" id="<%=sbean.getItemid()%>"
 								data-toggle="modal" data-target="#updateacademicyear-modal"
-								onclick="updatcanteenitemnamedetails(this.id)">
+								onclick="updatecanteenitemname(this.id)">
 								<i class="fas fa-edit"></i> update
 						</button>
 						<button class="btn btn-warning" id="<%=sbean.getItemid()%>"
-								onclick="delscheduletype(this.id)">
+								onclick="delcanteentype(this.id)">
 								<i class="fas fa-times"></i> delete
 						</button>
 						</td>
@@ -244,47 +253,38 @@
 				x = 1;
 				%>
 			</table>
-			
-		
+		</div>
 	</div>
-	</div>
+	
 	<div id="updateacademicyear-modal" class="modal fade"
 		data-backdrop="false" tabindex="-1" aria-hidden="true">
-
 		<div class="modal-dialog">
 			<div class="modal-content">
 				<form class="updatedepartment" name="updatedepartment" method="post"
 					action="">
 					<div class="modal-header">
-						<h4 class="modal-title">Update Schedule Type</h4>
+						<h4 class="modal-title">Update Canteen Item</h4>
 						<button type="button" class="close" data-dismiss="modal"
 							aria-label="Close">
 							<span aria-hidden="true">&times;</span>
 						</button>
 					</div>
-
 					<div class="modal-body" id="updatedeptmodalbodycontent"></div>
 					<div class="modal-footer justify-content-between">
 						<button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
 						<input type="button" class="btn btn-primary" value="Update"
-							onclick="updatschdletypedetails()">
+							onclick="updatcanteenitemnamedetails()">
 					</div>
 				</form>
 			</div>
 		</div>
 	</div>
-
-	
-
 	<%
 	} else {
-
 	HttpSession session1 = request.getSession();
 	session1.removeAttribute("username");
-
 	session1.invalidate();
 	response.sendRedirect(request.getContextPath());
-
 	}
 	%>
 </body>
@@ -296,7 +296,6 @@
 	src="<%=request.getContextPath()%>/assets/js/dataTables.responsive.min.js"></script>
 <script
 	src="<%=request.getContextPath()%>/assets/js/responsive.bootstrap4.min.js"></script>
-
 <script
 	src="<%=request.getContextPath()%>/assets/js/jquery-validation/jquery.validate.js"
 	type="text/javascript"></script>

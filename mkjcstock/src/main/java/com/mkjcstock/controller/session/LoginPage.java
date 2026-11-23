@@ -26,16 +26,11 @@ import org.apache.logging.log4j.Logger;
 public class LoginPage extends HttpServlet {
     private static final long serialVersionUID = 1L;
     private static final Logger log = LogManager.getLogger(LoginPage.class);
-
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-
-        // --- Date value for AuthTable (Purpose still unclear for multi-login prevention) ---
-        
-    	String formatdate = "yyyy/MM/dd";
+        String formatdate = "yyyy/MM/dd";
         DateTimeFormatter dtf = DateTimeFormatter.ofPattern(formatdate);
         LocalDateTime now = LocalDateTime.now();
         String datevalue = dtf.format(now);
-
         UserMgmt um = new UserMgmt();
         LoginBean lb = new LoginBean();
 
@@ -160,15 +155,11 @@ public class LoginPage extends HttpServlet {
         // --- 4. Request Dispatch Forwarding Pipeline ---
         RequestDispatcher rd = request.getRequestDispatcher(redirectPath); 
         rd.forward(request, response);
-
     }
-
     private void sendErrorAlertAndRedirect(HttpServletRequest request, HttpServletResponse response, String message) 
             throws ServletException, IOException {
-        
         response.setContentType("text/html");
         response.setCharacterEncoding("UTF-8");
-        
         try (PrintWriter out = response.getWriter()) {
             out.println("<script>");
             // Prevent JavaScript injection issues safely

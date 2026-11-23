@@ -8,10 +8,8 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
-
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-
 import com.mkjcstock.bean.canteen.ItemBean;
 import com.mkjcstock.service.canteen.CanteenItemTypeService;
 
@@ -19,23 +17,19 @@ import com.mkjcstock.service.canteen.CanteenItemTypeService;
 public class UpdateCanteenItemType extends HttpServlet {
     private static final long serialVersionUID = 1L;
     private static final Logger log = LogManager.getLogger(UpdateCanteenItemType.class);
-    private static final String EDIT_JSP_PATH = "/WEB-INF/portal/scheduletype.jsp";
-
+    private static final String EDIT_JSP_PATH = "/WEB-INF/portal/addtheitem.jsp";
     public UpdateCanteenItemType() {
         super();
     }
-
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response) 
             throws ServletException, IOException {
     	CanteenItemTypeService inexService = new CanteenItemTypeService();
         ItemBean bean = new ItemBean();
         HttpSession session = request.getSession();
-
         String gitemid = request.getParameter("gitemid");
         log.debug("Controller received item name update request. Parameter item id: {}", gitemid);
         try {
-            // 1. Map identity keys and text metadata fields
             bean.setItemid(gitemid);
             bean.setItemname(request.getParameter("gitemname"));
             bean.setDescription(request.getParameter("udescription"));

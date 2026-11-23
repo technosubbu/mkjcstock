@@ -21,8 +21,7 @@ public class CanteenDao extends BaseDAO {
 		PreparedStatement ps = null;
 		ResultSet rs = null;
 		List<ItemBean> list = new ArrayList<>();
-		String sql = "SELECT itemid, itemname, description, status, createdat FROM canteenitemtype "
-				+ "ORDER BY itemid DESC";
+		String sql = "select itemid, itemname, description, status, createdat from canteenitemtype order by itemid desc";
 		try {
 			log.info("CanteenDao : Getting schedule types");
 			ps = con.prepareStatement(sql);
@@ -61,57 +60,62 @@ public class CanteenDao extends BaseDAO {
 	    return bean;
 	}
 	
+	// DAO
+	public ItemBean getCanteenItemNameBasedonIDDetls(Connection con, ItemBean bean)
+	        throws SQLException {
+	    String sql = "select itemid, itemcode, itemname, filename, description, status, createdat "
+	               + "from canteenitemtype where itemid=?";
+	    try (PreparedStatement ps = con.prepareStatement(sql)) {
+	        ps.setString(1, bean.getItemid());
+	        try (ResultSet rs = ps.executeQuery()) {
+	            if (!rs.next()) {
+	                return null;
+	            }
+	            ItemBean result = new ItemBean();
+	            result.setItemid(rs.getString("itemid"));
+	            result.setItemcode(rs.getString("itemcode"));
+	            result.setItemname(rs.getString("itemname"));
+	            result.setFilename(rs.getString("filename"));
+	            result.setDescription(rs.getString("description"));
+	            result.setStatus(rs.getString("status"));
+	            result.setCreatedat(rs.getString("createdat"));
+	            return result;
+	        }
+	    }
+	}
+	
 	public ItemBean insertCanteenItemType(
 	        Connection con,
 	        ItemBean bean) throws SQLException {
-
-	    String sql =
-	        "INSERT INTO canteenitemtype " +
-	        "(itemname, description, status, createdat) " +
-	        "VALUES (?, ?, ?, NOW())";
-
+	    String sql = "INSERT INTO canteenitemtype (itemname, description, status, createdat) VALUES (?, ?, ?, NOW())";
 	    try (PreparedStatement ps = con.prepareStatement(
 	            sql, Statement.RETURN_GENERATED_KEYS)) {
-
 	        log.info("Insert Canteen Item Type started");
-
 	        ps.setString(1, bean.getItemname());
 	        ps.setString(2, bean.getDescription());
 	        ps.setString(3, bean.getStatus());
-
 	        int rows = ps.executeUpdate();
-
 	        if (rows <= 0) {
 	            return null;
 	        }
-
 	        try (ResultSet rs = ps.getGeneratedKeys()) {
-
 	            if (rs.next()) {
 	                bean.setItemid(rs.getString(1));
-
-	                log.info(
-	                    "Generated itemid: {}",
+	                log.info("Generated itemid: {}",
 	                    bean.getItemid()
 	                );
-
 	                return bean;
 	            }
 	        }
-
-	        throw new SQLException(
-	            "Insert succeeded but generated item ID was not returned."
-	        );
-
+	        throw new SQLException("Insert succeeded but generated item ID was not returned.");
 	    } finally {
 	        log.info("Insert Canteen Item Type completed");
 	    }
 	}
-
 	
 	public boolean updateCanteenItemType(Connection con, ItemBean bean) throws SQLException {
 		PreparedStatement ps = null;
-		String sql = "UPDATE canteenitemtype SET itemname = ?, description = ?, status = ? WHERE itemid = ?";
+		String sql = "update canteenitemtype set itemname = ?, description = ?, status = ? where itemid = ?";
 		try {
 			log.info("CanteenDao : Item type update started Itemid={}", bean.getItemid());
 			ps = con.prepareStatement(sql);
@@ -120,9 +124,10 @@ public class CanteenDao extends BaseDAO {
 			ps.setString(3, bean.getStatus());
 			ps.setString(4, bean.getItemid());
 			int rows = ps.executeUpdate();
-			log.info("Canteen Item type update completed. itemid={}, rows={}", bean.getItemid(), rows);
+			log.info("Canteen Item type update completed ", bean.getItemid(), rows);
 			return rows > 0;
-		} finally {
+		}
+		finally {
 			close(ps);
 		}
 	}
@@ -134,7 +139,7 @@ public class CanteenDao extends BaseDAO {
 			log.warn("DAO: Attempt to delete Schedule Type Details with null or empty ID. Returning false.");
 			return false;
 		}
-		try (PreparedStatement ps = con.prepareStatement("delete from canteenitemtype WHERE schid = ?")) {
+		try (PreparedStatement ps = con.prepareStatement("delete from canteenitemtype where itemid = ?")) {
 			long parsedId = Long.parseLong(itemid.trim());
 			ps.setLong(1, parsedId);
 			log.debug("DAO: Executing delete for Canteen Item Type Details. ID: {}", itemid);

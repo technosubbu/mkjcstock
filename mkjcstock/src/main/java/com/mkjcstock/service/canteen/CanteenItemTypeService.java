@@ -89,6 +89,36 @@ public class CanteenItemTypeService {
 			log.info("Canteen Item Type Details completed");
 		}
 	}
+  
+    public ItemBean getCanteenItemNameBasedonIDDetls(ItemBean bean) throws Exception {
+        if (bean == null || bean.getItemid() == null
+                || bean.getItemid().trim().isEmpty()) {
+            throw new IllegalArgumentException("Canteen Item ID is required.");
+        }
+        Connection con = null;
+        try {
+            log.info("Fetching canteen item by ID");
+            con = db.getconnection();
+            if (con == null) {
+                throw new SQLException("Database connection is null.");
+            }
+            TransactionManager.begin(con);
+            ItemBean result = nDao.getCanteenItemNameBasedonIDDetls(con, bean);
+            TransactionManager.commit(con);
+            return result;
+        } catch (Exception e) {
+            log.error("Error fetching canteen item by ID", e);
+            if (con != null) {
+                TransactionManager.rollback(con);
+            }
+            throw e;
+        } finally {
+            if (con != null) {
+                TransactionManager.end(con);
+                db.closeConnection(con);
+            }
+        }
+    }
     
     public ItemBean addCanteenItemTypeDetails(ItemBean bean) throws Exception {
 

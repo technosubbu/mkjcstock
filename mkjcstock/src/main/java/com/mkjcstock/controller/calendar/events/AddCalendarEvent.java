@@ -23,29 +23,20 @@ import com.mkjcstock.service.calendar.CalendarService;
 
 @WebServlet("/AddCalendarEvent")
 public class AddCalendarEvent extends HttpServlet {
-
     private static final long serialVersionUID = 1L;
-
     private static final Logger log =
             LogManager.getLogger(AddCalendarEvent.class);
-
     private static final String JSP_PATH =
             "/WEB-INF/portal/calendareventaddition.jsp";
-
     protected void doPost(
             HttpServletRequest request,
             HttpServletResponse response)
             throws ServletException, IOException {
-
         RequestDispatcher dispatcher =
                 request.getRequestDispatcher(JSP_PATH);
-
         HttpSession session = request.getSession();
-
 		String username = "unknown";
-
 		if (session != null && session.getAttribute("username") != null) {
-
 			username = String.valueOf(session.getAttribute("username"));
 		}
 
@@ -374,29 +365,12 @@ public class AddCalendarEvent extends HttpServlet {
             }
 
         } catch (IllegalArgumentException e) {
-
-            log.warn(
-                "Validation error during Calendar Event creation: "
-                + e.getMessage(),
-                e
-            );
-
-            request.getSession().setAttribute(
-                    "errorMessage",
-                    e.getMessage()
-            );
-
+            log.warn("Validation error during Calendar Event creation: "+ e.getMessage(),e);
+            request.getSession().setAttribute("errorMessage",e.getMessage());
             dispatcher.forward(request, response);
-
         } catch (SQLException e) {
-
-            log.error(
-                "Database error occurred while adding "
-                + "Calendar Event: "
-                + e.getMessage(),
-                e
+            log.error("Database error occurred while adding Calendar Event:"+ e.getMessage()
             );
-
             request.getSession().setAttribute(
                     "errorMessage",
                     "A database error occurred. "

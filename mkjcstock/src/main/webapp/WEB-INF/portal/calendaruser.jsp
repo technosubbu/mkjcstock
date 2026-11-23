@@ -389,11 +389,7 @@ rotate(
 				</div>
 				<!-- /.container-fluid -->
 			</div>
-			<!-- /.content-header -->
-
-			<!-- Main content -->
 			<section class="content">
-			
 			</section>
 			<!-- /.content -->
 			<div id="global-loader" class="loader-overlay">
@@ -436,16 +432,10 @@ rotate(
 		src="<%=request.getContextPath()%>/assets/js/dataTables.responsive.min.js"></script>
 	<script
 		src="<%=request.getContextPath()%>/assets/js/responsive.bootstrap4.min.js"></script>
-	
 	<script src="<%=request.getContextPath()%>/assets/js/moment.min.js"></script>
-	
 	<script
-		src="<%=request.getContextPath()%>/assets/js/tempusdominus-bootstrap-4.min.js"></script>
-
-	
+		src="<%=request.getContextPath()%>/assets/js/tempusdominus-bootstrap-4.min.js"></script>	
 	<script src="<%=request.getContextPath()%>/assets/js/adminlte.js"></script>
-	
-
 	<script
 		src="<%=request.getContextPath()%>/assets/js/jquery-validation/jquery.validate.js"
 		type="text/javascript"></script>
@@ -464,10 +454,5 @@ rotate(
 	<script>
 		var contextPath = "${pageContext.request.contextPath}";
 	</script>
-
-
-
-
 </body>
-
 </html>

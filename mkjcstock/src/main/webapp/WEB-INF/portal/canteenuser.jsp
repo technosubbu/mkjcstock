@@ -166,7 +166,6 @@ rotate(
     font-size: 20px;
     font-weight: 500;
 }
-
 @
 keyframes spin-kf { 0% {
 	transform: rotate(0deg);
@@ -218,9 +217,6 @@ rotate(
 		response.sendRedirect(request.getContextPath() + "/index.html");
 	%>
 	<div class="wrapper">
-
-
-
 		<!-- Navbar -->
 		<nav
 			class="main-header navbar navbar-expand navbar-white navbar-light">
@@ -233,7 +229,6 @@ rotate(
 					<a href="<%=request.getContextPath()%>/CalHomeFile" class="nav-link">
 						<i class="fa fa-home" aria-hidden="true"></i> Home
 				</a></li>
-
 				<%
 				AcademicYearService cuacademicyear = new AcademicYearService();
 				List<AcademicYearBean> l = cuacademicyear.getStatusBasedAcademicYearList("active");
@@ -250,30 +245,21 @@ rotate(
 				<%
 				}
 				%>
-
 			</ul>
 
 			<!-- Right navbar links -->
 			<ul class="navbar-nav ml-auto">
-
-
-
 				<li class="nav-item"><a class="nav-link"
 					data-widget="fullscreen" href="#" role="button"> <i
 						class="fas fa-expand-arrows-alt"></i>
 				</a></li>
-
 				<li class="nav-item d-none d-md-inline-block d-sm-inline-block p-0">
 					<div class="form-inline my-2 my-lg-0" id="clockdiv">
-
 						<label><div id="clock" class="form-inline my-2 my-lg-0 "></div></label>
-
 					</div>
 				</li>
-
 				<li class="nav-item">
-					<!-- <form class="form-inline my-2 my-lg-0"> --> <!-- <input class="form-control mr-sm-2" type="search" placeholder="Search"> -->
-
+				<!-- <form class="form-inline my-2 my-lg-0"> --> <!-- <input class="form-control mr-sm-2" type="search" placeholder="Search"> -->
 					<form action="<%=request.getContextPath()%>/LogoutServlet"
 						method="post">
 						<input type="submit" class="btn btn-outline-success"
@@ -282,92 +268,65 @@ rotate(
 				</li>
 			</ul>
 		</nav>
-		<!-- /.navbar -->
-
-		<!-- Main Sidebar Container -->
 		<aside class="main-sidebar sidebar-dark-primary elevation-4"
 			style="background-color: #2d625d">
-			<!-- dark -->
-			<!-- Brand Logo -->
-			<a href="" class="brand-link"> <!-- <img src="img/collogo123.jpg" alt="Logo" class="brand-image img-circle elevation-3" style="opacity: .8"> -->
+			<a href="" class="brand-link">
 				<span class="brand-text font-weight-light"><h3>
 						<b>MKJC STOCK</b>
 					</h3></span>
 			</a>
-
 			<!-- Sidebar -->
 			<div class="sidebar">
-				<!-- Sidebar user panel (optional) -->
 				<div class="user-panel mt-3 pb-3 mb-3 d-flex">
 					<div class="image">
-						<!--  <img src="img/collogo123.jpg" class="img-circle elevation-2" alt="User Image"> -->
-						<img
-							src=${pageContext.request.contextPath}/StockUserImageDelivery?file=
+						<img src=${pageContext.request.contextPath}/StockUserImageDelivery?file=
 							<%=photovalue%> alt="Photo Not Available" title="User Photo"
 							width="100px" height="100px">
 					</div>
 					<div class="info">
 						<a href="#" class="d-block"><%=user%></a>
-						<!-- onclick="changeinadminpage()" -->
 					</div>
 				</div>
 
-				<!-- Sidebar Menu -->
 				<nav class="mt-2">
 					<ul class="nav nav-pills nav-sidebar flex-column"
 						data-widget="treeview" role="menu" data-accordion="false">
-
-				
-
-<li class="nav-item">
-    <a href="#" class="nav-link"
-       style="background: #1e3934; font-weight: bold; color: white;">
-        <i class="fas fa-tachometer-alt nav-icon"></i>
-        <p>
-            Canteen User <i class="right fas fa-angle-left"></i>
-        </p>
-    </a>
-
-    <ul class="nav nav-treeview">
-
-     
-        <li class="nav-item">
-            <a href="#" class="nav-link"
-               style="background: #557a95; font-weight: bold; color: #F5F5F5;">
-                <i class="fas fa-hand-holding-usd nav-icon"></i>
-                <p>
-                    Item Name
-                    <i class="nav-icon fas fa-angle-left right"></i>
+				<li class="nav-item">
+    			<a href="#" class="nav-link"
+      			style="background: #1e3934; font-weight: bold; color: white;">
+        			<i class="fas fa-tachometer-alt nav-icon"></i>
+        			<p>Canteen User<i class="right fas fa-angle-left"></i></p>
+    			</a>
+    			<ul class="nav nav-treeview">
+	      		<li class="nav-item">
+            	<a href="#" class="nav-link"
+               		style="background: #557a95; font-weight: bold; color: #F5F5F5;">
+                	<i class="fas fa-hand-holding-usd nav-icon"></i>
+                	<p>Item Name<i class="nav-icon fas fa-angle-left right"></i>
                 </p>
-            </a>
-
-            <ul class="nav nav-treeview">
-                
+           		</a>
+          		<ul class="nav nav-treeview">
                 <li class="nav-item" id="canteenuser">
                     <a href="#" class="nav-link">
                         <i class="far fa-circle nav-icon"></i>
                         <p>Item Add</p>
                     </a>
                 </li>
-                
-                <li class="nav-item" id="scheduleevents">
+                <li class="nav-item" id="canteenbilling">
                     <a href="#" class="nav-link">
                         <i class="far fa-circle nav-icon"></i>
-                        <p>Schedule Events</p>
+                        <p>Invoice Entry</p>
                     </a>
                 </li>
-                
-            </ul>
-        </li>
-    </ul>
-</li>
-
+                </ul>
+        		</li>
+    			</ul>
+				</li>
 					</ul>
 				</nav>
 				<!-- /.sidebar-menu -->
 			</div>
-			<!-- /.sidebar -->
-		</aside>
+	</aside>
 
 		<!-- Content Wrapper. Contains page content -->
 		<div id="pagemaincontent" class="content-wrapper"
@@ -379,18 +338,12 @@ rotate(
 						<div class="col-sm-6">
 							<h1 class="m-0">Dashboard</h1>
 						</div>
-						<!-- /.col -->
-						<!-- /.col -->
-					</div>
+						</div>
 					<!-- /.row -->
 				</div>
 				<!-- /.container-fluid -->
 			</div>
-			<!-- /.content-header -->
-
-			<!-- Main content -->
 			<section class="content">
-			
 			</section>
 			<!-- /.content -->
 			<div id="global-loader" class="loader-overlay">
@@ -411,40 +364,21 @@ rotate(
 
 		</footer>
 	</div>
-	
-	<script
-		src="<%=request.getContextPath()%>/assets/js/jquery/jquery.js"></script>
-	<script
-		src="<%=request.getContextPath()%>/assets/js/jquery/jquery.min.js"></script>
-	
-	<script
-		src="<%=request.getContextPath()%>/assets/js/jquery-ui/jquery-ui.min.js"></script>
-	
+	<script src="<%=request.getContextPath()%>/assets/js/jquery/jquery.js"></script>
+	<script src="<%=request.getContextPath()%>/assets/js/jquery/jquery.min.js"></script>
+	<script src="<%=request.getContextPath()%>/assets/js/jquery-ui/jquery-ui.min.js"></script>
 	<script>
 		$.widget.bridge('uibutton', $.ui.button)
 	</script>
-	<script
-		src="<%=request.getContextPath()%>/assets/js/bootstrap.bundle.min.js"></script>
-	<script
-		src="<%=request.getContextPath()%>/assets/js/jquery.dataTables.min.js"></script>
-	<script
-		src="<%=request.getContextPath()%>/assets/js/dataTables.bootstrap4.min.js"></script>
-	<script
-		src="<%=request.getContextPath()%>/assets/js/dataTables.responsive.min.js"></script>
-	<script
-		src="<%=request.getContextPath()%>/assets/js/responsive.bootstrap4.min.js"></script>
-	
+	<script src="<%=request.getContextPath()%>/assets/js/bootstrap.bundle.min.js"></script>
+	<script src="<%=request.getContextPath()%>/assets/js/jquery.dataTables.min.js"></script>
+	<script src="<%=request.getContextPath()%>/assets/js/dataTables.bootstrap4.min.js"></script>
+	<script src="<%=request.getContextPath()%>/assets/js/dataTables.responsive.min.js"></script>
+	<script src="<%=request.getContextPath()%>/assets/js/responsive.bootstrap4.min.js"></script>
 	<script src="<%=request.getContextPath()%>/assets/js/moment.min.js"></script>
-	
-	<script
-		src="<%=request.getContextPath()%>/assets/js/tempusdominus-bootstrap-4.min.js"></script>
-
-	
+	<script src="<%=request.getContextPath()%>/assets/js/tempusdominus-bootstrap-4.min.js"></script>
 	<script src="<%=request.getContextPath()%>/assets/js/adminlte.js"></script>
-	
-
-	<script
-		src="<%=request.getContextPath()%>/assets/js/jquery-validation/jquery.validate.js"
+	<script src="<%=request.getContextPath()%>/assets/js/jquery-validation/jquery.validate.js"
 		type="text/javascript"></script>
 	<script
 		src="<%=request.getContextPath()%>/assets/js/jquery-validation/jquery.validate.min.js"
@@ -461,10 +395,5 @@ rotate(
 	<script>
 		var contextPath = "${pageContext.request.contextPath}";
 	</script>
-
-
-
-
 </body>
-
 </html>

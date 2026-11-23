@@ -7,19 +7,16 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
-
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-
-import com.mkjcstock.bean.calendar.CalendarBean;
-import com.mkjcstock.service.calendar.CalendarService;
-
+import com.mkjcstock.bean.canteen.ItemBean;
+import com.mkjcstock.service.canteen.CanteenItemTypeService;
 @WebServlet("/DeleteCanteenItemTypeDetls")
 public class DeleteCanteenItemTypeDetls extends HttpServlet {
     private static final long serialVersionUID = 1L;
     private static final Logger log = 
             LogManager.getLogger(DeleteCanteenItemTypeDetls.class);
-    CalendarService cs = new CalendarService();
+    CanteenItemTypeService cs = new CanteenItemTypeService();
     public DeleteCanteenItemTypeDetls() {
         super();
     }
@@ -36,43 +33,41 @@ public class DeleteCanteenItemTypeDetls extends HttpServlet {
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
         log.info("Handling POST request for DeleteInvDetlInformations");
-       
-        String jspPath = "/WEB-INF/portal/scheduletype.jsp";
-        CalendarBean inputBean = new CalendarBean();
+        String jspPath = "/WEB-INF/portal/addtheitem.jsp";
+        ItemBean inputBean = new ItemBean();
         HttpSession session = request.getSession();
         boolean overallDeletionSuccess = false;
         try {
-            String qupre = request.getParameter("diinexid");
-            if (qupre == null || qupre.trim().isEmpty()) {
-                log.warn("Controller: Schedule Type Detail Reference ID cannot be empty.");
+            String delitemid = request.getParameter("delitemid");
+            if (delitemid == null || delitemid.trim().isEmpty()) {
+                log.warn("Controller: Canteen Item Reference ID cannot be empty.");
                 session.setAttribute(
                         "delmessage",
-                        "Schedule Type Detail Reference ID cannot be empty.");
+                        "Canteen Item Detail Reference ID cannot be empty.");
                 request.getRequestDispatcher(jspPath)
                        .forward(request, response);
                 return;
             }
-            inputBean.setSchid(qupre);
-          
-            overallDeletionSuccess = cs.deleteScheduleTypeValue(inputBean);
+            inputBean.setItemid(delitemid);
+            overallDeletionSuccess = cs.deleteCanteenItemNameTypeValue(inputBean);
             if (overallDeletionSuccess) {
-                log.info("Controller: Schedule Type detail entry records deleted successfully. ID: {}",
-                        qupre);
+                log.info("Controller: Canteen Item detail entry records deleted successfully. ID: {}",
+                		delitemid);
                 session.setAttribute(
                         "delmessage",
-                        "Schedule Type line item details deleted successfully.");
+                        "Canteen Item line item details deleted successfully.");
             } else {
-                log.warn("Controller: Failed to delete Schedule Type detail entry records ID: {}",
-                        qupre);
+                log.warn("Controller: Failed to delete Canteen Item detail entry records ID: {}",
+                		delitemid);
                 session.setAttribute(
                         "delmessage",
-                        "Schedule Type line item details deletion failed.");
+                        "Canteen Item line item details deletion failed.");
             }
         } catch (Exception e) {
-            log.error("Controller: Unexpected error while deleting Schedule Type details.", e);
+            log.error("Controller: Unexpected error while deleting Canteen Item details.", e);
             session.setAttribute(
                     "delmessage",
-                    "Unable to delete Schedule Type line item due to an unexpected error.");
+                    "Unable to delete Canteen Item line item due to an unexpected error.");
         } finally {
             try {
                 request.getRequestDispatcher(jspPath)

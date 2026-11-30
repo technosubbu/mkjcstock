@@ -123,10 +123,11 @@ if (getdelmessage !=null) {
            <label for="type">Role</label>
                                 <select name="type" class="form-control" id="type" required>
                                     <option value="">Select Role</option>
-                                    <option value="admin">Admin</option>
+                                    <!-- <option value="admin">Admin</option>
                                     <option value="user">Users</option>
                                     <option value="calendar">Calendar</option>
-                                    <option value="canteen">Canteen</option>
+                                    <option value="canteen">Canteen</option> -->
+                                    <option value="canteenuser">Canteen User</option>
                                 </select>
                             </div>
            

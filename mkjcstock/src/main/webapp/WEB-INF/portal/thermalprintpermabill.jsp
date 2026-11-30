@@ -247,10 +247,9 @@ body {
 	<%
 	if (bill != null) {
 	%>
-	<!-- ================================= BILL CONTAINER ================================= -->
 	<div class="bill-container">
 		<div class="institution-header">
-			<h2 class="institution-name">MKJC CANTEEN BILL</h2>
+			<h2 class="institution-name">MKJC CAMPUS CAFE</h2>
 			</div>
 		<div class="bill-info">
 			<p>

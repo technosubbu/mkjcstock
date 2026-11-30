@@ -127,7 +127,7 @@ public class LoginPage extends HttpServlet {
             case "COHD", "CSHD" -> 
                 "/WEB-INF/portal/computerhardwareuser.jsp";
                 
-            case "CALE"-> "/WEB-INF/portal/calendaruser.jsp"; 
+            case "CAUS"-> "/WEB-INF/portal/canteenorderuser.jsp"; 
             case "CANT" -> "/WEB-INF/portal/canteenuser.jsp"; 
 
             default -> "REDIRECT_TO_INDEX"; 

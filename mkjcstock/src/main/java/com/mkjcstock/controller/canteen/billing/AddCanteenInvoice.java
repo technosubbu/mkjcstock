@@ -7,6 +7,8 @@ import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpSession;
+
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import com.mkjcstock.bean.canteen.ItemBean;
@@ -20,6 +22,9 @@ public class AddCanteenInvoice extends HttpServlet {
 	protected void doPost(HttpServletRequest request, HttpServletResponse response)
 			throws ServletException, IOException {
 		RequestDispatcher dispatcher = request.getRequestDispatcher(JSP_PATH);
+		HttpSession session = request.getSession();
+		String username = session.getAttribute("username") instanceof String
+				? (String) session.getAttribute("username") : "unknown";
 		try {
 			String datevalue = request.getParameter("datevalue");
 			String itemid = request.getParameter("itemid");
@@ -59,6 +64,7 @@ public class AddCanteenInvoice extends HttpServlet {
 			bean.setTotalamount(purchasevalue);
 			bean.setRemitem(remitemvalue);
 			bean.setStatus(status);
+			bean.setUsername(username);
 			CanteenItemTypeService service = new CanteenItemTypeService();
 			ItemBean result = service.createInvoiceBillingDetails(bean);
 			if (result == null) {

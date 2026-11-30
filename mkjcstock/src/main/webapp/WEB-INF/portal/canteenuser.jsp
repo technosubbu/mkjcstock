@@ -315,7 +315,7 @@ rotate(
     			</a>
     			</li>
     			
-    			<li class="nav-item" id="mkjcbillprint">
+    			<li class="nav-item" id="mkjcbillprintu">
     			<a href="#" class="nav-link" 
       			style="background: #5b8c84; font-weight: bold; color: white;">
         			<i class="fas fa-tachometer-alt nav-icon"></i>
@@ -323,11 +323,10 @@ rotate(
     			</a>
     			</li>
     			
-					</ul>
+				</ul>
 				</nav>
-				<!-- /.sidebar-menu -->
-			</div>
-	</aside>
+				</div>
+		</aside>
 
 		<!-- Content Wrapper. Contains page content -->
 		<div id="pagemaincontent" class="content-wrapper"

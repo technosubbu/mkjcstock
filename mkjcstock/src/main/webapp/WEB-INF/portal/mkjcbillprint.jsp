@@ -250,9 +250,10 @@ table {
 									<tr>
 										<th width="5%">Si. No.</th>
 										<th width="10%">Bill No.</th>
-										<th width="20%">Date</th>
+										<th width="10%">Date</th>
 										<th width="10%">Qty.</th>
-										<th width="30%">Amount</th>
+										<th width="20%">Amount</th>
+										<th width="20%">Username</th>
 										<th width="25%">ACTION</th>
 								   </tr>
 								</thead>
@@ -262,8 +263,9 @@ table {
 					<%CanteenItemTypeService service = new CanteenItemTypeService();
 					ItemBean bean=new ItemBean();
 					String astatus="active";
+					bean.setUsername(user);
 					bean.setStatus(astatus);
-					List<ItemBean> l = service.getPermaBillEntryDetails(bean);
+					List<ItemBean> l = service.getPermaBillEntryDetailsforAdmin(bean);
 					Iterator<ItemBean> itr = l.listIterator();
 					while (itr.hasNext()) {
 						if (count % 2 == 0) {
@@ -274,6 +276,7 @@ table {
 						<td><%=sbean.getDatevalue()%></td>
 						<td><%=sbean.getItemquantity()%></td>
 						<td>Rs.<%=sbean.getTotalsaleprice() %></td>
+						<td><%=sbean.getUsername() %></td>
 						<td>
 						<button type="button" id="<%=sbean.getBillno()%>"
 								title="Print the Bill"

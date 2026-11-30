@@ -26857,7 +26857,6 @@ $(document)
 	});
 
 $(document).ready(function() {
-	// Standardized delegated event unbinding to prevent memory leaks or dual triggers
 	$(document).off("click", "#mkjcbilling").on("click", "#mkjcbilling", function(e) {
 		e.preventDefault();
 		$.ajax({
@@ -26897,7 +26896,6 @@ function gettotalqtyvalue(getvalue) {
 				let remitemvalue = parseFloat(obj.remitem) || 0;
 				let purchasevalue = unitsale * totqty;
 				let remitemidvalue = $("#remitem");
-
 				if (remitemvalue === 0) {
 					$('#remitem').val("Out of Stock");
 					remitemidvalue.css("color", "red");
@@ -27065,6 +27063,31 @@ $(document).ready(function() {
 		$.ajax({
 			url: "portal/JSPFileHandler",
 			type: "GET",
+			data: { page: "mkjcbillprintu" },
+			dataType: "html", // Best Practice: Explicitly tell jQuery to expect HTML text back
+			success: function(result) {
+				$(".content-wrapper").html(result);
+			},
+			error: function(xhr, status, error) {
+				if (xhr.status === 403) {
+					alert("Security Error: You are not authorized.");
+				} else if (xhr.status === 404) {
+					alert("Error: The requested page could not be found.");
+				} else {
+					alert("An unexpected error occurred. Please try again.");
+				}
+			}
+		});
+	});
+});
+
+$(document).ready(function() {
+	// Standardized delegated event unbinding to prevent memory leaks or dual triggers
+	$(document).off("click", "#mkjcbillprintu").on("click", "#mkjcbillprintu", function(e) {
+		e.preventDefault();
+		$.ajax({
+			url: "portal/JSPFileHandler",
+			type: "GET",
 			data: { page: "mkjcbillprint" },
 			dataType: "html", // Best Practice: Explicitly tell jQuery to expect HTML text back
 			success: function(result) {
@@ -27207,6 +27230,28 @@ function thermalprintBill(billno) {
         encodeURIComponent(billno)
     );
 }
+
+$(document).off("click", "#cafeorder").on("click", "#cafeorder", function(e) {
+		e.preventDefault();
+		$.ajax({
+			url: "portal/JSPFileHandler",
+			type: "GET",
+			data: { page: "dashboardpage" },
+			dataType: "html", // Best Practice: Explicitly tell jQuery to expect HTML text back
+			success: function(result) {
+				$(".content-wrapper").html(result);
+			},
+			error: function(xhr, status, error) {
+				if (xhr.status === 403) {
+					alert("Security Error: You are not authorized.");
+				} else if (xhr.status === 404) {
+					alert("Error: The requested page could not be found.");
+				} else {
+					alert("An unexpected error occurred. Please try again.");
+				}
+			}
+		});
+	});
 
 $(document).ready(function() {
 	$(document).off("click", "#villageortown").on("click", "#villageortown", function(e) {

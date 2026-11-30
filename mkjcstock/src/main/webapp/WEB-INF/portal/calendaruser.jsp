@@ -221,10 +221,6 @@ rotate(
 		response.sendRedirect(request.getContextPath() + "/index.html");
 	%>
 	<div class="wrapper">
-
-
-
-		<!-- Navbar -->
 		<nav
 			class="main-header navbar navbar-expand navbar-white navbar-light">
 			<!-- Left navbar links -->
@@ -345,14 +341,12 @@ rotate(
             </a>
 
             <ul class="nav nav-treeview">
-                
                 <li class="nav-item" id="scheduletype">
                     <a href="#" class="nav-link">
                         <i class="far fa-circle nav-icon"></i>
                         <p>Schedule Type</p>
                     </a>
                 </li>
-                
                 <li class="nav-item" id="scheduleevents">
                     <a href="#" class="nav-link">
                         <i class="far fa-circle nav-icon"></i>
@@ -382,12 +376,11 @@ rotate(
 						<div class="col-sm-6">
 							<h1 class="m-0">Dashboard</h1>
 						</div>
-						<!-- /.col -->
-						<!-- /.col -->
+
 					</div>
-					<!-- /.row -->
+
 				</div>
-				<!-- /.container-fluid -->
+
 			</div>
 			<section class="content">
 			</section>
@@ -433,17 +426,13 @@ rotate(
 	<script
 		src="<%=request.getContextPath()%>/assets/js/responsive.bootstrap4.min.js"></script>
 	<script src="<%=request.getContextPath()%>/assets/js/moment.min.js"></script>
-	<script
-		src="<%=request.getContextPath()%>/assets/js/tempusdominus-bootstrap-4.min.js"></script>	
+	<script src="<%=request.getContextPath()%>/assets/js/tempusdominus-bootstrap-4.min.js"></script>	
 	<script src="<%=request.getContextPath()%>/assets/js/adminlte.js"></script>
-	<script
-		src="<%=request.getContextPath()%>/assets/js/jquery-validation/jquery.validate.js"
+	<script src="<%=request.getContextPath()%>/assets/js/jquery-validation/jquery.validate.js"
 		type="text/javascript"></script>
-	<script
-		src="<%=request.getContextPath()%>/assets/js/jquery-validation/jquery.validate.min.js"
+	<script src="<%=request.getContextPath()%>/assets/js/jquery-validation/jquery.validate.min.js"
 		type="text/javascript"></script>
-	<script
-		src="<%=request.getContextPath()%>/assets/js/jquery-validation/additional-methods.js"
+	<script src="<%=request.getContextPath()%>/assets/js/jquery-validation/additional-methods.js"
 		type="text/javascript"></script>
 	<script
 		src="<%=request.getContextPath()%>/assets/js/form-validation.js"

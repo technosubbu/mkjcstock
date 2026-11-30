@@ -163,6 +163,7 @@ table {
 	if ((session.getAttribute("username")) != null) {
 	%>
 	<%
+	
 	String user = (String) session.getAttribute("username");
 	/* out.println(user); */
 	String userName = null;
@@ -393,6 +394,7 @@ table {
 					<%int count = 0; 	%>
 					<%CanteenItemTypeService service = new CanteenItemTypeService();
 					ItemBean bean=new ItemBean();
+					bean.setUsername(user);
 					List<ItemBean> l = service.getTempBillEntryDetails(bean);
 					Iterator<ItemBean> itr = l.listIterator();
 					while (itr.hasNext()) {

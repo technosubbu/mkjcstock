@@ -1,18 +1,14 @@
 <%@page import="com.mkjcstock.bean.canteen.ItemBean"%>
 <%@page import="com.mkjcstock.service.canteen.CanteenItemTypeService"%>
-
-<%@page
-	import="com.mkjcstock.bean.general.academicyear.AcademicYearBean"%>
-<%@page
-	import="com.mkjcstock.service.general.academicyear.AcademicYearService"%>
+<%@page import="com.mkjcstock.bean.general.academicyear.AcademicYearBean"%>
+<%@page import="com.mkjcstock.service.general.academicyear.AcademicYearService"%>
 <%@page import="com.google.gson.Gson"%>
 <%@page import="java.util.List"%>
 <%@page import="java.util.HashMap"%>
 <%@page import="java.util.Iterator"%>
 <%@page import="jakarta.servlet.*"%>
 <%@page import="jakarta.servlet.http.*"%>
-
-<%@ page language="java" contentType="text/html; charset=ISO-8859-1"
+<%@page language="java" contentType="text/html; charset=ISO-8859-1"
 	pageEncoding="ISO-8859-1"%>
 <!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
 <html>
@@ -198,8 +194,6 @@ table {
 		session.removeAttribute("delmessage");
 	}
 	%>
-
-
 	<%
 	if (message != "") {
 	%>
@@ -252,196 +246,240 @@ table {
 			<div class="card">
 				<div class="card-header">
 					<h3 class="card-title">
-						<b>Canteen Billing</b>
+						<b>Invoice Entry</b>
 					</h3>
 					<div class="card-tools">
 						<div class="col">
 							<button type="button" class="btn btn-default"
-								onclick="editquotepricelist()">
-								<i class="fa fa-id-badge" aria-hidden="true"></i> &nbsp; <b>Edit Billing</b>
+								onclick="editcanteenbilling()">
+								<i class="fa fa-id-badge" aria-hidden="true"></i> &nbsp; <b>Edit
+									Invoice</b>
 							</button>
 						</div>
 					</div>
 				</div>
 			</div>
 		</div>
-
 	</div>
-	
+
 	<div class="row">
 		<div class="col-12">
 			<div class="card card-info" id="billentrycard">
 				<div class="card-header">
-					<h3 class="card-title">Canteen Billing</h3>
+					<h3 class="card-title">Invoice Entry</h3>
 				</div>
-				<!-- /.card-header -->
 				<div class="card-body table-responsive">
 					<form autocomplete="off">
-						
-							<div class="card col-12">
-								<div class="card-body">
-									<div class="row">
-										<div class="col-12">
-											<div class="form-group">
-												<label for="datevalue">Date</label> <input
-													class="form-control" type="date" id="datevalue"
-													name="datevalue" value="" />
-											</div>
+						<div class="card col-12">
+							<div class="card-body">
+								<div class="row">
+									<div class="col-12">
+										<div class="form-group">
+											<label for="getdatevalue">Date</label> <input
+												class="form-control" type="date" id="getdatevalue"
+												name="getdatevalue" value="" />
 										</div>
-										<div class="col-12">
-											<div class="form-group">
-												<label for="canteenitem">Canteen Item</label> <select
-													class="form-control" id="canteenitem"
-													name="canteenitem" required>
-													<option value="">Select Any One</option>
-													<%CanteenItemTypeService depService = new CanteenItemTypeService();
-														ItemBean dBean = new ItemBean();
-													List<ItemBean> dListBean = depService.getCanteenItemTypes();
-													Iterator<ItemBean> dItrBean = dListBean.listIterator();
-													while (dItrBean.hasNext()) {
-														ItemBean sbd = new ItemBean();
-														sbd = (ItemBean) dItrBean.next();%>
-													<option value="<%=sbd.getItemid()%>">
-														<%=sbd.getItemid()%> --
-														<%=sbd.getItemname()%>
-													</option>
-													<% } %>
-												</select>
-											</div>
+									</div>
+									<div class="col-12">
+										<div class="form-group">
+											<label for="canteenitem">Canteen Item</label> <select
+												class="form-control" id="canteenitem" name="canteenitem"
+												required>
+												<option value="">Select Any One</option>
+												<%
+												CanteenItemTypeService depService = new CanteenItemTypeService();
+												ItemBean dBean = new ItemBean();
+												List<ItemBean> dListBean = depService.getCanteenItemTypes();
+												Iterator<ItemBean> dItrBean = dListBean.listIterator();
+												while (dItrBean.hasNext()) {
+													ItemBean sbd = new ItemBean();
+													sbd = (ItemBean) dItrBean.next();
+												%>
+												<option value="<%=sbd.getItemid()%>">
+													<%=sbd.getItemid()%> --
+													<%=sbd.getItemname()%>
+												</option>
+												<%
+												}
+												%>
+											</select>
 										</div>
-										</div>
+									</div>
 								</div>
 							</div>
+						</div>
 					</form>
-						<div class="col-12">
-							<div class="card card-info">
-							<div class="card-header"><b>Generic Item Amount Details</b></div>
-								<div class="card-body">
-									<div class="row">
-										<div class="col-12">
-											<div class="form-group">
-												<label class="font-weight-bold">Unit</label>
-												<div class="card card-outline card-info mb-0">
-													<div class="card-body p-2">
-														<label class="mr-3 mb-2"> <input type="radio"
-															name="qtyUnit" value="nos" checked> <b>Nos.</b>
-														</label> <label class="mr-3 mb-2"> <input type="radio"
-															name="qtyUnit" value="kgs"> <b>Kgs.</b>
-														</label> <label class="mr-3 mb-2"> <input type="radio"
-															name="qtyUnit" value="ltr"> <b>L.</b>
-														</label> <label class="mr-3 mb-2"> <input type="radio"
-															name="qtyUnit" value="mtr"> <b>m.</b>
-														</label> <label class="mr-3 mb-2"> <input type="radio"
-															name="qtyUnit" value="ft"> <b>Ft.</b>
-														</label> <label class="mb-2"> <input type="radio"
-															name="qtyUnit" value="gms"> <b>gm.</b>
-														</label>
-													</div>
+					<div class="col-12">
+						<div class="card card-info">
+							<div class="card-header">
+								<b>Generic Item Amount Details</b>
+							</div>
+							<div class="card-body">
+								<div class="row">
+									<div class="col-12">
+										<div class="form-group">
+											<label class="font-weight-bold">Unit</label>
+											<div class="card card-outline card-info mb-0">
+												<div class="card-body p-2">
+													<label class="mr-3 mb-2"> <input type="radio"
+														name="qtyUnit" value="nos" checked> <b>Nos.</b>
+													<!-- </label> <label class="mr-3 mb-2"> <input type="radio"
+														name="qtyUnit" value="kgs"> <b>Kgs.</b>
+													</label> <label class="mr-3 mb-2"> <input type="radio"
+														name="qtyUnit" value="ltr"> <b>L.</b>
+													</label> <label class="mr-3 mb-2"> <input type="radio"
+														name="qtyUnit" value="mtr"> <b>m.</b>
+													</label> <label class="mr-3 mb-2"> <input type="radio"
+														name="qtyUnit" value="ft"> <b>Ft.</b>
+													</label> <label class="mb-2"> <input type="radio"
+														name="qtyUnit" value="gms"> <b>gm.</b>
+													</label> -->
 												</div>
 											</div>
 										</div>
 									</div>
+								</div>
 
-									<div class="row">
-										<div class="col-12">
-											<div class="card">
-												<div class="card-header">
-													<h3 class="card-title">Price List data <small>(Vendor)</small> </h3>
-												</div>
-												<div class="card-body">
+								<div class="row">
+									<div class="col-12">
+										<div class="card">
+											<div class="card-header">
+												<h3 class="card-title">
+													Price List data <small>(Vendor)</small>
+												</h3>
+											</div>
+											<div class="card-body">
 												<div class="col-12">
-												<div id="stockField" class="form-group"
-												style="display: none;">
-												<label for="stockvalue">Total Quantity</label>
-												<div class="input-group">
-													<input type="number" class="form-control" id="stockvalue"
-														name="stockvalue" min="0"
-														placeholder="Enter stock value..." maxlength="13"
-														autocomplete="off" required
-														style="color: blue; font-size: 15px; font-weight: bold;"
-														onkeyup="clearunitamt()">
-													<div class="input-group-prepend">
-														<span class="input-group-text" id="unitLabel">Nos</span>
+													<div id="stockField" class="form-group"
+														style="display: none;">
+														<label for="stockvalue">Total Quantity</label>
+														<div class="input-group">
+															<input type="number" class="form-control" id="stockvalue"
+																name="stockvalue" min="0"
+																placeholder="Enter stock value..." maxlength="13"
+																autocomplete="off" required
+																style="color: blue; font-size: 15px; font-weight: bold;">
+															<div class="input-group-prepend">
+																<span class="input-group-text" id="unitLabel">Nos</span>
+															</div>
+														</div>
+													</div>
+												</div>
+
+												<div class="col-12">
+													<div class="form-group">
+														<label for="ngstrate">GST Rate<small
+															class="text-muted">(GST Percentage)</small></label>
+														<div class="input-group">
+															<input type="text" inputmode="decimal"
+																class="form-control" id="ngstrate" min="0"
+																name="ngstrate" placeholder="10000" maxlength="13"
+																autocomplete="off" title="Enter Rate"
+																onkeyup="cleargstpercentage(this.value)" required
+																value=""
+																style="color: green; font-size: 15px; font-weight: bold;">
+														</div>
+													</div>
+												</div>
+
+												<div class="col-12">
+													<div class="form-group">
+														<label for="nratevalue">Purchase Price <small
+															class="text-muted"> (Exclu. GST & Per Unit)</small></label>
+														<div class="input-group ">
+															<input type="number" class="form-control" id="nratevalue"
+																min="0" name="nratevalue" placeholder="10000"
+																maxlength="13" autocomplete="off" title="Enter Rate"
+																onkeyup="chkventotalcanteen(this.value)" required
+																value=""
+																style="color: green; font-size: 15px; font-weight: bold;">
+															<div class="input-group-prepend">
+																<span class="input-group-text">Rs.</span>
+															</div>
+														</div>
+													</div>
+												</div>
+
+												<div class="col-12">
+													<div class="form-group">
+														<label for="ntotamt">Total Amount --> (Unit Price)<small
+															class="text-muted">(Purchase Price) Rs.</small></label>
+														<div class="input-group ">
+															<input type="text" class="form-control" id="ntotamt"
+																min="0" name="ntotamt" placeholder="10000"
+																maxlength="13" autocomplete="off"
+																title="Enter Total Amount" readonly value=""
+																style="color: red; font-size: 15px; font-weight: bold;">
+															<div class="input-group-prepend">
+																<span class="input-group-text">Rs.</span>
+															</div>
+														</div>
+													</div>
+												</div>
+
+												<div class="col-12">
+													<div class="form-group">
+														<label for="nsalevalue">Sale Price <small
+															class="text-muted">(Inclu. GST & Per Unit (or)
+																MRP)</small>
+														</label>
+														<div class="input-group">
+															<input type="text" class="form-control" id="nsalevalue"
+																name="nsalevalue" placeholder="10000" maxlength="13"
+																autocomplete="off" title="Enter Numbers Only"
+																oninput="this.value = this.value.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1'); chkventotvalue(this.value);"
+																required
+																style="color: green; font-size: 15px; font-weight: bold;">
+
+															<div class="input-group-prepend">
+																<span class="input-group-text">Rs.</span>
+															</div>
+														</div>
+
+													</div>
+												</div>
+
+												<div class="col-12">
+													<div class="form-group">
+														<label for="ntotsalevalue">Total Sale Price <small
+															class="text-muted">(Inclu. GST)</small>
+														</label>
+														<div class="input-group">
+															<input type="text" class="form-control"
+																id="ntotsalevalue" min="0" name="ntotsalevalue"
+																placeholder="10000" maxlength="13" autocomplete="off"
+																title="Enter Rate" readonly
+																style="color: green; font-size: 15px; font-weight: bold;">
+															<div class="input-group-prepend">
+																<span class="input-group-text">Rs.</span>
+															</div>
+														</div>
 													</div>
 												</div>
 
 											</div>
-											
-											</div>
-											
-											<div class="col-12">
-											<div class="form-group">
-												<label for="ngstrate">GST Rate<small class="text-muted">(GST Percentage)</small></label>
-												<div class="input-group">
-													<input type="text" inputmode="decimal" class="form-control" id="ngstrate"
-														min="0" name="ngstrate" placeholder="10000"
-														maxlength="13" autocomplete="off" title="Enter Rate"
-														onkeyup="cleargstpercentage(this.value)" required value=""
-														style="color: green; font-size: 15px; font-weight: bold;">
-												</div>
-											</div>
-											</div>
-											
-											<div class="col-12">
-											<div class="form-group">
-												<label for="nratevalue">Purchase Price <small
-													class="text-muted"> (Exclu. GST)</small></label>
-												<div class="input-group ">
-													<input type="number" class="form-control" id="nratevalue"
-														min="0" name="nratevalue" placeholder="10000"
-														maxlength="13" autocomplete="off" title="Enter Rate"
-														onkeyup="chkventotal(this.value)" required value=""
-														style="color: green; font-size: 15px; font-weight: bold;">
-													<div class="input-group-prepend">
-														<span class="input-group-text">Rs.</span>
-													</div>
-												</div>
-											</div>
-											</div>
-											<div class="col-12">
-											<div class="form-group">
-												<label for="ntotamt">Total Amount <small
-													class="text-muted">(Rs.)</small></label>
-												<div class="input-group ">
-													<input type="number" class="form-control" id="ntotamt"
-														min="0" name="ntotamt" placeholder="10000" maxlength="13"
-														autocomplete="off" title="Enter Total Amount" readonly
-														value=""
-														style="color: red; font-size: 15px; font-weight: bold;">
-													<div class="input-group-prepend">
-														<span class="input-group-text">Rs.</span>
-													</div>
-												</div>
-												</div>
-										</div>
-											</div>
-											</div>
 										</div>
 									</div>
-									</div>
-									<div class="card-footer justify-content-between">
-										<input type="submit" class="btn btn-success ml-8" value="Add" 
-										onclick="addinvoicepricelist()">
-									</div>
+								</div>
+							</div>
+							<div class="card-footer justify-content-between">
+								<input type="submit" class="btn btn-success ml-8" value="Add"
+									onclick="addinvoicepricelist()">
 							</div>
 						</div>
 					</div>
-					</div>
-					</div>
 				</div>
-			
-		<%
-		} else {
-
-		HttpSession session1 = request.getSession();
-		session1.removeAttribute("username");
-
-		session1.invalidate();
-		response.sendRedirect(request.getContextPath() + "/index.html");
-
-		}
-		%>
-	
+			</div>
+		</div>
+	</div>
+	<%
+	} else {
+	HttpSession session1 = request.getSession();
+	session1.removeAttribute("username");
+	session1.invalidate();
+	response.sendRedirect(request.getContextPath() + "/index.html");
+	}
+	%>
 </body>
 <script
 	src="<%=request.getContextPath()%>/assets/js/jquery.dataTables.min.js"></script>
@@ -460,11 +498,8 @@ table {
 <script
 	src="<%=request.getContextPath()%>/assets/js/jquery-validation/additional-methods.js"
 	type="text/javascript"></script>
-
 <script src="<%=request.getContextPath()%>/assets/js/client.js"
 	type="text/javascript"></script>
-
-
 <script>
 $(function () {
   // Replace this with your real image servlet/prefix:
@@ -676,11 +711,9 @@ $(function () {
 	    ft: 'ft',
 	    gms: 'gms'
 	  };
-
 	  // When page loads -> show with default radio (nos)
 	  var initial = $('input[name="qtyUnit"]:checked').val();
 	  updateUnit(initial, false);
-
 	  // When radio changes
 	  $('input[name="qtyUnit"]').on('change', function(){
 	    var val = $(this).val();
@@ -704,14 +737,6 @@ $(function () {
 	  }
 	});
   </script>
-<script>
-$(function() {
-  // whenever cgst changes, copy value to sgst
-  $('#cgst').on('input', function() {
-    $('#sgst').val($(this).val());
-  });
-});
-</script>
 <script>
 (function($){
   // ------- CONFIG -------

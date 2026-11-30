@@ -23,12 +23,10 @@ import com.mkjcstock.service.invoice.InvoiceService;
 @WebServlet("/AddInvoiceFileAttachment")
 @MultipartConfig
 public class AddInvoiceFileAttachment extends HttpServlet {
-
 	private static final long serialVersionUID = 1L;
 	private static final Logger log = LogManager.getLogger(AddInvoiceFileAttachment.class);
 	private static final String UPLOAD_DIR = "/opt/stockerp/invoicecopy/";
 	private static final String JSP_PATH = "/WEB-INF/portal/vdrinvoiceupload.jsp";
-
 	protected void doPost(HttpServletRequest request, HttpServletResponse response)
 			throws ServletException, IOException {
 
@@ -44,7 +42,6 @@ public class AddInvoiceFileAttachment extends HttpServlet {
 			String qureid = request.getParameter("qureid");
 			String vdrid = request.getParameter("vdrid");
 			String invno=request.getParameter("invno");
-			
 			if (acadid == null || acadid.trim().isEmpty()) {
 				request.getSession().setAttribute("errorMessage", "Academic Year Missing.");
 				dispatcher.forward(request, response);
@@ -87,7 +84,6 @@ public class AddInvoiceFileAttachment extends HttpServlet {
 			if (!uploadFolder.exists()) {
 				uploadFolder.mkdirs();
 			}
-
 			File saveFile = new File(uploadFolder, fileName);
 			filePart.write(saveFile.getAbsolutePath());
 			log.info("File uploaded : " + saveFile.getAbsolutePath());
@@ -125,7 +121,5 @@ public class AddInvoiceFileAttachment extends HttpServlet {
 			request.getSession().setAttribute("errorMessage", "An unexpected error occurred. Please contact support.");
 			dispatcher.forward(request, response);
 		}
-
 	}
-
 }

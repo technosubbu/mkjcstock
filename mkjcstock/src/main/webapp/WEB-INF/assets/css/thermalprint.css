@@ -1,0 +1,116 @@
+*{ box-sizing: border-box; }
+
+html, body { margin: 0; padding: 0; width: 100%; background: #eeeeee; font-family: Arial, Helvetica, sans-serif; color: #000000; }
+.bill-container { width: 80mm; height: auto; margin: 15px auto; padding: 4mm; background: #ffffff; font-size: 12px; color: #000000; }
+
+/* Institution Header */
+
+.institution-header { text-align: center; border-bottom: 1px dashed #000000; padding-bottom: 8px; }
+
+.institution-name { font-size: 23px; font-weight: bold; margin: 0; letter-spacing: 1px; }
+
+.institution-subtitle { font-size: 15px; font-weight: bold; margin: 4px 0 0; }
+
+/* Bill Information */
+
+.bill-info { margin-top: 8px; padding-bottom: 6px; border-bottom: 1px dashed #000000; }
+
+.bill-info p { margin: 4px 0; font-size: 12px; }
+
+/* Bill Title */
+
+.bill-title { text-align: center; font-size: 13px; font-weight: bold; margin: 10px 0; }
+
+/* Item Table */
+
+.bill-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+
+.bill-table th { border-top: 1px dashed #000000; border-bottom: 1px dashed #000000; padding: 6px 2px; font-size: 10px; }
+
+.bill-table td { padding: 6px 2px; font-size: 11px; vertical-align: top; overflow-wrap: anywhere; }
+
+.sl-column { width: 10%; }
+
+.item-column { width: 40%; }
+
+.qty-column { width: 17%; }
+
+.amount-column { width: 33%; }
+
+.text-center { text-align: center; }
+
+.text-right { text-align: right; }
+
+/* Amount Summary */
+
+.amount-section { width: 100%; border-collapse: collapse; margin-top: 8px; border-top: 1px dashed #000000; }
+
+.amount-section td { padding: 6px 2px; font-size: 12px; }
+
+.total-row { font-size: 14px; font-weight: bold; border-top: 1px dashed #000000; border-bottom: 1px dashed #000000; }
+
+.total-row td { font-size: 14px; padding: 9px 2px; }
+
+/* Thank You */
+
+.thank-you { text-align: center; margin-top: 15px; padding-top: 8px; border-top: 1px dashed #000000; font-size: 12px; }
+
+.thank-you strong { font-size: 14px; }
+
+.thank-you p { margin: 5px 0; }
+
+/* Print Button */
+
+.no-print { text-align: center; margin: 15px; }
+
+.btn-print { background: #198754; color: #ffffff; border: none; padding: 12px 30px; font-size: 15px; font-weight: bold; cursor: pointer; border-radius: 4px; }
+
+.btn-print:hover { background: #146c43; }
+
+/* Not Found */
+
+.not-found { text-align: center; padding: 20px; }
+
+/* 80MM THERMAL PRINT */
+
+@page { size: 80mm auto; margin: 0; }
+
+@media print {
+
+html, body {
+    width: 80mm !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+}
+
+.bill-container {
+    width: 80mm !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 3mm 4mm !important;
+    border: none !important;
+    box-shadow: none !important;
+    page-break-after: auto !important;
+    break-after: auto !important;
+}
+
+.no-print {
+    display: none !important;
+}
+
+.bill-table th,
+.bill-table td,
+.amount-section td {
+    color: #000000 !important;
+}
+
+* {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+}
+
+
+}

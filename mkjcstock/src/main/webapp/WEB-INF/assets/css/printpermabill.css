@@ -1,0 +1,223 @@
+body {
+    background: #eeeeee;
+    font-family: Arial, Helvetica, sans-serif;
+    margin: 0;
+    padding: 0;
+    color: #333333;
+}
+
+.bill-container {
+    width: 750px;
+    margin: 30px auto;
+    padding: 35px;
+    background: #ffffff;
+    border: 1px solid #dddddd;
+    box-sizing: border-box;
+}
+
+/* Institution Header */
+
+.institution-header {
+    text-align: center;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #1d3557;
+}
+
+.institution-name {
+    font-size: 30px;
+    font-weight: bold;
+    color: #1d3557;
+    margin: 0;
+    text-transform: uppercase;
+}
+
+.institution-subtitle {
+    font-size: 19px;
+    margin: 8px 0;
+    color: #333333;
+}
+
+.institution-description {
+    font-size: 13px;
+    letter-spacing: 2px;
+    margin: 5px 0;
+}
+
+/* Bill Information */
+
+.bill-info {
+    display: flex;
+    justify-content: space-between;
+    margin: 25px 0;
+    font-size: 14px;
+}
+
+.bill-info p {
+    margin: 8px 0;
+}
+
+.bill-info-right {
+    text-align: right;
+}
+
+/* Bill Title */
+
+.bill-title {
+    text-align: center;
+    font-size: 17px;
+    font-weight: bold;
+    padding: 10px;
+    margin-bottom: 20px;
+    background: #eaf0f6;
+    border: 1px solid #cccccc;
+}
+
+/* Bill Table */
+
+.bill-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+.bill-table th,
+.bill-table td {
+    border: 1px solid #555555;
+    padding: 12px 10px;
+    font-size: 14px;
+}
+
+.bill-table th {
+    background: #eaf0f6;
+    font-weight: bold;
+    text-align: center;
+}
+
+.sl-column {
+    width: 55px;
+}
+
+.quantity-column {
+    width: 110px;
+}
+
+.amount-column {
+    width: 130px;
+}
+
+.text-center {
+    text-align: center;
+}
+
+.text-right {
+    text-align: right;
+}
+
+/* Amount Summary */
+
+.amount-section {
+    width: 350px;
+    margin: 25px 0 0 auto;
+    border-collapse: collapse;
+}
+
+.amount-section td {
+    border: 1px solid #555555;
+    padding: 12px;
+    font-size: 14px;
+}
+
+.total-row {
+    font-weight: bold;
+    font-size: 17px;
+    background: #f1f5f9;
+}
+
+/* Signature */
+
+.signature-section {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 100px;
+}
+
+.signature-line {
+    width: 40%;
+    text-align: center;
+    border-top: 1px solid #333333;
+    padding-top: 8px;
+    font-size: 13px;
+}
+
+/* Thank You */
+
+.thank-you {
+    text-align: center;
+    margin-top: 40px;
+    font-size: 15px;
+}
+
+.thank-you p {
+    font-size: 13px;
+}
+
+/* Print Button */
+
+.no-print {
+    text-align: center;
+    margin: 20px;
+}
+
+.btn-print {
+    background: #337ab7;
+    color: #ffffff;
+    border: none;
+    padding: 11px 30px;
+    font-size: 14px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.btn-print:hover {
+    background: #286090;
+}
+
+/* Not Found */
+
+.not-found {
+    text-align: center;
+    color: #d9534f;
+}
+
+/* Print Design */
+
+@media print {
+
+    body {
+        background: #ffffff;
+    }
+
+    .bill-container {
+        width: 100%;
+        margin: 0;
+        padding: 20px;
+        border: none;
+    }
+
+    .no-print {
+        display: none !important;
+    }
+
+    .bill-table th,
+    .bill-title,
+    .total-row {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    @page {
+        size: A4;
+        margin: 15mm;
+    }
+
+}

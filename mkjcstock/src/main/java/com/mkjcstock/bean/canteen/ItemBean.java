@@ -1,7 +1,8 @@
 package com.mkjcstock.bean.canteen;
 
 public class ItemBean {
-
+	
+	private String cinid;
 	private String itemid;
 	private String itemname;
 	private String itemcode;
@@ -9,7 +10,30 @@ public class ItemBean {
 	private String description;
 	private String status;
 	private String createdat;
+	private String datevalue;
+	private String unittype;
+	private String stockvalue;
+	private String gstrate;
+	private String purchasevalue;
+	private String totalamount;
+	private String finaltotalamount;
+	private String username;
+	private String saleprice;
+	private String totalsaleprice;
+	private String totgstpurchaseprice;
+	private String totgstunitprice;
+	private String billentryid;
+	private String itemquantity;
+	private String tbeid;
+	private String remitem;
+	private String billno;
 	
+	public String getCinid() {
+		return cinid;
+	}
+	public void setCinid(String cinid) {
+		this.cinid = cinid;
+	}
 	public String getItemid() {
 		return itemid;
 	}
@@ -52,5 +76,107 @@ public class ItemBean {
 	public void setFilename(String filename) {
 		this.filename = filename;
 	}
-	    
+	public String getDatevalue() {
+		return datevalue;
+	}
+	public void setDatevalue(String datevalue) {
+		this.datevalue = datevalue;
+	}
+	public String getUnittype() {
+		return unittype;
+	}
+	public void setUnittype(String unittype) {
+		this.unittype = unittype;
+	}
+	public String getStockvalue() {
+		return stockvalue;
+	}
+	public void setStockvalue(String stockvalue) {
+		this.stockvalue = stockvalue;
+	}
+	public String getGstrate() {
+		return gstrate;
+	}
+	public void setGstrate(String gstrate) {
+		this.gstrate = gstrate;
+	}
+	public String getPurchasevalue() {
+		return purchasevalue;
+	}
+	public void setPurchasevalue(String purchasevalue) {
+		this.purchasevalue = purchasevalue;
+	}
+	public String getTotalamount() {
+		return totalamount;
+	}
+	public void setTotalamount(String totalamount) {
+		this.totalamount = totalamount;
+	}
+	public String getFinaltotalamount() {
+		return finaltotalamount;
+	}
+	public void setFinaltotalamount(String finaltotalamount) {
+		this.finaltotalamount = finaltotalamount;
+	}
+	public String getUsername() {
+		return username;
+	}
+	public void setUsername(String username) {
+		this.username = username;
+	}
+	public String getSaleprice() {
+		return saleprice;
+	}
+	public void setSaleprice(String saleprice) {
+		this.saleprice = saleprice;
+	}
+	public String getTotalsaleprice() {
+		return totalsaleprice;
+	}
+	public void setTotalsaleprice(String totalsaleprice) {
+		this.totalsaleprice = totalsaleprice;
+	}
+	public String getTotgstpurchaseprice() {
+		return totgstpurchaseprice;
+	}
+	public void setTotgstpurchaseprice(String totgstpurchaseprice) {
+		this.totgstpurchaseprice = totgstpurchaseprice;
+	}
+	public String getTotgstunitprice() {
+		return totgstunitprice;
+	}
+	public void setTotgstunitprice(String totgstunitprice) {
+		this.totgstunitprice = totgstunitprice;
+	}
+	public String getBillentryid() {
+		return billentryid;
+	}
+	public void setBillentryid(String billentryid) {
+		this.billentryid = billentryid;
+	}
+	public String getItemquantity() {
+		return itemquantity;
+	}
+	public void setItemquantity(String itemquantity) {
+		this.itemquantity = itemquantity;
+	}
+	public String getTbeid() {
+		return tbeid;
+	}
+	public void setTbeid(String tbeid) {
+		this.tbeid = tbeid;
+	}
+	public String getRemitem() {
+		return remitem;
+	}
+	public void setRemitem(String remitem) {
+		this.remitem = remitem;
+	}
+	public String getBillno() {
+		return billno;
+	}
+	public void setBillno(String billno) {
+		this.billno = billno;
+	}
+	
 }

@@ -2,23 +2,17 @@
 <%@page import="com.mkjcstock.service.canteen.CanteenItemTypeService"%>
 <%@page import="com.mkjcstock.bean.calendar.CalendarBean"%>
 <%@page import="com.mkjcstock.service.calendar.CalendarService"%>
-<%@page
-	import="com.mkjcstock.export.download.accounts.quotationrequirement.QuotationRequirementFileDelivery"%>
-<%@page
-	import="com.mkjcstock.bean.general.sitesettings.block.BlockSettingsBean"%>
-<%@page
-	import="com.mkjcstock.service.general.sitesettings.block.BlockSettingsService"%>
-
-<%@page
-	import="com.mkjcstock.bean.general.academicyear.AcademicYearBean"%>
-<%@page
-	import="com.mkjcstock.service.general.academicyear.AcademicYearService"%>
+<%@page import="com.mkjcstock.export.download.accounts.quotationrequirement.QuotationRequirementFileDelivery"%>
+<%@page import="com.mkjcstock.bean.general.sitesettings.block.BlockSettingsBean"%>
+<%@page import="com.mkjcstock.service.general.sitesettings.block.BlockSettingsService"%>
+<%@page import="com.mkjcstock.bean.general.academicyear.AcademicYearBean"%>
+<%@page import="com.mkjcstock.service.general.academicyear.AcademicYearService"%>
 <%@page import="java.util.List"%>
 <%@page import="java.util.HashMap"%>
 <%@page import="java.util.Iterator"%>
 <%@page import="jakarta.servlet.*"%>
 <%@page import="jakarta.servlet.http.*"%>
-<%@ page language="java" contentType="text/html; charset=ISO-8859-1"
+<%@page language="java" contentType="text/html; charset=ISO-8859-1"
 	pageEncoding="ISO-8859-1"%>
 <!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
 <html>
@@ -122,10 +116,7 @@
 		<strong>Info! </strong>
 		<%=delmessage%>
 	</div>
-	<%
-	}
-	%>
-
+	<%	}	%>
 	<div class="row">
 		<div class="col-12">
 			<div class="card">
@@ -142,13 +133,10 @@
 					<div class="card-tools">
 					<div class="col">
     				<button type="button" class="btn btn-light" onclick="downcanitemreport()">
-                    <i class="fas fa-file-pdf"></i> 
-                  PDF
-       </button>
-</div>
-</div>
-					
+                    <i class="fas fa-file-pdf"></i>PDF</button>
 					</div>
+					</div>
+		</div>
 			</div>
 		</div>
 
@@ -206,17 +194,13 @@
 				</thead>
 				<tbody id="tbodyid">
 					<%!int x = 1;%>
-					<%
-					int count = 0;
-					%>
-					<%
-					CanteenItemTypeService service = new CanteenItemTypeService();
+					<%int count = 0; 	%>
+					<%CanteenItemTypeService service = new CanteenItemTypeService();
 					List<ItemBean> l = service.getCanteenItemTypes();
 					Iterator<ItemBean> itr = l.listIterator();
 					while (itr.hasNext()) {
 						if (count % 2 == 0) {
-							ItemBean sbean = (ItemBean) itr.next();
-					%>
+							ItemBean sbean = (ItemBean) itr.next();	%>
 					<tr>
 						<td><%=x%>.<%x++;%></td>
 						<td><%=sbean.getItemname()%></td>

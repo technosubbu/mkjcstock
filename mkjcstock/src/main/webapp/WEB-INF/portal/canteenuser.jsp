@@ -226,7 +226,7 @@ rotate(
 					href="#" role="button"><i class="fas fa-bars"></i></a></li>
 				<li class="nav-item d-none d-sm-inline-block"><script
 						src="<%=request.getContextPath()%>/assets/js/moment.min.js"></script>
-					<a href="<%=request.getContextPath()%>/CalHomeFile" class="nav-link">
+					<a href="<%=request.getContextPath()%>/CanteenHomeFile" class="nav-link">
 						<i class="fa fa-home" aria-hidden="true"></i> Home
 				</a></li>
 				<%
@@ -291,37 +291,38 @@ rotate(
 				<nav class="mt-2">
 					<ul class="nav nav-pills nav-sidebar flex-column"
 						data-widget="treeview" role="menu" data-accordion="false">
-				<li class="nav-item">
-    			<a href="#" class="nav-link"
+				<li class="nav-item" id="canteenuser">
+    			<a href="#" class="nav-link" 
       			style="background: #1e3934; font-weight: bold; color: white;">
         			<i class="fas fa-tachometer-alt nav-icon"></i>
-        			<p>Canteen User<i class="right fas fa-angle-left"></i></p>
+        			<p>Item Add</p>
     			</a>
-    			<ul class="nav nav-treeview">
-	      		<li class="nav-item">
-            	<a href="#" class="nav-link"
-               		style="background: #557a95; font-weight: bold; color: #F5F5F5;">
-                	<i class="fas fa-hand-holding-usd nav-icon"></i>
-                	<p>Item Name<i class="nav-icon fas fa-angle-left right"></i>
-                </p>
-           		</a>
-          		<ul class="nav nav-treeview">
-                <li class="nav-item" id="canteenuser">
-                    <a href="#" class="nav-link">
-                        <i class="far fa-circle nav-icon"></i>
-                        <p>Item Add</p>
-                    </a>
-                </li>
-                <li class="nav-item" id="canteenbilling">
-                    <a href="#" class="nav-link">
-                        <i class="far fa-circle nav-icon"></i>
-                        <p>Invoice Entry</p>
-                    </a>
-                </li>
-                </ul>
-        		</li>
-    			</ul>
-				</li>
+    			</li>
+    			
+    			<li class="nav-item" id="canteenbilling">
+    			<a href="#" class="nav-link" 
+      			style="background: #5b8c84; font-weight: bold; color: white;">
+        			<i class="fas fa-tachometer-alt nav-icon"></i>
+        			<p>Invoice Entry</p>
+    			</a>
+    			</li>
+    			
+    			<li class="nav-item" id="mkjcbilling">
+    			<a href="#" class="nav-link" 
+      			style="background: #1e3934; font-weight: bold; color: white;">
+        			<i class="fas fa-tachometer-alt nav-icon"></i>
+        			<p>Bill Entry</p>
+    			</a>
+    			</li>
+    			
+    			<li class="nav-item" id="mkjcbillprint">
+    			<a href="#" class="nav-link" 
+      			style="background: #5b8c84; font-weight: bold; color: white;">
+        			<i class="fas fa-tachometer-alt nav-icon"></i>
+        			<p>Bill Print</p>
+    			</a>
+    			</li>
+    			
 					</ul>
 				</nav>
 				<!-- /.sidebar-menu -->

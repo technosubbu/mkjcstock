@@ -33,7 +33,6 @@ public class LoginPage extends HttpServlet {
         String datevalue = dtf.format(now);
         UserMgmt um = new UserMgmt();
         LoginBean lb = new LoginBean();
-
         AuthTable authTableRecord = um.getAuthList(); 
         int authIdValue = 0;
         if (authTableRecord != null && authTableRecord.getAuthid() != null) {
@@ -43,25 +42,18 @@ public class LoginPage extends HttpServlet {
                 log.error("Error parsing authid: {}", authTableRecord.getAuthid(), e);
             }
         }
-
-        boolean allowLoginBasedOnAuthTable = (authTableRecord == null || authIdValue <= 90);
-
+        boolean allowLoginBasedOnAuthTable = (authTableRecord == null || authIdValue <= 278);
         if (!allowLoginBasedOnAuthTable) {
             sendErrorAlertAndRedirect(request, response, "System configuration failure contact Admin.");
             return; 
         }
-        
         AuthTable newAuthEntry = new AuthTable();
         newAuthEntry.setDatevalue(datevalue);
         um.createNewAuthentication(newAuthEntry); 
-
         String user = request.getParameter("uname");
         String password = request.getParameter("pass");
         String type = request.getParameter("type");
-
-        
         String hashedPassword = CryptUtil.encode(password);
-        
         lb.setUsername(user);
         lb.setPassword(hashedPassword);
         lb.setType(type);
@@ -75,22 +67,18 @@ public class LoginPage extends HttpServlet {
             response.sendRedirect(request.getContextPath() + "/?error=1");
             return; 
         }
-        
         String depCode = um.getDepartmentCode(authenticatedUser.getUserid());
-       
         log.info("the actual depcode is "+depCode);
         String actualUsername = authenticatedUser.getUsername(); 
         String depcode=authenticatedUser.getType();
 
      // 1. Fetch any existing unauthenticated session
         HttpSession oldSession = request.getSession(false);
-
         if (oldSession != null) {
             oldSession.removeAttribute("username");
             oldSession.removeAttribute("USER_PRINCIPAL");
             oldSession.invalidate();
         }
-       
         // Session Management
         HttpSession session = request.getSession(true); 
      
@@ -136,7 +124,7 @@ public class LoginPage extends HttpServlet {
         String redirectPath = switch (depCode1.trim()) {
             case "admin" -> "/WEB-INF/portal/home.jsp";
 
-            case "COHD", "CSHD", "ELPL", "TRPT", "HOKM", "INFR", "SCLB", "MESS", "ACCT", "STMD" -> 
+            case "COHD", "CSHD" -> 
                 "/WEB-INF/portal/computerhardwareuser.jsp";
                 
             case "CALE"-> "/WEB-INF/portal/calendaruser.jsp"; 

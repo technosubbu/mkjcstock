@@ -2,6 +2,7 @@ package com.mkjcstock.service.canteen;
 
 import java.sql.Connection;
 import java.sql.SQLException;
+import java.util.ArrayList;
 import java.util.List;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -121,56 +122,43 @@ public class CanteenItemTypeService {
     }
     
     public ItemBean addCanteenItemTypeDetails(ItemBean bean) throws Exception {
-
         Connection con = null;
         boolean transactionCompleted = false;
-
         try {
             log.info("Canteen Item Type Service: Add started");
-
             // 1. Validate input
             if (bean == null) {
                 throw new IllegalArgumentException(
                     "Canteen Item name details are empty."
                 );
             }
-
             if (bean.getItemname() == null ||
                 bean.getItemname().trim().isEmpty()) {
-
                 throw new IllegalArgumentException(
                     "Canteen Item name is required."
                 );
             }
-
             // 2. Get database connection
             con = db.getconnection();
-
             if (con == null) {
                 throw new SQLException("Database connection is null.");
             }
-
             // 3. Start transaction
             con.setAutoCommit(false);
-
             // 4. Check duplicate item name
             boolean exists = nDao.checkItemName(con, bean);
-
             if (exists) {
                 throw new IllegalArgumentException(
                     "Canteen Item name already exists."
                 );
             }
-
             // 5. Insert item details
             ItemBean result = nDao.insertCanteenItemType(con, bean);
-
             if (result == null || result.getItemid() == null) {
                 throw new SQLException(
                     "Failed to create Canteen Item name."
                 );
             }
-
             // 6. Commit transaction
             con.commit();
             transactionCompleted = true;
@@ -179,16 +167,12 @@ public class CanteenItemTypeService {
                 "Canteen Item name added successfully. itemid={}",
                 result.getItemid()
             );
-
             return result;
-
         } catch (Exception e) {
-
             log.error(
                 "Exception in addCanteenItemTypeDetails()",
                 e
             );
-
             // 7. Rollback only once
             if (con != null && !transactionCompleted) {
                 try {
@@ -200,11 +184,8 @@ public class CanteenItemTypeService {
                     e.addSuppressed(rollbackEx);
                 }
             }
-
             throw e;
-
         } finally {
-
             // 8. Close connection
             if (con != null) {
                 try {
@@ -216,13 +197,9 @@ public class CanteenItemTypeService {
                     );
                 }
             }
-
-            log.info(
-                "Canteen Item Type Service: Add completed"
-            );
+            log.info("Canteen Item Type Service: Add completed");
         }
     }
-
     
     public ItemBean insertCanteenItemType1(ItemBean bb) throws Exception {
 		Connection con = null;
@@ -306,15 +283,115 @@ public class CanteenItemTypeService {
 		}
 	}
     
-    public boolean deleteCanteenItemNameTypeValue(ItemBean bbean) {
+   public ItemBean addCanteenInvoiceItemTypeDetails(ItemBean bean) throws Exception {
+        Connection con = null;
+        boolean transactionCompleted = false;
+        try {
+            log.info("Canteen Item Invoice Entry Service: Add started");
+            // 1. Validate input
+            if (bean == null) {
+                throw new IllegalArgumentException(
+                    "Canteen Item Invoice Entry details are empty."
+                );
+            }
+            if (bean.getItemid() == null ||
+                bean.getItemid().trim().isEmpty()) {
+                throw new IllegalArgumentException(
+                    "Canteen Item is not selected."
+                );
+            }
+            // 2. Get database connection
+            con = db.getconnection();
+            if (con == null) {
+                throw new SQLException("Database connection is null.");
+            }
+            // 3. Start transaction
+            con.setAutoCommit(false);
+            // 4. Insert item details
+            ItemBean result = nDao.addCanteenInvoiceItemTypeDetails(con, bean);
+            if (result == null || result.getCinid() == null) {
+                throw new SQLException(
+                    "Failed to create Canteen Item name."
+                );
+            }
+            // 5. Commit transaction
+            con.commit();
+            transactionCompleted = true;
+            log.info(
+                "Canteen Item name added successfully. itemid={}",
+                result.getItemid()
+            );
+            return result;
+        } catch (Exception e) {
+            log.error(
+                "Exception in addCanteenItemTypeDetails()",
+                e
+            );
+            // 6. Rollback only once
+            if (con != null && !transactionCompleted) {
+                try {
+                    if (!con.getAutoCommit()) {
+                        con.rollback();
+                    }
+                } catch (SQLException rollbackEx) {
+                    log.error("Transaction rollback failed", rollbackEx);
+                    e.addSuppressed(rollbackEx);
+                }
+            }
+            throw e;
+        } finally {
+            // 7. Close connection
+            if (con != null) {
+                try {
+                    db.closeConnection(con);
+                } catch (Exception closeEx) {
+                    log.error(
+                        "Error closing database connection",
+                        closeEx
+                    );
+                }
+            }
+            log.info("Canteen Item Type Service: Add completed");
+        }
+    }
+    
+    public List<ItemBean> getCanteenItemInvoiceDetails() {
+        Connection con = null;
+        try {
+            log.info(
+                "CanteenItemTypeService : getCanteenItemTypes started"
+            );
+            con = db.getconnection();
+            TransactionManager.begin(con);
+            List<ItemBean> list =
+                    nDao.getCanteenItemInvoiceDetails(con);
+            TransactionManager.commit(con);
+            return list;
+        } catch (Exception e) {
+            log.error(
+                "Exception in Canteen Item Type()",
+                e
+            );
+            TransactionManager.rollback(con);
+            return null;
+        } finally {
+            TransactionManager.end(con);
+            db.closeConnection(con);
+            log.info(
+                "CanteenItemTypeService : getCanteenItemType completed"
+            );
+        }
+    }
+    
+    public boolean deleteCanteenInvoiceEntry(ItemBean bbean) {
 		boolean allDeletionsSuccessful = true;
-		String itemid = bbean.getItemid();
-		if (itemid == null || itemid.trim().isEmpty()) {
+		String cinid = bbean.getCinid();
+		if (cinid == null || cinid.trim().isEmpty()) {
 			log.warn(
-					"Service: Attempt to delete Schedule Type Details with null or empty ID. Returning false.");
+					"Service: Attempt to delete Canteen Item Invoice Details with null");
 			return false;
 		}
-		String[] idsToDelete = itemid.split(",");
+		String[] idsToDelete = cinid.split(",");
 		for (String id : idsToDelete) {
 			String trimmedId = id.trim();
 			if (trimmedId.isEmpty()) {
@@ -322,36 +399,35 @@ public class CanteenItemTypeService {
 				continue;
 			}
 			ItemBean currentDeleteBean = new ItemBean();
-			currentDeleteBean.setItemid(trimmedId);
+			currentDeleteBean.setCinid(trimmedId);
 			boolean currentDeletionStatus = false;
 			Connection con = null;
 			try {
 				con = db.getconnection();
 				TransactionManager.begin(con);
-				currentDeletionStatus = nDao.deleteCanteenItemNameTypeValue(con, currentDeleteBean);
+				currentDeletionStatus = nDao.deleteCanteenInvoiceEntry(con, currentDeleteBean);
 				if (currentDeletionStatus) {
 					TransactionManager.commit(con);
 					log.info(
-							"Service: Successfully deleted Canteen Item Type Details record and committed transaction. ID: {}",
+							"Service: Successfully deleted Canteen Item Invoice Type Details record and committed transaction. ID: {}",
 							trimmedId);
 				} else {
 					TransactionManager.rollback(con);
 					log.warn(
-							"Service: Failed to delete Canteen Item Type Details record or zero rows affected. Transaction rolled back. ID: {}",
+							"Service: Failed to delete Canteen Item Invoice Type Details record or zero rows affected. Transaction rolled back. ID: {}",
 							trimmedId);
-
 					allDeletionsSuccessful = false;
 				}
 			} catch (DatabaseConnectionException e) {
 				TransactionManager.rollback(con);
-				log.error("Service: Database error while deleting Canteen Item Type Details. Transaction rolled back. ID: {}",
+				log.error("Service: Database error while deleting Canteen Item Invoice Type Details. Transaction rolled back. ID: {}",
 						trimmedId, e);
 
 				allDeletionsSuccessful = false;
 			} catch (Exception e) {
 				TransactionManager.rollback(con);
 				log.error(
-						"Service: Unexpected error while deleting Canteen Item Type Details. Transaction rolled back. ID: {}",
+						"Service: Unexpected error while deleting Canteen Item Invoice Type Details. Transaction rolled back. ID: {}",
 						trimmedId, e);
 				allDeletionsSuccessful = false;
 			} finally {
@@ -369,4 +445,296 @@ public class CanteenItemTypeService {
 		}
 		return allDeletionsSuccessful;
 	}
- }
+    
+    public List<ItemBean> getDateBasedInvoiceDetails(ItemBean bean) {
+        Connection con = null;
+        try {
+            con = db.getconnection();
+            TransactionManager.begin(con);
+            List<ItemBean> list = nDao.getDateBasedInvoiceDetails(con, bean);
+            TransactionManager.commit(con);
+            return list;
+        } catch (Exception e) {
+            TransactionManager.rollback(con);
+            e.printStackTrace();
+            return null;
+        } finally {
+            TransactionManager.end(con);
+            db.closeConnection(con);
+        }
+    	}
+    
+    public List<ItemBean> getTempBillEntryDetails(ItemBean bean) {
+        Connection con = null;
+        try {
+            con = db.getconnection();
+            TransactionManager.begin(con);
+            List<ItemBean> list = nDao.getTempBillEntryDetails(con, bean);
+            TransactionManager.commit(con);
+            return list;
+        } catch (Exception e) {
+            TransactionManager.rollback(con);
+            e.printStackTrace();
+            return null;
+        } finally {
+            TransactionManager.end(con);
+            db.closeConnection(con);
+        }
+    	}
+    
+    public ItemBean createInvoiceBillingDetails(ItemBean bean) throws Exception {
+        Connection con = null;
+        boolean transactionCompleted = false;
+        try {
+            log.info("Canteen Item Type Service: Add started");
+            // 1. Validate input
+            if (bean == null) {
+                throw new IllegalArgumentException(
+                    "Canteen Item name details are empty."
+                );
+            }
+            if (bean.getItemid() == null ||
+                bean.getItemid().trim().isEmpty()) {
+                throw new IllegalArgumentException(
+                    "Canteen Item name is required."
+                );
+            }
+            // 2.Get database connection
+            con = db.getconnection();
+            if (con == null) {
+                throw new SQLException("Database connection is null.");
+            }
+            // 3. Start transaction
+            con.setAutoCommit(false);
+            // 4. Check duplicate item name
+            boolean exists = nDao.checkItemExistsBilling(con, bean);
+            if (exists) {
+                throw new IllegalArgumentException(
+                    "Canteen Billing item name already exists."
+                );
+            }
+            // 5. Insert item details
+            ItemBean result = nDao.createInvoiceBillingDetails(con, bean);
+            if (result == null || result.getTbeid() == null) {
+                throw new SQLException("Failed to create Canteen Item name.");
+            }
+            // 6. Commit transaction
+            con.commit();
+            transactionCompleted = true;
+            log.info("Canteen Item name added successfully. tbeid={}",
+                result.getTbeid()
+            );
+            return result;
+        } catch (Exception e) {
+            log.error("Exception in addCanteenItemTypeDetails()",e);
+            // 7. Rollback only once
+            if (con != null && !transactionCompleted) {
+                try {
+                    if (!con.getAutoCommit()) {
+                        con.rollback();
+                    }
+                } catch (SQLException rollbackEx) {
+                    log.error("Transaction rollback failed", rollbackEx);
+                    e.addSuppressed(rollbackEx);
+                }
+            }
+            throw e;
+        } finally {
+            // 8. Close connection
+            if (con != null) {
+                try {
+                    db.closeConnection(con);
+                } catch (Exception closeEx) {
+                    log.error(
+                        "Error closing database connection",
+                        closeEx
+                    );
+                }
+            }
+            log.info("Canteen Item Type Service: Add completed");
+        }
+    }
+    public boolean deleteMkjcCanteenInvoiceEntry(ItemBean bbean) {
+		boolean allDeletionsSuccessful = true;
+		String tbeid = bbean.getTbeid();
+		if (tbeid == null || tbeid.trim().isEmpty()) {
+			log.warn(
+					"Service: Attempt to delete Bill Details with null");
+			return false;
+		}
+		String[] idsToDelete = tbeid.split(",");
+		for (String id : idsToDelete) {
+			String trimmedId = id.trim();
+			if (trimmedId.isEmpty()) {
+				log.warn("Service: Encountered an empty ID. Skipping execution block.");
+				continue;
+			}
+			ItemBean currentDeleteBean = new ItemBean();
+			currentDeleteBean.setTbeid(trimmedId);
+			boolean currentDeletionStatus = false;
+			Connection con = null;
+			try {
+				con = db.getconnection();
+				TransactionManager.begin(con);
+				currentDeletionStatus = nDao.deleteMkjcCanteenInvoiceEntry(con, currentDeleteBean);
+				if (currentDeletionStatus) {
+					TransactionManager.commit(con);
+					log.info(
+							"Service: Successfully deleted Bill Entry Details record and committed transaction. ID: {}",
+							trimmedId);
+				} else {
+					TransactionManager.rollback(con);
+					log.warn(
+							"Service: Failed to delete Bill Entry Details record or zero rows affected. Transaction rolled back. ID: {}",
+							trimmedId);
+					allDeletionsSuccessful = false;
+				}
+			} catch (DatabaseConnectionException e) {
+				TransactionManager.rollback(con);
+				log.error("Service: Database error while deleting Bill Entry Type Details. Transaction rolled back. ID: {}",
+						trimmedId, e);
+
+				allDeletionsSuccessful = false;
+			} catch (Exception e) {
+				TransactionManager.rollback(con);
+				log.error(
+						"Service: Unexpected error while deleting Bill Entry Type Details. Transaction rolled back. ID: {}",
+						trimmedId, e);
+				allDeletionsSuccessful = false;
+			} finally {
+				try {
+					TransactionManager.end(con);
+				} catch (Exception ex) {
+					log.error("Error ending context for ID: {}", trimmedId, ex);
+				}
+				try {
+					db.closeConnection(con);
+				} catch (Exception ex) {
+					log.error("Error releasing connection for ID: {}", trimmedId, ex);
+				}
+			}
+		}
+		return allDeletionsSuccessful;
+	}
+    
+    public int moveTempBillToPermanent(Connection con)
+            throws SQLException {
+    	CanteenDao dao = new CanteenDao();
+        boolean originalAutoCommit = con.getAutoCommit();
+        try {
+            con.setAutoCommit(false);
+            int billno = dao.moveTempBillToPermanent(con);
+            if (billno == 0) {
+                con.rollback();
+                return 0;
+            }
+            con.commit();
+            return billno;
+        } catch (SQLException e) {
+            con.rollback();
+            throw e;
+        } finally {
+            con.setAutoCommit(originalAutoCommit);
+        }
+    }
+    
+    public List<ItemBean> getPermaBillEntryDetails(ItemBean bean) {
+        Connection con = null;
+        try {
+            con = db.getconnection();
+            TransactionManager.begin(con);
+            List<ItemBean> list = nDao.getPermaBillEntryDetails(con, bean);
+            TransactionManager.commit(con);
+            return list;
+        } catch (Exception e) {
+            TransactionManager.rollback(con);
+            e.printStackTrace();
+            return null;
+        } finally {
+            TransactionManager.end(con);
+            db.closeConnection(con);
+        }
+    	}
+    
+    public List<ItemBean> getPermaBillFullEntryDetails(ItemBean bean) {
+        Connection con = null;
+        try {
+            con = db.getconnection();
+            TransactionManager.begin(con);
+            List<ItemBean> list =
+                nDao.getPermaBillIndividualItems(con, bean.getBillno());
+            TransactionManager.commit(con);
+            return list;
+        } catch (Exception e) {
+            TransactionManager.rollback(con);
+            log.error("Error retrieving Permanent Bill Full Entry Details", e);
+            return new ArrayList<>();
+        } finally {
+            TransactionManager.end(con);
+            db.closeConnection(con);
+        }
+    }
+
+    public boolean deleteMkjcCanBillHistory(ItemBean bbean) {
+		boolean allDeletionsSuccessful = true;
+		String billno = bbean.getBillno();
+		if (billno == null || billno.trim().isEmpty()) {
+			log.warn(
+					"Service: Attempt to delete Bill Details with null");
+			return false;
+		}
+		String[] idsToDelete = billno.split(",");
+		for (String id : idsToDelete) {
+			String trimmedId = id.trim();
+			if (trimmedId.isEmpty()) {
+				log.warn("Service: Encountered an empty ID. Skipping execution block.");
+				continue;
+			}
+			ItemBean currentDeleteBean = new ItemBean();
+			currentDeleteBean.setBillno(trimmedId);
+			boolean currentDeletionStatus = false;
+			Connection con = null;
+			try {
+				con = db.getconnection();
+				TransactionManager.begin(con);
+				currentDeletionStatus = nDao.deleteMkjcCanBillHistory(con, currentDeleteBean);
+				if (currentDeletionStatus) {
+					TransactionManager.commit(con);
+					log.info(
+							"Service: Successfully deleted Bill Entry Details record and committed transaction. ID: {}",
+							trimmedId);
+				} else {
+					TransactionManager.rollback(con);
+					log.warn(
+							"Service: Failed to delete Bill Entry Details record or zero rows affected. Transaction rolled back. ID: {}",
+							trimmedId);
+					allDeletionsSuccessful = false;
+				}
+			} catch (DatabaseConnectionException e) {
+				TransactionManager.rollback(con);
+				log.error("Service: Database error while deleting Bill Entry Type Details. Transaction rolled back. ID: {}",
+						trimmedId, e);
+
+				allDeletionsSuccessful = false;
+			} catch (Exception e) {
+				TransactionManager.rollback(con);
+				log.error(
+						"Service: Unexpected error while deleting Bill Entry Type Details. Transaction rolled back. ID: {}",
+						trimmedId, e);
+				allDeletionsSuccessful = false;
+			} finally {
+				try {
+					TransactionManager.end(con);
+				} catch (Exception ex) {
+					log.error("Error ending context for ID: {}", trimmedId, ex);
+				}
+				try {
+					db.closeConnection(con);
+				} catch (Exception ex) {
+					log.error("Error releasing connection for ID: {}", trimmedId, ex);
+				}
+			}
+		}
+		return allDeletionsSuccessful;
+	}
+}

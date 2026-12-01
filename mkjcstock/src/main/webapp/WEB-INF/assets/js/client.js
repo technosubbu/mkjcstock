@@ -26657,14 +26657,17 @@ function chkventotvalue(salePrice) {
 }
 
 function addinvoicepricelist() {
-	let getdatevalue = $('#getdatevalue').val();
+	let getdatevalue = $('#gdatevalue').val();
+	let invoiceno=$('#gcainvno').val();
+	let vendorid=$('#vendorid').val();
+	let vendorname=$('#svendorval').val();
 	let itemid = $('#canteenitem').val();
 	let stockQty = $.trim($('#stockvalue').val() || '');
 	let stockUnit = $.trim($('#unitLabel').text() || '');
 	let gstrate = $.trim($('#ngstrate').val() || '');
 	let purchasevalue = $.trim($('#nratevalue').val() || '');
 	let totalamt = $.trim($('#ntotamt').val() || '');
-
+	
 	let ptotalAmount = '';
 	let unitPrice = '';
 	if (totalamt !== '') {
@@ -26678,42 +26681,62 @@ function addinvoicepricelist() {
 	let totsaleprice = $('#ntotsalevalue').val();
 	let purchasetotalamount = purchasevalue * stockQty;
 	let finalunitvalue = stockQty + ' ' + stockUnit;
-	$("#getdatevalue, #canteenitem,#stockvalue,#unitLabel,#ngstrate,#nratevalue,#ntotamt,#nsalevalue,#ntotsalevalue").removeClass("green-border");
+	$("#gdatevalue, #canteenitem,#stockvalue,#unitLabel,#ngstrate,#nratevalue,#ntotamt,#nsalevalue,#ntotsalevalue").removeClass("green-border");
 	if (getdatevalue === 'null' || getdatevalue === '' || getdatevalue === null || getdatevalue === 0) {
 		alert("Enter the date value");
-		$("#getdatevalue").addClass("green-border").focus();
+		$("#gdatevalue").addClass("green-border").focus();
 		return false;
 	}
-	else if (itemid === 'null' || itemid === '' || itemid === null || itemid === 0) {
-		alert("Select the proper Item");
-		$("#canteenitem").addClass("green-border").focus();
-		return false;
-	}
-	else if (gstrate === 'null' || gstrate === '' || gstrate === null || gstrate === 0) {
-		alert("Enter the GST Value");
-		$("#ngstrate").addClass("green-border").focus();
-		return false;
-	}
-	else if (purchasevalue === 'null' || purchasevalue === '' || purchasevalue === null || purchasevalue === 0) {
-		alert("Enter the purchase value");
-		$("#nratevalue").addClass("green-border").focus();
-		return false;
-	}
-	else if (totalamt === 'null' || totalamt === '' || totalamt === null || totalamt === 0) {
-		alert("Total Value is NILL");
-		$("#ntotamt").addClass("green-border").focus();
-		return false;
-	}
-	else if (saleprice === 'null' || saleprice === '' || saleprice === null || saleprice === 0) {
-		alert("Enter the Sale Price");
-		$("#nsalevalue").addClass("green-border").focus();
-		return false;
-	}
-	else if (totsaleprice === 'null' || totsaleprice === '' || totsaleprice === null || totsaleprice === 0) {
-		alert("Enter the total sale price ");
-		$("#ntotsalevalue").addClass("green-border").focus();
-		return false;
-	}
+	else if(invoiceno=== 'null' || invoiceno === '' || invoiceno === null || invoiceno === 0)
+		{
+			alert("Select the proper Item");
+			$("#gcainvno").addClass("green-border").focus();
+			return false;
+		}
+		else if(vendorid=== 'null' || vendorid === '' || vendorid === null || vendorid === 0)
+			{
+			alert("Select the proper vendor");
+			$("#vendorid").addClass("green-border").focus();
+			return false;
+			}
+			
+		else if(vendorname=== 'null' || vendorname === '' || vendorname === null || vendorname === 0)
+			{
+			alert("Select the Vendor name");
+			$("#svendorval").addClass("green-border").focus();
+			return false;
+			}
+		else if (itemid === 'null' || itemid === '' || itemid === null || itemid === 0) {
+			alert("Select the proper Item");
+			$("#canteenitem").addClass("green-border").focus();
+			return false;
+			}
+		else if (gstrate === 'null' || gstrate === '' || gstrate === null || gstrate === 0) {
+			alert("Enter the GST Value");
+			$("#ngstrate").addClass("green-border").focus();
+			return false;
+			}
+		else if (purchasevalue === 'null' || purchasevalue === '' || purchasevalue === null || purchasevalue === 0) {
+			alert("Enter the purchase value");
+			$("#nratevalue").addClass("green-border").focus();
+			return false;
+			}
+		else if (totalamt === 'null' || totalamt === '' || totalamt === null || totalamt === 0) {
+			alert("Total Value is NILL");
+			$("#ntotamt").addClass("green-border").focus();
+			return false;
+			}
+		else if (saleprice === 'null' || saleprice === '' || saleprice === null || saleprice === 0) {
+			alert("Enter the Sale Price");
+			$("#nsalevalue").addClass("green-border").focus();
+			return false;
+			}
+		else if (totsaleprice === 'null' || totsaleprice === '' || totsaleprice === null || totsaleprice === 0) {
+			alert("Enter the total sale price ");
+			$("#ntotsalevalue").addClass("green-border").focus();
+			return false;
+			}
+
 	$.ajax({
 		url: "portal/AddCanteenInvoiceEntry",
 		type: "POST",
@@ -26732,9 +26755,16 @@ function addinvoicepricelist() {
 			ggstunitvalue: unitPrice,
 			gsaleprice: saleprice,
 			gtotsaleprice: totsaleprice,
+			gvdrid: vendorid,
+			gvendorname:vendorname,
+			ginvoiceno:invoiceno
 		},
 		success: function(html) {
 			$(".content-wrapper").html(html);
+			$('#vendorid').val($('#svdrid').val());
+			    $('#gcainvno').val($('#sinvoiceno').val());
+			    $('#svendorval').val($('#svendorname').val());
+			    $('#gdatevalue').val($('#sdatevalue').val());
 			$(window).scrollTop(0);
 		},
 		error: function(xhr, status, error) {
@@ -26815,16 +26845,17 @@ function loaddatebasedinvoicedetails(getthedatevalue) {
 			let rows = "";
 			$.each(data, function(i, obj) {
 				rows += `<tr><td>${i + 1}</td>
-			                        <td>${obj.itemname}</td>
-									<td>${obj.itemquantity}(${obj.unittype})</td>
-									<td>Rs.${obj.totgstunitprice} (Rs.${obj.totgstpurchaseprice})</td>
-									<td>Rs.${obj.saleprice} (Rs.${obj.totalsaleprice})</td>
-									<td><button class="btn btn-danger"
-			                             id="${obj.cinid}"
-			                             onclick="delpurchaseitemtype(this.id)"> 
-			                             <i class="fas fa-multiply"></i> Delete </button>
-			                        </td></tr>`;
-			});
+			              <td>${obj.itemname}</td>
+						  <td>${obj.datevalue}</td>
+						  <td>${obj.invoiceno}</td>
+						  <td>${obj.itemquantity}(${obj.unittype})</td>
+						  <td>Rs.${obj.totgstunitprice} (Rs.${obj.totgstpurchaseprice})</td>
+						  <td>Rs.${obj.saleprice} (Rs.${obj.totalsaleprice})</td>
+						  <td><button class="btn btn-danger"
+			                        id="${obj.cinid}"
+			                        onclick="delpurchaseitemtype(this.id)"> 
+			                        <i class="fas fa-multiply"></i> Delete </button>
+			              </td></tr>`;});
 			if (rows === "") {
 				rows = `<tr><td colspan="5" class="text-center">No Records Found</td></tr>`;
 			}
@@ -27015,10 +27046,10 @@ function movetempbill() {
 	if ($("#tbodyid tr.empty").length > 0 ||
 		$("#tbodyid tr").length === 0) {
 
-		alert("No temporary bill entries found.");
+		alert("Your cart is empty");
 		return;
 	}
-	if (!confirm("Are you sure you want to move all bill entries?")) {
+	if (!confirm("Are you sure you want to confirm the orders?")) {
 		return;
 	}
 	var $btn = $("input[onclick='movetempbill()']");
@@ -27027,13 +27058,13 @@ function movetempbill() {
 		type: "POST",
 		dataType: "json",
 		beforeSend: function() {
-			$btn.prop("disabled", true).val("MOVING...");
+			$btn.prop("disabled", true).val("Please wait order confirming...");
 		},
 		success: function(response) {
 			if (response.success) {
 				alert(
-					"Bill moved successfully!\n" +
-					"Bill Number: " + response.billno
+					"Order Confirmed successfully!\n" +
+					"Order Number: " + response.billno
 				);
 				// Clear temporary bill history
 				$("#tbodyid").html(
@@ -27046,12 +27077,12 @@ function movetempbill() {
 			}
 		},
 		error: function(xhr, status, error) {
-			console.error("Move Bill Error:", error);
+			console.error("Order Confirmation Error:", error);
 			console.error(xhr.responseText);
-			alert("Unable to move bill. Please try again.");
+			alert("Unable to confirm your order. Please try again.");
 		},
 		complete: function() {
-			$btn.prop("disabled", false).val("MOVE");
+			$btn.prop("disabled", false).val("ORDER CONFIRMATION");
 		}
 	});
 }
@@ -27128,34 +27159,34 @@ function collectcash(idvalue) {
 }
 
 function calculateBalanceAmount() {
-    var totalAmount = parseFloat($('#utotamount').val()) || 0;
-    var receivedAmount = parseFloat($('#urecamount').val()) || 0;
-    var balanceAmount = totalAmount - receivedAmount;
-    $('#ubalamount').val(balanceAmount.toFixed(2));
-    // Negative balance in red
-    if (balanceAmount < 0) {
-        $('#ubalamount').css({
-            'color': 'red',
-            'font-weight': 'bold'
-        });
-    } else if (balanceAmount === 0) {
-        $('#ubalamount').css({
-            'color': 'green',
-            'font-weight': 'bold'
-        });
-    } else {
-        $('#ubalamount').css({
-            'color': 'blue',
-            'font-weight': 'bold'
-        });
-    }
+	var totalAmount = parseFloat($('#utotamount').val()) || 0;
+	var receivedAmount = parseFloat($('#urecamount').val()) || 0;
+	var balanceAmount = totalAmount - receivedAmount;
+	$('#ubalamount').val(balanceAmount.toFixed(2));
+	// Negative balance in red
+	if (balanceAmount < 0) {
+		$('#ubalamount').css({
+			'color': 'red',
+			'font-weight': 'bold'
+		});
+	} else if (balanceAmount === 0) {
+		$('#ubalamount').css({
+			'color': 'green',
+			'font-weight': 'bold'
+		});
+	} else {
+		$('#ubalamount').css({
+			'color': 'blue',
+			'font-weight': 'bold'
+		});
+	}
 }
 
 function printBill(billno) {
-    window.open(
-        contextPath + '/portal/PrintCanteenBill?billno=' +
-        encodeURIComponent(billno)
-    );
+	window.open(
+		contextPath + '/portal/PrintCanteenBill?billno=' +
+		encodeURIComponent(billno)
+	);
 }
 
 /*function updatecashamount() {
@@ -27225,18 +27256,42 @@ function delcanitemdetails(qupre) {
 }
 
 function thermalprintBill(billno) {
-    window.open(
-        contextPath + '/portal/PrintThermalCanteenBill?billno=' +
-        encodeURIComponent(billno)
-    );
+	window.open(
+		contextPath + '/portal/PrintThermalCanteenBill?billno=' +
+		encodeURIComponent(billno)
+	);
 }
 
 $(document).off("click", "#cafeorder").on("click", "#cafeorder", function(e) {
+	e.preventDefault();
+	$.ajax({
+		url: "portal/JSPFileHandler",
+		type: "GET",
+		data: { page: "dashboardpage" },
+		dataType: "html", // Best Practice: Explicitly tell jQuery to expect HTML text back
+		success: function(result) {
+			$(".content-wrapper").html(result);
+		},
+		error: function(xhr, status, error) {
+			if (xhr.status === 403) {
+				alert("Security Error: You are not authorized.");
+			} else if (xhr.status === 404) {
+				alert("Error: The requested page could not be found.");
+			} else {
+				alert("An unexpected error occurred. Please try again.");
+			}
+		}
+	});
+});
+
+$(document).ready(function() {
+	// Standardized delegated event unbinding to prevent memory leaks or dual triggers
+	$(document).off("click", "#invoicuplodca").on("click", "#invoicuplodca", function(e) {
 		e.preventDefault();
 		$.ajax({
 			url: "portal/JSPFileHandler",
 			type: "GET",
-			data: { page: "dashboardpage" },
+			data: { page: "cafeinvoiceupload" },
 			dataType: "html", // Best Practice: Explicitly tell jQuery to expect HTML text back
 			success: function(result) {
 				$(".content-wrapper").html(result);
@@ -27251,6 +27306,423 @@ $(document).off("click", "#cafeorder").on("click", "#cafeorder", function(e) {
 				}
 			}
 		});
+	});
+});
+
+$(document)
+	.off('change', '.getinvnoincrbadep')
+	.on('change', '.getinvnoincrbadep', function(e) {
+		e.preventDefault();
+		const deptid = $('#prltgetdept').val();
+		// Reset dependent dropdown
+		$('#ginvno').val('Loading');
+		if (!deptid) return;
+		// fetch dependent data
+		$.ajax({
+			url: 'portal/GetInstiInvoiceNo',
+			type: 'GET',
+			dataType: 'json',
+			data: {
+				deptid: deptid
+			},
+			success: function(data) {
+				$('#ginvno').val(data.invoiceno);
+			},
+			error: function(xhr, status, error) {
+				if (xhr.status === 403) {
+					alert("Security Error: You are not authorized.");
+				} else {
+					alert("An unexpected error occurred. Please try again.");
+				}
+			}
+		});
+	});
+
+$(document)
+	.off('change', '.getvdrphotodetailsca')
+	.on('change', '.getvdrphotodetailsca', function(e) {
+		e.preventDefault();
+
+		$('#photoget1').html(`<img src=""class="business-logo"
+					alt="business-logo" style="width:80px;height:100px;">`);
+		$('#gbusiname').html(`<span class="text-danger font-weight-bold"></span>`);
+		$('#gconpern').html(`<span class="text-danger font-weight-bold"></span>`);
+		$('#gplgstno').html(`<span class="text-danger font-weight-bold"></span>`);
+
+		const acadid = $('#pracayr option:selected').val();
+		const depid = $('#prltgetdept option:selected').val();
+		//const qureid = $('#pllqouteno option:selected').val();
+		const vdrid = $('#prllvendorlist option:selected').val();
+		/*if (!qureid) {
+			alert("Please select quotation number");
+			$('#pllqouteno').addClass('green-border');
+			return;
+		}*/
+		if (!acadid) {
+			alert("Please select academic year");
+			$('#pracayr').addClass('green-border');
+			return;
+		}
+		if (!depid) {
+			alert("Please select Department");
+			$('#prltgetdept').addClass('green-border');
+			return;
+		}
+
+		if (!vdrid) {
+			alert("Please select Vendor profile or Refresh and try again");
+			$('#prllvendorlist').addClass('green-border');
+			return;
+		}
+
+		$('#pracayr').removeClass('green-border');
+		$('#prltgetdept').removeClass('green-border');
+		$('#prllvendorlist').removeClass('green-border');
+		$.ajax({
+			url: 'portal/GetIDBasedVendorPersonalDetails',
+			type: 'GET',
+			dataType: 'json',
+			data: {
+				//getqureid: qureid,
+				acadid: acadid,
+				depid: depid,
+				vdrid: vdrid
+			},
+			success: function(data) {
+				const photo = data[0].builogo || '';
+				const businame = data[0].businessname;
+				const contactno = data[0].contactPersonContactno;
+				const gstno = data[0].gstno;
+				$('#photoget1').html(`<img src="VendorPrfylImgDelivery?file=${photo}"
+						class="business-logo"
+						alt="business-logo" style="width:80px;height:100px;">`);
+				$('#gbusiname').html(`<span class="text-danger font-weight-bold">${businame}</span>`);
+				$('#gconpern').html(`<span class="text-danger font-weight-bold">${contactno}</span>`);
+				$('#gplgstno').html(`<span class="text-danger font-weight-bold">${gstno}</span>`);
+
+			},
+			error: function(xhr, status, error) {
+				//console.log(xhr.responseText);
+				alert("Failed to load Prepared Generic Item List");
+				$('#photoget1').html(`<img src=""class="business-logo"
+									alt="business-logo" style="width:80px;height:100px;">`);
+				$('#gbusiname').html(`<span class="text-danger font-weight-bold"></span>`);
+				$('#gconpern').html(`<span class="text-danger font-weight-bold"></span>`);
+				$('#gplgstno').html(`<span class="text-danger font-weight-bold"></span>`);
+			}
+		});
+	});
+
+function addcanteeninvoiceattach() {
+	var fd = new FormData();
+	let fileInput = $('#qattachment')[0];
+	if (fileInput.files.length > 0) {
+		fd.append('file', fileInput.files[0]);
+	}
+	let acadid = $('#pracayr').val();
+	let depid = $('#prltgetdept').val();
+
+	let vdrid = $('#prllvendorlist').val();
+	let invno = $('#ginvno').val();
+
+	$('.green-border').removeClass('green-border');
+	// Quotation validation
+	if (invno === 'null' || invno === '' || invno === null) {
+		$('#ginvno').addClass('green-border').focus();
+		alert("Refresh the page and try again...!");
+		return false;
+	}
+	// File validation
+	if ($('#qattachment').get(0).files.length === 0) {
+		alert("Attach concern (invoice) file");
+		$('#qattachment').addClass('green-border').focus();
+		return false;
+	}
+	function isEmpty(v) {
+		return v === undefined || v === null || v === '' || v === 'null' || Number(v) === 0;
+	}
+	const checks = [
+		{ val: acadid, id: '#pracayr', msg: 'Select the appropriate academic year' },
+		{ val: depid, id: '#prltgetdept', msg: 'Select appropriate department' },
+		{ val: vdrid, id: '#prllvendorlist', msg: 'Select appropriate vendor name' },
+		{ val: invno, id: '#ginvno', msg: 'Refresh and try again.' },
+	];
+	for (const check of checks) {
+		if (isEmpty(check.val)) {
+			alert(check.msg);
+			const $el = $(check.id);
+			$el.addClass('green-border').focus();
+			$('html, body').animate({
+				scrollTop: $el.offset().top - 100
+			}, 400);
+			return false;
+		}
+	}
+	// Append values to FormData
+	fd.append('acadid', acadid);
+	fd.append('depid', depid);
+	fd.append('vdrid', vdrid);
+	fd.append('invno', invno);
+	// === If validations pass ===
+	$('#pracayr,#prltgetdept,#pllqouteno,#prllvendorlist,#ginvno')
+		.removeClass('green-border');
+	$.ajax({
+		url: "portal/AddCanteenInvoiceFileAttachment",
+		data: fd,
+		type: "post",
+		processData: false,
+		contentType: false,
+		success: function(data) {
+			$(".content-wrapper").html(data);
+			$(window).scrollTop(0);
+		},
+		error: function(xhr, status, error) {
+			console.error("AJAX Error loading file:", error);
+			alert("Error loading file.");
+		}
+	});
+}
+
+function viewcanteeninvoices() {
+	$.ajax({
+		url: "portal/UpdateAcademicFileHandler",
+		type: "POST",
+		data: {
+			page: "canteenvendrinvcview",
+		},
+		success: function(result) {
+			$(".content-wrapper").html(result);
+		},
+		error: function(xhr, status, error) {
+			if (xhr.status === 403) {
+				alert("Security Error: You are not authorized.");
+			} else {
+				alert("An unexpected error occurred. Please try again.");
+			}
+		}
+	});
+}
+
+$(document)
+	.off('change', '.getcanteeninvocdetails')
+	.on('change', '.getcanteeninvocdetails', function(e) {
+		e.preventDefault();
+		const acadid = $('#pracayr option:selected').val();
+		const depid = $('#prltgetdept option:selected').val();
+		if (!acadid) {
+			alert("Please select academic year");
+			$('#pracayr').addClass('green-border');
+			return;
+		}
+		if (!depid) {
+			alert("Please select Department");
+			$('#prltgetdept').addClass('green-border');
+			return;
+		}
+		$('#pracayr').removeClass('green-border');
+		$('#prltgetdept').removeClass('green-border');
+		$.ajax({
+			url: 'portal/InvoiceFileAttachDetails',
+			type: 'GET',
+			dataType: 'json',
+			data: {
+				getacadid: acadid,
+				getdepid: depid
+			},
+			success: function(data) {
+				let rows = "";
+				$.each(data, function(i, obj) {
+					rows += `<tr>
+										  <td>${i + 1}</td>
+										<td>${obj.invoiceno}</td>
+										<td>${obj.businessname}</td>
+										<td>
+										<a href="javascript:void(0)"
+											class="viewinvoice-pdf-btn"
+											style="text-decoration:underline; color:#0d6efd; cursor:pointer;"
+											data-file="${obj.filename}">
+											Attachment
+											</a></td>
+										    <td>${obj.username}</td>
+										<td>
+										    <button class="btn btn-danger"
+											id="${obj.invfaid}"
+											onclick="delcanteenindivdrinvfile(this.id)"> 
+											<i class="fas fa-times"></i> Delete</button>
+										    </td></tr>`;
+				});
+				if (rows === "") {
+					rows = `<tr><td colspan="5" class="text-center">No Records Found</td></tr>`;
+				}
+				$("#tbodyid").html(rows);
+			},
+			error: function(xhr, status, error) {
+				//console.log(xhr.responseText);
+				alert("Failed to load Prepared Generic Item List");
+			}
+		});
+	});
+
+function delcanteenindivdrinvfile(qupre) {
+	if (!confirm("Are you sure you want to delete this item?")) {
+		return;
+	}
+	$.ajax({
+		type: "POST",
+		url: "portal/DeleteCanteenIndiVdrInvoiceFile",
+		data: {
+			dinvfaid: qupre
+		},
+		async: true,
+		success: function(data) {
+			$('.content-wrapper').html(data);
+		},
+		error: function(xhr) {
+			if (xhr.status == 403) {
+				alert("Security Error: You are not authorized.");
+			} else {
+				alert("Unable to delete the record.");
+			}
+		}
+	});
+}
+
+function addcanbulkvalues() {
+
+    let datevalue = $('#getdatevalue').val();
+    let invoiceno = $('#cainvno').val();
+    let vendorid = $('#prllvendorlist').val();
+	let vendorname = $('#prllvendorlist')
+	    .find("option:selected")
+	    .text()
+	    .replace(/\s+/g, ' ')
+	    .trim();
+
+    if (!datevalue || datevalue === 'null') {
+        $('#getdatevalue').addClass('green-border').focus();
+        alert("Enter the date value");
+        return false;
+    }
+    else if (!invoiceno || invoiceno === 'null') {
+        $('#cainvno').addClass('green-border').focus();
+        alert("Enter the Invoice Number");
+        return false;
+    }
+    else if (!vendorid || vendorid === 'null') {
+        $('#prllvendorlist').addClass('green-border').focus();
+        alert("Select proper Vendor Name");
+        return false;
+    }
+    else if (!vendorname || vendorname === 'null') {
+		alert("Vendor name "+vendorname);
+        $('#prllvendorlist').addClass('green-border').focus();
+        alert("Select proper Vendor Name");
+        return false;
+    }
+	$.ajax({
+	    url: "portal/JSPFileHandler",
+	    type: "GET",
+	    data: {
+	        page: "canteenbilling",
+	        datevalue: datevalue,
+	        invoiceno: invoiceno,
+	        vendorid: vendorid,
+	        vendorname: vendorname
+	    },
+	    success: function(result) {
+	        $(".content-wrapper").html(result);
+	        // Set values after loading the JSP
+	        $('#gdatevalue').val(datevalue);
+	        $('#gcainvno').val(invoiceno);
+	        $('#vendorid').val(vendorid);
+	        $('#svendorval').val(vendorname);
+	    },
+	    error: function(xhr, status, error) {
+	        console.error("Error:", error);
+	        alert("Error loading page.");
+	    }
+	});
+
+}
+
+function openorder() {
+	$.ajax({
+		url: "portal/UpdateAcademicFileHandler",
+		type: "POST",
+		data: {
+			page: "opencaninvoiceorder",
+		},
+		success: function(result) {
+			$(".content-wrapper").html(result);
+			$(window).scrollTop(0);
+		},
+		error: function(xhr, status, error) {
+			if (xhr.status === 403) {
+				alert("Security Error: You are not authorized.");
+			} else {
+				alert("An unexpected error occurred. Please try again.");
+			}
+		}
+	});
+}
+
+function setthecinid() {
+	let getcinid = $('#vdrinvoicelist').val();
+	loadciniddatebasedinvoicedetails(getcinid);
+}
+function loadciniddatebasedinvoicedetails(getcinid) {
+	$.ajax({
+		url: 'portal/DateBasedCanInvoiceDetls',
+		type: 'GET',
+		dataType: 'json',
+		data: {
+			ggetcinid: getcinid
+		},
+		success: function(data) {
+			let rows = "";
+			$.each(data, function(i, obj) {
+				rows += `<tr><td>${i + 1}</td>
+			              <td>${obj.itemname}</td>
+						  <td>${obj.datevalue}</td>
+						  <td>${obj.invoiceno}</td>
+						  <td>${obj.itemquantity}(${obj.unittype})</td>
+						  <td>Rs.${obj.totgstunitprice} (Rs.${obj.totgstpurchaseprice})</td>
+						  <td>Rs.${obj.saleprice} (Rs.${obj.totalsaleprice})</td>
+						  <td><button class="btn btn-danger"
+			                        id="${obj.cinid}"
+			                        onclick="delpurchaseitemtype(this.id)"> 
+			                        <i class="fas fa-multiply"></i> Delete </button>
+			              </td></tr>`;});
+			if (rows === "") {
+				rows = `<tr><td colspan="5" class="text-center">No Records Found</td></tr>`;
+			}
+			$("#tbodyid").html(rows);
+		}
+	});
+}
+
+$(document)
+	.off('click', '#downinvoicedetails')
+	.on('click', '#downinvoicedetails', function(e) {
+		e.preventDefault();
+		let cinid = $('#vdrinvoicelist').val();
+		if (cinid == null || cinid.trim() === "") {
+			alert("Please select the proper invoice");
+			$('#vdrinvoicelist').addClass('green-border');
+			return false;
+		}
+		$('#vdrinvoicelist').removeClass('green-border');
+		let form = $('<form>', {
+			method: 'GET',
+			action: contextPath + '/portal/CanteenInvoiceItemDetailsExcel'
+		});
+		$('<input>', {
+			type: 'hidden',
+			name: 'cinid',
+			value: cinid
+		}).appendTo(form);
+		$('body').append(form);
+		form.submit();
 	});
 
 $(document).ready(function() {

@@ -35,8 +35,12 @@ public class AddCanteenInvoiceEntry extends HttpServlet {
         String gtotsaleprice=trim(request.getParameter("gtotsaleprice"));
         String ggsttotalpurvalue=trim(request.getParameter("gptotalAmount"));
         String ggstunitvalue=trim(request.getParameter("ggstunitvalue"));
+        String vendorid=trim(request.getParameter("gvdrid"));
         String statusvalue="active";
         String username = "unknown";
+        String invoiceno=trim(request.getParameter("ginvoiceno"));
+        String gvendorname=trim(request.getParameter("gvendorname"));
+        
 		if (session != null && session.getAttribute("username") != null) {
 			username = (String) session.getAttribute("username");
 		}
@@ -55,28 +59,44 @@ public class AddCanteenInvoiceEntry extends HttpServlet {
             bean.setTotgstunitprice(ggstunitvalue);
             bean.setUsername(username);
             bean.setStatus(statusvalue);
+            bean.setVdrid(vendorid);
+            bean.setInvoiceno(invoiceno);
+            bean.setVendorname(gvendorname);
             CanteenItemTypeService service = new CanteenItemTypeService();
             ItemBean result = service.addCanteenInvoiceItemTypeDetails(bean);
             if (result != null && result.getItemid() != null) {
                 log.info("Successfully added Canteen Item: {}", result.getItemid());
-                session.setAttribute("successMessage","Canteen Item (" + result.getItemid()+ ") added successfully!"
-                );
+                session.setAttribute("successMessage",
+                        "Canteen Item (" + result.getItemid() + ") added successfully!");
             } else {
-                session.setAttribute("errorMessage","Failed to add Canteen Item. It may already exist.");
+                session.setAttribute("errorMessage",
+                        "Failed to add Canteen Item. It may already exist.");
             }
+            request.setAttribute("svdrid", vendorid);
+            request.setAttribute("sinvoiceno", invoiceno);
+            request.setAttribute("svendorname", gvendorname);
+            request.setAttribute("sdatevalue", datevalue);
             dispatcher.forward(request, response);
-        } catch (IllegalArgumentException e) {
-            log.warn("Validation error while adding Canteen Item: {}",
-                    e.getMessage(), e);
-            session.setAttribute("errorMessage", e.getMessage());
-            dispatcher.forward(request, response);
-        } catch (Exception e) {
-            log.error("Unexpected error while adding Canteen Item",e);
-            session.setAttribute("errorMessage","A database or application error occurred. Please try again later.");
-            dispatcher.forward(request, response);
-        }
+            } catch (IllegalArgumentException e) {
+                log.warn("Validation error while adding Canteen Item: {}",
+                        e.getMessage(), e);
+                session.setAttribute("errorMessage", e.getMessage());
+                request.setAttribute("svdrid", vendorid);
+                request.setAttribute("sinvoiceno", invoiceno);
+                request.setAttribute("svendorname", gvendorname);
+                request.setAttribute("sdatevalue", datevalue);
+                dispatcher.forward(request, response);
+            } catch (Exception e) {
+                log.error("Unexpected error while adding Canteen Item", e);
+                session.setAttribute("errorMessage",
+                        "A database or application error occurred. Please try again later.");
+                request.setAttribute("svdrid", vendorid);
+                request.setAttribute("sinvoiceno", invoiceno);
+                request.setAttribute("svendorname", gvendorname);
+                request.setAttribute("sdatevalue", datevalue);
+                dispatcher.forward(request, response);
+            }
     }
-    
     private static String trim(String value) {
         return value == null ? "" : value.trim();
     }

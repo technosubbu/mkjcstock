@@ -29,10 +29,11 @@ public class DateBasedCanInvoiceDetls extends HttpServlet {
         Gson gson = new Gson(); 
         try {
         String datevalueis=request.getParameter("newdatevalue");
-        String quantity=request.getParameter("");
+        String cinid=request.getParameter("ggetcinid");
         String itemid=request.getParameter("");
 		ItemBean bbean=new ItemBean();
 		bbean.setDatevalue(datevalueis);
+		bbean.setCinid(cinid);
 		List<ItemBean> listvalue = service.getDateBasedInvoiceDetails(bbean);
         String jsonOutput = gson.toJson(listvalue); // Convert list to JSON
         response.getWriter().write(jsonOutput);

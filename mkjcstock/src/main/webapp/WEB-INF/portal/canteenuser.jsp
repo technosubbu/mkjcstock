@@ -291,6 +291,21 @@ rotate(
 				<nav class="mt-2">
 					<ul class="nav nav-pills nav-sidebar flex-column"
 						data-widget="treeview" role="menu" data-accordion="false">
+					
+				
+				<li class="nav-item" id="vendorprofile">
+				<a href="#" class="nav-link" 
+      			style="background: #5b8c84; font-weight: bold; color: white;">
+				 <i class="fas fa-tachometer-alt nav-icon"></i>
+				<p>VENDOR PROFILES</p></a></li>		
+					
+				<li class="nav-item" id="invoicuplodca">
+				<a href="#" class="nav-link" 
+      			style="background: #5b8c84; font-weight: bold; color: white;">
+      			<i class="far fa-circle nav-icon"></i>
+				<p>UPLOAD INVOICE</p>
+				</a></li>
+						
 				<li class="nav-item" id="canteenuser">
     			<a href="#" class="nav-link" 
       			style="background: #1e3934; font-weight: bold; color: white;">
@@ -314,7 +329,6 @@ rotate(
         			<p>Bill Entry</p>
     			</a>
     			</li>
-    			
     			<li class="nav-item" id="mkjcbillprintu">
     			<a href="#" class="nav-link" 
       			style="background: #5b8c84; font-weight: bold; color: white;">
@@ -322,8 +336,7 @@ rotate(
         			<p>Bill Print</p>
     			</a>
     			</li>
-    			
-				</ul>
+    			</ul>
 				</nav>
 				</div>
 		</aside>

@@ -174,26 +174,28 @@ public class CanteenDao extends BaseDAO {
 	}
 	
 	public ItemBean addCanteenInvoiceItemTypeDetails(Connection con,ItemBean bean)throws SQLException {
-	    String sql = "insert into canteeninvoiceentry(datevalue,itemid,unit,totqty,gstrate,purchaseprice,"
-	    		+ "totalamount,saleprice,totalsaleprice,unitgstprice,totgstprice,username,status,createdat,remitem) "
-	    		+ "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NOW(),?)";
+	    String sql = "insert into canteeninvoiceentry(datevalue,vdrid,itemid,unit,totqty,gstrate,purchaseprice,"
+	    		+ "totalamount,saleprice,totalsaleprice,unitgstprice,totgstprice,username,status,createdat,remitem,invoiceno) "
+	    		+ "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NOW(),?,?)";
 	    try (PreparedStatement ps = con.prepareStatement(
 	        sql, Statement.RETURN_GENERATED_KEYS)) {
 	        log.info("Insert Canteen Item Type started");
 	        ps.setString(1, bean.getDatevalue());
-	        ps.setString(2,	bean.getItemid());
-	        ps.setString(3, bean.getUnittype());
-	        ps.setString(4, bean.getStockvalue());
-	        ps.setString(5, bean.getGstrate());
-	        ps.setString(6, bean.getPurchasevalue());
-	        ps.setString(7, bean.getTotalamount());
-	        ps.setString(8, bean.getSaleprice());
-	        ps.setString(9, bean.getTotalsaleprice());
-	        ps.setString(10,bean.getTotgstunitprice());
-	        ps.setString(11,bean.getTotgstpurchaseprice());
-	        ps.setString(12,bean.getUsername());
-	        ps.setString(13,bean.getStatus());
-	        ps.setString(14,bean.getStockvalue());
+	        ps.setString(2, bean.getVdrid());
+	        ps.setString(3,	bean.getItemid());
+	        ps.setString(4, bean.getUnittype());
+	        ps.setString(5, bean.getStockvalue());
+	        ps.setString(6, bean.getGstrate());
+	        ps.setString(7, bean.getPurchasevalue());
+	        ps.setString(8, bean.getTotalamount());
+	        ps.setString(9, bean.getSaleprice());
+	        ps.setString(10, bean.getTotalsaleprice());
+	        ps.setString(11,bean.getTotgstunitprice());
+	        ps.setString(12,bean.getTotgstpurchaseprice());
+	        ps.setString(13,bean.getUsername());
+	        ps.setString(14,bean.getStatus());
+	        ps.setString(15,bean.getStockvalue());
+	        ps.setString(16,bean.getInvoiceno());
 	        int rows = ps.executeUpdate();
 	        if (rows <= 0) {
 	            return null;
@@ -243,7 +245,7 @@ public class CanteenDao extends BaseDAO {
 		PreparedStatement ps = null;
 		ResultSet rs = null;
 		List<ItemBean> list = new ArrayList<>();
-		String sql = "select ci.cinid,c.itemid, c.itemname,ci.totqty,ci.unit, ci.unitgstprice,ci.totgstprice,"
+		String sql = "select ci.cinid,c.itemid,ci.invoiceno,ci.datevalue, c.itemname,ci.totqty,ci.unit, ci.unitgstprice,ci.totgstprice,"
 				+ "ci.saleprice,ci.totalsaleprice from canteeninvoiceentry as ci "
 				+ "inner join canteenitemtype as c on c.itemid=ci.itemid";
 		try {
@@ -254,6 +256,8 @@ public class CanteenDao extends BaseDAO {
 			ItemBean bean = new ItemBean();
 				bean.setItemid(rs.getString("c.itemid"));
 				bean.setItemname(rs.getString("c.itemname"));
+				bean.setDatevalue(rs.getString("ci.datevalue"));
+				bean.setInvoiceno(rs.getString("ci.invoiceno"));
 				bean.setUnittype(rs.getString("ci.unit"));
 				bean.setTotgstunitprice(rs.getString("ci.unitgstprice"));
 				bean.setTotgstpurchaseprice(rs.getString("ci.totgstprice"));
@@ -339,7 +343,7 @@ public class CanteenDao extends BaseDAO {
 		ResultSet rs = null;
 		List<ItemBean> list = new ArrayList<>();
 		StringBuilder sqlBuilder = new StringBuilder(
-				"select ci.cinid,ci.datevalue,c.itemid, c.itemname, ci.unit, ci.totqty,ci.remitem,ci.gstrate,"
+				"select ci.cinid,ci.datevalue,ci.invoiceno,c.itemid, c.itemname, ci.unit, ci.totqty,ci.remitem,ci.gstrate,"
 				+ "ci.purchaseprice,ci.totalamount,ci.unitgstprice,ci.totgstprice,ci.saleprice,ci.totalsaleprice,ci.username,"
 				+ "ci.status,ci.createdat from canteeninvoiceentry as ci "
 				+ "inner join canteenitemtype as c on c.itemid=ci.itemid");
@@ -376,6 +380,7 @@ public class CanteenDao extends BaseDAO {
 			while (rs.next()) {
 				ItemBean bean = new ItemBean();
 				bean.setDatevalue(rs.getString("ci.datevalue"));
+				bean.setInvoiceno(rs.getString("ci.invoiceno"));
 				bean.setItemcode(rs.getString("c.itemid"));
 				bean.setItemname(rs.getString("c.itemname"));
 				bean.setUnittype(rs.getString("ci.unit"));
@@ -409,7 +414,7 @@ public class CanteenDao extends BaseDAO {
 	    List<ItemBean> list = new ArrayList<>();
 	    StringBuilder sqlBuilder = new StringBuilder(
 	        "SELECT ctb.tbeid, ctb.datevalue, ctb.itemid, " +
-	        "ctb.unitprice, ctb.totalprice, ctb.status, " +
+	        "ctb.totqty, ctb.totalprice, ctb.status, " +
 	        "ctb.createdat, c.itemname " +
 	        "FROM canteentempbillentry ctb " +
 	        "INNER JOIN canteenitemtype c ON c.itemid = ctb.itemid "
@@ -450,7 +455,7 @@ public class CanteenDao extends BaseDAO {
 	            bean.setDatevalue(rs.getString("datevalue"));
 	            bean.setItemcode(rs.getString("itemid"));
 	            bean.setItemname(rs.getString("itemname"));
-	            bean.setItemquantity(rs.getString("ctb.unitprice"));
+	            bean.setItemquantity(rs.getString("ctb.totqty"));
 	            bean.setTotalsaleprice(rs.getString("ctb.totalprice"));
 	            bean.setStatus(rs.getString("status"));
 	            bean.setCreatedat(rs.getString("createdat"));
@@ -478,7 +483,7 @@ public class CanteenDao extends BaseDAO {
 	}
 	
 	public ItemBean createInvoiceBillingDetails(Connection con,ItemBean bean) throws SQLException {
-	    String sql = "insert into canteentempbillentry(datevalue,itemid,unitprice,"
+	    String sql = "insert into canteentempbillentry(datevalue,itemid,totqty,"
 	    		+ "totalprice,status,createdat,username) values (?,?,?,?,?,now(),?)";
 	    try (PreparedStatement ps = con.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
 	        log.info("Insert Canteen Item Type started");
@@ -589,10 +594,10 @@ public class CanteenDao extends BaseDAO {
 	        String updateQuery =
 	            "UPDATE canteeninvoiceentry p " +
 	            "JOIN ( " +
-	            "   SELECT itemid, SUM(totalprice / unitprice) AS qty " +
+	            "   SELECT itemid, SUM(totalprice / totqty) AS qty " +
 	            "   FROM canteentempbillentry " +
 	            "   WHERE username = ? " +
-	            "   AND unitprice > 0 " +
+	            "   AND totqty > 0 " +
 	            "   GROUP BY itemid " +
 	            ") t ON p.itemid = t.itemid " +
 	            "SET p.remitem = CAST(p.remitem AS DECIMAL(10,2)) - t.qty " +
@@ -634,8 +639,8 @@ public class CanteenDao extends BaseDAO {
 	        // 5. Insert temporary records into permanent table
 	        String insertQuery =
 	            "INSERT INTO canteenpermabillentry " +
-	            "(billno,datevalue,itemid,unitprice,totalprice,status,username,createdat) " +
-	            "SELECT ?,datevalue,itemid,unitprice,totalprice,status,username,createdat " +
+	            "(billno,datevalue,itemid,totqty,totalprice,status,username,createdat) " +
+	            "SELECT ?,datevalue,itemid,totqty,totalprice,status,username,createdat " +
 	            "FROM canteentempbillentry WHERE username = ?";
 
 	        int inserted;
@@ -737,7 +742,7 @@ public class CanteenDao extends BaseDAO {
 		        sqlBuilder.append(" WHERE ");
 		        sqlBuilder.append(String.join(" AND ", conditions));
 		    }
-		    sqlBuilder.append(" GROUP BY billno, datevalue ");
+		    sqlBuilder.append(" GROUP BY billno, datevalue, username ");
 		    sqlBuilder.append(" ORDER BY datevalue DESC, billno DESC");
 		    try {
 		        ps = con.prepareStatement(sqlBuilder.toString());
@@ -774,7 +779,7 @@ public class CanteenDao extends BaseDAO {
 
 		    String sql =
 		        "SELECT p.perid, p.billno, p.datevalue, " +
-		        "p.itemid, i.itemname, p.unitprice, " +
+		        "p.itemid, i.itemname, p.totqty, " +
 		        "p.totalprice, p.status, p.createdat " +
 		        "FROM canteenpermabillentry p " +
 		        "LEFT JOIN canteenitemtype i ON p.itemid = i.itemid " +
@@ -797,7 +802,7 @@ public class CanteenDao extends BaseDAO {
 		            bean.setItemid(rs.getString("itemid"));
 		            bean.setItemname(rs.getString("itemname"));
 
-		            bean.setItemquantity(rs.getString("unitprice"));
+		            bean.setItemquantity(rs.getString("totqty"));
 
 		            bean.setTotalsaleprice(rs.getString("totalprice"));
 
@@ -821,35 +826,124 @@ public class CanteenDao extends BaseDAO {
 		}
 
 	 public boolean deleteMkjcCanBillHistory(Connection con, ItemBean sb) {
-			boolean deletionSuccessful = false;
-			String billno = sb.getBillno();
-			if (billno == null || billno.trim().isEmpty()) {
-				log.warn("DAO: Attempt to delete Bill Entry Details with null or empty ID. Returning false.");
-				return false;
-			}
-			try (PreparedStatement ps = con.prepareStatement("delete from canteenpermabillentry where billno = ?")) {
-				long parsedId = Long.parseLong(billno.trim());
-				ps.setLong(1, parsedId);
-				log.debug("DAO: Executing delete for Bill Entry Details. ID: {}", billno);
-				int rowsAffected = ps.executeUpdate();
-				if (rowsAffected > 0) {
-					deletionSuccessful = true;
-					log.info("DAO: Successfully deleted Bill Entry Details. Rows Affected: {}",
-							billno, rowsAffected);
-				} else {
-					log.warn("DAO: No Bill Entry Details found for deletion. ID: {}", billno);
-				}
-			} catch (NumberFormatException e) {
-				log.error("DAO: Invalid Bill Entry Details ID format. ID: {}", billno, e);
-			} catch (SQLException e) {
-				log.error("DAO: Database error while deleting Bill Entry Details. ID: {}", billno, e);
-				throw new DatabaseConnectionException(
-				"Database error occurred while deleting Bill Entry for ID: " + billno, e);
-			} catch (Exception e) {
-				log.error("DAO: Unexpected error while deleting Bill Entry. ID: {}", billno, e);
-			}
-			return deletionSuccessful;
+		    if (sb == null || sb.getBillno() == null ||
+		            sb.getBillno().trim().isEmpty()) {
+		        log.warn("Invalid bill number for deletion.");
+		        return false;
+		    }
+		    String billno = sb.getBillno();
+		    boolean oldAutoCommit = true;
+		    try {
+		        int parsedId = Integer.parseInt(billno.trim());
+		        oldAutoCommit = con.getAutoCommit();
+		        con.setAutoCommit(false);
+		        // 1. Check bill records
+		        String countQuery =
+		            "SELECT COUNT(*) FROM canteenpermabillentry WHERE billno = ?";
+		        int count = 0;
+		        try (PreparedStatement ps = con.prepareStatement(countQuery)) {
+		            ps.setInt(1, parsedId);
+		            try (ResultSet rs = ps.executeQuery()) {
+		                if (rs.next()) {
+		                    count = rs.getInt(1);
+		                }
+		            }
+		        }
+		        if (count == 0) {
+		            con.rollback();
+		            return false;
+		        }
+		        // 2. Restore remaining quantity in invoice table
+		        String updateQuery =
+		            "UPDATE canteeninvoiceentry p " +
+		            "JOIN ( " +
+		            "   SELECT itemid, SUM(totalprice / totqty) AS qty " +
+		            "   FROM canteenpermabillentry " +
+		            "   WHERE billno = ? " +
+		            "   AND totqty > 0 " +
+		            "   GROUP BY itemid " +
+		            ") t ON p.itemid = t.itemid " +
+		            "SET p.remitem = " +
+		            "CAST(COALESCE(NULLIF(p.remitem, ''), '0') AS DECIMAL(10,2)) + t.qty";
+		        int updated;
+		        try (PreparedStatement ps = con.prepareStatement(updateQuery)) {
+		            ps.setInt(1, parsedId);
+		            updated = ps.executeUpdate();
+		        }
+
+		        // 3. Verify all invoice items were updated
+		        String itemCountQuery =
+		            "SELECT COUNT(DISTINCT itemid) " +
+		            "FROM canteenpermabillentry " +
+		            "WHERE billno = ? AND totqty > 0";
+
+		        int distinctItems = 0;
+
+		        try (PreparedStatement ps = con.prepareStatement(itemCountQuery)) {
+
+		            ps.setInt(1, parsedId);
+
+		            try (ResultSet rs = ps.executeQuery()) {
+		                if (rs.next()) {
+		                    distinctItems = rs.getInt(1);
+		                }
+		            }
+		        }
+		        if (updated != distinctItems) {
+		            throw new SQLException(
+		                "Stock restoration failed. Invoice item not found."
+		            );
+		        }
+		        // 4. Delete permanent bill records
+		        String deleteQuery =
+		            "DELETE FROM canteenpermabillentry WHERE billno = ?";
+		        int deleted;
+		        try (PreparedStatement ps = con.prepareStatement(deleteQuery)) {
+
+		            ps.setInt(1, parsedId);
+
+		            deleted = ps.executeUpdate();
+		        }
+
+		        if (deleted != count) {
+		            throw new SQLException("Permanent bill deletion failed.");
+		        }
+
+		        // 5. Commit
+		        con.commit();
+
+		        log.info(
+		            "Bill {} deleted successfully. Stock quantity restored.",
+		            billno
+		        );
+
+		        return true;
+
+		    } catch (Exception e) {
+
+		        try {
+		            con.rollback();
+		        } catch (SQLException ex) {
+		            log.error("Rollback failed for bill {}", billno, ex);
+		        }
+
+		        log.error(
+		            "Error deleting permanent bill and restoring stock. Bill: {}",
+		            billno, e
+		        );
+
+		        return false;
+
+		    } finally {
+
+		        try {
+		            con.setAutoCommit(oldAutoCommit);
+		        } catch (SQLException e) {
+		            log.error("Error restoring AutoCommit.", e);
+		        }
+		    }
 		}
+
 	 
 	 public boolean deleteCanteenItemNameTypeValue(Connection con, ItemBean sb) {
 			boolean deletionSuccessful = false;
@@ -883,12 +977,9 @@ public class CanteenDao extends BaseDAO {
 		}
 	 
 	 public List<ItemBean> getPermaBillEntryDetailsforAdmin(Connection con, ItemBean bb) {
-
 		    PreparedStatement ps = null;
 		    ResultSet rs = null;
-
 		    List<ItemBean> list = new ArrayList<>();
-
 		    StringBuilder sqlBuilder = new StringBuilder(
 		        "SELECT billno, datevalue, username, " +
 		        "COUNT(itemid) AS itemcount, " +
@@ -897,7 +988,6 @@ public class CanteenDao extends BaseDAO {
 		        "MAX(createdat) AS createdat " +
 		        "FROM canteenpermabillentry "
 		    );
-
 		    List<String> conditions = new ArrayList<>();
 		    List<Object> parameters = new ArrayList<>();
 

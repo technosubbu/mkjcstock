@@ -27,6 +27,10 @@ public class ItemBean {
 	private String tbeid;
 	private String remitem;
 	private String billno;
+	private String vdrid;
+	private String vendorname;
+	private String invoiceno;
+	
 	
 	public String getCinid() {
 		return cinid;
@@ -177,6 +181,24 @@ public class ItemBean {
 	}
 	public void setBillno(String billno) {
 		this.billno = billno;
+	}
+	public String getVdrid() {
+		return vdrid;
+	}
+	public void setVdrid(String vdrid) {
+		this.vdrid = vdrid;
+	}
+	public String getVendorname() {
+		return vendorname;
+	}
+	public void setVendorname(String vendorname) {
+		this.vendorname = vendorname;
+	}
+	public String getInvoiceno() {
+		return invoiceno;
+	}
+	public void setInvoiceno(String invoiceno) {
+		this.invoiceno = invoiceno;
 	}
 	
 }

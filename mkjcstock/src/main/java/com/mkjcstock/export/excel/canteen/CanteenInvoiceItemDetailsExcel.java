@@ -32,7 +32,9 @@ public class CanteenInvoiceItemDetailsExcel extends HttpServlet {
             throws ServletException, IOException {
     	ItemBean beanValue=new ItemBean();
     	String datevalue = request.getParameter("datevalue");
+    	String cinid=request.getParameter("cinid");
 		beanValue.setDatevalue(datevalue);
+		beanValue.setCinid(cinid);
 		String filename = "Canteen_Item_Invoice_"+System.currentTimeMillis()+".xlsx";
         response.setContentType("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
         response.setHeader("Content-Disposition", "attachment;filename=" + filename);

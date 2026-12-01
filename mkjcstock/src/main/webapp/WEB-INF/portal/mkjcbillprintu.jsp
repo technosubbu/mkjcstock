@@ -252,9 +252,9 @@ table {
 										<th width="10%">Bill No.</th>
 										<th width="10%">Date</th>
 										<th width="10%">Qty.</th>
-										<th width="20%">Amount</th>
+										<th width="10%">Amount</th>
 										<th width="20%">Username</th>
-										<th width="25%">ACTION</th>
+										<th width="35%">ACTION</th>
 								   </tr>
 								</thead>
 									<tbody id="tbodyid">
@@ -306,7 +306,7 @@ table {
 					<% 	} 		%>
 					<% 	if (count == 0) { 	%>
 					<tr class="empty">
-						<td colspan="5" class="text-center">No Records Found</td>
+						<td colspan="7" class="text-center">No Records Found</td>
 
 					</tr>
 					<%}%>

@@ -121,15 +121,15 @@ if (getdelmessage !=null) {
 
            <div class="form-group">
            <label for="type">Role</label>
-                                <select name="type" class="form-control" id="type" required>
-                                    <option value="">Select Role</option>
-                                    <!-- <option value="admin">Admin</option>
-                                    <option value="user">Users</option>
-                                    <option value="calendar">Calendar</option>
-                                    <option value="canteen">Canteen</option> -->
-                                    <option value="canteenuser">Canteen User</option>
-                                </select>
-                            </div>
+                <select name="type" class="form-control" id="type" required>
+                    <option value="">Select Role</option>
+                    <option value="admin">Admin</option>
+                    <option value="user">Users</option>
+                    <option value="calendar">Calendar</option>
+                    <option value="canteen">Canteen</option>
+                    <option value="canteenuser">Canteen User</option>
+                 </select>
+           </div>
            
             <div class="form-group">
                 <label for="mkjcuserstaffname">Staff Name</label>

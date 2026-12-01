@@ -280,7 +280,7 @@ table {
 			<div class="card">
 				<div class="card-header">
 					<h3 class="card-title">
-						<b>Billing</b>
+						<b>CAFE ORDERS</b>
 					</h3>
 				</div>
 			</div>
@@ -291,7 +291,7 @@ table {
 		<div class="col-12">
 			<div class="card card-info" id="billentrycard">
 				<div class="card-header">
-					<h3 class="card-title">Canteen Billing</h3>
+					<h3 class="card-title">Order page</h3>
 				</div>
 				<div class="card-body">
 					<form autocomplete="off">
@@ -362,7 +362,7 @@ table {
 					</form>
 				</div>
 				<div class="card-footer justify-content-between">
-				<input type="submit" class="btn btn-success ml-8" id="addbuttonnotavails" value="ADD" onclick="addcanteenbill()">
+				<input type="submit" class="btn btn-success ml-8" id="addbuttonnotavails" value="Add to Cart" onclick="addcanteenbill()">
 				</div>
 			</div>
 		</div>
@@ -441,7 +441,7 @@ table {
         class="btn btn-success"
         id="moveBill"
         onclick="movetempbill()">
-    MOVE
+   ORDER CONFIRMATION
 </button>
 
 				</div>

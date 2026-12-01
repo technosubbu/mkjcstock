@@ -558,45 +558,31 @@ public class CanteenItemTypeService {
 	}
 
 	public int moveTempBillToPermanent(Connection con, ItemBean beanValue) throws SQLException {
-
 		CanteenDao dao = new CanteenDao();
-
 		boolean originalAutoCommit = con.getAutoCommit();
-
 		try {
-
 			// Start transaction
 			con.setAutoCommit(false);
-
 			// Call DAO
 			int billno = dao.moveTempBillToPermanent(con, beanValue);
-
 			if (billno == 0) {
 				con.rollback();
 				return 0;
 			}
-
 			// Commit transaction
 			con.commit();
-
 			return billno;
-
 		} catch (SQLException e) {
-
 			// Rollback if any SQL error occurs
 			try {
 				con.rollback();
 			} catch (SQLException rollbackError) {
 				e.addSuppressed(rollbackError);
 			}
-
 			// Print actual error
 			e.printStackTrace();
-
 			throw e;
-
 		} finally {
-
 			// Restore original connection setting
 			con.setAutoCommit(originalAutoCommit);
 		}

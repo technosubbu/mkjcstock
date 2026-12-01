@@ -29,7 +29,6 @@ public class AddInvoiceFileAttachment extends HttpServlet {
 	private static final String JSP_PATH = "/WEB-INF/portal/vdrinvoiceupload.jsp";
 	protected void doPost(HttpServletRequest request, HttpServletResponse response)
 			throws ServletException, IOException {
-
 		RequestDispatcher dispatcher = request.getRequestDispatcher(JSP_PATH);
 		HttpSession session = request.getSession(false);
 		String username = "unknown";

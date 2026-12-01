@@ -226,7 +226,7 @@ rotate(
 					href="#" role="button"><i class="fas fa-bars"></i></a></li>
 				<li class="nav-item d-none d-sm-inline-block"><script
 						src="<%=request.getContextPath()%>/assets/js/moment.min.js"></script>
-					<a href="<%=request.getContextPath()%>/CanteenHomeFile" class="nav-link">
+					<a href="<%=request.getContextPath()%>/CampusUserHomeFile" class="nav-link">
 						<i class="fa fa-home" aria-hidden="true"></i> Home
 				</a></li>
 				<%
@@ -296,7 +296,7 @@ rotate(
     			<a href="#" class="nav-link" 
       			style="background: #1e3934; font-weight: bold; color: white;">
         			<i class="fas fa-tachometer-alt nav-icon"></i>
-        			<p>Cart</p>
+        			<p>Orders</p>
     			</a>
     			</li>
     			
@@ -304,7 +304,7 @@ rotate(
     			<a href="#" class="nav-link" 
       			style="background: #5b8c84; font-weight: bold; color: white;">
         			<i class="fas fa-tachometer-alt nav-icon"></i>
-        			<p>Bill Print</p>
+        			<p>Bills</p>
     			</a>
     			</li>
     			

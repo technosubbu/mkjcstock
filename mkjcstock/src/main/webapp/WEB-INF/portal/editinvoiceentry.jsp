@@ -296,11 +296,8 @@ table {
                 </button>
             </div>
         </div>
-
     </div>
 </div>
-
-
 </div>
 					</form>
 					<div class="row">
@@ -314,9 +311,11 @@ table {
 											<tr>
 												<th>SI.NO.</th>
 												<th width="15%">Item Name</th>
-												<th width="10%">Quantity</th>
-												<th width="22%">Purchase Price (Unit / Total)</th>
-												<th width="22%">Sale Price (Unit / Total)</th>
+												<th width="9%">Date Value</th>
+												<th width="9%">Invoice</th>
+												<th width="5%">Quantity</th>
+												<th width="20%">Purchase Price (Unit / Total)</th>
+												<th width="20%">Sale Price (Unit / Total)</th>
 												<th width="6%">ACTION</th>
 											</tr>
 										</thead>
@@ -334,6 +333,8 @@ table {
 											<tr>
 												<td><%=x%>.<%x++;%></td>
 												<td><%=sbean.getItemname()%></td>
+												<td><%=sbean.getDatevalue()%></td>
+												<td><%=sbean.getInvoiceno() %></td>
 												<td><%=sbean.getItemquantity()%>(<%=sbean.getUnittype()%>)</td>
 												<td>Rs. <%=sbean.getTotgstunitprice()%> / Rs.<%=sbean.getTotgstpurchaseprice()%></td>
 												<td>Rs. <%=sbean.getSaleprice()%> / Rs.<%=sbean.getTotalsaleprice()%></td>

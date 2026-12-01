@@ -4,11 +4,8 @@ import java.io.InputStream;
 import java.sql.Connection;
 import java.sql.SQLException;
 import java.util.Properties;
-
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-
-//import com.microsoft.sqlserver.jdbc.SQLServerDataSource;
 import com.mysql.cj.jdbc.MysqlDataSource; // for MySql
 import com.zaxxer.hikari.HikariConfig;
 import com.zaxxer.hikari.HikariDataSource;
@@ -20,19 +17,14 @@ class DatabaseConnectionException extends RuntimeException {
         super(message, cause);
     }
 }
-
 public class DBConnection {
-
     private static final Logger log = LogManager.getLogger(DBConnection.class);
     private static final HikariDataSource dataSource;
-
-    static {
+      static {
         HikariDataSource ds = null;
-
         try {
             Properties props = new Properties();
-
-            
+     
             try (InputStream input = DBConnection.class.getClassLoader().getResourceAsStream("database.properties")) {
                 if (input == null) {
                     throw new RuntimeException("db.properties file not found in classpath");
@@ -46,16 +38,6 @@ public class DBConnection {
             mysqlDS.setUser(props.getProperty("db.username"));
             mysqlDS.setPassword(props.getProperty("db.password"));
          
-			
-			/*
-			 * SQLServerDataSource sqlServerDS = new SQLServerDataSource();
-			 * 
-			 * sqlServerDS.setURL(props.getProperty("db.url"));
-			 * sqlServerDS.setUser(props.getProperty("db.username"));
-			 * sqlServerDS.setPassword(props.getProperty("db.password"));
-			 */
-			 
-
             // 2. Configure Hikari using the instantiated DataSource instead of a driver string
             HikariConfig config = new HikariConfig();
             config.setDataSource(mysqlDS); //  Passes the pre-loaded driver object directly to Hikari
@@ -102,11 +84,23 @@ public class DBConnection {
             }
         }
     }
+	public static synchronized void shutdown() {
 
-    public static void shutdown() {
-        if (dataSource != null && !dataSource.isClosed()) {
-            dataSource.close();
-            log.info("Hikari DataSource shut down");
-        }
+    if (dataSource != null && !dataSource.isClosed()) {
+
+        log.info("Closing HikariCP...");
+
+        dataSource.close();
+
+        log.info("HikariCP successfully closed");
     }
+}
+
+	public static void initialize() {
+		  log.info("HikariCP initialization completed");
+		
+	}
+
+
+
 }

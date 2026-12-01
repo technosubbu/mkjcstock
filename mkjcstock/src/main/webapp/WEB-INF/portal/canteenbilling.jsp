@@ -1,7 +1,13 @@
+<%@page
+	import="com.mkjcstock.bean.general.accounts.vendorprofile.VendorProfileBean"%>
+<%@page
+	import="com.mkjcstock.service.general.accounts.vendorprofile.VendorProfileService"%>
 <%@page import="com.mkjcstock.bean.canteen.ItemBean"%>
 <%@page import="com.mkjcstock.service.canteen.CanteenItemTypeService"%>
-<%@page import="com.mkjcstock.bean.general.academicyear.AcademicYearBean"%>
-<%@page import="com.mkjcstock.service.general.academicyear.AcademicYearService"%>
+<%@page
+	import="com.mkjcstock.bean.general.academicyear.AcademicYearBean"%>
+<%@page
+	import="com.mkjcstock.service.general.academicyear.AcademicYearService"%>
 <%@page import="com.google.gson.Gson"%>
 <%@page import="java.util.List"%>
 <%@page import="java.util.HashMap"%>
@@ -139,6 +145,7 @@ table {
 		}
 	}
 	%>
+	
 	<%
 	String datevalue = (String) (request.getAttribute("udatevalue") != null
 			? request.getAttribute("udatevalue")
@@ -252,8 +259,16 @@ table {
 						<div class="col">
 							<button type="button" class="btn btn-default"
 								onclick="editcanteenbilling()">
-								<i class="fa fa-id-badge" aria-hidden="true"></i> &nbsp; <b>Edit
-									Invoice</b>
+								<i class="fa fa-id-badge" aria-hidden="true"></i> &nbsp; <b>Edit Invoice</b>
+							</button>
+						</div>
+					</div>
+					
+					<div class="card-tools">
+						<div class="col">
+							<button type="button" class="btn btn-default"
+								onclick="openorder()">
+								<i class="fa fa-id-badge" aria-hidden="true"></i> &nbsp; <b>Order Item Assignment</b>
 							</button>
 						</div>
 					</div>
@@ -273,13 +288,87 @@ table {
 						<div class="card col-12">
 							<div class="card-body">
 								<div class="row">
-									<div class="col-12">
+									<div class="col-3">
 										<div class="form-group">
 											<label for="getdatevalue">Date</label> <input
 												class="form-control" type="date" id="getdatevalue"
 												name="getdatevalue" value="" />
 										</div>
 									</div>
+									<div class="col-3">
+										<div class="form-group">
+											<label for="cainvno">Invoice No.</label> <input
+												class="form-control" type="text" id="cainvno"
+												name="cainvno" value="" />
+										</div>
+									</div>
+									<div class="col-6">
+										<label for="prllvendorlist">Vendor List</label> <select
+											class="form-control" id="prllvendorlist"
+											name="prllvendorlist" required>
+											<option value="">Select Any One</option>
+											<%
+											VendorProfileService vdrService = new VendorProfileService();
+											VendorProfileBean vBean = new VendorProfileBean();
+											List<VendorProfileBean> vdrBean = vdrService.getFilterBasedBusinessNameList(vBean);
+											Iterator<VendorProfileBean> vdrItrBean = vdrBean.listIterator();
+											while (vdrItrBean.hasNext()) {
+												VendorProfileBean sbd = new VendorProfileBean();
+												sbd = (VendorProfileBean) vdrItrBean.next();
+											%>
+											<option value="<%=sbd.getVdrid()%>">
+												<%=sbd.getBusinessname()%>
+											</option>
+											<%
+											}
+											%>
+										</select>
+									</div>
+									</div>
+									<div class="row">
+									<div class="col-3">
+									<div class="form-group">
+									<label for="gdatevalue">Selected Date Value</label>
+									<input class="form-control" type="date" id="gdatevalue"
+									style="color:red;font-weight: bold;font-size:18px;"
+									name="gdatevalue" readonly value="">
+									</div>
+									</div>
+									<div class="col-3">
+										<div class="form-group">
+											<label for="gcainvno">Invoice No.</label> <input
+												class="form-control" type="text" id="gcainvno" readonly
+												style="color:red;font-weight: bold;font-size:18px;"
+												name="gcainvno" value="" />
+										</div>
+									</div>
+									<input type="hidden" id="svdrid" value="${svdrid}">
+									<input type="hidden" id="sinvoiceno" value="${sinvoiceno}">
+									<input type="hidden" id="svendorname" value="${svendorname}">
+									<input type="hidden" id="sdatevalue" value="${sdatevalue}">	
+									<div class="col-6">
+									<div class="form-group">
+									<label for="svendorval">Selected Vendor Value</label>
+									<input type="hidden" id="vendorid" name="vendorid" value="">
+									<input class="form-control" type="text" id="svendorval" name="svendorval" 
+									style="color:red;font-weight: bold;font-size:18px;"
+									readonly value="">
+									</div>
+									</div>
+									</div>
+								
+							</div>
+							<div class="card-footer justify-content-between">
+								<input type="submit" class="btn btn-success ml-8" value="Set Values"
+									onclick="addcanbulkvalues()">
+							</div>
+						</div>
+
+
+						<div class="card col-12">
+							<div class="card-body">
+								<div class="row">
+
 									<div class="col-12">
 										<div class="form-group">
 											<label for="canteenitem">Canteen Item</label> <select
@@ -305,6 +394,9 @@ table {
 											</select>
 										</div>
 									</div>
+
+
+
 								</div>
 							</div>
 						</div>
@@ -322,8 +414,7 @@ table {
 											<div class="card card-outline card-info mb-0">
 												<div class="card-body p-2">
 													<label class="mr-3 mb-2"> <input type="radio"
-														name="qtyUnit" value="nos" checked> <b>Nos.</b>
-													<!-- </label> <label class="mr-3 mb-2"> <input type="radio"
+														name="qtyUnit" value="nos" checked> <b>Nos.</b> <!-- </label> <label class="mr-3 mb-2"> <input type="radio"
 														name="qtyUnit" value="kgs"> <b>Kgs.</b>
 													</label> <label class="mr-3 mb-2"> <input type="radio"
 														name="qtyUnit" value="ltr"> <b>L.</b>

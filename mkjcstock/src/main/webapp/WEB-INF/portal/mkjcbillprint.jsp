@@ -306,8 +306,7 @@ table {
 					<% 	} 		%>
 					<% 	if (count == 0) { 	%>
 					<tr class="empty">
-						<td colspan="5" class="text-center">No Records Found</td>
-
+						<td colspan="7" class="text-center">No Records Found</td>
 					</tr>
 					<%}%>
 				</tbody>

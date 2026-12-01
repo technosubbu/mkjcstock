@@ -3,7 +3,7 @@
 	xmlns="https://jakarta.ee/xml/ns/jakartaee"
 	xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-app_5_0.xsd"
 	id="WebApp_ID" version="5.0">
-	<display-name>mkjcstock</display-name>
+	<display-name>MKJC STOCK</display-name>
 	<welcome-file-list>
 		<welcome-file>index.html</welcome-file>
 	</welcome-file-list>
@@ -102,6 +102,17 @@
 	<servlet-mapping>
 		<servlet-name>CalHomeFile</servlet-name>
 		<url-pattern>/portal/CalHomeFile</url-pattern>
+	</servlet-mapping>
+
+	<servlet>
+		<description></description>
+		<display-name>CampusUserHomeFile</display-name>
+		<servlet-name>CampusUserHomeFile</servlet-name>
+		<servlet-class>com.mkjcstock.controller.general.home.CampusUserHomeFile</servlet-class>
+	</servlet>
+	<servlet-mapping>
+		<servlet-name>CampusUserHomeFile</servlet-name>
+		<url-pattern>/portal/CampusUserHomeFile</url-pattern>
 	</servlet-mapping>
 
 	<servlet>
@@ -3452,4 +3463,27 @@
 		<servlet-name>PrintThermalCanteenBill</servlet-name>
 		<url-pattern>/portal/PrintThermalCanteenBill</url-pattern>
 	</servlet-mapping>
+	
+	<servlet>
+		<description></description>
+		<display-name>AddCanteenInvoiceFileAttachment</display-name>
+		<servlet-name>AddCanteenInvoiceFileAttachment</servlet-name>
+		<servlet-class>com.mkjcstock.controller.general.invoice.invfileattach.AddCanteenInvoiceFileAttachment</servlet-class>
+	</servlet>
+	<servlet-mapping>
+		<servlet-name>AddCanteenInvoiceFileAttachment</servlet-name>
+		<url-pattern>/portal/AddCanteenInvoiceFileAttachment</url-pattern>
+	</servlet-mapping>
+		
+	<servlet>
+		<description></description>
+		<display-name>DeleteCanteenIndiVdrInvoiceFile</display-name>
+		<servlet-name>DeleteCanteenIndiVdrInvoiceFile</servlet-name>
+		<servlet-class>com.mkjcstock.controller.general.invoice.invfileattach.DeleteCanteenIndiVdrInvoiceFile</servlet-class>
+	</servlet>
+	<servlet-mapping>
+		<servlet-name>DeleteCanteenIndiVdrInvoiceFile</servlet-name>
+		<url-pattern>/portal/DeleteCanteenIndiVdrInvoiceFile</url-pattern>
+	</servlet-mapping>
+	
 </web-app>

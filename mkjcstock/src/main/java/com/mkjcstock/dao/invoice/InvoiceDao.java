@@ -48,26 +48,19 @@ public class InvoiceDao extends BaseDAO  {
 	        for (int i = 0; i < parameters.size(); i++) {
 	            ps.setObject(i + 1, parameters.get(i));
 	        }
-
 	        rs = ps.executeQuery();
-
 	        if (rs.next()) {
-
 	            String depCode = rs.getString("depcode");
 	            String depName = rs.getString("departmentname");
-
 	            resultBean.setDepcode(depCode);
 	            resultBean.setDepartmenttype(depName);
-
 	            String prefix = depCode + "INV";
-
 	            String quoteSql =
 	                    "SELECT invoiceno " +
 	                    "FROM invfileattach " +
 	                    "WHERE invoiceno LIKE ? " +
 	                    "ORDER BY CAST(SUBSTRING(invoiceno, LENGTH(?) + 1) AS UNSIGNED) DESC " +
 	                    "LIMIT 1";
-
 	            ps1 = con.prepareStatement(quoteSql);
 	            ps1.setString(1, prefix + "%");
 	            ps1.setString(2, prefix);

@@ -118,9 +118,17 @@ keyframes lds-dual-ring { 0% {
 
 
 
+
+
+
+
 %
 {
 transform
+
+
+
+
 
 
 
@@ -130,10 +138,22 @@ transform
 
 
 
+
+
+
+
 rotate
 
 
+
+
+
+
 (
+
+
+
+
 
 
 
@@ -143,7 +163,15 @@ rotate
 
 
 
+
+
+
+
 )
+
+
+
+
 
 
 ;
@@ -208,9 +236,17 @@ keyframes spin-kf { 0% {
 
 
 
+
+
+
+
 %
 {
 transform
+
+
+
+
 
 
 
@@ -220,10 +256,22 @@ transform
 
 
 
+
+
+
+
 rotate
 
 
+
+
+
+
 (
+
+
+
+
 
 
 
@@ -233,7 +281,15 @@ rotate
 
 
 
+
+
+
+
 )
+
+
+
+
 
 
 ;
@@ -313,9 +369,6 @@ rotate
 
 			<!-- Right navbar links -->
 			<ul class="navbar-nav ml-auto">
-
-
-
 				<li class="nav-item"><a class="nav-link"
 					data-widget="fullscreen" href="#" role="button"> <i
 						class="fas fa-expand-arrows-alt"></i>
@@ -359,8 +412,7 @@ rotate
 				<div class="user-panel mt-3 pb-3 mb-3 d-flex">
 					<div class="image">
 						<!--  <img src="img/collogo123.jpg" class="img-circle elevation-2" alt="User Image"> -->
-						<img
-							src=${pageContext.request.contextPath}/StockUserImageDelivery?file=
+						<img src=${pageContext.request.contextPath}/StockUserImageDelivery?file=
 							<%=photovalue%> alt="Photo Not Available" title="User Photo"
 							width="100px" height="100px">
 					</div>
@@ -630,7 +682,7 @@ rotate
 								<p>
 									QUALITY CHECK <i class="right fas fa-angle-left"></i>
 								</p>
-									</a>
+						</a>
 							<ul class="nav nav-treeview">
 								<li class="nav-item" id="applyqc"><a href="#"
 									class="nav-link"> <i class="far fa-circle nav-icon"></i>
@@ -651,14 +703,14 @@ rotate
 								<p>
 									ALLOT ITEMS TO ROOMS<i class="right fas fa-angle-left"></i>
 								</p>
+						</a>
+							<ul class="nav nav-treeview">
+								<li class="nav-item"><a href="#" class="nav-link"> <i
+										class="fas fa-hand-holding-usd nav-icon"></i>
+										<p>
+											GENERAL <i class="nav-icon fas fa-angle-left right"></i>
+										</p>
 								</a>
-									<ul class="nav nav-treeview">
-										<li class="nav-item"><a href="#" class="nav-link"> 
-										<i class="fas fa-hand-holding-usd nav-icon"></i>
-											<p>
-												GENERAL <i class="nav-icon fas fa-angle-left right"></i>
-											</p>
-										</a>
 									<ul class="nav nav-treeview">
 										<li class="nav-item" id="alotitemtoroom"><a href="#"
 											class="nav-link"> <i class="far fa-circle nav-icon"></i>
@@ -669,7 +721,7 @@ rotate
 												<p>REPORT</p>
 										</a></li>
 									</ul>
-									</ul>
+							</ul>
 
 							<ul class="nav nav-treeview">
 								<li class="nav-item"><a href="#" class="nav-link"> <i
@@ -689,57 +741,71 @@ rotate
 										</a></li>
 									</ul>
 							</ul></li>
-
-							<li class="nav-item">
-								<a href="#" class="nav-link"
-								style="background: #1e3934; font-weight: bold; color: white;">
+						<li class="nav-item"><a href="#" class="nav-link"
+							style="background: #1e3934; font-weight: bold; color: white;">
 								<i class="fas fa-tachometer-alt nav-icon"></i>
-								<p>ROOM SHIFTING <i class="right fas fa-angle-left"></i></p>
+								<p>
+									ROOM SHIFTING <i class="right fas fa-angle-left"></i>
+								</p>
+						</a>
+							<ul class="nav nav-treeview">
+								<li class="nav-item"><a href="#" class="nav-link"> <i
+										class="fas fa-hand-holding-usd nav-icon"></i>
+										<p>
+											GENERAL <i class="nav-icon fas fa-angle-left right"></i>
+										</p>
 								</a>
-								
-								<ul class="nav nav-treeview">
-										<li class="nav-item"><a href="#" class="nav-link"> 
-										<i class="fas fa-hand-holding-usd nav-icon"></i>
-											<p>
-												GENERAL <i class="nav-icon fas fa-angle-left right"></i>
-											</p>
-										</a>
 									<ul class="nav nav-treeview">
 										<li class="nav-item" id="roomshift"><a href="#"
 											class="nav-link"> <i class="far fa-circle nav-icon"></i>
-										<p>ROOM SHIFTING (Without Serial No.)</p></a>
-										</li>
-										
+												<p>ROOM SHIFTING (Without Serial No.)</p></a></li>
 										<li class="nav-item" id="roomshiftwithsrlno"><a href="#"
 											class="nav-link"> <i class="far fa-circle nav-icon"></i>
-										<p>ROOM SHIFTING (With Serial No.)</p></a>
-										</li>
-																			
+												<p>ROOM SHIFTING (With Serial No.)</p></a></li>
 									</ul>
-									</ul>
-									
-								<ul class="nav nav-treeview">
-										<li class="nav-item"><a href="#" class="nav-link"> 
-										<i class="fas fa-hand-holding-usd nav-icon"></i>
-											<p>
-												Custom - Generic Item <i class="nav-icon fas fa-angle-left right"></i>
-											</p>
-										</a>
+							</ul>
+							<ul class="nav nav-treeview">
+								<li class="nav-item"><a href="#" class="nav-link"> <i
+										class="fas fa-hand-holding-usd nav-icon"></i>
+										<p>
+											Custom - Generic Item <i
+												class="nav-icon fas fa-angle-left right"></i>
+										</p>
+								</a>
 									<ul class="nav nav-treeview">
 										<li class="nav-item" id="roomshiftspec"><a href="#"
 											class="nav-link"> <i class="far fa-circle nav-icon"></i>
-										<p>ROOM SHIFTING (Without Serial No.)</p></a>
-										</li>
-										
+												<p>ROOM SHIFTING (Without Serial No.)</p></a></li>
 										<li class="nav-item" id="roomshiftwithsrlno"><a href="#"
 											class="nav-link"> <i class="far fa-circle nav-icon"></i>
-										<p>ROOM SHIFTING (With Serial No.)</p></a>
-										</li>
+												<p>ROOM SHIFTING (With Serial No.)</p></a></li>
 									</ul>
-								</ul>
-										</li>
-
-
+							</ul></li>
+						<li class="nav-item"><a href="#" class="nav-link"
+							style="background: #5b8c84; font-weight: bold; color: white;">
+								<i class="fas fa-tachometer-alt nav-icon"></i>
+								<p>
+									CAMPUS CAFE <i class="right fas fa-angle-left"></i>
+								</p>
+						</a>
+							<ul class="nav nav-treeview">
+								<li class="nav-item" id="canteenuser"><a href="#"
+									class="nav-link"> <i class="far fa-circle nav-icon"></i>
+										<p>Item Add</p>
+								</a></li>
+								<li class="nav-item" id="canteenbilling"><a href="#"
+									class="nav-link"> <i class="far fa-circle nav-icon"></i>
+										<p>Invoice Entry</p>
+								</a></li>
+								<li class="nav-item" id="mkjcbilling"><a href="#"
+									class="nav-link"> <i class="far fa-circle nav-icon"></i>
+										<p>Bill Entry</p>
+								</a></li>
+								<li class="nav-item" id="mkjcbillprintu"><a href="#"
+									class="nav-link"> <i class="far fa-circle nav-icon"></i>
+										<p>Bill Print</p>
+								</a></li>
+							</ul></li>
 						<li class="nav-item"><a href="#" class="nav-link"
 							style="background: #1e3934; font-weight: bold; color: white;">
 								<i class="fas fa-tachometer-alt nav-icon"></i>
@@ -768,7 +834,6 @@ rotate
 										</a></li>
 									</ul></li>
 							</ul></li>
-
 						<li class="nav-item"><a href="#" class="nav-link"
 							style="background: #5b8c84; font-weight: bold; color: white;">
 								<i class="fas fa-tachometer-alt nav-icon"></i>
@@ -776,7 +841,6 @@ rotate
 									MKJC MAP <i class="right fas fa-angle-left"></i>
 								</p>
 						</a>
-
 							<ul class="nav nav-treeview">
 								<li class="nav-item"><a href="#" class="nav-link"
 									style="background: #557a95; font-weight: bold; color: #F5F5F5;">
@@ -800,9 +864,7 @@ rotate
 							</ul></li>
 					</ul>
 				</nav>
-				<!-- /.sidebar-menu -->
 			</div>
-			<!-- /.sidebar -->
 		</aside>
 
 		<!-- Content Wrapper. Contains page content -->

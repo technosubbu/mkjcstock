@@ -3348,7 +3348,6 @@
 		<servlet-name>DeleteCanteenInvoiceDetails</servlet-name>
 		<url-pattern>/portal/DeleteCanteenInvoiceDetails</url-pattern>
 	</servlet-mapping>
-
 	<servlet>
 		<description></description>
 		<display-name>DateBasedCanInvoiceDetls</display-name>
@@ -3485,5 +3484,25 @@
 		<servlet-name>DeleteCanteenIndiVdrInvoiceFile</servlet-name>
 		<url-pattern>/portal/DeleteCanteenIndiVdrInvoiceFile</url-pattern>
 	</servlet-mapping>
+	<servlet>
+		<description></description>
+		<display-name>AddInvoiceforOrders</display-name>
+		<servlet-name>AddInvoiceforOrders</servlet-name>
+		<servlet-class>com.mkjcstock.controller.canteen.billing.AddInvoiceforOrders</servlet-class>
+	</servlet>
+	<servlet-mapping>
+		<servlet-name>AddInvoiceforOrders</servlet-name>
+		<url-pattern>/portal/AddInvoiceforOrders</url-pattern>
+	</servlet-mapping>
 	
+	<servlet>
+		<description></description>
+		<display-name>CloseInvoicesBilledone</display-name>
+		<servlet-name>CloseInvoicesBilledone</servlet-name>
+		<servlet-class>com.mkjcstock.controller.canteen.billing.CloseInvoicesBilledone</servlet-class>
+	</servlet>
+	<servlet-mapping>
+		<servlet-name>CloseInvoicesBilledone</servlet-name>
+		<url-pattern>/portal/CloseInvoicesBilledone</url-pattern>
+	</servlet-mapping>
 </web-app>

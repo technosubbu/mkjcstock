@@ -317,7 +317,7 @@ filename varchar(100),description varchar(300),status varchar(30),
 createdat datetime);
 
 create table canteeninvoiceentry(cinid int(8)primary key auto_increment not null,datevalue date,
-vdrid int(8),invoiceno varchar(30),itemid int(3),unit varchar(8),totqty varchar(10),remitem varchar(10),gstrate varchar(10),
+vdrid int(8),invoiceno varchar(30),itemid int(3),unit varchar(8),totqty varchar(10),remitem decimal(19,2),gstrate varchar(10),
 purchaseprice double(19,2),totalamount double(19,2),unitgstprice double(19,2),totgstprice double(19,2),
 saleprice double(19,2),totalsaleprice double(19,2),username varchar(100),status varchar(30),
 createdat datetime,foreign key(itemid)references canteenitemtype(itemid),
@@ -333,6 +333,14 @@ datevalue date,itemid int(3),totqty double(19,2),totalprice double(19,2),status 
 username varchar(300),createdat datetime,foreign key(itemid)references canteenitemtype(itemid),
 foreign key(cinid) references canteeninvoiceentry(cinid));
 
+CREATE TABLE canteenbillsequence (sequenceid INT PRIMARY KEY,
+lastbillno INT NOT NULL) ENGINE=InnoDB;
+
+INSERT INTO canteenbillsequence (sequenceid, lastbillno)
+SELECT 1, COALESCE(MAX(billno), 0)FROM canteenpermabillentry;
+
+ALTER TABLE canteentempbillentry
+ADD INDEX idx_temp_username_tbeid (username, tbeid);
 
 //
 Bus transport

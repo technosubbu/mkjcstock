@@ -272,6 +272,15 @@ table {
 							</button>
 						</div>
 					</div>
+					
+					<div class="card-tools">
+						<div class="col">
+							<button type="button" class="btn btn-default"
+								onclick="closethebill()">
+								<i class="fa fa-id-badge" aria-hidden="true"></i> &nbsp; <b>Close the Bill</b>
+							</button>
+						</div>
+					</div>
 				</div>
 			</div>
 		</div>
@@ -423,8 +432,8 @@ table {
 													</label> <label class="mr-3 mb-2"> <input type="radio"
 														name="qtyUnit" value="ft"> <b>Ft.</b>
 													</label> <label class="mb-2"> <input type="radio"
-														name="qtyUnit" value="gms"> <b>gm.</b>
-													</label> -->
+														name="qtyUnit" value="gms"> <b>gm.</b>-->
+													</label> 
 												</div>
 											</div>
 										</div>
@@ -459,7 +468,7 @@ table {
 
 												<div class="col-12">
 													<div class="form-group">
-														<label for="ngstrate">GST Rate<small
+														<label for="ngstrate">GST<small
 															class="text-muted">(GST Percentage)</small></label>
 														<div class="input-group">
 															<input type="text" inputmode="decimal"

@@ -113,21 +113,23 @@ public class CanteenInvoiceItemDetailsExcel extends HttpServlet {
             XSSFRow headerRow = sheet.createRow(rowNum++);
             headerRow.createCell(1).setCellValue("Si. No.");
             headerRow.createCell(2).setCellValue("Date Value");
-            headerRow.createCell(3).setCellValue("Item Code");
-            headerRow.createCell(4).setCellValue("Item Name");
-            headerRow.createCell(5).setCellValue("Unit");
-            headerRow.createCell(6).setCellValue("Total Quantity");
-            headerRow.createCell(7).setCellValue("GST Rate");
-            headerRow.createCell(8).setCellValue("Unit Purchase Price (Exclu. GST)");
-            headerRow.createCell(9).setCellValue("Total Purchase Amount (Exclu. GST)");
-            headerRow.createCell(10).setCellValue("Unit GST Price (Incl. GST)");
-            headerRow.createCell(11).setCellValue("Total GST Price (Incl. GST)");
-            headerRow.createCell(12).setCellValue("Sale Price (Incl. GST)");
-            headerRow.createCell(13).setCellValue("Total Sale Price (Incl. GST)");
-            headerRow.createCell(14).setCellValue("User Name");
-            headerRow.createCell(15).setCellValue("Status");
-            headerRow.createCell(16).setCellValue("Created At");
-            for (int c = 1; c <= 16; c++) {
+            headerRow.createCell(3).setCellValue("Invoice Number");
+            headerRow.createCell(4).setCellValue("Business Name");
+            headerRow.createCell(5).setCellValue("Item Code");
+            headerRow.createCell(6).setCellValue("Item Name");
+            headerRow.createCell(7).setCellValue("Unit");
+            headerRow.createCell(8).setCellValue("Total Quantity");
+            headerRow.createCell(9).setCellValue("GST Percentage");
+            headerRow.createCell(10).setCellValue("Unit Purchase Price (Exclu. GST)");
+            headerRow.createCell(11).setCellValue("Total Purchase Price (Exclu. GST)");
+            headerRow.createCell(12).setCellValue("Unit Purchase Amount (Inclu. GST)");
+            headerRow.createCell(13).setCellValue("Total Purchase Amount (Incl. GST)");
+            headerRow.createCell(14).setCellValue("Unit Sale Price (Incl. GST)");
+            headerRow.createCell(15).setCellValue("Total Sale Price (Incl. GST)");
+            headerRow.createCell(16).setCellValue("User Name");
+            headerRow.createCell(17).setCellValue("Status");
+            headerRow.createCell(18).setCellValue("Created At");
+            for (int c = 1; c <= 18; c++) {
                 headerRow.getCell(c).setCellStyle(headerStyle);
             }
             // ===== Service Call =====
@@ -148,62 +150,70 @@ public class CanteenInvoiceItemDetailsExcel extends HttpServlet {
                 XSSFCell cell2 = row.createCell(2);
                 cell2.setCellValue(bean.getDatevalue());
                 cell2.setCellStyle(normalStyle);
-
+                
                 XSSFCell cell3 = row.createCell(3);
-                cell3.setCellValue(bean.getItemcode());
+                cell3.setCellValue(bean.getInvoiceno());
                 cell3.setCellStyle(normalStyle);
                 
                 XSSFCell cell4 = row.createCell(4);
-                cell4.setCellValue(bean.getItemname());
+                cell4.setCellValue(bean.getVendorname());
                 cell4.setCellStyle(normalStyle);
                 
                 XSSFCell cell5 = row.createCell(5);
-                cell5.setCellValue(bean.getUnittype());
+                cell5.setCellValue(bean.getItemcode());
                 cell5.setCellStyle(normalStyle);
                 
                 XSSFCell cell6 = row.createCell(6);
-                cell6.setCellValue(bean.getItemquantity());
+                cell6.setCellValue(bean.getItemname());
                 cell6.setCellStyle(normalStyle);
                 
                 XSSFCell cell7 = row.createCell(7);
-                cell7.setCellValue(bean.getGstrate());
+                cell7.setCellValue(bean.getUnittype());
                 cell7.setCellStyle(normalStyle);
                 
                 XSSFCell cell8 = row.createCell(8);
-                cell8.setCellValue(bean.getPurchasevalue());
+                cell8.setCellValue(bean.getItemquantity());
                 cell8.setCellStyle(normalStyle);
                 
                 XSSFCell cell9 = row.createCell(9);
-                cell9.setCellValue(bean.getTotalamount());
+                cell9.setCellValue(bean.getGstrate());
                 cell9.setCellStyle(normalStyle);
                 
                 XSSFCell cell10 = row.createCell(10);
-                cell10.setCellValue(bean.getTotgstunitprice());
+                cell10.setCellValue(bean.getPurchasevalue());
                 cell10.setCellStyle(normalStyle);
                 
                 XSSFCell cell11 = row.createCell(11);
-                cell11.setCellValue(bean.getTotgstpurchaseprice());
+                cell11.setCellValue(bean.getTotalamount());
                 cell11.setCellStyle(normalStyle);
-           
+                
                 XSSFCell cell12 = row.createCell(12);
-                cell12.setCellValue(bean.getSaleprice());
+                cell12.setCellValue(bean.getTotgstunitprice());
                 cell12.setCellStyle(normalStyle);
                 
                 XSSFCell cell13 = row.createCell(13);
-                cell13.setCellValue(bean.getTotalsaleprice());
+                cell13.setCellValue(bean.getTotgstpurchaseprice());
                 cell13.setCellStyle(normalStyle);
-                
+           
                 XSSFCell cell14 = row.createCell(14);
-                cell14.setCellValue(bean.getUsername());
+                cell14.setCellValue(bean.getSaleprice());
                 cell14.setCellStyle(normalStyle);
                 
                 XSSFCell cell15 = row.createCell(15);
-                cell15.setCellValue(bean.getStatus());
+                cell15.setCellValue(bean.getTotalsaleprice());
                 cell15.setCellStyle(normalStyle);
                 
                 XSSFCell cell16 = row.createCell(16);
-                cell16.setCellValue(bean.getCreatedat());
+                cell16.setCellValue(bean.getUsername());
                 cell16.setCellStyle(normalStyle);
+                
+                XSSFCell cell17 = row.createCell(17);
+                cell17.setCellValue(bean.getStatus());
+                cell17.setCellStyle(normalStyle);
+                
+                XSSFCell cell18 = row.createCell(18);
+                cell18.setCellValue(bean.getCreatedat());
+                cell18.setCellStyle(normalStyle);
                 
               }
             sheet.createFreezePane(1, 7);

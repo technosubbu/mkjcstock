@@ -28,26 +28,37 @@ public class MoveCanteenBillServlet extends HttpServlet {
         response.setCharacterEncoding("UTF-8");
        
         Gson gson = new Gson();
-        HttpSession session1 = request.getSession();
-		String username = session1.getAttribute("username") instanceof String
-				? (String) session1.getAttribute("username") : "unknown";
         HttpSession session = request.getSession(false);
 
         if (session == null || session.getAttribute("username") == null) {
+
             response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
+
             response.getWriter().write(
-                gson.toJson(new Response(false, 0, "Session expired. Please login again."))
+                gson.toJson(new Response(
+                    false,
+                    0,
+                    "Session expired. Please login again."
+                ))
             );
+
             return;
         }
-        Connection con = null;
-        try {
-            con = new DBConnection().getconnection();
-            value.setUsername(username);
-            // Call only Service layer
-            CanteenItemTypeService service = new CanteenItemTypeService();
 
-            int billno = service.moveTempBillToPermanent(con,value);
+        String username = (String) session.getAttribute("username");
+
+        Connection con = null;
+
+        try {
+
+            con = new DBConnection().getconnection();
+
+            value.setUsername(username);
+
+            CanteenItemTypeService service =
+                new CanteenItemTypeService();
+
+            int billno = service.moveTempBillToPermanent(con, value);
 
             if (billno > 0) {
 
@@ -74,13 +85,13 @@ public class MoveCanteenBillServlet extends HttpServlet {
 
             e.printStackTrace();
 
-            response.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
+            response.setStatus(HttpServletResponse.SC_BAD_REQUEST);
 
             response.getWriter().write(
                 gson.toJson(new Response(
                     false,
                     0,
-                    "Database error while moving bill."
+                    e.getMessage()
                 ))
             );
 
@@ -108,5 +119,5 @@ public class MoveCanteenBillServlet extends HttpServlet {
                 e.printStackTrace();
             }
         }
-    }
+}
 }

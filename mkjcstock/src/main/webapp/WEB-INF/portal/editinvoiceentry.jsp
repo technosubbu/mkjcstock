@@ -259,46 +259,39 @@ table {
 				</div>
 				<div class="card-body table-responsive">
 					<form autocomplete="off">
-					<div class="card"> <div class="card-body"> <div class="row g-3 align-items-end">
+						<div class="card">
+							<div class="card-body">
+								<div class="row g-3 align-items-end">
 
-        <!-- Date -->
-        <div class="col-12 col-md-4 col-lg-3">
-            <div class="form-group mb-0">
-                <label for="datevalue">Date</label>
-                <input
-                    class="form-control text-danger fw-bold"
-                    type="date"
-                    id="datevalue"
-                    name="datevalue"
-                    value="">
-            </div>
-        </div>
+									<!-- Date -->
+									<div class="col-12 col-md-4 col-lg-3">
+										<div class="form-group mb-0">
+											<label for="datevalue">Date</label> <input
+												class="form-control text-danger fw-bold" type="date"
+												id="datevalue" name="datevalue" value="">
+										</div>
+									</div>
 
-        <!-- Fix Date -->
-        <div class="col-12 col-md-4 col-lg-3">
-            <div class="form-group mb-0">
-                <button type="button"
-                    class="btn btn-info w-100"
-                    onclick="setthedate()">
-                    Fix Date Value
-                </button>
-            </div>
-        </div>
+									<!-- Fix Date -->
+									<div class="col-12 col-md-4 col-lg-3">
+										<div class="form-group mb-0">
+											<button type="button" class="btn btn-info w-100"
+												onclick="setthedate()">Fix Date Value</button>
+										</div>
+									</div>
 
-        <!-- Get Date Based -->
-        <div class="col-12 col-md-4 col-lg-3">
-            <div class="form-group mb-0">
-                <button type="button"
-                    class="btn btn-light border w-100"
-                    id="downdatebasedline">
-                    <i class="fas fa-file-excel"></i>
-                    &nbsp; Get Date Based
-                </button>
-            </div>
-        </div>
-    </div>
-</div>
-</div>
+									<!-- Get Date Based -->
+									<div class="col-12 col-md-4 col-lg-3">
+										<div class="form-group mb-0">
+											<button type="button" class="btn btn-light border w-100"
+												id="downdatebasedline">
+												<i class="fas fa-file-excel"></i> &nbsp; Get Date Based
+											</button>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
 					</form>
 					<div class="row">
 						<div class="col-12">
@@ -321,20 +314,21 @@ table {
 										</thead>
 										<tbody id="tbodyid">
 											<%!int x = 1;%>
-											<%
-											int count = 0;
-											%>
-											<% CanteenItemTypeService service = new CanteenItemTypeService();
-											List<ItemBean> l = service.getCanteenItemInvoiceDetails();
+											<% 	int count = 0;	%>
+											<%CanteenItemTypeService service = new CanteenItemTypeService();
+											ItemBean beanvalue=new ItemBean();
+											String actistatus="active";
+											beanvalue.setStatus(actistatus);
+											List<ItemBean> l = service.getCanteenItemInvoiceDetails(beanvalue);
 											Iterator<ItemBean> itr = l.listIterator();
 											while (itr.hasNext()) {
 												if (count % 2 == 0) {
-													ItemBean sbean = (ItemBean) itr.next(); %>
+													ItemBean sbean = (ItemBean) itr.next();	%>
 											<tr>
 												<td><%=x%>.<%x++;%></td>
 												<td><%=sbean.getItemname()%></td>
 												<td><%=sbean.getDatevalue()%></td>
-												<td><%=sbean.getInvoiceno() %></td>
+												<td><%=sbean.getInvoiceno()%></td>
 												<td><%=sbean.getItemquantity()%>(<%=sbean.getUnittype()%>)</td>
 												<td>Rs. <%=sbean.getTotgstunitprice()%> / Rs.<%=sbean.getTotgstpurchaseprice()%></td>
 												<td>Rs. <%=sbean.getSaleprice()%> / Rs.<%=sbean.getTotalsaleprice()%></td>
@@ -344,16 +338,9 @@ table {
 														<i class="fas fa-times"></i> delete
 													</button></td>
 											</tr>
-											<%
-											}
-											count++;
-											%>
-											<%
-											}
-											%>
-											<%
-											if (count == 0) {
-											%>
+											<%	}		count++;	%>
+											<%  } 	%>
+											<% 	if (count == 0) {	%>
 											<tr class="empty">
 												<td colspan="6" style="text-align: center;">No Records
 													Found</td>

@@ -8,6 +8,7 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import com.mkjcstock.bean.canteen.ItemBean;
 import com.mkjcstock.dao.canteen.CanteenDao;
+import com.mkjcstock.dao.canteen.InvoiceOpenResult;
 import com.mkjcstock.dao.connection.DBConnection;
 import com.mkjcstock.dao.connection.Manager.transaction.TransactionManager;
 import com.mkjcstock.exception.DatabaseConnectionException;
@@ -314,13 +315,34 @@ public class CanteenItemTypeService {
 		}
 	}
 
-	public List<ItemBean> getCanteenItemInvoiceDetails() {
+	public List<ItemBean> getCanteenItemInvoiceDetails(ItemBean beanvalue) {
 		Connection con = null;
 		try {
 			log.info("CanteenItemTypeService : getCanteenItemTypes started");
 			con = db.getconnection();
 			TransactionManager.begin(con);
-			List<ItemBean> list = nDao.getCanteenItemInvoiceDetails(con);
+			List<ItemBean> list = nDao.getCanteenItemInvoiceDetails(con,beanvalue);
+			TransactionManager.commit(con);
+			return list;
+		} catch (Exception e) {
+			log.error("Exception in Canteen Item Type()", e);
+			TransactionManager.rollback(con);
+			return null;
+		} finally {
+			TransactionManager.end(con);
+			db.closeConnection(con);
+			log.info("CanteenItemTypeService : getCanteenItemType completed");
+		}
+	}
+	
+	
+	public List<ItemBean> getUniqueCanteenItemInvoiceDetails(ItemBean beanvalue) {
+		Connection con = null;
+		try {
+			log.info("CanteenItemTypeService : getCanteenItemTypes started");
+			con = db.getconnection();
+			TransactionManager.begin(con);
+			List<ItemBean> list = nDao.getUniqueCanteenItemInvoiceDetails(con,beanvalue);
 			TransactionManager.commit(con);
 			return list;
 		} catch (Exception e) {
@@ -557,36 +579,45 @@ public class CanteenItemTypeService {
 		return allDeletionsSuccessful;
 	}
 
-	public int moveTempBillToPermanent(Connection con, ItemBean beanValue) throws SQLException {
-		CanteenDao dao = new CanteenDao();
-		boolean originalAutoCommit = con.getAutoCommit();
-		try {
-			// Start transaction
-			con.setAutoCommit(false);
-			// Call DAO
-			int billno = dao.moveTempBillToPermanent(con, beanValue);
-			if (billno == 0) {
-				con.rollback();
-				return 0;
-			}
-			// Commit transaction
-			con.commit();
-			return billno;
-		} catch (SQLException e) {
-			// Rollback if any SQL error occurs
-			try {
-				con.rollback();
-			} catch (SQLException rollbackError) {
-				e.addSuppressed(rollbackError);
-			}
-			// Print actual error
-			e.printStackTrace();
-			throw e;
-		} finally {
-			// Restore original connection setting
-			con.setAutoCommit(originalAutoCommit);
-		}
+	public int moveTempBillToPermanent(
+	        Connection con, ItemBean beanValue) throws SQLException {
+
+	    CanteenDao dao = new CanteenDao();
+
+	    boolean originalAutoCommit = con.getAutoCommit();
+
+	    try {
+
+	        con.setAutoCommit(false);
+
+	        int billno = dao.moveTempBillToPermanent(con, beanValue);
+
+	        if (billno == 0) {
+	            con.rollback();
+	            return 0;
+	        }
+
+	        con.commit();
+
+	        return billno;
+
+	    } catch (SQLException e) {
+
+	        try {
+	            con.rollback();
+	        } catch (SQLException rollbackError) {
+	            e.addSuppressed(rollbackError);
+	        }
+
+	        throw e;
+
+	    } finally {
+
+	        con.setAutoCommit(originalAutoCommit);
+	    }
 	}
+
+
 
 	public List<ItemBean> getPermaBillEntryDetails(ItemBean bean) {
 		Connection con = null;
@@ -766,5 +797,107 @@ public class CanteenItemTypeService {
 			db.closeConnection(con);
 		}
 	}
+	
+	public InvoiceOpenResult updateInvoiceOpenforOrders(ItemBean bean) {
+	    Connection con = null;
+	    try {
+	        con = db.getconnection();
+
+	        TransactionManager.begin(con);
+
+	        InvoiceOpenResult result =
+	                nDao.updateInvoiceOpenforOrders(con, bean);
+
+	        if (result == InvoiceOpenResult.OPENED) {
+	            TransactionManager.commit(con);
+	            log.info("Invoice opened successfully. cinid: {}", bean.getCinid());
+	        } else {
+	            TransactionManager.rollback(con);
+	            log.warn("Invoice opening skipped. cinid: {}, result: {}",
+	                    bean.getCinid(), result);
+	        }
+
+	        return result;
+
+	    } catch (Exception e) {
+
+	        TransactionManager.rollback(con);
+
+	        log.error("Error opening invoice. cinid: {}", bean.getCinid(), e);
+
+	        return InvoiceOpenResult.ERROR;
+
+	    } finally {
+
+	        try {
+	            TransactionManager.end(con);
+	        } catch (Exception ex) {
+	            log.error("Transaction cleanup failed", ex);
+	        }
+
+	        try {
+	            db.closeConnection(con);
+	        } catch (Exception ex) {
+	            log.error("Database connection cleanup failed", ex);
+	        }
+	    }
+	}
+	
+	public InvoiceOpenResult updateOpenInvoiceCloseforOrders(ItemBean bean) {
+
+	    Connection con = null;
+
+	    try {
+
+	        con = db.getconnection();
+
+	        TransactionManager.begin(con);
+
+	        InvoiceOpenResult result =
+	            nDao.updateOpenInvoiceCloseforOrders(con, bean);
+
+	        if (result == InvoiceOpenResult.CLOSED) {
+
+	            TransactionManager.commit(con);
+
+	            log.info("Invoice closed successfully. cinid: {}",
+	                    bean.getCinid());
+
+	        } else {
+
+	            TransactionManager.rollback(con);
+
+	            log.warn("Invoice closing skipped. cinid: {}, result: {}",
+	                    bean.getCinid(), result);
+	        }
+
+	        return result;
+
+	    } catch (Exception e) {
+
+	        TransactionManager.rollback(con);
+
+	        log.error("Error closing invoice. cinid: {}",
+	                bean.getCinid(), e);
+
+	        return InvoiceOpenResult.ERROR;
+
+	    } finally {
+
+	        try {
+	            TransactionManager.end(con);
+	        } catch (Exception ex) {
+	            log.error("Transaction cleanup failed", ex);
+	        }
+
+	        try {
+	            db.closeConnection(con);
+	        } catch (Exception ex) {
+	            log.error("Database connection cleanup failed", ex);
+	        }
+	    }
+	}
+
+
 
 }

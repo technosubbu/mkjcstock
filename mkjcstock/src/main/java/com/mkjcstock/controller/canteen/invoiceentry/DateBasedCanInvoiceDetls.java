@@ -30,7 +30,7 @@ public class DateBasedCanInvoiceDetls extends HttpServlet {
         try {
         String datevalueis=request.getParameter("newdatevalue");
         String cinid=request.getParameter("ggetcinid");
-        String itemid=request.getParameter("");
+        String invoiceno=request.getParameter("getinvoiceno");
 		ItemBean bbean=new ItemBean();
 		bbean.setDatevalue(datevalueis);
 		bbean.setCinid(cinid);

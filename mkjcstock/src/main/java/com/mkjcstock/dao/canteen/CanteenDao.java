@@ -1,5 +1,6 @@
 package com.mkjcstock.dao.canteen;
 
+import java.math.BigDecimal;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -7,6 +8,9 @@ import java.sql.SQLException;
 import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
+import java.util.TreeMap;
+
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import com.mkjcstock.bean.canteen.ItemBean;
@@ -241,12 +245,12 @@ public class CanteenDao extends BaseDAO {
 	    }
 	}
 	
-	public List<ItemBean> getCanteenItemInvoiceDetails(Connection con) throws SQLException {
+	/*public List<ItemBean> getCanteenItemInvoiceDetails(Connection con) throws SQLException {
 		PreparedStatement ps = null;
 		ResultSet rs = null;
 		List<ItemBean> list = new ArrayList<>();
 		String sql = "select ci.cinid,c.itemid,ci.invoiceno,ci.datevalue, c.itemname,ci.totqty,ci.unit, ci.unitgstprice,ci.totgstprice,"
-				+ "ci.saleprice,ci.totalsaleprice from canteeninvoiceentry as ci "
+				+ "ci.saleprice,ci.totalsaleprice,ci.status from canteeninvoiceentry as ci "
 				+ "inner join canteenitemtype as c on c.itemid=ci.itemid";
 		try {
 			log.info("CanteenDao : Getting Canteen Item Invoice");
@@ -265,6 +269,7 @@ public class CanteenDao extends BaseDAO {
 				bean.setTotalsaleprice(rs.getString("ci.totalsaleprice"));
 				bean.setItemquantity(rs.getString("ci.totqty"));
 				bean.setCinid(rs.getString("ci.cinid"));
+				bean.setStatus(rs.getString("ci.status"));
 				list.add(bean);
 			}
 			log.info("CanteenDao : Invoice Canteen Item retrieved. count={}", list.size());
@@ -273,6 +278,166 @@ public class CanteenDao extends BaseDAO {
 			close(ps);
 		}
 		return list;
+	}*/
+	
+	public List<ItemBean> getUniqueCanteenItemInvoiceDetails(Connection con, ItemBean bb) {
+		System.out.println("get the status value "+bb.getStatus());
+	    PreparedStatement ps = null;
+	    ResultSet rs = null;
+	    List<ItemBean> list = new ArrayList<>();
+	    StringBuilder sqlBuilder = new StringBuilder(
+	            "SELECT ci.cinid, c.itemid, ci.invoiceno, ci.datevalue, c.itemname, "
+	            + "ci.totqty, ci.unit, ci.unitgstprice, ci.totgstprice, "
+	            + "ci.saleprice, ci.totalsaleprice, ci.status "
+	            + "FROM canteeninvoiceentry AS ci "
+	            + "INNER JOIN canteenitemtype AS c ON c.itemid = ci.itemid "
+	            + "WHERE ci.status = 'active' "
+	            + "AND ci.cinid = ( "
+	            + "SELECT MIN(ci2.cinid) "
+	            + "FROM canteeninvoiceentry ci2 "
+	            + "WHERE ci2.invoiceno = ci.invoiceno "
+	            + "AND ci2.status = 'active' "
+	            + ")");
+
+	    List<String> conditions = new ArrayList<>();
+	    List<Object> parameters = new ArrayList<>();
+	    if (bb != null) {
+	        if (bb.getDatevalue() != null && !bb.getDatevalue().trim().isEmpty()) {
+	            conditions.add("ci.datevalue = ?");
+	            parameters.add(bb.getDatevalue());
+	        }
+	        if (bb.getCinid() != null && !bb.getCinid().trim().isEmpty()) {
+	            conditions.add("ci.cinid = ?");
+	            parameters.add(bb.getCinid());
+	        }
+	        if (bb.getItemid() != null && !bb.getItemid().trim().isEmpty()) {
+	            conditions.add("c.itemid = ?");
+	            parameters.add(bb.getItemid());
+	        }
+	        if (bb.getInvoiceno() != null && !bb.getInvoiceno().trim().isEmpty()) {
+	            conditions.add("ci.invoiceno = ?");
+	            parameters.add(bb.getInvoiceno());
+	        }
+	        if (bb.getItemquantity() != null && !bb.getItemquantity().trim().isEmpty()) {
+	            conditions.add("ci.totqty >= ?");
+	            parameters.add(bb.getItemquantity());
+	        }
+	        if (bb.getStatus() != null && !bb.getStatus().trim().isEmpty()) {
+	            conditions.add("ci.status = ?");
+	            parameters.add(bb.getStatus());
+	        }
+	    }
+	    if (!conditions.isEmpty()) {
+	        sqlBuilder.append(" WHERE ");
+	        sqlBuilder.append(String.join(" AND ", conditions));
+	    }
+	    try {
+	        log.info("CanteenDao : Getting Canteen Item Invoice");
+	        ps = con.prepareStatement(sqlBuilder.toString());
+	        for (int i = 0; i < parameters.size(); i++) {
+	            ps.setObject(i + 1, parameters.get(i));
+	        }
+	        rs = ps.executeQuery();
+	        while (rs.next()) {
+	            ItemBean bean = new ItemBean();
+	            bean.setItemid(rs.getString("c.itemid"));
+	            bean.setItemname(rs.getString("c.itemname"));
+	            bean.setDatevalue(rs.getString("ci.datevalue"));
+	            bean.setInvoiceno(rs.getString("ci.invoiceno"));
+	            bean.setUnittype(rs.getString("ci.unit"));
+	            bean.setTotgstunitprice(rs.getString("ci.unitgstprice"));
+	            bean.setTotgstpurchaseprice(rs.getString("ci.totgstprice"));
+	            bean.setSaleprice(rs.getString("ci.saleprice"));
+	            bean.setTotalsaleprice(rs.getString("ci.totalsaleprice"));
+	            bean.setItemquantity(rs.getString("ci.totqty"));
+	            bean.setCinid(rs.getString("ci.cinid"));
+	            bean.setStatus(rs.getString("ci.status"));
+	            list.add(bean);
+	        }
+	        log.info("CanteenDao : Invoice Canteen Item retrieved. count={}", list.size());
+	    } catch (SQLException e) {
+	        log.error("Error retrieving Canteen Item Invoice details", e);
+	    } finally {
+	        close(rs);
+	        close(ps);
+	    }
+	    return list;
+	}
+	
+	public List<ItemBean> getCanteenItemInvoiceDetails(Connection con, ItemBean bb) {
+		System.out.println("get the status value "+bb.getStatus());
+	    PreparedStatement ps = null;
+	    ResultSet rs = null;
+	    List<ItemBean> list = new ArrayList<>();
+	    StringBuilder sqlBuilder = new StringBuilder(
+	            "select ci.cinid, c.itemid, ci.invoiceno, ci.datevalue, c.itemname, "
+	            + "ci.totqty, ci.unit, ci.unitgstprice, ci.totgstprice, "
+	            + "ci.saleprice, ci.totalsaleprice, ci.status "
+	            + "from canteeninvoiceentry as ci "
+	            + "inner join canteenitemtype as c on c.itemid=ci.itemid");
+	    List<String> conditions = new ArrayList<>();
+	    List<Object> parameters = new ArrayList<>();
+	    if (bb != null) {
+	        if (bb.getDatevalue() != null && !bb.getDatevalue().trim().isEmpty()) {
+	            conditions.add("ci.datevalue = ?");
+	            parameters.add(bb.getDatevalue());
+	        }
+	        if (bb.getCinid() != null && !bb.getCinid().trim().isEmpty()) {
+	            conditions.add("ci.cinid = ?");
+	            parameters.add(bb.getCinid());
+	        }
+	        if (bb.getItemid() != null && !bb.getItemid().trim().isEmpty()) {
+	            conditions.add("c.itemid = ?");
+	            parameters.add(bb.getItemid());
+	        }
+	        if (bb.getInvoiceno() != null && !bb.getInvoiceno().trim().isEmpty()) {
+	            conditions.add("ci.invoiceno = ?");
+	            parameters.add(bb.getInvoiceno());
+	        }
+	        if (bb.getItemquantity() != null && !bb.getItemquantity().trim().isEmpty()) {
+	            conditions.add("ci.totqty >= ?");
+	            parameters.add(bb.getItemquantity());
+	        }
+	        if (bb.getStatus() != null && !bb.getStatus().trim().isEmpty()) {
+	            conditions.add("ci.status = ?");
+	            parameters.add(bb.getStatus());
+	        }
+	    }
+	    if (!conditions.isEmpty()) {
+	        sqlBuilder.append(" WHERE ");
+	        sqlBuilder.append(String.join(" AND ", conditions));
+	    }
+	    try {
+	        log.info("CanteenDao : Getting Canteen Item Invoice");
+	        ps = con.prepareStatement(sqlBuilder.toString());
+	        for (int i = 0; i < parameters.size(); i++) {
+	            ps.setObject(i + 1, parameters.get(i));
+	        }
+	        rs = ps.executeQuery();
+	        while (rs.next()) {
+	            ItemBean bean = new ItemBean();
+	            bean.setItemid(rs.getString("c.itemid"));
+	            bean.setItemname(rs.getString("c.itemname"));
+	            bean.setDatevalue(rs.getString("ci.datevalue"));
+	            bean.setInvoiceno(rs.getString("ci.invoiceno"));
+	            bean.setUnittype(rs.getString("ci.unit"));
+	            bean.setTotgstunitprice(rs.getString("ci.unitgstprice"));
+	            bean.setTotgstpurchaseprice(rs.getString("ci.totgstprice"));
+	            bean.setSaleprice(rs.getString("ci.saleprice"));
+	            bean.setTotalsaleprice(rs.getString("ci.totalsaleprice"));
+	            bean.setItemquantity(rs.getString("ci.totqty"));
+	            bean.setCinid(rs.getString("ci.cinid"));
+	            bean.setStatus(rs.getString("ci.status"));
+	            list.add(bean);
+	        }
+	        log.info("CanteenDao : Invoice Canteen Item retrieved. count={}", list.size());
+	    } catch (SQLException e) {
+	        log.error("Error retrieving Canteen Item Invoice details", e);
+	    } finally {
+	        close(rs);
+	        close(ps);
+	    }
+	    return list;
 	}
 	
 	public boolean deleteCanteenInvoiceEntry(Connection con, ItemBean sb) {
@@ -338,15 +503,16 @@ public class CanteenDao extends BaseDAO {
 		return list;
 	}
 	
-	public List<ItemBean> getDateBasedInvoiceDetails(Connection con, ItemBean bb) {
+	public List<ItemBean> getDateBasedInvoiceDetails(Connection con, ItemBean bb){
 		PreparedStatement ps = null;
 		ResultSet rs = null;
 		List<ItemBean> list = new ArrayList<>();
 		StringBuilder sqlBuilder = new StringBuilder(
-				"select ci.cinid,ci.datevalue,ci.invoiceno,c.itemid, c.itemname, ci.unit, ci.totqty,ci.remitem,ci.gstrate,"
+				"select ci.cinid,ci.datevalue,ci.invoiceno,v.businessname,c.itemid, c.itemname, ci.unit, ci.totqty,ci.remitem,ci.gstrate,"
 				+ "ci.purchaseprice,ci.totalamount,ci.unitgstprice,ci.totgstprice,ci.saleprice,ci.totalsaleprice,ci.username,"
 				+ "ci.status,ci.createdat from canteeninvoiceentry as ci "
-				+ "inner join canteenitemtype as c on c.itemid=ci.itemid");
+				+ "inner join canteenitemtype as c on c.itemid=ci.itemid "
+				+ "inner join vendorprofile as v on v.vdrid=ci.vdrid");
 		List<String> conditions = new ArrayList<>();
 		List<Object> parameters = new ArrayList<>();
 		if (bb != null) {
@@ -365,6 +531,10 @@ public class CanteenDao extends BaseDAO {
 			if (bb.getItemquantity() != null && !bb.getItemquantity().trim().isEmpty()) {
 				conditions.add("ci.totqty >= ?");
 				parameters.add(bb.getItemquantity());
+			}
+			if (bb.getStatus() != null && !bb.getStatus().trim().isEmpty()) {
+				conditions.add("ci.status = ?");
+				parameters.add(bb.getStatus());
 			}
 		}
 		if (!conditions.isEmpty()) {
@@ -396,7 +566,8 @@ public class CanteenDao extends BaseDAO {
 				bean.setUsername(rs.getString("ci.username"));
 				bean.setStatus(rs.getString("ci.status"));
 				bean.setCreatedat(rs.getString("ci.createdat"));
-				bean.setCinid(rs.getString("ci.cinid"));		
+				bean.setCinid(rs.getString("ci.cinid"));	
+				bean.setVendorname(rs.getString("v.businessname"));
 				list.add(bean);
 			}
 		} catch (SQLException e) {
@@ -484,7 +655,7 @@ public class CanteenDao extends BaseDAO {
 	
 	public ItemBean createInvoiceBillingDetails(Connection con,ItemBean bean) throws SQLException {
 	    String sql = "insert into canteentempbillentry(datevalue,itemid,totqty,"
-	    		+ "totalprice,status,createdat,username) values (?,?,?,?,?,now(),?)";
+	    		+ "totalprice,status,createdat,username,cinid) values (?,?,?,?,?,now(),?,?)";
 	    try (PreparedStatement ps = con.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
 	        log.info("Insert Canteen Item Type started");
 	        ps.setString(1, bean.getDatevalue());
@@ -493,6 +664,7 @@ public class CanteenDao extends BaseDAO {
 	        ps.setString(4, bean.getTotalamount());
 	        ps.setString(5, bean.getStatus());
 	        ps.setString(6, bean.getUsername());
+	        ps.setString(7, bean.getCinid());
 	        int rows = ps.executeUpdate();
 	        if (rows <= 0) {
 	            return null;
@@ -548,154 +720,268 @@ public class CanteenDao extends BaseDAO {
 
 	    String username = beanvalue.getUsername();
 
-	    boolean oldAutoCommit = con.getAutoCommit();
+	    // TreeMap automatically sorts cinid in ascending order.
+	    Map<Integer, BigDecimal> stockMap = new TreeMap<>();
 
-	    try {
-	        con.setAutoCommit(false);
+	    int count = 0;
 
-	        // 1. Check temporary records
-	        int count = 0;
+	    // =====================================================
+	    // 1. LOCK CURRENT USER'S TEMPORARY CART RECORDS
+	    // =====================================================
 
-	        String countQuery =
-	            "SELECT COUNT(*) FROM canteentempbillentry WHERE username = ?";
+	    String lockCartQuery =
+	        "SELECT tbeid FROM canteentempbillentry " +
+	        "WHERE username = ? ORDER BY tbeid FOR UPDATE";
 
-	        try (PreparedStatement ps = con.prepareStatement(countQuery)) {
+	    try (PreparedStatement ps = con.prepareStatement(lockCartQuery)) {
 
-	            ps.setString(1, username);
+	        ps.setString(1, username);
+
+	        try (ResultSet rs = ps.executeQuery()) {
+
+	            while (rs.next()) {
+	                count++;
+	            }
+	        }
+	    }
+
+	    if (count == 0) {
+	        return 0;
+	    }
+
+	    // =====================================================
+	    // 2. READ TEMPORARY QUANTITIES GROUPED BY CINID
+	    // =====================================================
+
+	    String quantityQuery =
+	        "SELECT cinid, SUM(totqty) AS requiredqty " +
+	        "FROM canteentempbillentry " +
+	        "WHERE username = ? " +
+	        "GROUP BY cinid ORDER BY cinid";
+
+	    try (PreparedStatement ps = con.prepareStatement(quantityQuery)) {
+
+	        ps.setString(1, username);
+
+	        try (ResultSet rs = ps.executeQuery()) {
+
+	            while (rs.next()) {
+
+	                int cinid = rs.getInt("cinid");
+
+	                if (rs.wasNull()) {
+	                    throw new SQLException(
+	                        "Invalid CIN ID found in temporary cart."
+	                    );
+	                }
+
+	                BigDecimal requiredQty =
+	                    rs.getBigDecimal("requiredqty");
+
+	                if (requiredQty == null ||
+	                    requiredQty.compareTo(BigDecimal.ZERO) <= 0) {
+
+	                    throw new SQLException(
+	                        "Invalid quantity for CIN ID: " + cinid
+	                    );
+	                }
+
+	                stockMap.put(cinid, requiredQty);
+	            }
+	        }
+	    }
+
+	    // =====================================================
+	    // 3. LOCK ALL CORRESPONDING INVOICE STOCK RECORDS
+	    // =====================================================
+
+	    String stockLockQuery =
+	        "SELECT CAST(remitem AS DECIMAL(19,2)) AS availableqty " +
+	        "FROM canteeninvoiceentry " +
+	        "WHERE cinid = ? FOR UPDATE";
+
+	    // =====================================================
+	    // 4. VALIDATE COMPLETE STOCK AVAILABILITY
+	    // =====================================================
+
+	    try (PreparedStatement ps =
+	            con.prepareStatement(stockLockQuery)) {
+
+	        for (Map.Entry<Integer, BigDecimal> entry :
+	                stockMap.entrySet()) {
+
+	            int cinid = entry.getKey();
+
+	            BigDecimal requiredQty = entry.getValue();
+
+	            ps.setInt(1, cinid);
 
 	            try (ResultSet rs = ps.executeQuery()) {
-	                if (rs.next()) {
-	                    count = rs.getInt(1);
+
+	                if (!rs.next()) {
+	                    throw new SQLException(
+	                        "Invoice not found. CIN ID: " + cinid
+	                    );
+	                }
+
+	                BigDecimal availableQty =
+	                    rs.getBigDecimal("availableqty");
+
+	                if (availableQty == null ||
+	                    availableQty.compareTo(requiredQty) < 0) {
+
+	                    throw new SQLException(
+	                        "Insufficient stock for CIN ID: " + cinid +
+	                        ". Available: " + availableQty +
+	                        ", Required: " + requiredQty
+	                    );
 	                }
 	            }
 	        }
+	    }
 
-	        if (count == 0) {
-	            con.rollback();
-	            return 0;
-	        }
+	    // =====================================================
+	    // 5. DEDUCT STOCK INVOICE-WISE
+	    // =====================================================
 
-	        // 2. Generate next bill number
-	        int billno = 1;
+	    String updateStockQuery =
+	        "UPDATE canteeninvoiceentry " +
+	        "SET remitem = CAST(remitem AS DECIMAL(19,2)) - ? " +
+	        "WHERE cinid = ? " +
+	        "AND CAST(remitem AS DECIMAL(19,2)) >= ?";
 
-	        String billQuery =
-	            "SELECT COALESCE(MAX(billno),0)+1 AS billno " +
-	            "FROM canteenpermabillentry FOR UPDATE";
+	    try (PreparedStatement ps =
+	            con.prepareStatement(updateStockQuery)) {
 
-	        try (PreparedStatement ps = con.prepareStatement(billQuery);
-	             ResultSet rs = ps.executeQuery()) {
+	        for (Map.Entry<Integer, BigDecimal> entry :
+	                stockMap.entrySet()) {
 
-	            if (rs.next()) {
-	                billno = rs.getInt("billno");
+	            int cinid = entry.getKey();
+
+	            BigDecimal requiredQty = entry.getValue();
+
+	            ps.setBigDecimal(1, requiredQty);
+	            ps.setInt(2, cinid);
+	            ps.setBigDecimal(3, requiredQty);
+
+	            int updated = ps.executeUpdate();
+
+	            if (updated != 1) {
+	                throw new SQLException(
+	                    "Stock deduction failed for CIN ID: " + cinid
+	                );
 	            }
 	        }
+	    }
 
-	        // 3. Reduce remitem based on itemid
-	        String updateQuery =
-	            "UPDATE canteeninvoiceentry p " +
-	            "JOIN ( " +
-	            "   SELECT itemid, SUM(totalprice / totqty) AS qty " +
-	            "   FROM canteentempbillentry " +
-	            "   WHERE username = ? " +
-	            "   AND totqty > 0 " +
-	            "   GROUP BY itemid " +
-	            ") t ON p.itemid = t.itemid " +
-	            "SET p.remitem = CAST(p.remitem AS DECIMAL(10,2)) - t.qty " +
-	            "WHERE CAST(p.remitem AS DECIMAL(10,2)) >= t.qty";
+	    // =====================================================
+	    // 6. GENERATE BILL NUMBER
+	    // =====================================================
 
-	        int updated;
+	    // Uses a dedicated sequence row to avoid duplicate
+	    // bill numbers during simultaneous user transactions.
 
-	        try (PreparedStatement ps = con.prepareStatement(updateQuery)) {
+	    String sequenceUpdate =
+	        "UPDATE canteenbillsequence " +
+	        "SET lastbillno = lastbillno + 1 " +
+	        "WHERE sequenceid = 1";
 
-	            ps.setString(1, username);
+	    try (PreparedStatement ps =
+	            con.prepareStatement(sequenceUpdate)) {
 
-	            updated = ps.executeUpdate();
-	        }
+	        int updated = ps.executeUpdate();
 
-	        // 4. Check matching invoice items
-	        String itemCountQuery =
-	            "SELECT COUNT(DISTINCT itemid) " +
-	            "FROM canteentempbillentry WHERE username = ?";
-
-	        int distinctItems = 0;
-
-	        try (PreparedStatement ps = con.prepareStatement(itemCountQuery)) {
-
-	            ps.setString(1, username);
-
-	            try (ResultSet rs = ps.executeQuery()) {
-	                if (rs.next()) {
-	                    distinctItems = rs.getInt(1);
-	                }
-	            }
-	        }
-
-	        if (updated != distinctItems) {
+	        if (updated != 1) {
 	            throw new SQLException(
-	                "Insufficient stock or matching invoice item not found."
+	                "Bill number generation failed."
 	            );
 	        }
-
-	        // 5. Insert temporary records into permanent table
-	        String insertQuery =
-	            "INSERT INTO canteenpermabillentry " +
-	            "(billno,datevalue,itemid,totqty,totalprice,status,username,createdat) " +
-	            "SELECT ?,datevalue,itemid,totqty,totalprice,status,username,createdat " +
-	            "FROM canteentempbillentry WHERE username = ?";
-
-	        int inserted;
-
-	        try (PreparedStatement ps = con.prepareStatement(insertQuery)) {
-
-	            ps.setInt(1, billno);
-	            ps.setString(2, username);
-
-	            inserted = ps.executeUpdate();
-	        }
-
-	        if (inserted != count) {
-	            throw new SQLException("Permanent bill insertion failed.");
-	        }
-
-	        // 6. Delete temporary records for this username
-	        String deleteQuery =
-	            "DELETE FROM canteentempbillentry WHERE username = ?";
-
-	        int deleted;
-
-	        try (PreparedStatement ps = con.prepareStatement(deleteQuery)) {
-
-	            ps.setString(1, username);
-
-	            deleted = ps.executeUpdate();
-	        }
-
-	        if (deleted != count) {
-	            throw new SQLException("Temporary bill deletion failed.");
-	        }
-
-	        // 7. Commit transaction
-	        con.commit();
-
-	        return billno;
-
-	    } catch (Exception e) {
-
-	        con.rollback();
-
-	        e.printStackTrace();
-
-	        if (e instanceof SQLException) {
-	            throw (SQLException) e;
-	        }
-
-	        throw new SQLException(e);
-
-	    } finally {
-
-	        con.setAutoCommit(oldAutoCommit);
 	    }
+
+	    int billno = 0;
+
+	    String sequenceSelect =
+	        "SELECT lastbillno FROM canteenbillsequence " +
+	        "WHERE sequenceid = 1";
+
+	    try (PreparedStatement ps =
+	            con.prepareStatement(sequenceSelect);
+	         ResultSet rs = ps.executeQuery()) {
+
+	        if (rs.next()) {
+	            billno = rs.getInt("lastbillno");
+	        } else {
+	            throw new SQLException(
+	                "Bill number sequence not found."
+	            );
+	        }
+	    }
+
+	    // =====================================================
+	    // 7. INSERT TEMPORARY RECORDS INTO PERMANENT TABLE
+	    // =====================================================
+
+	    String insertQuery =
+	        "INSERT INTO canteenpermabillentry " +
+	        "(billno, cinid, datevalue, itemid, totqty, " +
+	        "totalprice, status, username, createdat) " +
+
+	        "SELECT ?, cinid, datevalue, itemid, totqty, " +
+	        "totalprice, status, username, createdat " +
+
+	        "FROM canteentempbillentry " +
+	        "WHERE username = ?";
+
+	    int inserted;
+
+	    try (PreparedStatement ps =
+	            con.prepareStatement(insertQuery)) {
+
+	        ps.setInt(1, billno);
+	        ps.setString(2, username);
+
+	        inserted = ps.executeUpdate();
+	    }
+
+	    if (inserted != count) {
+	        throw new SQLException(
+	            "Permanent bill insertion failed."
+	        );
+	    }
+
+	    // =====================================================
+	    // 8. DELETE CURRENT USER'S TEMPORARY CART
+	    // =====================================================
+
+	    String deleteQuery =
+	        "DELETE FROM canteentempbillentry " +
+	        "WHERE username = ?";
+
+	    int deleted;
+
+	    try (PreparedStatement ps =
+	            con.prepareStatement(deleteQuery)) {
+
+	        ps.setString(1, username);
+
+	        deleted = ps.executeUpdate();
+	    }
+
+	    if (deleted != count) {
+	        throw new SQLException(
+	            "Temporary cart deletion failed."
+	        );
+	    }
+
+	    // =====================================================
+	    // 9. RETURN BILL NUMBER
+	    // SERVICE LAYER WILL COMMIT THE TRANSACTION
+	    // =====================================================
+
+	    return billno;
 	}
+
+
 		 
 	 public List<ItemBean> getPermaBillEntryDetails(Connection con, ItemBean bb) {
 		    PreparedStatement ps = null;
@@ -990,62 +1276,43 @@ public class CanteenDao extends BaseDAO {
 		    );
 		    List<String> conditions = new ArrayList<>();
 		    List<Object> parameters = new ArrayList<>();
-
 		    if (bb != null) {
-
 		        if (bb.getDatevalue() != null &&
 		            !bb.getDatevalue().trim().isEmpty()) {
-
 		            conditions.add("datevalue = ?");
 		            parameters.add(bb.getDatevalue());
 		        }
-
 		        if (bb.getItemid() != null &&
 		            !bb.getItemid().trim().isEmpty()) {
-
 		            conditions.add("itemid = ?");
 		            parameters.add(bb.getItemid());
 		        }
-
 		        if (bb.getStatus() != null &&
 		            !bb.getStatus().trim().isEmpty()) {
-
 		            conditions.add("status = ?");
 		            parameters.add(bb.getStatus());
 		        }
-
 		        if (bb.getBillno() != null &&
 		            !bb.getBillno().trim().isEmpty()) {
-
 		            conditions.add("billno = ?");
 		            parameters.add(bb.getBillno());
 		        }
 		    }
-
 		    if (!conditions.isEmpty()) {
 		        sqlBuilder.append(" WHERE ");
 		        sqlBuilder.append(String.join(" AND ", conditions));
 		    }
-
 		    // Include username in GROUP BY
 		    sqlBuilder.append(" GROUP BY billno, datevalue, username ");
-
 		    sqlBuilder.append(" ORDER BY datevalue DESC, billno DESC");
-
 		    try {
-
 		        ps = con.prepareStatement(sqlBuilder.toString());
-
 		        for (int i = 0; i < parameters.size(); i++) {
 		            ps.setObject(i + 1, parameters.get(i));
 		        }
-
 		        rs = ps.executeQuery();
-
 		        while (rs.next()) {
-
 		            ItemBean bean = new ItemBean();
-
 		            bean.setBillno(rs.getString("billno"));
 		            bean.setDatevalue(rs.getString("datevalue"));
 		            bean.setItemquantity(rs.getString("itemcount"));
@@ -1053,22 +1320,98 @@ public class CanteenDao extends BaseDAO {
 		            bean.setStatus(rs.getString("status"));
 		            bean.setCreatedat(rs.getString("createdat"));
 		            bean.setUsername(rs.getString("username"));
-
 		            list.add(bean);
 		        }
-
 		    } catch (SQLException e) {
-
 		        log.error("Error retrieving Canteen Permanent Bill details", e);
-
 		    } finally {
-
 		        close(rs);
 		        close(ps);
 		    }
-
 		    return list;
 		}
 
+	 public InvoiceOpenResult updateInvoiceOpenforOrders(Connection con, ItemBean bean) throws SQLException {
+		    String selectSql = "SELECT status FROM canteeninvoiceentry WHERE cinid = ? FOR UPDATE";
+		    try (PreparedStatement ps = con.prepareStatement(selectSql)) {
+		        ps.setString(1, bean.getCinid());
+		        try (ResultSet rs = ps.executeQuery()) {
+		            if (!rs.next()) {
+		                return InvoiceOpenResult.NOT_FOUND;
+		            }
+		            String currentStatus = rs.getString("status");
+		            if ("opened".equalsIgnoreCase(currentStatus)) {
+		                return InvoiceOpenResult.ALREADY_OPENED;
+		            }
+		            if ("closed".equalsIgnoreCase(currentStatus)) {
+		                return InvoiceOpenResult.CLOSED;
+		            }
+		            if (!"active".equalsIgnoreCase(currentStatus)) {
+		                return InvoiceOpenResult.INVALID_STATUS;
+		            }
+		        }
+		    }
+		    String updateSql =
+		            "UPDATE canteeninvoiceentry SET status = ? WHERE cinid = ?";
+		    try (PreparedStatement ps = con.prepareStatement(updateSql)) {
+		        ps.setString(1, "opened");
+		        ps.setString(2, bean.getCinid());
+		        int rows = ps.executeUpdate();
+		        return rows > 0
+		                ? InvoiceOpenResult.OPENED
+		                : InvoiceOpenResult.NOT_FOUND;
+		    }
+		}
 	 
-	}
+	 public InvoiceOpenResult updateOpenInvoiceCloseforOrders(
+		        Connection con, ItemBean bean) throws SQLException {
+
+		    String selectSql =
+		        "SELECT status FROM canteeninvoiceentry " +
+		        "WHERE cinid = ? FOR UPDATE";
+
+		    try (PreparedStatement ps = con.prepareStatement(selectSql)) {
+
+		        ps.setString(1, bean.getCinid());
+
+		        try (ResultSet rs = ps.executeQuery()) {
+
+		            if (!rs.next()) {
+		                return InvoiceOpenResult.NOT_FOUND;
+		            }
+
+		            String currentStatus = rs.getString("status");
+
+		            // Already closed
+		            if ("closed".equalsIgnoreCase(currentStatus)) {
+		                return InvoiceOpenResult.ALREADY_CLOSED;
+		            }
+
+		            // Only opened invoices can be closed
+		            if (!"opened".equalsIgnoreCase(currentStatus)) {
+		                return InvoiceOpenResult.INVALID_STATUS;
+		            }
+		        }
+		    }
+
+		    // Update opened to closed
+		    String updateSql =
+		        "UPDATE canteeninvoiceentry " +
+		        "SET status = ? WHERE cinid = ? AND status = ?";
+
+		    try (PreparedStatement ps = con.prepareStatement(updateSql)) {
+
+		        ps.setString(1, "closed");
+		        ps.setString(2, bean.getCinid());
+		        ps.setString(3, "opened");
+
+		        int rows = ps.executeUpdate();
+
+		        return rows > 0
+		            ? InvoiceOpenResult.CLOSED
+		            : InvoiceOpenResult.ALREADY_CLOSED;
+		    }
+		}
+
+
+	 }

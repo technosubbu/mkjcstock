@@ -262,7 +262,6 @@ table {
 						<div class="card">
 							<div class="card-body">
 								<div class="row g-3 align-items-end">
-
 									<!-- Date -->
 									<div class="col-12 col-md-4 col-lg-3">
 										<label for="vdrinvoicelist">Invoice List</label> <select
@@ -273,15 +272,14 @@ table {
 											<%
 											CanteenItemTypeService vdrService = new CanteenItemTypeService();
 												ItemBean vBean = new ItemBean();
-											List<ItemBean> vdrBean = vdrService.getCanteenItemInvoiceDetails();
+											List<ItemBean> vdrBean = vdrService.getUniqueCanteenItemInvoiceDetails(vBean);
 											Iterator<ItemBean> vdrItrBean = vdrBean.listIterator();
 											while (vdrItrBean.hasNext()) {
 												ItemBean sbd = new ItemBean();
 												sbd = (ItemBean) vdrItrBean.next();
 											%>
-											
 											<option value="<%=sbd.getCinid()%>">
-											<%=sbd.getDatevalue()%> --> <%=sbd.getInvoiceno()%>
+											<%=sbd.getDatevalue()%> -->(<%=sbd.getInvoiceno()%>)
 											</option>
 											<%
 											}
@@ -294,7 +292,7 @@ table {
 									<div class="col-12 col-md-4 col-lg-3">
 										<div class="form-group mb-0">
 											<button type="button" class="btn btn-info w-100"
-												onclick="setthecinid()">Fix the Invoice</button>
+												onclick="setthecinid()">Set the date</button>
 										</div>
 									</div>
 
@@ -319,14 +317,14 @@ table {
 										class="display" style="width: 100%">
 										<thead>
 											<tr>
-												<th>SI.NO.</th>
+												<th width="8%">SI.NO.</th>
 												<th width="15%">Item Name</th>
 												<th width="9%">Date Value</th>
 												<th width="9%">Invoice</th>
 												<th width="5%">Quantity</th>
 												<th width="20%">Purchase Price (Unit / Total)</th>
 												<th width="20%">Sale Price (Unit / Total)</th>
-												<th width="6%">ACTION</th>
+												<th width="10%">Status</th>
 											</tr>
 										</thead>
 										<tbody id="tbodyid">
@@ -334,14 +332,13 @@ table {
 											<%
 											int count = 0;
 											%>
-											<%
-											CanteenItemTypeService service = new CanteenItemTypeService();
-											List<ItemBean> l = service.getCanteenItemInvoiceDetails();
+											<%CanteenItemTypeService service = new CanteenItemTypeService();
+											ItemBean newBeanvalue=new ItemBean();
+											List<ItemBean> l = service.getCanteenItemInvoiceDetails(newBeanvalue);
 											Iterator<ItemBean> itr = l.listIterator();
 											while (itr.hasNext()) {
 												if (count % 2 == 0) {
-													ItemBean sbean = (ItemBean) itr.next();
-											%>
+													ItemBean sbean = (ItemBean) itr.next();%>
 											<tr>
 												<td><%=x%>.<%x++;%></td>
 												<td><%=sbean.getItemname()%></td>
@@ -350,16 +347,9 @@ table {
 												<td><%=sbean.getItemquantity()%>(<%=sbean.getUnittype()%>)</td>
 												<td>Rs. <%=sbean.getTotgstunitprice()%> / Rs.<%=sbean.getTotgstpurchaseprice()%></td>
 												<td>Rs. <%=sbean.getSaleprice()%> / Rs.<%=sbean.getTotalsaleprice()%></td>
-												<td><button class="btn btn-warning"
-														id="<%=sbean.getCinid()%>"
-														onclick="delpurchaseitemtype(this.id)">
-														<i class="fas fa-times"></i> delete
-													</button></td>
+												<td><h6><span><%=sbean.getStatus()%></span></h6></td>
 											</tr>
-											<%
-											}
-											count++;
-											%>
+											<% 	} 		count++; %>
 											<%
 											}
 											%>
@@ -376,6 +366,10 @@ table {
 										x = 1;
 										%>
 									</table>
+								</div>
+								<div class="card-footer justify-content-between">
+									<input type="submit" class="btn btn-success ml-8"
+									 value="Add for Order" onclick="openforcustorders()">
 								</div>
 							</div>
 						</div>

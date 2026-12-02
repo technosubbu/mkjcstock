@@ -313,13 +313,16 @@ table {
 												<option value="">Select Any One</option>
 												<% CanteenItemTypeService depService = new CanteenItemTypeService();
 												ItemBean dBean = new ItemBean();
-												List<ItemBean> dListBean = depService.getCanteenItemTypes();
+													String billstatus="opened";
+													dBean.setStatus(billstatus);
+												List<ItemBean> dListBean = depService.getDateBasedInvoiceDetails(dBean);
 												Iterator<ItemBean> dItrBean = dListBean.listIterator();
 												while (dItrBean.hasNext()) {
 													ItemBean sbd = new ItemBean();
 													sbd = (ItemBean) dItrBean.next();%>
-												<option value="<%=sbd.getItemid()%>">
-													<%=sbd.getItemid()%> --
+												<option value="<%=sbd.getItemcode()%>"
+												data-cinid="<%=sbd.getCinid()%>">
+													<%=sbd.getItemcode()%> --
 													<%=sbd.getItemname()%>
 												</option>
 												<%
@@ -390,47 +393,37 @@ table {
 									</tr>
 								</thead>
 									<tbody id="tbodyid">
-					<%!int x = 1;%>
-					<%int count = 0; 	%>
-					<%CanteenItemTypeService service = new CanteenItemTypeService();
-					ItemBean bean=new ItemBean();
-					bean.setUsername(user);
-					List<ItemBean> l = service.getTempBillEntryDetails(bean);
-					Iterator<ItemBean> itr = l.listIterator();
-					while (itr.hasNext()) {
-						if (count % 2 == 0) {
-							ItemBean sbean = (ItemBean) itr.next();	%>
+					<%!int x1 = 1;%>
+					<%int count1 = 0; 	%>
+					<%CanteenItemTypeService service1 = new CanteenItemTypeService();
+					ItemBean bean1=new ItemBean();
+					bean1.setUsername(user);
+					List<ItemBean> l1 = service1.getTempBillEntryDetails(bean1);
+					Iterator<ItemBean> itr1 = l1.listIterator();
+					while (itr1.hasNext()) {
+						if (count1 % 2 == 0) {
+							ItemBean sbean1 = (ItemBean) itr1.next();	%>
 					<tr>
-						<td><%=x%>.<%x++;%></td>
-						<td><%=sbean.getItemname()%></td>
-						<td><%=sbean.getItemquantity()%></td>
-						<td><%=sbean.getTotalsaleprice() %></td>
+						<td><%=x1%>.<%x1++;%></td>
+						<td><%=sbean1.getItemname()%></td>
+						<td><%=sbean1.getItemquantity()%></td>
+						<td><%=sbean1.getTotalsaleprice() %></td>
 						<td>
-						<button class="btn btn-warning" id="<%=sbean.getTbeid()%>"
+						<button class="btn btn-warning" id="<%=sbean1.getTbeid()%>"
 								onclick="delcanteeninvoiceitemtype(this.id)">
 								<i class="fas fa-times"></i> delete
 						</button>
 						</td>
 					</tr>
-					<%
-					}
-					count++;
-					%>
-					<%
-					}
-					%>
-					<%
-					if (count == 0) {
-					%>
+					<% }	count1++;		%>
+					<% 		}				%>
+					<%	if (count1 == 0) {		%>
 					<tr class="empty">
 						<td colspan="5" class="text-center">No Records Found</td>
-
 					</tr>
 					<%}%>
 				</tbody>
-				<%
-				x = 1;
-				%>
+				<% 		x1 = 1;	%>
 							</table>
 						</div>
 					</div>
@@ -448,6 +441,93 @@ table {
 			</div>
 		</div>
 	</div>
+	
+	<div class="row">
+		<div class="col-12">
+			<div class="card card-info" id="billentrycard">
+				<div class="card-header">
+					<h3 class="card-title">History</h3>
+				</div>
+				<div class="card-body table-responsive">
+					<div class="card col-12">
+						<div class="card-body table-responsive p-0">
+							<table id="dataTable"
+								class="table table-head-fixed table-hover text-nowrap"
+								class="display" style="width: 100%">
+								<thead>
+									<tr>
+										<th width="5%">Si. No.</th>
+										<th width="10%">Bill No.</th>
+										<th width="10%">Date</th>
+										<th width="10%">Qty.</th>
+										<th width="10%">Amount</th>
+										<th width="20%">Username</th>
+										<th width="35%">ACTION</th>
+								   </tr>
+								</thead>
+									<tbody id="tbodyid">
+					<%!int x = 1;%>
+					<%int count = 0; 	%>
+					<%CanteenItemTypeService service = new CanteenItemTypeService();
+					ItemBean bean=new ItemBean();
+					String astatus="active";
+					bean.setUsername(user);
+					bean.setStatus(astatus);
+					List<ItemBean> l = service.getPermaBillEntryDetails(bean);
+					Iterator<ItemBean> itr = l.listIterator();
+					while (itr.hasNext()) {
+						if (count % 2 == 0) {
+							ItemBean sbean = (ItemBean) itr.next();	%>
+					<tr>
+						<td><%=x%>.<%x++;%></td>
+						<td><%=sbean.getBillno()%></td>
+						<td><%=sbean.getDatevalue()%></td>
+						<td><%=sbean.getItemquantity()%></td>
+						<td>Rs.<%=sbean.getTotalsaleprice() %></td>
+						<td><%=sbean.getUsername() %></td>
+						<td>
+						<button type="button" id="<%=sbean.getBillno()%>"
+								title="Print the Bill"
+    						class="btn btn-primary btn-sm"
+    						onclick="thermalprintBill(this.id)">
+						    <i class="fas fa-print"></i> <b>Thermal</b>
+						</button>
+						
+						<button type="button" id="<%=sbean.getBillno()%>"
+								title="Print the Bill"
+    						class="btn btn-primary btn-sm"
+    						onclick="printBill(this.id)">
+						    <i class="fas fa-print"></i> <b>A4</b>
+						</button>
+						<button class="btn btn-warning" id="<%=sbean.getBillno()%>"
+								onclick="delcanitemdetails(this.id)">
+								<i class="fas fa-times"></i> delete
+						</button>
+											
+						<%-- <button class="btn btn-info" id="<%=sbean.getBillno()%>"
+								title="Collect the cash"
+								data-toggle="modal" data-target="#updateacademicyear-modal"
+								onclick="collectcash(this.id)"><i class="fas fa-wallet"></i></button> --%>
+						</td>
+					</tr>
+					<% }count++;	%>
+					<% 	} 		%>
+					<% 	if (count == 0) { 	%>
+					<tr class="empty">
+						<td colspan="7" class="text-center">No Records Found</td>
+
+					</tr>
+					<%}%>
+				</tbody>
+				<% 	x = 1;  %>
+							</table>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	
 	<%
 	} else {
 	HttpSession session1 = request.getSession();

@@ -28,27 +28,27 @@ public class AddInvoiceforOrders extends HttpServlet {
     	CanteenItemTypeService inexService = new CanteenItemTypeService();
         ItemBean bean = new ItemBean();
         HttpSession session = request.getSession();
-        String getcinid = request.getParameter("getcinid");
+        String getinvoiceno = request.getParameter("getinvoiceno");
         String orderstatus="opened";
-        log.debug("Controller received Invoice Open for orders", getcinid);
+        log.debug("Controller received Invoice Open for orders", getinvoiceno);
         try {
-            bean.setCinid(getcinid);
+            bean.setInvoiceno(getinvoiceno);
             bean.setStatus(orderstatus);
-            log.trace("Form parameters successfully parsed into bean instance for cinid: {}", getcinid);
+            log.trace("Form parameters successfully parsed into bean instance for cinid: {}", getinvoiceno);
             InvoiceOpenResult result = inexService.updateInvoiceOpenforOrders(bean);
             switch (result) {
                 case OPENED:
-                    log.info("Invoice opened successfully for orders. cinid: {}", getcinid);
+                    log.info("Invoice opened successfully for orders. cinid: {}", getinvoiceno);
                     session.setAttribute("successMessage",
                             "Invoice opened successfully for orders!");
                     break;
                 case ALREADY_OPENED:
-                    log.warn("Invoice is already opened. cinid: {}", getcinid);
+                    log.warn("Invoice is already opened. cinid: {}", getinvoiceno);
                     session.setAttribute("errorMessage",
                             "This invoice is already open for orders.");
                     break;
                 case CLOSED:
-                    log.warn("Closed invoice cannot be opened. cinid: {}", getcinid);
+                    log.warn("Closed invoice cannot be opened. cinid: {}", getinvoiceno);
                     session.setAttribute("errorMessage",
                             "This invoice is closed and cannot be opened for orders.");
                     break;
@@ -66,7 +66,7 @@ public class AddInvoiceforOrders extends HttpServlet {
                     break;
             }
         } catch (Exception e) {
-            log.error("Controller: Unexpected failure processing Invoice open for orders: {}", getcinid, e);
+            log.error("Controller: Unexpected failure processing Invoice open for orders: {}", getinvoiceno, e);
             session.setAttribute("errorMessage", "A system error occurred. Changes were safely discarded.");
         } finally {
             log.trace("Controller routing output redirect context execution back to target JSP.");

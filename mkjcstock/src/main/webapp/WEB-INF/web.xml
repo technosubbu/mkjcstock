@@ -3494,7 +3494,6 @@
 		<servlet-name>AddInvoiceforOrders</servlet-name>
 		<url-pattern>/portal/AddInvoiceforOrders</url-pattern>
 	</servlet-mapping>
-	
 	<servlet>
 		<description></description>
 		<display-name>CloseInvoicesBilledone</display-name>
@@ -3504,5 +3503,25 @@
 	<servlet-mapping>
 		<servlet-name>CloseInvoicesBilledone</servlet-name>
 		<url-pattern>/portal/CloseInvoicesBilledone</url-pattern>
+	</servlet-mapping>
+	<servlet>
+		<description></description>
+		<display-name>InvoiceBasedItemDetails</display-name>
+		<servlet-name>InvoiceBasedItemDetails</servlet-name>
+		<servlet-class>com.mkjcstock.controller.canteen.invoiceentry.InvoiceBasedItemDetails</servlet-class>
+	</servlet>
+	<servlet-mapping>
+		<servlet-name>InvoiceBasedItemDetails</servlet-name>
+		<url-pattern>/portal/InvoiceBasedItemDetails</url-pattern>
+	</servlet-mapping>
+	<servlet>
+		<description></description>
+		<display-name>CanteenSalesItemDetailsExcel</display-name>
+		<servlet-name>CanteenSalesItemDetailsExcel</servlet-name>
+		<servlet-class>com.mkjcstock.export.excel.canteen.CanteenSalesItemDetailsExcel</servlet-class>
+	</servlet>
+	<servlet-mapping>
+		<servlet-name>CanteenSalesItemDetailsExcel</servlet-name>
+		<url-pattern>/portal/CanteenSalesItemDetailsExcel</url-pattern>
 	</servlet-mapping>
 </web-app>

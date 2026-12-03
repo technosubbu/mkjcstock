@@ -272,6 +272,8 @@ table {
 											<%
 											CanteenItemTypeService vdrService = new CanteenItemTypeService();
 												ItemBean vBean = new ItemBean();
+												String activestatus="active";
+												vBean.setStatus(activestatus);
 											List<ItemBean> vdrBean = vdrService.getUniqueCanteenItemInvoiceDetails(vBean);
 											Iterator<ItemBean> vdrItrBean = vdrBean.listIterator();
 											while (vdrItrBean.hasNext()) {
@@ -279,15 +281,13 @@ table {
 												sbd = (ItemBean) vdrItrBean.next();
 											%>
 											<option value="<%=sbd.getCinid()%>">
-											<%=sbd.getDatevalue()%> -->(<%=sbd.getInvoiceno()%>)
+											<%=sbd.getDatevalue()%> --><%=sbd.getInvoiceno()%>
 											</option>
 											<%
 											}
 											%>
 										</select>
-
 									</div>
-
 									<!-- Fix Date -->
 									<div class="col-12 col-md-4 col-lg-3">
 										<div class="form-group mb-0">
@@ -295,7 +295,6 @@ table {
 												onclick="setthecinid()">Set the date</button>
 										</div>
 									</div>
-
 									<!-- Get Date Based -->
 									<div class="col-12 col-md-4 col-lg-3">
 										<div class="form-group mb-0">
@@ -348,6 +347,7 @@ table {
 												<td>Rs. <%=sbean.getTotgstunitprice()%> / Rs.<%=sbean.getTotgstpurchaseprice()%></td>
 												<td>Rs. <%=sbean.getSaleprice()%> / Rs.<%=sbean.getTotalsaleprice()%></td>
 												<td><h6><span><%=sbean.getStatus()%></span></h6></td>
+												
 											</tr>
 											<% 	} 		count++; %>
 											<%

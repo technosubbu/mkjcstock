@@ -32,9 +32,13 @@ public class CanteenInvoiceItemDetailsExcel extends HttpServlet {
             throws ServletException, IOException {
     	ItemBean beanValue=new ItemBean();
     	String datevalue = request.getParameter("datevalue");
+    	String invoiceno=request.getParameter("ginvoiceno");
     	String cinid=request.getParameter("cinid");
+    	String vendorid=request.getParameter("vendorid");
 		beanValue.setDatevalue(datevalue);
 		beanValue.setCinid(cinid);
+		beanValue.setInvoiceno(invoiceno);
+		beanValue.setVdrid(vendorid);
 		String filename = "Canteen_Item_Invoice_"+System.currentTimeMillis()+".xlsx";
         response.setContentType("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
         response.setHeader("Content-Disposition", "attachment;filename=" + filename);
@@ -97,7 +101,6 @@ public class CanteenInvoiceItemDetailsExcel extends HttpServlet {
             subTitleCell.setCellStyle(subTitleStyle);
             sheet.addMergedRegion(new CellRangeAddress(1, 1, 1, 10));
 
-            // ===== Dates =====
             CellStyle dateCellStyle = workbook.createCellStyle();
             CreationHelper createHelper = workbook.getCreationHelper();
             dateCellStyle.setDataFormat(createHelper.createDataFormat().getFormat("dd-MM-yyyy h:mm:ss AM/PM"));
@@ -114,7 +117,7 @@ public class CanteenInvoiceItemDetailsExcel extends HttpServlet {
             headerRow.createCell(1).setCellValue("Si. No.");
             headerRow.createCell(2).setCellValue("Date Value");
             headerRow.createCell(3).setCellValue("Invoice Number");
-            headerRow.createCell(4).setCellValue("Business Name");
+            headerRow.createCell(4).setCellValue("Vendor (Business) Name");
             headerRow.createCell(5).setCellValue("Item Code");
             headerRow.createCell(6).setCellValue("Item Name");
             headerRow.createCell(7).setCellValue("Unit");
@@ -136,7 +139,7 @@ public class CanteenInvoiceItemDetailsExcel extends HttpServlet {
             CanteenItemTypeService service = new CanteenItemTypeService();
             List<ItemBean> list;
             try {
-                list = service.getDateBasedInvoiceDetails(beanValue);
+                list = service.getInvoiceBasedDetails(beanValue);
             } catch (Exception e) {
                 throw new IOException("DB Error: " + e.getMessage(), e);
             }

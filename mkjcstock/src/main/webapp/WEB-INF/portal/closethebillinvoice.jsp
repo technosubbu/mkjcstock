@@ -268,18 +268,16 @@ table {
 											<option value="">Select Any One</option>
 											<option value="" disabled="disabled">Date value -->
 												Invoice No</option>
-											<%
-											CanteenItemTypeService vdrService = new CanteenItemTypeService();
+											<%CanteenItemTypeService vdrService = new CanteenItemTypeService();
 											ItemBean vBean = new ItemBean();
 											String openstatus = "opened";
 											vBean.setStatus(openstatus);
-											List<ItemBean> vdrBean = vdrService.getDateBasedInvoiceDetails(vBean);
+											List<ItemBean> vdrBean = vdrService.getUniqueCanteenItemInvoiceDetails(vBean);
 											Iterator<ItemBean> vdrItrBean = vdrBean.listIterator();
 											while (vdrItrBean.hasNext()) {
 												ItemBean sbd = new ItemBean();
 												sbd = (ItemBean) vdrItrBean.next();
 											%>
-
 											<option value="<%=sbd.getCinid()%>">
 												<%=sbd.getDatevalue()%> -->
 												<%=sbd.getInvoiceno()%>
@@ -322,14 +320,15 @@ table {
 										class="display" style="width: 100%">
 										<thead>
 											<tr>
-												<th width="8%">SI.NO.</th>
+												<th width="5%">SI.NO.</th>
 												<th width="15%">Item Name</th>
 												<th width="9%">Date Value</th>
 												<th width="9%">Invoice</th>
-												<th width="5%">Quantity</th>
+												<th width="5%">Qty.</th>
+												<th width="5%">Rem. Qty.</th>
 												<th width="20%">Purchase Price (Unit / Total)</th>
 												<th width="20%">Sale Price (Unit / Total)</th>
-												<th width="10%">Status</th>
+												<th width="5%">Status</th>
 											</tr>
 										</thead>
 										<tbody id="tbodyid">
@@ -350,11 +349,10 @@ table {
 												<td><%=sbean.getDatevalue()%></td>
 												<td><%=sbean.getInvoiceno()%></td>
 												<td><%=sbean.getItemquantity()%>(<%=sbean.getUnittype()%>)</td>
+												<td><%=sbean.getRemitem()%></td>
 												<td>Rs. <%=sbean.getTotgstunitprice()%> / Rs.<%=sbean.getTotgstpurchaseprice()%></td>
 												<td>Rs. <%=sbean.getSaleprice()%> / Rs.<%=sbean.getTotalsaleprice()%></td>
-												<td><h6>
-														<span><%=sbean.getStatus()%></span>
-													</h6></td>
+												<td><h6><span><%=sbean.getStatus()%></span></h6></td>
 											</tr>
 											<%
 											}

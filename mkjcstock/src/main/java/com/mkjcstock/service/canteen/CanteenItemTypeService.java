@@ -802,39 +802,28 @@ public class CanteenItemTypeService {
 	    Connection con = null;
 	    try {
 	        con = db.getconnection();
-
 	        TransactionManager.begin(con);
-
 	        InvoiceOpenResult result =
 	                nDao.updateInvoiceOpenforOrders(con, bean);
-
 	        if (result == InvoiceOpenResult.OPENED) {
 	            TransactionManager.commit(con);
-	            log.info("Invoice opened successfully. cinid: {}", bean.getCinid());
+	            log.info("Invoice opened successfully. cinid: {}", bean.getInvoiceno());
 	        } else {
 	            TransactionManager.rollback(con);
 	            log.warn("Invoice opening skipped. cinid: {}, result: {}",
-	                    bean.getCinid(), result);
+	                    bean.getInvoiceno(), result);
 	        }
-
 	        return result;
-
 	    } catch (Exception e) {
-
 	        TransactionManager.rollback(con);
-
-	        log.error("Error opening invoice. cinid: {}", bean.getCinid(), e);
-
+	        log.error("Error opening invoice. cinid: {}", bean.getInvoiceno(), e);
 	        return InvoiceOpenResult.ERROR;
-
 	    } finally {
-
 	        try {
 	            TransactionManager.end(con);
 	        } catch (Exception ex) {
 	            log.error("Transaction cleanup failed", ex);
 	        }
-
 	        try {
 	            db.closeConnection(con);
 	        } catch (Exception ex) {
@@ -898,6 +887,39 @@ public class CanteenItemTypeService {
 	    }
 	}
 
-
-
+	public List<ItemBean> getInvoiceBasedDetails(ItemBean bean) {
+		Connection con = null;
+		try {
+			con = db.getconnection();
+			TransactionManager.begin(con);
+			List<ItemBean> list = nDao.getInvoiceBasedDetails(con, bean);
+			TransactionManager.commit(con);
+			return list;
+		} catch (Exception e) {
+			TransactionManager.rollback(con);
+			e.printStackTrace();
+			return null;
+		} finally {
+			TransactionManager.end(con);
+			db.closeConnection(con);
+		}
+	}
+	
+	public List<ItemBean> getSalesBasedDetails(ItemBean bean) {
+		Connection con = null;
+		try {
+			con = db.getconnection();
+			TransactionManager.begin(con);
+			List<ItemBean> list = nDao.getSalesBasedDetails(con, bean);
+			TransactionManager.commit(con);
+			return list;
+		} catch (Exception e) {
+			TransactionManager.rollback(con);
+			e.printStackTrace();
+			return null;
+		} finally {
+			TransactionManager.end(con);
+			db.closeConnection(con);
+		}
+	}
 }

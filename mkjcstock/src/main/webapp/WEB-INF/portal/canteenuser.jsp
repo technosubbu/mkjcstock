@@ -336,6 +336,13 @@ rotate(
         			<p>Bill Print</p>
     			</a>
     			</li>
+    			<li class="nav-item" id="cafereport">
+    			<a href="#" class="nav-link" 
+      			style="background: #5b8c84; font-weight: bold; color: white;">
+        			<i class="fas fa-tachometer-alt nav-icon"></i>
+        			<p>Report</p>
+    			</a>
+    			</li>
     			</ul>
 				</nav>
 				</div>

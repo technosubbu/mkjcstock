@@ -229,15 +229,12 @@ rotate(
 					<a href="<%=request.getContextPath()%>/CampusUserHomeFile" class="nav-link">
 						<i class="fa fa-home" aria-hidden="true"></i> Home
 				</a></li>
-				<%
-				AcademicYearService cuacademicyear = new AcademicYearService();
+				<%AcademicYearService cuacademicyear = new AcademicYearService();
 				List<AcademicYearBean> l = cuacademicyear.getStatusBasedAcademicYearList("active");
-
 				Iterator<AcademicYearBean> itraca = l.listIterator();
 				while (itraca.hasNext()) {
 					AcademicYearBean sb = (AcademicYearBean) itraca.next();
-					activesession = sb.getAcademicyear();
-				%>
+					activesession = sb.getAcademicyear();%>
 				<li class="nav-item d-none d-sm-inline-block"><span
 					class="nav-link" style="color: red">
 						<h3><%=activesession%></h3>

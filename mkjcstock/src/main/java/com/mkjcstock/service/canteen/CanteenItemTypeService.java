@@ -321,7 +321,7 @@ public class CanteenItemTypeService {
 			log.info("CanteenItemTypeService : getCanteenItemTypes started");
 			con = db.getconnection();
 			TransactionManager.begin(con);
-			List<ItemBean> list = nDao.getCanteenItemInvoiceDetails(con,beanvalue);
+			List<ItemBean> list = nDao.getCanteenItemInvoiceDetails(con, beanvalue);
 			TransactionManager.commit(con);
 			return list;
 		} catch (Exception e) {
@@ -334,15 +334,14 @@ public class CanteenItemTypeService {
 			log.info("CanteenItemTypeService : getCanteenItemType completed");
 		}
 	}
-	
-	
+
 	public List<ItemBean> getUniqueCanteenItemInvoiceDetails(ItemBean beanvalue) {
 		Connection con = null;
 		try {
 			log.info("CanteenItemTypeService : getCanteenItemTypes started");
 			con = db.getconnection();
 			TransactionManager.begin(con);
-			List<ItemBean> list = nDao.getUniqueCanteenItemInvoiceDetails(con,beanvalue);
+			List<ItemBean> list = nDao.getUniqueCanteenItemInvoiceDetails(con, beanvalue);
 			TransactionManager.commit(con);
 			return list;
 		} catch (Exception e) {
@@ -579,45 +578,42 @@ public class CanteenItemTypeService {
 		return allDeletionsSuccessful;
 	}
 
-	public int moveTempBillToPermanent(
-	        Connection con, ItemBean beanValue) throws SQLException {
+	public int moveTempBillToPermanent(Connection con, ItemBean beanValue) throws SQLException {
 
-	    CanteenDao dao = new CanteenDao();
+		CanteenDao dao = new CanteenDao();
 
-	    boolean originalAutoCommit = con.getAutoCommit();
+		boolean originalAutoCommit = con.getAutoCommit();
 
-	    try {
+		try {
 
-	        con.setAutoCommit(false);
+			con.setAutoCommit(false);
 
-	        int billno = dao.moveTempBillToPermanent(con, beanValue);
+			int billno = dao.moveTempBillToPermanent(con, beanValue);
 
-	        if (billno == 0) {
-	            con.rollback();
-	            return 0;
-	        }
+			if (billno == 0) {
+				con.rollback();
+				return 0;
+			}
 
-	        con.commit();
+			con.commit();
 
-	        return billno;
+			return billno;
 
-	    } catch (SQLException e) {
+		} catch (SQLException e) {
 
-	        try {
-	            con.rollback();
-	        } catch (SQLException rollbackError) {
-	            e.addSuppressed(rollbackError);
-	        }
+			try {
+				con.rollback();
+			} catch (SQLException rollbackError) {
+				e.addSuppressed(rollbackError);
+			}
 
-	        throw e;
+			throw e;
 
-	    } finally {
+		} finally {
 
-	        con.setAutoCommit(originalAutoCommit);
-	    }
+			con.setAutoCommit(originalAutoCommit);
+		}
 	}
-
-
 
 	public List<ItemBean> getPermaBillEntryDetails(ItemBean bean) {
 		Connection con = null;
@@ -797,41 +793,39 @@ public class CanteenItemTypeService {
 			db.closeConnection(con);
 		}
 	}
-	
+
 	public InvoiceOpenResult updateInvoiceOpenforOrders(ItemBean bean) {
-	    Connection con = null;
-	    try {
-	        con = db.getconnection();
-	        TransactionManager.begin(con);
-	        InvoiceOpenResult result =
-	                nDao.updateInvoiceOpenforOrders(con, bean);
-	        if (result == InvoiceOpenResult.OPENED) {
-	            TransactionManager.commit(con);
-	            log.info("Invoice opened successfully. cinid: {}", bean.getInvoiceno());
-	        } else {
-	            TransactionManager.rollback(con);
-	            log.warn("Invoice opening skipped. cinid: {}, result: {}",
-	                    bean.getInvoiceno(), result);
-	        }
-	        return result;
-	    } catch (Exception e) {
-	        TransactionManager.rollback(con);
-	        log.error("Error opening invoice. cinid: {}", bean.getInvoiceno(), e);
-	        return InvoiceOpenResult.ERROR;
-	    } finally {
-	        try {
-	            TransactionManager.end(con);
-	        } catch (Exception ex) {
-	            log.error("Transaction cleanup failed", ex);
-	        }
-	        try {
-	            db.closeConnection(con);
-	        } catch (Exception ex) {
-	            log.error("Database connection cleanup failed", ex);
-	        }
-	    }
+		Connection con = null;
+		try {
+			con = db.getconnection();
+			TransactionManager.begin(con);
+			InvoiceOpenResult result = nDao.updateInvoiceOpenforOrders(con, bean);
+			if (result == InvoiceOpenResult.OPENED) {
+				TransactionManager.commit(con);
+				log.info("Invoice opened successfully. cinid: {}", bean.getInvoiceno());
+			} else {
+				TransactionManager.rollback(con);
+				log.warn("Invoice opening skipped. cinid: {}, result: {}", bean.getInvoiceno(), result);
+			}
+			return result;
+		} catch (Exception e) {
+			TransactionManager.rollback(con);
+			log.error("Error opening invoice. cinid: {}", bean.getInvoiceno(), e);
+			return InvoiceOpenResult.ERROR;
+		} finally {
+			try {
+				TransactionManager.end(con);
+			} catch (Exception ex) {
+				log.error("Transaction cleanup failed", ex);
+			}
+			try {
+				db.closeConnection(con);
+			} catch (Exception ex) {
+				log.error("Database connection cleanup failed", ex);
+			}
+		}
 	}
-	
+
 	public InvoiceOpenResult updateOpenInvoiceCloseforOrders(ItemBean bean) {
 
 	    Connection con = null;
@@ -843,21 +837,21 @@ public class CanteenItemTypeService {
 	        TransactionManager.begin(con);
 
 	        InvoiceOpenResult result =
-	            nDao.updateOpenInvoiceCloseforOrders(con, bean);
+	                nDao.updateOpenInvoiceCloseforOrders(con, bean);
 
 	        if (result == InvoiceOpenResult.CLOSED) {
 
 	            TransactionManager.commit(con);
 
-	            log.info("Invoice closed successfully. cinid: {}",
-	                    bean.getCinid());
+	            log.info("Invoice closed successfully. cinid: {}, date: {}",
+	                    bean.getCinid(), bean.getDatevalue());
 
 	        } else {
 
 	            TransactionManager.rollback(con);
 
-	            log.warn("Invoice closing skipped. cinid: {}, result: {}",
-	                    bean.getCinid(), result);
+	            log.warn("Invoice closing skipped. cinid: {}, date: {}, result: {}",
+	                    bean.getCinid(), bean.getDatevalue(), result);
 	        }
 
 	        return result;
@@ -867,6 +861,104 @@ public class CanteenItemTypeService {
 	        TransactionManager.rollback(con);
 
 	        log.error("Error closing invoice. cinid: {}",
+	                bean.getCinid(), e);
+
+	        return InvoiceOpenResult.ERROR;
+
+	    } finally {
+
+	        try {
+
+	            TransactionManager.end(con);
+
+	        } catch (Exception ex) {
+
+	            log.error("Transaction cleanup failed", ex);
+	        }
+
+	        try {
+
+	            db.closeConnection(con);
+
+	        } catch (Exception ex) {
+
+	            log.error("Database connection cleanup failed", ex);
+	        }
+	    }
+	}
+
+
+	public List<ItemBean> getInvoiceBasedDetails(ItemBean bean) {
+		Connection con = null;
+		try {
+			con = db.getconnection();
+			TransactionManager.begin(con);
+			List<ItemBean> list = nDao.getInvoiceBasedDetails(con, bean);
+			TransactionManager.commit(con);
+			return list;
+		} catch (Exception e) {
+			TransactionManager.rollback(con);
+			e.printStackTrace();
+			return null;
+		} finally {
+			TransactionManager.end(con);
+			db.closeConnection(con);
+		}
+	}
+
+	public List<ItemBean> getSalesBasedDetails(ItemBean bean) {
+		Connection con = null;
+		try {
+			con = db.getconnection();
+			TransactionManager.begin(con);
+			List<ItemBean> list = nDao.getSalesBasedDetails(con, bean);
+			TransactionManager.commit(con);
+			return list;
+		} catch (Exception e) {
+			TransactionManager.rollback(con);
+			e.printStackTrace();
+			return null;
+		} finally {
+			TransactionManager.end(con);
+			db.closeConnection(con);
+		}
+	}
+
+	public InvoiceOpenResult updateCinidOpenforOrders(ItemBean bean) {
+
+	    Connection con = null;
+
+	    try {
+
+	        con = db.getconnection();
+
+	        TransactionManager.begin(con);
+
+	        InvoiceOpenResult result =
+	            nDao.updateCinidOpenforOrders(con, bean);
+
+	        if (result == InvoiceOpenResult.OPENED) {
+
+	            TransactionManager.commit(con);
+
+	            log.info("Invoice opened successfully. cinid: {}",
+	                    bean.getCinid());
+
+	        } else {
+
+	            TransactionManager.rollback(con);
+
+	            log.warn("Invoice opening skipped. cinid: {}, result: {}",
+	                    bean.getCinid(), result);
+	        }
+
+	        return result;
+
+	    } catch (Exception e) {
+
+	        TransactionManager.rollback(con);
+
+	        log.error("Error opening invoice. cinid: {}",
 	                bean.getCinid(), e);
 
 	        return InvoiceOpenResult.ERROR;
@@ -887,30 +979,13 @@ public class CanteenItemTypeService {
 	    }
 	}
 
-	public List<ItemBean> getInvoiceBasedDetails(ItemBean bean) {
+	public List<ItemBean> getDateBasOpendClosed(ItemBean bean) {
 		Connection con = null;
 		try {
 			con = db.getconnection();
 			TransactionManager.begin(con);
-			List<ItemBean> list = nDao.getInvoiceBasedDetails(con, bean);
-			TransactionManager.commit(con);
-			return list;
-		} catch (Exception e) {
-			TransactionManager.rollback(con);
-			e.printStackTrace();
-			return null;
-		} finally {
-			TransactionManager.end(con);
-			db.closeConnection(con);
-		}
-	}
-	
-	public List<ItemBean> getSalesBasedDetails(ItemBean bean) {
-		Connection con = null;
-		try {
-			con = db.getconnection();
-			TransactionManager.begin(con);
-			List<ItemBean> list = nDao.getSalesBasedDetails(con, bean);
+			List<ItemBean> list = nDao.getDateBasOpendClosed(con, bean);
+			
 			TransactionManager.commit(con);
 			return list;
 		} catch (Exception e) {

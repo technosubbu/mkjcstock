@@ -229,15 +229,12 @@ rotate(
 					<a href="<%=request.getContextPath()%>/CanteenHomeFile" class="nav-link">
 						<i class="fa fa-home" aria-hidden="true"></i> Home
 				</a></li>
-				<%
-				AcademicYearService cuacademicyear = new AcademicYearService();
+				<%AcademicYearService cuacademicyear = new AcademicYearService();
 				List<AcademicYearBean> l = cuacademicyear.getStatusBasedAcademicYearList("active");
-
 				Iterator<AcademicYearBean> itraca = l.listIterator();
 				while (itraca.hasNext()) {
 					AcademicYearBean sb = (AcademicYearBean) itraca.next();
-					activesession = sb.getAcademicyear();
-				%>
+					activesession = sb.getAcademicyear();%>
 				<li class="nav-item d-none d-sm-inline-block"><span
 					class="nav-link" style="color: red">
 						<h3><%=activesession%></h3>
@@ -255,7 +252,7 @@ rotate(
 				</a></li>
 				<li class="nav-item d-none d-md-inline-block d-sm-inline-block p-0">
 					<div class="form-inline my-2 my-lg-0" id="clockdiv">
-						<label><div id="clock" class="form-inline my-2 my-lg-0 "></div></label>
+						<label><div id="clock" class="form-inline my-2 my-lg-0"></div></label>
 					</div>
 				</li>
 				<li class="nav-item">
@@ -291,11 +288,10 @@ rotate(
 				<nav class="mt-2">
 					<ul class="nav nav-pills nav-sidebar flex-column"
 						data-widget="treeview" role="menu" data-accordion="false">
-					
-				
+								
 				<li class="nav-item" id="vendorprofile">
 				<a href="#" class="nav-link" 
-      			style="background: #5b8c84; font-weight: bold; color: white;">
+      			style="background: #1e3934; font-weight: bold; color: white;">
 				 <i class="fas fa-tachometer-alt nav-icon"></i>
 				<p>VENDOR PROFILES</p></a></li>		
 					
@@ -338,7 +334,7 @@ rotate(
     			</li>
     			<li class="nav-item" id="cafereport">
     			<a href="#" class="nav-link" 
-      			style="background: #5b8c84; font-weight: bold; color: white;">
+      			style="background: #1e3934; font-weight: bold; color: white;">
         			<i class="fas fa-tachometer-alt nav-icon"></i>
         			<p>Report</p>
     			</a>

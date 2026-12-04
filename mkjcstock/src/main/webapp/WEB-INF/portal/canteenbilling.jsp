@@ -281,6 +281,16 @@ table {
 							</button>
 						</div>
 					</div>
+					
+					<div class="card-tools">
+						<div class="col">
+							<button type="button" class="btn btn-default"
+								onclick="dailyreport()">
+								<i class="fa fa-id-badge" aria-hidden="true"></i> &nbsp; <b>Date Report</b>
+							</button>
+						</div>
+					</div>
+					
 				</div>
 			</div>
 		</div>

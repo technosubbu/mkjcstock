@@ -1,6 +1,7 @@
 package com.mkjcstock.bean.canteen;
 
 public class ItemBean {
+	private String copclid;
 	private String cinid;
 	private String itemid;
 	private String itemname;
@@ -33,6 +34,7 @@ public class ItemBean {
 	private String purinvoiceno;
 	private String salesbillno;
 	private String totsaleqty;
+	private String totqty;
 	
 	public String getCinid() {
 		return cinid;
@@ -225,6 +227,18 @@ public class ItemBean {
 	}
 	public void setTotsaleqty(String totsaleqty) {
 		this.totsaleqty = totsaleqty;
+	}
+	public String getTotqty() {
+		return totqty;
+	}
+	public void setTotqty(String totqty) {
+		this.totqty = totqty;
+	}
+	public String getCopclid() {
+		return copclid;
+	}
+	public void setCopclid(String copclid) {
+		this.copclid = copclid;
 	}
 	
 }

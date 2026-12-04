@@ -3524,4 +3524,44 @@
 		<servlet-name>CanteenSalesItemDetailsExcel</servlet-name>
 		<url-pattern>/portal/CanteenSalesItemDetailsExcel</url-pattern>
 	</servlet-mapping>
+	<servlet>
+		<description></description>
+		<display-name>AddCinidInvceOrders</display-name>
+		<servlet-name>AddCinidInvceOrders</servlet-name>
+		<servlet-class>com.mkjcstock.controller.canteen.billing.AddCinidInvceOrders</servlet-class>
+	</servlet>
+	<servlet-mapping>
+		<servlet-name>AddCinidInvceOrders</servlet-name>
+		<url-pattern>/portal/AddCinidInvceOrders</url-pattern>
+	</servlet-mapping>
+	<servlet>
+		<description></description>
+		<display-name>CloseCinidBilledone</display-name>
+		<servlet-name>CloseCinidBilledone</servlet-name>
+		<servlet-class>com.mkjcstock.controller.canteen.billing.CloseCinidBilledone</servlet-class>
+	</servlet>
+	<servlet-mapping>
+		<servlet-name>CloseCinidBilledone</servlet-name>
+		<url-pattern>/portal/CloseCinidBilledone</url-pattern>
+	</servlet-mapping>
+	<servlet>
+		<description></description>
+		<display-name>GetDateBasedOpeneddClosed</display-name>
+		<servlet-name>GetDateBasedOpeneddClosed</servlet-name>
+		<servlet-class>com.mkjcstock.controller.canteen.billing.GetDateBasedOpeneddClosed</servlet-class>
+	</servlet>
+	<servlet-mapping>
+		<servlet-name>GetDateBasedOpeneddClosed</servlet-name>
+		<url-pattern>/portal/GetDateBasedOpeneddClosed</url-pattern>
+	</servlet-mapping>
+	<servlet>
+		<description></description>
+		<display-name>GetCanteenDatewiseReport</display-name>
+		<servlet-name>GetCanteenDatewiseReport</servlet-name>
+		<servlet-class>com.mkjcstock.export.pdf.canteen.GetCanteenDatewiseReport</servlet-class>
+	</servlet>
+	<servlet-mapping>
+		<servlet-name>GetCanteenDatewiseReport</servlet-name>
+		<url-pattern>/portal/GetCanteenDatewiseReport</url-pattern>
+	</servlet-mapping>
 </web-app>

@@ -27708,10 +27708,11 @@ function loadciniddatebasedinvoicedetails(getcinid, invoiceno) {
 						  <td><span>${obj.status}</span>
 						  <button class="btn btn-success btn-xxs mr-1"
 						              id="${obj.cinid}"
-						              onclick="itemsaveRow(this)">
+						              onclick="openfrordrcinid(this.id)">
 						              Open the Stock
 						          </button>
-						  </td></tr>`;});
+						  </td></tr>`;
+			});
 			if (rows === "") {
 				rows = `<tr><td colspan="5" class="text-center">No Records Found</td></tr>`;
 			}
@@ -27720,6 +27721,46 @@ function loadciniddatebasedinvoicedetails(getcinid, invoiceno) {
 	});
 }
 
+function setclosethecinid() {
+	let getcinid = $('#vdrinvoicelist').val();
+	let invoiceno = $('#vdrinvoicelist').find("option:selected").text().split('-->')[1].trim();
+	loadcinidclosenvoicedetails(getcinid, invoiceno);
+}
+function loadcinidclosenvoicedetails(getcinid, invoiceno) {
+	$.ajax({
+		url: 'portal/InvoiceBasedItemDetails',
+		type: 'GET',
+		dataType: 'json',
+		data: {
+			ggetcinid: getcinid,
+			getinvoiceno: invoiceno
+		},
+		success: function(data) {
+			let rows = "";
+			$.each(data, function(i, obj) {
+				rows += `<tr><td>${i + 1}</td>
+			              <td>${obj.itemname}</td>
+						  <td>${obj.datevalue}</td>
+						  <td>${obj.invoiceno}</td>
+						  <td>${obj.itemquantity}(${obj.unittype})</td>
+						  <td>${obj.remitem}</td>
+						  <td>Rs.${obj.totgstunitprice} (Rs.${obj.totgstpurchaseprice})</td>
+						  <td>Rs.${obj.saleprice} (Rs.${obj.totalsaleprice})</td>
+						  <td><span>${obj.status}</span>
+						  <button class="btn btn-dark btn-xxs mr-1"
+						              id="${obj.cinid}"
+						              onclick="closefrordrcinid(this.id)">
+						              Close the Stock
+						          </button>
+						  </td></tr>`;
+			});
+			if (rows === "") {
+				rows = `<tr><td colspan="5" class="text-center">No Records Found</td></tr>`;
+			}
+			$("#tbodyid").html(rows);
+		}
+	});
+}
 $(document)
 	.off('click', '#downinvoicedetails')
 	.on('click', '#downinvoicedetails', function(e) {
@@ -27947,104 +27988,305 @@ $(document)
 		form.submit();
 	});
 
-	$(document)
-		.off('click', '#mkjcsalesdatewisereport')
-		.on('click', '#mkjcsalesdatewisereport', function(e) {
-			e.preventDefault();
-			let datevalue = $('#getdatevalue').val();
-			if (datevalue == null || datevalue.trim() === "") {
-				alert("Select the date value");
-				$('#getdatevalue').addClass('green-border');
-				return false;
-			}
-			$('#getdatevalue').removeClass('green-border');
-			let form = $('<form>', {
-				method: 'GET',
-				action: contextPath + '/portal/CanteenSalesItemDetailsExcel'
-			});
-			form.append($('<input>', {
-				type: 'hidden',
-				name: 'datevalue',
-				value: datevalue
-			}));
-			$('body').append(form);
-			form.submit();
+$(document)
+	.off('click', '#mkjcsalesdatewisereport')
+	.on('click', '#mkjcsalesdatewisereport', function(e) {
+		e.preventDefault();
+		let datevalue = $('#getdatevalue').val();
+		if (datevalue == null || datevalue.trim() === "") {
+			alert("Select the date value");
+			$('#getdatevalue').addClass('green-border');
+			return false;
+		}
+		$('#getdatevalue').removeClass('green-border');
+		let form = $('<form>', {
+			method: 'GET',
+			action: contextPath + '/portal/CanteenSalesItemDetailsExcel'
 		});
-	
-		$(document)
-			.off('click', '#mkjcsaleinvoicewisereport')
-			.on('click', '#mkjcsaleinvoicewisereport', function(e) {
-				e.preventDefault();
-				let datevalue = $('#getdatevalue').val();
-				let invoicelist = $('#vdrinvoicelist').val();
-				if (invoicelist == null || invoicelist.trim() === "") {
-					alert("Select the Invoice");
-					$('#vdrinvoicelist').addClass('green-border');
-					return false;
+		form.append($('<input>', {
+			type: 'hidden',
+			name: 'datevalue',
+			value: datevalue
+		}));
+		$('body').append(form);
+		form.submit();
+	});
+
+$(document)
+	.off('click', '#mkjcsaleinvoicewisereport')
+	.on('click', '#mkjcsaleinvoicewisereport', function(e) {
+		e.preventDefault();
+		let datevalue = $('#getdatevalue').val();
+		let invoicelist = $('#vdrinvoicelist').val();
+		if (invoicelist == null || invoicelist.trim() === "") {
+			alert("Select the Invoice");
+			$('#vdrinvoicelist').addClass('green-border');
+			return false;
+		}
+		$('#vdrinvoicelist').removeClass('green-border');
+
+		let form = $('<form>', {
+			method: 'GET',
+			action: contextPath + '/portal/CanteenSalesItemDetailsExcel'
+		});
+		form.append($('<input>', {
+			type: 'hidden',
+			name: 'ginvoiceno',
+			value: invoicelist
+		}));
+		form.append($('<input>', {
+			type: 'hidden',
+			name: 'datevalue',
+			value: datevalue
+		}));
+		/*form.append($('<input>', {
+			type: 'hidden',
+			name: 'qureid',
+			value: qureid
+		}));*/
+		$('body').append(form);
+		form.submit();
+	});
+
+$(document)
+	.off('click', '#mkjcsalevendorwisereport')
+	.on('click', '#mkjcsalevendorwisereport', function(e) {
+		e.preventDefault();
+		let datevalue = $('#getdatevalue').val();
+		let invoicelist = $('#vdrinvoicelist').val();
+		let vendorid = $('#prllvendorlist').val();
+		// Null / Empty validation
+
+		if (vendorid == null || vendorid.trim() === "") {
+			alert("Please select the vendor name");
+			$('#prllvendorlist').addClass('green-border');
+			return false;
+		}
+		$('#prllvendorlist').removeClass('green-border');
+		let form = $('<form>', {
+			method: 'GET',
+			action: contextPath + '/portal/CanteenSalesItemDetailsExcel'
+		});
+		form.append($('<input>', {
+			type: 'hidden',
+			name: 'ginvoiceno',
+			value: invoicelist
+		}));
+		form.append($('<input>', {
+			type: 'hidden',
+			name: 'datevalue',
+			value: datevalue
+		}));
+		form.append($('<input>', {
+			type: 'hidden',
+			name: 'vendorid',
+			value: vendorid
+		}));
+		$('body').append(form);
+		form.submit();
+	});
+
+function openfrordrcinid(cinid) {
+	let gcinid = cinid;
+	let datevalue = $('#getdatevalue').val();
+	if (!gcinid || gcinid === 'null' || gcinid === '0') {
+		$('#vdrinvoicelist').addClass('green-border');
+		alert("Select an invoice to proceed.");
+		$('#vdrinvoicelist').focus();
+		return false;
+	}
+	if (!datevalue) {
+		alert("Please select the invoice date.");
+		$('#getdatevalue').focus();
+		return false;
+	}
+	$.ajax({
+		type: "POST",
+		url: "portal/AddCinidInvceOrders",
+		data: {
+			getcinid: gcinid,
+			datevalue: datevalue
+		},
+		success: function(data) {
+			isFormValid1 = data;
+			$("#updateyearbtn").attr("disabled", true);
+			$('.content-wrapper').html(data);
+		},
+		error: function(xhr, status, error) {
+			if (xhr.status === 403) {
+
+				alert("Security Error: You are not authorized.");
+
+			} else {
+
+				alert("An unexpected error occurred. Please try again.");
+
+			}
+
+			console.error("AJAX Error:", error);
+
+		}
+
+	});
+
+	return false;
+}
+
+
+function closefrordrcinid(cinid) {
+
+    let gcinid = cinid;
+    let datevalue = $('#getdatevalue').val();
+
+    if (!gcinid || gcinid === 'null' || gcinid === '0') {
+
+        $('#vdrinvoicelist').addClass('green-border');
+
+        alert("Select an invoice to proceed.");
+
+        $('#vdrinvoicelist').focus();
+
+        return false;
+    }
+
+    if (!datevalue) {
+
+        alert("Please select the invoice date.");
+
+        $('#getdatevalue').focus();
+
+        return false;
+    }
+
+    $('#vdrinvoicelist').removeClass('green-border');
+
+    $.ajax({
+
+        type: "POST",
+
+        url: "portal/CloseCinidBilledone",
+
+        data: {
+            getcinid: gcinid,
+            datevalue: datevalue
+        },
+
+        success: function(data) {
+
+            isFormValid1 = data;
+
+            $("#updateyearbtn").attr("disabled", true);
+
+            $('.content-wrapper').html(data);
+
+        },
+
+        error: function(xhr, status, error) {
+
+            if (xhr.status === 403) {
+
+                alert("Security Error: You are not authorized.");
+
+            } else {
+
+                alert("An unexpected error occurred. Please try again.");
+
+            }
+
+            console.error("AJAX Error:", error);
+
+        }
+
+    });
+
+    return false;
+}
+
+
+function dailyreport() {
+	$.ajax({
+		url: "portal/UpdateAcademicFileHandler",
+		type: "POST",
+		data: {
+			page: "dailyreportopendclose",
+		},
+		success: function(result) {
+			$(".content-wrapper").html(result);
+			$(window).scrollTop(0);
+		},
+		error: function(xhr, status, error) {
+			if (xhr.status === 403) {
+				alert("Security Error: You are not authorized.");
+			} else {
+				alert("An unexpected error occurred. Please try again.");
+			}
+		}
+	});
+}
+
+function getdatedetails() {
+	let datevalue=$('#getdatevalue').val();
+	$.ajax({
+		url: 'portal/GetDateBasedOpeneddClosed',
+		type: 'GET',
+		dataType: 'json',
+		data: {
+			ggetdatevalue: datevalue
+		},
+		success: function(data) {
+			let rows = "";
+			$.each(data, function(i, obj) {
+				rows += `<tr><td>${i + 1}</td>
+			             <td>${obj.datevalue}</td>
+						 <td>${obj.vendorname}</td>
+						 <td>${obj.invoiceno}</td>
+						 <td>${obj.itemname}</td>
+						 <td>${obj.totqty}(${obj.unittype})</td>
+						 <td>${obj.remitem}</td>
+						 <td><span>${obj.status}</span></td></tr>`;});
+			if (rows === "") {
+				rows = `<tr><td colspan="9" class="text-center">No Records Found</td></tr>`;
+			}
+			$("#tbodyid").html(rows);
+		}
+	});
+}
+
+function downopenpdfreport(getstatus)
+{
+	let datevalue=$('#getdatevalue').val();
+	let opstatus=getstatus;
+	$.ajax({
+			url: "portal/GetCanteenDatewiseReport",
+			type: "GET",
+			data: {
+				   gcdatevalue:datevalue,
+				   getstatus:opstatus
+			},
+			xhr: function() {
+				var xhr = new window.XMLHttpRequest();
+				xhr.responseType = 'blob';
+				return xhr;
+			},
+			success: function(blob) {
+				if (!blob || blob.size === 0) {
+					alert("No PDF generated.");
+					return;
 				}
-				$('#vdrinvoicelist').removeClass('green-border');
+				var link = document.createElement('a');
+				link.href = window.URL.createObjectURL(blob);
+				link.download = "Canteen_Opening_Closing_Report.pdf";
+				document.body.appendChild(link);
+				link.click();
+				document.body.removeChild(link);
+			},
+			error: function(xhr, status, error) {
+				console.error("Error details: ", error);
+				alert("Failed to generate report.");
+			}
+		});
+}
 
-				let form = $('<form>', {
-					method: 'GET',
-					action: contextPath + '/portal/CanteenSalesItemDetailsExcel'
-				});
-				form.append($('<input>', {
-					type: 'hidden',
-					name: 'ginvoiceno',
-					value: invoicelist
-				}));
-				form.append($('<input>', {
-					type: 'hidden',
-					name: 'datevalue',
-					value: datevalue
-				}));
-				/*form.append($('<input>', {
-					type: 'hidden',
-					name: 'qureid',
-					value: qureid
-				}));*/
-				$('body').append(form);
-				form.submit();
-			});
-		
-			$(document)
-				.off('click', '#mkjcsalevendorwisereport')
-				.on('click', '#mkjcsalevendorwisereport', function(e) {
-					e.preventDefault();
-					let datevalue = $('#getdatevalue').val();
-					let invoicelist = $('#vdrinvoicelist').val();
-					let vendorid = $('#prllvendorlist').val();
-					// Null / Empty validation
-
-					if (vendorid == null || vendorid.trim() === "") {
-						alert("Please select the vendor name");
-						$('#prllvendorlist').addClass('green-border');
-						return false;
-					}
-					$('#prllvendorlist').removeClass('green-border');
-					let form = $('<form>', {
-						method: 'GET',
-						action: contextPath + '/portal/CanteenSalesItemDetailsExcel'
-					});
-					form.append($('<input>', {
-						type: 'hidden',
-						name: 'ginvoiceno',
-						value: invoicelist
-					}));
-					form.append($('<input>', {
-						type: 'hidden',
-						name: 'datevalue',
-						value: datevalue
-					}));
-					form.append($('<input>', {
-						type: 'hidden',
-						name: 'vendorid',
-						value: vendorid
-					}));
-					$('body').append(form);
-					form.submit();
-				});
-			
 $(document).ready(function() {
 	$(document).off("click", "#villageortown").on("click", "#villageortown", function(e) {
 		e.preventDefault(); // Prevent default link behavior

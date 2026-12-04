@@ -342,6 +342,18 @@ SELECT 1, COALESCE(MAX(billno), 0)FROM canteenpermabillentry;
 ALTER TABLE canteentempbillentry
 ADD INDEX idx_temp_username_tbeid (username, tbeid);
 
+create table cantopendcloseentry(copclid int(8)primary key auto_increment not null,cinid int(8),datevalue date,
+vdrid int(8),invoiceno varchar(30),itemid int(3),unit varchar(8),totqty varchar(10),remitem decimal(19,2),
+gstrate varchar(10),purchaseprice double(19,2),totalamount double(19,2),unitgstprice double(19,2),
+totgstprice double(19,2),saleprice double(19,2),totalsaleprice double(19,2),username varchar(100),
+status varchar(30),createdat datetime,foreign key(itemid)references canteenitemtype(itemid),
+foreign key(vdrid) references vendorprofile(vdrid),foreign key(cinid) references canteeninvoiceentry(cinid));
+
+CREATE INDEX idx_cantopendclose_cinid_date
+ON cantopendcloseentry(cinid, datevalue);
+
+
+
 //
 Bus transport
 

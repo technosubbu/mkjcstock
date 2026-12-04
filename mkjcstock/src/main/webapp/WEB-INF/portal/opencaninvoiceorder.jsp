@@ -262,7 +262,13 @@ table {
 						<div class="card">
 							<div class="card-body">
 								<div class="row g-3 align-items-end">
-									<!-- Date -->
+									<div class="col-auto">
+										<div class="form-group mb-0">
+											<label for="getdatevalue">Date</label> <input
+												class="form-control" type="date" id="getdatevalue"
+												name="getdatevalue" value="" />
+										</div>
+									</div>
 									<div class="col-12 col-md-4 col-lg-3">
 										<label for="vdrinvoicelist">Invoice List</label> <select
 											class="form-control" id="vdrinvoicelist"
@@ -272,8 +278,6 @@ table {
 											<%
 											CanteenItemTypeService vdrService = new CanteenItemTypeService();
 												ItemBean vBean = new ItemBean();
-												String activestatus="active";
-												vBean.setStatus(activestatus);
 											List<ItemBean> vdrBean = vdrService.getUniqueCanteenItemInvoiceDetails(vBean);
 											Iterator<ItemBean> vdrItrBean = vdrBean.listIterator();
 											while (vdrItrBean.hasNext()) {
@@ -291,14 +295,14 @@ table {
 									<!-- Fix Date -->
 									<div class="col-12 col-md-4 col-lg-3">
 										<div class="form-group mb-0">
-											<button type="button" class="btn btn-info w-100"
-												onclick="setthecinid()">Set the date</button>
+											<button type="button" class="btn btn-info"
+												onclick="setthecinid()">Get the Details</button>
 										</div>
 									</div>
 									<!-- Get Date Based -->
 									<div class="col-12 col-md-4 col-lg-3">
 										<div class="form-group mb-0">
-											<button type="button" class="btn btn-light border w-100"
+											<button type="button" class="btn btn-light border"
 												id="downinvoicedetails">
 												<i class="fas fa-file-excel"></i> &nbsp;Get the Invoice Details</button>
 										</div>
@@ -367,10 +371,10 @@ table {
 										%>
 									</table>
 								</div>
-								<div class="card-footer justify-content-between">
+								<!-- <div class="card-footer justify-content-between">
 									<input type="submit" class="btn btn-success ml-8"
 									 value="Add for Order" onclick="openforcustorders()">
-								</div>
+								</div> -->
 							</div>
 						</div>
 					</div>

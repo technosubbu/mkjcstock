@@ -18,7 +18,7 @@ import com.mkjcstock.service.canteen.CanteenItemTypeService;
 public class AddCanteenInvoice extends HttpServlet {
 	private static final long serialVersionUID = 1L;
 	private static final Logger log = LogManager.getLogger(AddCanteenInvoice.class);
-	private static final String JSP_PATH = "/WEB-INF/portal/mkjcbilling.jsp";
+	private static final String JSP_PATH = "/WEB-INF/portal/mkjcbillingso.jsp";
 	protected void doPost(HttpServletRequest request, HttpServletResponse response)
 			throws ServletException, IOException {
 		RequestDispatcher dispatcher = request.getRequestDispatcher(JSP_PATH);

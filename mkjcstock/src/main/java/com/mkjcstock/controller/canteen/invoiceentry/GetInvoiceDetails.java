@@ -29,6 +29,7 @@ public class GetInvoiceDetails extends HttpServlet {
         Gson gson = new Gson(); 
         try {
         String datevalueis=request.getParameter("newdatevalue");
+        
 		ItemBean bbean=new ItemBean();
 		bbean.setDatevalue(datevalueis);
 		

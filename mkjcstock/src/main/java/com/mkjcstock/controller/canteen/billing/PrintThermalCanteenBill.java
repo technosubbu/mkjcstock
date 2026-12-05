@@ -27,22 +27,15 @@ public class PrintThermalCanteenBill extends HttpServlet {
             searchBean.setBillno(billno.trim());
             CanteenItemTypeService service =
                     new CanteenItemTypeService();
-            List<ItemBean> billList =
-                    service.getPermaBillEntryDetails(searchBean);
+            List<ItemBean> billList = service.getPermaBillEntryDetails(searchBean);
             if (billList != null && !billList.isEmpty()) {
                 request.setAttribute("billDetails", billList.get(0));
-                request.getRequestDispatcher(
-                    "/WEB-INF/portal/thermalprintpermabill.jsp"
-                ).forward(request, response);
+                request.getRequestDispatcher("/WEB-INF/portal/thermalprintpermabill.jsp").forward(request, response);
             } else {
-                response.sendError(HttpServletResponse.SC_NOT_FOUND,
-                        "Bill details not found");
+                response.sendError(HttpServletResponse.SC_NOT_FOUND,"Bill details not found");
             }
         } catch (Exception e) {
-
-            getServletContext().log(
-                    "Error printing permanent bill", e);
-
+            getServletContext().log("Error printing permanent bill", e);
             throw new ServletException(e);
         }
     }

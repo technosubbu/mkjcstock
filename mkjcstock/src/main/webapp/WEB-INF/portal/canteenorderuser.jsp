@@ -297,7 +297,7 @@ rotate(
     			</a>
     			</li>
     			
-    			<li class="nav-item" id="mkjcbillprint">
+    			<li class="nav-item" id="mkjcbillprintdetails"><!-- "mkjcbillprintdetails" -->
     			<a href="#" class="nav-link" 
       			style="background: #5b8c84; font-weight: bold; color: white;">
         			<i class="fas fa-tachometer-alt nav-icon"></i>

@@ -278,7 +278,13 @@ table {
 						<td>Rs.<%=sbean.getTotalsaleprice() %></td>
 						<td><%=sbean.getUsername() %></td>
 						<td>
-						<button type="button" id="<%=sbean.getBillno()%>"
+						<button type="button"
+        						title="Instant Print Bill"
+        						class="btn btn-success btn-sm"
+        						onclick="instantPrintBill('<%=sbean.getBillno()%>')">
+    					<i class="fas fa-print"></i> <b>Instant Print</b>
+						</button>
+					<%-- 	<button type="button" id="<%=sbean.getBillno()%>"
 								title="Print the Bill"
     						class="btn btn-primary btn-sm"
     						onclick="thermalprintBill(this.id)">
@@ -290,7 +296,7 @@ table {
     						class="btn btn-primary btn-sm"
     						onclick="printBill(this.id)">
 						    <i class="fas fa-print"></i> <b>A4</b>
-						</button>
+						</button> --%>
 						<button class="btn btn-warning" id="<%=sbean.getBillno()%>"
 								onclick="delcanitemdetails(this.id)">
 								<i class="fas fa-times"></i> delete

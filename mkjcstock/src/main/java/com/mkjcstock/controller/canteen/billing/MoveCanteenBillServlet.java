@@ -26,42 +26,22 @@ public class MoveCanteenBillServlet extends HttpServlet {
     	ItemBean value=new ItemBean();
         response.setContentType("application/json");
         response.setCharacterEncoding("UTF-8");
-       
         Gson gson = new Gson();
         HttpSession session = request.getSession(false);
-
         if (session == null || session.getAttribute("username") == null) {
-
             response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
-
-            response.getWriter().write(
-                gson.toJson(new Response(
-                    false,
-                    0,
-                    "Session expired. Please login again."
-                ))
-            );
-
+            response.getWriter().write(gson.toJson(new Response(false,0,"Session expired. Please login again.")));
             return;
         }
-
         String username = (String) session.getAttribute("username");
-
         Connection con = null;
-
         try {
-
             con = new DBConnection().getconnection();
-
             value.setUsername(username);
-
             CanteenItemTypeService service =
                 new CanteenItemTypeService();
-
             int billno = service.moveTempBillToPermanent(con, value);
-
             if (billno > 0) {
-
                 response.getWriter().write(
                     gson.toJson(new Response(
                         true,

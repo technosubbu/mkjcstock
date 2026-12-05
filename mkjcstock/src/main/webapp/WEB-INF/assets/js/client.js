@@ -278,19 +278,33 @@ $('#secsparevalues').DataTable({
 })
 
 $(document).ready(function() {
-	var loaderTemplate = $('#global-loader').outerHTML || $('#global-loader')[0].outerHTML;
+
+	var loaderTemplate = '';
+
+	// Get loader HTML safely
+	if ($('#global-loader').length > 0) {
+		loaderTemplate = $('#global-loader')[0].outerHTML;
+	}
+
 	$(document).ajaxStart(function() {
-		if ($('#global-loader').length === 0) {
+
+		// Create loader if it does not exist
+		if ($('#global-loader').length === 0 && loaderTemplate !== '') {
 			$('.content-wrapper').append(loaderTemplate);
 		}
+
 		$('#global-loader').css('display', 'flex');
+
 	});
 
 	$(document).ajaxStop(function() {
+
 		$('#global-loader').hide();
+
 	});
 
 });
+
 
 // amount value checkup
 $(document).on('input appropriatetychange paste', '.user-amount', function() {
@@ -26586,29 +26600,51 @@ function downcanitemreport() {
 	});
 }
 
+
 $(document).ready(function() {
-	// Standardized delegated event unbinding to prevent memory leaks or dual triggers
-	$(document).off("click", "#canteenbilling").on("click", "#canteenbilling", function(e) {
-		e.preventDefault();
-		$.ajax({
-			url: "portal/JSPFileHandler",
-			type: "GET",
-			data: { page: "canteenbilling" },
-			dataType: "html", // Best Practice: Explicitly tell jQuery to expect HTML text back
-			success: function(result) {
-				$(".content-wrapper").html(result);
-			},
-			error: function(xhr, status, error) {
-				if (xhr.status === 403) {
-					alert("Security Error: You are not authorized.");
-				} else if (xhr.status === 404) {
-					alert("Error: The requested page could not be found.");
-				} else {
-					alert("An unexpected error occurred. Please try again.");
+
+	$(document).off("click", "#canteenbilling")
+		.on("click", "#canteenbilling", function(e) {
+
+			e.preventDefault();
+
+			$.ajax({
+				url: "portal/JSPFileHandler",
+				type: "GET",
+				data: {
+					page: "canteenbilling"
+				},
+				dataType: "html",
+
+				success: function(result) {
+
+					if ($(".content-wrapper").length === 0) {
+						console.error("content-wrapper element not found");
+						return;
+					}
+
+					$(".content-wrapper").html(result);
+
+					console.log("Canteen billing loaded successfully");
+				},
+
+				error: function(xhr, status, error) {
+
+					console.error("AJAX Error:", error);
+					console.error("Response:", xhr.responseText);
+
+					if (xhr.status === 403) {
+						alert("Security Error: You are not authorized.");
+					} else if (xhr.status === 404) {
+						alert("Requested page not found.");
+					} else {
+						alert("Unable to load canteen billing.");
+					}
 				}
-			}
+			});
+
 		});
-	});
+
 });
 
 function cleargstpercentage() {
@@ -26891,12 +26927,12 @@ $(document)
 	});
 
 $(document).ready(function() {
-	$(document).off("click", "#mkjcbilling").on("click", "#mkjcbilling", function(e) {
+	$(document).off("click", "#mkjcbillingso").on("click", "#mkjcbillingso", function(e) {
 		e.preventDefault();
 		$.ajax({
 			url: "portal/JSPFileHandler",
 			type: "GET",
-			data: { page: "mkjcbilling" },
+			data: { page: "mkjcbillingso" },
 			dataType: "html", // Best Practice: Explicitly tell jQuery to expect HTML text back
 			success: function(result) {
 				$(".content-wrapper").html(result);
@@ -26915,46 +26951,65 @@ $(document).ready(function() {
 });
 
 function gettotalqtyvalue(getvalue) {
-	$('#addbuttonnotavails').prop('disabled', false);
+	let cinid = $('#canteenitem option:selected').data('cinid');
+	let itemid = $('#canteenitem').val();
+	let totqty = parseFloat(getvalue);
+	console.log(totqty + " this is total quantity- " + "Cinid: " + cinid + "itemid: " + itemid);
+	$('#addbuttonnotavails').prop('disabled', true);
 	$('#purvalue').val('');
 	$('#remitem').val('');
+	if (!itemid || !cinid || !getvalue || isNaN(totqty) || totqty <= 0) {
+		return;
+	}
 	$.ajax({
-		url: 'portal/GetInvoiceDetails',
+		url: 'portal/GetCanteenItemPriceQtyDetails',
 		type: 'GET',
 		dataType: 'json',
-		data: { newgetvalue: getvalue },
-		success: function(data) {
-			$.each(data, function(i, obj) {
-				let unitsale = parseFloat(obj.saleprice) || 0;
-				let totqty = parseFloat(getvalue) || 0;
-				let remitemvalue = parseFloat(obj.remitem) || 0;
-				let purchasevalue = unitsale * totqty;
-				let remitemidvalue = $("#remitem");
-				if (remitemvalue === 0) {
-					$('#remitem').val("Out of Stock");
-					remitemidvalue.css("color", "red");
-					$('#purvalue').val('');
-					$('#addbuttonnotavails').prop('disabled', true);
-				}
-				else if (totqty > remitemvalue) {
-					$('#remitem').val("Only " + remitemvalue + " Items Available");
-					remitemidvalue.css("color", "red");
-					$('#purvalue').val('');
-					$('#addbuttonnotavails').prop('disabled', true);
-				}
-				else {
-					let remainingqty = remitemvalue - totqty;
-					$('#remitem').val(remainingqty);
-					remitemidvalue.css("color", "blue");
-					$('#purvalue').val(purchasevalue);
-					$('#addbuttonnotavails').prop('disabled', false);
-				}
-				$('#subtotal').val();
-			});
-		}
 
+		data: {
+			newgetvalue: totqty,
+			gcinid: cinid,
+			gitemid: itemid
+		},
+		success: function(data) {
+			if (!data || data.length === 0) {
+				$('#remitem').val('Data Not Found');
+				$('#remitem').css('color', 'red');
+				$('#purvalue').val('');
+				$('#addbuttonnotavails').prop('disabled', true);
+				return;
+			}
+			let obj = data[0];
+			let unitsale = parseFloat(obj.saleprice) || 0;
+			let remitemvalue = parseFloat(obj.remitem);
+			if (isNaN(remitemvalue) || remitemvalue <= 0) {
+				$('#remitem').val('Out of Stock');
+				$('#remitem').css('color', 'red');
+				$('#purvalue').val('');
+				$('#addbuttonnotavails').prop('disabled', true);
+			}
+			else if (totqty > remitemvalue) {
+				$('#remitem').val('Only ' + remitemvalue + ' Items Available');
+				$('#remitem').css('color', 'red');
+				$('#purvalue').val('');
+				$('#addbuttonnotavails').prop('disabled', true);
+			}
+			else {
+				let remainingqty = remitemvalue - totqty;
+				$('#remitem').val(remainingqty);
+				$('#remitem').css('color', 'blue');
+				$('#purvalue').val((unitsale * totqty).toFixed(2));
+				$('#addbuttonnotavails').prop('disabled', false);
+			}
+		},
+		error: function() {
+			$('#remitem').val('Unable to Fetch Stock').css('color', 'red');
+			$('#purvalue').val('');
+			$('#addbuttonnotavails').prop('disabled', true);
+		}
 	});
 }
+
 
 $(document).ready(function() {
 	$('#getdatevalue').on('change', function() {
@@ -27103,8 +27158,7 @@ function movetempbill() {
 }
 
 $(document).ready(function() {
-	// Standardized delegated event unbinding to prevent memory leaks or dual triggers
-	$(document).off("click", "#mkjcbillprint").on("click", "#mkjcbillprint", function(e) {
+	$(document).off("click", "#mkjcbillprintdetails").on("click", "#mkjcbillprintdetails", function(e) {
 		e.preventDefault();
 		$.ajax({
 			url: "portal/JSPFileHandler",
@@ -27126,6 +27180,7 @@ $(document).ready(function() {
 		});
 	});
 });
+
 
 $(document).ready(function() {
 	// Standardized delegated event unbinding to prevent memory leaks or dual triggers
@@ -27253,6 +27308,30 @@ function delcanitemdetails(qupre) {
 	$.ajax({
 		type: "POST",
 		url: "portal/DeleteCanBillDetailsonBilling",
+		data: {
+			delitemid: qupre
+		},
+		async: true,
+		success: function(data) {
+			$('.content-wrapper').html(data);
+		},
+		error: function(xhr) {
+			if (xhr.status == 403) {
+				alert("Security Error: You are not authorized.");
+			} else {
+				alert("Unable to delete the record.");
+			}
+		}
+	});
+}
+
+function delcanitemdetailsindi(qupre) {
+	if (!confirm("Are you sure you want to delete this?")) {
+		return;
+	}
+	$.ajax({
+		type: "POST",
+		url: "portal/DeleteCafeBillOrderPage",
 		data: {
 			delitemid: qupre
 		},
@@ -28135,71 +28214,71 @@ function openfrordrcinid(cinid) {
 
 function closefrordrcinid(cinid) {
 
-    let gcinid = cinid;
-    let datevalue = $('#getdatevalue').val();
+	let gcinid = cinid;
+	let datevalue = $('#getdatevalue').val();
 
-    if (!gcinid || gcinid === 'null' || gcinid === '0') {
+	if (!gcinid || gcinid === 'null' || gcinid === '0') {
 
-        $('#vdrinvoicelist').addClass('green-border');
+		$('#vdrinvoicelist').addClass('green-border');
 
-        alert("Select an invoice to proceed.");
+		alert("Select an invoice to proceed.");
 
-        $('#vdrinvoicelist').focus();
+		$('#vdrinvoicelist').focus();
 
-        return false;
-    }
+		return false;
+	}
 
-    if (!datevalue) {
+	if (!datevalue) {
 
-        alert("Please select the invoice date.");
+		alert("Please select the invoice date.");
 
-        $('#getdatevalue').focus();
+		$('#getdatevalue').focus();
 
-        return false;
-    }
+		return false;
+	}
 
-    $('#vdrinvoicelist').removeClass('green-border');
+	$('#vdrinvoicelist').removeClass('green-border');
 
-    $.ajax({
+	$.ajax({
 
-        type: "POST",
+		type: "POST",
 
-        url: "portal/CloseCinidBilledone",
+		url: "portal/CloseCinidBilledone",
 
-        data: {
-            getcinid: gcinid,
-            datevalue: datevalue
-        },
+		data: {
+			getcinid: gcinid,
+			datevalue: datevalue
+		},
 
-        success: function(data) {
+		success: function(data) {
 
-            isFormValid1 = data;
+			isFormValid1 = data;
 
-            $("#updateyearbtn").attr("disabled", true);
+			$("#updateyearbtn").attr("disabled", true);
 
-            $('.content-wrapper').html(data);
+			$('.content-wrapper').html(data);
 
-        },
+		},
 
-        error: function(xhr, status, error) {
+		error: function(xhr, status, error) {
 
-            if (xhr.status === 403) {
+			if (xhr.status === 403) {
 
-                alert("Security Error: You are not authorized.");
+				alert("Security Error: You are not authorized.");
 
-            } else {
+			} else {
 
-                alert("An unexpected error occurred. Please try again.");
+				alert("An unexpected error occurred. Please try again.");
 
-            }
+			}
 
-            console.error("AJAX Error:", error);
+			console.error("AJAX Error:", error);
 
-        }
+		}
 
-    });
+	});
 
-    return false;
+	return false;
 }
 
 
@@ -28225,7 +28304,7 @@ function dailyreport() {
 }
 
 function getdatedetails() {
-	let datevalue=$('#getdatevalue').val();
+	let datevalue = $('#getdatevalue').val();
 	$.ajax({
 		url: 'portal/GetDateBasedOpeneddClosed',
 		type: 'GET',
@@ -28243,7 +28322,8 @@ function getdatedetails() {
 						 <td>${obj.itemname}</td>
 						 <td>${obj.totqty}(${obj.unittype})</td>
 						 <td>${obj.remitem}</td>
-						 <td><span>${obj.status}</span></td></tr>`;});
+						 <td><span>${obj.status}</span></td></tr>`;
+			});
 			if (rows === "") {
 				rows = `<tr><td colspan="9" class="text-center">No Records Found</td></tr>`;
 			}
@@ -28252,40 +28332,83 @@ function getdatedetails() {
 	});
 }
 
-function downopenpdfreport(getstatus)
-{
-	let datevalue=$('#getdatevalue').val();
-	let opstatus=getstatus;
+function downopenpdfreport(getstatus) {
+	let datevalue = $('#getdatevalue').val();
+	let opstatus = getstatus;
 	$.ajax({
-			url: "portal/GetCanteenDatewiseReport",
-			type: "GET",
-			data: {
-				   gcdatevalue:datevalue,
-				   getstatus:opstatus
-			},
-			xhr: function() {
-				var xhr = new window.XMLHttpRequest();
-				xhr.responseType = 'blob';
-				return xhr;
-			},
-			success: function(blob) {
-				if (!blob || blob.size === 0) {
-					alert("No PDF generated.");
-					return;
-				}
-				var link = document.createElement('a');
-				link.href = window.URL.createObjectURL(blob);
-				link.download = "Canteen_Opening_Closing_Report.pdf";
-				document.body.appendChild(link);
-				link.click();
-				document.body.removeChild(link);
-			},
-			error: function(xhr, status, error) {
-				console.error("Error details: ", error);
-				alert("Failed to generate report.");
+		url: "portal/GetCanteenDatewiseReport",
+		type: "GET",
+		data: {
+			gcdatevalue: datevalue,
+			getstatus: opstatus
+		},
+		xhr: function() {
+			var xhr = new window.XMLHttpRequest();
+			xhr.responseType = 'blob';
+			return xhr;
+		},
+		success: function(blob) {
+			if (!blob || blob.size === 0) {
+				alert("No PDF generated.");
+				return;
 			}
-		});
+			var link = document.createElement('a');
+			link.href = window.URL.createObjectURL(blob);
+			link.download = "Canteen_Opening_Closing_Report.pdf";
+			document.body.appendChild(link);
+			link.click();
+			document.body.removeChild(link);
+		},
+		error: function(xhr, status, error) {
+			console.error("Error details: ", error);
+			alert("Failed to generate report.");
+		}
+	});
 }
+
+function instantPrintBill(billno) {
+
+	// Create hidden iframe
+	var printFrame = document.createElement("iframe");
+
+	printFrame.style.position = "fixed";
+	printFrame.style.left = "-10000px";
+	printFrame.style.top = "0";
+	printFrame.style.width = "80mm";
+	printFrame.style.height = "1px";
+	printFrame.style.border = "0";
+
+	document.body.appendChild(printFrame);
+
+	// Load bill JSP through servlet
+	printFrame.onload = function() {
+
+		try {
+
+			var printWindow = printFrame.contentWindow;
+
+			printWindow.addEventListener("afterprint", function() {
+				document.body.removeChild(printFrame);
+			});
+
+			// Directly open print dialog
+			setTimeout(function() {
+				printWindow.focus();
+				printWindow.print();
+			}, 500);
+
+		} catch (e) {
+			console.error("Print error:", e);
+		}
+	};
+
+	printFrame.src = contextPath +
+		'/PrintThermalCanteenBill?billno=' +
+		encodeURIComponent(billno);
+
+}
+
+
 
 $(document).ready(function() {
 	$(document).off("click", "#villageortown").on("click", "#villageortown", function(e) {

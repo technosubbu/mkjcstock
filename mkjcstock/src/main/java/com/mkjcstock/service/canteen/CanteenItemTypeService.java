@@ -616,22 +616,35 @@ public class CanteenItemTypeService {
 	}
 
 	public List<ItemBean> getPermaBillEntryDetails(ItemBean bean) {
-		Connection con = null;
-		try {
-			con = db.getconnection();
-			TransactionManager.begin(con);
-			List<ItemBean> list = nDao.getPermaBillEntryDetails(con, bean);
-			TransactionManager.commit(con);
-			return list;
-		} catch (Exception e) {
-			TransactionManager.rollback(con);
-			e.printStackTrace();
-			return null;
-		} finally {
-			TransactionManager.end(con);
-			db.closeConnection(con);
-		}
+
+	    Connection con = null;
+
+	    try {
+	        con = db.getconnection();
+
+	        TransactionManager.begin(con);
+
+	        List<ItemBean> list =
+	            nDao.getPermaBillEntryDetails(con, bean);
+
+	        TransactionManager.commit(con);
+
+	        return list;
+
+	    } catch (Exception e) {
+
+	        TransactionManager.rollback(con);
+	        e.printStackTrace();
+
+	        return new ArrayList<>();
+
+	    } finally {
+
+	        TransactionManager.end(con);
+	        db.closeConnection(con);
+	    }
 	}
+
 
 	public List<ItemBean> getPermaBillFullEntryDetails(ItemBean bean) {
 		Connection con = null;

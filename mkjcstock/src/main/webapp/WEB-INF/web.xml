@@ -3452,6 +3452,18 @@
 		<url-pattern>/portal/DeleteCanBillDetailsonBilling</url-pattern>
 	</servlet-mapping>
 
+
+<servlet>
+		<description></description>
+		<display-name>DeleteCafeBillOrderPage</display-name>
+		<servlet-name>DeleteCafeBillOrderPage</servlet-name>
+		<servlet-class>com.mkjcstock.controller.canteen.DeleteCafeBillOrderPage</servlet-class>
+	</servlet>
+	<servlet-mapping>
+		<servlet-name>DeleteCafeBillOrderPage</servlet-name>
+		<url-pattern>/portal/DeleteCafeBillOrderPage</url-pattern>
+	</servlet-mapping>
+
 	<servlet>
 		<description></description>
 		<display-name>PrintThermalCanteenBill</display-name>
@@ -3563,5 +3575,15 @@
 	<servlet-mapping>
 		<servlet-name>GetCanteenDatewiseReport</servlet-name>
 		<url-pattern>/portal/GetCanteenDatewiseReport</url-pattern>
+	</servlet-mapping>
+	<servlet>
+		<description></description>
+		<display-name>GetCanteenItemPriceQtyDetails</display-name>
+		<servlet-name>GetCanteenItemPriceQtyDetails</servlet-name>
+		<servlet-class>com.mkjcstock.controller.canteen.invoiceentry.GetCanteenItemPriceQtyDetails</servlet-class>
+	</servlet>
+	<servlet-mapping>
+		<servlet-name>GetCanteenItemPriceQtyDetails</servlet-name>
+		<url-pattern>/portal/GetCanteenItemPriceQtyDetails</url-pattern>
 	</servlet-mapping>
 </web-app>

@@ -115,10 +115,8 @@ table {
 			if (cookie.getName().equals("JSESSIONID"))
 		sessionID = cookie.getValue();
 		}
-	}
-	%>
-	<%
-	String datevalue = (String) (request.getAttribute("udatevalue") != null
+	}%>
+	<%String datevalue = (String) (request.getAttribute("udatevalue") != null
 			? request.getAttribute("udatevalue")
 			: request.getSession().getAttribute("default_datevalue"));
 	String ucusdetails = (String) (request.getAttribute("ucusdetails") != null
@@ -136,7 +134,6 @@ table {
 	String sgst = (String) (request.getAttribute("sgst") != null
 			? request.getAttribute("sgst")
 			: request.getSession().getAttribute("default_sgst"));
-
 	String getdatevalue = (datevalue == null) ? "not set" : datevalue;
 	String getucusdetails = (ucusdetails == null) ? "not set" : ucusdetails;
 	String getucusdetailsname = (ucusdetailsname == null) ? "not set" : ucusdetailsname;
@@ -153,7 +150,6 @@ table {
 	String geterror = request.getParameter("error");
 	String getmessage = request.getParameter("message");
 	String updatemessage = request.getParameter("updatemess");
-
 	successMessage = (String) session.getAttribute("successMessage");
 	errorMessage = (String) session.getAttribute("errorMessage");
 	getdelmessage = (String) session.getAttribute("delmessage");
@@ -240,12 +236,9 @@ table {
 				<div class="card-header">
 					<h3 class="card-title">History</h3>
 				</div>
-				<div class="card-body table-responsive">
-					<div class="card col-12">
-						<div class="card-body table-responsive p-0">
-							<table id="dataTable"
-								class="table table-head-fixed table-hover text-nowrap"
-								class="display" style="width: 100%">
+				<div class="card-body">
+					<table id="dataTable"
+								class="table table-head-fixed table-hover text-nowrap" style="width: 100%">
 								<thead>
 									<tr>
 										<th width="5%">Si. No.</th>
@@ -258,67 +251,81 @@ table {
 								   </tr>
 								</thead>
 									<tbody id="tbodyid">
-					<%!int x = 1;%>
-					<%int count = 0; 	%>
-					<%CanteenItemTypeService service = new CanteenItemTypeService();
-					ItemBean bean=new ItemBean();
-					String astatus="active";
-					bean.setUsername(user);
-					bean.setStatus(astatus);
-					List<ItemBean> l = service.getPermaBillEntryDetails(bean);
-					Iterator<ItemBean> itr = l.listIterator();
-					while (itr.hasNext()) {
-						if (count % 2 == 0) {
-							ItemBean sbean = (ItemBean) itr.next();	%>
-					<tr>
-						<td><%=x%>.<%x++;%></td>
-						<td><%=sbean.getBillno()%></td>
-						<td><%=sbean.getDatevalue()%></td>
-						<td><%=sbean.getItemquantity()%></td>
-						<td>Rs.<%=sbean.getTotalsaleprice() %></td>
-						<td><%=sbean.getUsername() %></td>
-						<td>
-						<button type="button" id="<%=sbean.getBillno()%>"
-								title="Print the Bill"
-    						class="btn btn-primary btn-sm"
-    						onclick="thermalprintBill(this.id)">
-						    <i class="fas fa-print"></i> <b>Thermal</b>
-						</button>
-						
-						<button type="button" id="<%=sbean.getBillno()%>"
-								title="Print the Bill"
-    						class="btn btn-primary btn-sm"
-    						onclick="printBill(this.id)">
-						    <i class="fas fa-print"></i> <b>A4</b>
-						</button>
-						<button class="btn btn-warning" id="<%=sbean.getBillno()%>"
-								onclick="delcanitemdetails(this.id)">
-								<i class="fas fa-times"></i> delete
-						</button>
-											
-						<%-- <button class="btn btn-info" id="<%=sbean.getBillno()%>"
-								title="Collect the cash"
-								data-toggle="modal" data-target="#updateacademicyear-modal"
-								onclick="collectcash(this.id)"><i class="fas fa-wallet"></i></button> --%>
-						</td>
-					</tr>
-					<% }count++;	%>
-					<% 	} 		%>
-					<% 	if (count == 0) { 	%>
-					<tr class="empty">
-						<td colspan="7" class="text-center">No Records Found</td>
 
-					</tr>
-					<%}%>
-				</tbody>
-				<% 	x = 1;  %>
+<%
+int count = 0;
+int serialNo = 1;
+
+CanteenItemTypeService service = new CanteenItemTypeService();
+
+ItemBean bean = new ItemBean();
+bean.setUsername(user);
+bean.setStatus("active");
+
+List<ItemBean> l = service.getPermaBillEntryDetails(bean);
+
+if (l != null && !l.isEmpty()) {
+
+    for (ItemBean sbean : l) {
+%>
+
+<tr>
+    <td><%= serialNo++ %>.</td>
+
+    <td><%= sbean.getBillno() %></td>
+
+    <td><%= sbean.getDatevalue() %></td>
+
+    <td><%= sbean.getItemquantity() %></td>
+
+    <td>Rs. <%= sbean.getTotalsaleprice() %></td>
+
+    <td><%= sbean.getUsername() %></td>
+
+    <td>
+
+        <button class="btn btn-warning"
+                id="<%= sbean.getBillno() %>"
+                onclick="delcanitemdetails(this.id)">
+            <i class="fas fa-times"></i> Delete
+        </button>
+
+        <button type="button"
+                class="btn btn-success btn-sm"
+                onclick="instantPrintBill('<%= sbean.getBillno() %>')">
+            <i class="fas fa-print"></i>
+            <b>Instant Print</b>
+        </button>
+
+    </td>
+</tr>
+
+<%
+        count++;
+    }
+
+} else {
+%>
+
+<tr>
+    <td colspan="7" class="text-center">
+        No Records Found
+    </td>
+</tr>
+
+<%
+}
+%>
+
+</tbody>
+
+				<% 	serialNo = 1;  %>
 							</table>
 						</div>
 					</div>
 				</div>
 			</div>
-		</div>
-	</div>
+		
 	
 	<div id="updateacademicyear-modal" class="modal fade"
 		data-backdrop="false" tabindex="-1" aria-hidden="true">

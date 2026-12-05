@@ -318,20 +318,22 @@ rotate(
     			</a>
     			</li>
     			
-    			<li class="nav-item" id="mkjcbilling">
+    			<li class="nav-item" id="mkjcbillingso">
     			<a href="#" class="nav-link" 
       			style="background: #1e3934; font-weight: bold; color: white;">
         			<i class="fas fa-tachometer-alt nav-icon"></i>
-        			<p>Bill Entry</p>
+        			<p>Order Entry</p>
     			</a>
     			</li>
+    			
     			<li class="nav-item" id="mkjcbillprintu">
     			<a href="#" class="nav-link" 
       			style="background: #5b8c84; font-weight: bold; color: white;">
         			<i class="fas fa-tachometer-alt nav-icon"></i>
-        			<p>Bill Print</p>
+        			<p>Order Print</p>
     			</a>
     			</li>
+    			
     			<li class="nav-item" id="cafereport">
     			<a href="#" class="nav-link" 
       			style="background: #1e3934; font-weight: bold; color: white;">
@@ -339,11 +341,11 @@ rotate(
         			<p>Report</p>
     			</a>
     			</li>
+    			
     			</ul>
 				</nav>
 				</div>
 		</aside>
-
 		<!-- Content Wrapper. Contains page content -->
 		<div id="pagemaincontent" class="content-wrapper"
 			style="background-color: #e3d6bb;">
@@ -355,7 +357,7 @@ rotate(
 							<h1 class="m-0">Dashboard</h1>
 						</div>
 						</div>
-					<!-- /.row -->
+					<!--/.row -->
 				</div>
 				<!-- /.container-fluid -->
 			</div>
@@ -375,7 +377,7 @@ rotate(
 			<strong>Copyright &copy; 2026 &nbsp; &nbsp; <a href="http://mkjc.in/">MKJC</a>.
 			</strong>&nbsp; &nbsp;  All rights reserved.
 			<div class="float-right d-none d-sm-inline-block">
-				<b>Version</b> 0.2.3 (Alpha)
+				<b>Version</b> 0.5.3 (Alpha)
 			</div>
 
 		</footer>

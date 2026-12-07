@@ -7,6 +7,7 @@ import java.util.List;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import com.mkjcstock.bean.canteen.ItemBean;
+import com.mkjcstock.bean.general.sitesettings.floor.FloorSettingsBean;
 import com.mkjcstock.dao.canteen.CanteenDao;
 import com.mkjcstock.dao.canteen.InvoiceOpenResult;
 import com.mkjcstock.dao.connection.DBConnection;
@@ -1010,4 +1011,64 @@ public class CanteenItemTypeService {
 			db.closeConnection(con);
 		}
 	}
+	
+	public List<ItemBean> getCafeInvoiceDetails(ItemBean bbean)
+	{
+		return nDao.getCafeInvoiceDetails(bbean);
+	}
+	
+	public InvoiceOpenResult updateInvoiceReturnItems(ItemBean bean) {
+	    Connection con = null;
+	    try {
+	        con = db.getconnection();
+	        if (con == null) {
+	            throw new SQLException("Database connection is null.");
+	        }
+	        TransactionManager.begin(con);
+	        InvoiceOpenResult result =
+	                nDao.updateInvoiceReturnItems(con, bean);
+
+	        if (result == InvoiceOpenResult.RETURNED) {
+	            TransactionManager.commit(con);
+	            log.info("Item return successful. cinid: {}, quantity: {}",
+	                    bean.getCinid(), bean.getRetitemqty());
+	        } else {
+	            TransactionManager.rollback(con);
+	            log.warn("Item return failed. cinid: {}, result: {}",
+	                    bean.getCinid(), result);
+	        }
+
+	        return result;
+
+	    } catch (Exception e) {
+	        log.error("DATABASE ERROR in updateInvoiceReturnItems. cinid: {}, date: {}",
+	                bean.getCinid(), bean.getDatevalue(), e);
+	        if (con != null) {
+	            try {
+	                TransactionManager.rollback(con);
+	            } catch (Exception rollbackEx) {
+	                log.error("Rollback failed.", rollbackEx);
+	            }
+	        }
+	        return InvoiceOpenResult.ERROR;
+	    } finally {
+
+	        if (con != null) {
+
+	            try {
+	                TransactionManager.end(con);
+	            } catch (Exception e) {
+	                log.error("Transaction cleanup failed.", e);
+	            }
+
+	            try {
+	                db.closeConnection(con);
+	            } catch (Exception e) {
+	                log.error("Connection closing failed.", e);
+	            }
+	        }
+	    }
+	}
+
+	
 }

@@ -3586,4 +3586,24 @@
 		<servlet-name>GetCanteenItemPriceQtyDetails</servlet-name>
 		<url-pattern>/portal/GetCanteenItemPriceQtyDetails</url-pattern>
 	</servlet-mapping>
+	<servlet>
+		<description></description>
+		<display-name>GetVendorInvoiceDetails</display-name>
+		<servlet-name>GetVendorInvoiceDetails</servlet-name>
+		<servlet-class>com.mkjcstock.controller.canteen.returns.GetVendorInvoiceDetails</servlet-class>
+	</servlet>
+	<servlet-mapping>
+		<servlet-name>GetVendorInvoiceDetails</servlet-name>
+		<url-pattern>/portal/GetVendorInvoiceDetails</url-pattern>
+	</servlet-mapping>
+	<servlet>
+		<description></description>
+		<display-name>AddCanteenItemReturn</display-name>
+		<servlet-name>AddCanteenItemReturn</servlet-name>
+		<servlet-class>com.mkjcstock.controller.canteen.returns.AddCanteenItemReturn</servlet-class>
+	</servlet>
+	<servlet-mapping>
+		<servlet-name>AddCanteenItemReturn</servlet-name>
+		<url-pattern>/portal/AddCanteenItemReturn</url-pattern>
+	</servlet-mapping>
 </web-app>

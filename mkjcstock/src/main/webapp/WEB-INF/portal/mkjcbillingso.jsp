@@ -299,8 +299,8 @@ table {
 								<div class="row">
 									<div class="col-12 col-md-6">
 										<div class="form-group">
-											<label for="getdatevalue">Date</label> <input type="date"
-												class="form-control" id="getdatevalue" name="getdatevalue"
+											<label for="ggetdatevalue">Date</label> <input type="date"
+												class="form-control" id="ggetdatevalue" name="ggetdatevalue"
 												autocomplete="off" required>
 										</div>
 									</div>
@@ -310,6 +310,7 @@ table {
 												class="form-control" id="canteenitem" name="canteenitem"
 												required>
 												<option value="">Select Any One</option>
+												<option value="" disabled="disabled">Item Code - Item Name - Remaining Item</option>
 												<% CanteenItemTypeService depService = new CanteenItemTypeService();
 												ItemBean dBean = new ItemBean();
 													String billstatus="opened";
@@ -322,7 +323,7 @@ table {
 												<option value="<%=sbd.getItemcode()%>"
 												data-cinid="<%=sbd.getCinid()%>">
 													<%=sbd.getItemcode()%> --
-													<%=sbd.getItemname()%>
+													<%=sbd.getItemname()%> -- (<%=sbd.getRemitem()%> - Nos.)
 												</option>
 												<%
 												}

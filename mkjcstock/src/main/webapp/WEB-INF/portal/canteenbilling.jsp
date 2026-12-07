@@ -290,7 +290,6 @@ table {
 							</button>
 						</div>
 					</div>
-					
 				</div>
 			</div>
 		</div>
@@ -383,7 +382,6 @@ table {
 							</div>
 						</div>
 
-
 						<div class="card col-12">
 							<div class="card-body">
 								<div class="row">
@@ -394,6 +392,7 @@ table {
 												class="form-control" id="canteenitem" name="canteenitem"
 												required>
 												<option value="">Select Any One</option>
+												<option value="" disabled="disabled">Item Code - Item Name</option>
 												<%
 												CanteenItemTypeService depService = new CanteenItemTypeService();
 												ItemBean dBean = new ItemBean();
@@ -402,15 +401,15 @@ table {
 												while (dItrBean.hasNext()) {
 													ItemBean sbd = new ItemBean();
 													sbd = (ItemBean) dItrBean.next();
-												%>
-												<option value="<%=sbd.getItemid()%>">
-													<%=sbd.getItemid()%> --
-													<%=sbd.getItemname()%>
-												</option>
-												<%
-												}
-												%>
-											</select>
+													%>
+													<option value="<%=sbd.getItemid()%>">
+														<%=sbd.getItemid()%> --
+														<%=sbd.getItemname()%>
+													</option>
+													<%
+													}
+													%>
+												</select>
 										</div>
 									</div>
 

@@ -296,35 +296,28 @@ public class GenCanteenDateWiseOpeningStockPDF {
 
 	private static float createTotalDaysBetweenDates(PDDocument document, PDPageContentStream contentStream,
 			String fromDate, String toDate, float currentY) throws IOException {
-
 		// 1. Format the current live system timestamp matching your pattern
 		DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy h:mm:ss a");
 		String formattedDate = LocalDateTime.now().format(formatter);
-
 		// 2. Render line 1: "Report Generated on: ..." (Using your CELL_FONT)
 		contentStream.setFont(CELL_FONT.getFont(), CELL_FONT.getSize());
 		contentStream.setNonStrokingColor(CELL_FONT.getColor());
-
 		currentY -= 15f; // Drop down slightly from the previous section
 		contentStream.beginText();
 		contentStream.newLineAtOffset(40f, currentY); // 40f is your standard Left Margin
 		contentStream.showText("Report Generated on: " + formattedDate);
 		contentStream.endText();
-
 		contentStream.setFont(TITLE_FONT.getFont(), TITLE_FONT.getSize());
 		contentStream.setNonStrokingColor(TITLE_FONT.getColor());
-
 		currentY -= 20f; // Drop down to position subtitle line safely
 		contentStream.beginText();
 		contentStream.newLineAtOffset(40f, currentY);
 		//contentStream.showText("Canteen Item Details");
 		contentStream.endText();
-
 		// 6. Return the updated layout coordinate safely positioned below this entire
 		// block
 		return currentY - 15f;
 	}
-
 	private static void getSummaryDetails(PDDocument document, PDPageContentStream initialContentStream,
 			String datevalue, String statusvalue) {
 		CanteenItemTypeService service = new CanteenItemTypeService();
@@ -345,7 +338,7 @@ public class GenCanteenDateWiseOpeningStockPDF {
 			float rightMargin = 40f;
 			float rowHeight = 40f;
 			float tableWidth = PAGE_WIDTH - leftMargin - rightMargin;
-			float[] widths = calculateColumnWidths(tableWidth, new float[] {1f,2f,1f,2f,2f,2f,2f,2f});
+			float[] widths = calculateColumnWidths(tableWidth, new float[] {1f,1.5f,2.5f,1.5f,2.5f,1.5f,1.5f,1.5f});
 			float[] yHolder = new float[] { 320f };
 			PDPageContentStream cs = initialContentStream;
 			// Title

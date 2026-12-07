@@ -9,6 +9,6 @@ public enum InvoiceOpenResult {
     NOT_FOUND,
     INVALID_STATUS,
     ERROR,
-   
+    RETURNED
 }
 

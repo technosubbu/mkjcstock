@@ -58,7 +58,6 @@ public class AddCanteenInvoice extends HttpServlet {
 				dispatcher.forward(request, response);
 				return;
 			}
-			
 			if (cinid == null || cinid.trim().isEmpty()) {
 				request.getSession().setAttribute("errorMessage", "Refresh and try again");
 				dispatcher.forward(request, response);

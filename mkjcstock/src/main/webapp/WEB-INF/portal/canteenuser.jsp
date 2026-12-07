@@ -314,7 +314,7 @@ rotate(
     			<a href="#" class="nav-link" 
       			style="background: #5b8c84; font-weight: bold; color: white;">
         			<i class="fas fa-tachometer-alt nav-icon"></i>
-        			<p>Invoice Entry</p>
+        			<p>Vendor Invoice Entry</p>
     			</a>
     			</li>
     			
@@ -334,9 +334,17 @@ rotate(
     			</a>
     			</li>
     			
-    			<li class="nav-item" id="cafereport">
+    			<li class="nav-item" id="itemreturns">
     			<a href="#" class="nav-link" 
       			style="background: #1e3934; font-weight: bold; color: white;">
+        			<i class="fas fa-tachometer-alt nav-icon"></i>
+        			<p>Returns</p>
+    			</a>
+    			</li>
+    			
+    			<li class="nav-item" id="cafereport">
+    			<a href="#" class="nav-link" 
+      			style="background: #5b8c84; font-weight: bold; color: white;">
         			<i class="fas fa-tachometer-alt nav-icon"></i>
         			<p>Report</p>
     			</a>

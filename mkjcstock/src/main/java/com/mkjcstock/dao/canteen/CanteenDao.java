@@ -14,6 +14,8 @@ import java.util.TreeMap;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import com.mkjcstock.bean.canteen.ItemBean;
+import com.mkjcstock.bean.general.sitesettings.floor.FloorSettingsBean;
+import com.mkjcstock.dao.connection.DBConnection;
 import com.mkjcstock.dao.connection.basedao.BaseDAO;
 import com.mkjcstock.exception.DatabaseConnectionException;
 
@@ -25,7 +27,7 @@ public class CanteenDao extends BaseDAO {
 		PreparedStatement ps = null;
 		ResultSet rs = null;
 		List<ItemBean> list = new ArrayList<>();
-		String sql = "select itemid, itemname, description, status, createdat from canteenitemtype order by itemid desc";
+		String sql = "select itemid, itemname, description, status, createdat from canteenitemtype order by itemname desc";
 		try {
 			log.info("CanteenDao : Getting schedule types");
 			ps = con.prepareStatement(sql);
@@ -520,6 +522,7 @@ public class CanteenDao extends BaseDAO {
 		}
 		if (!conditions.isEmpty()) {
 			sqlBuilder.append(" WHERE ");
+			sqlBuilder.append(" ORDER BY c.itemname ASC");
 			sqlBuilder.append(String.join(" AND ", conditions));
 		}
 		try {
@@ -1234,61 +1237,42 @@ public class CanteenDao extends BaseDAO {
 	            }
 	        }
 	    }
-
 	    // STEP 2: Check daily invoice opening history
-
 	    String dailyCheckSql =
 	            "SELECT status FROM cantopendcloseentry " +
 	            "WHERE cinid = ? AND datevalue = ? " +
 	            "ORDER BY copclid DESC FOR UPDATE";
-
 	    boolean openedExists = false;
 	    boolean closedExists = false;
-
 	    try (PreparedStatement ps = con.prepareStatement(dailyCheckSql)) {
-
 	        ps.setInt(1, cinid);
 	        ps.setDate(2, selectedDate);
-
 	        try (ResultSet rs = ps.executeQuery()) {
-
 	            while (rs.next()) {
-
 	                String dailyStatus = rs.getString("status");
-
 	                if ("opened".equalsIgnoreCase(dailyStatus)) {
 	                    openedExists = true;
 	                }
-
 	                if ("closed".equalsIgnoreCase(dailyStatus)) {
 	                    closedExists = true;
 	                }
 	            }
 	        }
 	    }
-
 	    // Already closed: do not insert another row
-
 	    if (closedExists) {
 	        return InvoiceOpenResult.ALREADY_CLOSED;
 	    }
-
 	    // No opening record: closing not allowed
-
 	    if (!openedExists) {
 	        return InvoiceOpenResult.NOT_OPENED_FOR_DATE;
 	    }
-
 	    // STEP 3: Insert NEW closed history record
 	    // Existing opened record remains unchanged.
-
 	    String insertSql =
-	            "INSERT INTO cantopendcloseentry (" +
-	            "cinid, datevalue, vdrid, invoiceno, itemid, " +
-	            "unit, totqty, remitem, gstrate, purchaseprice, " +
-	            "totalamount, unitgstprice, totgstprice, " +
-	            "saleprice, totalsaleprice, username, status, createdat" +
-	            ") " +
+	            "INSERT INTO cantopendcloseentry (cinid, datevalue, vdrid, invoiceno, itemid, " +
+	            "unit, totqty, remitem, gstrate, purchaseprice,totalamount, unitgstprice, totgstprice, " +
+	            "saleprice, totalsaleprice, username, status, createdat) " +
 
 	            "SELECT " +
 	            "cinid, ?, vdrid, invoiceno, itemid, " +
@@ -1303,7 +1287,6 @@ public class CanteenDao extends BaseDAO {
 	        ps.setInt(3, cinid);
 	        int insertedRows = ps.executeUpdate();
 	        if (insertedRows <= 0) {
-
 	            throw new SQLException(
 	                    "Unable to insert closed invoice history. cinid: "
 	                    + cinid);
@@ -1320,13 +1303,11 @@ public class CanteenDao extends BaseDAO {
 	        ps.setString(3, "opened");
 	        int rows = ps.executeUpdate();
 	        if (rows <= 0) {
-	            throw new SQLException(
-	                    "Original invoice closing failed. cinid: " + cinid);
+	            throw new SQLException("Original invoice closing failed. cinid: " + cinid);
 	        }
 	    }
 	    return InvoiceOpenResult.CLOSED;
 	}
-
 
 	public List<ItemBean> getInvoiceBasedDetails(Connection con, ItemBean bb) {
 		PreparedStatement ps = null;
@@ -1661,5 +1642,269 @@ public class CanteenDao extends BaseDAO {
 		}
 		return list;
 	}
+	
+	public List<ItemBean> getCafeInvoiceDetails(ItemBean bb) {
+	    List<ItemBean> baseClasses = new ArrayList<>();
+	    StringBuilder sqlBuilder = new StringBuilder(
+	        "SELECT c.cinid, c.datevalue, c.vdrid, c.invoiceno, " +
+	        "c.itemid, c.unit, c.totqty, c.remitem, c.gstrate, " +
+	        "c.purchaseprice, c.totalamount, c.unitgstprice, " +
+	        "c.totgstprice, c.saleprice, c.totalsaleprice, " +
+	        "c.username, c.status, c.createdat, " +
+	        "v.businessname, ci.itemname " +
+	        "FROM canteeninvoiceentry AS c " +
+	        "INNER JOIN canteenitemtype AS ci ON ci.itemid = c.itemid " +
+	        "INNER JOIN vendorprofile AS v ON v.vdrid = c.vdrid "
+	    );
+	    List<String> conditions = new ArrayList<>();
+	    List<Object> parameters = new ArrayList<>();
+	    if (bb != null) {
+	        if (bb.getVdrid() != null && !bb.getVdrid().isEmpty()) {
+	            conditions.add("c.vdrid = ?");
+	            parameters.add(bb.getVdrid());
+	        }
+	        if (bb.getItemid() != null && !bb.getItemid().isEmpty()) {
+	            conditions.add("c.itemid = ?");
+	            parameters.add(bb.getItemid());
+	        }
+	        if (bb.getCinid() != null && !bb.getCinid().isEmpty()) {
+	            conditions.add("c.cinid = ?");
+	            parameters.add(bb.getCinid());
+	        }
+	        if (bb.getInvoiceno() != null && !bb.getInvoiceno().isEmpty()) {
+	            conditions.add("c.invoiceno = ?");
+	            parameters.add(bb.getInvoiceno());
+	        }
+	    }
+	    if (!conditions.isEmpty()) {
+	        sqlBuilder.append(" WHERE ")
+	                  .append(String.join(" AND ", conditions));
+	    }
+	    try (Connection cn = new DBConnection().getconnection();
+	         PreparedStatement s = cn.prepareStatement(sqlBuilder.toString())) {
+	        for (int i = 0; i < parameters.size(); i++) {
+	            s.setObject(i + 1, parameters.get(i));
+	        }
+	        try (ResultSet rs = s.executeQuery()) {
+	            while (rs.next()) {
+	                ItemBean currentBb = new ItemBean();
+	                currentBb.setCinid(rs.getString("cinid"));
+	                currentBb.setDatevalue(rs.getString("datevalue"));
+	                currentBb.setVendorname(rs.getString("businessname"));
+	                currentBb.setInvoiceno(rs.getString("invoiceno"));
+	                currentBb.setUnittype(rs.getString("unit"));
+	                currentBb.setTotqty(rs.getString("totqty"));
+	                currentBb.setRemitem(rs.getString("remitem"));
+	                currentBb.setGstrate(rs.getString("gstrate"));
+	                currentBb.setPurchasevalue(rs.getString("purchaseprice"));
+	                currentBb.setTotalamount(rs.getString("totalamount"));
+	                currentBb.setTotgstunitprice(rs.getString("unitgstprice"));
+	                currentBb.setTotgstpurchaseprice(rs.getString("totgstprice"));
+	                currentBb.setSaleprice(rs.getString("saleprice"));
+	                currentBb.setTotalsaleprice(rs.getString("totalsaleprice"));
+	                currentBb.setStatus(rs.getString("status"));
+	                currentBb.setItemid(rs.getString("itemid"));
+	                currentBb.setItemname(rs.getString("itemname"));
+	                baseClasses.add(currentBb);
+	            }
+	        }
+	    } catch (SQLException e) {
+	        log.error("Error retrieving cafe invoice details", e);
+	    }
+	    return baseClasses;
+	}
+
+	public InvoiceOpenResult updateInvoiceReturnItems(
+	        Connection con, ItemBean bean) throws SQLException {
+
+	    int cinid = Integer.parseInt(bean.getCinid());
+	    int vdrid = Integer.parseInt(bean.getVdrid());
+	    int itemid = Integer.parseInt(bean.getItemid());
+
+	    double returnQty = Double.parseDouble(bean.getRetitemqty());
+
+	    java.sql.Date selectedDate =
+	            java.sql.Date.valueOf(bean.getDatevalue());
+
+	    if (returnQty <= 0) {
+	        throw new IllegalArgumentException(
+	                "Returning quantity must be greater than zero.");
+	    }
+
+	    if (con == null) {
+	        throw new SQLException("Database connection is null.");
+	    }
+
+	    try {
+
+	        // STEP 1: Lock and retrieve original invoice
+
+	        String selectSql =
+	                "SELECT remitem, returnitem, vdrid, itemid, " +
+	                "username, status " +
+	                "FROM canteeninvoiceentry " +
+	                "WHERE cinid = ? FOR UPDATE";
+
+	        double currentRemItem;
+	        double currentReturnItem;
+	        int dbVdrid;
+	        int dbItemid;
+	        String username;
+	        String invoiceStatus;
+
+	        try (PreparedStatement ps = con.prepareStatement(selectSql)) {
+
+	            ps.setInt(1, cinid);
+
+	            try (ResultSet rs = ps.executeQuery()) {
+
+	                if (!rs.next()) {
+
+	                    log.warn("Invoice not found. cinid: {}", cinid);
+
+	                    return InvoiceOpenResult.NOT_FOUND;
+	                }
+
+	                currentRemItem = rs.getDouble("remitem");
+
+	                currentReturnItem = rs.getDouble("returnitem");
+
+	                dbVdrid = rs.getInt("vdrid");
+
+	                dbItemid = rs.getInt("itemid");
+
+	                username = rs.getString("username");
+
+	                invoiceStatus = rs.getString("status");
+	            }
+	        }
+
+	        // STEP 2: Validate vendor and item
+
+	        if (dbVdrid != vdrid || dbItemid != itemid) {
+
+	            log.warn(
+	                    "Invoice vendor/item mismatch. cinid: {}, vdrid: {}, itemid: {}",
+	                    cinid, vdrid, itemid);
+
+	            return InvoiceOpenResult.INVALID_STATUS;
+	        }
+
+	      /*  // STEP 3: Validate invoice status
+
+	        if (invoiceStatus == null ||
+	                !"opened".equalsIgnoreCase(invoiceStatus.trim())) {
+
+	            log.warn("Invoice is not opened. cinid: {}, status: {}",
+	                    cinid, invoiceStatus);
+
+	            return InvoiceOpenResult.INVALID_STATUS;
+	        }*/
+
+	        // STEP 4: Validate remaining quantity
+
+	        if (returnQty > currentRemItem) {
+
+	            log.warn(
+	                    "Return quantity exceeds remaining quantity. cinid: {}, remaining: {}, return: {}",
+	                    cinid, currentRemItem, returnQty);
+
+	            return InvoiceOpenResult.INVALID_STATUS;
+	        }
+
+	        // STEP 5: Calculate updated quantities
+
+	        double updatedRemItem = currentRemItem - returnQty;
+
+	        double updatedReturnItem = currentReturnItem + returnQty;
+
+	        // STEP 6: Update original invoice
+
+	        String updateSql =
+	                "UPDATE canteeninvoiceentry " +
+	                "SET remitem = ?, returnitem = ? " +
+	                "WHERE cinid = ?";
+
+	        try (PreparedStatement ps = con.prepareStatement(updateSql)) {
+
+	            ps.setDouble(1, updatedRemItem);
+
+	            ps.setDouble(2, updatedReturnItem);
+
+	            ps.setInt(3, cinid);
+
+	            int rows = ps.executeUpdate();
+
+	            if (rows != 1) {
+
+	                throw new SQLException(
+	                        "Invoice update failed. cinid: " + cinid);
+	            }
+	        }
+
+	        log.info(
+	                "Invoice updated. cinid: {}, remaining: {}, returned: {}",
+	                cinid, updatedRemItem, updatedReturnItem);
+
+	        // STEP 7: Insert return details
+
+	        String insertSql =
+	                "INSERT INTO cantreturnentry " +
+	                "(cinid, datevalue, vdrid, itemid, retitem, " +
+	                "username, status, createdat) " +
+	                "VALUES (?, ?, ?, ?, ?, ?, ?, NOW())";
+
+	        try (PreparedStatement ps = con.prepareStatement(insertSql)) {
+
+	            ps.setInt(1, cinid);
+
+	            ps.setDate(2, selectedDate);
+
+	            ps.setInt(3, dbVdrid);
+
+	            ps.setInt(4, dbItemid);
+
+	            ps.setDouble(5, returnQty);
+
+	            ps.setString(6, username);
+
+	            ps.setString(7, "returned");
+
+	            int rows = ps.executeUpdate();
+
+	            if (rows != 1) {
+
+	                throw new SQLException(
+	                        "Return entry insertion failed. cinid: " + cinid);
+	            }
+	        }
+
+	        log.info(
+	                "Return entry inserted successfully. cinid: {}, quantity: {}",
+	                cinid, returnQty);
+
+	        // STEP 8: Return success to service
+
+	        return InvoiceOpenResult.RETURNED;
+
+	    } catch (SQLException e) {
+
+	        log.error(
+	                "SQL ERROR in updateInvoiceReturnItems. cinid: {}",
+	                cinid, e);
+
+	        throw e;
+
+	    } catch (Exception e) {
+
+	        log.error(
+	                "ERROR in updateInvoiceReturnItems. cinid: {}",
+	                cinid, e);
+
+	        throw new SQLException(
+	                "Unable to process invoice return.", e);
+	    }
+	}
+
 	
 }

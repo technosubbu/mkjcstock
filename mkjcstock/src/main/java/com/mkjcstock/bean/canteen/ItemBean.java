@@ -35,6 +35,7 @@ public class ItemBean {
 	private String salesbillno;
 	private String totsaleqty;
 	private String totqty;
+	private String retitemqty;
 	
 	public String getCinid() {
 		return cinid;
@@ -239,6 +240,12 @@ public class ItemBean {
 	}
 	public void setCopclid(String copclid) {
 		this.copclid = copclid;
+	}
+	public String getRetitemqty() {
+		return retitemqty;
+	}
+	public void setRetitemqty(String retitemqty) {
+		this.retitemqty = retitemqty;
 	}
 	
 }

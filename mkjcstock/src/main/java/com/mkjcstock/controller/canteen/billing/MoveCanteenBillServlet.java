@@ -15,14 +15,11 @@ import com.mkjcstock.dao.connection.DBConnection;
 import com.mkjcstock.service.canteen.CanteenItemTypeService;
 @WebServlet("/MoveCanteenBillServlet")
 public class MoveCanteenBillServlet extends HttpServlet {
-
     private static final long serialVersionUID = 1L;
-
     @Override
     protected void doPost(HttpServletRequest request,
                           HttpServletResponse response)
             throws ServletException, IOException {
-
     	ItemBean value=new ItemBean();
         response.setContentType("application/json");
         response.setCharacterEncoding("UTF-8");
@@ -42,42 +39,20 @@ public class MoveCanteenBillServlet extends HttpServlet {
                 new CanteenItemTypeService();
             int billno = service.moveTempBillToPermanent(con, value);
             if (billno > 0) {
-                response.getWriter().write(
-                    gson.toJson(new Response(
-                        true,
-                        billno,
-                        "Bill moved successfully."
-                    ))
-                );
-
+                response.getWriter().write(gson.toJson(new Response(true,
+                        billno,"Bill moved successfully.")));
             } else {
-
-                response.getWriter().write(
-                    gson.toJson(new Response(
-                        false,
-                        0,
-                        "No temporary bill entries found."
-                    ))
-                );
+                response.getWriter().write(gson.toJson(new Response(
+                        false,0,"No temporary bill entries found.")));
             }
-
         } catch (SQLException e) {
-
-            e.printStackTrace();
-
+            e.getMessage();
             response.setStatus(HttpServletResponse.SC_BAD_REQUEST);
-
-            response.getWriter().write(
-                gson.toJson(new Response(
-                    false,
-                    0,
-                    e.getMessage()
-                ))
-            );
-
+            response.getWriter().write(gson.toJson(new Response(
+                    false,0,e.getMessage())));
         } catch (Exception e) {
 
-            e.printStackTrace();
+            e.getMessage();
 
             response.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
 
@@ -96,7 +71,7 @@ public class MoveCanteenBillServlet extends HttpServlet {
                     con.close();
                 }
             } catch (SQLException e) {
-                e.printStackTrace();
+                e.getMessage();
             }
         }
 }

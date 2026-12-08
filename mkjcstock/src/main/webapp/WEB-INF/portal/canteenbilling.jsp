@@ -268,7 +268,7 @@ table {
 						<div class="col">
 							<button type="button" class="btn btn-default"
 								onclick="openorder()">
-								<i class="fa fa-id-badge" aria-hidden="true"></i> &nbsp; <b>Order Item Assignment</b>
+								<i class="fa fa-id-badge" aria-hidden="true"></i> &nbsp; <b>Mark as Open for Orders </b>
 							</button>
 						</div>
 					</div>
@@ -277,7 +277,7 @@ table {
 						<div class="col">
 							<button type="button" class="btn btn-default"
 								onclick="closethebill()">
-								<i class="fa fa-id-badge" aria-hidden="true"></i> &nbsp; <b>Close the Bill</b>
+								<i class="fa fa-id-badge" aria-hidden="true"></i> &nbsp; <b>Close the Invoice</b>
 							</button>
 						</div>
 					</div>
@@ -286,7 +286,7 @@ table {
 						<div class="col">
 							<button type="button" class="btn btn-default"
 								onclick="dailyreport()">
-								<i class="fa fa-id-badge" aria-hidden="true"></i> &nbsp; <b>Date Report</b>
+								<i class="fa fa-id-badge" aria-hidden="true"></i> &nbsp; <b>Date wise Report</b>
 							</button>
 						</div>
 					</div>

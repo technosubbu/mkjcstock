@@ -7,7 +7,6 @@ import java.util.List;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import com.mkjcstock.bean.canteen.ItemBean;
-import com.mkjcstock.bean.general.sitesettings.floor.FloorSettingsBean;
 import com.mkjcstock.dao.canteen.CanteenDao;
 import com.mkjcstock.dao.canteen.InvoiceOpenResult;
 import com.mkjcstock.dao.connection.DBConnection;
@@ -939,52 +938,33 @@ public class CanteenItemTypeService {
 	}
 
 	public InvoiceOpenResult updateCinidOpenforOrders(ItemBean bean) {
-
 	    Connection con = null;
-
 	    try {
-
 	        con = db.getconnection();
-
 	        TransactionManager.begin(con);
-
 	        InvoiceOpenResult result =
 	            nDao.updateCinidOpenforOrders(con, bean);
-
 	        if (result == InvoiceOpenResult.OPENED) {
-
 	            TransactionManager.commit(con);
-
 	            log.info("Invoice opened successfully. cinid: {}",
 	                    bean.getCinid());
-
 	        } else {
-
 	            TransactionManager.rollback(con);
-
 	            log.warn("Invoice opening skipped. cinid: {}, result: {}",
 	                    bean.getCinid(), result);
 	        }
-
 	        return result;
-
 	    } catch (Exception e) {
-
 	        TransactionManager.rollback(con);
-
 	        log.error("Error opening invoice. cinid: {}",
 	                bean.getCinid(), e);
-
 	        return InvoiceOpenResult.ERROR;
-
 	    } finally {
-
 	        try {
 	            TransactionManager.end(con);
 	        } catch (Exception ex) {
 	            log.error("Transaction cleanup failed", ex);
 	        }
-
 	        try {
 	            db.closeConnection(con);
 	        } catch (Exception ex) {
@@ -992,14 +972,12 @@ public class CanteenItemTypeService {
 	        }
 	    }
 	}
-
 	public List<ItemBean> getDateBasOpendClosed(ItemBean bean) {
 		Connection con = null;
 		try {
 			con = db.getconnection();
 			TransactionManager.begin(con);
 			List<ItemBean> list = nDao.getDateBasOpendClosed(con, bean);
-			
 			TransactionManager.commit(con);
 			return list;
 		} catch (Exception e) {
@@ -1012,11 +990,14 @@ public class CanteenItemTypeService {
 		}
 	}
 	
+	public List<ItemBean> getCafeUniqueInvoiceDetails(ItemBean bbean)
+	{
+		return nDao.getCafeUniqueInvoiceDetails(bbean);
+	}
 	public List<ItemBean> getCafeInvoiceDetails(ItemBean bbean)
 	{
 		return nDao.getCafeInvoiceDetails(bbean);
 	}
-	
 	public InvoiceOpenResult updateInvoiceReturnItems(ItemBean bean) {
 	    Connection con = null;
 	    try {
@@ -1027,19 +1008,16 @@ public class CanteenItemTypeService {
 	        TransactionManager.begin(con);
 	        InvoiceOpenResult result =
 	                nDao.updateInvoiceReturnItems(con, bean);
-
 	        if (result == InvoiceOpenResult.RETURNED) {
 	            TransactionManager.commit(con);
 	            log.info("Item return successful. cinid: {}, quantity: {}",
-	                    bean.getCinid(), bean.getRetitemqty());
+	            bean.getCinid(), bean.getRetitemqty());
 	        } else {
 	            TransactionManager.rollback(con);
 	            log.warn("Item return failed. cinid: {}, result: {}",
-	                    bean.getCinid(), result);
+	            bean.getCinid(), result);
 	        }
-
 	        return result;
-
 	    } catch (Exception e) {
 	        log.error("DATABASE ERROR in updateInvoiceReturnItems. cinid: {}, date: {}",
 	                bean.getCinid(), bean.getDatevalue(), e);
@@ -1052,15 +1030,12 @@ public class CanteenItemTypeService {
 	        }
 	        return InvoiceOpenResult.ERROR;
 	    } finally {
-
 	        if (con != null) {
-
 	            try {
 	                TransactionManager.end(con);
 	            } catch (Exception e) {
 	                log.error("Transaction cleanup failed.", e);
 	            }
-
 	            try {
 	                db.closeConnection(con);
 	            } catch (Exception e) {
@@ -1069,6 +1044,108 @@ public class CanteenItemTypeService {
 	        }
 	    }
 	}
-
 	
+	public List<ItemBean> getCanteenReturnItemCheck(ItemBean bb) {
+	    Connection con = null;
+	   try {
+	 	   log.info("Item Return Details are empty");
+	 	   if(bb==null) {
+	 		   throw new IllegalArgumentException("Item Return Details are empty");
+	 	    }
+	        con = db.getconnection();
+	        TransactionManager.begin(con);
+	        List<ItemBean> list =
+	        		nDao.getCanteenReturnItemCheck(con,bb);
+	        TransactionManager.commit(con);
+	        return list;
+	    } catch (Exception e) {
+	        TransactionManager.rollback(con);
+	        return null;
+	    } finally {
+	        TransactionManager.end(con);
+	        db.closeConnection(con);
+	    }
+	}
+		
+	public List<ItemBean> getCanteenReturnItemDetails(ItemBean bb) {
+	    Connection con = null;
+	   try {
+	 	   log.info(" Canteen Return Item Details ");
+	 	   if(bb==null) {
+	 		   throw new IllegalArgumentException("Canteen Return Item Details ");
+	 	    }
+	        con = db.getconnection();
+	        TransactionManager.begin(con);
+	        List<ItemBean> list =
+	        		nDao.getCanteenReturnItemDetails(con,bb);
+	        TransactionManager.commit(con);
+	        return list;
+	    } catch (Exception e) {
+	        TransactionManager.rollback(con);
+	        return null;
+	    } finally {
+	        TransactionManager.end(con);
+	        db.closeConnection(con);
+	    }
+	}
+	
+	public boolean deleteCanteenReturnItemDetails(ItemBean bbean) {
+		boolean allDeletionsSuccessful = true;
+		String careid = bbean.getCareid();
+		if (careid == null || careid.trim().isEmpty()) {
+			log.warn("Service: Attempt to delete Canteen Return Item Details with null");
+			return false;
+		}
+		String[] idsToDelete = careid.split(",");
+		for (String id : idsToDelete) {
+			String trimmedId = id.trim();
+			if (trimmedId.isEmpty()) {
+				log.warn("Service: Encountered an empty ID. Skipping execution block.");
+				continue;
+			}
+			ItemBean currentDeleteBean = new ItemBean();
+			currentDeleteBean.setCareid(trimmedId);
+			boolean currentDeletionStatus = false;
+			Connection con = null;
+			try {
+				con = db.getconnection();
+				TransactionManager.begin(con);
+				currentDeletionStatus = nDao.deleteCanteenReturnItemDetails(con, currentDeleteBean);
+				if (currentDeletionStatus) {
+					TransactionManager.commit(con);
+					log.info("Service: Successfully deleted Canteen Return Item Details record and committed transaction. ID: {}",
+							trimmedId);
+				} else {
+					TransactionManager.rollback(con);
+					log.warn("Service: Failed to delete Canteen Return Item Details record or zero rows affected. Transaction rolled back. ID: {}",
+							trimmedId);
+					allDeletionsSuccessful = false;
+				}
+			} catch (DatabaseConnectionException e) {
+				TransactionManager.rollback(con);
+				log.error(
+						"Service: Database error while deleting Canteen Return Item Details. Transaction rolled back. ID: {}",
+						trimmedId, e);
+				allDeletionsSuccessful = false;
+			} catch (Exception e) {
+				TransactionManager.rollback(con);
+				log.error(
+						"Service: Unexpected error while deleting Canteen Return Item Details. Transaction rolled back. ID: {}",
+						trimmedId, e);
+				allDeletionsSuccessful = false;
+			} finally {
+				try {
+					TransactionManager.end(con);
+				} catch (Exception ex) {
+					log.error("Error ending context for ID: {}", trimmedId, ex);
+				}
+				try {
+					db.closeConnection(con);
+				} catch (Exception ex) {
+					log.error("Error releasing connection for ID: {}", trimmedId, ex);
+				}
+			}
+		}
+		return allDeletionsSuccessful;
+	}
 }

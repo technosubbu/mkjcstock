@@ -290,6 +290,14 @@ table {
 										</div>
 									</div>
 									
+									<div class="col-auto">
+										<div class="form-group mb-0">
+											<button type="button" class="btn btn-info"
+												onclick="itemreturned()"><i class="fas fa-file-pdf"></i>
+												PDF (Status - Returned)</button>
+										</div>
+									</div>
+									
 									</div>
 							</div>
 						</div>

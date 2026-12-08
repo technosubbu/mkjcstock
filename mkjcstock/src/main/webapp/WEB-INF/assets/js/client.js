@@ -21958,7 +21958,7 @@ function loadgenitmspecdtls(qureid, acadid, depid, qupreid, genitemid) {
 						'<div class="form-group">' +
 						'<label for="' + fileId + '">Attach PDF</label>' +
 						'<input type="file" class="pdf-only-inputspecqc" ' +
-						'id="'+fileId+'" name="qcspecattachment" accept=".pdf" required>' +
+						'id="' + fileId + '" name="qcspecattachment" accept=".pdf" required>' +
 						'</div><div class="row">' +
 						'<button type="button" title="Upload the PDF file" ' +
 						'class="btn btn-success btn-sm"' +
@@ -27021,28 +27021,28 @@ $(document).ready(function() {
 });
 
 
-  $(document).ready(function() {
-    // 1. Set today's date on page load
-    let today = new Date();
-    today.setMinutes(today.getMinutes() - today.getTimezoneOffset());
-    let formattedDate = today.toISOString().split('T')[0];
+$(document).ready(function() {
+	// 1. Set today's date on page load
+	let today = new Date();
+	today.setMinutes(today.getMinutes() - today.getTimezoneOffset());
+	let formattedDate = today.toISOString().split('T')[0];
 
-    let $dateInput = $('#ggetdatevalue');
-    $dateInput.val(formattedDate);
+	let $dateInput = $('#ggetdatevalue');
+	$dateInput.val(formattedDate);
 
-    // 2. Unlock (remove readonly) and open calendar when clicked
-    $dateInput.on('click', function() {
-      $(this).prop('readonly', false);
-      if (this.showPicker) {
-        this.showPicker(); // Opens the date calendar immediately on click
-      }
-    });
+	// 2. Unlock (remove readonly) and open calendar when clicked
+	$dateInput.on('click', function() {
+		$(this).prop('readonly', false);
+		if (this.showPicker) {
+			this.showPicker(); // Opens the date calendar immediately on click
+		}
+	});
 
-    // 3. Re-lock to readonly after changing date or clicking outside
-    $dateInput.on('change blur', function() {
-      $(this).prop('readonly', true);
-    });
-  });
+	// 3. Re-lock to readonly after changing date or clicking outside
+	$dateInput.on('change blur', function() {
+		$(this).prop('readonly', true);
+	});
+});
 
 function addcanteenbill() {
 	let datevalue = $('#ggetdatevalue').val();
@@ -28457,176 +28457,317 @@ $(document).ready(function() {
 });
 
 $(document)
-    .off('change', '.getinvcnodetls')
-    .on('change', '.getinvcnodetls', function(e) {
-
-        e.preventDefault();
-
-        const vendorid = $('#prllvendorlist').val();
-
-        $('#cainvno')
-            .empty()
-            .append('<option value="">Loading...</option>');
-
-        $('#caitemname').val('');
-        $('#gtotqty').val('');
-
-        if (!vendorid) return;
-
-        $.ajax({
-            url: 'portal/GetVendorInvoiceDetails',
-            type: 'GET',
-            dataType: 'json',
-            data: {
-                gvendorid: vendorid
-            },
-            success: function(data) {
-                const $class = $('#cainvno');
-
-                $class.empty()
-                    .append('<option value="">Select Invoice</option>');
-
-                $.each(data, function(_, cls) {
-                    $class.append(
-                        `<option value="${cls.cinid}">
+	.off('change', '.getinvcnodetls')
+	.on('change', '.getinvcnodetls', function(e) {
+		e.preventDefault();
+		const vendorid = $('#prllvendorlist').val();
+		$('#cainvno')
+			.empty()
+			.append('<option value="">Loading...</option>');
+		$('#caitemname').val('');
+		$('#gtotqty').val('');
+		if (!vendorid) return;
+		$.ajax({
+			url: 'portal/GetUniqueVendorInvoiceDetails',
+			type: 'GET',
+			dataType: 'json',
+			data: {
+				gvendorid: vendorid
+			},
+			success: function(data) {
+				const $class = $('#cainvno');
+				$class.empty()
+					.append('<option value="">Select Invoice</option>');
+				$.each(data, function(_, cls) {
+					$class.append(
+						`<option value="${cls.cinid}">
                             ${cls.invoiceno}
                         </option>`
-                    );
-                });
-            },
-            error: function(xhr) {
-                if (xhr.status === 403) {
-                    alert("Security Error: You are not authorized.");
-                } else {
-                    alert("An unexpected error occurred. Please try again.");
-                }
-            }
-        });
-    });
+					);
+				});
+			},
+			error: function(xhr) {
+				if (xhr.status === 403) {
+					alert("Security Error: You are not authorized.");
+				} else {
+					alert("An unexpected error occurred. Please try again.");
+				}
+			}
+		});
+	});
 
-	
-	$(document)
-	    .off('change', '.getinvcnoinfo')
-	    .on('change', '.getinvcnoinfo', function(e) {
+$(document)
+	.off('change', '.getinvcnoinfo')
+	.on('change', '.getinvcnoinfo', function(e) {
 
-	        e.preventDefault();
+		e.preventDefault();
 
-	        const vendorid = $('#prllvendorlist').val();
-			const cinid=$('#cainvno').val();
+		const vendorid = $('#prllvendorlist').val();
+		const cinid = $('#cainvno').val();
 
-	        $('#caitemname')
-	            .empty()
-	            .append('<option value="">Loading...</option>');
+		$('#caitemname')
+			.empty()
+			.append('<option value="">Loading...</option>');
 
-	        $('#caitemname').val('');
-	        $('#gtotqty').val('');
+		$('#caitemname').val('');
+		$('#gtotqty').val('');
 
-	        if (!vendorid) return;
-			if (!cinid) return;
-	        $.ajax({
-	            url: 'portal/GetVendorInvoiceDetails',
-	            type: 'GET',
-	            dataType: 'json',
-	            data: {
-	                gvendorid: vendorid,
-					gcinid:cinid
-	            },
-	            success: function(data) {
-	                const $class = $('#caitemname');
+		if (!vendorid) return;
+		if (!cinid) return;
+		$.ajax({
+			url: 'portal/GetVendorInvoiceDetails',
+			type: 'GET',
+			dataType: 'json',
+			data: {
+				gvendorid: vendorid,
+				gcinid: cinid
+			},
+			success: function(data) {
+				const $class = $('#caitemname');
 
-	                $class.empty()
-	                    .append('<option value="">Select Item name</option>');
-
-	                $.each(data, function(_, cls) {
-	                    $class.append(
-	                        `<option value="${cls.itemid}">
+				$class.empty()
+					.append('<option value="">Select Item name</option>');
+				$.each(data, function(_, cls) {
+					$class.append(
+						`<option value="${cls.itemid}">
 	                            ${cls.itemname}
 	                        </option>`
-	                    );
-	                });
-	            },
-	            error: function(xhr) {
-	                if (xhr.status === 403) {
-	                    alert("Security Error: You are not authorized.");
-	                } else {
-	                    alert("An unexpected error occurred. Please try again.");
-	                }
-	            }
-	        });
-	    });
-				
-		$(document)
-			    .off('change', '.getitmnameinfo')
-			    .on('change', '.getitmnameinfo', function(e) {
-			        e.preventDefault();
-			        const vendorid = $('#prllvendorlist').val();
-					const cinid=$('#cainvno').val();
-					const itemid=$('#caitemname').val();
-			        $('#gtotqty').val('');
-			        $('#gremitem').val('');
-			        if (!vendorid) return;
-					if (!cinid) return;
-					if (!itemid) return;
-			        $.ajax({
-			            url: 'portal/GetVendorInvoiceDetails',
-			            type: 'GET',
-			            dataType: 'json',
-			            data: {
-			                gvendorid: vendorid,
-							gcinid:cinid,
-							gitemid:itemid
-			            },
-						success: function(data) {
-							if (data && data.length > 0) {
-							$('#gtotqty').val(data[0].totqty);
-							$('#gremitem').val(data[0].remitem);
-							} else {
-								$('#gtotqty').val("No Details Found");
-								$('#gremitem').val("No Details Found");
-							   }
-						},
-			            error: function(xhr) {
-			                if (xhr.status === 403) {
-			                    alert("Security Error: You are not authorized.");
-			                } else {
-			                    alert("An unexpected error occurred. Please try again.");
-			                }
-			            }
-			        });
-			    });
-	
-				function addreturnvalues()
-				{
-					let datevalue=$('#getdatevalue').val();
-					let vendorid=$('#prllvendorlist').val();
-					let cinid=$('#cainvno').val();
-					let itemid=$('#caitemname').val();
-					let totqty=$('#gtotqty').val();
-					let remitem=$('#gremitem').val();
-					let retqty=$('#gretqty').val();
-					$.ajax({
-							url: "portal/AddCanteenItemReturn",
-							type: "POST",
-							data: {
-								gcdatevalue: datevalue,
-								gvendorid: vendorid,
-								gcinid:cinid,
-								gitemid:itemid,
-								gtotqty:totqty,
-								gremitem:remitem,
-								gretqty:retqty
-							},
-							success: function(data) {
-							    $(".content-wrapper").html(data);
-							    $(window).scrollTop(0);
-							},
-							error: function(xhr, status, error) {
-								console.error("Error details: ", error);
-								alert("Failed to generate report.");
-							}
-						});
+					);
+				});
+			},
+			error: function(xhr) {
+				if (xhr.status === 403) {
+					alert("Security Error: You are not authorized.");
+				} else {
+					alert("An unexpected error occurred. Please try again.");
 				}
-				
+			}
+		});
+	});
+
+$(document)
+	.off('change', '.getitmnameinfo')
+	.on('change', '.getitmnameinfo', function(e) {
+		e.preventDefault();
+		const vendorid = $('#prllvendorlist').val();
+		const cinid = $('#cainvno').val();
+		const itemid = $('#caitemname').val();
+		$('#gtotqty').val('');
+		$('#gremitem').val('');
+		if (!vendorid) return;
+		if (!cinid) return;
+		if (!itemid) return;
+		$.ajax({
+			url: 'portal/GetVendorInvoiceDetails',
+			type: 'GET',
+			dataType: 'json',
+			data: {
+				gvendorid: vendorid,
+				gcinid: cinid,
+				gitemid: itemid
+			},
+			success: function(data) {
+				if (data && data.length > 0) {
+					$('#gtotqty').val(data[0].totqty);
+					$('#gremitem').val(data[0].remitem);
+				} else {
+					$('#gtotqty').val("No Details Found");
+					$('#gremitem').val("No Details Found");
+				}
+			},
+			error: function(xhr) {
+				if (xhr.status === 403) {
+					alert("Security Error: You are not authorized.");
+				} else {
+					alert("An unexpected error occurred. Please try again.");
+				}
+			}
+		});
+	});
+
+function addreturnvalues() {
+	let datevalue = $('#getdatevalue').val();
+	let vendorid = $('#prllvendorlist').val();
+	let cinid = $('#cainvno').val();
+	let itemid = $('#caitemname').val();
+	let totqty = $('#gtotqty').val();
+	let remitem = $('#gremitem').val();
+	let retqty = $('#gretqty').val();
+	if (!datevalue || datevalue === 'null' || datevalue === '0') {
+		$('#getdatevalue').addClass('green-border');
+		alert("Select appropriate date value");
+		return false;
+	}
+	else if (!vendorid || vendorid === 'null' || vendorid === '0') {
+		$('#prllvendorlist').addClass('green-border');
+		alert("Select appropriate Vendor");
+		return false;
+	}
+	else if (!cinid || cinid === 'null' || cinid === '0') {
+		$('#cainvno').addClass('green-border');
+		alert("Select appropriate Invoice");
+		return false;
+	}
+	else if (!itemid || itemid === 'null' || itemid === '0') {
+		$('#caitemname').addClass('green-border');
+		alert("Select appropriate Item name");
+		return false;
+	}
+	else if (!totqty || totqty === 'null' || totqty === '0') {
+		$('#gtotqty').addClass('green-border');
+		alert("Select appropriate total quantity");
+		return false;
+	}
+	else if (!remitem || remitem === 'null' || remitem === '0') {
+		$('#gremitem').addClass('green-border');
+		alert("Remaining Item not available (or) Refresh and try again");
+		return false;
+	}
+	else if (!retqty || retqty === 'null' || retqty === '0') {
+		$('#gretqty').addClass('green-border');
+		alert("Return Quantity not available (or) Refresh and try again");
+		return false;
+	}
+	$.ajax({
+		type: "POST",
+		url: "portal/AddCanteenItemReturn",
+		data: {
+			gcdatevalue: datevalue,
+			gvendorid: vendorid,
+			gcinid: cinid,
+			gitemid: itemid,
+			gtotqty: totqty,
+			gremitem: remitem,
+			gretqty: retqty
+		},
+		success: function(data) {
+			$(".content-wrapper").html(data);
+			$(window).scrollTop(0);
+		},
+		error: function(xhr, status, error) {
+			if (xhr.status === 403) {
+				alert("Security Error: You are not authorized.");
+			} else {
+				alert("An unexpected error occurred. Please try again.");
+			}
+			console.error("AJAX Error:", error);
+		}
+	});
+	return false;
+}
+
+function chkretqty() {
+    const remitemqty = parseFloat($('#gremitem').val()) || 0;
+    const retitemqty = parseFloat($('#gretqty').val()) || 0;
+    if (retitemqty > remitemqty) {
+        $('#gretqty').val(remitemqty);
+        $('#ntotamt').val('');
+        return false;
+    }
+}
+
+function editreturnitemdtls() {
+	$.ajax({
+		url: "portal/UpdateAcademicFileHandler",
+		type: "POST",
+		data: {
+			page: "editreturnpage",
+		},
+		success: function(result) {
+			$(".content-wrapper").html(result);
+			$(window).scrollTop(0);
+		},
+		error: function(xhr, status, error) {
+			if (xhr.status === 403) {
+				alert("Security Error: You are not authorized.");
+			} else {
+				alert("An unexpected error occurred. Please try again.");
+			}
+		}
+	});
+}
+
+function delreturnitem(qupre) {
+	if (!confirm("Are you sure you want to delete this?")) {
+		return;
+	}
+	$.ajax({
+		type: "POST",
+		url: "portal/DeleteCanteenReturnItem",
+		data: {
+			delitemid: qupre
+		},
+		async: true,
+		success: function(data) {
+			$('.content-wrapper').html(data);
+			$(window).scrollTop(0);
+		},
+		error: function(xhr) {
+			if (xhr.status == 403) {
+				alert("Security Error: You are not authorized.");
+			} else {
+				alert("Unable to delete the record.");
+			}
+		}
+	});
+}
+
+function itemreturned() {
+	let datevalue = $('#getdatevalue').val();
+	$.ajax({
+		url: "portal/GetCanteenReturnReport",
+		type: "GET",
+		data: {
+			gcdatevalue: datevalue
+		},
+		xhr: function() {
+			var xhr = new window.XMLHttpRequest();
+			xhr.responseType = 'blob';
+			return xhr;
+		},
+		success: function(blob) {
+			if (!blob || blob.size === 0) {
+				alert("No PDF generated.");
+				return;
+			}
+			var link = document.createElement('a');
+			link.href = window.URL.createObjectURL(blob);
+			link.download = "Canteen_Item_Returned_Report.pdf";
+			document.body.appendChild(link);
+			link.click();
+			document.body.removeChild(link);
+		},
+		error: function(xhr, status, error) {
+			console.error("Error details: ", error);
+			alert("Failed to generate report.");
+		}
+	});
+}
+
+$(document).ready(function() {
+	$(document).off("click", "#cafereport").on("click", "#cafereport", function(e) {
+		e.preventDefault();
+		$.ajax({
+			url: "portal/JSPFileHandler",
+			type: "GET",
+			data: { page: "userdailyreportopendclose" },
+			dataType: "html", // Best Practice: Explicitly tell jQuery to expect HTML text back
+			success: function(result) {
+				$(".content-wrapper").html(result);
+			},
+			error: function(xhr, status, error) {
+				if (xhr.status === 403) {
+					alert("Security Error: You are not authorized.");
+				} else if (xhr.status === 404) {
+					alert("Error: The requested page could not be found.");
+				} else {
+					alert("An unexpected error occurred. Please try again.");
+				}
+			}
+		});
+	});
+});
+
 $(document).ready(function() {
 	$(document).off("click", "#villageortown").on("click", "#villageortown", function(e) {
 		e.preventDefault(); // Prevent default link behavior

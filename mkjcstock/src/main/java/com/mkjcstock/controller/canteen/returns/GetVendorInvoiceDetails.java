@@ -16,9 +16,10 @@ import com.mkjcstock.service.canteen.CanteenItemTypeService;
 public class GetVendorInvoiceDetails extends HttpServlet {
     private static final long serialVersionUID = 1L;
     final static Logger log = LogManager.getLogger(GetVendorInvoiceDetails.class);
+    
     protected void doGet(HttpServletRequest request,
                          HttpServletResponse response)
-            throws ServletException, IOException {
+        throws ServletException, IOException {
     	String vendorid=request.getParameter("gvendorid");
     	String gcinid=request.getParameter("gcinid");
     	String gitemid=request.getParameter("gitemid");
@@ -35,8 +36,7 @@ public class GetVendorInvoiceDetails extends HttpServlet {
                 new CanteenItemTypeService();
         Gson gson = new Gson();
         try {
-            List<ItemBean> list =
-            		cafeService.getCafeInvoiceDetails(bean);
+            List<ItemBean> list =cafeService.getCafeInvoiceDetails(bean);
             response.getWriter().write(gson.toJson(list));
             log.info("Returned list size is " + list.size());
         } catch (Exception e) {

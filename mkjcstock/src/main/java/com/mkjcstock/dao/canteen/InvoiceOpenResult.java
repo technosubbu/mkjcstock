@@ -7,8 +7,9 @@ public enum InvoiceOpenResult {
     NOT_OPENED_FOR_DATE,
     CLOSED,
     NOT_FOUND,
-    INVALID_STATUS,
+    ITEM_NOT_CLOSED_FOR_SALES,
     ERROR,
-    RETURNED
+    RETURNED,
+    INVALID_STATUS
 }
 

@@ -3606,4 +3606,34 @@
 		<servlet-name>AddCanteenItemReturn</servlet-name>
 		<url-pattern>/portal/AddCanteenItemReturn</url-pattern>
 	</servlet-mapping>
+	<servlet>
+		<description></description>
+		<display-name>DeleteCanteenReturnItem</display-name>
+		<servlet-name>DeleteCanteenReturnItem</servlet-name>
+		<servlet-class>com.mkjcstock.controller.canteen.returns.DeleteCanteenReturnItem</servlet-class>
+	</servlet>
+	<servlet-mapping>
+		<servlet-name>DeleteCanteenReturnItem</servlet-name>
+		<url-pattern>/portal/DeleteCanteenReturnItem</url-pattern>
+	</servlet-mapping>
+	<servlet>
+		<description></description>
+		<display-name>GetCanteenReturnReport</display-name>
+		<servlet-name>GetCanteenReturnReport</servlet-name>
+		<servlet-class>com.mkjcstock.export.pdf.canteenreturn.GetCanteenReturnReport</servlet-class>
+	</servlet>
+	<servlet-mapping>
+		<servlet-name>GetCanteenReturnReport</servlet-name>
+		<url-pattern>/portal/GetCanteenReturnReport</url-pattern>
+	</servlet-mapping>
+	<servlet>
+		<description></description>
+		<display-name>GetUniqueVendorInvoiceDetails</display-name>
+		<servlet-name>GetUniqueVendorInvoiceDetails</servlet-name>
+		<servlet-class>com.mkjcstock.controller.canteen.returns.GetUniqueVendorInvoiceDetails</servlet-class>
+	</servlet>
+	<servlet-mapping>
+		<servlet-name>GetUniqueVendorInvoiceDetails</servlet-name>
+		<url-pattern>/portal/GetUniqueVendorInvoiceDetails</url-pattern>
+	</servlet-mapping>
 </web-app>

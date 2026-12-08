@@ -36,6 +36,7 @@ public class ItemBean {
 	private String totsaleqty;
 	private String totqty;
 	private String retitemqty;
+	private String careid;
 	
 	public String getCinid() {
 		return cinid;
@@ -246,6 +247,12 @@ public class ItemBean {
 	}
 	public void setRetitemqty(String retitemqty) {
 		this.retitemqty = retitemqty;
+	}
+	public String getCareid() {
+		return careid;
+	}
+	public void setCareid(String careid) {
+		this.careid = careid;
 	}
 	
 }

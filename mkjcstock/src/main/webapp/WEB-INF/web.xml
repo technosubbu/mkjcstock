@@ -3636,4 +3636,17 @@
 		<servlet-name>GetUniqueVendorInvoiceDetails</servlet-name>
 		<url-pattern>/portal/GetUniqueVendorInvoiceDetails</url-pattern>
 	</servlet-mapping>
+	
+	
+	<servlet>
+		<description></description>
+		<display-name>GetCanteenItemChartReport</display-name>
+		<servlet-name>GetCanteenItemChartReport</servlet-name>
+		<servlet-class>com.mkjcstock.export.pdf.itemchart.GetCanteenItemChartReport</servlet-class>
+	</servlet>
+	<servlet-mapping>
+		<servlet-name>GetCanteenItemChartReport</servlet-name>
+		<url-pattern>/portal/GetCanteenItemChartReport</url-pattern>
+	</servlet-mapping>
+	
 </web-app>

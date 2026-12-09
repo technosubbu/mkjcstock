@@ -25,10 +25,10 @@ public class AddCanteenItemReturn extends HttpServlet {
 		HttpSession session = request.getSession();
 		try {
 			// STEP 1: Get parameters
-			String invoiceNo="";
+			String getCinid="";
 			String datevalue = request.getParameter("gcdatevalue");
 			String vdrid = request.getParameter("gvendorid");
-			String cinid = request.getParameter("gcinid");
+			String ginvoiceno = request.getParameter("ginvoiceno");
 			String itemid = request.getParameter("gitemid");
 			String retitem = request.getParameter("gretqty");
 			String username = session.getAttribute("username") instanceof String
@@ -41,7 +41,7 @@ public class AddCanteenItemReturn extends HttpServlet {
 			if (vdrid == null || vdrid.trim().isEmpty()) {
 				throw new IllegalArgumentException("Vendor details are missing.");
 			}
-			if (cinid == null || cinid.trim().isEmpty()) {
+			if (ginvoiceno == null || ginvoiceno.trim().isEmpty()) {
 				throw new IllegalArgumentException("Selected invoice is missing.");
 			}
 			if (itemid == null || itemid.trim().isEmpty()) {
@@ -53,7 +53,7 @@ public class AddCanteenItemReturn extends HttpServlet {
 			// STEP 3: Validate numeric values
 			java.sql.Date.valueOf(datevalue);
 			Integer.parseInt(vdrid);
-			Integer.parseInt(cinid);
+			Integer.parseInt(ginvoiceno);
 			Integer.parseInt(itemid);
 			double returnQty = Double.parseDouble(retitem);
 			if (!Double.isFinite(returnQty) || returnQty <= 0) {
@@ -62,52 +62,44 @@ public class AddCanteenItemReturn extends HttpServlet {
 			// STEP 4: Prepare bean
 			ItemBean bean = new ItemBean();
 			bean.setDatevalue(datevalue);
-			bean.setCinid(cinid);
+			bean.setInvoiceno(ginvoiceno);
 			bean.setItemid(itemid);
 			bean.setVdrid(vdrid);
 			bean.setRetitemqty(retitem);
 			bean.setStatus("returned");
 			bean.setUsername(username);
 			CanteenItemTypeService service = new CanteenItemTypeService();
-			/*// Get invoice number
+			// Get Cinid number
 			ItemBean newbean = new ItemBean();
-			newbean.setCinid(cinid);
-			List<ItemBean> gInvoiceNo =
-			        service.getCanteenReturnItemCheck(newbean);
-			if (gInvoiceNo == null || gInvoiceNo.isEmpty()) {
-			    throw new IllegalArgumentException(
-			        "Invoice details not found."
-			    );
+			newbean.setInvoiceno(ginvoiceno);
+			newbean.setItemid(itemid);
+			newbean.setVdrid(vdrid);
+			List<ItemBean> gCinid = service.getCafeInvoiceDetails(newbean);
+			if (gCinid == null || gCinid.isEmpty()) {
+			    throw new IllegalArgumentException("Required details not found. Unable to retrieve CIN ID.");
 			}
-			ItemBean invoiceBean = gInvoiceNo.get(0);
-			invoiceNo = invoiceBean.getInvoiceno();
-			bean.setInvoiceno(invoiceNo);*/
-			// Check whether item return already exists
+			ItemBean itemBean = gCinid.get(0);
+			getCinid = itemBean.getCinid();
+			bean.setCinid(getCinid);
 			// Check whether item return already exists
 			List<ItemBean> returnItemCheck =
 			        service.getCanteenReturnItemCheck(bean);
-
 			if (returnItemCheck != null && !returnItemCheck.isEmpty()) {
-
-			    ItemBean itemBean = returnItemCheck.get(0);
-
-			    String careid = itemBean.getCareid();
-
+			    ItemBean newItemBean = returnItemCheck.get(0);
+			    String careid = newItemBean.getCareid();
 			    if (careid != null && !careid.trim().isEmpty()) {
 			        throw new IllegalArgumentException(
 			            "This item has already been returned to the vendor."
 			        );
 			    }
 			}
-
 			// If no existing return record, proceed
 			InvoiceOpenResult result = service.updateInvoiceReturnItems(bean);
-
 			// STEP 6: Handle result
 			switch (result) {
 			case RETURNED:
 				session.setAttribute("successMessage", "Returned items successfully updated.");
-				log.info("Item return successful. cinid: {}, returnQty: {}", cinid, retitem);
+				log.info("Item return successful. cinid: {}, returnQty: {}", getCinid, retitem);
 				break;
 			case NOT_FOUND:
 				session.setAttribute("errorMessage", "Invoice details not found.");

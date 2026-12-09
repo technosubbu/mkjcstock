@@ -23,6 +23,7 @@ public class GetVendorInvoiceDetails extends HttpServlet {
     	String vendorid=request.getParameter("gvendorid");
     	String gcinid=request.getParameter("gcinid");
     	String gitemid=request.getParameter("gitemid");
+    	String ginvoiceno=request.getParameter("ginvoiceno");
     	response.setContentType("application/json");
         response.setCharacterEncoding("UTF-8");
         response.setHeader("Cache-Control", "no-cache, no-store, must-revalidate");
@@ -32,6 +33,7 @@ public class GetVendorInvoiceDetails extends HttpServlet {
         bean.setVdrid(vendorid);
         bean.setCinid(gcinid);
         bean.setItemid(gitemid);
+        bean.setInvoiceno(ginvoiceno);
         CanteenItemTypeService cafeService =
                 new CanteenItemTypeService();
         Gson gson = new Gson();

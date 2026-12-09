@@ -1,7 +1,6 @@
 <%@page
 	import="com.mkjcstock.bean.general.academicyear.AcademicYearBean"%>
-<%@page
-	import="com.mkjcstock.service.general.academicyear.AcademicYearService"%>
+<%@page import="com.mkjcstock.service.general.academicyear.AcademicYearService"%>
 <%
 response.setHeader("Cache-Control", "no-cahe,no-store,must-revalidate");
 response.setHeader("Pragma", "no-cache");

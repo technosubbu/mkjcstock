@@ -1,13 +1,9 @@
-<%@page
-	import="com.mkjcstock.bean.general.academicyear.AcademicYearBean"%>
-<%@page
-	import="com.mkjcstock.service.general.academicyear.AcademicYearService"%>
-<%
-response.setHeader("Cache-Control", "no-cahe,no-store,must-revalidate");
+<%@page	import="com.mkjcstock.bean.general.academicyear.AcademicYearBean"%>
+<%@page	import="com.mkjcstock.service.general.academicyear.AcademicYearService"%>
+<%response.setHeader("Cache-Control", "no-cahe,no-store,must-revalidate");
 response.setHeader("Pragma", "no-cache");
 response.setHeader("Expires", "0");
-response.setDateHeader("Expires", -1);
-%>
+response.setDateHeader("Expires", -1);%>
 
 <!DOCTYPE html>
 <html>
@@ -181,7 +177,6 @@ rotate(
 }
 }
 </style>
-
 </head>
 <body onload="noBack();" onpageshow="if(event.persisted) noBack();"
 	class="hold-transition sidebar-mini layout-fixed">
@@ -193,10 +188,8 @@ rotate(
 	if ((session.getAttribute("username")) == null) {
 		response.sendRedirect(request.getContextPath() + "/index.html");
 
-	} else
-	%>
-	<%
-	user = (String) session.getAttribute("username");
+	} else %>
+	<%user = (String) session.getAttribute("username");
 	String photovalue = user + ".jpeg";
 	RequestDispatcher dis;
 	String userName = null;
@@ -213,7 +206,6 @@ rotate(
 		}
 	}
 	if (cokname == null)
-
 		response.sendRedirect(request.getContextPath() + "/index.html");
 	%>
 	<div class="wrapper">
@@ -297,7 +289,7 @@ rotate(
     			</a>
     			</li>
     			
-    			<li class="nav-item" id="mkjcbillprintdetails"><!-- "mkjcbillprintdetails" -->
+    			<li class="nav-item" id="mkjcbillprintdetails">
     			<a href="#" class="nav-link" 
       			style="background: #5b8c84; font-weight: bold; color: white;">
         			<i class="fas fa-tachometer-alt nav-icon"></i>
@@ -312,12 +304,10 @@ rotate(
         			<p>Report</p>
     			</a>
     			</li>
-    			
-				</ul>
+    			</ul>
 				</nav>
 				</div>
 		</aside>
-
 		<!-- Content Wrapper. Contains page content -->
 		<div id="pagemaincontent" class="content-wrapper"
 			style="background-color: #e3d6bb;">

@@ -133,9 +133,17 @@
 					<div class="card-tools">
 					<div class="col">
     				<button type="button" class="btn btn-light" onclick="downcanitemreport()">
-                    <i class="fas fa-file-pdf"></i>PDF</button>
+                    <i class="fas fa-file-pdf"></i> &nbsp; PDF</button>
 					</div>
 					</div>
+					
+					<div class="card-tools">
+					<div class="col">
+    				<button type="button" class="btn btn-light" onclick="downitemchartreport()">
+                    <i class="fas fa-file-pdf"></i> &nbsp; ITEM NAME CHART PDF</button>
+					</div>
+					</div>
+					
 		</div>
 			</div>
 		</div>

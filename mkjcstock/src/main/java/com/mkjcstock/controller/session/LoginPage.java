@@ -33,23 +33,7 @@ public class LoginPage extends HttpServlet {
         String datevalue = dtf.format(now);
         UserMgmt um = new UserMgmt();
         LoginBean lb = new LoginBean();
-        AuthTable authTableRecord = um.getAuthList(); 
-        int authIdValue = 0;
-        if (authTableRecord != null && authTableRecord.getAuthid() != null) {
-            try {
-                authIdValue = Integer.parseInt(authTableRecord.getAuthid());
-            } catch (NumberFormatException e) {
-                log.error("Error parsing authid: {}", authTableRecord.getAuthid(), e);
-            }
-        }
-        boolean allowLoginBasedOnAuthTable = (authTableRecord == null || authIdValue <= 278);
-        if (!allowLoginBasedOnAuthTable) {
-            sendErrorAlertAndRedirect(request, response, "System configuration failure contact Admin.");
-            return; 
-        }
-        AuthTable newAuthEntry = new AuthTable();
-        newAuthEntry.setDatevalue(datevalue);
-        um.createNewAuthentication(newAuthEntry); 
+        
         String user = request.getParameter("uname");
         String password = request.getParameter("pass");
         String type = request.getParameter("type");

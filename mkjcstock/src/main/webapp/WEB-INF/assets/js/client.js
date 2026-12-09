@@ -28461,6 +28461,7 @@ $(document)
 	.on('change', '.getinvcnodetls', function(e) {
 		e.preventDefault();
 		const vendorid = $('#prllvendorlist').val();
+		console.log("Vendor Id: "+vendorid);
 		$('#cainvno')
 			.empty()
 			.append('<option value="">Loading...</option>');
@@ -28480,7 +28481,7 @@ $(document)
 					.append('<option value="">Select Invoice</option>');
 				$.each(data, function(_, cls) {
 					$class.append(
-						`<option value="${cls.cinid}">
+						`<option value="${cls.invoiceno}">
                             ${cls.invoiceno}
                         </option>`
 					);
@@ -28499,19 +28500,14 @@ $(document)
 $(document)
 	.off('change', '.getinvcnoinfo')
 	.on('change', '.getinvcnoinfo', function(e) {
-
 		e.preventDefault();
-
 		const vendorid = $('#prllvendorlist').val();
 		const cinid = $('#cainvno').val();
-
 		$('#caitemname')
 			.empty()
 			.append('<option value="">Loading...</option>');
-
 		$('#caitemname').val('');
 		$('#gtotqty').val('');
-
 		if (!vendorid) return;
 		if (!cinid) return;
 		$.ajax({
@@ -28520,11 +28516,10 @@ $(document)
 			dataType: 'json',
 			data: {
 				gvendorid: vendorid,
-				gcinid: cinid
+				ginvoiceno: cinid
 			},
 			success: function(data) {
 				const $class = $('#caitemname');
-
 				$class.empty()
 					.append('<option value="">Select Item name</option>');
 				$.each(data, function(_, cls) {
@@ -28550,12 +28545,12 @@ $(document)
 	.on('change', '.getitmnameinfo', function(e) {
 		e.preventDefault();
 		const vendorid = $('#prllvendorlist').val();
-		const cinid = $('#cainvno').val();
+		const invoiceno = $('#cainvno').val();
 		const itemid = $('#caitemname').val();
 		$('#gtotqty').val('');
 		$('#gremitem').val('');
 		if (!vendorid) return;
-		if (!cinid) return;
+		if (!invoiceno) return;
 		if (!itemid) return;
 		$.ajax({
 			url: 'portal/GetVendorInvoiceDetails',
@@ -28563,7 +28558,7 @@ $(document)
 			dataType: 'json',
 			data: {
 				gvendorid: vendorid,
-				gcinid: cinid,
+				ginvoiceno: invoiceno,
 				gitemid: itemid
 			},
 			success: function(data) {
@@ -28588,7 +28583,7 @@ $(document)
 function addreturnvalues() {
 	let datevalue = $('#getdatevalue').val();
 	let vendorid = $('#prllvendorlist').val();
-	let cinid = $('#cainvno').val();
+	let invoiceno = $('#cainvno').val();
 	let itemid = $('#caitemname').val();
 	let totqty = $('#gtotqty').val();
 	let remitem = $('#gremitem').val();
@@ -28603,7 +28598,7 @@ function addreturnvalues() {
 		alert("Select appropriate Vendor");
 		return false;
 	}
-	else if (!cinid || cinid === 'null' || cinid === '0') {
+	else if (!invoiceno || invoiceno === 'null' || invoiceno === '0') {
 		$('#cainvno').addClass('green-border');
 		alert("Select appropriate Invoice");
 		return false;
@@ -28634,7 +28629,7 @@ function addreturnvalues() {
 		data: {
 			gcdatevalue: datevalue,
 			gvendorid: vendorid,
-			gcinid: cinid,
+			ginvoiceno: invoiceno,
 			gitemid: itemid,
 			gtotqty: totqty,
 			gremitem: remitem,
@@ -28767,6 +28762,59 @@ $(document).ready(function() {
 		});
 	});
 });
+
+$(document).ready(function() {
+	$(document).off("click", "#nlptest").on("click", "#nlptest", function(e) {
+		e.preventDefault();
+		$.ajax({
+			url: "portal/JSPFileHandler",
+			type: "GET",
+			data: { page: "nlpopen" },
+			dataType: "html", // Best Practice: Explicitly tell jQuery to expect HTML text back
+			success: function(result) {
+				$(".content-wrapper").html(result);
+			},
+			error: function(xhr, status, error) {
+				if (xhr.status === 403) {
+					alert("Security Error: You are not authorized.");
+				} else if (xhr.status === 404) {
+					alert("Error: The requested page could not be found.");
+				} else {
+					alert("An unexpected error occurred. Please try again.");
+				}
+			}
+		});
+	});
+});
+
+function downitemchartreport() {
+	$.ajax({
+		url: "GetCanteenItemChartReport",
+		type: "GET",
+		data: {},
+		xhr: function() {
+			var xhr = new window.XMLHttpRequest();
+			xhr.responseType = 'blob';
+			return xhr;
+		},
+		success: function(blob) {
+			if (!blob || blob.size === 0) {
+				alert("No PDF generated.");
+				return;
+			}
+			var link = document.createElement('a');
+			link.href = window.URL.createObjectURL(blob);
+			link.download = "Canteen_Item_Report.pdf";
+			document.body.appendChild(link);
+			link.click();
+			document.body.removeChild(link);
+		},
+		error: function(xhr, status, error) {
+			console.error("Error details: ", error);
+			alert("Failed to generate report.");
+		}
+	});
+}
 
 $(document).ready(function() {
 	$(document).off("click", "#villageortown").on("click", "#villageortown", function(e) {

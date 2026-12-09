@@ -10,12 +10,9 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
-
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import com.mkjcstock.bean.canteen.ItemBean;
-import com.mkjcstock.bean.general.sitesettings.floor.FloorSettingsBean;
-import com.mkjcstock.bean.roomshifting.RoomShiftingBean;
 import com.mkjcstock.dao.connection.DBConnection;
 import com.mkjcstock.dao.connection.basedao.BaseDAO;
 import com.mkjcstock.exception.DatabaseConnectionException;
@@ -1642,41 +1639,28 @@ public class CanteenDao extends BaseDAO {
 	}
 	
 	public List<ItemBean> getCafeUniqueInvoiceDetails(ItemBean bb) {
-
 	    List<ItemBean> baseClasses = new ArrayList<>();
-
 	    String sql =
 	        "SELECT DISTINCT c.invoiceno FROM canteeninvoiceentry c " +
 	        "INNER JOIN vendorprofile v ON v.vdrid = c.vdrid " +
-	        "WHERE c.vdrid = ? " +
-	        "ORDER BY c.invoiceno DESC";
-
+	        "WHERE c.vdrid = ? ORDER BY c.invoiceno DESC";
 	    try (Connection cn = new DBConnection().getconnection();
 	         PreparedStatement ps = cn.prepareStatement(sql)) {
-
 	        ps.setString(1, bb.getVdrid());
-
 	        try (ResultSet rs = ps.executeQuery()) {
-
 	            while (rs.next()) {
-
 	                ItemBean currentBb = new ItemBean();
-
-	                currentBb.setVdrid(rs.getString("vdrid"));
+	                //currentBb.setVdrid(rs.getString("vdrid"));
 	                currentBb.setInvoiceno(rs.getString("invoiceno"));
-	                currentBb.setVendorname(rs.getString("businessname"));
-
+	                //currentBb.setVendorname(rs.getString("businessname"));
 	                baseClasses.add(currentBb);
 	            }
 	        }
-
 	    } catch (SQLException e) {
 	        log.error("Error retrieving unique cafe invoice details", e);
 	    }
-
 	    return baseClasses;
 	}
-
 	
 	public List<ItemBean> getCafeInvoiceDetails(ItemBean bb) {
 	    List<ItemBean> baseClasses = new ArrayList<>();
@@ -1876,10 +1860,9 @@ public class CanteenDao extends BaseDAO {
 		PreparedStatement ps = null;
 		ResultSet rs = null;
 		List<ItemBean> baseClasses = new ArrayList<>();
-		StringBuilder sqlBuilder = new StringBuilder("select careid from cantreturnentry");
+		StringBuilder sqlBuilder = new StringBuilder("select careid,retitem from cantreturnentry");
 		List<String> conditions = new ArrayList<>();
 		List<Object> parameters = new ArrayList<>();
-		
 		if (bb != null && bb.getCinid() != null && !bb.getCinid().isEmpty()) {
 		    conditions.add("cinid = ?");
 		    parameters.add(bb.getCinid());
@@ -1900,22 +1883,23 @@ public class CanteenDao extends BaseDAO {
 			while (rs.next()) {
 				ItemBean currentBb = new ItemBean();
 				currentBb.setCareid(rs.getString("careid"));
-				
+				currentBb.setRetitemqty(rs.getString("retitem"));
 				baseClasses.add(currentBb);
 			}
-		} catch (SQLException e) {
-			log.error("Error retrieving details on getCanteenReturnItemCheck"
-					+ " this method and CanteenDao: " + e.getMessage());
+		} catch (SQLException f) {
+			log.error("Error retrieving details on getCanteenReturnItemCheck this method and CanteenDao:-f " + f.getMessage());
 		} finally {
 			if (rs != null)
 				try {
 					rs.close();
-				} catch (SQLException ignored) {
+				} catch (SQLException e) {
+					log.info("getCanteenReturnItemCheck this method shows error on CanteenDao -e "+e.getMessage());
 				}
 			if (ps != null)
 				try {
 					ps.close();
-				} catch (SQLException ignored) {
+				} catch (SQLException e1) {
+					log.info("getCanteenReturnItemCheck this method shows error on CanteenDao -e1 "+e1.getMessage());
 				}
 		}
 		return baseClasses;
@@ -1984,33 +1968,119 @@ public class CanteenDao extends BaseDAO {
 		}
 		
 	public boolean deleteCanteenReturnItemDetails(Connection con, ItemBean sb) {
-		boolean deletionSuccessful = false;
-		String careid = sb.getCareid();
-		if (careid == null || careid.trim().isEmpty()) {
-			log.warn("DAO: Attempt to delete Canteen Return Item Details with null or empty ID. Returning false.");
-			return false;
-		}
-		try (PreparedStatement ps = con.prepareStatement("delete from cantreturnentry where careid = ?")) {
-			long parsedId = Long.parseLong(careid.trim());
-			ps.setLong(1, parsedId);
-			log.debug("DAO: Executing delete for Canteen Return Item Details. ID: {}", careid);
-			int rowsAffected = ps.executeUpdate();
-			if (rowsAffected > 0) {
-				deletionSuccessful = true;
-				log.info("DAO: Successfully deleted Canteen Return Item Details. Rows Affected: {}", careid,
-						rowsAffected);
-			} else {
-				log.warn("DAO: No Canteen Return Item Details found for deletion. ID: {}", careid);
-			}
-		} catch (NumberFormatException e) {
-			log.error("DAO: Invalid Canteen Return Item Details Invoice format. ID: {}", careid, e);
-		} catch (SQLException e) {
-			log.error("DAO: Database error while deleting Canteen Return Item Details. ID: {}", careid, e);
-			throw new DatabaseConnectionException(
-					"Database error occurred while deleting Canteen Return Item Details for ID: " + careid, e);
-		} catch (Exception e) {
-			log.error("DAO: Unexpected error while deleting Canteen Return Item Details. ID: {}", careid, e);
-		}
-		return deletionSuccessful;
+	    String careid = sb.getCareid();
+	    if (careid == null || careid.trim().isEmpty()) {
+	        log.warn("DAO: Invalid careid.");
+	        return false;
+	    }
+	    try {
+	        long parsedCareid = Long.parseLong(careid.trim());
+	        String cinid;
+	        String itemid;
+	        BigDecimal returnQty;
+	        // STEP 1: Get return entry details
+	        String selectReturnSQL =
+	                "SELECT cinid, itemid, retitem " +
+	                "FROM cantreturnentry WHERE careid = ? FOR UPDATE";
+	        try (PreparedStatement ps = con.prepareStatement(selectReturnSQL)) {
+	            ps.setLong(1, parsedCareid);
+	            try (ResultSet rs = ps.executeQuery()) {
+
+	                if (!rs.next()) {
+	                    log.warn("DAO: Return record not found. careid: {}", careid);
+	                    return false;
+	                }
+
+	                cinid = rs.getString("cinid");
+	                itemid = rs.getString("itemid");
+	                returnQty = rs.getBigDecimal("retitem");
+	            }
+	        }
+	        if (returnQty == null || returnQty.compareTo(BigDecimal.ZERO) <= 0) {
+	            log.warn("DAO: Invalid return quantity. careid: {}", careid);
+	            return false;
+	        }
+	        // STEP 2: Get invoice item quantities
+	        BigDecimal invoiceReturnQty;
+	        BigDecimal invoiceRemainingQty;
+	        String selectInvoiceSQL =
+	                "SELECT returnitem, remitem " +
+	                "FROM canteeninvoiceentry " +
+	                "WHERE cinid = ? AND itemid = ? FOR UPDATE";
+	        try (PreparedStatement ps = con.prepareStatement(selectInvoiceSQL)) {
+	            ps.setString(1, cinid);
+	            ps.setString(2, itemid);
+	            try (ResultSet rs = ps.executeQuery()) {
+	                if (!rs.next()) {
+	                    log.warn(
+	                            "DAO: Invoice item not found. cinid: {}, itemid: {}",
+	                            cinid, itemid);
+	                    return false;
+	                }
+	                invoiceReturnQty = rs.getBigDecimal("returnitem");
+	                invoiceRemainingQty = rs.getBigDecimal("remitem");
+	            }
+	        }
+	        if (invoiceReturnQty == null || invoiceRemainingQty == null) {
+	            log.warn("DAO: Invoice quantities cannot be null. cinid: {}, itemid: {}",
+	                    cinid, itemid);
+	            return false;
+	        }
+	        // STEP 3: Validate return quantity
+	        if (returnQty.compareTo(invoiceReturnQty) > 0) {
+	            log.warn(
+	                    "DAO: Return quantity exceeds invoice return quantity. careid: {}, returnQty: {}, invoiceReturnQty: {}",
+	                    careid, returnQty, invoiceReturnQty);
+	            return false;
+	        }
+	        // STEP 4: Calculate updated quantities
+	        BigDecimal updatedReturnQty =
+	                invoiceReturnQty.subtract(returnQty);
+	        BigDecimal updatedRemainingQty =
+	                invoiceRemainingQty.add(returnQty);
+	        // STEP 5: Update canteeninvoiceentry
+	        String updateSQL =
+	                "UPDATE canteeninvoiceentry " +
+	                "SET returnitem = ?, remitem = ? " +
+	                "WHERE cinid = ? AND itemid = ?";
+	        try (PreparedStatement ps = con.prepareStatement(updateSQL)) {
+	            ps.setBigDecimal(1, updatedReturnQty);
+	            ps.setBigDecimal(2, updatedRemainingQty);
+	            ps.setString(3, cinid);
+	            ps.setString(4, itemid);
+	            int updatedRows = ps.executeUpdate();
+	            if (updatedRows != 1) {
+	                log.warn(
+	                        "DAO: Invoice quantity update failed. cinid: {}, itemid: {}",
+	                        cinid, itemid);
+	                return false;
+	            }
+	        }
+	        // STEP 6: Delete from cantreturnentry
+	        String deleteSQL =
+	                "DELETE FROM cantreturnentry WHERE careid = ?";
+	        try (PreparedStatement ps = con.prepareStatement(deleteSQL)) {
+	            ps.setLong(1, parsedCareid);
+	            int deletedRows = ps.executeUpdate();
+	            if (deletedRows > 0) {
+	                log.info(
+	                        "DAO: Return item deleted successfully. careid: {}, " +
+	                        "returnitem: {}, remitem: {}",
+	                        careid, updatedReturnQty, updatedRemainingQty);
+	                return true;
+	            }
+	        }
+	        log.warn("DAO: Failed to delete return record. careid: {}", careid);
+	    } catch (NumberFormatException e) {
+	        log.error("DAO: Invalid careid format: {}", careid, e);
+	    } catch (SQLException e) {
+	        log.error(
+	                "DAO: Database error while deleting return item. careid: {}",
+	                careid, e);
+	        throw new DatabaseConnectionException(
+	                "Database error while deleting Canteen Return Item.", e);
+	    }
+	    return false;
 	}
+
 }

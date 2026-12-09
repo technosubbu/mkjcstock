@@ -243,8 +243,7 @@ table {
 						<div class="col">
 							<button type="reset" id="itemreturns"
 								class="btn btn-dark ml-2">
-								<i class="fa fa-backward" aria-hidden="true"></i> &nbsp; BACK
-							</button>
+								<i class="fa fa-backward" aria-hidden="true"></i> &nbsp; BACK</button>
 						</div>
 					</div>
 				</div>
@@ -296,8 +295,7 @@ table {
 												<td><button class="btn btn-warning"
 														id="<%=sbean.getCareid()%>"
 														onclick="delreturnitem(this.id)">
-														<i class="fas fa-times"></i> delete
-													</button></td>
+														<i class="fas fa-times"></i>delete</button></td>
 											</tr>
 											<%	}		count++;	%>
 											<%  } 	%>

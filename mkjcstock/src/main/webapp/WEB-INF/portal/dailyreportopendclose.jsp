@@ -241,8 +241,7 @@ table {
 						<div class="col">
 							<button type="reset" id="canteenbilling"
 								class="btn btn-dark ml-2">
-								<i class="fa fa-backward" aria-hidden="true"></i> &nbsp; BACK
-							</button>
+								<i class="fa fa-backward" aria-hidden="true"></i> &nbsp; BACK</button>
 						</div>
 					</div>
 				</div>
@@ -273,7 +272,6 @@ table {
 												onclick="getdatedetails()">Get the Details</button>
 										</div>
 									</div>
-									
 									<div class="col-auto">
 										<div class="form-group mb-0">
 											<button type="button" class="btn btn-info"
@@ -281,7 +279,6 @@ table {
 												PDF (Status - Opened)</button>
 										</div>
 									</div>
-									
 									<div class="col-auto">
 										<div class="form-group mb-0">
 											<button type="button" class="btn btn-info"
@@ -289,7 +286,6 @@ table {
 												PDF (Status - Closed)</button>
 										</div>
 									</div>
-									
 									<div class="col-auto">
 										<div class="form-group mb-0">
 											<button type="button" class="btn btn-info"
@@ -297,7 +293,6 @@ table {
 												PDF (Status - Returned)</button>
 										</div>
 									</div>
-									
 									</div>
 							</div>
 						</div>

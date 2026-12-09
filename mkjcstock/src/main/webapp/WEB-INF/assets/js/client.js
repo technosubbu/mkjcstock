@@ -27976,7 +27976,7 @@ function closetheinvoicebilone() {
 }
 
 $(document).ready(function() {
-	$(document).off("click", "#cafereport").on("click", "#cafereport", function(e) {
+	$(document).off("click", "#cafereportexcel").on("click", "#cafereportexcel", function(e) {
 		e.preventDefault();
 		$.ajax({
 			url: "portal/JSPFileHandler",

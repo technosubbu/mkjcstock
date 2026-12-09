@@ -17,7 +17,6 @@ import org.apache.pdfbox.pdmodel.common.PDRectangle;
 import org.apache.pdfbox.pdmodel.font.PDFont;
 import org.apache.pdfbox.pdmodel.font.PDType1Font;
 import org.apache.pdfbox.pdmodel.font.Standard14Fonts;
-import org.apache.pdfbox.pdmodel.graphics.image.PDImageXObject;
 import com.mkjcstock.bean.canteen.ItemBean;
 import com.mkjcstock.export.pdf.settings.font.PdfBoxFont;
 import com.mkjcstock.service.canteen.CanteenItemTypeService;
@@ -31,10 +30,9 @@ public class GenCanteenItemChartPDF {
 	private static final float PAGE_WIDTH = 841.89f;
 	private static final float PAGE_HEIGHT = 595.27f;
 	private static final PDType1Font HELVETICA_BOLD = new PDType1Font(Standard14Fonts.FontName.HELVETICA_BOLD);
-	private static final PDType1Font COURIER = new PDType1Font(Standard14Fonts.FontName.COURIER);
+	//private static final PDType1Font COURIER = new PDType1Font(Standard14Fonts.FontName.COURIER);
 	private static final PDType1Font COURIER_BOLD = new PDType1Font(Standard14Fonts.FontName.COURIER);
-	private static final PDType1Font COURIER_BOLD_OBLIQUE = new PDType1Font(
-			Standard14Fonts.FontName.COURIER_BOLD_OBLIQUE);
+	private static final PDType1Font COURIER_BOLD_OBLIQUE = new PDType1Font(Standard14Fonts.FontName.COURIER_BOLD_OBLIQUE);
 	// Mimic the iText FontFactory structure
 	public static final PdfBoxFont TITLE_FONT = new PdfBoxFont(HELVETICA_BOLD, 16, Color.BLACK);
 	public static final PdfBoxFont HEADER_FONT = new PdfBoxFont(HELVETICA_BOLD, 11, Color.WHITE);
@@ -58,7 +56,6 @@ public class GenCanteenItemChartPDF {
 					// 1. Capture the new coordinate position returned from your image header drawer
 					//currentY = addReportHeader(document, contentStream, imgStream, currentY);// header image
 					currentY = createTotalDaysBetweenDates(document, contentStream,  currentY);
-
 				} catch (Exception ex) {
 					log.warn("Failed loading primary image header, dropping back to title line fallback.", ex);
 					//currentY = createTitleLine(contentStream, currentY);
@@ -70,7 +67,6 @@ public class GenCanteenItemChartPDF {
 				getSummaryDetails(document, contentStream);
 				// addSignatureToReport(document, contentStream, signpath);
 				finalizeDocumentLayers(document);
-
 			}
 			document.save(new File(fullPathFile));
 		} catch (IOException e) {
@@ -186,8 +182,6 @@ public class GenCanteenItemChartPDF {
 		return result;
 	}
 	
-	
-
 	private static float createTotalDaysBetweenDates(PDDocument document, PDPageContentStream contentStream,float currentY) throws IOException {
 		// 1. Format the current live system timestamp matching your pattern
 		DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy h:mm:ss a");
@@ -252,48 +246,27 @@ public class GenCanteenItemChartPDF {
 	        // Calculate rows per section
 	        int totalItems = rawList.size();
 	        int rowsPerSection = (int) Math.ceil((double) totalItems / sections);
-
 	        for (int row = 0; row < rowsPerSection; row++) {
-
 	            float currentY = topY - ((row + 1) * rowHeight);
-
 	            for (int section = 0; section < sections; section++) {
-
 	                int index = (section * rowsPerSection) + row;
-
 	                if (index >= totalItems) {
 	                    continue;
 	                }
-
 	                ItemBean item = rawList.get(index);
 	                float x = leftMargin + (section * sectionWidth);
-	                String itemId = item.getItemid() == null
-	                        ? ""
-	                        : item.getItemid().toString();
-	                String itemName = item.getItemname() == null
-	                        ? ""
-	                        : item.getItemname();
+	                String itemId = item.getItemid() == null ? "" : item.getItemid().toString();
+	                String itemName = item.getItemname() == null ? "" : item.getItemname();
 	                // Alternate row background
 	                if (row % 2 == 0) {
 	                    cs.setNonStrokingColor(ROW_ALT_BG);
 	                    cs.addRect(x, currentY, sectionWidth, rowHeight);
 	                    cs.fill();
 	                }
-
-	                drawBodyCell(
-	                        cs, itemId,
-	                        x, currentY,
-	                        idWidth, rowHeight
-	                );
-
-	                drawBodyCell(
-	                        cs, itemName,
-	                        x + idWidth, currentY,
-	                        nameWidth, rowHeight
-	                );
+	                drawBodyCell(cs, itemId,x, currentY,idWidth, rowHeight);
+	                drawBodyCell(cs, itemName,x + idWidth, currentY,nameWidth, rowHeight);
 	            }
 	        }
-
 	    } catch (Exception e) {
 	        log.error("Error generating multi-column PDF", e);
 	    }
@@ -328,6 +301,7 @@ public class GenCanteenItemChartPDF {
 			}
 		}
 	}
+	
 	private static void addFooter(PDPageContentStream canvas, int pageNumber, int totalPages) throws IOException {
 		// Layout alignments configured from your: footer.writeSelectedRows(0, 7, 44,
 		// 50, canvas);
@@ -363,5 +337,4 @@ public class GenCanteenItemChartPDF {
 		canvas.showText(pageString);
 		canvas.endText();
 	}
-
 }

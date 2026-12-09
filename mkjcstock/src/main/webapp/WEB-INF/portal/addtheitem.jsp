@@ -107,7 +107,6 @@
 	<%
 	}
 	%>
-
 	<%
 	if (delmessage != "") {
 	%>
@@ -136,18 +135,15 @@
                     <i class="fas fa-file-pdf"></i> &nbsp; PDF</button>
 					</div>
 					</div>
-					
 					<div class="card-tools">
 					<div class="col">
     				<button type="button" class="btn btn-light" onclick="downitemchartreport()">
                     <i class="fas fa-file-pdf"></i> &nbsp; ITEM NAME CHART PDF</button>
 					</div>
 					</div>
-					
-		</div>
+				</div>
 			</div>
 		</div>
-
 	</div>
 	<div id="adddept-modal" class="modal fade" id="modal-default"
 		data-backdrop="false" tabindex="-1" aria-hidden="true">
@@ -185,7 +181,6 @@
 			</div>
 		</div>
 	</div>
-
 	<div class="card">
 	<div class="card-body table-responsive p-0">
 			<table id="dataTable"
@@ -202,7 +197,7 @@
 				</thead>
 				<tbody id="tbodyid">
 					<%!int x = 1;%>
-					<%int count = 0; 	%>
+					<%int count = 0; %>
 					<%CanteenItemTypeService service = new CanteenItemTypeService();
 					List<ItemBean> l = service.getCanteenItemTypes();
 					Iterator<ItemBean> itr = l.listIterator();
@@ -280,28 +275,20 @@
 	}
 	%>
 </body>
-<script
-	src="<%=request.getContextPath()%>/assets/js/jquery.dataTables.min.js"></script>
-<script
-	src="<%=request.getContextPath()%>/assets/js/dataTables.bootstrap4.min.js"></script>
-<script
-	src="<%=request.getContextPath()%>/assets/js/dataTables.responsive.min.js"></script>
-<script
-	src="<%=request.getContextPath()%>/assets/js/responsive.bootstrap4.min.js"></script>
-<script
-	src="<%=request.getContextPath()%>/assets/js/jquery-validation/jquery.validate.js"
+<script src="<%=request.getContextPath()%>/assets/js/jquery.dataTables.min.js"></script>
+<script src="<%=request.getContextPath()%>/assets/js/dataTables.bootstrap4.min.js"></script>
+<script src="<%=request.getContextPath()%>/assets/js/dataTables.responsive.min.js"></script>
+<script src="<%=request.getContextPath()%>/assets/js/responsive.bootstrap4.min.js"></script>
+<script src="<%=request.getContextPath()%>/assets/js/jquery-validation/jquery.validate.js"
 	type="text/javascript"></script>
-<script
-	src="<%=request.getContextPath()%>/assets/js/jquery-validation/jquery.validate.min.js"
+<script src="<%=request.getContextPath()%>/assets/js/jquery-validation/jquery.validate.min.js"
 	type="text/javascript"></script>
-<script
-	src="<%=request.getContextPath()%>/assets/js/jquery-validation/additional-methods.js"
+<script src="<%=request.getContextPath()%>/assets/js/jquery-validation/additional-methods.js"
 	type="text/javascript"></script>
 	<script>
     var contextPathValue = "${pageContext.request.contextPath}";
 </script>
 <script src="<%=request.getContextPath()%>/assets/js/client.js"
 	type="text/javascript"></script>
-
 	
 </html>

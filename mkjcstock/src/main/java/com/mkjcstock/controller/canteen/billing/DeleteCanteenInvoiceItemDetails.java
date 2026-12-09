@@ -33,7 +33,7 @@ public class DeleteCanteenInvoiceItemDetails extends HttpServlet {
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
         log.info("Handling POST request for DeleteInvDetlInformations");
-        String jspPath = "/WEB-INF/portal/mkjcbilling.jsp";
+        String jspPath = "/WEB-INF/portal/mkjcbillingso.jsp";
         ItemBean inputBean = new ItemBean();
         HttpSession session = request.getSession();
         boolean overallDeletionSuccess = false;

@@ -9,6 +9,8 @@ import org.apache.logging.log4j.Logger;
 import com.mysql.cj.jdbc.MysqlDataSource; // for MySql
 import com.zaxxer.hikari.HikariConfig;
 import com.zaxxer.hikari.HikariDataSource;
+import com.zaxxer.hikari.HikariPoolMXBean;
+
 
 class DatabaseConnectionException extends RuntimeException {
     private static final long serialVersionUID = 1L;
@@ -20,6 +22,9 @@ class DatabaseConnectionException extends RuntimeException {
 public class DBConnection {
     private static final Logger log = LogManager.getLogger(DBConnection.class);
     private static final HikariDataSource dataSource;
+    
+    
+    
       static {
         HikariDataSource ds = null;
         try {
@@ -99,6 +104,43 @@ public class DBConnection {
 	public static void initialize() {
 		  log.info("HikariCP initialization completed");
 		
+	}
+
+	// =====================================
+	// HIKARI CONNECTION POOL MONITORING
+	// =====================================
+
+	public static int getActiveConnections() {
+
+	    HikariPoolMXBean pool = dataSource.getHikariPoolMXBean();
+
+	    return pool != null ? pool.getActiveConnections() : 0;
+	}
+
+	public static int getIdleConnections() {
+
+	    HikariPoolMXBean pool = dataSource.getHikariPoolMXBean();
+
+	    return pool != null ? pool.getIdleConnections() : 0;
+	}
+
+	public static int getTotalConnections() {
+
+	    HikariPoolMXBean pool = dataSource.getHikariPoolMXBean();
+
+	    return pool != null ? pool.getTotalConnections() : 0;
+	}
+
+	public static int getWaitingThreads() {
+
+	    HikariPoolMXBean pool = dataSource.getHikariPoolMXBean();
+
+	    return pool != null ? pool.getThreadsAwaitingConnection() : 0;
+	}
+
+	public static int getMaximumConnections() {
+
+	    return dataSource.getMaximumPoolSize();
 	}
 
 

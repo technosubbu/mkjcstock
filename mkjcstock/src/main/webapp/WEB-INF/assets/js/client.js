@@ -27170,6 +27170,54 @@ function movetempbill() {
 	});
 }
 
+function movetempbillinstant() {
+	if ($("#tbodyidinstant tr.empty").length > 0 ||
+		$("#tbodyidinstant tr").length === 0) {
+		alert("Your cart is empty");
+		return;
+	}
+	if (!confirm("Are you sure you want to confirm the orders?")) {
+		return;
+	}
+	var $btn = $("input[onclick='movetempbillinstant()']");
+	$.ajax({
+		url: "portal/MoveCanteenBillServletInstant",
+		type: "POST",
+		dataType: "json",
+		beforeSend: function() {
+			$btn.prop("disabled", true).val("Please wait order confirming...");
+		},
+		success: function(response) {
+			if (response.success) {
+				alert(
+					"Order Confirmed successfully!\n" +
+					"Order Number: " + response.billno
+				);
+				// Clear temporary bill history
+				$("#tbodyidinstant").html(
+					'<tr class="empty">' +
+					'<td colspan="5" class="text-center">No Records Found</td>' +
+					'</tr>'
+				);
+			} else {
+				alert(response.message);
+			}
+		},
+		error: function(xhr, status, error) {
+			console.error("Order Confirmation Error:", error);
+			console.error(xhr.responseText);
+			var message = "Unable to confirm your order. Please try again.";
+			if (xhr.responseJSON && xhr.responseJSON.message) {
+				message = xhr.responseJSON.message;
+			}
+			alert(message);
+		},
+		complete: function() {
+			$btn.prop("disabled", false).val("ORDER CONFIRMATION");
+		}
+	});
+}
+
 $(document).ready(function() {
 	$(document).off("click", "#mkjcbillprintdetails").on("click", "#mkjcbillprintdetails", function(e) {
 		e.preventDefault();
@@ -27345,6 +27393,30 @@ function delcanitemdetailsindi(qupre) {
 	$.ajax({
 		type: "POST",
 		url: "portal/DeleteCafeBillOrderPage",
+		data: {
+			delitemid: qupre
+		},
+		async: true,
+		success: function(data) {
+			$('.content-wrapper').html(data);
+		},
+		error: function(xhr) {
+			if (xhr.status == 403) {
+				alert("Security Error: You are not authorized.");
+			} else {
+				alert("Unable to delete the record.");
+			}
+		}
+	});
+}
+
+function delcanitmdetlindiinst(qupre) {
+	if (!confirm("Are you sure you want to delete this?")) {
+		return;
+	}
+	$.ajax({
+		type: "POST",
+		url: "portal/DelCafeBillOrderPageInst",
 		data: {
 			delitemid: qupre
 		},
@@ -28450,7 +28522,7 @@ $(document)
 	.on('change', '.getinvcnodetls', function(e) {
 		e.preventDefault();
 		const vendorid = $('#prllvendorlist').val();
-		console.log("Vendor Id: "+vendorid);
+		console.log("Vendor Id: " + vendorid);
 		$('#cainvno')
 			.empty()
 			.append('<option value="">Loading...</option>');
@@ -28641,13 +28713,13 @@ function addreturnvalues() {
 }
 
 function chkretqty() {
-    const remitemqty = parseFloat($('#gremitem').val()) || 0;
-    const retitemqty = parseFloat($('#gretqty').val()) || 0;
-    if (retitemqty > remitemqty) {
-        $('#gretqty').val(remitemqty);
-        $('#ntotamt').val('');
-        return false;
-    }
+	const remitemqty = parseFloat($('#gremitem').val()) || 0;
+	const retitemqty = parseFloat($('#gretqty').val()) || 0;
+	if (retitemqty > remitemqty) {
+		$('#gretqty').val(remitemqty);
+		$('#ntotamt').val('');
+		return false;
+	}
 }
 
 function editreturnitemdtls() {
@@ -28752,30 +28824,6 @@ $(document).ready(function() {
 	});
 });
 
-$(document).ready(function() {
-	$(document).off("click", "#nlptest").on("click", "#nlptest", function(e) {
-		e.preventDefault();
-		$.ajax({
-			url: "portal/JSPFileHandler",
-			type: "GET",
-			data: { page: "nlpopen" },
-			dataType: "html", // Best Practice: Explicitly tell jQuery to expect HTML text back
-			success: function(result) {
-				$(".content-wrapper").html(result);
-			},
-			error: function(xhr, status, error) {
-				if (xhr.status === 403) {
-					alert("Security Error: You are not authorized.");
-				} else if (xhr.status === 404) {
-					alert("Error: The requested page could not be found.");
-				} else {
-					alert("An unexpected error occurred. Please try again.");
-				}
-			}
-		});
-	});
-});
-
 function downitemchartreport() {
 	$.ajax({
 		url: "GetCanteenItemChartReport",
@@ -28804,6 +28852,245 @@ function downitemchartreport() {
 		}
 	});
 }
+
+function getordernumber() {
+	$('#selecteditemname').val("");
+	$('#remainingitem').val("");
+	$('#selecteditemid').val("");
+	$('#cinid').val("");
+	$('#purvalue').val('');
+	$('#remitem').val('');
+	$('#gqtyvalue').val("");
+	let orderid = $('#orderid').val().trim();
+	$.ajax({
+		url: 'portal/GetCanteenItemIdBasedDetails',
+		type: 'GET',
+		data: {
+			getiitemid: orderid
+		},
+		dataType: 'json',
+		success: function(response) {
+			let list = $('#orderidlist');
+			list.empty();
+			if (response && response.length > 0) {
+				$.each(response, function(index, item) {
+					let option = $('<a>', {
+						href: 'javascript:void(0)',
+						class: 'list-group-item list-group-item-action',
+						text: item.itemid + " - " + item.itemname +
+							' (Remaining -- ' + item.remitem + ')'
+					});
+					option.on('click', function() {
+						$('#orderid').val(item.itemid);
+						$('#selecteditemname').val(item.itemname);
+						$('#remainingitem').val(item.remitem);
+						$('#selecteditemid').val(item.itemid);
+						$('#cinid').val(item.cinid);
+						list.hide().empty();
+					});
+					list.append(option);
+				});
+				list.show();
+			} else {
+				list.html(
+					'<div class="list-group-item">No items found</div>'
+				).show();
+			}
+		},
+		error: function(xhr, status, error) {
+			console.log("AJAX Error:", error);
+			$('#orderidlist').hide().empty();
+		}
+	});
+}
+
+function gettotqtyvalinstant(getvalue) {
+	let cinid = $('#cinid').val();
+	let itemid = $('#selecteditemid').val();
+	let totqty = $('#gqtyvalue').val();
+	$('#addbuttonnotavails').prop('disabled', true);
+	$('#purvalue').val('');
+	$('#remitem').val('');
+	if (!itemid || !cinid || !getvalue || isNaN(totqty) || totqty <= 0) {
+		return;
+	}
+	$.ajax({
+		url: 'portal/GetCanteenItemPriceQtyDetails',
+		type: 'GET',
+		dataType: 'json',
+
+		data: {
+			newgetvalue: totqty,
+			gcinid: cinid,
+			gitemid: itemid
+		},
+		success: function(data) {
+			if (!data || data.length === 0) {
+				$('#remitem').val('Data Not Found');
+				$('#remitem').css('color', 'red');
+				$('#purvalue').val('');
+				$('#addbuttonnotavails').prop('disabled', true);
+				return;
+			}
+			let obj = data[0];
+			let unitsale = parseFloat(obj.saleprice) || 0;
+			let remitemvalue = parseFloat(obj.remitem);
+			if (isNaN(remitemvalue) || remitemvalue <= 0) {
+				$('#remitem').val('Out of Stock');
+				$('#remitem').css('color', 'red');
+				$('#purvalue').val('');
+				$('#addbuttonnotavails').prop('disabled', true);
+			}
+			else if (totqty > remitemvalue) {
+				$('#remitem').val('Only ' + remitemvalue + ' Items Available');
+				$('#remitem').css('color', 'red');
+				$('#purvalue').val('');
+				$('#addbuttonnotavails').prop('disabled', true);
+			}
+			else {
+				let remainingqty = remitemvalue - totqty;
+				$('#remitem').val(remainingqty);
+				$('#remitem').css('color', 'blue');
+				$('#purvalue').val((unitsale * totqty).toFixed(2));
+				$('#addbuttonnotavails').prop('disabled', false);
+			}
+		},
+		error: function() {
+			$('#remitem').val('Unable to Fetch Stock').css('color', 'red');
+			$('#purvalue').val('');
+			$('#addbuttonnotavails').prop('disabled', true);
+		}
+	});
+}
+
+$(document).ready(function() {
+	$(document).off("click", "#mkjcbillingsoinstant").on("click", "#mkjcbillingsoinstant", function(e) {
+		e.preventDefault();
+		$.ajax({
+			url: "portal/JSPFileHandler",
+			type: "GET",
+			data: { page: "mkjcbillingsoinstant" },
+			dataType: "html", // Best Practice: Explicitly tell jQuery to expect HTML text back
+			success: function(result) {
+				$(".content-wrapper").html(result);
+			},
+			error: function(xhr, status, error) {
+				if (xhr.status === 403) {
+					alert("Security Error: You are not authorized.");
+				} else if (xhr.status === 404) {
+					alert("Error: The requested page could not be found.");
+				} else {
+					alert("An unexpected error occurred. Please try again.");
+				}
+			}
+		});
+	});
+});
+
+function addcanteenbillinstant() {
+	let datevalue = $('#ggetdatevalue').val();
+	let itemid = $('#selecteditemid').val();
+	let qtyvalue = $('#gqtyvalue').val();
+	let purchasevalue = $('#purvalue').val();
+	var cinid = $('#cinid').val();
+	let remitemvalue = $('#remainingitem').val();
+	// Validation
+	if (!datevalue || datevalue === 'null') {
+		$('#ggetdatevalue').addClass('green-border').focus();
+		alert("Enter the date value");
+		return false;
+	}
+	else if (!itemid || itemid === 'null') {
+		alert("Refresh and try again");
+		return false;
+	}
+	else if (!qtyvalue || qtyvalue === 'null') {
+		$('#gqtyvalue').addClass('green-border').focus();
+		alert("Enter the quantity");
+		return false;
+	}
+	else if (!purchasevalue || purchasevalue === 'null') {
+		$('#purvalue').addClass('green-border').focus();
+		alert("Refresh and try again");
+		return false;
+	}
+	else if (!remitemvalue || remitemvalue === 'null') {
+		alert("Refresh and try again");
+		return false;
+	}
+	else if (!cinid || cinid === 'null') {
+		alert("Refresh and try again");
+		return false;
+	}
+	$('#ggetdatevalue').removeClass('green-border');
+	$.ajax({
+		url: "portal/AddCanteenInvoiceInstant",
+		type: "POST",
+		data: {
+			datevalue: datevalue,
+			itemid: itemid,
+			qtyvalue: qtyvalue,
+			purchasevalue: purchasevalue,
+			remitemvalue: remitemvalue,
+			getcinid: cinid
+		},
+		success: function(data) {
+			$(".content-wrapper").html(data);
+			$(window).scrollTop(0);
+		},
+		error: function(xhr, status, error) {
+			console.error("AJAX Error:", error);
+			alert("Error loading file.");
+		}
+	});
+	return false;
+}
+
+function delcantinvcitemtypeinst(tbeid) {
+	if (!confirm("Are you sure you want to delete this?")) {
+		return;
+	}
+	$.ajax({
+		type: "POST",
+		url: "portal/DeleteCantInvcItemDtlsInstant",
+		data: {
+			gettbeid: tbeid
+		},
+		async: true,
+		success: function(data) {
+			$('.content-wrapper').html(data);
+		},
+		error: function(xhr) {
+			if (xhr.status == 403) {
+				alert("Security Error: You are not authorized.");
+			} else {
+				alert("Unable to delete the record.");
+			}
+		}
+	});
+}
+
+$(document).off("click", "#refreshbills").on("click", "#refreshbills", function(e) {
+	e.preventDefault();
+	$.ajax({
+		url: "portal/JSPFileHandler",
+		type: "GET",
+		data: { page: "mkjcbillingsoinstant" },
+		dataType: "html", // Best Practice: Explicitly tell jQuery to expect HTML text back
+		success: function(result) {
+			$(".content-wrapper").html(result);
+		},
+		error: function(xhr, status, error) {
+			if (xhr.status === 403) {
+				alert("Security Error: You are not authorized.");
+			} else if (xhr.status === 404) {
+				alert("Error: The requested page could not be found.");
+			} else {
+				alert("An unexpected error occurred. Please try again.");
+			}
+		}
+	});
+});
 
 $(document).ready(function() {
 	$(document).off("click", "#villageortown").on("click", "#villageortown", function(e) {

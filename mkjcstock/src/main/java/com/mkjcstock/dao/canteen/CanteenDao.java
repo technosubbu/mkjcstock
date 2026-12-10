@@ -342,12 +342,12 @@ public class CanteenDao extends BaseDAO {
 	}
 
 	public List<ItemBean> getCanteenItemInvoiceDetails(Connection con, ItemBean bb) {
-		System.out.println("get the status value " + bb.getStatus());
+		System.out.println("get the Item id value " + bb.getItemid());
 		PreparedStatement ps = null;
 		ResultSet rs = null;
 		List<ItemBean> list = new ArrayList<>();
 		StringBuilder sqlBuilder = new StringBuilder(
-				"select ci.cinid, c.itemid, ci.invoiceno, ci.datevalue, c.itemname, "
+				"select ci.cinid, c.itemid, ci.invoiceno, ci.datevalue, c.itemname,ci.remitem, "
 						+ "ci.totqty, ci.unit, ci.unitgstprice, ci.totgstprice, "
 						+ "ci.saleprice, ci.totalsaleprice, ci.status " + "from canteeninvoiceentry as ci "
 						+ "inner join canteenitemtype as c on c.itemid=ci.itemid");
@@ -396,6 +396,7 @@ public class CanteenDao extends BaseDAO {
 				bean.setItemname(rs.getString("c.itemname"));
 				bean.setDatevalue(rs.getString("ci.datevalue"));
 				bean.setInvoiceno(rs.getString("ci.invoiceno"));
+				bean.setRemitem(rs.getString("ci.remitem"));
 				bean.setUnittype(rs.getString("ci.unit"));
 				bean.setTotgstunitprice(rs.getString("ci.unitgstprice"));
 				bean.setTotgstpurchaseprice(rs.getString("ci.totgstprice"));

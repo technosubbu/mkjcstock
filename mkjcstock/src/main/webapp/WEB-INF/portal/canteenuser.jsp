@@ -325,6 +325,14 @@ rotate(
     			</a>
     			</li>
     			
+    			<li class="nav-item" id="mkjcbillingsoinstant">
+    			<a href="#" class="nav-link" 
+      			style="background: #1e3934; font-weight: bold; color: white;">
+        			<i class="fas fa-shopping-cart nav-icon"></i>
+        			<p>Order Entry (Type)</p>
+    			</a>
+    			</li>
+    			
     			<li class="nav-item" id="mkjcbillprintu">
     			<a href="#" class="nav-link" 
       			style="background: #5b8c84; font-weight: bold; color: white;">

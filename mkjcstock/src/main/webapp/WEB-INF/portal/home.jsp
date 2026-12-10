@@ -781,7 +781,7 @@ rotate
 												<p>ROOM SHIFTING (With Serial No.)</p></a></li>
 									</ul>
 							</ul></li>
-						<li class="nav-item"><a href="#" class="nav-link"
+						<!-- <li class="nav-item"><a href="#" class="nav-link"
 							style="background: #5b8c84; font-weight: bold; color: white;">
 								<i class="fas fa-tachometer-alt nav-icon"></i>
 								<p>
@@ -805,7 +805,7 @@ rotate
 									class="nav-link"> <i class="far fa-circle nav-icon"></i>
 										<p>Bill Print</p>
 								</a></li>
-							</ul></li>
+							</ul></li> -->
 						<li class="nav-item"><a href="#" class="nav-link"
 							style="background: #1e3934; font-weight: bold; color: white;">
 								<i class="fas fa-tachometer-alt nav-icon"></i>

@@ -291,20 +291,20 @@ rotate(
 				<li class="nav-item" id="vendorprofile">
 				<a href="#" class="nav-link" 
       			style="background: #1e3934; font-weight: bold; color: white;">
-				 <i class="fas fa-tachometer-alt nav-icon"></i>
+				 <i class="fas fa-store nav-icon"></i>
 				<p>VENDOR PROFILES</p></a></li>		
 					
 				<li class="nav-item" id="invoicuplodca">
 				<a href="#" class="nav-link" 
       			style="background: #5b8c84; font-weight: bold; color: white;">
-      			<i class="far fa-circle nav-icon"></i>
+      			<i class="fas fa-file-upload nav-icon"></i>
 				<p>UPLOAD INVOICE</p>
 				</a></li>
 						
 				<li class="nav-item" id="canteenuser">
     			<a href="#" class="nav-link" 
       			style="background: #1e3934; font-weight: bold; color: white;">
-        			<i class="fas fa-tachometer-alt nav-icon"></i>
+        			<i class="fas fa-box nav-icon"></i>
         			<p>Item Add</p>
     			</a>
     			</li>
@@ -312,7 +312,7 @@ rotate(
     			<li class="nav-item" id="canteenbilling">
     			<a href="#" class="nav-link" 
       			style="background: #5b8c84; font-weight: bold; color: white;">
-        			<i class="fas fa-tachometer-alt nav-icon"></i>
+        			<i class="fas fa-clipboard-list nav-icon"></i>
         			<p>Vendor Invoice Entry</p>
     			</a>
     			</li>
@@ -320,7 +320,7 @@ rotate(
     			<li class="nav-item" id="mkjcbillingso">
     			<a href="#" class="nav-link" 
       			style="background: #1e3934; font-weight: bold; color: white;">
-        			<i class="fas fa-tachometer-alt nav-icon"></i>
+        			<i class="fas fa-shopping-cart nav-icon"></i>
         			<p>Order Entry</p>
     			</a>
     			</li>
@@ -328,7 +328,7 @@ rotate(
     			<li class="nav-item" id="mkjcbillprintu">
     			<a href="#" class="nav-link" 
       			style="background: #5b8c84; font-weight: bold; color: white;">
-        			<i class="fas fa-tachometer-alt nav-icon"></i>
+        			<i class="fas fa-print nav-icon"></i>
         			<p>Order Print</p>
     			</a>
     			</li>
@@ -336,7 +336,7 @@ rotate(
     			<li class="nav-item" id="itemreturns">
     			<a href="#" class="nav-link" 
       			style="background: #1e3934; font-weight: bold; color: white;">
-        			<i class="fas fa-tachometer-alt nav-icon"></i>
+        			<i class="fas fa-undo nav-icon"></i>
         			<p>Returns</p>
     			</a>
     			</li>
@@ -344,7 +344,7 @@ rotate(
     			<li class="nav-item" id="cafereport">
     			<a href="#" class="nav-link" 
       			style="background: #5b8c84; font-weight: bold; color: white;">
-        			<i class="fas fa-tachometer-alt nav-icon"></i>
+        			<i class="fas fa-chart-line nav-icon"></i>
         			<p>Report (Open & Close)</p>
     			</a>
     			</li>
@@ -352,8 +352,8 @@ rotate(
     			<li class="nav-item" id="cafereportexcel">
     			<a href="#" class="nav-link" 
       			style="background: #1e3934; font-weight: bold; color: white;">
-        			<i class="fas fa-tachometer-alt nav-icon"></i>
-        			<p>Report (Excel)</p>
+        			<i class="fas fa-file-invoice nav-icon"></i>
+        			<p>Report (Purchase & Sales)</p>
     			</a>
     			</li>
     			

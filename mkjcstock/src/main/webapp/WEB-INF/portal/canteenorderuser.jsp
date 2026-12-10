@@ -284,7 +284,7 @@ rotate(
     			<li class="nav-item" id="mkjcbillingso">
     			<a href="#" class="nav-link" 
       			style="background: #1e3934; font-weight: bold; color: white;">
-        			<i class="fas fa-tachometer-alt nav-icon"></i>
+        			<i class="fas fa-shopping-cart nav-icon"></i>
         			<p>Orders</p>
     			</a>
     			</li>
@@ -292,7 +292,7 @@ rotate(
     			<li class="nav-item" id="mkjcbillprintdetails">
     			<a href="#" class="nav-link" 
       			style="background: #5b8c84; font-weight: bold; color: white;">
-        			<i class="fas fa-tachometer-alt nav-icon"></i>
+        			<i class="fas fa-print nav-icon"></i>
         			<p>Bills</p>
     			</a>
     			</li>
@@ -300,7 +300,7 @@ rotate(
     			<li class="nav-item" id="cafereport">
     			<a href="#" class="nav-link" 
       			style="background: #1e3934; font-weight: bold; color: white;">
-        			<i class="fas fa-tachometer-alt nav-icon"></i>
+        			<i class="fas fa-chart-line nav-icon"></i>
         			<p>Report</p>
     			</a>
     			</li>

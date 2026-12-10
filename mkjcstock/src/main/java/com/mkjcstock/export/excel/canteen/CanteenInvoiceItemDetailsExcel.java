@@ -24,7 +24,6 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import com.mkjcstock.bean.canteen.ItemBean;
 import com.mkjcstock.service.canteen.CanteenItemTypeService;
-
 @WebServlet("/CanteenInvoiceItemDetailsExcel")
 public class CanteenInvoiceItemDetailsExcel extends HttpServlet {
     private static final long serialVersionUID = 1L;
@@ -39,12 +38,12 @@ public class CanteenInvoiceItemDetailsExcel extends HttpServlet {
 		beanValue.setCinid(cinid);
 		beanValue.setInvoiceno(invoiceno);
 		beanValue.setVdrid(vendorid);
-		String filename = "Canteen_Item_Invoice_"+System.currentTimeMillis()+".xlsx";
+		String filename = "Campus_Cafe_Item_Invoice_"+System.currentTimeMillis()+".xlsx";
         response.setContentType("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
         response.setHeader("Content-Disposition", "attachment;filename=" + filename);
         try (XSSFWorkbook workbook = new XSSFWorkbook();
              ServletOutputStream out = response.getOutputStream()) {
-        XSSFSheet sheet = workbook.createSheet("Canteen Item Invoice");
+        XSSFSheet sheet = workbook.createSheet("Campus Cafe Item Invoice");
             sheet.setDefaultColumnWidth(10);
         // ===== Styles =====
             XSSFCellStyle titleStyle = workbook.createCellStyle();
@@ -97,7 +96,7 @@ public class CanteenInvoiceItemDetailsExcel extends HttpServlet {
             // ===== Subtitle =====
             XSSFRow subTitleRow = sheet.createRow(rowNum++);
             XSSFCell subTitleCell = subTitleRow.createCell(1);
-            subTitleCell.setCellValue("Canteen Invoice - Summary");
+            subTitleCell.setCellValue("Campus Cafe Invoice - Summary");
             subTitleCell.setCellStyle(subTitleStyle);
             sheet.addMergedRegion(new CellRangeAddress(1, 1, 1, 10));
 
@@ -146,6 +145,7 @@ public class CanteenInvoiceItemDetailsExcel extends HttpServlet {
             int slNo = 1;
             for (ItemBean bean : list) {
                 XSSFRow row = sheet.createRow(rowNum++);
+                
                 XSSFCell cell1 = row.createCell(1);
                 cell1.setCellValue(slNo++);
                 cell1.setCellStyle(normalStyle);
@@ -219,7 +219,7 @@ public class CanteenInvoiceItemDetailsExcel extends HttpServlet {
                 cell18.setCellStyle(normalStyle);
                 
               }
-            sheet.createFreezePane(1, 7);
+            sheet.createFreezePane(1, 5);
             workbook.write(out);
         }
     }

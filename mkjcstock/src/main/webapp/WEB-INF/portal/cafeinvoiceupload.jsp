@@ -296,14 +296,14 @@ table {
 	
 				</div>
 				<!-- /.card-header -->
-				<div class="card-body table-responsive">
+				<div class="card-body">
 					<form autocomplete="off">
 
-						<div class="card col-12">
+						<div class="card">
 							<div class="card-body">
 								<div class="row">
 
-									<div class="col-2">
+									<div class="col-4 col-sm-3 col-md-3">
 										<div class="form-group">
 											<label for="pracayr">Academic Year<span>**</span></label> <select
 												class="form-control" id="pracayr" name="pracayr">
@@ -326,7 +326,7 @@ table {
 										</div>
 									</div>
 
-									<div class="col-4">
+									<div class="col-4 col-sm-3 col-md-3">
 										<div class="form-group">
 											<label for="prltgetdept">Departments</label> <select
 												class="form-control getinvnoincrbadep" id="prltgetdept"
@@ -352,7 +352,7 @@ table {
 										</div>
 									</div>
 
-									<div class="col-4">
+									<div class="col-4 col-sm-3 col-md-3">
 										<label for="prllvendorlist">Vendor List</label> <select
 											class="form-control getvdrphotodetailsca" id="prllvendorlist"
 											name="prllvendorlist" required>
@@ -389,15 +389,15 @@ table {
 								</div>
 								<div class="card-body">
 									<div class="row">
-										<div class="col-6">
+										<div class="col-12 col-sm-6 col-md-6">
 											<div class="form-group p-0 ginvno">
 												<label for="ginvno">Invoice Number (MKJC)</label> <input
 													type="text" class="form-control" id="ginvno" name="ginvno"
-													style="font-weight: bold; color: red; font-size: 24px;"
+													style="font-weight: bold; color: red;"
 													readonly value="">
 											</div>
 										</div>
-										<div class="col-6">
+										<div class="col-12 col-sm-6 col-md-6">
 											<div class="form-group">
 												<label for="qattachment">Attachment (PDF Only)<span>**</span></label>
 												<div class="input-group">
@@ -417,25 +417,25 @@ table {
 								</div>
 								<div class="card-body">
 									<div class="row">
-										<div class="col-4">
+										<div class="col-12 col-sm-6 col-md-6">
 											<div id="photoget1">
 												<img src="default-user.jpg" alt="Business Logo">
 											</div>
 										</div>
 
-										<div class="form-group col-8">
+										<div class="form-group col-12 col-sm-6 col-md-6">
 											<label for="gbusiname">Business Name</label>
 											<div id="gbusiname"></div>
 										</div>
 									</div>
 									<div class="row">
-										<div class="col-6">
+										<div class="col-12 col-sm-6 col-md-6">
 											<div class="form-group">
 												<label for="gplgstno">GST No.</label>
 												<div id="gplgstno"></div>
 											</div>
 										</div>
-										<div class="6">
+										<div class="col-12 col-sm-6 col-md-6">
 											<div class="form-group">
 												<label for="gconpern">Contact No. (Contact Person)</label>
 												<div id="gconpern"></div>

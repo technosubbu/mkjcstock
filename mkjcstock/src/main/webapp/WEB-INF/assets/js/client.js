@@ -27010,17 +27010,6 @@ function gettotalqtyvalue(getvalue) {
 	});
 }
 
-
-$(document).ready(function() {
-	$('#getdatevalue').on('change', function() {
-		console.log("Selected Date:", $(this).val());
-	});
-	$('#getdatevalue').on('click', function() {
-		console.log("Date field clicked");
-	});
-});
-
-
 $(document).ready(function() {
 	// 1. Set today's date on page load
 	let today = new Date();

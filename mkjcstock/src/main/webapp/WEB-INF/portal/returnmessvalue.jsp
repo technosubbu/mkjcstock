@@ -235,19 +235,19 @@ table {
 				<div class="card-header">
 					<h3 class="card-title">Items Return</h3>
 				</div>
-				<div class="card-body table-responsive">
+				<div class="card-body">
 					<form autocomplete="off">
 						<div class="card col-12">
 							<div class="card-body">
 								<div class="row">
-									<div class="col-3">
+									<div class="col-xs-12 col-sm-6 col-md-3">
 										<div class="form-group">
 											<label for="getdatevalue">Date</label> <input
 												class="form-control" type="date" id="getdatevalue"
 												name="getdatevalue" value="" />
 										</div>
 									</div>
-									<div class="col-6">
+									<div class="col-xs-12 col-sm-6 col-md-6">
 										<label for="prllvendorlist">Vendor List</label> 
 										<select class="form-control getinvcnodetls"  id="prllvendorlist"
 											name="prllvendorlist" required>
@@ -266,7 +266,7 @@ table {
 										</select>
 									</div>
 									
-									<div class="col-3">
+									<div class="col-xs-12 col-sm-6 col-md-3">
 										<div class="form-group">
 											<label for="cainvno">Invoice No.</label> 
 											<select class="form-control getinvcnoinfo" id="cainvno" name="cainvno" required>
@@ -277,7 +277,7 @@ table {
 									</div>
 									
 									<div class="row">
-									<div class="col-3">
+									<div class="col-xs-12 col-sm-6 col-md-3">
 										<div class="form-group">
 											<label for="caitemname">Item Name</label> 
 											<select class="form-control getitmnameinfo" id="caitemname" name="caitemname" required>
@@ -286,7 +286,7 @@ table {
 											</select>
 										</div>
 									</div>
-									<div class="col-3">
+									<div class="col-xs-12 col-sm-6 col-md-3">
 										<div class="form-group">
 											<label for="gtotqty">Total Quantity</label> <input
 												class="form-control" type="text" id="gtotqty" readonly
@@ -294,7 +294,7 @@ table {
 												name="gtotqty" value="" />
 										</div>
 									</div>
-									<div class="col-3">
+									<div class="col-xs-12 col-sm-6 col-md-3">
 										<div class="form-group">
 											<label for="gremitem">Remaining Item</label> <input
 												class="form-control" type="text" id="gremitem" readonly
@@ -302,7 +302,7 @@ table {
 												name="gremitem" value="" />
 										</div>
 									</div>
-									<div class="col-3">
+									<div class="col-xs-12 col-sm-6 col-md-3">
 										<div class="form-group">
 											<label for="gretqty">Return Quantity</label> <input
 												class="form-control" type="text" id="gretqty" onkeyup="chkretqty(this.value)"

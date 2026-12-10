@@ -247,52 +247,69 @@ table {
 				<div class="card-header">
 					<h3 class="card-title">Details</h3>
 				</div>
-				<div class="card-body table-responsive">
+				<div class="card-body">
 					<form autocomplete="off">
 						<div class="card">
-							<div class="card-body">
-								<div class="row g-3 align-items-end">
-									<div class="col-auto">
-										<div class="form-group mb-0">
-											<label for="getdatevalue">Date</label> <input
-												class="form-control" type="date" id="getdatevalue"
-												name="getdatevalue" value="" />
-										</div>
-									</div>
-									<div class="col-auto">
-										<div class="form-group mb-0">
-											<button type="button" class="btn btn-success"
-												onclick="getdatedetails()">Get the Details</button>
-										</div>
-									</div>
-									
-									<div class="col-auto">
-										<div class="form-group mb-0">
-											<button type="button" class="btn btn-info"
-												onclick="downopenpdfreport('opened')"><i class="fas fa-file-pdf"></i>
-												PDF (Status - Opened)</button>
-										</div>
-									</div>
-									
-									<div class="col-auto">
-										<div class="form-group mb-0">
-											<button type="button" class="btn btn-info"
-												onclick="downopenpdfreport('closed')"><i class="fas fa-file-pdf"></i>
-												PDF (Status - Closed)</button>
-										</div>
-									</div>
-									
-									<div class="col-auto">
-										<div class="form-group mb-0">
-											<button type="button" class="btn btn-info"
-												onclick="itemreturned()"><i class="fas fa-file-pdf"></i>
-												PDF (Status - Returned)</button>
-										</div>
-									</div>
-									
-									</div>
-							</div>
-						</div>
+    <div class="card-body">
+
+        <div class="row align-items-end">
+
+            <div class="col-12 col-sm-6 col-md-2">
+                <div class="form-group mb-3">
+                    <label for="getdatevalue">Date</label>
+                    <input class="form-control"
+                           type="date"
+                           id="getdatevalue"
+                           name="getdatevalue"
+                           value="" />
+                </div>
+            </div>
+
+            <div class="col-12 col-sm-6 col-md-2">
+                <div class="form-group mb-3">
+                    <button type="button"
+                            class="btn btn-success"
+                            onclick="getdatedetails()">
+                        <i class="fas fa-search"></i> Get Details
+                    </button>
+                </div>
+            </div>
+
+            <div class="col-12 col-sm-6 col-md-2">
+                <div class="form-group mb-3">
+                    <button type="button"
+                            class="btn btn-info"
+                            onclick="downopenpdfreport('opened')">
+                        <i class="fas fa-file-pdf"></i> PDF (Opened)
+                    </button>
+                </div>
+            </div>
+
+            <div class="col-12 col-sm-6 col-md-2">
+                <div class="form-group mb-3">
+                    <button type="button"
+                            class="btn btn-info"
+                            onclick="downopenpdfreport('closed')">
+                        <i class="fas fa-file-pdf"></i> PDF (Closed)
+                    </button>
+                </div>
+            </div>
+
+            <div class="col-12 col-sm-6 col-md-2">
+                <div class="form-group mb-3">
+                    <button type="button"
+                            class="btn btn-info"
+                            onclick="itemreturned()">
+                        <i class="fas fa-file-pdf"></i> PDF (Returned)
+                    </button>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
 					</form>
 					<div class="row">
 						<div class="col-12">

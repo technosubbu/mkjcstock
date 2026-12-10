@@ -34,19 +34,18 @@ public class CanteenSalesItemDetailsExcel extends HttpServlet {
     	ItemBean beanValue=new ItemBean();
     	String datevalue = request.getParameter("datevalue");
     	String invoiceno=request.getParameter("ginvoiceno");
-    	System.out.println("Invoice Number "+invoiceno);
     	String cinid=request.getParameter("cinid");
     	String vendorid=request.getParameter("vendorid");
 		beanValue.setSalesdate(datevalue);
 		beanValue.setCinid(cinid);
 		beanValue.setPurinvoiceno(invoiceno);
 		beanValue.setVdrid(vendorid);
-		String filename = "Canteen_Sales_Details_"+System.currentTimeMillis()+".xlsx";
+		String filename = "Campus_Cafe_Sales_Details_"+System.currentTimeMillis()+".xlsx";
         response.setContentType("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
         response.setHeader("Content-Disposition", "attachment;filename=" + filename);
         try (XSSFWorkbook workbook = new XSSFWorkbook();
              ServletOutputStream out = response.getOutputStream()) {
-        XSSFSheet sheet = workbook.createSheet("Canteen Sales Details");
+        XSSFSheet sheet = workbook.createSheet("Campus Cafe Sales Details");
             sheet.setDefaultColumnWidth(10);
         // ===== Styles =====
             XSSFCellStyle titleStyle = workbook.createCellStyle();
@@ -99,7 +98,7 @@ public class CanteenSalesItemDetailsExcel extends HttpServlet {
             // ===== Subtitle =====
             XSSFRow subTitleRow = sheet.createRow(rowNum++);
             XSSFCell subTitleCell = subTitleRow.createCell(1);
-            subTitleCell.setCellValue("Canteen Sales - Summary");
+            subTitleCell.setCellValue("Campus Cafe Sales - Summary");
             subTitleCell.setCellStyle(subTitleStyle);
             sheet.addMergedRegion(new CellRangeAddress(1, 1, 1, 10));
 
@@ -179,7 +178,7 @@ public class CanteenSalesItemDetailsExcel extends HttpServlet {
                 cell12.setCellValue(bean.getCreatedat());
                 cell12.setCellStyle(normalStyle);
              }
-            sheet.createFreezePane(1, 7);
+            sheet.createFreezePane(1,5);
             workbook.write(out);
         	}
     	}

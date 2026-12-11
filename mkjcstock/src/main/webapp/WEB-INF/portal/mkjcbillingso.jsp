@@ -358,8 +358,7 @@ table {
 													<option value="">Select Any One</option>
 													<option value="" disabled="disabled">Item Code -
 														Item Name - Remaining Item</option>
-													<%
-													CanteenItemTypeService depService = new CanteenItemTypeService();
+													<%CanteenItemTypeService depService = new CanteenItemTypeService();
 													ItemBean dBean = new ItemBean();
 													String billstatus = "opened";
 													dBean.setStatus(billstatus);
@@ -367,8 +366,7 @@ table {
 													Iterator<ItemBean> dItrBean = dListBean.listIterator();
 													while (dItrBean.hasNext()) {
 														ItemBean sbd = new ItemBean();
-														sbd = (ItemBean) dItrBean.next();
-													%>
+														sbd = (ItemBean) dItrBean.next();%>
 													<option value="<%=sbd.getItemcode()%>"
 														data-cinid="<%=sbd.getCinid()%>">
 														<%=sbd.getItemcode()%> --
@@ -395,8 +393,6 @@ table {
 														style="color: green; font-size: 15px; font-weight: bold;">
 												</div>
 											</div>
-
-											
 										</div>
 										
 										<div class="row">
@@ -421,7 +417,7 @@ table {
 								</div>
 							</form>
 						</div>
-			<div class="card-footer justify-content-between">
+				<div class="card-footer justify-content-between">
 					<input type="submit" class="btn btn-success ml-8"
 						id="addbuttonnotavails" value="Add to Cart"
 						onclick="addcanteenbill()">
@@ -429,7 +425,6 @@ table {
 			</div>
 		</div>
 	</div>
-
 
 	<div class="row">
 		<div class="col-12">
@@ -505,6 +500,13 @@ table {
 			<div class="card card-info" id="billentrycard">
 				<div class="card-header">
 					<h3 class="card-title">Order History</h3>
+					<div class="card-tools">
+						<div class="col">
+							<button type="reset" id="refreshbillsso" class="btn btn-info ml-2">
+								<i class="fas fa-undo" aria-hidden="true"></i> &nbsp; Refresh
+							</button>
+						</div>
+					</div>
 				</div>
 				<div class="card-body">
 					<table id="dataTable"
@@ -544,12 +546,11 @@ table {
 								<td>Rs.<%=sbean.getTotalsaleprice()%></td>
 								<td><%=sbean.getUsername()%></td>
 								<td>
-
-									<button type="button" title="Instant Print Bill"
+								<button type="button" title="Instant Print Bill"
 										class="btn btn-success btn-sm"
 										onclick="instantPrintBill('<%=sbean.getBillno()%>')">
 										<i class="fas fa-print"></i> <b>Instant Print</b>
-									</button> <%-- <button type="button" id="<%=sbean.getBillno()%>"
+								</button> <%-- <button type="button" id="<%=sbean.getBillno()%>"
 								title="Print the Bill"
     						class="btn btn-primary btn-sm"
     						onclick="thermalprintBill(this.id)">
@@ -578,7 +579,6 @@ table {
 							<%
 							}
 							%>
-
 						</tbody>
 						<%
 						x = 1;
@@ -588,7 +588,6 @@ table {
 			</div>
 		</div>
 	</div>
-
 	<%
 	} else {
 	HttpSession session1 = request.getSession();

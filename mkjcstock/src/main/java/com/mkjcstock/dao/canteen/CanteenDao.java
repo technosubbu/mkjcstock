@@ -2084,4 +2084,284 @@ public class CanteenDao extends BaseDAO {
 	    return false;
 	}
 
+	public int getTodayPermaBillCount(Connection con) {
+	    PreparedStatement ps = null;
+	    ResultSet rs = null;
+	    int count = 0;
+	    String sql = "SELECT COUNT(DISTINCT billno) AS totalbillcount "
+	               + "FROM canteenpermabillentry "
+	               + "WHERE datevalue = CURDATE()";
+	    try {
+	        ps = con.prepareStatement(sql);
+	        rs = ps.executeQuery();
+	        if (rs.next()) {
+	            count = rs.getInt("totalbillcount");
+	        }
+	    } catch (SQLException e) {
+	        log.error("Error retrieving today's permanent bill count", e);
+	    } finally {
+	        close(rs);
+	        close(ps);
+	    }
+	    return count;
+	}
+	
+	public int getTodayTotalPurchaseBillCount(Connection con) {
+	    PreparedStatement ps = null;
+	    ResultSet rs = null;
+	    int count = 0;
+	    String sql = "SELECT COUNT(DISTINCT invoiceno) AS totalbillcount "
+	               + "FROM canteeninvoiceentry "
+	               + "WHERE datevalue = CURDATE()";
+	    try {
+	        ps = con.prepareStatement(sql);
+	        rs = ps.executeQuery();
+	        if (rs.next()) {
+	            count = rs.getInt("totalbillcount");
+	        }
+	    } catch (SQLException e) {
+	        log.error("Error retrieving today's permanent bill count", e);
+	    } finally {
+	        close(rs);
+	        close(ps);
+	    }
+	    return count;
+	}
+	
+	public double getTodayTotalPurchaseAmount(Connection con) {
+	    PreparedStatement ps = null;
+	    ResultSet rs = null;
+	    double totalAmount = 0.0;
+	    String sql = "SELECT COALESCE(SUM(totgstprice), 0) AS totalpurchase "
+	               + "FROM canteeninvoiceentry "
+	               + "WHERE datevalue = CURDATE()";
+	    try {
+	        ps = con.prepareStatement(sql);
+	        rs = ps.executeQuery();
+	        if (rs.next()) {
+	            totalAmount = rs.getDouble("totalpurchase");
+	        }
+	    } catch (SQLException e) {
+	        log.error("Error retrieving today's total purchase amount", e);
+	    } finally {
+	        close(rs);
+	        close(ps);
+	    }
+	    return totalAmount;
+	}
+
+	public int getTodayTotalPurchaseItemCount(Connection con) {
+	    PreparedStatement ps = null;
+	    ResultSet rs = null;
+	    int count = 0;
+	    String sql = "SELECT sum(totqty) AS totalcount "
+	               + "FROM canteeninvoiceentry "
+	               + "WHERE datevalue = CURDATE()";
+	    try {
+	        ps = con.prepareStatement(sql);
+	        rs = ps.executeQuery();
+	        if (rs.next()) {
+	            count = rs.getInt("totalcount");
+	        }
+	    } catch (SQLException e) {
+	        log.error("Error retrieving today's purchase entry count", e);
+	    } finally {
+	        close(rs);
+	        close(ps);
+	    }
+	    return count;
+	}
+
+	public double getCurrentMonthTotalPurchaseAmount(Connection con) {
+	    PreparedStatement ps = null;
+	    ResultSet rs = null;
+	    double totalAmount = 0.0;
+	    String sql = "SELECT COALESCE(SUM(totgstprice), 0) AS totalpurchase "
+	               + "FROM canteeninvoiceentry "
+	               + "WHERE MONTH(datevalue) = MONTH(CURDATE()) "
+	               + "AND YEAR(datevalue) = YEAR(CURDATE())";
+
+	    try {
+	        ps = con.prepareStatement(sql);
+	        rs = ps.executeQuery();
+
+	        if (rs.next()) {
+	            totalAmount = rs.getDouble("totalpurchase");
+	        }
+
+	    } catch (SQLException e) {
+	        log.error("Error retrieving current month's total purchase amount", e);
+	    } finally {
+	        close(rs);
+	        close(ps);
+	    }
+
+	    return totalAmount;
+	}
+
+	public int getTodayTotalItemsOpened(Connection con) {
+	    PreparedStatement ps = null;
+	    ResultSet rs = null;
+	    int count = 0;
+	    String sql = "SELECT sum(remitem) AS totalcount "
+	               + "FROM cantopendcloseentry "
+	               + "WHERE datevalue = CURDATE() and status='opened'";
+	    try {
+	        ps = con.prepareStatement(sql);
+	        rs = ps.executeQuery();
+	        if (rs.next()) {
+	            count = rs.getInt("totalcount");
+	        }
+	    } catch (SQLException e) {
+	        log.error("Error retrieving today's items opened", e);
+	    } finally {
+	        close(rs);
+	        close(ps);
+	    }
+	    return count;
+	}
+	
+	public double getTodayTotalSalesAmount(Connection con) {
+	    PreparedStatement ps = null;
+	    ResultSet rs = null;
+	    double totalAmount = 0.0;
+	    String sql = "SELECT COALESCE(SUM(totalprice), 0) AS totalsales "
+	               + "FROM canteenpermabillentry WHERE datevalue = CURDATE()";
+	    try {
+	        ps = con.prepareStatement(sql);
+	        rs = ps.executeQuery();
+	        if (rs.next()) {
+	            totalAmount = rs.getDouble("totalsales");
+	        }
+	    } catch (SQLException e) {
+	        log.error("Error retrieving today's total sales amount", e);
+	    } finally {
+	        close(rs);
+	        close(ps);
+	    }
+	    return totalAmount;
+	}
+	
+	public double getTodayTotalSalesItemCount(Connection con) {
+	    PreparedStatement ps = null;
+	    ResultSet rs = null;
+	    double totalAmount = 0.0;
+	    String sql = "SELECT COALESCE(SUM(totqty), 0) AS totalsales "
+	               + "FROM canteenpermabillentry WHERE datevalue = CURDATE()";
+	    try {
+	        ps = con.prepareStatement(sql);
+	        rs = ps.executeQuery();
+	        if (rs.next()) {
+	            totalAmount = rs.getDouble("totalsales");
+	        }
+	    } catch (SQLException e) {
+	        log.error("Error retrieving today's total sales amount", e);
+	    } finally {
+	        close(rs);
+	        close(ps);
+	    }
+	    return totalAmount;
+	}
+	
+	public double getCurrentMonthTotalSalesAmount(Connection con) {
+	    PreparedStatement ps = null;
+	    ResultSet rs = null;
+	    double totalAmount = 0.0;
+	    String sql = "SELECT COALESCE(SUM(totalprice), 0) AS totalsales "
+	               + "FROM canteenpermabillentry "
+	               + "WHERE MONTH(datevalue) = MONTH(CURDATE()) "
+	               + "AND YEAR(datevalue) = YEAR(CURDATE())";
+	    try {
+	        ps = con.prepareStatement(sql);
+	        rs = ps.executeQuery();
+
+	        if (rs.next()) {
+	            totalAmount = rs.getDouble("totalsales");
+	        }
+
+	    } catch (SQLException e) {
+	        log.error("Error retrieving current month's total purchase amount", e);
+	    } finally {
+	        close(rs);
+	        close(ps);
+	    }
+
+	    return totalAmount;
+	}
+	
+	public int getTodayTotalItemsClosed(Connection con) {
+	    PreparedStatement ps = null;
+	    ResultSet rs = null;
+	    int count = 0;
+	    String sql = "SELECT sum(remitem) AS totalcount FROM cantopendcloseentry "
+	               + "WHERE datevalue = CURDATE() and status='closed'";
+	    try {
+	        ps = con.prepareStatement(sql);
+	        rs = ps.executeQuery();
+	        if (rs.next()) {
+	            count = rs.getInt("totalcount");
+	        }
+	    } catch (SQLException e) {
+	        log.error("Error retrieving today's items closed", e);
+	    } finally {
+	        close(rs);
+	        close(ps);
+	    }
+	    return count;
+	}
+	
+	public List<ItemBean> getTodayOpendClosed(Connection con, ItemBean bb) {
+		PreparedStatement ps = null;
+		ResultSet rs = null;
+		List<ItemBean> list = new ArrayList<>();
+		StringBuilder sqlBuilder = new StringBuilder(
+				  "select co.copclid,co.datevalue,v.businessname,co.invoiceno,i.itemname,co.itemid,"
+				+ "co.totqty,co.unit,co.remitem,co.status,co.saleprice from cantopendcloseentry as co "
+				+ "inner join canteeninvoiceentry as ci on ci.cinid=co.cinid "
+				+ "inner join canteenitemtype as i on i.itemid=co.itemid "
+				+ "inner join vendorprofile as v on v.vdrid=ci.vdrid");
+		List<String> conditions = new ArrayList<>();
+		List<Object> parameters = new ArrayList<>();
+		if (bb != null) {
+			if (bb.getDatevalue() != null && !bb.getDatevalue().trim().isEmpty()) {
+			    conditions.add("DATE(co.datevalue) = CURDATE()");
+			}
+			if (bb.getStatus() != null && !bb.getStatus().trim().isEmpty()) {
+				conditions.add("co.status = ?");
+				parameters.add(bb.getStatus());
+			}
+		}
+		if (!conditions.isEmpty()) {
+			sqlBuilder.append(" WHERE ");
+			sqlBuilder.append(String.join(" AND ", conditions));
+		}
+		try {
+			ps = con.prepareStatement(sqlBuilder.toString());
+			for (int i = 0; i < parameters.size(); i++) {
+				ps.setObject(i + 1, parameters.get(i));
+			}
+			rs = ps.executeQuery();
+			while (rs.next()) {
+				ItemBean bean = new ItemBean();
+				bean.setDatevalue(rs.getString("co.datevalue"));
+				bean.setItemname(rs.getString("i.itemname"));
+				bean.setItemid(rs.getString("co.itemid"));
+				bean.setVendorname(rs.getString("v.businessname"));
+				bean.setInvoiceno(rs.getString("co.invoiceno"));
+				bean.setTotqty(rs.getString("co.totqty"));
+				bean.setUnittype(rs.getString("co.unit"));
+				bean.setRemitem(rs.getString("co.remitem"));
+				bean.setStatus(rs.getString("co.status"));
+				bean.setCopclid(rs.getString("co.copclid"));
+				bean.setSaleprice(rs.getString("co.saleprice"));
+				list.add(bean);
+			}
+		} catch (SQLException e) {
+			log.error("Error retrieving Canteen Invoice Item details", e);
+		} finally {
+			close(rs);
+			close(ps);
+		}
+		return list;
+	}
 }

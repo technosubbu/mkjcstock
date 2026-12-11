@@ -17,7 +17,6 @@ public class PrintThermalCanteenBill extends HttpServlet {
             throws ServletException, IOException {
         try {
             String billno = request.getParameter("billno");
-            System.out.println("Print Bill Number: " + billno);
             if (billno == null || billno.trim().isEmpty()) {
                 response.sendError(HttpServletResponse.SC_BAD_REQUEST,
                         "Bill number is required");

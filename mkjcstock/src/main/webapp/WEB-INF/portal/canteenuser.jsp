@@ -1,3 +1,4 @@
+<%@page import="com.mkjcstock.service.canteen.CanteenItemTypeService"%>
 <%@page
 	import="com.mkjcstock.bean.general.academicyear.AcademicYearBean"%>
 <%@page import="com.mkjcstock.service.general.academicyear.AcademicYearService"%>
@@ -287,6 +288,12 @@ rotate(
 				<nav class="mt-2">
 					<ul class="nav nav-pills nav-sidebar flex-column"
 						data-widget="treeview" role="menu" data-accordion="false">
+					
+				<li class="nav-item" id="cafedashboard">
+				<a href="#" class="nav-link" 
+      			style="background: #5b8c84; font-weight: bold; color: white;">
+				 <i class="fas fa-tachometer-alt nav-icon"></i>
+				<p>DASHBOARD</p></a></li>	
 								
 				<li class="nav-item" id="vendorprofile">
 				<a href="#" class="nav-link" 
@@ -333,11 +340,19 @@ rotate(
     			</a>
     			</li>
     			
+    			<%CanteenItemTypeService service = new CanteenItemTypeService();
+					int totalbill = service.getTodayPermaBillCount();
+					%>
+    			
     			<li class="nav-item" id="mkjcbillprintu">
     			<a href="#" class="nav-link" 
       			style="background: #5b8c84; font-weight: bold; color: white;">
         			<i class="fas fa-print nav-icon"></i>
         			<p>Order Print</p>
+        			<span title="Today Total orders"
+						class="badge rounded-pill bg-info fs-6" style="font-size: 14px;">
+						<%=totalbill%>
+							</span> 
     			</a>
     			</li>
     			

@@ -1148,4 +1148,185 @@ public class CanteenItemTypeService {
 		}
 		return allDeletionsSuccessful;
 	}
+	
+	public int getTodayPermaBillCount() {
+	    Connection con = null;
+	    try {
+	        con = db.getconnection();
+	        TransactionManager.begin(con);
+	        int count = nDao.getTodayPermaBillCount(con);
+	        TransactionManager.commit(con);
+	        return count;
+	    } catch (Exception e) {
+	        TransactionManager.rollback(con);
+	        log.error("Error retrieving today's permanent bill count", e);
+	        return 0;
+	    } finally {
+	        TransactionManager.end(con);
+	        db.closeConnection(con);
+	    }
+	}
+	
+	public double getTodayTotalPurchaseAmount() {
+	    Connection con = null;
+	    try {
+	        con = db.getconnection();
+	        TransactionManager.begin(con);
+	        double count = nDao.getTodayTotalPurchaseAmount(con);
+	        TransactionManager.commit(con);
+	        return count;
+	    } catch (Exception e) {
+	        TransactionManager.rollback(con);
+	        log.error("Error retrieving today's permanent bill count", e);
+	        return 0;
+	    } finally {
+	        TransactionManager.end(con);
+	        db.closeConnection(con);
+	    }
+	}
+	
+	public double getTodayTotalPurchaseItemCount() {
+	    Connection con = null;
+	    try {
+	        con = db.getconnection();
+	        TransactionManager.begin(con);
+	        double totalCount = nDao.getTodayTotalPurchaseItemCount(con);
+	        TransactionManager.commit(con);
+	        return totalCount;
+	    } catch (Exception e) {
+	        TransactionManager.rollback(con);
+	        log.error("Error retrieving today's total purchase item count", e);
+	        return 0.0;
+	    } finally {
+	        TransactionManager.end(con);
+	        db.closeConnection(con);
+	    }
+	}
+	
+	public double getCurrentMonthTotalPurchaseAmount() {
+	    Connection con = null;
+	    try {
+	        con = db.getconnection();
+	        TransactionManager.begin(con);
+	        double totalCount = nDao.getCurrentMonthTotalPurchaseAmount(con);
+	        TransactionManager.commit(con);
+	        return totalCount;
+	    } catch (Exception e) {
+	        TransactionManager.rollback(con);
+	        log.error("Error retrieving today's total purchase item count", e);
+	        return 0.0;
+	    } finally {
+	        TransactionManager.end(con);
+	        db.closeConnection(con);
+	    }
+	}
+		
+	public double getTodayTotalItemsOpened() {
+	    Connection con = null;
+	    try {
+	        con = db.getconnection();
+	        TransactionManager.begin(con);
+	        double totalCount = nDao.getTodayTotalItemsOpened(con);
+	        TransactionManager.commit(con);
+	        return totalCount;
+	    } catch (Exception e) {
+	        TransactionManager.rollback(con);
+	        log.error("Error retrieving today's total purchase item count", e);
+	        return 0.0;
+	    } finally {
+	        TransactionManager.end(con);
+	        db.closeConnection(con);
+	    }
+	}
+	
+	public double getTodayTotalSalesAmount() {
+	    Connection con = null;
+	    try {
+	        con = db.getconnection();
+	        TransactionManager.begin(con);
+	        double count = nDao.getTodayTotalSalesAmount(con);
+	        TransactionManager.commit(con);
+	        return count;
+	    } catch (Exception e) {
+	        TransactionManager.rollback(con);
+	        log.error("Error retrieving today's total sales bills amount", e);
+	        return 0;
+	    } finally {
+	        TransactionManager.end(con);
+	        db.closeConnection(con);
+	    }
+	}
+	
+	public double getTodayTotalSalesItemCount() {
+	    Connection con = null;
+	    try {
+	        con = db.getconnection();
+	        TransactionManager.begin(con);
+	        double count = nDao.getTodayTotalSalesItemCount(con);
+	        TransactionManager.commit(con);
+	        return count;
+	    } catch (Exception e) {
+	        TransactionManager.rollback(con);
+	        log.error("Error retrieving today's total sales bills amount", e);
+	        return 0;
+	    } finally {
+	        TransactionManager.end(con);
+	        db.closeConnection(con);
+	    }
+	}
+	
+	public double getCurrentMonthTotalSalesAmount() {
+	    Connection con = null;
+	    try {
+	        con = db.getconnection();
+	        TransactionManager.begin(con);
+	        double totalCount = nDao.getCurrentMonthTotalSalesAmount(con);
+	        TransactionManager.commit(con);
+	        return totalCount;
+	    } catch (Exception e) {
+	        TransactionManager.rollback(con);
+	        log.error("Error retrieving today's total purchase item count", e);
+	        return 0.0;
+	    } finally {
+	        TransactionManager.end(con);
+	        db.closeConnection(con);
+	    }
+	}
+	
+	public double getTodayTotalItemsClosed() {
+	    Connection con = null;
+	    try {
+	        con = db.getconnection();
+	        TransactionManager.begin(con);
+	        double totalCount = nDao.getTodayTotalItemsClosed(con);
+	        TransactionManager.commit(con);
+	        return totalCount;
+	    } catch (Exception e) {
+	        TransactionManager.rollback(con);
+	        log.error("Error retrieving today's total purchase item count", e);
+	        return 0.0;
+	    } finally {
+	        TransactionManager.end(con);
+	        db.closeConnection(con);
+	    }
+	}
+	
+	public List<ItemBean> getTodayOpendClosed(ItemBean bean) {
+		Connection con = null;
+		try {
+			con = db.getconnection();
+			TransactionManager.begin(con);
+			List<ItemBean> list = nDao.getTodayOpendClosed(con, bean);
+			TransactionManager.commit(con);
+			return list;
+		} catch (Exception e) {
+			TransactionManager.rollback(con);
+			e.printStackTrace();
+			return null;
+		} finally {
+			TransactionManager.end(con);
+			db.closeConnection(con);
+		}
+	}
+	
 }

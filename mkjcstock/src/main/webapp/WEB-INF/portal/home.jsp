@@ -594,8 +594,7 @@ rotate
 										<p>QUOTATION PREPARATIONS</p>
 								</a></li>
 
-								<%
-								QuotationRegisterService quoteregservice = new QuotationRegisterService();
+								<%QuotationRegisterService quoteregservice = new QuotationRegisterService();
 								Map<String, Long> statusCounts = quoteregservice.getQuotationStatusCounts();
 								long submittedCount = statusCounts.getOrDefault("submitted", 0L);
 								long requestedCount = statusCounts.getOrDefault("request", 0L);

@@ -3697,5 +3697,41 @@
 		<servlet-name>AddCanteenInvoiceInstant</servlet-name>
 		<url-pattern>/portal/AddCanteenInvoiceInstant</url-pattern>
 	</servlet-mapping>
-	
+	<servlet>
+		<description></description>
+		<display-name>AddCafeItemImage</display-name>
+		<servlet-name>AddCafeItemImage</servlet-name>
+		<servlet-class>com.mkjcstock.controller.canteen.AddCafeItemImage</servlet-class>
+	</servlet>
+	<servlet-mapping>
+		<servlet-name>AddCafeItemImage</servlet-name>
+		<url-pattern>/portal/AddCafeItemImage</url-pattern>
+	</servlet-mapping>
+	<servlet>
+		<display-name>CanteenItemImageDelivery</display-name>
+		<servlet-name>CanteenItemImageDelivery</servlet-name>
+		<servlet-class>com.mkjcstock.utility.imagehandler.canteen.CanteenItemImageDelivery</servlet-class>
+	</servlet>
+	<servlet-mapping>
+		<servlet-name>CanteenItemImageDelivery</servlet-name>
+		<url-pattern>/portal/CanteenItemImageDelivery</url-pattern>
+	</servlet-mapping>
+	<servlet>
+		<display-name>PrintThermalCanteenToken</display-name>
+		<servlet-name>PrintThermalCanteenToken</servlet-name>
+		<servlet-class>com.mkjcstock.controller.canteen.token.PrintThermalCanteenToken</servlet-class>
+	</servlet>
+	<servlet-mapping>
+		<servlet-name>PrintThermalCanteenToken</servlet-name>
+		<url-pattern>/portal/PrintThermalCanteenToken</url-pattern>
+	</servlet-mapping>
+	<servlet>
+    <servlet-name>PermaBillEntryApiServlet</servlet-name>
+    <servlet-class>com.mkjcstock.api.billprint.PermaBillEntryApiServlet</servlet-class>
+</servlet>
+<servlet-mapping>
+    <servlet-name>PermaBillEntryApiServlet</servlet-name>
+    <url-pattern>/api/permanentBillEntry</url-pattern>
+</servlet-mapping>
+
 </web-app>

@@ -10,6 +10,7 @@ public enum InvoiceOpenResult {
     ITEM_NOT_CLOSED_FOR_SALES,
     ERROR,
     RETURNED,
-    INVALID_STATUS
+    INVALID_STATUS,
+    SOLD_OUT
 }
 

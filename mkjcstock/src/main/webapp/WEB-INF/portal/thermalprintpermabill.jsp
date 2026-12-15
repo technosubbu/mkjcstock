@@ -241,7 +241,6 @@ body {
 
 }
 </style>
-
 </head>
 <body>
 	<%

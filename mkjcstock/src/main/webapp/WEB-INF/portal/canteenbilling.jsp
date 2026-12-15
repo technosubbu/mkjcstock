@@ -385,7 +385,6 @@ table {
 						<div class="card col-12">
 							<div class="card-body">
 								<div class="row">
-
 									<div class="col-12">
 										<div class="form-group">
 											<label for="canteenitem">Canteen Item</label> <select
@@ -412,9 +411,6 @@ table {
 												</select>
 										</div>
 									</div>
-
-
-
 								</div>
 							</div>
 						</div>

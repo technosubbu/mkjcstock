@@ -1329,4 +1329,52 @@ public class CanteenItemTypeService {
 		}
 	}
 	
+	public List<ItemBean> getTodayVendorWiseSummary(ItemBean bean) {
+		Connection con = null;
+		try {
+			con = db.getconnection();
+			TransactionManager.begin(con);
+			List<ItemBean> list = nDao.getTodayVendorWiseSummary(con, bean);
+			TransactionManager.commit(con);
+			return list;
+		} catch (Exception e) {
+			TransactionManager.rollback(con);
+			e.printStackTrace();
+			return null;
+		} finally {
+			TransactionManager.end(con);
+			db.closeConnection(con);
+		}
+	}
+	
+	public boolean updateCafeItemPhoto(ItemBean bb) {
+		boolean updateResult = false;
+	    try {
+	        updateResult = nDao.updateItemPhotoDetail(bb);
+	        if (updateResult) {
+	            log.info("Service layer: Item details for updated successfully.");
+	        } else {
+	            log.warn("Service layer: Item with id '" + bb.getItemid()+ "' not found for update.");
+	            log.error("Item with ID " + bb.getItemid() + " not found for update.");
+	        }
+	    	} catch (DatabaseConnectionException e) {
+	        log.error("Service layer: DAO error occurred for Item name " + bb.getItemid(), e);
+	        Throwable cause = e.getCause();
+	        if (cause instanceof SQLException) {
+	            SQLException sqlEx = (SQLException) cause;
+	            if (sqlEx.getSQLState() != null && sqlEx.getSQLState().startsWith("23")) {
+	                log.warn("Duplicate entry for Item: " + bb.getItemid(), sqlEx);
+	                log.error("A Generic Item with this unique detail already exists. Please check your input.", sqlEx);
+	            } else {
+	                log.error("A SQL error occurred during Item update.", sqlEx);
+	            }
+	        } else {
+	            log.error("An internal application error occurred during Item update.", e);
+	        }
+	    } catch (Exception ex) {
+	        log.error("Unexpected error in service while updating Item for class id: " + bb.getItemid(), ex);
+	    }
+	    return updateResult;
+	}
+	
 }

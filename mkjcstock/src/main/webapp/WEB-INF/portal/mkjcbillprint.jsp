@@ -284,7 +284,7 @@ table {
         						onclick="instantPrintBill('<%=sbean.getBillno()%>')">
     					<i class="fas fa-print"></i> <b>Instant Print</b>
 						</button>
-					<%-- 	<button type="button" id="<%=sbean.getBillno()%>"
+						<%--<button type="button" id="<%=sbean.getBillno()%>"
 								title="Print the Bill"
     						class="btn btn-primary btn-sm"
     						onclick="thermalprintBill(this.id)">
@@ -573,7 +573,6 @@ $(function(){
 	  var $stockField = $('#stockField');
 	  var $input = $('#stockvalue');
 	  var $unitLabel = $('#unitLabel');
-
 	  // Mapping for display text
 	  var unitMap = {
 	    nos: 'nos',
@@ -644,5 +643,4 @@ $(function(){
 
 })(jQuery);
 </script>
-
 </html>

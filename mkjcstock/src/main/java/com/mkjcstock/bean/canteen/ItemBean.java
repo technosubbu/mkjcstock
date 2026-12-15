@@ -37,6 +37,9 @@ public class ItemBean {
 	private String totqty;
 	private String retitemqty;
 	private String careid;
+	private String totalbills;
+	private String filepath;
+	private String photo;
 	
 	public String getCinid() {
 		return cinid;
@@ -254,5 +257,22 @@ public class ItemBean {
 	public void setCareid(String careid) {
 		this.careid = careid;
 	}
-	
+	public String getTotalbills() {
+		return totalbills;
+	}
+	public void setTotalbills(String totalbills) {
+		this.totalbills = totalbills;
+	}
+	public String getFilepath() {
+		return filepath;
+	}
+	public void setFilepath(String filepath) {
+		this.filepath = filepath;
+	}
+	public String getPhoto() {
+		return photo;
+	}
+	public void setPhoto(String photo) {
+		this.photo = photo;
+	}
 }

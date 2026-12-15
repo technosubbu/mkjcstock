@@ -15,19 +15,14 @@
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
 <title>Academic Year Details</title>
- <link rel="stylesheet" href="css/dataTables.bootstrap4.min.css">
- <link rel="stylesheet" href="css/responsive.bootstrap4.min.css">
- <link rel="stylesheet" href="css/sansuriya.css">
-
+ <link rel="stylesheet" href="<%=request.getContextPath()%>/assets/css/dataTables.bootstrap4.min.css">
+ <link rel="stylesheet" href="<%=request.getContextPath()%>/assets/css/responsive.bootstrap4.min.css">
+ <link rel="stylesheet" href="<%=request.getContextPath()%>/assets/css/sansuriya.css">
 </head>
-
 <body>
-<%
-    if((session.getAttribute("username"))!=null)
-    {
-    %>
-<%
-String user = (String) session.getAttribute("username");
+<%if((session.getAttribute("username"))!=null)
+    {   %>
+<%String user = (String) session.getAttribute("username");
 /* out.println(user); */
 String userName = null;
 String sessionID = null;
@@ -37,10 +32,8 @@ for(Cookie cookie : cookies){
     if(cookie.getName().equals("username")) userName = cookie.getValue();
     if(cookie.getName().equals("JSESSIONID")) sessionID = cookie.getValue();
 }
-}
-%>
-<%
-String message="";
+}%>
+<%String message="";
 String errormessage="";
 String umessage="";
 String delmessage="";
@@ -82,10 +75,7 @@ if (errorMessage !=null) {
 if (getdelmessage !=null) {
 	delmessage = getdelmessage;
 	session.removeAttribute("delmessage");
-}
-
-
-%>
+}%>
 
 <% if (message!="") {%>
   <div class="alert alert-success" id="success-alert">
@@ -115,11 +105,9 @@ if (getdelmessage !=null) {
 </div>
    <% } %>
                 <div class="card">
-    			
-                <div class="card-body">
+    			<div class="card-body">
                 <div class="row">
-                
-         <div class="col-lg-3 col-6">
+            <div class="col-lg-3 col-6">
                <%CanteenItemTypeService service = new CanteenItemTypeService();
     			 double todayPurchaseAmount = service.getTodayTotalPurchaseAmount();%>
             
@@ -243,6 +231,7 @@ if (getdelmessage !=null) {
                 <thead>
                     <tr>
                         <th>S.No</th>
+                        <th>Date Value</th>
                         <th>Invoice No.</th>
                         <th>Vendor Name</th>
                         <th>Item ID</th>
@@ -252,7 +241,6 @@ if (getdelmessage !=null) {
                         <th>Status</th>
                     </tr>
                 </thead>
-
                 <tbody id="tbodyidinstant">
 				<%!int x1 = 1;%>
 				<%int count1 = 0;%>
@@ -265,6 +253,7 @@ if (getdelmessage !=null) {
 								ItemBean sbean1 = itr1.next();%>
 							<tr>
 								<td><%=x1%>.<%x1++;%></td>
+								<td><%=sbean1.getDatevalue()%></td>
 								<td><%=sbean1.getInvoiceno()%></td>
 								<td><%=sbean1.getVendorname()%></td>
 								<td><%=sbean1.getItemid()%></td>
@@ -277,16 +266,13 @@ if (getdelmessage !=null) {
 							count1++;
 							}
 							%>
-
-							<%
-							if (count1 == 0) {
-							%>
+							<%		if (count1 == 0) {		%>
 							<tr class="empty">
-								<td colspan="8" class="text-center">No Records Found</td>
+								<td colspan="9" class="text-center">No Records Found</td>
 							</tr>
 							<%}%>
-						</tbody>
-						<%x1 = 1;%>
+				</tbody>
+				<%x1 = 1;%>
             </table>
         </div>
     </div>
@@ -304,6 +290,7 @@ if (getdelmessage !=null) {
                 <thead>
                     <tr>
                         <th>S.No</th>
+                        <th>Date Value</th>
                         <th>Invoice No.</th>
                         <th>Vendor Name</th>
                         <th>Item ID</th>
@@ -313,7 +300,6 @@ if (getdelmessage !=null) {
                         <th>Status</th>
                     </tr>
                 </thead>
-
                 <tbody id="tbodyidinstant">
 				<%!int x2 = 1;%>
 				<%int count2 = 0;%>
@@ -326,6 +312,7 @@ if (getdelmessage !=null) {
 								ItemBean sbean2 = itr2.next();%>
 							<tr>
 								<td><%=x2%>.<%x2++;%></td>
+								<td><%=sbean2.getDatevalue()%></td>
 								<td><%=sbean2.getInvoiceno()%></td>
 								<td><%=sbean2.getVendorname()%></td>
 								<td><%=sbean2.getItemid()%></td>
@@ -338,12 +325,11 @@ if (getdelmessage !=null) {
 							count2++;
 							}
 							%>
-
 							<%
 							if (count2 == 0) {
 							%>
 							<tr class="empty">
-								<td colspan="8" class="text-center">No Records Found</td>
+								<td colspan="9" class="text-center">No Records Found</td>
 							</tr>
 							<%}%>
 						</tbody>
@@ -353,10 +339,54 @@ if (getdelmessage !=null) {
     </div>
 </div>
 </div>
+
+<div class="row">
+<div class="col-12">
+    <div class="card">
+        <div class="card-header bg-primary">
+            <h3 class="card-title"><B>Vendor Wise Total Purchases</B></h3>
+        </div>
+        <div class="card-body p-0">
+            <table class="table table-bordered table-hover text-center" id="itemopenedcl">
+                <thead>
+                    <tr>
+                        <th>S.No</th>
+                        <th>Vendor Name</th>
+                        <th>Total Invoices</th>
+                        <th>Total Purchases</th>
+                    </tr>
+                </thead>
+                <tbody id="tbodyidpurchases">
+				<%!int x3 = 1;%>
+				<%int count3 = 0;%>
+				<%CanteenItemTypeService servicevendpur = new CanteenItemTypeService();
+					ItemBean beanpurtot = new ItemBean();
+					List<ItemBean> l3 = servicevendpur.getTodayVendorWiseSummary(beanpurtot);
+					Iterator<ItemBean> itr3 = l3.iterator();
+					while (itr3.hasNext()) {
+					ItemBean sbean3 = itr3.next();%>
+							<tr>
+								<td><%=x3%>.<%x3++;%></td>
+								<td><%=sbean3.getVendorname()%></td>
+								<td><%=sbean3.getTotalbills()%></td>
+								<td>Rs. <%=sbean3.getTotalamount()%></td>
+							</tr>
+							<%	count3++;	}	%>
+							<%	if (count3 == 0) {	%>
+							<tr class="empty">
+								<td colspan="4" class="text-center">No Records Found</td>
+							</tr>
+							<%}%>
+						</tbody>
+						<%x3 = 1;%>
+            </table>
+        </div>
+    </div>
 </div>
 </div>
- 
-        
+
+</div>
+</div>
           
 <%} 
     else
@@ -371,14 +401,14 @@ if (getdelmessage !=null) {
       }
     %>
 </body>
-<script src="<%= request.getContextPath() %>/js/jquery.dataTables.min.js"></script>
-<script src="<%= request.getContextPath() %>/js/dataTables.bootstrap4.min.js"></script>
-<script src="<%= request.getContextPath() %>/js/dataTables.responsive.min.js"></script>
-<script src="<%= request.getContextPath() %>/js/responsive.bootstrap4.min.js"></script>
-<script src="<%= request.getContextPath() %>/js/jquery-validation/jquery.validate.js" type="text/javascript"></script>
-<script src="<%= request.getContextPath() %>/js/jquery-validation/jquery.validate.min.js" type="text/javascript"></script>
-<script src="<%= request.getContextPath() %>/js/jquery-validation/additional-methods.js" type="text/javascript"></script>
-<script src="<%= request.getContextPath() %>/js/client.js" type="text/javascript"></script>
+<script src="<%= request.getContextPath() %>/assets/js/jquery.dataTables.min.js"></script>
+<script src="<%= request.getContextPath() %>/assets/js/dataTables.bootstrap4.min.js"></script>
+<script src="<%= request.getContextPath() %>/assets/js/dataTables.responsive.min.js"></script>
+<script src="<%= request.getContextPath() %>/assets/js/responsive.bootstrap4.min.js"></script>
+<script src="<%= request.getContextPath() %>/assets/js/jquery-validation/jquery.validate.js" type="text/javascript"></script>
+<script src="<%= request.getContextPath() %>/assets/js/jquery-validation/jquery.validate.min.js" type="text/javascript"></script>
+<script src="<%= request.getContextPath() %>/assets/js/jquery-validation/additional-methods.js" type="text/javascript"></script>
+<script src="<%= request.getContextPath() %>/assets/js/client.js" type="text/javascript"></script>
 <script>
 $(function () {
     $("#itemopened,#itemopenedcl").DataTable({

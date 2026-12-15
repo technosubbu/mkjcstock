@@ -201,13 +201,11 @@ table {
 }
 </style>
 </head>
-
 <body>
 	<%
 	if ((session.getAttribute("username")) != null) {
 	%>
-	<%
-	String user = (String) session.getAttribute("username");
+	<%	String user = (String) session.getAttribute("username");
 	/* out.println(user); */
 	String userName = null;
 	String sessionID = null;
@@ -219,10 +217,8 @@ table {
 			if (cookie.getName().equals("JSESSIONID"))
 		sessionID = cookie.getValue();
 		}
-	}
-	%>
-	<%
-	String datevalue = (String) (request.getAttribute("udatevalue") != null ? request.getAttribute("udatevalue")
+	}%>
+	<%String datevalue = (String) (request.getAttribute("udatevalue") != null ? request.getAttribute("udatevalue")
 			: request.getSession().getAttribute("default_datevalue"));
 	String ucusdetails = (String) (request.getAttribute("ucusdetails") != null ? request.getAttribute("ucusdetails")
 			: request.getSession().getAttribute("default_custid"));
@@ -348,75 +344,75 @@ table {
 												autocomplete="off" required>
 										</div>
 									</div>
-									</div>
-									<div class="row">
-										<div class="col-6 col-md-6">
-											<div class="form-group">
-												<label for="canteenitem">Canteen Item</label> <select
-													class="form-control" id="canteenitem" name="canteenitem"
-													required>
-													<option value="">Select Any One</option>
-													<option value="" disabled="disabled">Item Code -
-														Item Name - Remaining Item</option>
-													<%CanteenItemTypeService depService = new CanteenItemTypeService();
-													ItemBean dBean = new ItemBean();
-													String billstatus = "opened";
-													dBean.setStatus(billstatus);
-													List<ItemBean> dListBean = depService.getDateBasedInvoiceDetails(dBean);
-													Iterator<ItemBean> dItrBean = dListBean.listIterator();
-													while (dItrBean.hasNext()) {
-														ItemBean sbd = new ItemBean();
-														sbd = (ItemBean) dItrBean.next();%>
-													<option value="<%=sbd.getItemcode()%>"
-														data-cinid="<%=sbd.getCinid()%>">
-														<%=sbd.getItemcode()%> --
-														<%=sbd.getItemname()%> -- (<%=sbd.getRemitem()%> - Nos.)
-													</option>
-													<%
-													}
-													%>
-												</select>
-											</div>
-										</div>
-										
-										</div>
-
-
-										<div class="row">
-											<div class="col-6 col-md-6">
-												<div id="stockField" class="form-group">
-													<label for="qtyvalue">Quantity</label> <input type="number"
-														class="form-control" id="qtyvalue" name="qtyvalue" min="0"
-														onkeyup="gettotalqtyvalue(this.value)"
-														placeholder="Enter Quantity" maxlength="13"
-														autocomplete="off" required
-														style="color: green; font-size: 15px; font-weight: bold;">
-												</div>
-											</div>
-										</div>
-										
-										<div class="row">
-											<div class="col-6 col-md-6">
-												<div class="form-group">
-													<label for="purvalue">Total Price</label> <input
-														type="number" class="form-control" id="purvalue"
-														name="purvalue" readonly
-														style="color: blue; font-size: 15px; font-weight: bold;">
-												</div>
-											</div>
-											<div class="col-6 col-md-6">
-												<div class="form-group">
-													<label for="remitem">Remaining Item</label> <input
-														type="text" class="form-control" id="remitem"
-														name="remitem" readonly
-														style="color: blue; font-size: 15px; font-weight: bold;">
-												</div>
-											</div>
+								</div>
+								<div class="row">
+									<div class="col-6 col-md-6">
+										<div class="form-group">
+											<label for="canteenitem">Canteen Item</label> <select
+												class="form-control" id="canteenitem" name="canteenitem"
+												required>
+												<option value="">Select Any One</option>
+												<option value="" disabled="disabled">Item Code -
+													Item Name - Remaining Item</option>
+												<%
+												CanteenItemTypeService depService = new CanteenItemTypeService();
+												ItemBean dBean = new ItemBean();
+												String billstatus = "opened";
+												dBean.setStatus(billstatus);
+												List<ItemBean> dListBean = depService.getDateBasedInvoiceDetails(dBean);
+												Iterator<ItemBean> dItrBean = dListBean.listIterator();
+												while (dItrBean.hasNext()) {
+													ItemBean sbd = new ItemBean();
+													sbd = (ItemBean) dItrBean.next();
+												%>
+												<option value="<%=sbd.getItemcode()%>"
+													data-cinid="<%=sbd.getCinid()%>">
+													<%=sbd.getItemcode()%> --
+													<%=sbd.getItemname()%> -- (<%=sbd.getRemitem()%> - Nos.)
+												</option>
+												<%
+												}
+												%>
+											</select>
 										</div>
 									</div>
 								</div>
-							</form>
+
+								<div class="row">
+									<div class="col-6 col-md-6">
+										<div id="stockField" class="form-group">
+											<label for="qtyvalue">Quantity</label> <input type="number"
+												class="form-control" id="qtyvalue" name="qtyvalue" min="0"
+												onkeyup="gettotalqtyvalue(this.value)"
+												placeholder="Enter Quantity" maxlength="13"
+												autocomplete="off" required
+												style="color: green; font-size: 15px; font-weight: bold;">
+										</div>
+									</div>
+								</div>
+
+								<div class="row">
+									<div class="col-6 col-md-6">
+										<div class="form-group">
+											<label for="purvalue">Total Price</label> <input
+												type="number" class="form-control" id="purvalue"
+												name="purvalue" readonly
+												style="color: blue; font-size: 15px; font-weight: bold;">
+										</div>
+									</div>
+									<div class="col-6 col-md-6">
+										<div class="form-group">
+											<label for="remitem">Remaining Item</label> <input
+												type="text" class="form-control" id="remitem" name="remitem"
+												readonly
+												style="color: blue; font-size: 15px; font-weight: bold;">
+										</div>
+									</div>
+								</div>
+							</div>
 						</div>
+					</form>
+				</div>
 				<div class="card-footer justify-content-between">
 					<input type="submit" class="btn btn-success ml-8"
 						id="addbuttonnotavails" value="Add to Cart"
@@ -447,17 +443,13 @@ table {
 						<tbody id="tbodyid">
 							<%!int x1 = 1;%>
 							<%int count1 = 0;%>
-							<%
-							CanteenItemTypeService service1 = new CanteenItemTypeService();
+							<%	CanteenItemTypeService service1 = new CanteenItemTypeService();
 							ItemBean bean1 = new ItemBean();
 							bean1.setUsername(user);
 							List<ItemBean> l1 = service1.getTempBillEntryDetails(bean1);
 							Iterator<ItemBean> itr1 = l1.iterator();
-
 							while (itr1.hasNext()) {
-								ItemBean sbean1 = itr1.next();
-							%>
-
+								ItemBean sbean1 = itr1.next();	%>
 							<tr>
 								<td><%=x1%>.<%x1++;%></td>
 								<td><%=sbean1.getItemname()%></td>
@@ -470,14 +462,9 @@ table {
 									</button>
 								</td>
 							</tr>
-							<%
-							count1++;
-							}
-							%>
+							<%	count1++;	}	%>
 
-							<%
-							if (count1 == 0) {
-							%>
+							<%	if (count1 == 0) {	%>
 							<tr class="empty">
 								<td colspan="5" class="text-center">No Records Found</td>
 							</tr>
@@ -502,7 +489,8 @@ table {
 					<h3 class="card-title">Order History</h3>
 					<div class="card-tools">
 						<div class="col">
-							<button type="reset" id="refreshbillsso" class="btn btn-info ml-2">
+							<button type="reset" id="refreshbillsso"
+								class="btn btn-info ml-2">
 								<i class="fas fa-undo" aria-hidden="true"></i> &nbsp; Refresh
 							</button>
 						</div>
@@ -526,8 +514,7 @@ table {
 						<tbody id="orderhistory">
 							<%!int x = 1;%>
 							<%int count = 0;%>
-							<%
-							CanteenItemTypeService service = new CanteenItemTypeService();
+							<%CanteenItemTypeService service = new CanteenItemTypeService();
 							ItemBean bean = new ItemBean();
 							String astatus = "active";
 							//bean.setUsername(user);
@@ -536,8 +523,7 @@ table {
 							Iterator<ItemBean> itr = l.listIterator();
 							while (itr.hasNext()) {
 								if (count % 2 == 0) {
-									ItemBean sbean = (ItemBean) itr.next();
-							%>
+									ItemBean sbean = (ItemBean) itr.next();	%>
 							<tr>
 								<td><%=x%>.<%x++;%></td>
 								<td><%=sbean.getBillno()%></td>
@@ -545,12 +531,11 @@ table {
 								<td><%=sbean.getItemquantity()%></td>
 								<td>Rs.<%=sbean.getTotalsaleprice()%></td>
 								<td><%=sbean.getUsername()%></td>
-								<td>
-								<button type="button" title="Instant Print Bill"
+								<td><button type="button" title="Instant Print Bill"
 										class="btn btn-success btn-sm"
 										onclick="instantPrintBill('<%=sbean.getBillno()%>')">
 										<i class="fas fa-print"></i> <b>Instant Print</b>
-								</button> <%-- <button type="button" id="<%=sbean.getBillno()%>"
+									</button> <%-- <button type="button" id="<%=sbean.getBillno()%>"
 								title="Print the Bill"
     						class="btn btn-primary btn-sm"
     						onclick="thermalprintBill(this.id)">
@@ -588,14 +573,12 @@ table {
 			</div>
 		</div>
 	</div>
-	<%
-	} else {
+	<%	} else {
 	HttpSession session1 = request.getSession();
 	session1.removeAttribute("username");
 	session1.invalidate();
 	response.sendRedirect(request.getContextPath() + "/index.html");
-	}
-	%>
+	}	%>
 </body>
 <script
 	src="<%=request.getContextPath()%>/assets/js/jquery.dataTables.min.js"></script>
@@ -616,6 +599,4 @@ table {
 	type="text/javascript"></script>
 <script src="<%=request.getContextPath()%>/assets/js/client.js"
 	type="text/javascript"></script>
-
-
 </html>

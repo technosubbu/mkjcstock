@@ -320,7 +320,7 @@ rotate(
     			<a href="#" class="nav-link" 
       			style="background: #5b8c84; font-weight: bold; color: white;">
         			<i class="fas fa-clipboard-list nav-icon"></i>
-        			<p>Vendor Invoice Entry</p>
+        			<p>Vendor Invoice</p>
     			</a>
     			</li>
     			
@@ -339,11 +339,8 @@ rotate(
         			<p>Order Entry (Type)</p>
     			</a>
     			</li>
-    			
     			<%CanteenItemTypeService service = new CanteenItemTypeService();
-					int totalbill = service.getTodayPermaBillCount();
-					%>
-    			
+					int totalbill = service.getTodayPermaBillCount();%>
     			<li class="nav-item" id="mkjcbillprintu">
     			<a href="#" class="nav-link" 
       			style="background: #5b8c84; font-weight: bold; color: white;">
@@ -380,6 +377,12 @@ rotate(
     			</a>
     			</li>
     			
+    			<li class="nav-item" id="tokengenerator">
+				<a href="#" class="nav-link" 
+      			style="background: #5b8c84; font-weight: bold; color: white;">
+				 <i class="fas fa-ticket-alt nav-icon"></i>
+				<p>Token Generator</p></a></li>
+    			
     			</ul>
 				</nav>
 				</div>
@@ -415,7 +418,7 @@ rotate(
 			<strong>Copyright &copy; 2026 &nbsp; &nbsp; <a href="http://mkjc.in/">MKJC</a>.
 			</strong>&nbsp; &nbsp;  All rights reserved.
 			<div class="float-right d-none d-sm-inline-block">
-				<b>Version</b> 0.5.3 (Alpha)
+				<b>Version</b> 1.0 (Alpha)
 			</div>
 
 		</footer>

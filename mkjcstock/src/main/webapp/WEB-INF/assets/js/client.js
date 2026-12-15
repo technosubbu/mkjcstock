@@ -3314,11 +3314,11 @@ function genitemimgadd() {
 	$(document).ready(function() {
 		var fd = new FormData();
 		let filesize = ($("#genitemphotofile")[0].files[0].size / 1024);
-		if (filesize < 20) {
+		if (filesize < 100) {
 			fd.append('file', $('#genitemphotofile')[0].files[0]);
 		}
 		else {
-			alert("Image File maximum size must be 20 kb");
+			alert("Image File maximum size must be 100 kb");
 			$("#genitemphotofile").val("");
 			return false;
 		}
@@ -27040,7 +27040,6 @@ function addcanteenbill() {
 	let purchasevalue = $('#purvalue').val();
 	var cinid = $('#canteenitem').find(":selected").data("cinid");
 	let remitemvalue = $('#remitem').val();
-	// Validation
 	if (!datevalue || datevalue === 'null') {
 		$('#ggetdatevalue').addClass('green-border').focus();
 		alert("Enter the date value");
@@ -27071,9 +27070,7 @@ function addcanteenbill() {
 		alert("Refresh and try again");
 		return false;
 	}
-
-	$('#getdatevalue,#canteenitem,#qtyvalue,#purvalue,#remitem')
-		.removeClass('green-border');
+	$('#getdatevalue,#canteenitem,#qtyvalue,#purvalue,#remitem').removeClass('green-border');
 	$.ajax({
 		url: "portal/AddCanteenInvoice",
 		type: "POST",
@@ -27086,6 +27083,7 @@ function addcanteenbill() {
 			getcinid: cinid
 		},
 		success: function(data) {
+			//location.reload();
 			$(".content-wrapper").html(data);
 			$(window).scrollTop(0);
 		},
@@ -29098,7 +29096,7 @@ $(document).off("click", "#refreshbillsso").on("click", "#refreshbillsso", funct
 		url: "portal/JSPFileHandler",
 		type: "GET",
 		data: { page: "mkjcbillingso" },
-		dataType: "html", 
+		dataType: "html",
 		success: function(result) {
 			$(".content-wrapper").html(result);
 		},
@@ -29138,6 +29136,129 @@ $(document).ready(function() {
 		});
 	});
 });
+
+function addcanitmimage() {
+	var fd = new FormData();
+	fd.append('file', $('#genitemphotofile')[0].files[0]);
+	let canitemid = $('#canitemid').val();
+	if ($('#genitemphotofile').get(0).files.length === 0) {
+		alert("Attach concern Generic Item photo below 100 KB");
+		$('#genitemphotofile').addClass('green-border');
+		return false;
+	}
+	else if (canitemid === 'null' || canitemid === '' || canitemid === null || canitemid === 0) {
+		alert("Select appropriate Item");
+		$('#canitemid').addClass('green-border');
+		return false;
+	}
+	else {
+		$('#canitemid').removeClass('green-border');
+		$.ajax({
+			url: 'portal/AddCafeItemImage?canitemid=' + canitemid,
+			data: fd,
+			type: "post",
+			processData: false,
+			contentType: false,
+			beforeSend: function() {
+				$('#loader').show();
+			},
+			success: function(data) {
+				$(".content-wrapper").html(data);
+				$(window).scrollTop(0);
+			},
+			error: function(xhr, status, error) {
+				if (xhr.status === 403) {
+					alert("Security Error: You are not authorized.");
+				} else {
+					alert("An unexpected error occurred. Please try again.");
+				}
+			}
+		});
+	}
+}
+
+$(document).ready(function() {
+	// Standardized delegated event unbinding to prevent memory leaks or dual triggers
+	$(document).off("click", "#tokengenerator").on("click", "#tokengenerator", function(e) {
+		e.preventDefault();
+		$.ajax({
+			url: "portal/JSPFileHandler",
+			type: "GET",
+			data: { page: "tokengenerator" },
+			dataType: "html", // Best Practice: Explicitly tell jQuery to expect HTML text back
+			success: function(result) {
+				$(".content-wrapper").html(result);
+			},
+			error: function(xhr, status, error) {
+				if (xhr.status === 403) {
+					alert("Security Error: You are not authorized.");
+				} else if (xhr.status === 404) {
+					alert("Error: The requested page could not be found.");
+				} else {
+					alert("An unexpected error occurred. Please try again.");
+				}
+			}
+		});
+	});
+});
+
+function generatetoken() {
+	let datevalue = $('#ggetdatevalue').val();
+	let itemname = 	$('#canteenitem option:selected').text().trim().replace(/^\d+\s*--\s*/, '');
+	let starttokenvalue = $('#startvalue').val();
+	let quantity = $('#qtyvalue').val();
+	let billamount = $('#billamount').val();
+	let tokencount = $('#tokencount').val();
+	
+	console.log("========== TOKEN DETAILS ==========");
+	console.log("Token Date       :", datevalue);
+	console.log("Item Name        :", itemname);
+	console.log("Starting Token   :", starttokenvalue);
+	console.log("Quantity         :", quantity);
+	console.log("Bill Amount      :", billamount);
+	console.log("Token Count      :", tokencount);
+	console.log("===================================");
+	
+	if (!datevalue || !itemname || !starttokenvalue ||
+		!quantity || !billamount || !tokencount) {
+		alert("Please enter all token details.");
+		return;
+	}
+	if (starttokenvalue < 1 || tokencount < 1) {
+		alert("Invalid token number or token count.");
+		return;
+	}
+	let params = new URLSearchParams();
+	params.append("datevalue", datevalue);
+	params.append("itemname", itemname);
+	params.append("starttokenvalue", starttokenvalue);
+	params.append("quantity", quantity);
+	params.append("billamount", billamount);
+	params.append("tokencount", tokencount);
+	let printFrame = document.createElement("iframe");
+	printFrame.style.position = "fixed";
+	printFrame.style.left = "-10000px";
+	printFrame.style.width = "80mm";
+	printFrame.style.height = "1px";
+	printFrame.style.border = "0";
+	document.body.appendChild(printFrame);
+	printFrame.onload = function() {
+		let printWindow = printFrame.contentWindow;
+		printWindow.onafterprint = function() {
+			setTimeout(function() {
+				printFrame.remove();
+			}, 500);
+		};
+		setTimeout(function() {
+			printWindow.focus();
+			printWindow.print();
+		}, 700);
+	};
+	printFrame.src = contextPath +
+		"/PrintThermalCanteenToken?" +
+		params.toString();
+}
+
 
 $(document).ready(function() {
 	$(document).off("click", "#villageortown").on("click", "#villageortown", function(e) {

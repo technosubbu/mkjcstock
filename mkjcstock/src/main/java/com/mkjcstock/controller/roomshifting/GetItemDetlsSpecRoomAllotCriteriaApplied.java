@@ -48,9 +48,9 @@ public class GetItemDetlsSpecRoomAllotCriteriaApplied extends HttpServlet {
         	response.getWriter().write(gson.toJson("An unexpected error occurred: " + e.getMessage()));
 		} catch (IOException e1) {
 			log.error(e1.getMessage());
-		}
-     }
- }
+			}
+        }
+	}
 	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		doHead(request, response);
 	}

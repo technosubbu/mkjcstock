@@ -3278,6 +3278,18 @@
 		<servlet-name>GetItemDetlsSpecRoomAllotCriteriaApplied</servlet-name>
 		<url-pattern>/portal/GetItemDetlsSpecRoomAllotCriteriaApplied</url-pattern>
 	</servlet-mapping>
+		
+	<servlet>
+		<description></description>
+		<display-name>GetItemDetlsSpecSrlNoAllotCritAppld</display-name>
+		<servlet-name>GetItemDetlsSpecSrlNoAllotCritAppld</servlet-name>
+		<servlet-class>com.mkjcstock.controller.roomshifting.GetItemDetlsSpecSrlNoAllotCritAppld</servlet-class>
+	</servlet>
+	<servlet-mapping>
+		<servlet-name>GetItemDetlsSpecSrlNoAllotCritAppld</servlet-name>
+		<url-pattern>/portal/GetItemDetlsSpecSrlNoAllotCritAppld</url-pattern>
+	</servlet-mapping>
+	
 	<servlet>
 		<description></description>
 		<display-name>AddSpecRoomShifting</display-name>
@@ -3726,12 +3738,20 @@
 		<url-pattern>/portal/PrintThermalCanteenToken</url-pattern>
 	</servlet-mapping>
 	<servlet>
-    <servlet-name>PermaBillEntryApiServlet</servlet-name>
-    <servlet-class>com.mkjcstock.api.billprint.PermaBillEntryApiServlet</servlet-class>
-</servlet>
-<servlet-mapping>
-    <servlet-name>PermaBillEntryApiServlet</servlet-name>
-    <url-pattern>/api/permanentBillEntry</url-pattern>
-</servlet-mapping>
-
+    	<servlet-name>PermaBillEntryApiServlet</servlet-name>
+    	<servlet-class>com.mkjcstock.api.billprint.PermaBillEntryApiServlet</servlet-class>
+	</servlet>
+	<servlet-mapping>
+    	<servlet-name>PermaBillEntryApiServlet</servlet-name>
+    	<url-pattern>/api/permanentBillEntry</url-pattern>
+	</servlet-mapping>
+	<servlet>
+    	<servlet-name>AddSpecSrlNoRoomShifting</servlet-name>
+    	<servlet-class>com.mkjcstock.controller.roomshifting.AddSpecSrlNoRoomShifting</servlet-class>
+	</servlet>
+	<servlet-mapping>
+    	<servlet-name>AddSpecSrlNoRoomShifting</servlet-name>
+    	<url-pattern>/portal/AddSpecSrlNoRoomShifting</url-pattern>
+	</servlet-mapping>
+	
 </web-app>

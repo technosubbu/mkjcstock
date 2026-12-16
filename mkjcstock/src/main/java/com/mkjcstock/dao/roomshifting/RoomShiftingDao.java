@@ -773,6 +773,75 @@ public class RoomShiftingDao extends BaseDAO {
 	    }
 	}
 	
+	public RoomShiftingBean addSpecSrlNoRoomShiftingDetails(Connection con, RoomShiftingBean bean) throws SQLException {
+	    String updateSql = "UPDATE allotgenitemspecromsrlnos " +
+	        "SET shiftqty = CAST(COALESCE(NULLIF(shiftqty, ''), '0') AS DECIMAL(12,2)) + ? " +
+	        "WHERE agenitmspsrlid = ? AND CAST(utilisedcount AS DECIMAL(12,2)) > " +
+	        " CAST(COALESCE(NULLIF(shiftqty, ''), '0') AS DECIMAL(12,2)) " +
+	        "AND CAST(COALESCE(NULLIF(shiftqty, ''), '0') AS DECIMAL(12,2)) + ? " +
+	        " <= CAST(utilisedcount AS DECIMAL(12,2))";
+	    String insertSql = "INSERT INTO specitmsrlromshifting " +
+	        "(acadid,depid,qureid,invid,agenitmspsrlid, " +
+	        "fromromid,toromid,datevalue,filename,description, " +
+	        "username,status,createdat,shiftqty,invsnid) " +
+	        "VALUES (?, ?,?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NOW(),?,?)";
+	    BigDecimal requestedQty;
+	    try {
+	        requestedQty = new BigDecimal(bean.getShiftcount());
+	    } catch (NumberFormatException | NullPointerException e) {
+	        throw new SQLException("Invalid quantity to shift: " + bean.getShiftcount(), e);
+	    }
+	    if (requestedQty.signum() <= 0) {
+	        throw new SQLException("Quantity to shift must be greater than zero");
+	    }
+	    boolean originalAutoCommit = con.getAutoCommit();
+	    try {
+	        con.setAutoCommit(false);
+	        try (PreparedStatement updatePs = con.prepareStatement(updateSql)) {
+	            updatePs.setBigDecimal(1, requestedQty);
+	            updatePs.setString(2, bean.getAgenitmspsrlid());
+	            updatePs.setBigDecimal(3, requestedQty);
+	            if (updatePs.executeUpdate() != 1) {
+	                throw new SQLException(
+	                "Allotted Details not found, already fully shifted, or requested quantity exceeds the remaining Allotted. " +
+	                    "agenitmspsrlid=" + bean.getAgenitmspsrlid());
+	            }
+	        }
+	        try (PreparedStatement insertPs = con.prepareStatement(
+	            insertSql, Statement.RETURN_GENERATED_KEYS)) {
+	            insertPs.setString(1, bean.getAcadid());
+	            insertPs.setString(2, bean.getDepid());
+	            insertPs.setString(3, bean.getQureid());
+	            insertPs.setString(4, bean.getInvid());
+	            insertPs.setString(5, bean.getAgenitmspsrlid());
+	            insertPs.setString(6, bean.getFromromid());
+	            insertPs.setString(7, bean.getToromid());
+	            insertPs.setString(8, bean.getDatevalue());
+	            insertPs.setString(9, bean.getFilename());
+	            insertPs.setString(10, bean.getDescription());
+	            insertPs.setString(11, bean.getUsername());
+	            insertPs.setString(12, bean.getStatus());
+	            insertPs.setString(13, bean.getShiftcount());
+	            insertPs.setString(14, bean.getInvsnid());
+	            if (insertPs.executeUpdate() != 1) {
+	                throw new SQLException("Room shifting insert failed");
+	            }
+	            try (ResultSet rs = insertPs.getGeneratedKeys()) {
+	                if (rs.next()) {
+	                    bean.setRsfsrnoid(rs.getString(1));
+	                }
+	            }
+	        }
+	        con.commit();
+	        return bean;
+	    } catch (SQLException e) {
+	        con.rollback();
+	        throw e;
+	    } finally {
+	        con.setAutoCommit(originalAutoCommit);
+	    }
+	}
+	
 	public List<RoomAllocationBean> getRoomAllocationDetails(Connection con, RoomAllocationBean bb) {
 		PreparedStatement ps = null;
 		ResultSet rs = null;

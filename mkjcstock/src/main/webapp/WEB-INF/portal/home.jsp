@@ -231,72 +231,11 @@ rotate
 keyframes spin-kf { 0% {
 	transform: rotate(0deg);
 }
-100
-
-
-
-
-
-
-
-
-%
-{
-transform
-
-
-
-
-
-
-
-
-:
-
-
-
-
-
-
-
-
-rotate
-
-
-
-
-
-
-(
-
-
-
-
-
-
-
-
-360deg
-
-
-
-
-
-
-
-
-)
-
-
-
-
-
-
-;
+100%{
+transform:rotate(360deg);
 }
 }
 </style>
-
 </head>
 <body onload="noBack();" onpageshow="if(event.persisted) noBack();"
 	class="hold-transition sidebar-mini layout-fixed">
@@ -308,10 +247,8 @@ rotate
 	if ((session.getAttribute("username")) == null) {
 		response.sendRedirect(request.getContextPath() + "/index.html");
 
-	} else
-	%>
-	<%
-	user = (String) session.getAttribute("username");
+	} else	%>
+	<%	user = (String) session.getAttribute("username");
 	String photovalue = user + ".jpeg";
 	RequestDispatcher dis;
 	String userName = null;
@@ -328,13 +265,9 @@ rotate
 		}
 	}
 	if (cokname == null)
-
 		response.sendRedirect(request.getContextPath() + "/index.html");
 	%>
 	<div class="wrapper">
-
-
-
 		<!-- Navbar -->
 		<nav
 			class="main-header navbar navbar-expand navbar-white navbar-light">
@@ -775,7 +708,7 @@ rotate
 										<li class="nav-item" id="roomshiftspec"><a href="#"
 											class="nav-link"> <i class="far fa-circle nav-icon"></i>
 												<p>ROOM SHIFTING (Without Serial No.)</p></a></li>
-										<li class="nav-item" id="roomshiftwithsrlno"><a href="#"
+										<li class="nav-item" id="roomshiftspecsrlno"><a href="#"
 											class="nav-link"> <i class="far fa-circle nav-icon"></i>
 												<p>ROOM SHIFTING (With Serial No.)</p></a></li>
 									</ul>

@@ -1,15 +1,9 @@
-<%@page
-	import="com.mkjcstock.bean.general.sitesettings.block.BlockSettingsBean"%>
-<%@page
-	import="com.mkjcstock.service.general.sitesettings.block.BlockSettingsService"%>
-<%@page
-	import="com.mkjcstock.bean.general.stocksettings.departments.DepartmentSettingsBean"%>
-<%@page
-	import="com.mkjcstock.service.general.stocksettings.departments.DepartmentSettingsService"%>
-<%@page
-	import="com.mkjcstock.bean.general.academicyear.AcademicYearBean"%>
-<%@page
-	import="com.mkjcstock.service.general.academicyear.AcademicYearService"%>
+<%@page import="com.mkjcstock.bean.general.sitesettings.block.BlockSettingsBean"%>
+<%@page import="com.mkjcstock.service.general.sitesettings.block.BlockSettingsService"%>
+<%@page import="com.mkjcstock.bean.general.stocksettings.departments.DepartmentSettingsBean"%>
+<%@page import="com.mkjcstock.service.general.stocksettings.departments.DepartmentSettingsService"%>
+<%@page import="com.mkjcstock.bean.general.academicyear.AcademicYearBean"%>
+<%@page import="com.mkjcstock.service.general.academicyear.AcademicYearService"%>
 <%@page import="com.google.gson.Gson"%>
 <%@page import="java.util.List"%>
 <%@page import="java.util.HashMap"%>

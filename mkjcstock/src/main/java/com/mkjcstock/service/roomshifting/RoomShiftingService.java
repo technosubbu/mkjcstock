@@ -257,6 +257,31 @@ public class RoomShiftingService {
 		}
 	}
 	
+	public RoomShiftingBean addSpecSrlNoRoomShiftingDetails(RoomShiftingBean bean) throws Exception {
+		if (bean == null) {
+			throw new IllegalArgumentException("Details are required.");
+		}
+		Connection con = null;
+		try {
+			log.info("Room Allocation started");
+			con = db.getconnection();
+			TransactionManager.begin(con);
+			RoomShiftingBean result = dao.addSpecSrlNoRoomShiftingDetails(con, bean);
+			if (result == null) {
+				throw new IllegalStateException("Failed to create the room shifting record");
+			}
+			TransactionManager.commit(con);
+			log.info("Room shifting successfully. arsnid: {}", result.getArsnid());
+			return result;
+		} catch (Exception e) {
+			rollback(con);
+			log.error("Error creating Room shifting", e);
+			throw e;
+		} finally {
+			endAndClose(con);
+		}
+	}
+	
 	public List<RoomAllocationBean> getRoomAllocationDetails(RoomAllocationBean bb) {
 	    Connection con = null;
 	   try {

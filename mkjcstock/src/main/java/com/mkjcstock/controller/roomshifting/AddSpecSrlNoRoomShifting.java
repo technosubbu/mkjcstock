@@ -33,6 +33,7 @@ public class AddSpecSrlNoRoomShifting extends HttpServlet {
                     : "unknown";
             String agenitmspsrlid = requiredParameter(
                     request, "getagenitmspsrlid", "Refresh and try again.");
+            System.out.println("agenitmspsrlid id value is "+agenitmspsrlid);
             String fromRoomId = requiredParameter(
                     request, "ggromid", "Refresh and try again.");
             String shiftCount = requiredParameter(
@@ -50,7 +51,7 @@ public class AddSpecSrlNoRoomShifting extends HttpServlet {
             bean.setDescription("Description value");
             bean.setUsername(username);
             List<RoomShiftingBean> allocationDetails =
-                service.getArsnidBasedDetails(bean);
+                service.getAgenitmspsrlidBasedDetails(bean);
             if (allocationDetails == null || allocationDetails.isEmpty()) {
                 throw new IllegalArgumentException("The Allotted details was not found. Refresh and try again.");
             }
@@ -67,31 +68,23 @@ public class AddSpecSrlNoRoomShifting extends HttpServlet {
             response.getWriter().write("SUCCESS");
         } catch (SQLException e) {
             log.warn("Room shifting could not be completed: {}", e.getMessage());
-
             if (e.getMessage() != null &&
                 e.getMessage().startsWith("Allocation not found, already fully shifted")) {
                 response.setStatus(HttpServletResponse.SC_CONFLICT);
-                response.getWriter().write(
-                    "The quantity to shift exceeds the remaining allocation, " +
-                    "or this allocation has already been fully shifted."
-                );
+                response.getWriter().write("The quantity to shift exceeds the remaining allocation, " +
+                    "or this allocation has already been fully shifted.");
             } else {
                 log.error("Database error while adding Room Shifting", e);
                 response.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
-                response.getWriter().write(
-                    "A database error occurred while saving the room shift."
-                );
+                response.getWriter().write("A database error occurred while saving the room shift.");
             }
         } catch (Exception e) {
             log.error("Error while adding Room Shifting", e);
             response.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
-            response.getWriter().write(
-                "Could not save the room shift. Please try again."
-            );
+            response.getWriter().write("Could not save the room shift. Please try again.");
         }
     }
-    private String requiredParameter(
-            HttpServletRequest request, String name, String message) {
+    private String requiredParameter(HttpServletRequest request, String name, String message) {
         String value = request.getParameter(name);
         if (value == null || value.trim().isEmpty()) {
             throw new IllegalArgumentException(message);

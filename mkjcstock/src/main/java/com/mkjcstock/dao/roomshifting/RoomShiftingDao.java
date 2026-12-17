@@ -774,17 +774,16 @@ public class RoomShiftingDao extends BaseDAO {
 	}
 	
 	public RoomShiftingBean addSpecSrlNoRoomShiftingDetails(Connection con, RoomShiftingBean bean) throws SQLException {
-	    String updateSql = "UPDATE allotgenitemspecromsrlnos " +
-	        "SET shiftqty = CAST(COALESCE(NULLIF(shiftqty, ''), '0') AS DECIMAL(12,2)) + ? " +
-	        "WHERE agenitmspsrlid = ? AND CAST(utilisedcount AS DECIMAL(12,2)) > " +
-	        " CAST(COALESCE(NULLIF(shiftqty, ''), '0') AS DECIMAL(12,2)) " +
-	        "AND CAST(COALESCE(NULLIF(shiftqty, ''), '0') AS DECIMAL(12,2)) + ? " +
-	        " <= CAST(utilisedcount AS DECIMAL(12,2))";
-	    String insertSql = "INSERT INTO specitmsrlromshifting " +
-	        "(acadid,depid,qureid,invid,agenitmspsrlid, " +
-	        "fromromid,toromid,datevalue,filename,description, " +
-	        "username,status,createdat,shiftqty,invsnid) " +
-	        "VALUES (?, ?,?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NOW(),?,?)";
+	    String updateSql = "update allotgenitemspecromsrlnos SET shiftqty = "
+	    		+ "cast(COALESCE(nullif(shiftqty, ''), '0') AS decimal(12,2)) + ? " +
+	        "where agenitmspsrlid = ? and cast(utilisedcount as decimal(12,2)) > " +
+	        " CAST(COALESCE(NULLIF(shiftqty, ''), '0') AS decimal(12,2)) " +
+	        "AND CAST(COALESCE(NULLIF(shiftqty, ''), '0') AS decimal(12,2)) + ? <= CAST(utilisedcount AS decimal(12,2))";
+	    
+	    String insertSql = "INSERT INTO specitmsrlromshifting (acadid,depid,qureid,invid,agenitmspsrlid, " +
+	        "fromromid,toromid,datevalue,filename,description,username,status,createdat,shiftqty,genitemid) " +
+	        "values (?, ?,?, ?, ?, ?, ?, ?, ?, ?, ?, ?, now(),?,?)";
+	    
 	    BigDecimal requestedQty;
 	    try {
 	        requestedQty = new BigDecimal(bean.getShiftcount());
@@ -804,11 +803,10 @@ public class RoomShiftingDao extends BaseDAO {
 	            if (updatePs.executeUpdate() != 1) {
 	                throw new SQLException(
 	                "Allotted Details not found, already fully shifted, or requested quantity exceeds the remaining Allotted. " +
-	                    "agenitmspsrlid=" + bean.getAgenitmspsrlid());
+	                "agenitmspsrlid=" + bean.getAgenitmspsrlid());
 	            }
 	        }
-	        try (PreparedStatement insertPs = con.prepareStatement(
-	            insertSql, Statement.RETURN_GENERATED_KEYS)) {
+	        try (PreparedStatement insertPs = con.prepareStatement(insertSql, Statement.RETURN_GENERATED_KEYS)) {
 	            insertPs.setString(1, bean.getAcadid());
 	            insertPs.setString(2, bean.getDepid());
 	            insertPs.setString(3, bean.getQureid());
@@ -822,13 +820,13 @@ public class RoomShiftingDao extends BaseDAO {
 	            insertPs.setString(11, bean.getUsername());
 	            insertPs.setString(12, bean.getStatus());
 	            insertPs.setString(13, bean.getShiftcount());
-	            insertPs.setString(14, bean.getInvsnid());
+	            insertPs.setString(14, bean.getGenitem());
 	            if (insertPs.executeUpdate() != 1) {
 	                throw new SQLException("Room shifting insert failed");
 	            }
 	            try (ResultSet rs = insertPs.getGeneratedKeys()) {
 	                if (rs.next()) {
-	                    bean.setRsfsrnoid(rs.getString(1));
+	                    bean.setSitrsrid(rs.getString(1));
 	                }
 	            }
 	        }
@@ -840,6 +838,65 @@ public class RoomShiftingDao extends BaseDAO {
 	    } finally {
 	        con.setAutoCommit(originalAutoCommit);
 	    }
+	}
+	
+	public List<RoomShiftingBean> getAgenitmspsrlidBasedDetails(Connection con, RoomShiftingBean bb) {
+		PreparedStatement ps = null;
+		ResultSet rs = null;
+		List<RoomShiftingBean> baseClasses = new ArrayList<>();
+		StringBuilder sqlBuilder = new StringBuilder("select agenitmspsrlid, acadid, depid, qureid, genitemid, invid, invfaid, "
+			  + "romid, itspecinvid, invpropsnid,utilisedcount, shiftqty, description, "
+			  + "status, username, createdat from allotgenitemspecromsrlnos");
+		List<String> conditions = new ArrayList<>();
+		List<Object> parameters = new ArrayList<>();
+		if (bb != null && bb.getAgenitmspsrlid() != null && !bb.getAgenitmspsrlid().isEmpty()) {
+		    conditions.add("agenitmspsrlid = ?");
+		    parameters.add(bb.getAgenitmspsrlid());
+		}
+		if (!conditions.isEmpty()) {
+		    sqlBuilder.append(" WHERE ").append(String.join(" AND ", conditions));
+		}
+		try {
+			ps = con.prepareStatement(sqlBuilder.toString());
+			for (int i = 0; i < parameters.size(); i++) {
+				ps.setObject(i + 1, parameters.get(i));
+			}
+			rs = ps.executeQuery();
+			while (rs.next()) {
+				RoomShiftingBean currentBb = new RoomShiftingBean();
+				currentBb.setAgenitmspsrlid(rs.getString("agenitmspsrlid"));
+				currentBb.setAcadid(rs.getString("acadid"));
+				currentBb.setDepid(rs.getString("depid"));
+				currentBb.setQureid(rs.getString("qureid"));
+				currentBb.setGenitem(rs.getString("genitemid"));
+				currentBb.setInvid(rs.getString("invid"));
+				currentBb.setInvfaid(rs.getString("invfaid"));
+				currentBb.setRomid(rs.getString("romid"));
+				currentBb.setItspecinvid(rs.getString("itspecinvid"));
+				currentBb.setInvpropsnid(rs.getString("invpropsnid"));
+				currentBb.setUtilisedcount(rs.getString("utilisedcount"));
+				currentBb.setShiftcount(rs.getString("shiftqty"));
+				currentBb.setDescription(rs.getString("description"));
+				currentBb.setStatus(rs.getString("status"));
+				currentBb.setUsername(rs.getString("username"));
+				currentBb.setCreatedat(rs.getString("createdat"));
+				baseClasses.add(currentBb);
+			}
+		} catch (SQLException e) {
+			log.error("Error retrieving Room Shifting details: " + e.getMessage());
+		} finally {
+			if (rs != null)
+				try {
+					rs.close();
+				} catch (SQLException ignored) {
+				}
+			if (ps != null)
+				try {
+					ps.close();
+				} catch (SQLException ignored) {
+				}
+		}
+		return baseClasses;
 	}
 	
 	public List<RoomAllocationBean> getRoomAllocationDetails(Connection con, RoomAllocationBean bb) {

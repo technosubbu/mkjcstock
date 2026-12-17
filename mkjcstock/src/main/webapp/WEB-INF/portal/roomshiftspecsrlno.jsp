@@ -1,15 +1,9 @@
-<%@page
-	import="com.mkjcstock.bean.general.sitesettings.block.BlockSettingsBean"%>
-<%@page
-	import="com.mkjcstock.service.general.sitesettings.block.BlockSettingsService"%>
-<%@page
-	import="com.mkjcstock.bean.general.stocksettings.departments.DepartmentSettingsBean"%>
-<%@page
-	import="com.mkjcstock.service.general.stocksettings.departments.DepartmentSettingsService"%>
-<%@page
-	import="com.mkjcstock.bean.general.academicyear.AcademicYearBean"%>
-<%@page
-	import="com.mkjcstock.service.general.academicyear.AcademicYearService"%>
+<%@page import="com.mkjcstock.bean.general.sitesettings.block.BlockSettingsBean"%>
+<%@page import="com.mkjcstock.service.general.sitesettings.block.BlockSettingsService"%>
+<%@page import="com.mkjcstock.bean.general.stocksettings.departments.DepartmentSettingsBean"%>
+<%@page import="com.mkjcstock.service.general.stocksettings.departments.DepartmentSettingsService"%>
+<%@page import="com.mkjcstock.bean.general.academicyear.AcademicYearBean"%>
+<%@page import="com.mkjcstock.service.general.academicyear.AcademicYearService"%>
 <%@page import="com.google.gson.Gson"%>
 <%@page import="java.util.List"%>
 <%@page import="java.util.HashMap"%>
@@ -140,9 +134,6 @@ table {
 		sessionID = cookie.getValue();
 		}
 	}
-	%>
-
-	<%
 	String datevalue = (String) (request.getAttribute("udatevalue") != null
 			? request.getAttribute("udatevalue")
 			: request.getSession().getAttribute("default_datevalue"));
@@ -152,7 +143,6 @@ table {
 	String ucusdetailsname = (String) (request.getAttribute("ucusdetailsname") != null
 			? request.getAttribute("ucusdetailsname")
 			: request.getSession().getAttribute("default_custname"));
-
 	String message = "";
 	String errormessage = "";
 	String umessage = "";
@@ -163,11 +153,9 @@ table {
 	String geterror = request.getParameter("error");
 	String getmessage = request.getParameter("message");
 	String updatemessage = request.getParameter("updatemess");
-
 	successMessage = (String) session.getAttribute("successMessage");
 	errorMessage = (String) session.getAttribute("errorMessage");
 	getdelmessage = (String) session.getAttribute("delmessage");
-
 	if (successMessage != null) {
 		message = successMessage;
 		session.removeAttribute("successMessage");
@@ -176,7 +164,6 @@ table {
 		errormessage = errorMessage;
 		session.removeAttribute("errorMessage");
 	}
-
 	if (getdelmessage != null) {
 		delmessage = getdelmessage;
 		session.removeAttribute("delmessage");
@@ -366,7 +353,7 @@ table {
 					<div class="modal-footer justify-content-between">
 						<button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
 						<input type="button" class="btn btn-success" value="Shift Again"
-							onclick="shiftsrlnoagainitmtoroom()">
+							onclick="shiftsrlnoagainshftitmtoroom()">
 					</div>
 				</form>
 			</div>

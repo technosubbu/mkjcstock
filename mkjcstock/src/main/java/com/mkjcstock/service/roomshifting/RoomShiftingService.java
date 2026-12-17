@@ -257,7 +257,7 @@ public class RoomShiftingService {
 		}
 	}
 	
-	public RoomShiftingBean addSpecSrlNoRoomShiftingDetails(RoomShiftingBean bean) throws Exception {
+		public RoomShiftingBean addSpecSrlNoRoomShiftingDetails(RoomShiftingBean bean) throws Exception {
 		if (bean == null) {
 			throw new IllegalArgumentException("Details are required.");
 		}
@@ -279,9 +279,31 @@ public class RoomShiftingService {
 			throw e;
 		} finally {
 			endAndClose(con);
+			}
 		}
-	}
 	
+		public List<RoomShiftingBean> getAgenitmspsrlidBasedDetails(RoomShiftingBean bb) {
+		    Connection con = null;
+		   try {
+		 	    log.info("Room Shifting Service Details");
+		 	    if(bb==null) {
+		 		   throw new IllegalArgumentException("Got Agenitmspsrlid Room Shifting details are empty");
+		 	    }
+		        con = db.getconnection();
+		        TransactionManager.begin(con);
+		        List<RoomShiftingBean> list =
+		        		dao.getAgenitmspsrlidBasedDetails(con,bb); 
+		        TransactionManager.commit(con);
+		        return list;
+		    	} catch (Exception e) {
+		        TransactionManager.rollback(con);
+		        return null;
+		    	} finally {
+		        TransactionManager.end(con);
+		        db.closeConnection(con);
+		    	}
+		}
+		
 	public List<RoomAllocationBean> getRoomAllocationDetails(RoomAllocationBean bb) {
 	    Connection con = null;
 	   try {

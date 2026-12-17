@@ -140,6 +140,7 @@ private String allocationcount;
 private String genitemmodelcode;
 private String itemcode;
 private String shiftcount;
+private String sitrsrid;
 
 public String getQuotationdate() {
 	return quotationdate;
@@ -969,5 +970,11 @@ public String getRsfsrnoid() {
 }
 public void setRsfsrnoid(String rsfsrnoid) {
 	this.rsfsrnoid = rsfsrnoid;
+}
+public String getSitrsrid() {
+	return sitrsrid;
+}
+public void setSitrsrid(String sitrsrid) {
+	this.sitrsrid = sitrsrid;
 }
 }

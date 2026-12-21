@@ -112,69 +112,9 @@ body {
 keyframes lds-dual-ring { 0% {
 	transform: rotate(0deg);
 }
-
-100
-
-
-
-
-
-
-
-
-%
+100%
 {
-transform
-
-
-
-
-
-
-
-
-:
-
-
-
-
-
-
-
-
-rotate
-
-
-
-
-
-
-(
-
-
-
-
-
-
-
-
-360deg
-
-
-
-
-
-
-
-
-)
-
-
-
-
-
-
-;
+transform:rotate(360deg);
 }
 }
 
@@ -712,7 +652,24 @@ transform:rotate(360deg);
 											class="nav-link"> <i class="far fa-circle nav-icon"></i>
 												<p>ROOM SHIFTING (With Serial No.)</p></a></li>
 									</ul>
-							</ul></li>
+							</ul>
+							<ul class="nav nav-treeview">
+								<li class="nav-item"><a href="#" class="nav-link"> <i
+										class="fas fa-hand-holding-usd nav-icon"></i>
+										<p>
+											REPORT <i class="nav-icon fas fa-angle-left right"></i>
+										</p>
+								</a>
+									<ul class="nav nav-treeview">
+										<li class="nav-item" id="itmwosrlno"><a href="#"
+											class="nav-link"> <i class="far fa-circle nav-icon"></i>
+												<p>Generic Item W/O Srl No.</p></a></li>
+										<li class="nav-item" id="roomshiftwithsrlno"><a href="#"
+											class="nav-link"> <i class="far fa-circle nav-icon"></i>
+												<p>Report 2</p></a></li>
+									</ul>
+							</ul>
+							</li>
 						<!-- <li class="nav-item"><a href="#" class="nav-link"
 							style="background: #5b8c84; font-weight: bold; color: white;">
 								<i class="fas fa-tachometer-alt nav-icon"></i>

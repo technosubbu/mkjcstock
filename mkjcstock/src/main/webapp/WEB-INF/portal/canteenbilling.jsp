@@ -1,13 +1,7 @@
-<%@page
-	import="com.mkjcstock.bean.general.accounts.vendorprofile.VendorProfileBean"%>
-<%@page
-	import="com.mkjcstock.service.general.accounts.vendorprofile.VendorProfileService"%>
+<%@page import="com.mkjcstock.bean.general.accounts.vendorprofile.VendorProfileBean"%>
+<%@page import="com.mkjcstock.service.general.accounts.vendorprofile.VendorProfileService"%>
 <%@page import="com.mkjcstock.bean.canteen.ItemBean"%>
 <%@page import="com.mkjcstock.service.canteen.CanteenItemTypeService"%>
-<%@page
-	import="com.mkjcstock.bean.general.academicyear.AcademicYearBean"%>
-<%@page
-	import="com.mkjcstock.service.general.academicyear.AcademicYearService"%>
 <%@page import="com.google.gson.Gson"%>
 <%@page import="java.util.List"%>
 <%@page import="java.util.HashMap"%>
@@ -20,7 +14,7 @@
 <html>
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
-<title>Quotation Preparation</title>
+<title>MKJC Office Billing</title>
 <link rel="stylesheet" href="assets/css/dataTables.bootstrap4.min.css">
 <link rel="stylesheet" href="assets/css/responsive.bootstrap4.min.css">
 <link rel="stylesheet" href="assets/css/sansuriya.css">

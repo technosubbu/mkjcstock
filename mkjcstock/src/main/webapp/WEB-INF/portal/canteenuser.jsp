@@ -377,11 +377,11 @@ rotate(
     			</a>
     			</li>
     			
-    			<li class="nav-item" id="tokengenerator">
+    			<!-- <li class="nav-item" id="tokengenerator">
 				<a href="#" class="nav-link" 
       			style="background: #5b8c84; font-weight: bold; color: white;">
 				 <i class="fas fa-ticket-alt nav-icon"></i>
-				<p>Token Generator</p></a></li>
+				<p>Token Generator</p></a></li> -->
     			
     			</ul>
 				</nav>

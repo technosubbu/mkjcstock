@@ -223,6 +223,7 @@ table {
 			</div>
 		</div>
 	</div>
+	
 	<div class="row">
 		<div class="col-12">
 			<div class="card card-primary">
@@ -280,6 +281,7 @@ table {
 			</div>
 		</div>
 	</div>
+	
 	<div class="row" id="invoiceqcdetails">
 		<div class="col-12">
 			<div class="card card-info">
@@ -313,6 +315,7 @@ table {
 			</div>
 		</div>
 	</div>
+	
 	<div id="updateroomsrlnoshifting-modal" class="modal fade"
 		data-backdrop="false" tabindex="-1" aria-hidden="true">
 		<div class="modal-dialog modal-lg">
@@ -336,6 +339,7 @@ table {
 			</div>
 		</div>
 	</div>
+	
 	<div id="updateroomsrlnoshiftagain-modal" class="modal fade"
 		data-backdrop="false" tabindex="-1" aria-hidden="true">
 		<div class="modal-dialog modal-lg">
@@ -359,6 +363,7 @@ table {
 			</div>
 		</div>
 	</div>
+	
 	<% } else {
 	HttpSession session1 = request.getSession();
 	session1.removeAttribute("username");
@@ -370,14 +375,10 @@ table {
 <script src="<%=request.getContextPath()%>/assets/js/dataTables.bootstrap4.min.js"></script>
 <script src="<%=request.getContextPath()%>/assets/js/dataTables.responsive.min.js"></script>
 <script src="<%=request.getContextPath()%>/assets/js/responsive.bootstrap4.min.js"></script>
-<script src="<%=request.getContextPath()%>/assets/js/jquery-validation/jquery.validate.js"
-	type="text/javascript"></script>
-<script src="<%=request.getContextPath()%>/assets/js/jquery-validation/jquery.validate.min.js"
-	type="text/javascript"></script>
-<script src="<%=request.getContextPath()%>/assets/js/jquery-validation/additional-methods.js"
-	type="text/javascript"></script>
-<script src="<%=request.getContextPath()%>/assets/js/client.js"
-	type="text/javascript"></script>
+<script src="<%=request.getContextPath()%>/assets/js/jquery-validation/jquery.validate.js" type="text/javascript"></script>
+<script src="<%=request.getContextPath()%>/assets/js/jquery-validation/jquery.validate.min.js" type="text/javascript"></script>
+<script src="<%=request.getContextPath()%>/assets/js/jquery-validation/additional-methods.js" type="text/javascript"></script>
+<script src="<%=request.getContextPath()%>/assets/js/client.js"	type="text/javascript"></script>
 <script>
 	var contextPathValue = "${pageContext.request.contextPath}";
 </script>

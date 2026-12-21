@@ -354,8 +354,7 @@ table {
 												<option value="">Select Any One</option>
 												<option value="" disabled="disabled">Item Code -
 													Item Name - Remaining Item</option>
-												<%
-												CanteenItemTypeService depService = new CanteenItemTypeService();
+												<%CanteenItemTypeService depService = new CanteenItemTypeService();
 												ItemBean dBean = new ItemBean();
 												String billstatus = "opened";
 												dBean.setStatus(billstatus);
@@ -363,8 +362,7 @@ table {
 												Iterator<ItemBean> dItrBean = dListBean.listIterator();
 												while (dItrBean.hasNext()) {
 													ItemBean sbd = new ItemBean();
-													sbd = (ItemBean) dItrBean.next();
-												%>
+													sbd = (ItemBean) dItrBean.next();%>
 												<option value="<%=sbd.getItemcode()%>"
 													data-cinid="<%=sbd.getCinid()%>">
 													<%=sbd.getItemcode()%> --
@@ -377,7 +375,7 @@ table {
 										</div>
 									</div>
 								</div>
-
+															
 								<div class="row">
 									<div class="col-6 col-md-6">
 										<div id="stockField" class="form-group">
@@ -390,7 +388,7 @@ table {
 										</div>
 									</div>
 								</div>
-
+								<input type="hidden" id="ginvoiceno" name="ginvoiceno" value=""/>
 								<div class="row">
 									<div class="col-6 col-md-6">
 										<div class="form-group">

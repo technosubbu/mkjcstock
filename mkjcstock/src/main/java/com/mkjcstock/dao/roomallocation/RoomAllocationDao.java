@@ -2025,7 +2025,6 @@ public class RoomAllocationDao extends BaseDAO {
 	*/
 	public List<RoomAllocationBean> getRoomAllocationCriteriaAppliedDetails(
 	        Connection con, RoomAllocationBean bb) {
-
 	    List<RoomAllocationBean> results = new ArrayList<>();
 	    results.addAll(getAllocationRows(con, bb));
 	    results.addAll(getCurrentShiftRows(con, bb));
@@ -2034,26 +2033,25 @@ public class RoomAllocationDao extends BaseDAO {
 	
 	private List<RoomAllocationBean> getAllocationRows(
 	        Connection con, RoomAllocationBean bb) {
-
 	    StringBuilder sql = new StringBuilder(
 	        "SELECT ira.grialid, ira.acadid, ira.depid, ira.qureid, " +
 	        "ira.genitemid, ira.invid, ira.romid, ira.allotedqty, ira.shiftqty, " +
-	        "ira.datevalue, ira.description, ira.status, ira.username, ira.createdat, " +
-	        "id.unit AS units, f.floorname, b.blockname, ay.academicyear, " +
+	        "ira.datevalue, ira.description, ira.status, ira.username, ira.createdat,vp.businessname, " +
+	        "id.unit AS units, f.floorname, b.blockname, ay.academicyear,vi.invno as invoicenumber, " +
 	        "dt.departmentname, qr.quotationno, gi.genitem, gi.itemcode AS genitemcode, " +
 	        "r.roomnumber, rp.roompurpose, ip.itemproperties " +
-	        "FROM itemroomallocation ira " +
-	        "LEFT JOIN academicyear ay ON ay.acadid = ira.acadid " +
+	        "FROM itemroomallocation ira LEFT JOIN academicyear ay ON ay.acadid = ira.acadid " +
 	        "LEFT JOIN departmenttype dt ON dt.depid = ira.depid " +
 	        "LEFT JOIN quotationregister qr ON qr.qureid = ira.qureid " +
 	        "LEFT JOIN genericitem gi ON gi.genitemid = ira.genitemid " +
 	        "LEFT JOIN invoicedetails id ON id.invid = ira.invid " +
+	        "LEFT JOIN vendorprofile vp on vp.vdrid=id.vdrid "+
+	        "left join vdrinvinfos vi on vi.qureid=qr.qureid "+
 	        "LEFT JOIN room r ON r.romid = ira.romid " +
 	        "LEFT JOIN purposeofroom rp ON rp.rpid = r.rpid " +
 	        "LEFT JOIN block b ON b.bloid = r.bloid " +
 	        "LEFT JOIN floor f ON f.floid = r.floid " +
-	        "LEFT JOIN ( " +
-	        "  SELECT vip.invid, vip.qureid, vip.genitemid, " +
+	        "LEFT JOIN (SELECT vip.invid, vip.qureid, vip.genitemid, " +
 	        "  GROUP_CONCAT(CONCAT(gip.propertyname, ': ', vip.propvalue) " +
 	        "  ORDER BY vip.gitpid SEPARATOR ', ') AS itemproperties " +
 	        "  FROM vdrinvitemproperties vip " +
@@ -2065,10 +2063,8 @@ public class RoomAllocationDao extends BaseDAO {
 	        "AS DECIMAL(18,3)) <> " +
 	        "CAST(COALESCE(NULLIF(TRIM(ira.shiftqty), ''), '0') AS DECIMAL(18,3)) "
 	    );
-
 	    List<Object> parameters = new ArrayList<>();
 	    appendAllocationFilters(sql, parameters, bb);
-
 	    return executeAllocationQuery(con, sql.toString(), parameters, "ALLOCATION");
 	}
 	
@@ -2078,7 +2074,7 @@ public class RoomAllocationDao extends BaseDAO {
 	        "SELECT rs.rsftid, rs.grialid,rs.acadid,rs.depid,rs.qureid,rs.genitemid,rs.invid, "
 	       // + "ira.acadid, ira.depid, ira.qureid, " +
 	       // "ira.genitemid, ira.invid, "
-	        + "rs.fromromid AS romid, "
+	        + "rs.fromromid AS romid,vp.businessname, vi.invno as invoicenumber,"
 	       // + "ira.allotedqty,ira.shiftqty AS allocationshiftqty, "
 	        + "rs.shiftqty AS roomshiftqty, " +
 	        "rs.fromromid, rs.toromid, rs.datevalue AS shiftdate, " +
@@ -2094,6 +2090,8 @@ public class RoomAllocationDao extends BaseDAO {
 	        "LEFT JOIN quotationregister qr ON qr.qureid = rs.qureid " +
 	        "LEFT JOIN genericitem gi ON gi.genitemid = rs.genitemid " +
 	        "LEFT JOIN invoicedetails id ON id.invid = rs.invid " +
+	        "LEFT JOIN vendorprofile vp on vp.vdrid=id.vdrid "+
+	        "left join vdrinvinfos vi on vi.qureid=qr.qureid "+
 	        "LEFT JOIN room r ON r.romid = rs.fromromid " +
 	        "LEFT JOIN purposeofroom rp ON rp.rpid = r.rpid " +
 	        "LEFT JOIN block b ON b.bloid = r.bloid " +
@@ -2117,11 +2115,9 @@ public class RoomAllocationDao extends BaseDAO {
 	        StringBuilder sql,
 	        List<Object> parameters,
 	        RoomAllocationBean bb) {
-
 	    if (bb == null) {
 	        return;
 	    }
-
 	    if (bb.getAcadid() != null && !bb.getAcadid().isEmpty()) {
 	        sql.append(" AND ira.acadid = ?");
 	        parameters.add(bb.getAcadid());
@@ -2154,13 +2150,17 @@ public class RoomAllocationDao extends BaseDAO {
 	        sql.append(" AND ira.status = ?");
 	        parameters.add(bb.getStatus());
 	    }
+	    if (bb.getBlockid()!= null && !bb.getBlockid().isEmpty()) {
+	        sql.append(" AND b.bloid = ?");
+	        parameters.add(bb.getBlockid());
+	    }
+	    if (bb.getFloid() != null && !bb.getFloid().isEmpty()) {
+	        sql.append(" AND f.floid = ?");
+	        parameters.add(bb.getFloid());
+	    }
 	}
 	
-	private List<RoomAllocationBean> executeAllocationQuery(
-	        Connection con,
-	        String sql,
-	        List<Object> parameters,
-	        String rowType) {
+	private List<RoomAllocationBean> executeAllocationQuery(Connection con,String sql,List<Object> parameters,String rowType) {
 	    List<RoomAllocationBean> result = new ArrayList<>();
 	    try (PreparedStatement ps = con.prepareStatement(sql)) {
 	        for (int i = 0; i < parameters.size(); i++) {
@@ -2194,7 +2194,8 @@ public class RoomAllocationDao extends BaseDAO {
 	                item.setRoomnumber(rs.getString("roomnumber"));
 	                item.setRoompurpose(rs.getString("roompurpose"));
 	                item.setItemproperties(rs.getString("itemproperties"));
-
+	                item.setBusinessname(rs.getString("businessname"));
+	                item.setInvoiceno(rs.getString("invoicenumber"));
 	                String dateValue = rs.getString("datevalue");
 	                if (dateValue != null) {
 	                    item.setDatevalue(DateConverter.convertDateFormat(dateValue));
@@ -2240,6 +2241,15 @@ public class RoomAllocationDao extends BaseDAO {
 	    if (bb.getInvid() != null && !bb.getInvid().isEmpty()) {
 	        sql.append(" AND rs.invid = ?");
 	        parameters.add(bb.getInvid());
+	    }
+	    
+	    if (bb.getBlockid()!= null && !bb.getBlockid().isEmpty()) {
+	        sql.append(" AND b.bloid = ?");
+	        parameters.add(bb.getBlockid());
+	    }
+	    if (bb.getFloid() != null && !bb.getFloid().isEmpty()) {
+	        sql.append(" AND f.floid = ?");
+	        parameters.add(bb.getFloid());
 	    }
 	    /*if (bb.getRomid() != null && !bb.getRomid().isEmpty()) {
 	        sql.append(" AND rs.fromromid = ?");

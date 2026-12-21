@@ -51,18 +51,9 @@ public class MoveCanteenBillServlet extends HttpServlet {
             response.getWriter().write(gson.toJson(new Response(
                     false,0,e.getMessage())));
         } catch (Exception e) {
-
             e.getMessage();
-
             response.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
-
-            response.getWriter().write(
-                gson.toJson(new Response(
-                    false,
-                    0,
-                    "Unable to move bill."
-                ))
-            );
+            response.getWriter().write(gson.toJson(new Response(false,0,"Unable to move bill.")));
 
         } finally {
 

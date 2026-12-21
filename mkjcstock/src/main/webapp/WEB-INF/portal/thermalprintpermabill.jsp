@@ -50,116 +50,95 @@ body {
 	color: #000000;
 }
 .bill-container {
-	width: 80mm;
-	min-height: 100mm;
-	margin: 15px auto;
-	padding: 4mm;
-	background: #ffffff;
-	font-size: 12px;
-	color: #000000;
+    width: 80mm;
+    min-height: auto;
+    margin: 5px auto;
+    padding: 2mm 3mm;
+    background: #ffffff;
+    font-size: 11px;
+    color: #000000;
 }
+
 .institution-header {
-	text-align: center;
-	border-bottom: 1px dashed #000000;
-	padding-bottom: 8px;
+    text-align: center;
+    border-bottom: 1px dashed #000000;
+    padding-bottom: 3px;
 }
+
 .institution-name {
-	font-size: 23px;
-	font-weight: bold;
-	margin: 0;
-	letter-spacing: 1px;
+    font-size: 14px;
+    font-weight: bold;
+    margin: 0;
+    letter-spacing: 0.5px;
 }
-.institution-subtitle {
-	font-size: 15px;
-	font-weight: bold;
-	margin: 4px 0 0;
-}
-/* ===============================
-       BILL INFORMATION
-    =============================== */
+
 .bill-info {
-	margin-top: 8px;
-	padding-bottom: 6px;
-	border-bottom: 1px dashed #000000;
+    margin-top: 2px;
+    padding-bottom: 2px;
+    border-bottom: 1px dashed #000000;
 }
+
 .bill-info p {
-	margin: 4px 0;
-	font-size: 12px;
+    margin: 2px 0;
+    font-size: 10px;
 }
-/* ===============================
-       BILL TITLE
-    =============================== */
+
+.bill-info h3 {
+    font-size: 10px;
+    margin: 2px 0;
+}
+
 .bill-title {
-	text-align: center;
-	font-size: 13px;
-	font-weight: bold;
-	margin: 10px 0;
+    text-align: center;
+    font-size: 11px;
+    font-weight: bold;
+    margin: 5px 0;
 }
-/* ===============================
-       ITEM TABLE
-    =============================== */
+
 .bill-table {
-	width: 100%;
-	border-collapse: collapse;
-	table-layout: fixed;
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
 }
+
 .bill-table th {
-	border-top: 1px dashed #000000;
-	border-bottom: 1px dashed #000000;
-	padding: 6px 2px;
-	font-size: 10px;
+    border-top: 1px dashed #000000;
+    border-bottom: 1px dashed #000000;
+    padding: 3px 2px;
+    font-size: 10px;
 }
+
 .bill-table td {
-	padding: 6px 2px;
-	font-size: 11px;
-	vertical-align: top;
-	overflow-wrap: anywhere;
-}
-.sl-column {
-	width: 10%;
-}
-.item-column {
-	width: 40%;
+    padding: 3px 2px;
+    font-size: 11px;
+    vertical-align: top;
+    overflow-wrap: anywhere;
 }
 
-.qty-column {
-	width: 17%;
-}
-
-.amount-column {
-	width: 33%;
-}
-
-.text-center {
-	text-align: center;
-}
-
-.text-right {
-	text-align: right;
-}
 .amount-section {
-	width: 100%;
-	border-collapse: collapse;
-	margin-top: 8px;
-	border-top: 1px dashed #000000;
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 4px;
+    border-top: 1px dashed #000000;
 }
 
 .amount-section td {
-	padding: 6px 2px;
-	font-size: 12px;
+    padding: 3px 2px;
+    font-size: 10px;
 }
 
 .total-row {
-	font-size: 14px;
-	font-weight: bold;
-	border-top: 1px dashed #000000;
-	border-bottom: 1px dashed #000000;
+    font-size: 12px;
+    font-weight: bold;
+    border-top: 1px dashed #000000;
+    border-bottom: 1px dashed #000000;
 }
 
 .total-row td {
-	font-size: 14px;
-	padding: 9px 2px;
+    font-size: 12px;
+    padding: 4px 2px;
 }
+
 .thank-you {
 	text-align: center;
 	margin-top: 15px;
@@ -219,6 +198,11 @@ body {
 /* ===============================
        PRINT MEDIA
     =============================== */
+@page {
+    size: 80mm auto;
+    margin: 0;
+}
+
 @media print {
 
     html, body {
@@ -231,13 +215,20 @@ body {
     .bill-container {
         width: 80mm !important;
         min-height: 0 !important;
+        height: auto !important;
         margin: 0 !important;
-        padding: 3mm 4mm !important;
+        padding: 2mm 3mm !important;
     }
 
     .no-print {
         display: none !important;
     }
+
+    .bill-table tr {
+        page-break-inside: avoid;
+    }
+
+
 
 }
 </style>
@@ -251,11 +242,11 @@ body {
 			<h2 class="institution-name">MKJC CAMPUS CAFE</h2>
 			</div>
 		<div class="bill-info">
-			<p>
+			<p><h3>
 				<strong>Bill Number:</strong>
 				<%=bill.getBillno()%>
 				<strong>Bill Date:</strong>
-				<%=bill.getDatevalue()%>
+				<%=bill.getDatevalue()%></h3>
 			</p>
 		</div>
 		<!-- BILL TITLE -->

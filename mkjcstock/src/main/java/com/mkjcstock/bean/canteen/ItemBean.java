@@ -20,6 +20,7 @@ public class ItemBean {
 	private String username;
 	private String saleprice;
 	private String totalsaleprice;
+	private String totalpurprice;
 	private String totgstpurchaseprice;
 	private String totgstunitprice;
 	private String billentryid;
@@ -40,7 +41,18 @@ public class ItemBean {
 	private String totalbills;
 	private String filepath;
 	private String photo;
-	
+	private String blockid;
+	private String floorid;
+	private String roomid;
+	private String amtdifference;
+	private String result;
+		
+	public String getTotalpurprice() {
+		return totalpurprice;
+	}
+	public void setTotalpurprice(String totalpurprice) {
+		this.totalpurprice = totalpurprice;
+	}
 	public String getCinid() {
 		return cinid;
 	}
@@ -275,4 +287,35 @@ public class ItemBean {
 	public void setPhoto(String photo) {
 		this.photo = photo;
 	}
+	public String getBlockid() {
+		return blockid;
+	}
+	public void setBlockid(String blockid) {
+		this.blockid = blockid;
+	}
+	public String getFloorid() {
+		return floorid;
+	}
+	public void setFloorid(String floorid) {
+		this.floorid = floorid;
+	}
+	public String getRoomid() {
+		return roomid;
+	}
+	public void setRoomid(String roomid) {
+		this.roomid = roomid;
+	}
+	public String getAmtdifference() {
+		return amtdifference;
+	}
+	public void setAmtdifference(String amtdifference) {
+		this.amtdifference = amtdifference;
+	}
+	public String getResult() {
+		return result;
+	}
+	public void setResult(String result) {
+		this.result = result;
+	}
+	
 }

@@ -18,9 +18,7 @@ import com.mkjcstock.dao.connection.basedao.BaseDAO;
 import com.mkjcstock.exception.DatabaseConnectionException;
 
 public class CanteenDao extends BaseDAO {
-
 	private static final Logger log = LogManager.getLogger(CanteenDao.class);
-
 	public List<ItemBean> getCanteenItemTypes(Connection con) throws SQLException {
 		PreparedStatement ps = null;
 		ResultSet rs = null;
@@ -47,7 +45,6 @@ public class CanteenDao extends BaseDAO {
 		}
 		return list;
 	}
-
 	public ItemBean getCanteenItemTypeDetls(Connection con, ItemBean bb) {
 		ItemBean bean = null;
 		String sql = "select itemid from canteenitemtype where itemname = ?";
@@ -649,7 +646,7 @@ public class CanteenDao extends BaseDAO {
 
 	public ItemBean createInvoiceBillingDetails(Connection con, ItemBean bean) throws SQLException {
 		String sql = "insert into canteentempbillentry(datevalue,itemid,totqty,"
-				+ "totalprice,status,createdat,username,cinid) values (?,?,?,?,?,now(),?,?)";
+				+ "totalprice,status,createdat,username,cinid,invoiceno) values (?,?,?,?,?,now(),?,?,?)";
 		try (PreparedStatement ps = con.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
 			log.info("Insert Canteen Item Type started");
 			ps.setString(1, bean.getDatevalue());
@@ -659,6 +656,7 @@ public class CanteenDao extends BaseDAO {
 			ps.setString(5, bean.getStatus());
 			ps.setString(6, bean.getUsername());
 			ps.setString(7, bean.getCinid());
+			ps.setString(8, bean.getInvoiceno());
 			int rows = ps.executeUpdate();
 			if (rows <= 0) {
 				return null;
@@ -818,8 +816,8 @@ public class CanteenDao extends BaseDAO {
 		// =====================================================
 
 		String insertQuery = "INSERT INTO canteenpermabillentry " + "(billno, cinid, datevalue, itemid, totqty, "
-				+ "totalprice, status, username, createdat) " + "SELECT ?, cinid, datevalue, itemid, totqty, "
-				+ "totalprice, status, username, createdat " + "FROM canteentempbillentry " + "WHERE username = ?";
+				+ "totalprice, status, username, createdat,invoiceno) " + "SELECT ?, cinid, datevalue, itemid, totqty, "
+				+ "totalprice, status, username, createdat,invoiceno " + "FROM canteentempbillentry " + "WHERE username = ?";
 		int inserted;
 		try (PreparedStatement ps = con.prepareStatement(insertQuery)) {
 			ps.setInt(1, billno);
@@ -2213,67 +2211,58 @@ public class CanteenDao extends BaseDAO {
 	}
 
 	public List<ItemBean> getTodayOpendClosed(Connection con, ItemBean bb) {
-		PreparedStatement ps = null;
-		ResultSet rs = null;
-		List<ItemBean> list = new ArrayList<>();
-		StringBuilder sqlBuilder = new StringBuilder(
-				"select co.copclid,co.datevalue,v.businessname,co.invoiceno,i.itemname,co.itemid,"
-						+ "co.totqty,co.unit,co.remitem,co.status,co.saleprice from cantopendcloseentry as co "
-						+ "inner join canteeninvoiceentry as ci on ci.cinid=co.cinid "
-						+ "inner join canteenitemtype as i on i.itemid=co.itemid "
-						+ "inner join vendorprofile as v on v.vdrid=ci.vdrid where co.datevalue=now() and ");
-		List<String> conditions = new ArrayList<>();
-		List<Object> parameters = new ArrayList<>();
-		if (bb != null) {
-			if (bb.getDatevalue() != null && !bb.getDatevalue().trim().isEmpty()) {
-				conditions.add("DATE(co.datevalue) = CURDATE()");
-			}
-			if (bb.getStatus() != null && !bb.getStatus().trim().isEmpty()) {
-				conditions.add("co.status = ?");
-				parameters.add(bb.getStatus());
-			}
-		}
-		if (!conditions.isEmpty()) {
-			//sqlBuilder.append(" WHERE ");
-			sqlBuilder.append(String.join(" AND ", conditions));
-		}
-		try {
-			ps = con.prepareStatement(sqlBuilder.toString());
-			for (int i = 0; i < parameters.size(); i++) {
-				ps.setObject(i + 1, parameters.get(i));
-			}
-			rs = ps.executeQuery();
-			while (rs.next()) {
-				ItemBean bean = new ItemBean();
-				bean.setDatevalue(rs.getString("co.datevalue"));
-				bean.setItemname(rs.getString("i.itemname"));
-				bean.setItemid(rs.getString("co.itemid"));
-				bean.setVendorname(rs.getString("v.businessname"));
-				bean.setInvoiceno(rs.getString("co.invoiceno"));
-				bean.setTotqty(rs.getString("co.totqty"));
-				bean.setUnittype(rs.getString("co.unit"));
-				bean.setRemitem(rs.getString("co.remitem"));
-				bean.setStatus(rs.getString("co.status"));
-				bean.setCopclid(rs.getString("co.copclid"));
-				bean.setSaleprice(rs.getString("co.saleprice"));
-				list.add(bean);
-			}
-		} catch (SQLException e) {
-			log.error("Error retrieving Canteen Invoice Item details", e);
-		} finally {
-			close(rs);
-			close(ps);
-		}
-		return list;
+	    PreparedStatement ps = null;
+	    ResultSet rs = null;
+	    List<ItemBean> list = new ArrayList<>();
+	    StringBuilder sqlBuilder = new StringBuilder(
+	        "SELECT co.copclid, co.datevalue, v.businessname, " +
+	        "co.invoiceno, i.itemname, co.itemid, co.totqty, " +
+	        "co.unit, co.remitem, co.status, co.saleprice " +
+	        "FROM cantopendcloseentry co " +
+	        "INNER JOIN canteeninvoiceentry ci ON ci.cinid = co.cinid " +
+	        "INNER JOIN canteenitemtype i ON i.itemid = co.itemid " +
+	        "INNER JOIN vendorprofile v ON v.vdrid = ci.vdrid " +
+	        "WHERE DATE(co.datevalue) = CURDATE() ");
+	    List<Object> parameters = new ArrayList<>();
+	    if (bb != null && bb.getStatus() != null
+	            && !bb.getStatus().trim().isEmpty()) {
+	        sqlBuilder.append(" AND co.status = ?");
+	        parameters.add(bb.getStatus().trim());
+	    }
+	    try {
+	        ps = con.prepareStatement(sqlBuilder.toString());
+	        for (int i = 0; i < parameters.size(); i++) {
+	            ps.setObject(i + 1, parameters.get(i));
+	        }
+	        rs = ps.executeQuery();
+	        while (rs.next()) {
+	            ItemBean bean = new ItemBean();
+	            bean.setDatevalue(rs.getString("datevalue"));
+	            bean.setItemname(rs.getString("itemname"));
+	            bean.setItemid(rs.getString("itemid"));
+	            bean.setVendorname(rs.getString("businessname"));
+	            bean.setInvoiceno(rs.getString("invoiceno"));
+	            bean.setTotqty(rs.getString("totqty"));
+	            bean.setUnittype(rs.getString("unit"));
+	            bean.setRemitem(rs.getString("remitem"));
+	            bean.setStatus(rs.getString("status"));
+	            bean.setCopclid(rs.getString("copclid"));
+	            bean.setSaleprice(rs.getString("saleprice"));
+	            list.add(bean);
+	        }
+	    } catch (SQLException e) {
+	        log.error("Error retrieving Canteen Open Close details", e);
+	    } finally {
+	        close(rs);
+	        close(ps);
+	    }
+	    return list;
 	}
 
 	public List<ItemBean> getTodayVendorWiseSummary(Connection con, ItemBean bb) {
-
 		PreparedStatement ps = null;
 		ResultSet rs = null;
-
 		List<ItemBean> list = new ArrayList<>();
-
 		StringBuilder sqlBuilder = new StringBuilder(
 				"select v.vdrid, v.businessname, sum(ci.totgstprice) AS totaltgstprice, "
 						+ "count(distinct ci.invoiceno) as totalbills from canteeninvoiceentry ci "
@@ -2285,52 +2274,37 @@ public class CanteenDao extends BaseDAO {
 				conditions.add("DATE(ci.datevalue) = ?");
 				parameters.add(bb.getDatevalue());
 			}
-
 			if (bb.getStatus() != null && !bb.getStatus().trim().isEmpty()) {
 				conditions.add("ci.status = ?");
 				parameters.add(bb.getStatus());
 			}
 		}
-
 		if (!conditions.isEmpty()) {
 			sqlBuilder.append(" WHERE ");
 			sqlBuilder.append(String.join(" AND ", conditions));
 		}
 		sqlBuilder.append(" GROUP BY v.vdrid, v.businessname ");
 		sqlBuilder.append(" ORDER BY v.businessname");
-
 		try {
-
 			ps = con.prepareStatement(sqlBuilder.toString());
-
 			for (int i = 0; i < parameters.size(); i++) {
 				ps.setObject(i + 1, parameters.get(i));
 			}
-
 			rs = ps.executeQuery();
-
 			while (rs.next()) {
-
 				ItemBean bean = new ItemBean();
-
 				bean.setVendorname(rs.getString("businessname"));
 				bean.setVdrid(rs.getString("vdrid"));
 				bean.setTotalamount(rs.getString("totaltgstprice"));
 				bean.setTotalbills(rs.getString("totalbills"));
-
 				list.add(bean);
 			}
-
 		} catch (SQLException e) {
-
 			log.error("Error retrieving vendor-wise GST summary", e);
-
 		} finally {
-
 			close(rs);
 			close(ps);
 		}
-
 		return list;
 	}
 
@@ -2393,4 +2367,96 @@ public class CanteenDao extends BaseDAO {
 		return updateSuccessfulm;
 	}
 
+	public List<ItemBean> getInvPrftdLossDetails(Connection con, ItemBean bb) {
+		PreparedStatement ps = null;
+		ResultSet rs = null;
+		List<ItemBean> list = new ArrayList<>();
+		StringBuilder sqlBuilder = new StringBuilder("SELECT c.datevalue, c.vdrid, c.invoiceno, v.businessname, " +
+		    "SUM(p.totqty) AS soldqty, SUM(p.totalprice) AS totalsales, SUM(p.totqty * c.unitgstprice) AS totalpurchase, " +
+		    "SUM(p.totalprice) - SUM(p.totqty * c.unitgstprice) AS profitloss, " +
+		    "CASE WHEN SUM(p.totalprice) > SUM(p.totqty * c.unitgstprice) THEN 'PROFIT' " +
+		    "WHEN SUM(p.totalprice) < SUM(p.totqty * c.unitgstprice) THEN 'LOSS' " +
+		    "ELSE 'NO PROFIT NO LOSS' END AS result FROM canteeninvoiceentry c " +
+		    "INNER JOIN canteenpermabillentry p " +
+		    "ON c.cinid = p.cinid AND c.itemid = p.itemid " +
+		    "INNER JOIN vendorprofile v ON v.vdrid = c.vdrid ");
+		List<String> conditions = new ArrayList<>();
+		List<Object> parameters = new ArrayList<>();
+		if (bb != null) {
+		    if (bb.getDatevalue() != null && !bb.getDatevalue().trim().isEmpty()) {
+		        conditions.add("c.datevalue = ?");
+		        parameters.add(bb.getDatevalue());
+		    }
+		    if (bb.getCinid() != null && !bb.getCinid().trim().isEmpty()) {
+		        conditions.add("c.cinid = ?");
+		        parameters.add(bb.getCinid());
+		    }
+		    if (bb.getItemid() != null && !bb.getItemid().trim().isEmpty()) {
+		        conditions.add("c.itemid = ?");
+		        parameters.add(bb.getItemid());
+		    }
+		    if (bb.getInvoiceno() != null && !bb.getInvoiceno().trim().isEmpty()) {
+		        conditions.add("c.invoiceno = ?");
+		        parameters.add(bb.getInvoiceno());
+		    }
+
+		    if (bb.getVdrid() != null && !bb.getVdrid().trim().isEmpty()) {
+		        conditions.add("c.vdrid = ?");
+		        parameters.add(bb.getVdrid());
+		    }
+		}
+
+		if (!conditions.isEmpty()) {
+		    sqlBuilder.append(" WHERE ");
+		    sqlBuilder.append(String.join(" AND ", conditions));
+		}
+
+		sqlBuilder.append(
+		    " GROUP BY c.datevalue, c.vdrid, c.invoiceno, v.businessname " +
+		    " ORDER BY c.datevalue, c.invoiceno"
+		);
+
+		try {
+
+		    ps = con.prepareStatement(sqlBuilder.toString());
+
+		    for (int i = 0; i < parameters.size(); i++) {
+		        ps.setObject(i + 1, parameters.get(i));
+		    }
+
+		    rs = ps.executeQuery();
+
+		    while (rs.next()) {
+
+		        ItemBean bean = new ItemBean();
+
+		        bean.setDatevalue(rs.getString("datevalue"));
+		        bean.setInvoiceno(rs.getString("invoiceno"));
+		        bean.setVendorname(rs.getString("businessname"));
+
+		        bean.setTotsaleqty(rs.getString("soldqty"));
+		        bean.setTotalsaleprice(rs.getString("totalsales"));
+		        bean.setTotalpurprice(rs.getString("totalpurchase"));
+
+		        bean.setAmtdifference(rs.getString("profitloss"));
+		        bean.setResult(rs.getString("result"));
+
+		        list.add(bean);
+		    }
+
+		} catch (SQLException e) {
+
+		    log.error("Error retrieving Canteen Invoice Profit/Loss details", e);
+
+		} finally {
+
+		    close(rs);
+		    close(ps);
+		}
+
+		return list;
+
+
+		}
+	
 }

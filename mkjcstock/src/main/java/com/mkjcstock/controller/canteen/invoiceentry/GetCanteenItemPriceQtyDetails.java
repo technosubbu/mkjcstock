@@ -12,7 +12,6 @@ import org.apache.logging.log4j.Logger;
 import com.google.gson.Gson;
 import com.mkjcstock.bean.canteen.ItemBean;
 import com.mkjcstock.service.canteen.CanteenItemTypeService;
-
 @WebServlet("/GetCanteenItemPriceQtyDetails")
 public class GetCanteenItemPriceQtyDetails extends HttpServlet {
 	private static final long serialVersionUID = 1L;
@@ -31,9 +30,7 @@ public class GetCanteenItemPriceQtyDetails extends HttpServlet {
         String typedqty=request.getParameter("newgetvalue");
         String getcinid=request.getParameter("gcinid");
         String getitemid=request.getParameter("gitemid");
-        System.out.println("typed quantity is: "+typedqty+" getcinid- "+getcinid+" getitemid: "+getitemid);
-        
-		ItemBean bbean=new ItemBean();
+        ItemBean bbean=new ItemBean();
 		bbean.setItemquantity(typedqty);
 		bbean.setCinid(getcinid);
 		bbean.setItemid(getitemid);
@@ -51,10 +48,9 @@ public class GetCanteenItemPriceQtyDetails extends HttpServlet {
 			} catch (IOException e1) {
 		log.error(e1.getMessage());
 			}
-     }
- }
-    
-	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+        }
+	}
+    protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		doHead(request, response);
 	}
 }

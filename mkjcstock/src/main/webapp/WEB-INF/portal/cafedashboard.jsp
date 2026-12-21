@@ -219,9 +219,11 @@ if (getdelmessage !=null) {
          </div>
           
 	</div>
-
-<div class="row">
-<div class="col-12">
+	</div>
+	</div>
+	
+  <div class="row">
+	<div class="col-12">
     <div class="card">
         <div class="card-header bg-primary">
             <h3 class="card-title"><B>Item Opened for Invoice</B></h3>
@@ -230,7 +232,7 @@ if (getdelmessage !=null) {
             <table class="table table-bordered table-hover text-center" id="itemopened">
                 <thead>
                     <tr>
-                        <th>S.No</th>
+                        <th>Sl. No.</th>
                         <th>Date Value</th>
                         <th>Invoice No.</th>
                         <th>Vendor Name</th>
@@ -241,7 +243,7 @@ if (getdelmessage !=null) {
                         <th>Status</th>
                     </tr>
                 </thead>
-                <tbody id="tbodyidinstant">
+                <tbody id="tbodyidinstant1">
 				<%!int x1 = 1;%>
 				<%int count1 = 0;%>
 				<%CanteenItemTypeService serviceDetails = new CanteenItemTypeService();
@@ -250,7 +252,7 @@ if (getdelmessage !=null) {
 							List<ItemBean> l1 = serviceDetails.getTodayOpendClosed(beanValue);
 							Iterator<ItemBean> itr1 = l1.iterator();
 							while (itr1.hasNext()) {
-								ItemBean sbean1 = itr1.next();%>
+							ItemBean sbean1 = itr1.next();%>
 							<tr>
 								<td><%=x1%>.<%x1++;%></td>
 								<td><%=sbean1.getDatevalue()%></td>
@@ -266,7 +268,7 @@ if (getdelmessage !=null) {
 							count1++;
 							}
 							%>
-							<%		if (count1 == 0) {		%>
+							<%	if (count1 == 0) {		%>
 							<tr class="empty">
 								<td colspan="9" class="text-center">No Records Found</td>
 							</tr>
@@ -300,7 +302,7 @@ if (getdelmessage !=null) {
                         <th>Status</th>
                     </tr>
                 </thead>
-                <tbody id="tbodyidinstant">
+                <tbody>
 				<%!int x2 = 1;%>
 				<%int count2 = 0;%>
 				<%CanteenItemTypeService serviceDetailsc = new CanteenItemTypeService();
@@ -347,7 +349,7 @@ if (getdelmessage !=null) {
             <h3 class="card-title"><B>Vendor Wise Total Purchases</B></h3>
         </div>
         <div class="card-body p-0">
-            <table class="table table-bordered table-hover text-center" id="itemopenedcl">
+            <table class="table table-bordered table-hover text-center" id="vendorpurchases">
                 <thead>
                     <tr>
                         <th>S.No</th>
@@ -385,8 +387,7 @@ if (getdelmessage !=null) {
 </div>
 </div>
 
-</div>
-</div>
+
           
 <%} 
     else
@@ -411,7 +412,7 @@ if (getdelmessage !=null) {
 <script src="<%= request.getContextPath() %>/assets/js/client.js" type="text/javascript"></script>
 <script>
 $(function () {
-    $("#itemopened,#itemopenedcl").DataTable({
+    $("#itemopened,#vendorpurchases,#itemopenedcl").DataTable({
         responsive: true,
         autoWidth: false,
         paging: true,

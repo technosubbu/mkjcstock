@@ -151,6 +151,8 @@ private String toroompurpose;
 private String rsfsrnoid;
 private String sitrsid;
 private String sitrsrid;
+private String vendorname;
+private String blockid;
 
 public String getQuotationdate() {
 	return quotationdate;
@@ -1053,5 +1055,16 @@ public String getSitrsrid() {
 public void setSitrsrid(String sitrsrid) {
 	this.sitrsrid = sitrsrid;
 }
-
+public String getVendorname() {
+	return vendorname;
+}
+public void setVendorname(String vendorname) {
+	this.vendorname = vendorname;
+}
+public String getBlockid() {
+	return blockid;
+}
+public void setBlockid(String blockid) {
+	this.blockid = blockid;
+}
 }

@@ -33,6 +33,7 @@ public class AddCanteenInvoice extends HttpServlet {
 			String remitemvalue=request.getParameter("remitemvalue");
 			String cinid=request.getParameter("getcinid");
 			String status="active";
+			String ginvoiceno=request.getParameter("ginvoiceno");
 			if (datevalue == null || datevalue.trim().isEmpty()) {
 				request.getSession().setAttribute("errorMessage", "Date value is missing...");
 				dispatcher.forward(request, response);
@@ -63,6 +64,12 @@ public class AddCanteenInvoice extends HttpServlet {
 				dispatcher.forward(request, response);
 				return;
 			}
+			if(ginvoiceno== null || ginvoiceno.trim().isEmpty())
+			{
+				request.getSession().setAttribute("errorMessage", "Invoice No. not received or Refresh and try again");
+				dispatcher.forward(request, response);
+				return;
+			}
 			ItemBean bean = new ItemBean();
 			bean.setDatevalue(datevalue);
 			bean.setItemid(itemid);
@@ -72,6 +79,7 @@ public class AddCanteenInvoice extends HttpServlet {
 			bean.setStatus(status);
 			bean.setUsername(username);
 			bean.setCinid(cinid);
+			bean.setInvoiceno(ginvoiceno);
 			CanteenItemTypeService service = new CanteenItemTypeService();
 			ItemBean result = service.createInvoiceBillingDetails(bean);
 			if (result == null) {

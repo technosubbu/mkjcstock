@@ -20167,33 +20167,23 @@ function delspaceorarea(qupre) {
 }
 
 function addfloormapdetails() {
-
 	let academicYear = $.trim($('#pracayr').val());
 	let blockId = $.trim($('#blockname').val());
 	let floorId = $.trim($('#floorname').val());
-
 	let elementType = $.trim($('#elementtype').val());
 	let elementName = $.trim($('#elementname').val());
 	let shapeType = $.trim($('#shapetype').val());
-
 	let posX = $.trim($('#posx').val());
 	let posY = $.trim($('#posy').val());
 	let width = $.trim($('#width').val());
 	let height = $.trim($('#height').val());
-
 	let rotation = $.trim($('#rotation').val());
 	let zIndex = $.trim($('#zindex').val());
-
 	let fillColor = $.trim($('#fillcolor').val());
 	let strokeColor = $.trim($('#strokecolor').val());
-
 	let labelX = $.trim($('#labelx').val());
 	let labelY = $.trim($('#labely').val());
-
 	let points = $.trim($('#points').val());
-
-
-
 	// -----------------------------------------
 	// Remove previous validation borders
 	// -----------------------------------------
@@ -20204,196 +20194,119 @@ function addfloormapdetails() {
 		'#rotation, #zindex, #fillcolor, #strokecolor, ' +
 		'#labelx, #labely, #points'
 	).removeClass('green-border');
-
-
 	// -----------------------------------------
 	// Academic Year Validation
 	// -----------------------------------------
 	if (!academicYear || academicYear === '0') {
-
 		$('#pracayr').addClass('green-border');
-
 		alert("Select Academic Year");
 		$('#pracayr').focus();
-
 		return false;
 	}
-
-
 	// -----------------------------------------
 	// Block Validation
 	// -----------------------------------------
 	if (!blockId || blockId === '0') {
-
 		$('#blockname').addClass('green-border');
-
 		alert("Select Block");
 		$('#blockname').focus();
-
 		return false;
 	}
-
-
 	// -----------------------------------------
 	// Floor Validation
 	// -----------------------------------------
 	if (!floorId || floorId === '0') {
-
 		$('#floorname').addClass('green-border');
-
 		alert("Select Floor");
 		$('#floorname').focus();
-
 		return false;
 	}
-
-
 	// -----------------------------------------
 	// Element Type Validation
 	// -----------------------------------------
 	if (!elementType || elementType === '0') {
-
 		$('#elementtype').addClass('green-border');
-
 		alert("Select Space or Area");
 		$('#elementtype').focus();
-
 		return false;
 	}
-
-
 	// -----------------------------------------
 	// Element Name Validation
 	// -----------------------------------------
 	if (!elementName || elementName === '0') {
-
 		$('#elementname').addClass('green-border');
-
 		alert("Enter Element Name");
 		$('#elementname').focus();
-
 		return false;
 	}
-
-
 	// -----------------------------------------
 	// Shape Type Validation
 	// -----------------------------------------
 	if (!shapeType || shapeType === '0') {
-
 		$('#shapetype').addClass('green-border');
-
 		alert("Select Shape Type");
 		$('#shapetype').focus();
-
 		return false;
 	}
-
-
 	// -----------------------------------------
 	// Numeric Validation
 	// -----------------------------------------
 	if (posX === '' || isNaN(posX)) {
-
 		$('#posx').addClass('green-border');
-
 		alert("Enter valid Position X");
 		$('#posx').focus();
-
 		return false;
 	}
-
-
 	if (posY === '' || isNaN(posY)) {
-
 		$('#posy').addClass('green-border');
-
 		alert("Enter valid Position Y");
 		$('#posy').focus();
-
 		return false;
 	}
-
-
 	if (width === '' || isNaN(width)) {
-
 		$('#width').addClass('green-border');
-
 		alert("Enter valid Width");
 		$('#width').focus();
-
 		return false;
 	}
-
-
 	if (height === '' || isNaN(height)) {
-
 		$('#height').addClass('green-border');
-
 		alert("Enter valid Height");
 		$('#height').focus();
-
 		return false;
 	}
-
-
 	if (rotation === '' || isNaN(rotation)) {
-
 		$('#rotation').addClass('green-border');
-
 		alert("Enter valid Rotation");
 		$('#rotation').focus();
-
 		return false;
 	}
-
-
 	if (zIndex === '' || isNaN(zIndex)) {
-
 		$('#zindex').addClass('green-border');
-
 		alert("Enter valid Z-Index");
 		$('#zindex').focus();
-
 		return false;
 	}
-
-
 	if (labelX === '' || isNaN(labelX)) {
-
 		$('#labelx').addClass('green-border');
-
 		alert("Enter valid Label X Coordinate");
 		$('#labelx').focus();
-
 		return false;
 	}
-
-
 	if (labelY === '' || isNaN(labelY)) {
-
 		$('#labely').addClass('green-border');
-
 		alert("Enter valid Label Y Coordinate");
 		$('#labely').focus();
-
 		return false;
 	}
-
-
 	// -----------------------------------------
 	// Polygon / Custom validation
 	// -----------------------------------------
-	if (
-		(shapeType === 'polygon' || shapeType === 'custom') &&
-		!points
-	) {
-
+	if ((shapeType === 'polygon' || shapeType === 'custom') &&
+		!points) {
 		$('#points').addClass('green-border');
-
 		alert("Enter Shape Points for Polygon / Custom Shape");
 		$('#points').focus();
-
 		return false;
 	}
 
@@ -20428,9 +20341,6 @@ function addfloormapdetails() {
 
 		points: points
 	};
-
-
-	console.log("Floor Map Request:", requestData);
 	// -----------------------------------------
 	// AJAX
 	// -----------------------------------------
@@ -20440,17 +20350,13 @@ function addfloormapdetails() {
 		contentType: "application/json; charset=UTF-8",
 		dataType: "text",
 		data: JSON.stringify(requestData),
-		// -------------------------------------
-		// SUCCESS
-		// -------------------------------------
 		success: function(response) {
 			response = $.trim(response);
 			console.log("Server Response:", response);
 			// ---------------------------------
 			// SUCCESS
 			// ---------------------------------
-			if (
-				response &&
+			if (response &&
 				response !== "FAILED" &&
 				response !== "SYSTEM_ERROR" &&
 				response !== "VALIDATION_ERROR" &&
@@ -20461,8 +20367,7 @@ function addfloormapdetails() {
 				response !== "INVALID_ELEMENT_TYPE" &&
 				response !== "INVALID_ELEMENT_NAME" &&
 				response !== "INVALID_SHAPE_TYPE" &&
-				response !== "INVALID_POINTS"
-			) {
+				response !== "INVALID_POINTS") {
 				$(document).Toasts('create', {
 					class: 'bg-success',
 					title: 'Operation Successful',
@@ -20470,32 +20375,19 @@ function addfloormapdetails() {
 					delay: 4000,
 					body: 'Floor element added successfully.'
 				});
-				// Optional:
-				// clear form after successful insert
 				clearFloorMapForm();
-				// Optional:
-				// reload table
-				// loadFloorMapDetails();
 			}
 			// ---------------------------------
 			// Academic Year
 			// ---------------------------------
 			else if (response === "INVALID_ACADEMIC_YEAR") {
-
 				$('#pracayr').addClass('green-border');
-
 				$(document).Toasts('create', {
-
 					class: 'bg-warning',
-
 					title: 'Invalid Academic Year',
-
 					autohide: true,
-
 					delay: 4000,
-
 					body: 'Please select a valid Academic Year.'
-
 				});
 			}
 
@@ -20805,25 +20697,18 @@ $(document).ready(function() {
 					window.appCtx ||
 					"") +
 				"/portal/JSPFileHandler";
-
 			$.ajax({
-
 				url: url,
 				type: "GET",
-
 				data: {
 					page: "viewmapdetails"
 				},
-
 				dataType: "html",
 				cache: false,
-
 				beforeSend: function() {
-
 					$(".content-wrapper")
 						.addClass("mkjc-page-loading");
 				},
-
 				success: function(result) {
 
 					$(".content-wrapper").html(result);
@@ -26472,7 +26357,7 @@ function loadspecroomsrlnodetails(blockid, floorid, roomid, status) {
 				(obj.roomnumber || '') + ' (' + (obj.roompurpose || '') + ')' +
 				'</span>',
 				obj.genericitemname || '',
-				obj.itemproperties+" --("+obj.serialno+")" || '',
+				obj.itemproperties + " --(" + obj.serialno + ")" || '',
 				obj.itemcode || 'Not Assigned',
 				(obj.allotedqty || 'Not Applicable') + ' (' + (obj.unit || '') + ')',
 				(obj.shiftqty || 'Not Shifted') + ' (' + (obj.unit || '') + ')',
@@ -26496,7 +26381,7 @@ function loadspecroomsrlnodetails(blockid, floorid, roomid, status) {
 
 function shiftspecsrlnoitmtoroom(value) {
 	let roomid = $('#roomnumber').val();
-	console.log("agenitmspsrlid "+value);
+	console.log("agenitmspsrlid " + value);
 	var depid = value;
 	$.ajax({
 		url: "portal/UpdateAcademicFileHandler",
@@ -26767,9 +26652,7 @@ function chkventotalcanteen() {
 	const stockValue = parseFloat($('#stockvalue').val());
 	const priceValue = parseFloat($('#nratevalue').val());
 	const gstPercent = parseFloat($('#ngstrate').val()) || 0;
-	if (!Number.isFinite(stockValue) ||
-		!Number.isFinite(priceValue) ||
-		stockValue <= 0) {
+	if (!Number.isFinite(stockValue) || !Number.isFinite(priceValue) ||	stockValue <= 0) {
 		$('#ntotamt').val('');
 		return false;
 	}
@@ -26782,24 +26665,46 @@ function chkventotalcanteen() {
 	const totalWithGst = subtotal + gstAmount;
 	const unitPrice = totalWithGst / stockValue;
 	const roundedUnitPrice = Math.ceil(unitPrice);
-	$('#ntotamt').val(
-		totalWithGst.toFixed(2) + '(' + roundedUnitPrice + ')'
-	);
+	let finalvalue = totalWithGst.toFixed(2) + '(' + roundedUnitPrice + ')';
+	console.log("Total Amount:", totalWithGst);
+	console.log("Rounded Unit Price:", roundedUnitPrice);
+	console.log("Final Value:", finalvalue);
+	$('#ntotamt').val(finalvalue);
+	console.log("Input Value:", $('#ntotamt').val());
 }
 
-function chkventotvalue(salePrice) {
-	const stockValue = parseFloat($('#stockvalue').val());
-	if (!Number.isFinite(stockValue) || stockValue <= 0 ||
-		salePrice === '' || !Number.isFinite(parseFloat(salePrice))) {
-		return false;
-	}
-	const priceValue = parseFloat(salePrice);
-	const unit = $('input[name="qtyUnit"]:checked').val();
-	let totalSalePrice = stockValue * priceValue;
-	if (unit === 'gms') {
-		totalSalePrice = (stockValue / 1000) * priceValue;
-	}
-	$('#ntotsalevalue').val(totalSalePrice.toFixed(2));
+
+function chkventotvalue(salePrice) 
+{ 
+	let salePriceTimer1;
+	const stockValue = parseFloat($('#stockvalue').val()); 
+	let totpurvalue = $('#ntotamt').val();
+	let unitPrice = parseFloat(totpurvalue.match(/\((.*?)\)/)[1]);
+	const nsalevalue = parseFloat($('#nsalevalue').val());
+if (!Number.isFinite(stockValue) || stockValue <= 0 ||
+    !Number.isFinite(unitPrice) ||  salePrice === '' || !Number.isFinite(parseFloat(salePrice))) {
+    return false;
+}
+if (!Number.isFinite(nsalevalue) || nsalevalue < unitPrice) {
+    clearTimeout(salePriceTimer1);
+    salePriceTimer1 = setTimeout(function () {
+        const currentSalePrice = parseFloat($('#nsalevalue').val());
+        if (!Number.isFinite(currentSalePrice) || currentSalePrice < unitPrice) {
+            alert('Sale Price must be greater than or equal to Purchase Unit Price (' + unitPrice + ').');
+            $('#nsalevalue').val('').focus();
+        }
+    }, 10000);
+    return false;
+}
+clearTimeout(salePriceTimer1);
+const priceValue = parseFloat(salePrice);
+const unit = $('input[name="qtyUnit"]:checked').val();
+let totalSalePrice = stockValue * priceValue;
+if (unit === 'gms') {
+    totalSalePrice = (stockValue / 1000) * priceValue;
+}
+$('#ntotsalevalue').val(totalSalePrice.toFixed(2));
+return true;
 }
 
 function addinvoicepricelist() {
@@ -26925,6 +26830,9 @@ function addinvoicepricelist() {
 	});
 	return false;
 }
+
+
+
 
 function editcanteenbilling() {
 	$.ajax({
@@ -27059,10 +26967,10 @@ function gettotalqtyvalue(getvalue) {
 	let cinid = $('#canteenitem option:selected').data('cinid');
 	let itemid = $('#canteenitem').val();
 	let totqty = parseFloat(getvalue);
-	console.log(totqty + " this is total quantity- " + "Cinid: " + cinid + "itemid: " + itemid);
 	$('#addbuttonnotavails').prop('disabled', true);
 	$('#purvalue').val('');
 	$('#remitem').val('');
+	$('#ginvoiceno').val('');
 	if (!itemid || !cinid || !getvalue || isNaN(totqty) || totqty <= 0) {
 		return;
 	}
@@ -27070,7 +26978,6 @@ function gettotalqtyvalue(getvalue) {
 		url: 'portal/GetCanteenItemPriceQtyDetails',
 		type: 'GET',
 		dataType: 'json',
-
 		data: {
 			newgetvalue: totqty,
 			gcinid: cinid,
@@ -27087,22 +26994,26 @@ function gettotalqtyvalue(getvalue) {
 			let obj = data[0];
 			let unitsale = parseFloat(obj.saleprice) || 0;
 			let remitemvalue = parseFloat(obj.remitem);
+			let invoiceno = obj.invoiceno || '';
 			if (isNaN(remitemvalue) || remitemvalue <= 0) {
 				$('#remitem').val('Out of Stock');
 				$('#remitem').css('color', 'red');
 				$('#purvalue').val('');
+				$('#ginvoiceno').val('');
 				$('#addbuttonnotavails').prop('disabled', true);
 			}
 			else if (totqty > remitemvalue) {
 				$('#remitem').val('Only ' + remitemvalue + ' Items Available');
 				$('#remitem').css('color', 'red');
 				$('#purvalue').val('');
+				$('#ginvoiceno').val('');
 				$('#addbuttonnotavails').prop('disabled', true);
 			}
 			else {
 				let remainingqty = remitemvalue - totqty;
 				$('#remitem').val(remainingqty);
 				$('#remitem').css('color', 'blue');
+				$('#ginvoiceno').val(invoiceno);
 				$('#purvalue').val((unitsale * totqty).toFixed(2));
 				$('#addbuttonnotavails').prop('disabled', false);
 			}
@@ -27110,6 +27021,7 @@ function gettotalqtyvalue(getvalue) {
 		error: function() {
 			$('#remitem').val('Unable to Fetch Stock').css('color', 'red');
 			$('#purvalue').val('');
+			$('#ginvoiceno').val('');
 			$('#addbuttonnotavails').prop('disabled', true);
 		}
 	});
@@ -27145,6 +27057,7 @@ function addcanteenbill() {
 	let purchasevalue = $('#purvalue').val();
 	var cinid = $('#canteenitem').find(":selected").data("cinid");
 	let remitemvalue = $('#remitem').val();
+	let invoiceno=$('#ginvoiceno').val();
 	if (!datevalue || datevalue === 'null') {
 		$('#ggetdatevalue').addClass('green-border').focus();
 		alert("Enter the date value");
@@ -27175,6 +27088,12 @@ function addcanteenbill() {
 		alert("Refresh and try again");
 		return false;
 	}
+	else if(!invoiceno || invoiceno === 'null')
+		{
+			$('#ginvoiceno').addClass('green-border').focus();
+			alert("Invoice No. Not received or Refresh and try again");
+			return false;
+		}
 	$('#getdatevalue,#canteenitem,#qtyvalue,#purvalue,#remitem').removeClass('green-border');
 	$.ajax({
 		url: "portal/AddCanteenInvoice",
@@ -27185,7 +27104,8 @@ function addcanteenbill() {
 			qtyvalue: qtyvalue,
 			purchasevalue: purchasevalue,
 			remitemvalue: remitemvalue,
-			getcinid: cinid
+			getcinid: cinid,
+			ginvoiceno:invoiceno
 		},
 		success: function(data) {
 			//location.reload();
@@ -29014,6 +28934,7 @@ function gettotqtyvalinstant(getvalue) {
 	$('#addbuttonnotavails').prop('disabled', true);
 	$('#purvalue').val('');
 	$('#remitem').val('');
+	$('#ginvoiceno').val('');
 	if (!itemid || !cinid || !getvalue || isNaN(totqty) || totqty <= 0) {
 		return;
 	}
@@ -29032,22 +28953,26 @@ function gettotqtyvalinstant(getvalue) {
 				$('#remitem').val('Data Not Found');
 				$('#remitem').css('color', 'red');
 				$('#purvalue').val('');
+				$('#ginvoiceno').val('');
 				$('#addbuttonnotavails').prop('disabled', true);
 				return;
 			}
 			let obj = data[0];
 			let unitsale = parseFloat(obj.saleprice) || 0;
 			let remitemvalue = parseFloat(obj.remitem);
+			let invoiceno=obj.invoiceno;
 			if (isNaN(remitemvalue) || remitemvalue <= 0) {
 				$('#remitem').val('Out of Stock');
 				$('#remitem').css('color', 'red');
 				$('#purvalue').val('');
+				$('#ginvoiceno').val('');
 				$('#addbuttonnotavails').prop('disabled', true);
 			}
 			else if (totqty > remitemvalue) {
 				$('#remitem').val('Only ' + remitemvalue + ' Items Available');
 				$('#remitem').css('color', 'red');
 				$('#purvalue').val('');
+				$('#ginvoiceno').val('');
 				$('#addbuttonnotavails').prop('disabled', true);
 			}
 			else {
@@ -29056,6 +28981,7 @@ function gettotqtyvalinstant(getvalue) {
 				$('#remitem').css('color', 'blue');
 				$('#purvalue').val((unitsale * totqty).toFixed(2));
 				$('#addbuttonnotavails').prop('disabled', false);
+				$('#ginvoiceno').val(invoiceno);
 			}
 		},
 		error: function() {
@@ -29097,6 +29023,7 @@ function addcanteenbillinstant() {
 	let purchasevalue = $('#purvalue').val();
 	var cinid = $('#cinid').val();
 	let remitemvalue = $('#remainingitem').val();
+	let invoiceno=$('#ginvoiceno').val();
 	// Validation
 	if (!datevalue || datevalue === 'null') {
 		$('#ggetdatevalue').addClass('green-border').focus();
@@ -29125,6 +29052,11 @@ function addcanteenbillinstant() {
 		alert("Refresh and try again");
 		return false;
 	}
+	
+	else if (!invoiceno || invoiceno === 'null') {
+			alert("Invoice no not received or Refresh and try again");
+			return false;
+		}
 	$('#ggetdatevalue').removeClass('green-border');
 	$.ajax({
 		url: "portal/AddCanteenInvoiceInstant",
@@ -29135,7 +29067,8 @@ function addcanteenbillinstant() {
 			qtyvalue: qtyvalue,
 			purchasevalue: purchasevalue,
 			remitemvalue: remitemvalue,
-			getcinid: cinid
+			getcinid: cinid,
+			ginvoiceno:invoiceno
 		},
 		success: function(data) {
 			$(".content-wrapper").html(data);
@@ -29173,8 +29106,8 @@ function delcantinvcitemtypeinst(tbeid) {
 	});
 }
 
-$(document).off("click", "#refreshbills").on("click", "#refreshbills", function(e) {
-	e.preventDefault();
+$(document).off("click", "#refreshbills").on("click", "#refreshbills", function(e1) {
+	e1.preventDefault();
 	$.ajax({
 		url: "portal/JSPFileHandler",
 		type: "GET",
@@ -29217,30 +29150,65 @@ $(document).off("click", "#refreshbillsso").on("click", "#refreshbillsso", funct
 	});
 });
 
-$(document).ready(function() {
-	// Standardized delegated event unbinding to prevent memory leaks or dual triggers
-	$(document).off("click", "#cafedashboard").on("click", "#cafedashboard", function(e) {
-		e.preventDefault();
-		$.ajax({
-			url: "portal/JSPFileHandler",
-			type: "GET",
-			data: { page: "cafedashboard" },
-			dataType: "html", // Best Practice: Explicitly tell jQuery to expect HTML text back
-			success: function(result) {
-				$(".content-wrapper").html(result);
-			},
-			error: function(xhr, status, error) {
-				if (xhr.status === 403) {
-					alert("Security Error: You are not authorized.");
-				} else if (xhr.status === 404) {
-					alert("Error: The requested page could not be found.");
-				} else {
-					alert("An unexpected error occurred. Please try again.");
-				}
-			}
-		});
-	});
+$(document).ready(function () {
+
+    $(document)
+        .off("click", "#cafedashboard")
+        .on("click", "#cafedashboard", function (e) {
+
+            e.preventDefault();
+
+            $.ajax({
+
+                url: "portal/JSPFileHandler",
+
+                type: "GET",
+
+                data: {
+                    page: "cafedashboard"
+                },
+
+                dataType: "html",
+
+                beforeSend: function () {
+                    $(".content-wrapper").html(
+                        "<div class='text-center'>Loading...</div>"
+                    );
+                },
+
+                success: function (result) {
+
+                    $(".content-wrapper").html(result);
+
+                },
+
+                error: function (xhr, status, error) {
+
+                    console.error("AJAX Error:", error);
+                    console.error("Response:", xhr.responseText);
+
+                    if (xhr.status === 403) {
+
+                        alert("Security Error: You are not authorized.");
+
+                    } else if (xhr.status === 404) {
+
+                        alert("Error: Requested page not found.");
+
+                    } else {
+
+                        alert("An unexpected error occurred. Please try again.");
+
+                    }
+
+                }
+
+            });
+
+        });
+
 });
+
 
 function addcanitmimage() {
 	var fd = new FormData();
@@ -29309,12 +29277,12 @@ $(document).ready(function() {
 
 function generatetoken() {
 	let datevalue = $('#ggetdatevalue').val();
-	let itemname = 	$('#canteenitem option:selected').text().trim().replace(/^\d+\s*--\s*/, '');
+	let itemname = $('#canteenitem option:selected').text().trim().replace(/^\d+\s*--\s*/, '');
 	let starttokenvalue = $('#startvalue').val();
 	let quantity = $('#qtyvalue').val();
 	let billamount = $('#billamount').val();
 	let tokencount = $('#tokencount').val();
-		
+
 	if (!datevalue || !itemname || !starttokenvalue ||
 		!quantity || !billamount || !tokencount) {
 		alert("Please enter all token details.");
@@ -29485,7 +29453,7 @@ function shiftsrlnoagainshftitmtoroom() {
 	fd.append('ggnewromid', newromid);
 	$('#udepidvalue,#usromidvalue,#shftaginrom,#usadatevalue,#saroomnumber1,#sablockname1,#safloorname1').removeClass('green-border');
 	$.ajax({
-		url: "portal/AddSrlNoRoomShiftAgain",
+		url: "portal/AddSpecItmSrlNoRoomShiftAgain",
 		data: fd,
 		type: "post",
 		processData: false,
@@ -29495,16 +29463,12 @@ function shiftsrlnoagainshftitmtoroom() {
 			response = $.trim(response || "");
 			if (response === "SUCCESS") {
 				$("#updateroomsrlnoshiftagain-modal").modal("hide");
-				showDeleteToast(
-					"bg-success",
-					"Operation Successful",
+				showDeleteToast("bg-success", "Operation Successful",
 					"Room shifting submitted successfully."
 				);
 			} else {
 				$("#updateroomsrlnoshiftagain-modal").modal("hide");
-				showDeleteToast(
-					"bg-danger",
-					"Could Not Save",
+				showDeleteToast("bg-danger", "Could Not Save",
 					response || "Could not save the room shift. Please try again."
 				);
 			}
@@ -29513,15 +29477,165 @@ function shiftsrlnoagainshftitmtoroom() {
 			$("#updateroomsrlnoshiftagain-modal").modal("hide");
 			console.error("Room shift request failed:", status, error);
 			const message = $.trim(xhr.responseText || "");
-			showDeleteToast(
-				"bg-danger",
-				"Could Not Save",
+			showDeleteToast("bg-danger", "Could Not Save",
 				message || "The room shift request could not be completed. Please try again."
 			);
 		}
 	});
 }
 
+$(document).ready(function() {
+	$(document).off("click", "#itmwosrlno").on("click", "#itmwosrlno", function(e) {
+		e.preventDefault();
+		$.ajax({
+			url: "portal/JSPFileHandler",
+			type: "GET",
+			data: { page: "mkjcroomallotreport" },
+			success: function(result) {
+				$(".content-wrapper").html(result);
+			},
+			error: function(xhr, status, error) {
+				console.error("Error loading page:", status, error, xhr.responseText);
+				alert("Error loading page.");
+			}
+		});
+	});
+});
+
+$(document)
+	.off('click', '#blkshftwisrprt')
+	.on('click', '#blkshftwisrprt', function(e) {
+		e.preventDefault();
+		let blockid = $('#blockname').val();
+		if (blockid == null || blockid.trim() === "") {
+			alert("Select the date value");
+			$('#blockname').addClass('green-border');
+			return false;
+		}
+		$('#blockname').removeClass('green-border');
+		let form = $('<form>', {
+			method: 'GET',
+			action: contextPathValue + '/portal/BlockItemShiftingReportExcel'
+		});
+		form.append($('<input>', {
+			type: 'hidden',
+			name: 'blockidvalue',
+			value: blockid
+		}));
+		$('body').append(form);
+		form.submit();
+	});
+
+
+$(document)
+	.off('click', '#flrshftwisrprt')
+	.on('click', '#flrshftwisrprt', function(e) {
+		e.preventDefault();
+		let blockid = $('#blockname').val();
+		let floorid = $('#floorname').val();
+		if (blockid == null || blockid.trim() === "") {
+			alert("Select the date value");
+			$('#blockname').addClass('green-border');
+			return false;
+		}
+		if (floorid == null || floorid.trim() === "") {
+			alert("Select the date value");
+			$('#floorname').addClass('green-border');
+			return false;
+		}
+		$('#blockname').removeClass('green-border');
+		$('#floorname').removeClass('green-border');
+		let form = $('<form>', {
+			method: 'GET',
+			action: contextPathValue + '/portal/BlockItemShiftingReportExcel'
+		});
+		form.append($('<input>', {
+			type: 'hidden',
+			name: 'blockidvalue',
+			value: blockid
+		}));
+
+		form.append($('<input>', {
+			type: 'hidden',
+			name: 'flooridvalue',
+			value: floorid
+		}));
+		$('body').append(form);
+		form.submit();
+	});
+
+$(document)
+	.off('click', '#roomshftwisrprt')
+	.on('click', '#roomshftwisrprt', function(e) {
+		e.preventDefault();
+		let blockid = $('#blockname').val();
+		let floorid = $('#floorname').val();
+		let roomid = $('#roomnumber').val();
+		if (blockid == null || blockid.trim() === "") {
+			alert("Select the Block");
+			$('#blockname').addClass('green-border');
+			return false;
+		}
+		if (floorid == null || floorid.trim() === "") {
+			alert("Select the Floor");
+			$('#floorname').addClass('green-border');
+			return false;
+		}
+		if (roomid == null || roomid.trim() === "") {
+			alert("Select the Room");
+			$('#roomnumber').addClass('green-border');
+			return false;
+		}
+		$('#blockname').removeClass('green-border');
+		$('#floorname').removeClass('green-border');
+		$('#roomnumber').removeClass('green-border');
+		let form = $('<form>', {
+			method: 'GET',
+			action: contextPathValue + '/portal/BlockItemShiftingReportExcel'
+		});
+		form.append($('<input>', {
+			type: 'hidden',
+			name: 'blockidvalue',
+			value: blockid
+		}));
+		form.append($('<input>', {
+			type: 'hidden',
+			name: 'flooridvalue',
+			value: floorid
+		}));
+		form.append($('<input>', {
+			type: 'hidden',
+			name: 'roomidvalue',
+			value: roomid
+		}));
+		$('body').append(form);
+		form.submit();
+	});
+
+	$(document)
+		.off('click', '#invcwirprtprofdloss')
+		.on('click', '#invcwirprtprofdloss', function(e) {
+			e.preventDefault();
+			let vdrinvoice = $('#vdrinvoicelist').val();
+			if (vdrinvoice == null || vdrinvoice.trim() === "") {
+				alert("Select the date value");
+				$('#vdrinvoicelist').addClass('green-border');
+				return false;
+			}
+			$('#vdrinvoicelist').removeClass('green-border');
+			let form = $('<form>', {
+				method: 'GET',
+				action: contextPath + '/portal/CantenInvcAcctsDetailsExcel'
+			});
+			form.append($('<input>', {
+				type: 'hidden',
+				name: 'vdrinvoice',
+				value: vdrinvoice
+			}));
+			$('body').append(form);
+			form.submit();
+		});
+		
 $(document).ready(function() {
 	$(document).off("click", "#villageortown").on("click", "#villageortown", function(e) {
 		e.preventDefault(); // Prevent default link behavior

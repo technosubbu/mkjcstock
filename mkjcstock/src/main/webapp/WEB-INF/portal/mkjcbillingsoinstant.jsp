@@ -380,7 +380,7 @@ table {
 												</div>
 											</div>
 										</div>
-										
+										<input type="hidden" id="ginvoiceno" name="ginvoiceno" value=""/>
 										<div class="row">
 											<div class="col-6 col-md-6">
 												<div class="form-group">

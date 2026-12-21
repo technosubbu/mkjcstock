@@ -1,4 +1,3 @@
-
 <%@page import="com.mkjcstock.bean.general.accounts.vendorprofile.VendorProfileBean"%>
 <%@page import="com.mkjcstock.service.general.accounts.vendorprofile.VendorProfileService"%>
 <%@page import="com.mkjcstock.bean.canteen.ItemBean"%>
@@ -7,7 +6,6 @@
 <%@page import="java.util.List"%>
 <%@page import="java.util.HashMap"%>
 <%@page import="java.util.Iterator"%>
-
 <%@ page language="java" contentType="text/html; charset=ISO-8859-1"
 	pageEncoding="ISO-8859-1"%>
 <!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
@@ -23,17 +21,14 @@
 	padding: 6px;
 	cursor: pointer;
 }
-
 .autocomplete-item:hover, .autocomplete-item.active {
 	background: #efefef;
 }
-
 table {
 	width: 100% !important;
 	table-layout: fixed;
 	font-size: 12px;
 }
-
 .btn-xxs {
 	padding: 1px 4px;
 	font-size: 10px;
@@ -395,6 +390,27 @@ table {
 			</div>
 		</div>
 	</div>
+	
+	<!-- <div class="row">
+		<div class="col-12">
+			<div class="card card-default">
+				<div class="card-header">
+					<b>Accounts (Report)</b>
+				</div>
+				<div class="card-body">
+					<div class="row">
+						<div class="col-3">
+							<button type="button" class="btn btn-light"
+								id="invcwirprtprofdloss">
+								<i class="fas fa-file-excel"></i>&nbsp; Profit &amp; Loss (Invoice)
+							</button>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div> -->
+	
 	<%
 	} else {
 

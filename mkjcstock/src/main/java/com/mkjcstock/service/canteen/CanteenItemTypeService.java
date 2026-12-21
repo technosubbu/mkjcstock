@@ -426,15 +426,15 @@ public class CanteenItemTypeService {
 			List<ItemBean> list = nDao.getDateBasedInvoiceDetails(con, bean);
 			TransactionManager.commit(con);
 			return list;
-		} catch (Exception e) {
+			} catch (Exception e) {
 			TransactionManager.rollback(con);
 			e.printStackTrace();
 			return null;
-		} finally {
+			} finally {
 			TransactionManager.end(con);
 			db.closeConnection(con);
+			}
 		}
-	}
 
 	public List<ItemBean> getTempBillEntryDetails(ItemBean bean) {
 		Connection con = null;
@@ -581,26 +581,17 @@ public class CanteenItemTypeService {
 	public int moveTempBillToPermanent(Connection con, ItemBean beanValue) throws SQLException {
 
 		CanteenDao dao = new CanteenDao();
-
 		boolean originalAutoCommit = con.getAutoCommit();
-
 		try {
-
 			con.setAutoCommit(false);
-
 			int billno = dao.moveTempBillToPermanent(con, beanValue);
-
 			if (billno == 0) {
 				con.rollback();
 				return 0;
 			}
-
 			con.commit();
-
 			return billno;
-
 		} catch (SQLException e) {
-
 			try {
 				con.rollback();
 			} catch (SQLException rollbackError) {
@@ -1375,6 +1366,24 @@ public class CanteenItemTypeService {
 	        log.error("Unexpected error in service while updating Item for class id: " + bb.getItemid(), ex);
 	    }
 	    return updateResult;
+	}
+	
+	public List<ItemBean> getInvPrftdLossDetails(ItemBean bean) {
+		Connection con = null;
+		try {
+			con = db.getconnection();
+			TransactionManager.begin(con);
+			List<ItemBean> list = nDao.getInvPrftdLossDetails(con, bean);
+			TransactionManager.commit(con);
+			return list;
+		} catch (Exception e) {
+			TransactionManager.rollback(con);
+			e.printStackTrace();
+			return null;
+		} finally {
+			TransactionManager.end(con);
+			db.closeConnection(con);
+		}
 	}
 	
 }

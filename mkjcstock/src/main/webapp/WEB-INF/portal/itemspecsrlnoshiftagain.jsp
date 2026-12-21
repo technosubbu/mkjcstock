@@ -144,9 +144,7 @@ if (acadIdParam != null && !acadIdParam.isEmpty()) {
 		</div>
 		</div>
 		</div>
-	
-<%
-}
+<%	}
 } catch (Exception e) {
 System.err.println("Error fetching update Business profile Page: " + e.getMessage());
 }

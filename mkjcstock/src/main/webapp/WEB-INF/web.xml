@@ -3753,5 +3753,29 @@
     	<servlet-name>AddSpecSrlNoRoomShifting</servlet-name>
     	<url-pattern>/portal/AddSpecSrlNoRoomShifting</url-pattern>
 	</servlet-mapping>
-	
+	<servlet>
+    	<servlet-name>AddSpecItmSrlNoRoomShiftAgain</servlet-name>
+    	<servlet-class>com.mkjcstock.controller.roomshifting.AddSpecItmSrlNoRoomShiftAgain</servlet-class>
+	</servlet>
+	<servlet-mapping>
+    	<servlet-name>AddSpecItmSrlNoRoomShiftAgain</servlet-name>
+    	<url-pattern>/portal/AddSpecItmSrlNoRoomShiftAgain</url-pattern>
+	</servlet-mapping>
+	<servlet>
+    	<servlet-name>BlockItemShiftingReportExcel</servlet-name>
+    	<servlet-class>com.mkjcstock.export.excel.shifting.BlockItemShiftingReportExcel</servlet-class>
+	</servlet>
+	<servlet-mapping>
+    	<servlet-name>BlockItemShiftingReportExcel</servlet-name>
+    	<url-pattern>/portal/BlockItemShiftingReportExcel</url-pattern>
+	</servlet-mapping>
+	<servlet>
+    	<servlet-name>CantenInvcAcctsDetailsExcel</servlet-name>
+    	<servlet-class>com.mkjcstock.export.excel.invoiceaccounts.CantenInvcAcctsDetailsExcel</servlet-class>
+	</servlet>
+	<servlet-mapping>
+    	<servlet-name>CantenInvcAcctsDetailsExcel</servlet-name>
+    	<url-pattern>/portal/CantenInvcAcctsDetailsExcel</url-pattern>
+	</servlet-mapping>
+
 </web-app>

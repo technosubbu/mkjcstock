@@ -78,15 +78,11 @@ if (errorMessage !=null) {
 	errormessage = errorMessage;
 	session.removeAttribute("errorMessage");
 }
-
 if (getdelmessage !=null) {
 	delmessage = getdelmessage;
 	session.removeAttribute("delmessage");
 }
-
-
 %>
-
 <% if (message!="") {%>
   <div class="alert alert-success" id="success-alert">
   <button type="button" class="close" data-dismiss="alert">x</button>
@@ -115,8 +111,7 @@ if (getdelmessage !=null) {
 </div>
    <% } %>
                 <div class="card">
-    			
-                <div class="card-body">
+    			<div class="card-body">
                 <div class="row">
                <div class="col-lg-2 col-6">
             <!-- small box -->

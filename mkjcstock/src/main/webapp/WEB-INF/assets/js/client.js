@@ -16028,6 +16028,7 @@ $(document)
 	.off('click', '#downAcaYearExcelInvDetls')
 	.on('click', '#downAcaYearExcelInvDetls', function(e) {
 		e.preventDefault();
+		var contextPathValue = "${pageContext.request.contextPath}";
 		let acadid = $('#pracayr').val();
 		// Null / Empty validation
 		if (acadid == null || acadid.trim() === "") {
@@ -16046,7 +16047,7 @@ $(document)
 		}*/
 		let form = $('<form>', {
 			method: 'GET',
-			action: contextPath + '/portal/InvoiceReportExcel'
+			action: contextPathValue + '/portal/InvoiceReportExcel'
 		});
 		form.append($('<input>', {
 			type: 'hidden',
@@ -26652,7 +26653,7 @@ function chkventotalcanteen() {
 	const stockValue = parseFloat($('#stockvalue').val());
 	const priceValue = parseFloat($('#nratevalue').val());
 	const gstPercent = parseFloat($('#ngstrate').val()) || 0;
-	if (!Number.isFinite(stockValue) || !Number.isFinite(priceValue) ||	stockValue <= 0) {
+	if (!Number.isFinite(stockValue) || !Number.isFinite(priceValue) || stockValue <= 0) {
 		$('#ntotamt').val('');
 		return false;
 	}
@@ -26674,37 +26675,36 @@ function chkventotalcanteen() {
 }
 
 
-function chkventotvalue(salePrice) 
-{ 
+function chkventotvalue(salePrice) {
 	let salePriceTimer1;
-	const stockValue = parseFloat($('#stockvalue').val()); 
+	const stockValue = parseFloat($('#stockvalue').val());
 	let totpurvalue = $('#ntotamt').val();
 	let unitPrice = parseFloat(totpurvalue.match(/\((.*?)\)/)[1]);
 	const nsalevalue = parseFloat($('#nsalevalue').val());
-if (!Number.isFinite(stockValue) || stockValue <= 0 ||
-    !Number.isFinite(unitPrice) ||  salePrice === '' || !Number.isFinite(parseFloat(salePrice))) {
-    return false;
-}
-if (!Number.isFinite(nsalevalue) || nsalevalue < unitPrice) {
-    clearTimeout(salePriceTimer1);
-    salePriceTimer1 = setTimeout(function () {
-        const currentSalePrice = parseFloat($('#nsalevalue').val());
-        if (!Number.isFinite(currentSalePrice) || currentSalePrice < unitPrice) {
-            alert('Sale Price must be greater than or equal to Purchase Unit Price (' + unitPrice + ').');
-            $('#nsalevalue').val('').focus();
-        }
-    }, 10000);
-    return false;
-}
-clearTimeout(salePriceTimer1);
-const priceValue = parseFloat(salePrice);
-const unit = $('input[name="qtyUnit"]:checked').val();
-let totalSalePrice = stockValue * priceValue;
-if (unit === 'gms') {
-    totalSalePrice = (stockValue / 1000) * priceValue;
-}
-$('#ntotsalevalue').val(totalSalePrice.toFixed(2));
-return true;
+	if (!Number.isFinite(stockValue) || stockValue <= 0 ||
+		!Number.isFinite(unitPrice) || salePrice === '' || !Number.isFinite(parseFloat(salePrice))) {
+		return false;
+	}
+	if (!Number.isFinite(nsalevalue) || nsalevalue < unitPrice) {
+		clearTimeout(salePriceTimer1);
+		salePriceTimer1 = setTimeout(function() {
+			const currentSalePrice = parseFloat($('#nsalevalue').val());
+			if (!Number.isFinite(currentSalePrice) || currentSalePrice < unitPrice) {
+				alert('Sale Price must be greater than or equal to Purchase Unit Price (' + unitPrice + ').');
+				$('#nsalevalue').val('').focus();
+			}
+		}, 10000);
+		return false;
+	}
+	clearTimeout(salePriceTimer1);
+	const priceValue = parseFloat(salePrice);
+	const unit = $('input[name="qtyUnit"]:checked').val();
+	let totalSalePrice = stockValue * priceValue;
+	if (unit === 'gms') {
+		totalSalePrice = (stockValue / 1000) * priceValue;
+	}
+	$('#ntotsalevalue').val(totalSalePrice.toFixed(2));
+	return true;
 }
 
 function addinvoicepricelist() {
@@ -27057,7 +27057,7 @@ function addcanteenbill() {
 	let purchasevalue = $('#purvalue').val();
 	var cinid = $('#canteenitem').find(":selected").data("cinid");
 	let remitemvalue = $('#remitem').val();
-	let invoiceno=$('#ginvoiceno').val();
+	let invoiceno = $('#ginvoiceno').val();
 	if (!datevalue || datevalue === 'null') {
 		$('#ggetdatevalue').addClass('green-border').focus();
 		alert("Enter the date value");
@@ -27088,12 +27088,11 @@ function addcanteenbill() {
 		alert("Refresh and try again");
 		return false;
 	}
-	else if(!invoiceno || invoiceno === 'null')
-		{
-			$('#ginvoiceno').addClass('green-border').focus();
-			alert("Invoice No. Not received or Refresh and try again");
-			return false;
-		}
+	else if (!invoiceno || invoiceno === 'null') {
+		$('#ginvoiceno').addClass('green-border').focus();
+		alert("Invoice No. Not received or Refresh and try again");
+		return false;
+	}
 	$('#getdatevalue,#canteenitem,#qtyvalue,#purvalue,#remitem').removeClass('green-border');
 	$.ajax({
 		url: "portal/AddCanteenInvoice",
@@ -27105,7 +27104,7 @@ function addcanteenbill() {
 			purchasevalue: purchasevalue,
 			remitemvalue: remitemvalue,
 			getcinid: cinid,
-			ginvoiceno:invoiceno
+			ginvoiceno: invoiceno
 		},
 		success: function(data) {
 			//location.reload();
@@ -28960,7 +28959,7 @@ function gettotqtyvalinstant(getvalue) {
 			let obj = data[0];
 			let unitsale = parseFloat(obj.saleprice) || 0;
 			let remitemvalue = parseFloat(obj.remitem);
-			let invoiceno=obj.invoiceno;
+			let invoiceno = obj.invoiceno;
 			if (isNaN(remitemvalue) || remitemvalue <= 0) {
 				$('#remitem').val('Out of Stock');
 				$('#remitem').css('color', 'red');
@@ -29023,7 +29022,7 @@ function addcanteenbillinstant() {
 	let purchasevalue = $('#purvalue').val();
 	var cinid = $('#cinid').val();
 	let remitemvalue = $('#remainingitem').val();
-	let invoiceno=$('#ginvoiceno').val();
+	let invoiceno = $('#ginvoiceno').val();
 	// Validation
 	if (!datevalue || datevalue === 'null') {
 		$('#ggetdatevalue').addClass('green-border').focus();
@@ -29052,11 +29051,11 @@ function addcanteenbillinstant() {
 		alert("Refresh and try again");
 		return false;
 	}
-	
+
 	else if (!invoiceno || invoiceno === 'null') {
-			alert("Invoice no not received or Refresh and try again");
-			return false;
-		}
+		alert("Invoice no not received or Refresh and try again");
+		return false;
+	}
 	$('#ggetdatevalue').removeClass('green-border');
 	$.ajax({
 		url: "portal/AddCanteenInvoiceInstant",
@@ -29068,7 +29067,7 @@ function addcanteenbillinstant() {
 			purchasevalue: purchasevalue,
 			remitemvalue: remitemvalue,
 			getcinid: cinid,
-			ginvoiceno:invoiceno
+			ginvoiceno: invoiceno
 		},
 		success: function(data) {
 			$(".content-wrapper").html(data);
@@ -29150,62 +29149,62 @@ $(document).off("click", "#refreshbillsso").on("click", "#refreshbillsso", funct
 	});
 });
 
-$(document).ready(function () {
+$(document).ready(function() {
 
-    $(document)
-        .off("click", "#cafedashboard")
-        .on("click", "#cafedashboard", function (e) {
+	$(document)
+		.off("click", "#cafedashboard")
+		.on("click", "#cafedashboard", function(e) {
 
-            e.preventDefault();
+			e.preventDefault();
 
-            $.ajax({
+			$.ajax({
 
-                url: "portal/JSPFileHandler",
+				url: "portal/JSPFileHandler",
 
-                type: "GET",
+				type: "GET",
 
-                data: {
-                    page: "cafedashboard"
-                },
+				data: {
+					page: "cafedashboard"
+				},
 
-                dataType: "html",
+				dataType: "html",
 
-                beforeSend: function () {
-                    $(".content-wrapper").html(
-                        "<div class='text-center'>Loading...</div>"
-                    );
-                },
+				beforeSend: function() {
+					$(".content-wrapper").html(
+						"<div class='text-center'>Loading...</div>"
+					);
+				},
 
-                success: function (result) {
+				success: function(result) {
 
-                    $(".content-wrapper").html(result);
+					$(".content-wrapper").html(result);
 
-                },
+				},
 
-                error: function (xhr, status, error) {
+				error: function(xhr, status, error) {
 
-                    console.error("AJAX Error:", error);
-                    console.error("Response:", xhr.responseText);
+					console.error("AJAX Error:", error);
+					console.error("Response:", xhr.responseText);
 
-                    if (xhr.status === 403) {
+					if (xhr.status === 403) {
 
-                        alert("Security Error: You are not authorized.");
+						alert("Security Error: You are not authorized.");
 
-                    } else if (xhr.status === 404) {
+					} else if (xhr.status === 404) {
 
-                        alert("Error: Requested page not found.");
+						alert("Error: Requested page not found.");
 
-                    } else {
+					} else {
 
-                        alert("An unexpected error occurred. Please try again.");
+						alert("An unexpected error occurred. Please try again.");
 
-                    }
+					}
 
-                }
+				}
 
-            });
+			});
 
-        });
+		});
 
 });
 
@@ -29534,12 +29533,12 @@ $(document)
 		let blockid = $('#blockname').val();
 		let floorid = $('#floorname').val();
 		if (blockid == null || blockid.trim() === "") {
-			alert("Select the date value");
+			alert("Select the Block");
 			$('#blockname').addClass('green-border');
 			return false;
 		}
 		if (floorid == null || floorid.trim() === "") {
-			alert("Select the date value");
+			alert("Select the Floor");
 			$('#floorname').addClass('green-border');
 			return false;
 		}
@@ -29612,30 +29611,228 @@ $(document)
 		form.submit();
 	});
 
-	$(document)
-		.off('click', '#invcwirprtprofdloss')
-		.on('click', '#invcwirprtprofdloss', function(e) {
-			e.preventDefault();
-			let vdrinvoice = $('#vdrinvoicelist').val();
-			if (vdrinvoice == null || vdrinvoice.trim() === "") {
-				alert("Select the date value");
-				$('#vdrinvoicelist').addClass('green-border');
-				return false;
-			}
-			$('#vdrinvoicelist').removeClass('green-border');
-			let form = $('<form>', {
-				method: 'GET',
-				action: contextPath + '/portal/CantenInvcAcctsDetailsExcel'
-			});
-			form.append($('<input>', {
-				type: 'hidden',
-				name: 'vdrinvoice',
-				value: vdrinvoice
-			}));
-			$('body').append(form);
-			form.submit();
+$(document)
+	.off('click', '#blkshftwissrlnorprt')
+	.on('click', '#blkshftwissrlnorprt', function(e) {
+		e.preventDefault();
+		let blockid = $('#blockname').val();
+		if (blockid == null || blockid.trim() === "") {
+			alert("Select the Block");
+			$('#blockname').addClass('green-border');
+			return false;
+		}
+		$('#blockname').removeClass('green-border');
+		let form = $('<form>', {
+			method: 'GET',
+			action: contextPathValue + '/portal/BlkSrlnoItmShftRprtExcel'
 		});
-		
+		form.append($('<input>', {
+			type: 'hidden',
+			name: 'blockidvalue',
+			value: blockid
+		}));
+		$('body').append(form);
+		form.submit();
+	});
+
+$(document)
+	.off('click', '#flrshftwissrlnorprt')
+	.on('click', '#flrshftwissrlnorprt', function(e) {
+		e.preventDefault();
+		let blockid = $('#blockname').val();
+		let floorid = $('#floorname').val();
+		if (blockid == null || blockid.trim() === "") {
+			alert("Select the Block");
+			$('#blockname').addClass('green-border');
+			return false;
+		}
+		if (floorid == null || floorid.trim() === "") {
+			alert("Select the Floor");
+			$('#floorname').addClass('green-border');
+			return false;
+		}
+		$('#blockname').removeClass('green-border');
+		$('#floorname').removeClass('green-border');
+		let form = $('<form>', {
+			method: 'GET',
+			action: contextPathValue + '/portal/BlkSrlnoItmShftRprtExcel'
+		});
+		form.append($('<input>', {
+			type: 'hidden',
+			name: 'blockidvalue',
+			value: blockid
+		}));
+		form.append($('<input>', {
+			type: 'hidden',
+			name: 'flooridvalue',
+			value: floorid
+		}));
+		$('body').append(form);
+		form.submit();
+	});
+
+$(document)
+	.off('click', '#roomshftwissrlnorprt')
+	.on('click', '#roomshftwissrlnorprt', function(e) {
+		e.preventDefault();
+		let blockid = $('#blockname').val();
+		let floorid = $('#floorname').val();
+		let romid = $('#roomnumber').val();
+		if (blockid == null || blockid.trim() === "") {
+			alert("Select the Block");
+			$('#blockname').addClass('green-border');
+			return false;
+		}
+		if (floorid == null || floorid.trim() === "") {
+			alert("Select the Floor");
+			$('#floorname').addClass('green-border');
+			return false;
+		}
+		if (romid == null || romid.trim() === "") {
+			alert("Select the room");
+			$('#roomnumber').addClass('green-border');
+			return false;
+		}
+		$('#blockname').removeClass('green-border');
+		$('#floorname').removeClass('green-border');
+		$('#roomnumber').removeClass('green-border');
+		let form = $('<form>', {
+			method: 'GET',
+			action: contextPathValue + '/portal/BlkSrlnoItmShftRprtExcel'
+		});
+		form.append($('<input>', {
+			type: 'hidden',
+			name: 'blockidvalue',
+			value: blockid
+		}));
+		form.append($('<input>', {
+			type: 'hidden',
+			name: 'flooridvalue',
+			value: floorid
+		}));
+		form.append($('<input>', {
+			type: 'hidden',
+			name: 'roomidvalue',
+			value: romid
+		}));
+		$('body').append(form);
+		form.submit();
+	});
+
+$(document)
+	.off('click', '#roomshftwisspecrprt')
+	.on('click', '#roomshftwisspecrprt', function(e) {
+		e.preventDefault();
+		let blockid = $('#blockname').val();
+		let floorid = $('#floorname').val();
+		let romid = $('#roomnumber').val();
+		if (blockid == null || blockid.trim() === "") {
+			alert("Select the Block");
+			$('#blockname').addClass('green-border');
+			return false;
+		}
+		if (floorid == null || floorid.trim() === "") {
+			alert("Select the Floor");
+			$('#floorname').addClass('green-border');
+			return false;
+		}
+		if (romid == null || romid.trim() === "") {
+			alert("Select the room");
+			$('#roomnumber').addClass('green-border');
+			return false;
+		}
+		$('#blockname').removeClass('green-border');
+		$('#floorname').removeClass('green-border');
+		$('#roomnumber').removeClass('green-border');
+		let form = $('<form>', {
+			method: 'GET',
+			action: contextPathValue + '/portal/BlkSpecItmShftRprtExcel'
+		});
+		form.append($('<input>', {
+			type: 'hidden',
+			name: 'blockidvalue',
+			value: blockid
+		}));
+		form.append($('<input>', {
+			type: 'hidden',
+			name: 'flooridvalue',
+			value: floorid
+		}));
+		form.append($('<input>', {
+			type: 'hidden',
+			name: 'roomidvalue',
+			value: romid
+		}));
+		$('body').append(form);
+		form.submit();
+	});
+
+$(document)
+	.off('click', '#roomshftwisspecsrlnorprt')
+	.on('click', '#roomshftwisspecsrlnorprt', function(e) {
+		e.preventDefault();
+		let blockid = $('#blockname').val();
+		let floorid = $('#floorname').val();
+		let romid = $('#roomnumber').val();
+		if (blockid == null || blockid.trim() === "") {
+			alert("Select the Block");
+			$('#blockname').addClass('green-border');
+			return false;
+		}
+		if (floorid == null || floorid.trim() === "") {
+			alert("Select the Floor");
+			$('#floorname').addClass('green-border');
+			return false;
+		}
+		if (romid == null || romid.trim() === "") {
+			alert("Select the room");
+			$('#roomnumber').addClass('green-border');
+			return false;
+		}
+		$('#blockname').removeClass('green-border');
+		$('#floorname').removeClass('green-border');
+		$('#roomnumber').removeClass('green-border');
+		let form = $('<form>', {
+			method: 'GET',
+			action: contextPathValue + '/portal/BlkSpecItmShftRprtExcel'
+		});
+		form.append($('<input>', {
+			type: 'hidden',
+			name: 'blockidvalue',
+			value: blockid
+		}));
+		form.append($('<input>', {
+			type: 'hidden',
+			name: 'flooridvalue',
+			value: floorid
+		}));
+		form.append($('<input>', {
+			type: 'hidden',
+			name: 'roomidvalue',
+			value: romid
+		}));
+		$('body').append(form);
+		form.submit();
+	});
+
+$(document).ready(function() {
+	$(document).off("click", "#raiseticket").on("click", "#raiseticket", function(e) {
+		e.preventDefault();
+		$.ajax({
+			url: "portal/JSPFileHandler",
+			type: "GET",
+			data: { page: "raisegrievance" },
+			success: function(result) {
+				$(".content-wrapper").html(result);
+			},
+			error: function(xhr, status, error) {
+				console.error("Error loading page:", status, error, xhr.responseText);
+				alert("Error loading page.");
+			}
+		});
+	});
+});
+
 $(document).ready(function() {
 	$(document).off("click", "#villageortown").on("click", "#villageortown", function(e) {
 		e.preventDefault(); // Prevent default link behavior

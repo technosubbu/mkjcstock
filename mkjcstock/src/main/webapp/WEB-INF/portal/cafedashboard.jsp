@@ -273,13 +273,13 @@ if (getdelmessage !=null) {
 								<td colspan="9" class="text-center">No Records Found</td>
 							</tr>
 							<%}%>
-				</tbody>
-				<%x1 = 1;%>
+					</tbody>
+					<%x1 = 1;%>
             </table>
         </div>
     </div>
-</div>
-</div>
+	</div>
+	</div>
 
 <div class="row">
 <div class="col-12">
@@ -386,13 +386,10 @@ if (getdelmessage !=null) {
     </div>
 </div>
 </div>
-
-
-          
+        
 <%} 
     else
     {
-        
         HttpSession session1 = request.getSession();
         session1.removeAttribute("username");
         System.out.println("College management User="+session1.getAttribute("username"));

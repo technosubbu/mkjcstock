@@ -177,11 +177,9 @@ table {
 	String geterror = request.getParameter("error");
 	String getmessage = request.getParameter("message");
 	String updatemessage = request.getParameter("updatemess");
-
 	successMessage = (String) session.getAttribute("successMessage");
 	errorMessage = (String) session.getAttribute("errorMessage");
 	getdelmessage = (String) session.getAttribute("delmessage");
-
 	if (successMessage != null) {
 		message = successMessage;
 		session.removeAttribute("successMessage");
@@ -190,7 +188,6 @@ table {
 		errormessage = errorMessage;
 		session.removeAttribute("errorMessage");
 	}
-
 	if (getdelmessage != null) {
 		delmessage = getdelmessage;
 		session.removeAttribute("delmessage");
@@ -200,7 +197,6 @@ table {
 	<%
 	if (message != "") {
 	%>
-
 	<div class="alert alert-success" id="success-alert">
 		<button type="button" class="close" data-dismiss="alert">x</button>
 		<strong>Success! </strong>
@@ -209,7 +205,6 @@ table {
 	<%
 	}
 	%>
-
 	<%
 	if (errormessage != "") {
 	%>
@@ -278,8 +273,7 @@ table {
 												Iterator<BlockSettingsBean> acairb = listBean.listIterator();
 												while (acairb.hasNext()) {
 													BlockSettingsBean sbd = new BlockSettingsBean();
-													sbd = (BlockSettingsBean) acairb.next();
-												%>
+													sbd = (BlockSettingsBean) acairb.next();%>
 												<option value="<%=sbd.getBloid()%>"><%=sbd.getBlockname()%></option>
 												<%}%>
 											</select>
@@ -315,7 +309,7 @@ table {
 		<div class="col-12">
 			<div class="card card-default">
 				<div class="card-header">
-					<b>Purchase Order Details</b>
+					<b>Location Wise Item Details (Generic Item)</b>
 				</div>
 				<div class="card-body">
 					<div class="row">
@@ -339,12 +333,85 @@ table {
 								<i class="fas fa-file-excel"></i>&nbsp; Room wise Report
 							</button>
 						</div>
-						
 					</div>
 				</div>
 			</div>
 		</div>
 	</div>
+	
+	<div class="row">
+		<div class="col-12">
+			<div class="card card-default">
+				<div class="card-header">
+					<b>Location Wise Item Details (Generic Item Serial No.)</b>
+				</div>
+				<div class="card-body">
+					<div class="row">
+						<!-- <div class="col-3">
+							<button type="button" class="btn btn-light"
+								id="blkshftwissrlnorprt">
+								<i class="fas fa-file-excel"></i>&nbsp; Block wise Report
+							</button>
+						</div>
+						<div class="col-3">
+							<button type="button" class="btn btn-light"
+								id="flrshftwissrlnorprt">
+								<i class="fas fa-file-excel"></i>&nbsp; Floor wise Report
+							</button>
+						</div> -->
+						<div class="col-3">
+							<button type="button" class="btn btn-light"
+								id="roomshftwissrlnorprt">
+								<i class="fas fa-file-excel"></i>&nbsp; Room wise Report
+							</button>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	
+	<div class="row">
+		<div class="col-12">
+			<div class="card card-default">
+				<div class="card-header">
+					<b>Location Wise Item Details (Custom Generic Item)</b>
+				</div>
+				<div class="card-body">
+					<div class="row">
+						<div class="col-3">
+							<button type="button" class="btn btn-light"
+								id="roomshftwisspecrprt">
+								<i class="fas fa-file-excel"></i>&nbsp; Room wise Report
+							</button>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	
+	<div class="row">
+		<div class="col-12">
+			<div class="card card-default">
+				<div class="card-header">
+					<b>Location Wise Item Details (Custom Generic Item Serial No.)</b>
+				</div>
+				<div class="card-body">
+					<div class="row">
+						<div class="col-3">
+							<button type="button" class="btn btn-light"
+								id="roomshftwisspecsrlnorprt">
+								<i class="fas fa-file-excel"></i>&nbsp; Room wise Report
+							</button>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	
+	
 	<%} else {
 	HttpSession session1 = request.getSession();
 	session1.removeAttribute("username");

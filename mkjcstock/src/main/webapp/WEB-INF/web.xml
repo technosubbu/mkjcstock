@@ -3777,5 +3777,29 @@
     	<servlet-name>CantenInvcAcctsDetailsExcel</servlet-name>
     	<url-pattern>/portal/CantenInvcAcctsDetailsExcel</url-pattern>
 	</servlet-mapping>
+	<servlet>
+    	<servlet-name>BlkSrlnoItmShftRprtExcel</servlet-name>
+    	<servlet-class>com.mkjcstock.export.excel.shifting.BlkSrlnoItmShftRprtExcel</servlet-class>
+	</servlet>
+	<servlet-mapping>
+    	<servlet-name>BlkSrlnoItmShftRprtExcel</servlet-name>
+    	<url-pattern>/portal/BlkSrlnoItmShftRprtExcel</url-pattern>
+	</servlet-mapping>
+	<servlet>
+    	<servlet-name>BlkSpecItmShftRprtExcel</servlet-name>
+    	<servlet-class>com.mkjcstock.export.excel.shifting.BlkSpecItmShftRprtExcel</servlet-class>
+	</servlet>
+	<servlet-mapping>
+    	<servlet-name>BlkSpecItmShftRprtExcel</servlet-name>
+    	<url-pattern>/portal/BlkSpecItmShftRprtExcel</url-pattern>
+	</servlet-mapping>
+	<servlet>
+    	<servlet-name>BlkSpecItmSrlnoShftRprtExcel</servlet-name>
+    	<servlet-class>com.mkjcstock.export.excel.shifting.BlkSpecItmSrlnoShftRprtExcel</servlet-class>
+	</servlet>
+	<servlet-mapping>
+    	<servlet-name>BlkSpecItmSrlnoShftRprtExcel</servlet-name>
+    	<url-pattern>/portal/BlkSpecItmSrlnoShftRprtExcel</url-pattern>
+	</servlet-mapping>
 
 </web-app>

@@ -431,13 +431,12 @@ transform:rotate(360deg);
 									</ul>
 							</ul></li>
 
-						<%
-						QuotationRegisterService quoteregservice1 = new QuotationRegisterService();
-						Map<String, Long> statusCounts1 = quoteregservice1.getQuotationStatusCounts();
-						long submittedCount1 = statusCounts1.getOrDefault("submitted", 0L);
-						long requestedCount1 = statusCounts1.getOrDefault("request", 0L);
-						long rejectedCount1 = statusCounts1.getOrDefault("rejected", 0L);
-						long approvedCount1 = statusCounts1.getOrDefault("approved", 0L);
+						<%QuotationRegisterService quoteregservice1 = new QuotationRegisterService();
+							Map<String, Long> statusCounts1 = quoteregservice1.getQuotationStatusCounts();
+							long submittedCount1 = statusCounts1.getOrDefault("submitted", 0L);
+							long requestedCount1 = statusCounts1.getOrDefault("request", 0L);
+							long rejectedCount1 = statusCounts1.getOrDefault("rejected", 0L);
+							long approvedCount1 = statusCounts1.getOrDefault("approved", 0L);
 						%>
 
 						<li class="nav-item"><a href="#" class="nav-link"
@@ -472,21 +471,21 @@ transform:rotate(360deg);
 								long submittedCount = statusCounts.getOrDefault("submitted", 0L);
 								long requestedCount = statusCounts.getOrDefault("request", 0L);
 								long rejectedCount = statusCounts.getOrDefault("rejected", 0L);
-								long approvedCount = statusCounts.getOrDefault("approved", 0L);
-								%>
+								long approvedCount = statusCounts.getOrDefault("approved", 0L);%>
 								<li class="nav-item" id="requestedquotation"
 									style="background: #1e3934; border: 1px solid #fff; border-radius: 6px;">
-									<a href="#" class="nav-link"> <i
-										class="far fa-circle nav-icon"></i>
-										<p>REQUESTED</p> <%-- <span title="Sumitted Quotaiton Count" class="badge rounded-pill bg-primary fs-6"  style="font-size: 14px;">
-  							<%=submittedCount %>
-  							</span> --%> <span title="Requested Quotaiton Count"
+									<a href="#" class="nav-link"> 
+									<i class="far fa-circle nav-icon"></i>
+										<p>REQUESTED</p> 
+									<span title="Requested Quotaiton Count"
 										class="badge rounded-pill bg-info fs-6"
 										style="font-size: 14px;"> <%=requestedCount%>
-									</span> <span title="Approved Quotaiton Count"
+									</span> 
+									<span title="Approved Quotaiton Count"
 										class="badge rounded-pill bg-success fs-6"
 										style="font-size: 14px;"> <%=approvedCount%>
-									</span> <span title="Rejected Quotaiton Count"
+									</span> 
+									<span title="Rejected Quotaiton Count"
 										class="badge rounded-pill bg-danger" style="font-size: 14px;">
 											<%=rejectedCount%>
 									</span>
@@ -567,7 +566,8 @@ transform:rotate(360deg);
 									class="nav-link"> <i class="far fa-circle nav-icon"></i>
 										<p>REPORT</p>
 								</a></li>
-							</ul></li>
+							</ul>
+							</li>
 
 						<li class="nav-item"><a href="#" class="nav-link"
 							style="background: #5b8c84; font-weight: bold; color: white;">
@@ -663,13 +663,33 @@ transform:rotate(360deg);
 									<ul class="nav nav-treeview">
 										<li class="nav-item" id="itmwosrlno"><a href="#"
 											class="nav-link"> <i class="far fa-circle nav-icon"></i>
-												<p>Generic Item W/O Srl No.</p></a></li>
-										<li class="nav-item" id="roomshiftwithsrlno"><a href="#"
+												<p>Location Wise Report (Excel)</p></a></li>
+										<!-- <li class="nav-item" id="roomshiftwithsrlno"><a href="#"
 											class="nav-link"> <i class="far fa-circle nav-icon"></i>
-												<p>Report 2</p></a></li>
+												<p>Report 2</p></a></li> -->
 									</ul>
 							</ul>
 							</li>
+							
+							<li class="nav-item">
+							<a href="#" class="nav-link"
+							style="background: #5b8c84; font-weight: bold; color: white;">
+								<i class="fas fa-tachometer-alt nav-icon"></i>
+								<p>
+									MKJC Grievance<i class="right fas fa-angle-left"></i>
+								</p>
+							</a>
+							<ul class="nav nav-treeview">
+								<li class="nav-item" id="raiseticket">
+								<a href="#"	class="nav-link"> <i class="far fa-circle nav-icon"></i>
+										<p>Raise Ticket</p>
+								</a>
+								</li>
+							</ul>
+							
+							
+							</li>
+							
 						<!-- <li class="nav-item"><a href="#" class="nav-link"
 							style="background: #5b8c84; font-weight: bold; color: white;">
 								<i class="fas fa-tachometer-alt nav-icon"></i>
@@ -835,8 +855,7 @@ transform:rotate(360deg);
 		src="<%=request.getContextPath()%>/assets/js/form-validation.js"
 		type="text/javascript"></script>
 	<script src="<%=request.getContextPath()%>/assets/js/map/d3.min.js"></script>
-	<script>var contextPath="<%=request.getContextPath()%>
-		";
+	<script>var contextPath="<%=request.getContextPath()%>";
 	</script>
 	<script src="<%=request.getContextPath()%>/assets/js/client.js"></script>
 	<script src="<%=request.getContextPath()%>/assets/js/map/floor-map.js"></script>

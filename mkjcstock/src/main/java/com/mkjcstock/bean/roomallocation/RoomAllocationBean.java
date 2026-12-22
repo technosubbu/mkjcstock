@@ -153,6 +153,7 @@ private String sitrsid;
 private String sitrsrid;
 private String vendorname;
 private String blockid;
+private String instiinvceno;
 
 public String getQuotationdate() {
 	return quotationdate;
@@ -1066,5 +1067,11 @@ public String getBlockid() {
 }
 public void setBlockid(String blockid) {
 	this.blockid = blockid;
+}
+public String getInstiinvceno() {
+	return instiinvceno;
+}
+public void setInstiinvceno(String instiinvceno) {
+	this.instiinvceno = instiinvceno;
 }
 }

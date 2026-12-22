@@ -22,8 +22,7 @@
 <%@page import="java.util.List"%>
 <%@page import="java.util.HashMap"%>
 <%@page import="java.util.Iterator"%>
-<%@page import="jakarta.servlet.*"%>
-<%@page import="jakarta.servlet.http.*"%>
+
 
 <%@ page language="java" contentType="text/html; charset=ISO-8859-1"
 	pageEncoding="ISO-8859-1"%>
@@ -196,7 +195,6 @@ table {
 	successMessage = (String) session.getAttribute("successMessage");
 	errorMessage = (String) session.getAttribute("errorMessage");
 	getdelmessage = (String) session.getAttribute("delmessage");
-
 	if (successMessage != null) {
 		message = successMessage;
 		session.removeAttribute("successMessage");
@@ -205,14 +203,11 @@ table {
 		errormessage = errorMessage;
 		session.removeAttribute("errorMessage");
 	}
-
 	if (getdelmessage != null) {
 		delmessage = getdelmessage;
 		session.removeAttribute("delmessage");
 	}
 	%>
-
-
 	<%
 	if (message != "") {
 	%>
@@ -260,6 +255,7 @@ table {
 	<%
 	}
 	%>
+
 	<div class="row">
 		<div class="col-12">
 			<div class="card">
@@ -267,31 +263,23 @@ table {
 					<h3 class="card-title">
 						<b>Vendor's Invoice Report</b>
 					</h3>
-
-
-
 				</div>
 			</div>
 		</div>
-
 	</div>
-	<div class="row">
 
+	<div class="row">
 		<div class="col-12">
-			<!--    <div class="col-md-6 mx-auto"> -->
 			<div class="card card-primary" id="billentrycard">
 				<div class="card-header">
 					<h3 class="card-title">Vendor Invoice Details</h3>
-					<!-- /.modal-content -->
 				</div>
-				<!-- /.card-header -->
+
 				<div class="card-body table-responsive">
 					<form autocomplete="off">
-
 						<div class="card col-12">
 							<div class="card-body">
 								<div class="row">
-
 									<div class="col-2">
 										<div class="form-group">
 											<label for="pracayr">Academic Year<span>**</span></label> <select
@@ -352,26 +340,21 @@ table {
 									</div>
 
 									<div class="col-4">
-										<label for="prllvendorlist">Vendor List</label> <select
-											class="form-control" id="prllvendorlist"
+										<label for="prllvendorlist">Vendor List</label> 
+										<select class="form-control" id="prllvendorlist"
 											name="prllvendorlist" required>
 											<option value="">Select Any One</option>
-											<%
-											VendorProfileService vdrService = new VendorProfileService();
+											<%VendorProfileService vdrService = new VendorProfileService();
 											VendorProfileBean vBean = new VendorProfileBean();
 											List<VendorProfileBean> vdrBean = vdrService.getFilterBasedBusinessNameList(vBean);
 											Iterator<VendorProfileBean> vdrItrBean = vdrBean.listIterator();
 											while (vdrItrBean.hasNext()) {
 												VendorProfileBean sbd = new VendorProfileBean();
-												sbd = (VendorProfileBean) vdrItrBean.next();
-											%>
+												sbd = (VendorProfileBean) vdrItrBean.next();%>
 											<option value="<%=sbd.getVdrid()%>">
 												<%=sbd.getBusinessname()%>
 											</option>
-											<%
-											}
-											%>
-
+											<%	}	%>
 										</select>
 									</div>
 
@@ -380,7 +363,6 @@ table {
 						</div>
 					</form>
 					<div class="row">
-
 						<div class="col-12">
 							<div class="card card-default">
 								<div class="card-header">
@@ -413,49 +395,33 @@ table {
 										<div class="col-3">
 											<div class="btn-group" role="group"
 												aria-label="Vendor wise Reports">
-												<button type="button" class="btn btn-light" id="downallvdrexclinvdls"><i class="fas fa-file-excel"></i>&nbsp;All the Invoices</button>
-												<button type="button" class="btn btn-light" id="downfiltrvdrexclinvdls"><i class="fas fa-file-excel"></i>&nbsp;Filter applied</button>
-												
+												<button type="button" class="btn btn-light"
+													id="downallvdrexclinvdls">
+													<i class="fas fa-file-excel"></i>&nbsp;All the Invoices
+												</button>
+												<button type="button" class="btn btn-light"
+													id="downfiltrvdrexclinvdls">
+													<i class="fas fa-file-excel"></i>&nbsp;Filter applied
+												</button>
 											</div>
 										</div>
-
 									</div>
-									
-									
 								</div>
-
 							</div>
 						</div>
-
-
 					</div>
-
 				</div>
-
-				<!-- <div class="card-footer justify-content-between">
-					<button type="button" class="btn btn-default">Close</button>
-					<input type="submit" class="btn btn-success ml-8"
-						value="Attach File" onclick="addinvfileattach()">
-				</div> -->
 			</div>
-
 		</div>
-
 	</div>
-
-
 	<%
 	} else {
-
 	HttpSession session1 = request.getSession();
 	session1.removeAttribute("username");
-
 	session1.invalidate();
 	response.sendRedirect(request.getContextPath() + "/index.html");
-
 	}
 	%>
-
 </body>
 <script
 	src="<%=request.getContextPath()%>/assets/js/jquery.dataTables.min.js"></script>

@@ -1831,7 +1831,6 @@
 		<servlet-name>GetInvoiceGenItemPropertyDetals</servlet-name>
 		<url-pattern>/portal/GetInvoiceGenItemPropertyDetals</url-pattern>
 	</servlet-mapping>
-
 	<servlet>
 		<description></description>
 		<display-name>GetDetailsFrmVdrInvoice</display-name>
@@ -1842,12 +1841,6 @@
 		<servlet-name>GetDetailsFrmVdrInvoice</servlet-name>
 		<url-pattern>/portal/GetDetailsFrmVdrInvoice</url-pattern>
 	</servlet-mapping>
-
-	<!-- <servlet> <description></description> <display-name>GetDetailsFrmVdrInvoice</display-name> 
-		<servlet-name>GetDetailsFrmVdrInvoice</servlet-name> <servlet-class>com.mkjcstock.utility.pdffileprocessor.scaninvocproces.GetDetailsFrmVdrInvoice</servlet-class> 
-		</servlet> <servlet-mapping> <servlet-name>GetDetailsFrmVdrInvoice</servlet-name> 
-		<url-pattern>/portal/GetDetailsFrmVdrInvoice</url-pattern> </servlet-mapping> -->
-
 	<servlet>
 		<description></description>
 		<display-name>AddInvoiceDetails</display-name>
@@ -1858,7 +1851,6 @@
 		<servlet-name>AddInvoiceDetails</servlet-name>
 		<url-pattern>/portal/AddInvoiceDetails</url-pattern>
 	</servlet-mapping>
-
 	<servlet>
 		<description></description>
 		<display-name>AddInvoiceDetailsUser</display-name>
@@ -3801,5 +3793,20 @@
     	<servlet-name>BlkSpecItmSrlnoShftRprtExcel</servlet-name>
     	<url-pattern>/portal/BlkSpecItmSrlnoShftRprtExcel</url-pattern>
 	</servlet-mapping>
-
+	<servlet>
+    	<servlet-name>GetGenItemImages</servlet-name>
+    	<servlet-class>com.mkjcstock.controller.grievance.genericitemimg.GetGenItemImages</servlet-class>
+	</servlet>
+	<servlet-mapping>
+    	<servlet-name>GetGenItemImages</servlet-name>
+    	<url-pattern>/portal/GetGenItemImages</url-pattern>
+	</servlet-mapping>
+	<servlet>
+    	<servlet-name>AddGrievanceDetails</servlet-name>
+    	<servlet-class>com.mkjcstock.controller.grievance.raiseticket.AddGrievanceDetails</servlet-class>
+	</servlet>
+	<servlet-mapping>
+    	<servlet-name>AddGrievanceDetails</servlet-name>
+    	<url-pattern>/portal/AddGrievanceDetails</url-pattern>
+	</servlet-mapping>
 </web-app>

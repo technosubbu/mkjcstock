@@ -94,6 +94,7 @@ private String datevalue;
 private String roomnumber;
 private String remainingcount;
 private String itemmodelimage;
+private String totalquantity;
 
 public String getQuotationdate() {
 	return quotationdate;
@@ -647,4 +648,12 @@ public String getItemmodelimage() {
 public void setItemmodelimage(String itemmodelimage) {
 	this.itemmodelimage = itemmodelimage;
 }
+public String getTotalquantity() {
+	return totalquantity;
+}
+public void setTotalquantity(String totalquantity) {
+	this.totalquantity = totalquantity;
+}
+
+
 }

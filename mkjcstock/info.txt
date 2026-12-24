@@ -226,7 +226,6 @@ foreign key (acadid) references academicyear(acadid),foreign key(bloid) referenc
 foreign key (floid) REFERENCES floor(floid),FOREIGN KEY (romid) REFERENCES room(romid),
 foreign key (spaceid) references spacesorareas(spaceid));
 
-//
 alter table invoicedetails add remqty double(19,2) after quantity;
 alter table itemspecinvoicedetails add remqty double(19,2) after quantity;
 
@@ -252,7 +251,6 @@ foreign key(qureid) references quotationregister(qureid),foreign key(genitemid) 
 foreign key(invid) references invoicedetails(invid),foreign key(invfaid) references invfileattach(invfaid),
 foreign key(invpropsnid) references invitemspecserialnos(invpropsnid));
 
-//
 create table itemroomallocation(grialid int(8) primary key auto_increment not null,acadid int(3),depid int(3),qureid int(3),
 genitemid int(8),invid bigint(10),romid int(3), allotedqty varchar(30),shiftqty varchar(30),datevalue date,description varchar(300),status varchar(100),
 username varchar(100),createdat datetime,foreign key(acadid) references academicyear(acadid), 
@@ -286,7 +284,6 @@ foreign key(invid) references invoicedetails(invid),foreign key(invfaid) referen
 foreign key(romid) references room(romid),foreign key(itspecinvid) references itemspecinvoicedetails(itspecinvid),
 foreign key(invpropsnid) references invitemspecserialnos(invpropsnid));
 
-//
 create table roomshifting(rsftid int(8)primary key auto_increment not null,acadid int(3), depid int(3),
 qureid int(3),genitemid int(8),invid bigint(10),grialid int(8),fromromid int(3),toromid int(3),shiftqty varchar(30),
 datevalue date,filename varchar(300),description varchar(500),username varchar(100),status varchar(30),createdat datetime,
@@ -320,6 +317,15 @@ foreign key(invid) references invoicedetails(invid), foreign key(fromromid) refe
 foreign key(agenitmspsrlid) references allotgenitemspecromsrlnos(agenitmspsrlid),
 foreign key(qureid) references quotationregister(qureid),foreign key(genitemid) references genericitem(genitemid),
 foreign key(toromid) references room(romid));
+
+//new table
+create table grievance(griid int(8)primary key auto_increment not null,acadid int(3),depid int(3),qureid int(3),
+genitemid int(8),grialid int(8),invid bigint(10),romid int(3),griqty varchar(8),datevalue date,description varchar(500),
+status varchar(30),username varchar(100),createdat datetime,foreign key(acadid) references academicyear(acadid), 
+foreign key(depid) references departmenttype(depid),foreign key(qureid) references quotationregister(qureid),
+foreign key(genitemid) references genericitem(genitemid),foreign key(grialid) references itemroomallocation(grialid),
+foreign key(invid) references invoicedetails(invid),foreign key(romid) references room(romid));
+
 
 // for canteen
 create table canteenitemtype(itemid int(3)primary key auto_increment not null,itemcode varchar(30),itemname varchar(300),

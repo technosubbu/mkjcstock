@@ -37,6 +37,7 @@ public class AddQualityCheck extends HttpServlet {
 			//String invsnid=requiredParameter(request, "ginvsnid", "Select the proper invoice no.");
 			String defectproduct=requiredParameter(request, "gdefectproduct", "Enter the defect product count");
 			String description=requiredParameter(request, "gdescription", "Enter the description");
+			String gtotqty=requiredParameter(request,"gtotqty","Total quantity details is not available");
 			QualityCheckingBean bean = new QualityCheckingBean();
 			bean.setAcadid(acadid);
 			bean.setDepid(depid);
@@ -49,8 +50,8 @@ public class AddQualityCheck extends HttpServlet {
 			bean.setStatus("active");
 			bean.setDefectproduct(defectproduct);
 			bean.setDescription(description);
+			bean.setTotalquantity(gtotqty);
 			QualityCheckService service = new QualityCheckService();
-			
 			QualityCheckingBean result = service.addQualityCheckDetails(bean);
 			if (result == null) {
 				session.setAttribute("errorMessage", "Quality check could not be saved.");

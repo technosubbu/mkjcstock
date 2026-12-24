@@ -4,9 +4,6 @@ import java.sql.Connection;
 import java.util.List;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-
-import com.mkjcstock.bean.general.accounts.settings.IncomExpendSettingsBean;
-import com.mkjcstock.bean.invoice.InvoiceBean;
 import com.mkjcstock.bean.qualtychck.QualityCheckingBean;
 import com.mkjcstock.dao.connection.DBConnection;
 import com.mkjcstock.dao.connection.Manager.transaction.TransactionManager;
@@ -26,7 +23,6 @@ public class QualityCheckService {
 			log.info("Quality check creation started");
 			con = db.getconnection();
 			TransactionManager.begin(con);
-
 			QualityCheckingBean existing = dao.getQualityCheckInvoiceDetails(con, bean);
 			if (existing != null) {
 				throw new IllegalArgumentException(

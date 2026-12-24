@@ -154,6 +154,7 @@ private String sitrsrid;
 private String vendorname;
 private String blockid;
 private String instiinvceno;
+private String genitemphoto;
 
 public String getQuotationdate() {
 	return quotationdate;
@@ -1074,4 +1075,11 @@ public String getInstiinvceno() {
 public void setInstiinvceno(String instiinvceno) {
 	this.instiinvceno = instiinvceno;
 }
+public String getGenitemphoto() {
+	return genitemphoto;
+}
+public void setGenitemphoto(String genitemphoto) {
+	this.genitemphoto = genitemphoto;
+}
+
 }

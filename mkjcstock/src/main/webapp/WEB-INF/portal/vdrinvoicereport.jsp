@@ -274,7 +274,6 @@ table {
 				<div class="card-header">
 					<h3 class="card-title">Vendor Invoice Details</h3>
 				</div>
-
 				<div class="card-body table-responsive">
 					<form autocomplete="off">
 						<div class="card col-12">
@@ -309,8 +308,7 @@ table {
 												class="form-control getdepquotpricltupld" id="prltgetdept"
 												name="prltgetdept" required>
 												<option value="">Select Any One</option>
-												<%
-												DepartmentSettingsService depService = new DepartmentSettingsService();
+												<%DepartmentSettingsService depService = new DepartmentSettingsService();
 												DepartmentSettingsBean dBean = new DepartmentSettingsBean();
 												List<DepartmentSettingsBean> dListBean = depService.getFilterBasedDepartmentNameList(dBean);
 												Iterator<DepartmentSettingsBean> dItrBean = dListBean.listIterator();

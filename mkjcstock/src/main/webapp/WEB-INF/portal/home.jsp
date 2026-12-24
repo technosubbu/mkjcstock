@@ -835,18 +835,14 @@ transform:rotate(360deg);
 	<!-- Tempusdominus Bootstrap 4 -->
 	<script src="<%=request.getContextPath()%>/assets/js/moment.min.js"></script>
 	<!-- <script src="https://www.gstatic.com/charts/loader.js"></script> -->
-	<script
-		src="<%=request.getContextPath()%>/assets/js/tempusdominus-bootstrap-4.min.js"></script>
+	<script src="<%=request.getContextPath()%>/assets/js/tempusdominus-bootstrap-4.min.js"></script>
 
 	<!-- AdminLTE App -->
 	<script src="<%=request.getContextPath()%>/assets/js/adminlte.js"></script>
 	<!-- AdminLTE for demo purposes -->
-
-	<script
-		src="<%=request.getContextPath()%>/assets/js/jquery-validation/jquery.validate.js"
+	<script src="<%=request.getContextPath()%>/assets/js/jquery-validation/jquery.validate.js"
 		type="text/javascript"></script>
-	<script
-		src="<%=request.getContextPath()%>/assets/js/jquery-validation/jquery.validate.min.js"
+	<script src="<%=request.getContextPath()%>/assets/js/jquery-validation/jquery.validate.min.js"
 		type="text/javascript"></script>
 	<script
 		src="<%=request.getContextPath()%>/assets/js/jquery-validation/additional-methods.js"
@@ -855,8 +851,7 @@ transform:rotate(360deg);
 		src="<%=request.getContextPath()%>/assets/js/form-validation.js"
 		type="text/javascript"></script>
 	<script src="<%=request.getContextPath()%>/assets/js/map/d3.min.js"></script>
-	<script>var contextPath="<%=request.getContextPath()%>";
-	</script>
+	<script>var contextPath="<%=request.getContextPath()%>";</script>
 	<script src="<%=request.getContextPath()%>/assets/js/client.js"></script>
 	<script src="<%=request.getContextPath()%>/assets/js/map/floor-map.js"></script>
 

@@ -169,8 +169,8 @@ public class AddInvoiceDetails extends HttpServlet {
 			bean.setInvfaid(invoice.getInvfaid());
 			bean.setVdrid(invoice.getVdrid());
 						
-			System.out.println("the getted invfaid "+bean.getInvfaid());
-			System.out.println("the getted vdrid "+bean.getVdrid());
+			//System.out.println("the getted invfaid "+bean.getInvfaid());
+			//System.out.println("the getted vdrid "+bean.getVdrid());
 			
 			// Add HSN Details
 			InvoiceService serviceHSN = new InvoiceService();
@@ -188,7 +188,7 @@ public class AddInvoiceDetails extends HttpServlet {
 			// Add GST Details
 			InvoiceService serviceGSTRate = new InvoiceService();
 			InvoiceBean gstResult = serviceGSTRate.addGSTRateDetailedInvoiceDetails(bean);
-			System.out.println("completed gst details");
+			//System.out.println("completed gst details");
 			if (gstResult == null || gstResult.getGstid() == null || gstResult.getGstid().trim().isEmpty()) {
 			    request.getSession().setAttribute("errorMessage", "GST Rate Details not saved.");
 			    dispatcher.forward(request, response);
@@ -196,7 +196,7 @@ public class AddInvoiceDetails extends HttpServlet {
 			}
 
 			bean.setGstid(gstResult.getGstid());
-			System.out.println("bean.getgstid value= "+bean.getGstid());
+			//System.out.println("bean.getgstid value= "+bean.getGstid());
 			// Proceed only if both IDs are available
 			if (bean.getHsnid() != null && !bean.getHsnid().trim().isEmpty()
 			        && bean.getGstid() != null && !bean.getGstid().trim().isEmpty()) 

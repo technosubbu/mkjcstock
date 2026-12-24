@@ -3,12 +3,9 @@ package com.mkjcstock.service.general.accounts.settings;
 import java.io.File;
 import java.sql.Connection;
 import java.util.List;
-
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-
 import com.mkjcstock.bean.general.accounts.settings.IncomExpendSettingsBean;
-import com.mkjcstock.bean.pricelist.plcomparison.PLComparisonBean;
 import com.mkjcstock.dao.connection.DBConnection;
 import com.mkjcstock.dao.connection.Manager.transaction.TransactionManager;
 import com.mkjcstock.dao.general.accounts.settings.IncomdExpenSettings;
@@ -178,37 +175,26 @@ public class IncExpenSettngsService {
 					log.info(
 							"Service: Successfully deleted Account Income and expense Details record and committed transaction. ID: {}",
 							trimmedId);
-
 				} else {
-
 					TransactionManager.rollback(con);
 					log.warn(
 							"Service: Failed to delete Account Income and expense Details record or zero rows affected. Transaction rolled back. ID: {}",
 							trimmedId);
-
 					allDeletionsSuccessful = false;
 				}
-
 			} catch (DatabaseConnectionException e) {
-
 				TransactionManager.rollback(con);
 				log.error(
 						"Service: Database error while deleting Account Income and expense Details. Transaction rolled back. ID: {}",
 						trimmedId, e);
-
 				allDeletionsSuccessful = false;
-
 			} catch (Exception e) {
-
 				TransactionManager.rollback(con);
 				log.error(
 						"Service: Unexpected error while deleting Account Income and expense Details. Transaction rolled back. ID: {}",
 						trimmedId, e);
-
 				allDeletionsSuccessful = false;
-
 			} finally {
-
 				// Clean up and release database session connections back to pool arrays
 				try {
 					TransactionManager.end(con);
@@ -303,23 +289,18 @@ public class IncExpenSettngsService {
 	public boolean updateInvoiceExpense(IncomExpendSettingsBean bean) {
 		Connection con = null;
 		String propId = (bean != null) ? bean.getInvexid() : null;
-
 		log.debug("Service starting invoice expense update process. Target ID: {}", propId);
-
 		try {
 			// 1. Fetch the managed transaction connection
 			con = db.getconnection();
 			log.trace("Database connection established for specification update invoice expense.  ID: {}", propId);
-
 			// 2. Open explicit transaction block boundary
 			TransactionManager.begin(con);
 			log.trace("Transaction context initiated for ID: {}", propId);
-
 			// 3. Execute the DAO operation passing the connection context down
 			// Ensure this exact signature is implemented inside your Specification DAO
 			// class
 			boolean status = oDao.updateInvoiceExpense(con, bean);
-
 			if (status) {
 				// Commit structural textual adjustments securely to the storage engine
 				TransactionManager.commit(con);
@@ -330,9 +311,7 @@ public class IncExpenSettngsService {
 				log.warn("DAO reported zero rows modified for invoice expense updates. Transaction rolled back ID: {}",
 						propId);
 			}
-
 			return status;
-
 		} catch (Exception e) {
 			// Rollback on runtime data conversion failures or general database errors
 			TransactionManager.rollback(con);
@@ -438,7 +417,6 @@ public class IncExpenSettngsService {
 			db.closeConnection(con);
 		}
 	}
-	
 	
 
 	public IncomExpendSettingsBean createGenItmMdlImg(
@@ -860,10 +838,7 @@ public class IncExpenSettngsService {
 	        );
 	    }
 	}
-	
-	
-	
-	
+		
 	public boolean deleteGenItmMdlImg(String itmmdlimgid)
 	        throws Exception {
 

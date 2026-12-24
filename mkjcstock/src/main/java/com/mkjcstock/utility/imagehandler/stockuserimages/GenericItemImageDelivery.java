@@ -23,7 +23,6 @@ public class GenericItemImageDelivery extends HttpServlet {
     // Use platform-independent File.separator or ensure slashes are correct for your OS.
     private static final String IMAGE_BASE_DIRECTORY =
     	    File.separator + "opt" + File.separator + "stockerp" + File.separator + "stockgenericitemphoto";
-    
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
         String requestedFileName = request.getParameter("file");
@@ -32,7 +31,6 @@ public class GenericItemImageDelivery extends HttpServlet {
             // Decode the filename in case it was URL encoded (good practice)
             requestedFileName = URLDecoder.decode(requestedFileName, "UTF-8");
         }
-
         // Basic security check: prevent path traversal and ensure a filename is provided
         if (requestedFileName == null || requestedFileName.isEmpty() || requestedFileName.contains("..") || requestedFileName.contains(File.separator) || requestedFileName.contains("/")) {
             response.sendError(HttpServletResponse.SC_BAD_REQUEST, "Invalid file name specified.");

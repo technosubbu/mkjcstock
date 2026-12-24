@@ -379,7 +379,7 @@ table {
 				</div>
 				<div class="card-footer bg-light">
 					<div class="form-row align-items-end">
-						<!-- Quotation Number -->
+						
 						<div class="col-lg-9 col-md-8 col-sm-12">
 							<div class="form-group mb-0">
 								<label for="prllvendorlist" class="font-weight-bold">
@@ -387,11 +387,9 @@ table {
 								</label> <select class="form-control" id="prllvendorlist"
 									name="prllvendorlist">
 									<option value="">Select Vendor Name</option>
-
 								</select>
 							</div>
 						</div>
-						<!-- Add Button -->
 						<div class="col-lg-3 col-md-4 col-sm-12 mt-3 mt-md-0">
 							<button type="button" class="btn btn-success btn-block"
 								onclick="updtfinavdrstatus()">

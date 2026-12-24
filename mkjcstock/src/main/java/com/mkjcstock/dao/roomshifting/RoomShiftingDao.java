@@ -1076,6 +1076,8 @@ public class RoomShiftingDao extends BaseDAO {
 	    return request;
 	}
 	
+	
+	
 	public List<RoomAllocationBean> getRoomAllocationDetails(Connection con, RoomAllocationBean bb) {
 		PreparedStatement ps = null;
 		ResultSet rs = null;

@@ -1,4 +1,3 @@
-
 <%@page import="com.mkjcstock.bean.general.sitesettings.block.BlockSettingsBean"%>
 <%@page import="com.mkjcstock.service.general.sitesettings.block.BlockSettingsService"%>
 <%@page import="com.google.gson.Gson"%>
@@ -17,107 +16,84 @@
 <link rel="stylesheet" href="assets/css/responsive.bootstrap4.min.css">
 <link rel="stylesheet" href="assets/css/sansuriya.css">
 <style>
-.autocomplete-item {
-	padding: 6px;
-	cursor: pointer;
+.room-item-img {
+    display: block;
+    width: 100% !important;
+    height: 220px !important;
+    max-width: 100%;
+    object-fit: contain !important;
+    object-position: center;
+    border-radius: 6px;
+    cursor: default !important;
+    transform: none !important;
+    transition: none !important;
 }
 
-.autocomplete-item:hover, .autocomplete-item.active {
-	background: #efefef;
+.room-item-img:hover {
+    transform: none !important;
+    scale: 1 !important;
+    zoom: 1 !important;
 }
 
-table {
-	width: 100% !important;
-	table-layout: fixed;
-	font-size: 12px;
+/* Three-column infinite grid */
+#roomImages {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+    padding: 15px;
 }
 
-.btn-xxs {
-	padding: 1px 4px;
-	font-size: 10px;
-	line-height: 1;
-	border-radius: 2px;
+/* Item card */
+#roomImages .card {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    overflow: visible !important;
+    border-radius: 8px;
 }
 
-.table td {
-	padding: .15rem .3rem !important;
+#roomImages .card-body {
+    padding: 8px;
 }
 
-/* Header */
-.table-head-fixed thead th {
-	position: sticky;
-	top: 0;
-	z-index: 20;
-	font-size: 12px;
-	font-weight: 600;
-	text-transform: uppercase;
-}
-
-/* Hover */
-.table-hover tbody tr:hover {
-	background: #fff3cd;
-}
-
-/* Item Name */
 .item-name {
-	color: #0d6efd;
-	font-weight: 600;
+    font-size: 17px;
+    font-weight: bold;
+    color: #343a40;
+    margin: 10px 0;
 }
 
-/* Quantity */
-.qty {
-	color: #6c757d;
+.item-qty {
+    font-size: 15px;
+    font-weight: 600;
+    margin: 15px 0;
+    color: #555;
 }
 
-/* Price */
-.price {
-	color: #17a2b8;
+.raise-ticket-btn {
+    display: inline-block;
+    min-width: 150px;
+    margin: 10px auto;
+    font-weight: 600;
+    border-radius: 5px;
 }
 
-/* Amount */
-.amount {
-	color: #28a745;
-	font-weight: bold;
+
+/* Tablet */
+@media (max-width: 768px) {
+    #roomImages {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
 }
 
-/* Specifications box */
-.spec-box {
-	background: #f4f6f9;
-	border-left: 4px solid #17a2b8;
-	border-radius: 4px;
-	padding: 6px 10px;
-	font-size: 14px;
-}
-
-.spec-box strong {
-	color: #343a40;
-}
-
-/* Edit button */
-.btn-edit {
-	background: #17a2b8;
-	border-color: #17a2b8;
-}
-
-/* Delete button */
-.btn-delete {
-	background: #dc3545;
-	border-color: #dc3545;
-}
-
-.table-head-fixed thead th {
-	background: #fff;
-	color: #000 !important;
-}
-
-#specification .badge {
-	white-space: normal;
-	word-break: break-word;
-	line-height: 2;
+/* Mobile */
+@media (max-width: 480px) {
+    #roomImages {
+        grid-template-columns: repeat(1, minmax(0, 1fr));
+    }
 }
 </style>
 </head>
-
 <body>
 	<%
 	if ((session.getAttribute("username")) != null) {
@@ -137,7 +113,6 @@ table {
 		}
 	}
 	%>
-
 	<%
 	String datevalue = (String) (request.getAttribute("udatevalue") != null
 			? request.getAttribute("udatevalue")
@@ -157,7 +132,6 @@ table {
 	String sgst = (String) (request.getAttribute("sgst") != null
 			? request.getAttribute("sgst")
 			: request.getSession().getAttribute("default_sgst"));
-
 	String getdatevalue = (datevalue == null) ? "not set" : datevalue;
 	String getucusdetails = (ucusdetails == null) ? "not set" : ucusdetails;
 	String getucusdetailsname = (ucusdetailsname == null) ? "not set" : ucusdetailsname;
@@ -253,57 +227,49 @@ table {
 			</div>
 		</div>
 	</div>
-
 	<div class="row">
 		<div class="col-12">
 			<div class="card card-primary">
 				<div class="card-header">
 					<h3 class="card-title">Site Details</h3>
-					<!-- /.modal-content -->
 				</div>
-				<!-- /.card-header -->
-				<div class="card-body table-responsive">
+				<div class="card-body">
 					<form autocomplete="off">
-						<div class="card col-12">
-							<div class="card-body">
-								<div class="row">
-									<div class="col-4">
-										<div class="form-group">
-											<label for="blockname">BLOCK NAME</label> <select
-												class="form-control getfloorbafloor" id="blockname"
-												name="blockname">
-												<option value="">Select Any One</option>
-												<%BlockSettingsService service = new BlockSettingsService();
-												BlockSettingsBean bean = new BlockSettingsBean();
-												List<BlockSettingsBean> listBean = service.getFilterBasedBlockNameList(bean);
-												Iterator<BlockSettingsBean> acairb = listBean.listIterator();
-												while (acairb.hasNext()) {
-													BlockSettingsBean sbd = new BlockSettingsBean();
-													sbd = (BlockSettingsBean) acairb.next();
-												%>
-												<option value="<%=sbd.getBloid()%>"><%=sbd.getBlockname()%></option>
-												<%}%>
-											</select>
-										</div>
-									</div>
-									<div class="col-3">
-										<div class="form-group">
-											<label for="floorname">FLOOR NAME</label> <select
-												class="form-control getroomdetails" id="floorname"
-												name="floorname">
-												<option value="">Select Any One</option>
-											</select>
-										</div>
-									</div>
-									<div class="col-4">
-										<div class="form-group">
-											<label for="roomnumber">Room Number & (Purpose)</label> <select
-												class="form-control getalloteditemdetails" id="roomnumber" name="roomnumber">
-												<option value="">Select Any One</option>
-											</select>
-										</div>
-									</div>
-
+						<div class="row">
+							<div class="col-4">
+								<div class="form-group">
+									<label for="blockname">BLOCK NAME</label> <select
+										class="form-control getfloorbafloor" id="blockname"
+										name="blockname">
+										<option value="">Select Any One</option>
+										<%BlockSettingsService service = new BlockSettingsService();
+										BlockSettingsBean bean = new BlockSettingsBean();
+										List<BlockSettingsBean> listBean = service.getFilterBasedBlockNameList(bean);
+										Iterator<BlockSettingsBean> acairb = listBean.listIterator();
+										while (acairb.hasNext()) {
+											BlockSettingsBean sbd = new BlockSettingsBean();
+											sbd = (BlockSettingsBean) acairb.next();%>
+										<option value="<%=sbd.getBloid()%>"><%=sbd.getBlockname()%></option>
+										<%}%>
+									</select>
+								</div>
+							</div>
+							<div class="col-3">
+								<div class="form-group">
+									<label for="floorname">FLOOR NAME</label> <select
+										class="form-control getroomdetails" id="floorname"
+										name="floorname">
+										<option value="">Select Any One</option>
+									</select>
+								</div>
+							</div>
+							<div class="col-4">
+								<div class="form-group">
+									<label for="roomnumber">Room Number &amp; (Purpose)</label> <select
+										class="form-control getmoreimgdetails" id="roomnumber"
+										name="roomnumber">
+										<option value="">Select Any One</option>
+									</select>
 								</div>
 							</div>
 						</div>
@@ -313,41 +279,61 @@ table {
 		</div>
 	</div>
 
-	
+	<div id="updateacademicyear-modal" class="modal fade"
+		data-backdrop="false" tabindex="-1" aria-hidden="true">
+		<div class="modal-dialog">
+			<div class="modal-content">
+				<form class="updatedepartment" name="updatedepartment" method="post"
+					action="">
+					<div class="modal-header">
+						<h4 class="modal-title">Raise Ticket</h4>
+						<button type="button" class="close" data-dismiss="modal"
+							aria-label="Close">
+							<span aria-hidden="true">&times;</span>
+						</button>
+					</div>
+					<div class="modal-body" id="updatedeptmodalbodycontent"></div>
+					<div class="modal-footer justify-content-between">
+						<button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+						<input type="button" class="btn btn-primary" value="Add"
+							onclick="raisegrievanceticket()">
+					</div>
+				</form>
+			</div>
+		</div>
+	</div>
 
+	<div class="row">
+		<div class="col-12">
+			<div class="card card-primary">
+			<div class="card-header">
+					<h3 class="card-title">
+						<b>Generic Item Images</b>
+					</h3>
+			</div>
+				<div id="roomImages"></div>
+			</div>
+		</div>
+	</div>
 	
-
-	
-
 	<%
 	} else {
-
 	HttpSession session1 = request.getSession();
 	session1.removeAttribute("username");
-
 	session1.invalidate();
 	response.sendRedirect(request.getContextPath() + "/index.html");
-
 	}
 	%>
-
 </body>
-<script
-	src="<%=request.getContextPath()%>/assets/js/jquery.dataTables.min.js"></script>
-<script
-	src="<%=request.getContextPath()%>/assets/js/dataTables.bootstrap4.min.js"></script>
-<script
-	src="<%=request.getContextPath()%>/assets/js/dataTables.responsive.min.js"></script>
-<script
-	src="<%=request.getContextPath()%>/assets/js/responsive.bootstrap4.min.js"></script>
-<script
-	src="<%=request.getContextPath()%>/assets/js/jquery-validation/jquery.validate.js"
+<script src="<%=request.getContextPath()%>/assets/js/jquery.dataTables.min.js"></script>
+<script src="<%=request.getContextPath()%>/assets/js/dataTables.bootstrap4.min.js"></script>
+<script src="<%=request.getContextPath()%>/assets/js/dataTables.responsive.min.js"></script>
+<script src="<%=request.getContextPath()%>/assets/js/responsive.bootstrap4.min.js"></script>
+<script src="<%=request.getContextPath()%>/assets/js/jquery-validation/jquery.validate.js"
 	type="text/javascript"></script>
-<script
-	src="<%=request.getContextPath()%>/assets/js/jquery-validation/jquery.validate.min.js"
+<script src="<%=request.getContextPath()%>/assets/js/jquery-validation/jquery.validate.min.js"
 	type="text/javascript"></script>
-<script
-	src="<%=request.getContextPath()%>/assets/js/jquery-validation/additional-methods.js"
+<script src="<%=request.getContextPath()%>/assets/js/jquery-validation/additional-methods.js"
 	type="text/javascript"></script>
 
 <script src="<%=request.getContextPath()%>/assets/js/client.js"

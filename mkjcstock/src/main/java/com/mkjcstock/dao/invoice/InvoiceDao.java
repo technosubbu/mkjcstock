@@ -450,7 +450,7 @@ public class InvoiceDao extends BaseDAO  {
 		PreparedStatement ps = null;
 		ResultSet rs = null;
 		String sql = "insert into invoicedetails(acadid,depid,qureid,genitemid,"
-				+ "vdrid,invfaid,gstid,rate,hsnid,quantity,unit,discount,totalamount,gstrate,username,description,status,createdat,igst)"
+				+ "vdrid,invfaid,gstid,rate,hsnid,quantity,remqty,unit,discount,totalamount,gstrate,username,description,status,createdat,igst)"
 				+ " values(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,now(),?)";
 		try {
 			log.info("InvoiceDao : Insert started");
@@ -465,14 +465,15 @@ public class InvoiceDao extends BaseDAO  {
 			ps.setString(8, bb.getInvrate());
 			ps.setString(9, bb.getHsnid());
 			ps.setString(10, bb.getInvqty());
-			ps.setString(11, bb.getInvunit());
-			ps.setString(12, bb.getInvdiscount());
-			ps.setString(13, bb.getInvamount());
-			ps.setString(14, bb.getGstrate());
-			ps.setString(15, bb.getUsername());
-			ps.setString(16, bb.getDescription());
-			ps.setString(17, bb.getStatus());
-			ps.setString(18, bb.getIgstpercentage());
+			ps.setString(11, bb.getInvqty());
+			ps.setString(12, bb.getInvunit());
+			ps.setString(13, bb.getInvdiscount());
+			ps.setString(14, bb.getInvamount());
+			ps.setString(15, bb.getGstrate());
+			ps.setString(16, bb.getUsername());
+			ps.setString(17, bb.getDescription());
+			ps.setString(18, bb.getStatus());
+			ps.setString(19, bb.getIgstpercentage());
 			int rows = ps.executeUpdate();
 			if (rows > 0) {
 				createdBean = bb;

@@ -8252,6 +8252,74 @@ function loadVendorAttachmentsuser(qureid, acadid, depid, qplid) {
 	});
 }
 
+function addquopricelistattachment() {
+	var fd = new FormData();
+	let fileInput = $('#qattachment')[0];
+	if (fileInput.files.length > 0) {
+		fd.append('file', fileInput.files[0]);
+	}
+	let acadid = $('#pracayr').val();
+	let depid = $('#prltgetdept').val();
+	let qureid = $('#pllqouteno').val();
+	let qplid = $('#prllvendorlist').val();
+	$('.green-border').removeClass('green-border');
+	// Quotation validation
+	if (qureid === 'null' || qureid === '' || qureid === null) {
+		$('#plqouteno').addClass('green-border').focus();
+		alert("Refresh the page and try again...!");
+		return false;
+	}
+	// File validation
+	if ($('#qattachment').get(0).files.length === 0) {
+		alert("Attach concern file");
+		$('#qattachment').addClass('green-border').focus();
+		return false;
+	}
+	function isEmpty(v) {
+		return v === undefined || v === null || v === '' || v === 'null' || Number(v) === 0;
+	}
+	const checks = [
+		{ val: qplid, id: '#prllvendorlist', msg: 'Select the appropriate value' },
+		{ val: acadid, id: '#pracayr', msg: 'Select appropriate academic year' },
+		{ val: depid, id: '#prltgetdept', msg: 'Select appropriate Department' },
+		{ val: qureid, id: '#plqouteno', msg: 'Select appropriate value' },
+	];
+	for (const check of checks) {
+		if (isEmpty(check.val)) {
+			alert(check.msg);
+			const $el = $(check.id);
+			$el.addClass('green-border').focus();
+			$('html, body').animate({
+				scrollTop: $el.offset().top - 100
+			}, 400);
+			return false;
+		}
+	}
+	// Append values to FormData
+	fd.append('acadid', acadid);
+	fd.append('depid', depid);
+	fd.append('qplid', qplid);
+	fd.append('qureid', qureid);
+	// === If validations pass ===
+	$('#prllvendorlist,#pracayr,#prltgetdept,#plqouteno')
+		.removeClass('green-border');
+	$.ajax({
+		url: "portal/AddQuotationPriceListAttachment",
+		data: fd,
+		type: "post",
+		processData: false,
+		contentType: false,
+		success: function(data) {
+			$(".content-wrapper").html(data);
+			$(window).scrollTop(0);
+		},
+		error: function(xhr, status, error) {
+			console.error("AJAX Error loading file:", error);
+			alert("Error loading file.");
+		}
+	});
+}
+
 function addquopricelistattachmentuser() {
 	var fd = new FormData();
 	let fileInput = $('#qattachment')[0];
@@ -13947,6 +14015,8 @@ function addtoqcdefect() {
 	let invsnid = 'NA';
 	let defectproduct = $('#difproduct').val();
 	let description = $('#descdet').val();
+	let totqty=$('#viqty').val();
+	
 	if (acadid === 'null' || acadid === '' || acadid === null) {
 		$('#pracayr').addClass('green-border').focus();
 		alert("Select the Academic year...!");
@@ -13999,7 +14069,8 @@ function addtoqcdefect() {
 		{ val: qupreid, id: '#plgenitemva', msg: 'Select the proper generic item' },
 		{ val: invoiceno, id: '#hiddeninvid', msg: 'Refresh and try again' },
 		{ val: defectproduct, id: '#difproduct', msg: 'Enter the Defect Product' },
-		{ val: description, id: '#descdet', msg: 'Enter the description Details' }
+		{ val: description, id: '#descdet', msg: 'Enter the description Details' },
+		{ val: totqty, id:'#viqty', msg:'Total quantity of the current Item is not displayed'}
 	];
 	for (const check of checks) {
 		if (isEmpty(check.val)) {
@@ -14019,6 +14090,7 @@ function addtoqcdefect() {
 	fd.append('ginvsnid', invsnid);
 	fd.append('gdefectproduct', defectproduct);
 	fd.append('gdescription', description);
+	fd.append('gtotqty',totqty);
 	$('#pracayr,#prltgetdept,#qureid,#plgenitemva,#plgenitemva').removeClass('green-border');
 	$.ajax({
 		url: "portal/AddQualityCheck",
@@ -23231,17 +23303,17 @@ function loaditemallotdetails(qureid, acadid, depid, qupreid, genitemid) {
 			$('#radefitem, #udescription')
 				.val("")
 				.prop('readonly', true);
-			$('#ratotitem').val();
-			$('#ratotitemunit').val();
+			$('#ratotitem').val('');
+			$('#ratotitemunit').val('');
 			$('#nitemcode').val('');
-			$('#raremitem').val();
+			$('#raremitem').val('');
 			if (data && data.length > 0) {
 				$.each(data, function(index, item) {
 					var deftprdcnt = item.dfctprodcnt || '0';
 					var qcdes = item.qcdescription || 'Unknown Property';
 					var qtyvalue = item.invqty || '';
 					var unitvalue = item.invunit || '';
-					var remcountdet = item.remainingcount || '';
+					var remcountdet = item.remainingcount || '0';
 					var nitmmdlimg = item.itemmodelimage || '';
 					var itmcode = item.itemcode || 'No Code';
 					var itmphotonew = item.itemphoto || '';
@@ -23389,7 +23461,7 @@ function loaditemserialnosallot(qureid, acadid, depid, qupreid, genitemid) {
 					$tbody.append(rowHtml);
 				});
 			} else {
-				$tbody.html('<tr><td colspan="3" class="text-center text-danger p-3">No serial numbers found for this item.</td></tr>');
+			$tbody.html('<tr><td colspan="3" class="text-center text-danger p-3">No serial numbers found for this item.</td></tr>');
 			}
 		},
 		error: function(xhr, status, error) {
@@ -29833,6 +29905,203 @@ $(document).ready(function() {
 	});
 });
 
+		$(document)
+	    	.off('change', '.getmoreimgdetails')
+	    	.on('change', '.getmoreimgdetails', function(e) {
+	       		e.preventDefault();
+	        	let bloid = $('#blockname').val();
+	        	let floid = $('#floorname').val();
+	        	let romid = $('#roomnumber').val();
+	        loadimgdetals(bloid, floid, romid);
+	    });
+
+		function loadimgdetals(blockid, floorid, roomid) {
+			const $container = $('#roomImages');
+			$container.html('<div class="col-12 text-center">' +
+		    	'<i class="fas fa-spinner fa-spin"></i> Loading images...' +
+		    	'</div>');
+			$.ajax({
+		    	url: 'portal/GetGenItemImages',
+		    	type: 'GET',
+		    	dataType: 'json',
+		    	data: {
+		        getblockid: blockid,
+		        getfloorid: floorid,
+		        getroomid: roomid
+		    	},
+		    success: function(items) {
+		        $container.empty();
+		        if (!items || items.length === 0) {
+		            $container.html('<div class="text-center text-muted">' +
+		                'No images available for this room.' +
+		                '</div>');
+		            return;
+		        }
+		        const displayedItems = new Set();
+				$.each(items, function(i, obj) {
+		            const filename = obj.genitemphoto;
+		            if (!filename || displayedItems.has(obj.genitemid)) {
+		                return true;
+		            }
+		            displayedItems.add(obj.genitemid);
+		            const photo = 'GenericItemImageDelivery?file=' +
+		                encodeURIComponent(filename);
+				/*	$.each(items, function(i, obj) {
+				    const filename = obj.genitemphoto;
+				    const photo = filename
+				        ? 'GenericItemImageDelivery?file=' + encodeURIComponent(filename)
+				        : 'assets/img/no-image.png';*/
+		            const itemName = $('<div>').text(obj.genericitemname || '').html();
+		            const allottedQty = obj.allotedqty != null ? obj.allotedqty : 0;
+		            const genitemid = $('<div>').text(obj.genitemid || '').html();
+		            const romid = $('<div>').text(obj.romid || roomid || '').html();
+					const grialid = obj.grialid;
+		            const imageBox = `<div class="card shadow-sm">
+		                    <div class="card-body text-center">
+		                        <h6 class="item-name">
+		                            ${itemName}
+		                        </h6>
+		                        <img src="${photo}"
+		                             class="img-fluid img-thumbnail room-item-img"
+		                             alt="${itemName}"
+		                             loading="lazy">
+
+		                        <div class="item-qty">
+		                            ALLOTTED QTY:
+		                            <span class="text-primary">
+		                                ${allottedQty}
+		                            </span>
+		                        </div>
+								<button type="button"
+								    data-toggle="modal"
+								    data-target="#updateacademicyear-modal"
+								    id="${grialid}"
+								    class="btn btn-primary raise-ticket-btn"
+								    onclick="raiseTicket('${genitemid}', '${romid}','${itemName}', '${filename}','${allottedQty}')">
+								    <i class="fas fa-ticket-alt"></i>
+								    Raise Ticket
+								</button>
+		                        </div></div></div>`;
+		            $container.append(imageBox);
+		        });
+		    },
+		    error: function(xhr, status, error) {
+		        console.error('Could not load room images:', error);
+		        $container.html('<div class="col-12 text-center text-danger">' +
+		            'Unable to load room images.' +
+		            '</div>');
+		    	}
+			});
+		}
+
+		function caldefproduct(value) {
+		    const alloted = Number($('#altqty').val());
+		    const defected = Number(value);
+		    if (!Number.isFinite(alloted) ||
+		        !Number.isFinite(defected) ||
+		        value.trim() === '' ||
+		        defected < 0 ||
+		        defected > alloted) {
+		        $('#defitm').val('');
+		        return false;
+		    }
+		    return true;
+		}
+		
+	function raiseTicket(genitemid, romid, itemName, filename, allottedqty) {
+		let grialid = event.currentTarget.id;
+		let genitemname = itemName;
+		let genfilename = filename;
+		let getitemid = genitemid;
+		let getromid = romid;
+		let gallottedqty = allottedqty;
+		let blockname = $('#blockname').find('option:selected').text().trim();
+		let floorname = $('#floorname').find('option:selected').text().trim();
+		let roomdetails = $('#roomnumber').find('option:selected').text().trim();
+		let parts = roomdetails.split('-');
+		let roomnumber = parts[0].trim();
+		let roompurpose = parts[1] ? parts[1].trim().replace(/[()]/g, '') : '';
+		$.ajax({
+		    url: "portal/UpdateAcademicFileHandler",
+		    type: "POST",
+		    data: {
+		        page: "addraiseticketpage",
+		        ggrialid: grialid,
+		        gblockname: blockname,
+		        gfloorname: floorname,
+		        groomnumber: roomnumber,
+		        groompurpose: roompurpose,
+		        ggenitemname: genitemname,
+		        ggenfilename: genfilename,
+		        ggallottedqty: gallottedqty
+		    },
+		    success: function(html) {
+		        $("#updatedeptmodalbodycontent").html(html);
+		        //initializeStatusFieldBehavior();
+		        $("#updateacademicyear-modal").modal("show");
+		    },
+		    error: function(xhr, status, error) {
+		        console.error("Update item request failed:", status, error);
+		        alert(xhr.status === 403
+		            ? "Security Error: You are not authorized."
+		            : "Unable to load the canteen item. Please try again.");
+		    }
+		});
+		}
+
+		function raisegrievanceticket() {
+			let ugrialid = $('#ugrialid').val();
+			let description = $('#description').val();
+			var fd = new FormData();
+			function isEmpty(v) {
+				return v === undefined || v === null || v === '' || v === 'null' || Number(v) === 0;
+			}
+			const checks = [{ val: grsfsrnoid, id: '#ugrialid', msg: 'Refresh and try again' },
+			{ val: description, id: '#description', msg: 'Please give some words' }];
+			for (const check of checks) {
+				if (isEmpty(check.val)) {
+					alert(check.msg);
+					const $el = $(check.id);
+					$el.addClass('green-border').focus();
+					return false;
+				}
+			}
+			fd.append('ugrialid', ugrialid);
+			fd.append('gdescription', description);
+			$('#ugrialid,#description').removeClass('green-border');
+			$.ajax({
+				url: "portal/AddGrievanceDetails",
+				data: fd,
+				type: "post",
+				processData: false,
+				contentType: false,
+				dataType: "text",
+				success: function(response) {
+					response = $.trim(response || "");
+					if (response === "SUCCESS") {
+						$("#updateroomsrlnoshiftagain-modal").modal("hide");
+						showDeleteToast("bg-success", "Operation Successful",
+							"Room shifting submitted successfully."
+						);
+					} else {
+						$("#updateroomsrlnoshiftagain-modal").modal("hide");
+						showDeleteToast("bg-danger", "Could Not Save",
+							response || "Could not save the room shift. Please try again."
+						);
+					}
+				},
+				error: function(xhr, status, error) {
+					$("#updateroomsrlnoshiftagain-modal").modal("hide");
+					console.error("Room shift request failed:", status, error);
+					const message = $.trim(xhr.responseText || "");
+					showDeleteToast("bg-danger", "Could Not Save",
+						message || "The room shift request could not be completed. Please try again."
+					);
+				}
+			});
+		}
+			
+		
 $(document).ready(function() {
 	$(document).off("click", "#villageortown").on("click", "#villageortown", function(e) {
 		e.preventDefault(); // Prevent default link behavior

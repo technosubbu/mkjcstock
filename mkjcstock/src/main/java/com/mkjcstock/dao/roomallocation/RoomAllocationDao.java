@@ -33,6 +33,7 @@ public class RoomAllocationDao extends BaseDAO {
 	 * bean.setGrialid(rs.getString(1)); } } return bean; } catch (SQLException e) {
 	 * log.error("Error Inserting Room Allocation", e); throw e; } }
 	 */
+	
 	public RoomAllocationBean addRoomAllocationDetails(Connection con, RoomAllocationBean bean) throws SQLException {
 		String updateSql = "UPDATE invoicedetails SET remqty = COALESCE(remqty, quantity) - ? "
 				+ "WHERE invid = ? AND COALESCE(remqty, quantity) >= ?";
@@ -2031,7 +2032,7 @@ public class RoomAllocationDao extends BaseDAO {
 	
 	private List<RoomAllocationBean> getAllocationRows(Connection con, RoomAllocationBean bb) {
 	    StringBuilder sql = new StringBuilder(
-	        "SELECT ira.grialid, ira.acadid, ira.depid, ira.qureid, " +
+	        "SELECT ira.grialid, ira.acadid, ira.depid, ira.qureid, gi.photo, " +
 	        "ira.genitemid, ira.invid, ira.romid, ira.allotedqty, ira.shiftqty, " +
 	        "ira.datevalue, ira.description, ira.status, ira.username, ira.createdat,vp.businessname, " +
 	        "id.unit AS units, f.floorname, b.blockname, ay.academicyear,vi.invno as invoicenumber, " +
@@ -2163,6 +2164,7 @@ public class RoomAllocationDao extends BaseDAO {
 	        try (ResultSet rs = ps.executeQuery()) {
 	            while (rs.next()) {
 	                RoomAllocationBean item = new RoomAllocationBean();
+	                item.setGenitemphoto(rs.getString("gi.photo"));
 	                item.setGrialid(rs.getString("grialid"));
 	                item.setAcadid(rs.getString("acadid"));
 	                item.setDepid(rs.getString("depid"));

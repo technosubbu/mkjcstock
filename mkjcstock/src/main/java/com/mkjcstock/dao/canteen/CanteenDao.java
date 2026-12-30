@@ -345,7 +345,7 @@ public class CanteenDao extends BaseDAO {
 		ResultSet rs = null;
 		List<ItemBean> list = new ArrayList<>();
 		StringBuilder sqlBuilder = new StringBuilder(
-				"select ci.cinid, c.itemid, ci.invoiceno, ci.datevalue, c.itemname,ci.remitem, "
+				"select ci.cinid, c.itemid, ci.invoiceno, ci.datevalue, c.itemname,ci.remitem, ci.purchaseprice,ci.totalamount,"
 						+ "ci.totqty, ci.unit, ci.unitgstprice, ci.totgstprice, "
 						+ "ci.saleprice, ci.totalsaleprice, ci.status " + "from canteeninvoiceentry as ci "
 						+ "inner join canteenitemtype as c on c.itemid=ci.itemid");
@@ -396,6 +396,8 @@ public class CanteenDao extends BaseDAO {
 				bean.setInvoiceno(rs.getString("ci.invoiceno"));
 				bean.setRemitem(rs.getString("ci.remitem"));
 				bean.setUnittype(rs.getString("ci.unit"));
+				bean.setPurchseprice(rs.getString("ci.purchaseprice"));
+				bean.setTotalpurchaseprice(rs.getString("ci.totalamount"));
 				bean.setTotgstunitprice(rs.getString("ci.unitgstprice"));
 				bean.setTotgstpurchaseprice(rs.getString("ci.totgstprice"));
 				bean.setSaleprice(rs.getString("ci.saleprice"));
@@ -851,8 +853,8 @@ public class CanteenDao extends BaseDAO {
 		ResultSet rs = null;
 		List<ItemBean> list = new ArrayList<>();
 		StringBuilder sqlBuilder = new StringBuilder("SELECT billno, datevalue, username, "
-				+ "COUNT(itemid) AS itemcount, " + "SUM(totalprice) AS totalprice, " + "MAX(status) AS status, "
-				+ "MAX(createdat) AS createdat " + "FROM canteenpermabillentry ");
+				+ "COUNT(itemid) AS itemcount, SUM(totalprice) AS totalprice, MAX(status) AS status, "
+				+ "MAX(createdat) AS createdat FROM canteenpermabillentry ");
 		List<String> conditions = new ArrayList<>();
 		List<Object> parameters = new ArrayList<>();
 		if (bb != null) {
@@ -883,6 +885,70 @@ public class CanteenDao extends BaseDAO {
 		}
 		sqlBuilder.append(" GROUP BY billno, datevalue, username ");
 		sqlBuilder.append(" ORDER BY datevalue DESC, billno DESC");
+		try {
+			ps = con.prepareStatement(sqlBuilder.toString());
+			for (int i = 0; i < parameters.size(); i++) {
+				ps.setObject(i + 1, parameters.get(i));
+			}
+			rs = ps.executeQuery();
+			while (rs.next()) {
+				ItemBean bean = new ItemBean();
+				bean.setBillno(rs.getString("billno"));
+				bean.setDatevalue(rs.getString("datevalue"));
+				bean.setItemquantity(rs.getString("itemcount"));
+				bean.setTotalsaleprice(rs.getString("totalprice"));
+				bean.setStatus(rs.getString("status"));
+				bean.setUsername(rs.getString("username"));
+				bean.setCreatedat(rs.getString("createdat"));
+				list.add(bean);
+			}
+		} catch (SQLException e) {
+			log.error("Error retrieving Canteen Permanent Bill details", e);
+		} finally {
+			close(rs);
+			close(ps);
+		}
+		return list;
+	}
+	
+	public List<ItemBean> getTodayPermaBillEntryDetails(Connection con, ItemBean bb) {
+		PreparedStatement ps = null;
+		ResultSet rs = null;
+		List<ItemBean> list = new ArrayList<>();
+		
+		StringBuilder sqlBuilder = new StringBuilder("SELECT billno, datevalue, username, "
+				+ "COUNT(itemid) AS itemcount, SUM(totalprice) AS totalprice, MAX(status) AS status, "
+				+ "MAX(createdat) AS createdat FROM canteenpermabillentry");
+		List<String> conditions = new ArrayList<>();
+		List<Object> parameters = new ArrayList<>();
+		if (bb != null) {
+		    if (bb.getDatevalue() != null && !bb.getDatevalue().trim().isEmpty()) {
+		        conditions.add("datevalue = ?");
+		        parameters.add(bb.getDatevalue());
+		    }
+		    if (bb.getItemid() != null && !bb.getItemid().trim().isEmpty()) {
+		        conditions.add("itemid = ?");
+		        parameters.add(bb.getItemid());
+		    }
+		    if (bb.getStatus() != null && !bb.getStatus().trim().isEmpty()) {
+		        conditions.add("status = ?");
+		        parameters.add(bb.getStatus());
+		    }
+		    if (bb.getBillno() != null && !bb.getBillno().trim().isEmpty()) {
+		        conditions.add("billno = ?");
+		        parameters.add(bb.getBillno());
+		    }
+		    if (bb.getUsername() != null && !bb.getUsername().trim().isEmpty()) {
+		        conditions.add("username = ?");
+		        parameters.add(bb.getUsername());
+		    }
+		}
+		if (!conditions.isEmpty()) {
+		    sqlBuilder.append(" WHERE ");
+		    sqlBuilder.append(String.join(" AND ", conditions));
+		}
+		sqlBuilder.append(" GROUP BY billno, datevalue, username ");
+		sqlBuilder.append(" ORDER BY datevalue DESC, TO_NUMBER(billno) DESC");
 		try {
 			ps = con.prepareStatement(sqlBuilder.toString());
 			for (int i = 0; i < parameters.size(); i++) {

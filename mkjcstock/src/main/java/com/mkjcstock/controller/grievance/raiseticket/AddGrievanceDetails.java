@@ -22,9 +22,7 @@ public class AddGrievanceDetails extends HttpServlet {
     private static final Logger log =
             LogManager.getLogger(AddGrievanceDetails.class);
     @Override
-    protected void doPost(
-            HttpServletRequest request,
-            HttpServletResponse response) throws IOException {
+    protected void doPost(HttpServletRequest request,HttpServletResponse response) throws IOException {
         response.setContentType("text/plain");
         response.setCharacterEncoding("UTF-8");
         try {
@@ -33,27 +31,32 @@ public class AddGrievanceDetails extends HttpServlet {
             String username = session.getAttribute("username") instanceof String
                     ? (String) session.getAttribute("username")
                     : "unknown";
-            String ugrialid = requiredParameter(request, "ugrialid", "Refresh and try again.");
-            String description = requiredParameter(request, "gdescription", "Refresh and try again.");
+            String ugrialid = requiredParameter(request, "ugrialid", "Refresh and try again. ");
+            String repaireditemcount=requiredParameter(request,"gdefitem","Repaired Item Count. ");
+            String description = requiredParameter(request, "gdescription", "Refresh and try again. ");
             GrievanceBean bean = new GrievanceBean();
             bean.setGrialid(ugrialid);
+            bean.setRepritmcnt(repaireditemcount);
             bean.setStatus("logged");
             bean.setDescription(description);
             bean.setUsername(username);
-            List<GrievanceBean> getdetails =
-                service.getSitrsridBasedDetails(bean);
-            if (getdetails == null || getdetails.isEmpty()) {
-                throw new IllegalArgumentException("The allocation details was not "
-                		+ "found. Refresh and try again.");
-            }
-            GrievanceBean allocation = getdetails.get(0);
-            bean.setAcadid(allocation.getAcadid());
-            bean.setDepid(allocation.getDepid());
-            bean.setQureid(allocation.getQureid());
-            bean.setInvid(allocation.getInvid());
-           
-            service.addRoomSrlNoSpecShiftingAgainDetails(bean);
-            response.getWriter().write("SUCCESS");
+            List<GrievanceBean> getdetails = service.getGrialidDetails(bean);
+         // No previous grievance: allow first ticket.
+         if (getdetails == null || getdetails.isEmpty()) {
+             service.raiseNewTicket(bean);
+             response.getWriter().write("SUCCESS");
+             return;
+         }
+         // Previous grievance exists: check latest status.
+         String lastStatus = getdetails.get(0).getStatus();
+         if (lastStatus == null ||
+                 !lastStatus.equalsIgnoreCase("resolved")) {
+             response.getWriter().write("Already ticket raised.");
+             return;
+         }
+         // Previous grievance resolved: allow new ticket.
+         service.raiseNewTicket(bean);
+         response.getWriter().write("SUCCESS");
         } catch (SQLException e) {
             log.warn("Room shifting could not be completed: {}", e.getMessage());
             if (e.getMessage() != null &&
@@ -73,9 +76,7 @@ public class AddGrievanceDetails extends HttpServlet {
         } catch (Exception e) {
             log.error("Error while adding Room Shifting", e);
             response.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
-            response.getWriter().write(
-                "Could not save the room shift. Please try again."
-            );
+            response.getWriter().write("Could not save the room shift. Please try again.");
         }
     }
     private String requiredParameter(

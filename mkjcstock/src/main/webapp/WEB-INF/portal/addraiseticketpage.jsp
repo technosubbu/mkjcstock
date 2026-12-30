@@ -78,7 +78,7 @@ String gallotqty = (String) request.getParameter("ggallottedqty");%>
 
 		<div class="col-4">
 			<div class="form-group">
-				<label for="defitm">Defected Item Count</label> <input type="text"
+				<label for="defitm">Repaired Item Count</label> <input type="text"
 					class="form-control" id="defitm" name="defitm" onkeyup="caldefproduct(this.value)" value="">
 			</div>
 		</div>

@@ -302,7 +302,7 @@ table {
 										class="display" style="width: 100%">
 										<thead>
 											<tr>
-												<th>SI.NO.</th>
+												<th width="5%">SI.NO.</th>
 												<th width="15%">Item Name</th>
 												<th width="9%">Date Value</th>
 												<th width="9%">Invoice</th>
@@ -330,7 +330,7 @@ table {
 												<td><%=sbean.getDatevalue()%></td>
 												<td><%=sbean.getInvoiceno()%></td>
 												<td><%=sbean.getItemquantity()%>(<%=sbean.getUnittype()%>)</td>
-												<td>Rs. <%=sbean.getTotgstunitprice()%> / Rs.<%=sbean.getTotgstpurchaseprice()%></td>
+												<td>Rs. <%=sbean.getPurchseprice()%> / Rs.<%=sbean.getTotalpurchaseprice()%></td>
 												<td>Rs. <%=sbean.getSaleprice()%> / Rs.<%=sbean.getTotalsaleprice()%></td>
 												<td><button class="btn btn-warning"
 														id="<%=sbean.getCinid()%>"

@@ -685,6 +685,12 @@ transform:rotate(360deg);
 										<p>Raise Ticket</p>
 								</a>
 								</li>
+								
+								<li class="nav-item" id="viewraisedticket">
+								<a href="#"	class="nav-link"> <i class="far fa-circle nav-icon"></i>
+										<p>View Raised Ticket</p>
+								</a>
+								</li>
 							</ul>
 							
 							

@@ -365,7 +365,6 @@ table {
 													sbd = (ItemBean) dItrBean.next();%>
 												<option value="<%=sbd.getItemcode()%>"
 													data-cinid="<%=sbd.getCinid()%>">
-													<%=sbd.getItemcode()%> --
 													<%=sbd.getItemname()%> -- (<%=sbd.getRemitem()%> - Nos.)
 												</option>
 												<%
@@ -517,7 +516,7 @@ table {
 							String astatus = "active";
 							//bean.setUsername(user);
 							bean.setStatus(astatus);
-							List<ItemBean> l = service.getPermaBillEntryDetails(bean);
+							List<ItemBean> l = service.getTodayPermaBillEntryDetails(bean);
 							Iterator<ItemBean> itr = l.listIterator();
 							while (itr.hasNext()) {
 								if (count % 2 == 0) {
@@ -531,9 +530,13 @@ table {
 								<td><%=sbean.getUsername()%></td>
 								<td><button type="button" title="Instant Print Bill"
 										class="btn btn-success btn-sm"
-										onclick="instantPrintBill('<%=sbean.getBillno()%>')">
-										<i class="fas fa-print"></i> <b>Instant Print</b>
-									</button> <%-- <button type="button" id="<%=sbean.getBillno()%>"
+										onclick="instantPrintBill12('<%=sbean.getBillno()%>')">
+										<i class="fas fa-print"></i> <b>Print</b>
+									</button>
+									<button type="button" id="connectPrinter"
+									class="btn btn-primary">CONNECT</button>
+									
+									 <%-- <button type="button" id="<%=sbean.getBillno()%>"
 								title="Print the Bill"
     						class="btn btn-primary btn-sm"
     						onclick="thermalprintBill(this.id)">

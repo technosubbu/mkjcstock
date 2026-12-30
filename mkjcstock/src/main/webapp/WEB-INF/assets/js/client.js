@@ -14015,8 +14015,8 @@ function addtoqcdefect() {
 	let invsnid = 'NA';
 	let defectproduct = $('#difproduct').val();
 	let description = $('#descdet').val();
-	let totqty=$('#viqty').val();
-	
+	let totqty = $('#viqty').val();
+
 	if (acadid === 'null' || acadid === '' || acadid === null) {
 		$('#pracayr').addClass('green-border').focus();
 		alert("Select the Academic year...!");
@@ -14070,7 +14070,7 @@ function addtoqcdefect() {
 		{ val: invoiceno, id: '#hiddeninvid', msg: 'Refresh and try again' },
 		{ val: defectproduct, id: '#difproduct', msg: 'Enter the Defect Product' },
 		{ val: description, id: '#descdet', msg: 'Enter the description Details' },
-		{ val: totqty, id:'#viqty', msg:'Total quantity of the current Item is not displayed'}
+		{ val: totqty, id: '#viqty', msg: 'Total quantity of the current Item is not displayed' }
 	];
 	for (const check of checks) {
 		if (isEmpty(check.val)) {
@@ -14090,7 +14090,7 @@ function addtoqcdefect() {
 	fd.append('ginvsnid', invsnid);
 	fd.append('gdefectproduct', defectproduct);
 	fd.append('gdescription', description);
-	fd.append('gtotqty',totqty);
+	fd.append('gtotqty', totqty);
 	$('#pracayr,#prltgetdept,#qureid,#plgenitemva,#plgenitemva').removeClass('green-border');
 	$.ajax({
 		url: "portal/AddQualityCheck",
@@ -23461,7 +23461,7 @@ function loaditemserialnosallot(qureid, acadid, depid, qupreid, genitemid) {
 					$tbody.append(rowHtml);
 				});
 			} else {
-			$tbody.html('<tr><td colspan="3" class="text-center text-danger p-3">No serial numbers found for this item.</td></tr>');
+				$tbody.html('<tr><td colspan="3" class="text-center text-danger p-3">No serial numbers found for this item.</td></tr>');
 			}
 		},
 		error: function(xhr, status, error) {
@@ -26972,7 +26972,7 @@ function loaddatebasedinvoicedetails(getthedatevalue) {
 						  <td>${obj.datevalue}</td>
 						  <td>${obj.invoiceno}</td>
 						  <td>${obj.itemquantity}(${obj.unittype})</td>
-						  <td>Rs.${obj.totgstunitprice} (Rs.${obj.totgstpurchaseprice})</td>
+						  <td>Rs.${obj.purchasevalue} (Rs.${obj.totalamount})</td>
 						  <td>Rs.${obj.saleprice} (Rs.${obj.totalsaleprice})</td>
 						  <td><button class="btn btn-danger"
 			                        id="${obj.cinid}"
@@ -28419,42 +28419,25 @@ function closefrordrcinid(cinid) {
 	$('#vdrinvoicelist').removeClass('green-border');
 
 	$.ajax({
-
 		type: "POST",
-
 		url: "portal/CloseCinidBilledone",
-
 		data: {
 			getcinid: gcinid,
 			datevalue: datevalue
 		},
-
 		success: function(data) {
-
 			isFormValid1 = data;
-
 			$("#updateyearbtn").attr("disabled", true);
-
 			$('.content-wrapper').html(data);
-
 		},
-
 		error: function(xhr, status, error) {
-
 			if (xhr.status === 403) {
-
 				alert("Security Error: You are not authorized.");
-
 			} else {
-
 				alert("An unexpected error occurred. Please try again.");
-
 			}
-
 			console.error("AJAX Error:", error);
-
 		}
-
 	});
 
 	return false;
@@ -28545,7 +28528,7 @@ function downopenpdfreport(getstatus) {
 	});
 }
 
-function instantPrintBill(billno) {
+/*function instantPrintBill(billno) {
 
 	// Create hidden iframe
 	var printFrame = document.createElement("iframe");
@@ -28563,29 +28546,681 @@ function instantPrintBill(billno) {
 	printFrame.onload = function() {
 
 		try {
-
 			var printWindow = printFrame.contentWindow;
-
 			printWindow.addEventListener("afterprint", function() {
 				document.body.removeChild(printFrame);
 			});
-
 			// Directly open print dialog
 			setTimeout(function() {
 				printWindow.focus();
 				printWindow.print();
 			}, 500);
-
 		} catch (e) {
 			console.error("Print error:", e);
 		}
 	};
-
 	printFrame.src = contextPath +
 		'/PrintThermalCanteenBill?billno=' +
 		encodeURIComponent(billno);
 
+}*/
+
+
+
+var tvsDevice = null;
+var tvsServer = null;
+var tvsCharacteristic = null;
+
+var SERVICE_UUID =
+    "0000ff00-0000-1000-8000-00805f9b34fb";
+var WRITE_UUID =
+    "0000ff02-0000-1000-8000-00805f9b34fb";
+
+
+function printerLog(message) {
+
+    $("#printerStatus").append("\n" + message);
+
 }
+
+
+function disconnectPrinter() {
+
+    tvsCharacteristic = null;
+    tvsServer = null;
+
+    $("#testPrint").prop("disabled", true);
+
+    printerLog("Printer disconnected.");
+
+}
+
+
+$(document).ready(function () {
+
+    // CONNECT PRINTER
+
+    $("#connectPrinter").click(function () {
+
+        $("#printerStatus").text("Searching for TVS printer...");
+
+        if (!navigator.bluetooth) {
+
+            printerLog("Web Bluetooth unavailable.");
+
+            return;
+
+        }
+
+        navigator.bluetooth.requestDevice({
+
+            filters: [
+                {
+                    namePrefix: "RP3230ABW"
+                }
+            ],
+
+            optionalServices: [
+                SERVICE_UUID
+            ]
+
+        })
+
+        .then(function (device) {
+
+            tvsDevice = device;
+
+            printerLog("Printer: " + device.name);
+
+            device.addEventListener(
+                "gattserverdisconnected",
+                disconnectPrinter
+            );
+
+            return device.gatt.connect();
+
+        })
+
+        .then(function (server) {
+
+            tvsServer = server;
+
+            printerLog("Bluetooth connected.");
+
+            return server.getPrimaryService(SERVICE_UUID);
+
+        })
+
+        .then(function (service) {
+
+            printerLog("FF00 service found.");
+
+            return service.getCharacteristic(WRITE_UUID);
+
+        })
+
+        .then(function (characteristic) {
+
+            tvsCharacteristic = characteristic;
+
+            printerLog("FF02 characteristic found.");
+
+            printerLog(
+                "WRITE: " +
+                characteristic.properties.write
+            );
+
+            printerLog(
+                "WRITE WITHOUT RESPONSE: " +
+                characteristic.properties.writeWithoutResponse
+            );
+
+            $("#testPrint").prop("disabled", false);
+
+            printerLog("PRINTER READY.");
+
+        })
+
+        .catch(function (error) {
+
+            printerLog("ERROR: " + error.name);
+
+            printerLog(error.message);
+
+            console.error(error);
+
+        });
+
+    });
+
+
+    // TEST PRINT
+
+    $("#testPrint").click(function () {
+
+        testThermalPrint();
+
+    });
+
+});
+
+
+// SEND DATA TO PRINTER
+
+function sendToTVSPrinter(data) {
+
+    return new Promise(function (resolve, reject) {
+
+        if (!tvsCharacteristic || !tvsDevice ||
+            !tvsDevice.gatt.connected) {
+
+            reject(new Error("Printer is not connected."));
+
+            return;
+
+        }
+
+        var characteristic = tvsCharacteristic;
+
+        var chunkSize = Math.min(
+            180,
+            characteristic.maxWriteValueLength || 20
+        );
+
+        var index = 0;
+
+        function sendNext() {
+
+            if (index >= data.length) {
+
+                resolve();
+
+                return;
+
+            }
+
+            var chunk = data.slice(index, index + chunkSize);
+
+            var writePromise;
+
+            if (
+                characteristic.properties.writeWithoutResponse &&
+                typeof characteristic.writeValueWithoutResponse === "function"
+            ) {
+
+                writePromise =
+                    characteristic.writeValueWithoutResponse(chunk);
+
+            } else if (
+                characteristic.properties.write &&
+                typeof characteristic.writeValueWithResponse === "function"
+            ) {
+
+                writePromise =
+                    characteristic.writeValueWithResponse(chunk);
+
+            } else {
+
+                reject(new Error("Printer does not support writing."));
+
+                return;
+
+            }
+
+            writePromise.then(function () {
+
+                index += chunk.length;
+
+                setTimeout(sendNext, 20);
+
+            }).catch(function (error) {
+
+                reject(error);
+
+            });
+
+        }
+
+        sendNext();
+
+    });
+
+}
+
+
+// TEST THERMAL PRINT
+
+function testThermalPrint() {
+
+    if (!tvsCharacteristic) {
+
+        alert("Connect printer first.");
+
+        return;
+
+    }
+
+    var text =
+        "\x1B\x40" +
+        "\x1B\x61\x01" +
+        "MKJC CAMPUS CAFE\n" +
+        "------------------------------\n" +
+        "TVS RP3230ABW\n" +
+        "BLUETOOTH TEST PRINT\n" +
+        "------------------------------\n\n" +
+        "\x1B\x61\x00" +
+        "Printer connection successful.\n\n\n";
+
+    var encoder = new TextEncoder();
+
+    var data = encoder.encode(text);
+
+    $("#printerStatus").append("\nSending print data...");
+
+    sendToTVSPrinter(data)
+
+        .then(function () {
+
+            printerLog("PRINT DATA SENT SUCCESSFULLY.");
+
+            alert("Print data sent successfully.");
+
+        })
+
+        .catch(function (error) {
+
+            printerLog("PRINT ERROR: " + error.name);
+
+            printerLog(error.message);
+
+            console.error(error);
+
+            alert("Printing failed: " + error.message);
+
+        });
+
+}
+
+
+function instantPrintBill12(billno) {
+
+    if (!tvsDevice || !tvsCharacteristic) {
+
+        alert("Please connect TVS printer first.");
+        return;
+
+    }
+
+    $("#printerStatus").text("Preparing bill: " + billno);
+
+    if (!tvsDevice.gatt.connected) {
+
+        tvsDevice.gatt.connect()
+
+        .then(function(server) {
+
+            tvsServer = server;
+
+            return server.getPrimaryService(SERVICE_UUID);
+
+        })
+
+        .then(function(service) {
+
+            return service.getCharacteristic(WRITE_UUID);
+
+        })
+
+        .then(function(characteristic) {
+
+            tvsCharacteristic = characteristic;
+
+            fetchBillAndPrint(billno);
+
+        })
+
+        .catch(function(error) {
+
+            console.error(error);
+
+            alert("Bluetooth error: " + error.message);
+
+        });
+
+    } else {
+
+        fetchBillAndPrint(billno);
+
+    }
+
+}
+
+
+function fetchBillAndPrint(billno) {
+
+    $.ajax({
+
+        url: contextPath + "/PrintThermalCanteenBill",
+        type: "GET",
+        data: {
+            billno: billno
+       },
+
+        dataType: "json",
+
+		success: function(billList) {
+
+		    console.log("BILL DETAILS:", billList);
+
+		    var receipt = formatThermalReceipt(billList);
+
+		    var encoder = new TextEncoder();
+
+		    var data = encoder.encode(receipt);
+
+		    sendToTVSPrinter(data)
+
+		    .then(function() {
+
+		        $("#printerStatus").text(
+		            "PRINT SUCCESSFUL\nBill No: " + billList[0].billno
+		        );
+
+		    })
+
+		    .catch(function(error) {
+
+		        console.error(error);
+
+		        alert("Printing failed: " + error.message);
+
+		    });
+
+		},
+
+
+        error: function(xhr, status, error) {
+
+            console.error(xhr.responseText);
+
+            alert("Bill retrieval failed: " + error);
+
+        }
+
+    });
+
+}
+
+
+function formatThermalReceipt(billList) {
+
+    if (!billList || billList.length === 0) {
+        throw new Error("No bill details available.");
+    }
+
+    var bill = billList[0];
+
+    var ESC = "\x1B";
+
+    var receipt = "";
+
+    // 80mm paper - 48 character mode (initial setting)
+    var WIDTH = 44;
+
+    function center(text) {
+        return ESC + "a\x01" + text + "\n" + ESC + "a\x00";
+    }
+
+    function left(text) {
+        return ESC + "a\x00" + text + "\n";
+    }
+
+    function bold(text) {
+        return ESC + "E\x01" + text + ESC + "E\x00";
+    }
+
+    function line() {
+        return "-".repeat(WIDTH) + "\n";
+    }
+
+    function money(value) {
+        return parseFloat(value || 0).toFixed(2);
+    }
+
+    function padRight(text, length) {
+        text = String(text);
+
+        if (text.length > length) {
+            return text.substring(0, length);
+        }
+
+        return text + " ".repeat(length - text.length);
+    }
+
+    function padLeft(text, length) {
+        text = String(text);
+
+        if (text.length > length) {
+            return text.substring(text.length - length);
+        }
+
+        return " ".repeat(length - text.length) + text;
+    }
+
+    function wrapText(text, maxLength) {
+
+        var result = [];
+
+        text = String(text || "-");
+
+        while (text.length > maxLength) {
+
+            result.push(text.substring(0, maxLength));
+
+            text = text.substring(maxLength);
+        }
+
+        result.push(text);
+
+        return result;
+    }
+
+    var grandTotal = 0;
+
+    // INITIALIZE PRINTER
+    receipt += ESC + "@";
+
+    // NORMAL FONT
+    receipt += ESC + "M\x00";
+
+    // LEFT ALIGNMENT
+    receipt += ESC + "a\x00";
+
+    // INSTITUTION HEADER
+    receipt += center(
+        ESC + "E\x01" +
+        "MKJC CAMPUS CAFE" +
+        ESC + "E\x00"
+    );
+
+   // receipt += center("CANTEEN BILL");
+
+    receipt += line();
+
+    // BILL INFORMATION
+	receipt +=
+	    padRight("Bill No: " + bill.billno, 23) +
+	    padRight("Date: " + bill.datevalue, 21) +
+	    "\n";
+
+
+    receipt += line();
+
+    // BILL TITLE
+    receipt += center(bold("BILL DETAILS"));
+
+    receipt += line();
+
+    // TABLE HEADER
+    receipt +=
+	padRight("NO", 4) +
+	padRight("ITEM", 17) +
+	padLeft("QTY", 5) +
+	padLeft("AMOUNT", 18) +
+        "\n";
+
+    receipt += line();
+
+    // ITEM DETAILS
+    for (var i = 0; i < billList.length; i++) {
+        var item = billList[i];
+        var amount = parseFloat(item.totalsaleprice || 0);
+        grandTotal += amount;
+        var itemName = item.itemname || "-";
+        var itemLines = wrapText(itemName, 20);
+        for (var j = 0; j < itemLines.length; j++) {
+            if (j === 0) {
+                receipt +=
+				padRight(i + 1, 4) +
+				padRight(itemLines[j], 17) +
+				padLeft(item.itemquantity, 5) +
+				padLeft(money(amount), 18) +
+                    "\n";
+            } else {
+                receipt +=
+                    padRight("", 5) +
+                    padRight(itemLines[j], 20) +
+                    padLeft("", 5) +
+                    padLeft("", 18) +
+                    "\n";
+            }
+        }
+    }
+    receipt += line();
+    // TOTAL ITEMS // grand total
+	receipt += line();
+
+	// TOTAL ITEMS AND GRAND TOTAL ON SAME LINE
+
+	receipt +=
+	    ESC + "E\x01" +
+	    padRight("Total Items: " + billList.length, 18) +
+	    padLeft("Total Amount: Rs." + money(grandTotal), 26) +
+	    ESC + "E\x00\n";
+
+	receipt += line();
+
+
+    // THANK YOU
+    //receipt += center(bold("THANK YOU!"));
+
+  //  receipt += center("VISIT AGAIN");
+
+   // receipt += center("Have a Nice Day!");
+
+   // receipt += "\n\n\n";
+   // Feed paper before cutting
+   receipt += "\x1B\x64\x02";
+
+   // Cut paper
+   receipt += "\x1D\x56\x00";
+
+    // RESET PRINTER FORMATTING
+    receipt += ESC + "E\x00";
+    receipt += ESC + "a\x00";
+
+    return receipt;
+}
+
+$(document).ready(function() {
+
+    restoreTVSPrinter();
+
+});
+
+
+function restoreTVSPrinter() {
+if (!navigator.bluetooth) {
+    $("#printerStatus").text("Web Bluetooth not supported.");
+    return;
+}
+if (typeof navigator.bluetooth.getDevices !== "function") {
+    $("#printerStatus").text(
+        "Click Connect Printer to connect manually."
+    );
+    return;
+}
+navigator.bluetooth.getDevices()
+.then(function(devices) {
+    tvsDevice = devices.find(function(device) {
+        return device.name &&
+            device.name.indexOf("RP3230ABW") !== -1;
+    });
+    if (!tvsDevice) {
+        $("#printerStatus").text(
+            "No authorized printer found. Connect manually."
+        );
+        return;
+    }
+    $("#printerStatus").text(
+        "Printer found. Connecting..."
+    );
+
+    tvsDevice.addEventListener(
+        "gattserverdisconnected",
+        handleTVSDisconnect
+    );
+   return connectTVSAutomatically();
+})
+.catch(function(error) {
+    console.error(error);
+    $("#printerStatus").text(
+        "Restoration error: " + error.message
+    );
+});
+}
+
+function connectTVSAutomatically() {
+return tvsDevice.gatt.connect()
+.then(function(server) {
+    tvsServer = server;
+    return server.getPrimaryService(SERVICE_UUID);
+})
+.then(function(service) {
+    return service.getCharacteristic(WRITE_UUID);
+})
+.then(function(characteristic) {
+    tvsCharacteristic = characteristic;
+    $("#printerStatus").text(
+        "TVS RP3230ABW CONNECTED\n" +
+        "READY FOR DIRECT PRINTING"
+    );
+
+})
+
+.catch(function(error) {
+
+    console.error(error);
+
+    $("#printerStatus").text(
+        "Connection failed: " + error.message
+    );
+
+});
+}
+
+function handleTVSDisconnect() {
+
+tvsCharacteristic = null;
+tvsServer = null;
+
+$("#printerStatus").text(
+    "Printer disconnected. Reconnect required."
+);
+
+
+}
+
 
 $(document).ready(function() {
 	$(document).off("click", "#itemreturns").on("click", "#itemreturns", function(e) {
@@ -29905,58 +30540,58 @@ $(document).ready(function() {
 	});
 });
 
-		$(document)
-	    	.off('change', '.getmoreimgdetails')
-	    	.on('change', '.getmoreimgdetails', function(e) {
-	       		e.preventDefault();
-	        	let bloid = $('#blockname').val();
-	        	let floid = $('#floorname').val();
-	        	let romid = $('#roomnumber').val();
-	        loadimgdetals(bloid, floid, romid);
-	    });
+$(document)
+	.off('change', '.getmoreimgdetails')
+	.on('change', '.getmoreimgdetails', function(e) {
+		e.preventDefault();
+		let bloid = $('#blockname').val();
+		let floid = $('#floorname').val();
+		let romid = $('#roomnumber').val();
+		loadimgdetals(bloid, floid, romid);
+	});
 
-		function loadimgdetals(blockid, floorid, roomid) {
-			const $container = $('#roomImages');
-			$container.html('<div class="col-12 text-center">' +
-		    	'<i class="fas fa-spinner fa-spin"></i> Loading images...' +
-		    	'</div>');
-			$.ajax({
-		    	url: 'portal/GetGenItemImages',
-		    	type: 'GET',
-		    	dataType: 'json',
-		    	data: {
-		        getblockid: blockid,
-		        getfloorid: floorid,
-		        getroomid: roomid
-		    	},
-		    success: function(items) {
-		        $container.empty();
-		        if (!items || items.length === 0) {
-		            $container.html('<div class="text-center text-muted">' +
-		                'No images available for this room.' +
-		                '</div>');
-		            return;
-		        }
-		        const displayedItems = new Set();
-				$.each(items, function(i, obj) {
-		            const filename = obj.genitemphoto;
-		            if (!filename || displayedItems.has(obj.genitemid)) {
-		                return true;
-		            }
-		            displayedItems.add(obj.genitemid);
-		            const photo = 'GenericItemImageDelivery?file=' +
-		                encodeURIComponent(filename);
+function loadimgdetals(blockid, floorid, roomid) {
+	const $container = $('#roomImages');
+	$container.html('<div class="col-12 text-center">' +
+		'<i class="fas fa-spinner fa-spin"></i> Loading images...' +
+		'</div>');
+	$.ajax({
+		url: 'portal/GetGenItemImages',
+		type: 'GET',
+		dataType: 'json',
+		data: {
+			getblockid: blockid,
+			getfloorid: floorid,
+			getroomid: roomid
+		},
+		success: function(items) {
+			$container.empty();
+			if (!items || items.length === 0) {
+				$container.html('<div class="text-center text-muted">' +
+					'No images available for this room.' +
+					'</div>');
+				return;
+			}
+			const displayedItems = new Set();
+			$.each(items, function(i, obj) {
+				const filename = obj.genitemphoto;
+				if (!filename || displayedItems.has(obj.genitemid)) {
+					return true;
+				}
+				displayedItems.add(obj.genitemid);
+				const photo = 'GenericItemImageDelivery?file=' +
+					encodeURIComponent(filename);
 				/*	$.each(items, function(i, obj) {
-				    const filename = obj.genitemphoto;
-				    const photo = filename
-				        ? 'GenericItemImageDelivery?file=' + encodeURIComponent(filename)
-				        : 'assets/img/no-image.png';*/
-		            const itemName = $('<div>').text(obj.genericitemname || '').html();
-		            const allottedQty = obj.allotedqty != null ? obj.allotedqty : 0;
-		            const genitemid = $('<div>').text(obj.genitemid || '').html();
-		            const romid = $('<div>').text(obj.romid || roomid || '').html();
-					const grialid = obj.grialid;
-		            const imageBox = `<div class="card shadow-sm">
+					const filename = obj.genitemphoto;
+					const photo = filename
+						? 'GenericItemImageDelivery?file=' + encodeURIComponent(filename)
+						: 'assets/img/no-image.png';*/
+				const itemName = $('<div>').text(obj.genericitemname || '').html();
+				const allottedQty = obj.allotedqty != null ? obj.allotedqty : 0;
+				const genitemid = $('<div>').text(obj.genitemid || '').html();
+				const romid = $('<div>').text(obj.romid || roomid || '').html();
+				const grialid = obj.grialid;
+				const imageBox = `<div class="card shadow-sm">
 		                    <div class="card-body text-center">
 		                        <h6 class="item-name">
 		                            ${itemName}
@@ -29982,126 +30617,168 @@ $(document).ready(function() {
 								    Raise Ticket
 								</button>
 		                        </div></div></div>`;
-		            $container.append(imageBox);
-		        });
-		    },
-		    error: function(xhr, status, error) {
-		        console.error('Could not load room images:', error);
-		        $container.html('<div class="col-12 text-center text-danger">' +
-		            'Unable to load room images.' +
-		            '</div>');
-		    	}
+				$container.append(imageBox);
 			});
+		},
+		error: function(xhr, status, error) {
+			console.error('Could not load room images:', error);
+			$container.html('<div class="col-12 text-center text-danger">' +
+				'Unable to load room images.' +
+				'</div>');
 		}
+	});
+}
 
-		function caldefproduct(value) {
-		    const alloted = Number($('#altqty').val());
-		    const defected = Number(value);
-		    if (!Number.isFinite(alloted) ||
-		        !Number.isFinite(defected) ||
-		        value.trim() === '' ||
-		        defected < 0 ||
-		        defected > alloted) {
-		        $('#defitm').val('');
-		        return false;
-		    }
-		    return true;
+function caldefproduct(value) {
+	const alloted = Number($('#altqty').val());
+	const defected = Number(value);
+	if (!Number.isFinite(alloted) ||
+		!Number.isFinite(defected) ||
+		value.trim() === '' ||
+		defected < 0 ||
+		defected > alloted) {
+		$('#defitm').val('');
+		return false;
+	}
+	return true;
+}
+
+function raiseTicket(genitemid, romid, itemName, filename, allottedqty) {
+	let grialid = event.currentTarget.id;
+	let genitemname = itemName;
+	let genfilename = filename;
+	let getitemid = genitemid;
+	let getromid = romid;
+	let gallottedqty = allottedqty;
+	let blockname = $('#blockname').find('option:selected').text().trim();
+	let floorname = $('#floorname').find('option:selected').text().trim();
+	let roomdetails = $('#roomnumber').find('option:selected').text().trim();
+	let parts = roomdetails.split('-');
+	let roomnumber = parts[0].trim();
+	let roompurpose = parts[1] ? parts[1].trim().replace(/[()]/g, '') : '';
+	$.ajax({
+		url: "portal/UpdateAcademicFileHandler",
+		type: "POST",
+		data: {
+			page: "addraiseticketpage",
+			ggrialid: grialid,
+			gblockname: blockname,
+			gfloorname: floorname,
+			groomnumber: roomnumber,
+			groompurpose: roompurpose,
+			ggenitemname: genitemname,
+			ggenfilename: genfilename,
+			ggallottedqty: gallottedqty
+		},
+		success: function(html) {
+			$("#updatedeptmodalbodycontent").html(html);
+			//initializeStatusFieldBehavior();
+			$("#updateacademicyear-modal").modal("show");
+		},
+		error: function(xhr, status, error) {
+			console.error("Update item request failed:", status, error);
+			alert(xhr.status === 403
+				? "Security Error: You are not authorized."
+				: "Unable to load the canteen item. Please try again.");
 		}
-		
-	function raiseTicket(genitemid, romid, itemName, filename, allottedqty) {
-		let grialid = event.currentTarget.id;
-		let genitemname = itemName;
-		let genfilename = filename;
-		let getitemid = genitemid;
-		let getromid = romid;
-		let gallottedqty = allottedqty;
-		let blockname = $('#blockname').find('option:selected').text().trim();
-		let floorname = $('#floorname').find('option:selected').text().trim();
-		let roomdetails = $('#roomnumber').find('option:selected').text().trim();
-		let parts = roomdetails.split('-');
-		let roomnumber = parts[0].trim();
-		let roompurpose = parts[1] ? parts[1].trim().replace(/[()]/g, '') : '';
+	});
+}
+
+function raisegrievanceticket() {
+	let ugrialid = $('#ugrialid').val();
+	let defitem = $('#defitm').val();
+	let description = $('#description').val();
+	var fd = new FormData();
+	function isEmpty(v) {
+		return v === undefined || v === null || v === '' || v === 'null' || Number(v) === 0;
+	}
+	const checks = [{ val: ugrialid, id: '#ugrialid', msg: 'Refresh and try again' },
+	{ val: defitem, id: '#defitm', msg: 'Repaired Item count missing' },
+	{ val: description, id: '#description', msg: 'Please give some words' }];
+	for (const check of checks) {
+		if (isEmpty(check.val)) {
+			alert(check.msg);
+			const $el = $(check.id);
+			$el.addClass('green-border').focus();
+			return false;
+		}
+	}
+	fd.append('ugrialid', ugrialid);
+	fd.append('gdefitem', defitem);
+	fd.append('gdescription', description);
+	$('#ugrialid,#defitem,#description').removeClass('green-border');
+	$.ajax({
+		url: "portal/AddGrievanceDetails",
+		data: fd,
+		type: "post",
+		processData: false,
+		contentType: false,
+		dataType: "text",
+		success: function(response) {
+			response = $.trim(response || "");
+			if (response === "SUCCESS") {
+				$("#updateacademicyear-modal").modal("hide");
+				showDeleteToast("bg-success", "Operation Successful",
+					"Ticket raised successfully."
+				);
+			} else {
+				$("#updateacademicyear-modal").modal("hide");
+				showDeleteToast("bg-danger", "Could Not Save",
+					response || "Could not raise the ticket the room shift. Please try again."
+				);
+			}
+		},
+		error: function(xhr, status, error) {
+			$("#updateacademicyear-modal").modal("hide");
+			console.error("Room shift request failed:", status, error);
+			const message = $.trim(xhr.responseText || "");
+			showDeleteToast("bg-danger", "Could Not Save",
+				message || "The room shift request could not be completed. Please try again."
+			);
+		}
+	});
+}
+
+$(document).ready(function() {
+	$(document).off("click", "#viewraisedticket").on("click", "#viewraisedticket", function(e) {
+		e.preventDefault();
 		$.ajax({
-		    url: "portal/UpdateAcademicFileHandler",
-		    type: "POST",
-		    data: {
-		        page: "addraiseticketpage",
-		        ggrialid: grialid,
-		        gblockname: blockname,
-		        gfloorname: floorname,
-		        groomnumber: roomnumber,
-		        groompurpose: roompurpose,
-		        ggenitemname: genitemname,
-		        ggenfilename: genfilename,
-		        ggallottedqty: gallottedqty
-		    },
-		    success: function(html) {
-		        $("#updatedeptmodalbodycontent").html(html);
-		        //initializeStatusFieldBehavior();
-		        $("#updateacademicyear-modal").modal("show");
-		    },
-		    error: function(xhr, status, error) {
-		        console.error("Update item request failed:", status, error);
-		        alert(xhr.status === 403
-		            ? "Security Error: You are not authorized."
-		            : "Unable to load the canteen item. Please try again.");
-		    }
+			url: "portal/JSPFileHandler",
+			type: "GET",
+			data: { page: "viewraisedticket" },
+			success: function(result) {
+				$(".content-wrapper").html(result);
+			},
+			error: function(xhr, status, error) {
+				console.error("Error loading page:", status, error, xhr.responseText);
+				alert("Error loading page.");
+			}
 		});
-		}
+	});
+});
 
-		function raisegrievanceticket() {
-			let ugrialid = $('#ugrialid').val();
-			let description = $('#description').val();
-			var fd = new FormData();
-			function isEmpty(v) {
-				return v === undefined || v === null || v === '' || v === 'null' || Number(v) === 0;
-			}
-			const checks = [{ val: grsfsrnoid, id: '#ugrialid', msg: 'Refresh and try again' },
-			{ val: description, id: '#description', msg: 'Please give some words' }];
-			for (const check of checks) {
-				if (isEmpty(check.val)) {
-					alert(check.msg);
-					const $el = $(check.id);
-					$el.addClass('green-border').focus();
-					return false;
-				}
-			}
-			fd.append('ugrialid', ugrialid);
-			fd.append('gdescription', description);
-			$('#ugrialid,#description').removeClass('green-border');
-			$.ajax({
-				url: "portal/AddGrievanceDetails",
-				data: fd,
-				type: "post",
-				processData: false,
-				contentType: false,
-				dataType: "text",
-				success: function(response) {
-					response = $.trim(response || "");
-					if (response === "SUCCESS") {
-						$("#updateroomsrlnoshiftagain-modal").modal("hide");
-						showDeleteToast("bg-success", "Operation Successful",
-							"Room shifting submitted successfully."
-						);
-					} else {
-						$("#updateroomsrlnoshiftagain-modal").modal("hide");
-						showDeleteToast("bg-danger", "Could Not Save",
-							response || "Could not save the room shift. Please try again."
-						);
-					}
-				},
-				error: function(xhr, status, error) {
-					$("#updateroomsrlnoshiftagain-modal").modal("hide");
-					console.error("Room shift request failed:", status, error);
-					const message = $.trim(xhr.responseText || "");
-					showDeleteToast("bg-danger", "Could Not Save",
-						message || "The room shift request could not be completed. Please try again."
-					);
-				}
-			});
+function getraisedticketdetails() {
+	let datedetails = $('#datedetails').val();
+	if (datedetails == null || datedetails.trim() === "") {
+		alert("Select the date value");
+		$('#datedetails').addClass('green-border');
+		return false;
+	} else {
+		alert("Please select at least one filter to proceed.");
+	}
+	$.ajax({
+		page: "GetGrievanceDetails",
+		type: "GET",
+		data: {	getdatedetails: datedetails	},
+		success: function(html) {
+			$("#tbodyid").html(html);
+		},
+		error: function() {
+			alert("Error loading details");
 		}
-			
-		
+	});
+}
+
 $(document).ready(function() {
 	$(document).off("click", "#villageortown").on("click", "#villageortown", function(e) {
 		e.preventDefault(); // Prevent default link behavior

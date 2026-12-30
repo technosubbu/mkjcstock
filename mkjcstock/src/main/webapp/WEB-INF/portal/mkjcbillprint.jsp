@@ -19,14 +19,17 @@
 	padding: 6px;
 	cursor: pointer;
 }
+
 .autocomplete-item:hover, .autocomplete-item.active {
 	background: #efefef;
 }
+
 table {
 	width: 100% !important;
 	table-layout: fixed;
 	font-size: 12px;
 }
+
 .btn-xxs {
 	padding: 1px 4px;
 	font-size: 10px;
@@ -76,6 +79,7 @@ table {
 	padding: 6px 10px;
 	font-size: 14px;
 }
+
 .spec-box strong {
 	color: #343a40;
 }
@@ -91,6 +95,7 @@ table {
 	background: #dc3545;
 	border-color: #dc3545;
 }
+
 .table-head-fixed thead th {
 	background: #fff;
 	color: #000 !important;
@@ -170,14 +175,19 @@ table {
 	if (getdelmessage != null) {
 		delmessage = getdelmessage;
 		session.removeAttribute("delmessage");
-	}%>
-	<%if (message != "") {	%>
+	}
+	%>
+	<%
+	if (message != "") {
+	%>
 	<div class="alert alert-success" id="success-alert">
 		<button type="button" class="close" data-dismiss="alert">x</button>
 		<strong>Success! </strong>
 		<%=message%>
 	</div>
-	<% 	}	%>
+	<%
+	}
+	%>
 
 	<%
 	if (errormessage != "") {
@@ -255,36 +265,43 @@ table {
 										<th width="20%">Amount</th>
 										<th width="20%">Username</th>
 										<th width="25%">ACTION</th>
-								   </tr>
+									</tr>
 								</thead>
-									<tbody id="tbodyid">
-					<%!int x = 1;%>
-					<%int count = 0; 	%>
-					<%CanteenItemTypeService service = new CanteenItemTypeService();
-					ItemBean bean=new ItemBean();
-					String astatus="active";
-					bean.setUsername(user);
-					bean.setStatus(astatus);
-					List<ItemBean> l = service.getPermaBillEntryDetailsforAdmin(bean);
-					Iterator<ItemBean> itr = l.listIterator();
-					while (itr.hasNext()) {
-						if (count % 2 == 0) {
-							ItemBean sbean = (ItemBean) itr.next();	%>
-					<tr>
-						<td><%=x%>.<%x++;%></td>
-						<td><%=sbean.getBillno()%></td>
-						<td><%=sbean.getDatevalue()%></td>
-						<td><%=sbean.getItemquantity()%></td>
-						<td>Rs.<%=sbean.getTotalsaleprice() %></td>
-						<td><%=sbean.getUsername() %></td>
-						<td>
-						<button type="button"
-        						title="Instant Print Bill"
-        						class="btn btn-success btn-sm"
-        						onclick="instantPrintBill('<%=sbean.getBillno()%>')">
-    					<i class="fas fa-print"></i> <b>Instant Print</b>
-						</button>
-						<%--<button type="button" id="<%=sbean.getBillno()%>"
+								<tbody id="tbodyid">
+									<%!int x = 1;%>
+									<%
+									int count = 0;
+									%>
+									<%
+									CanteenItemTypeService service = new CanteenItemTypeService();
+									ItemBean bean = new ItemBean();
+									String astatus = "active";
+									bean.setUsername(user);
+									bean.setStatus(astatus);
+									List<ItemBean> l = service.getPermaBillEntryDetailsforAdmin(bean);
+									Iterator<ItemBean> itr = l.listIterator();
+									while (itr.hasNext()) {
+										if (count % 2 == 0) {
+											ItemBean sbean = (ItemBean) itr.next();
+									%>
+									<tr>
+										<td><%=x%>.<%x++;%></td>
+										<td><%=sbean.getBillno()%></td>
+										<td><%=sbean.getDatevalue()%></td>
+										<td><%=sbean.getItemquantity()%></td>
+										<td>Rs.<%=sbean.getTotalsaleprice()%></td>
+										<td><%=sbean.getUsername()%></td>
+										<td>
+											<button type="button" title="Instant Print Bill"
+												class="btn btn-success btn-sm"
+												onclick="instantPrintBill12('<%=sbean.getBillno()%>')">
+												<i class="fas fa-print"></i> <b>Print</b>
+											</button>
+											
+											<button type="button" id="connectPrinter"
+												class="btn btn-primary">CONNECT</button>
+										
+												<%--<button type="button" id="<%=sbean.getBillno()%>"
 								title="Print the Bill"
     						class="btn btn-primary btn-sm"
     						onclick="thermalprintBill(this.id)">
@@ -297,26 +314,33 @@ table {
     						onclick="printBill(this.id)">
 						    <i class="fas fa-print"></i> <b>A4</b>
 						</button> --%>
-						<button class="btn btn-warning" id="<%=sbean.getBillno()%>"
-								onclick="delcanitemdetails(this.id)">
-								<i class="fas fa-times"></i> delete
-						</button>
-											
-						<%-- <button class="btn btn-info" id="<%=sbean.getBillno()%>"
+											<button class="btn btn-warning" id="<%=sbean.getBillno()%>"
+												onclick="delcanitemdetails(this.id)">
+												<i class="fas fa-times"></i> delete
+											</button> <%-- <button class="btn btn-info" id="<%=sbean.getBillno()%>"
 								title="Collect the cash"
 								data-toggle="modal" data-target="#updateacademicyear-modal"
 								onclick="collectcash(this.id)"><i class="fas fa-wallet"></i></button> --%>
-						</td>
-					</tr>
-					<% }count++;	%>
-					<% 	} 		%>
-					<% 	if (count == 0) { 	%>
-					<tr class="empty">
-						<td colspan="7" class="text-center">No Records Found</td>
-					</tr>
-					<%}%>
-				</tbody>
-				<% 	x = 1;  %>
+										</td>
+									</tr>
+									<%
+									}
+									count++;
+									%>
+									<%
+									}
+									%>
+									<%
+									if (count == 0) {
+									%>
+									<tr class="empty">
+										<td colspan="7" class="text-center">No Records Found</td>
+									</tr>
+									<%}%>
+								</tbody>
+								<%
+								x = 1;
+								%>
 							</table>
 						</div>
 					</div>
@@ -324,7 +348,7 @@ table {
 			</div>
 		</div>
 	</div>
-	
+
 	<div id="updateacademicyear-modal" class="modal fade"
 		data-backdrop="false" tabindex="-1" aria-hidden="true">
 		<div class="modal-dialog">
@@ -348,8 +372,9 @@ table {
 			</div>
 		</div>
 	</div>
-	
-	<% } else {
+
+	<%
+	} else {
 	HttpSession session1 = request.getSession();
 	session1.removeAttribute("username");
 	session1.invalidate();

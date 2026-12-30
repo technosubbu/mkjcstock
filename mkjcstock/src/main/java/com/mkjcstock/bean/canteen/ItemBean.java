@@ -46,6 +46,8 @@ public class ItemBean {
 	private String roomid;
 	private String amtdifference;
 	private String result;
+	private String purchseprice;
+	private String totalpurchaseprice;
 		
 	public String getTotalpurprice() {
 		return totalpurprice;
@@ -316,6 +318,18 @@ public class ItemBean {
 	}
 	public void setResult(String result) {
 		this.result = result;
+	}
+	public String getPurchseprice() {
+		return purchseprice;
+	}
+	public void setPurchseprice(String purchseprice) {
+		this.purchseprice = purchseprice;
+	}
+	public String getTotalpurchaseprice() {
+		return totalpurchaseprice;
+	}
+	public void setTotalpurchaseprice(String totalpurchaseprice) {
+		this.totalpurchaseprice = totalpurchaseprice;
 	}
 	
 }

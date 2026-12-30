@@ -536,9 +536,13 @@ table {
 
 									<button type="button" title="Instant Print Bill"
 										class="btn btn-success btn-sm"
-										onclick="instantPrintBill('<%=sbean.getBillno()%>')">
+										onclick="instantPrintBill12('<%=sbean.getBillno()%>')">
 										<i class="fas fa-print"></i> <b>Instant Print</b>
-									</button> <%-- <button type="button" id="<%=sbean.getBillno()%>"
+									</button> 
+									<button type="button" id="connectPrinter"
+									class="btn btn-primary">CONNECT</button>
+									
+									<%-- <button type="button" id="<%=sbean.getBillno()%>"
 								title="Print the Bill"
     						class="btn btn-primary btn-sm"
     						onclick="thermalprintBill(this.id)">
